@@ -808,6 +808,8 @@ minecraftVersion:
   showAlpha: Показать snapshot
   snapshot: Снапшот
 mod:
+  disableMultiSelect: Отключить множественный выбор
+  enableMultiSelect: Включить множественный выбор
   lockVersion: "Закрепить версию"
   unlockVersion: "Открепить версию"
   versionLockedTooltip: "Версия закреплена и будет пропущена при массовом обновлении"
@@ -821,6 +823,7 @@ mod:
   ungroupAll: Разгруппировать все
   organization: Организация папок
   collapseAll: Свернуть все папки
+  comfortableView: Комфортное отображение модов
   expandAll: Развернуть все папки
   folderSetting: Настройки папки
   folderColor: Цвет папки
@@ -1100,6 +1103,7 @@ modrinth:
   followers: Подписчики
   gallery: Галерея
   gameVersions:
+    any: Любая версия
     name: Версии игры
     snapshots: Снапшоты
     releases: Релизы

@@ -905,6 +905,8 @@ minecraftVersion:
   showAlpha: Snapshot Göster
   snapshot: Snapshot
 mod:
+  disableMultiSelect: Çoklu seçimi devre dışı bırak
+  enableMultiSelect: Çoklu seçimi etkinleştir
   lockVersion: "Sürümü kilitle"
   unlockVersion: "Sürüm kilidini kaldır"
   versionLockedTooltip: "Sürüm kilitli ve toplu güncellemelerde atlanacak"
@@ -912,6 +914,7 @@ mod:
   collapseAllGroups: Tüm grupları daralt
   acceptVersion: Kabul Et {version}
   applyGroupRules: Kaydedilen gruplama kurallarını uygula
+  comfortableView: Rahat Görünüm
   compatible: Uyumlu Mod.
   createGroup: Grup Oluştur
   currentVersion: Mevcut {current}
@@ -1280,6 +1283,7 @@ modrinth:
   followers: Takipçiler
   gallery: Galeri
   gameVersions:
+    any: Herhangi bir sürüm
     name: Oyun Sürümleri
     snapshots: Snapshot sürümleri
     releases: Kararlı sürümler

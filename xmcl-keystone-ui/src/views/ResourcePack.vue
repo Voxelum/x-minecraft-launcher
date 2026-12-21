@@ -3,6 +3,7 @@
     :items="items"
     :item-height="itemHeight"
     :virtual-item-height="itemHeight"
+    :virtual="false"
     :plans="plans"
     :selection-mode="currentView === 'local' && selectionMode"
     :class="{
@@ -104,8 +105,7 @@
     <template #item="{ item, hasUpdate, checked, selectionMode, selected, on, index }">
       <v-list-subheader
         v-if="typeof item === 'string'"
-        :style="{ height: `${itemHeight}px`, minHeight: `${itemHeight}px` }"
-        class="flex px-3"
+        class="px-3 pt-4 pb-1"
       >
         {{
           item === 'enabled'

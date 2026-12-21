@@ -1041,6 +1041,8 @@ minecraftVersion:
   showAlpha: Hiển thị Snapshot
   snapshot: Bản thử nghiệm
 mod:
+  disableMultiSelect: Tắt chọn nhiều
+  enableMultiSelect: Bật chọn nhiều
   lockVersion: "Khóa phiên bản"
   unlockVersion: "Mở khóa phiên bản"
   versionLockedTooltip: "Phiên bản đã được khóa và sẽ bỏ qua khi cập nhật hàng loạt"
@@ -1048,6 +1050,7 @@ mod:
   collapseAllGroups: Thu gọn tất cả các nhóm
   acceptVersion: Chấp nhận {version}
   applyGroupRules: Áp dụng các quy tắc nhóm đã lưu
+  comfortableView: Chế độ xem thoải mái
   compatible: Mod tương thích.
   createGroup: Tạo nhóm
   currentVersion: Hiện tại {current}
@@ -1415,6 +1418,7 @@ modrinth:
   followers: Người theo dõi
   gallery: Bộ sưu tập ảnh
   gameVersions:
+    any: Mọi phiên bản
     name: Phiên bản trò chơi
     snapshots: Các bản thử nghiệm
     releases: Các bản phát hành

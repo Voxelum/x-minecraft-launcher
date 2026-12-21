@@ -1041,6 +1041,8 @@ minecraftVersion:
   showAlpha: ஸ்னாப்ஷாட்டைக்காட்டு
   snapshot: ஸ்னாப்ஷாட் (Snapshot)
 mod:
+  disableMultiSelect: பல் தேர்வை முடக்கு
+  enableMultiSelect: பல் தேர்வை இயக்கு
   lockVersion: "பதிப்பை பூட்டு"
   unlockVersion: "பதிப்பு பூட்டை நீக்கு"
   versionLockedTooltip: "பதிப்பு பூட்டப்பட்டுள்ளது; மொத்த புதுப்பிப்பில் தவிர்க்கப்படும்"
@@ -1048,6 +1050,7 @@ mod:
   collapseAllGroups: அனைத்து குழுக்களையும் சுருக்கு
   acceptVersion: '{version} ஐ ஏற்றுக்கொள்'
   applyGroupRules: சேமித்த குழுவாக்க விதிகளைப் பயன்படுத்து
+  comfortableView: வசதியான காட்சி
   compatible: இணக்கமான மாட்.
   createGroup: குழுவை உருவாக்கு
   currentVersion: தற்போதைய {current}
@@ -1415,6 +1418,7 @@ modrinth:
   followers: பின்தொடர்பவர்கள்
   gallery: கேலரி
   gameVersions:
+    any: எந்தப் பதிப்பும்
     name: விளையாட்டு பதிப்புகள்
     snapshots: ஸ்னாப்ஷாட்கள்
     releases: வெளியிடப்பட்ட பதிப்புகள்

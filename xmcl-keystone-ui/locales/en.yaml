@@ -1067,6 +1067,8 @@ minecraftVersion:
   showAlpha: Show Snapshot
   snapshot: Snapshot
 mod:
+  disableMultiSelect: Disable Multi-select
+  enableMultiSelect: Enable Multi-select
   lockVersion: "Lock version"
   unlockVersion: "Unlock version"
   versionLockedTooltip: "Version is locked and will be skipped during bulk updates"
@@ -1077,6 +1079,7 @@ mod:
   autoCategorize: Auto-sort into folders
   autoCategorizeHint: Automatically group mods into category folders (Optimization, Libraries, World, Gameplay, etc.)
   autoCategorizeSuccess: Mods automatically sorted into {count} folders
+  comfortableView: Comfortable View
   compatible: Compatible Mod.
   createGroup: Create Group
   currentVersion: Current {current}
@@ -1451,6 +1454,7 @@ modrinth:
   followers: Followers
   gallery: Gallery
   gameVersions:
+    any: Any version
     name: Game Versions
     snapshots: Snapshots
     releases: Releases

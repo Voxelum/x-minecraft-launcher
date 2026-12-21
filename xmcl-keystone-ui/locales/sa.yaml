@@ -1041,6 +1041,8 @@ minecraftVersion:
   showAlpha: पूर्वावलोकनं दर्शयतु
   snapshot: पूर्वावलोकनम् (Snapshot)
 mod:
+  disableMultiSelect: बहुचयनं निष्क्रियं कुर्वन्तु
+  enableMultiSelect: बहुचयनं सक्रियं कुर्वन्तु
   lockVersion: "संस्करणं बध्नातु"
   unlockVersion: "संस्करणबन्धनं मोचयतु"
   versionLockedTooltip: "संस्करणं बद्धम् अस्ति, समूहाद्यतने त्यक्ष्यते"
@@ -1048,6 +1050,7 @@ mod:
   collapseAllGroups: सर्वान् समूहान् सङ्कोचयतु
   acceptVersion: '{version} स्वीकरोतु'
   applyGroupRules: रक्षितान् समूहनिर्देशान् प्रयुङ्क्त
+  comfortableView: सुखददृश्यम्
   compatible: सुसङ्गतः मोडः।
   createGroup: समूहं सृजतु
   currentVersion: वर्तमानः {current}
@@ -1415,6 +1418,7 @@ modrinth:
   followers: अनुयायिनः
   gallery: दीर्घिका
   gameVersions:
+    any: किमपि संस्करणम्
     name: क्रीडासंस्करणाणि
     snapshots: पूर्वावलोकनानि
     releases: प्रकाशितसंस्करणानि

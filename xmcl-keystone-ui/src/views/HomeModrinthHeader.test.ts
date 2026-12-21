@@ -27,6 +27,12 @@ function setupModrinthHeader(initialRoute: { path: string; query: Record<string,
     },
     '@/composables/instance': { kInstance: Symbol('instance') },
     '@/composables/instanceVersion': { kInstanceVersion: Symbol('instanceVersion') },
+    '@/composables/serverStatus': {
+      useInstanceServerStatus: () => ({ status: Vue.ref(undefined) }),
+    },
+    '@/util/favicon': {
+      getInstanceIcon: (inst: { icon?: string; edition?: string }) => inst.icon || 'builtin:default',
+    },
     '@/util/inject': {
       injection: (key: symbol) => {
         if (key.description === 'instance') {

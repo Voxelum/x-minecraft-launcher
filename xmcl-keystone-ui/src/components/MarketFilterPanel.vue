@@ -45,7 +45,7 @@
       </v-tab>
     </v-tabs>
 
-    <div class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden">
+    <div ref="scrollerRef" class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden">
       <div v-show="tab === 0" class="tab">
         <!-- Sort & Page Size Card -->
         <v-card class="rounded-xl border border-[var(--color-border)] bg-white/[0.02] p-3 mb-3" elevation="0">
@@ -337,7 +337,7 @@
       </div>
       <div v-show="tab === 1" class="tab tab--local">
         <v-card
-          class="sort-card rounded-xl border border-[var(--color-border)] bg-white/[0.02] p-4 mb-4"
+          class="sort-card rounded-xl border border-[var(--color-border)] bg-white/[0.02] p-3 mb-3"
           elevation="0"
         >
           <div
@@ -636,6 +636,29 @@ const sortByLocalItems = computed(() => {
 })
 
 const chipGroup = ref(null as any)
+// Hide the scrollbar when the tab content barely overflows: subpixel rounding
+// can leave a 1-2px "scrollable" range, which would otherwise draw a
+// full-height thumb for a meaningless scroll. Wheel/trackpad scrolling keeps
+// working while the scrollbar is hidden; real overflows (e.g. the Market tab
+// with many categories) still show it.
+const scrollerRef = ref<HTMLElement | null>(null)
+let scrollerResizeObserver: ResizeObserver | null = null
+const updateScrollerVisibility = () => {
+  const el = scrollerRef.value
+  if (el) el.classList.toggle('invisible-scroll', el.scrollHeight - el.clientHeight < 8)
+}
+onMounted(() => {
+  const el = scrollerRef.value
+  if (!el) return
+  scrollerResizeObserver = new ResizeObserver(updateScrollerVisibility)
+  scrollerResizeObserver.observe(el)
+  for (const child of Array.from(el.children)) scrollerResizeObserver.observe(child)
+  updateScrollerVisibility()
+})
+onBeforeUnmount(() => {
+  scrollerResizeObserver?.disconnect()
+  scrollerResizeObserver = null
+})
 const onWheel = (e: WheelEvent) => {
   // Vuetify 4 renamed/privatized `onAffixClick` on `v-chip-group`, so the
   // ref no longer reliably exposes a callable. Feature-detect and fall back
@@ -688,6 +711,12 @@ function getIcon(loader: string) {
 .v-slide-group__next {
   min-width: 28px;
 }
+/* The last block of a tab must not keep its inter-section bottom margin: it
+   would otherwise leave a dead gutter below the final row (e.g. the upgrade
+   panel's action buttons) inside the scroll area. */
+.market-filter-card .tab > :last-child {
+  margin-bottom: 0;
+}
 .market-filter-card {
   width: 100%;
   max-width: 100%;
@@ -705,7 +734,6 @@ function getIcon(loader: string) {
   flex-direction: column;
   min-height: 100%;
   max-height: none;
-  padding-bottom: 12px;
 }
 .tab-local-footer {
   margin-top: auto;

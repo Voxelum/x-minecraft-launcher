@@ -905,6 +905,8 @@ minecraftVersion:
   showAlpha: Toon Snapshot
   snapshot: Snapshot
 mod:
+  disableMultiSelect: Desactivar selección múltiple
+  enableMultiSelect: Activar selección múltiple
   lockVersion: "Bloquear versión"
   unlockVersion: "Desbloquear versión"
   versionLockedTooltip: "A versión está bloqueada e omitirase nas actualizacións masivas"
@@ -912,6 +914,7 @@ mod:
   collapseAllGroups: Contraer todos os grupos
   acceptVersion: Accepteer {version}
   applyGroupRules: Pas opgeslagen groepsregels toe
+  comfortableView: Comfortabele weergave
   compatible: Compatibele Mod.
   createGroup: Maak Groep
   currentVersion: Huidige {current}
@@ -1279,6 +1282,7 @@ modrinth:
   followers: Volgers
   gallery: Galerij
   gameVersions:
+    any: Calquera versión
     name: Gameversies
     snapshots: Snapshots
     releases: Versións estables

@@ -1052,6 +1052,8 @@ minecraftVersion:
   showAlpha: 显示快照版
   snapshot: 快照版
 mod:
+  disableMultiSelect: 禁用多选
+  enableMultiSelect: 启用多选
   lockVersion: "锁定版本"
   unlockVersion: "取消锁定版本"
   versionLockedTooltip: "版本已锁定，批量更新时将跳过"
@@ -1065,6 +1067,7 @@ mod:
   ungroupAll: 解散所有文件夹
   organization: 文件夹整理
   collapseAll: 折叠所有文件夹
+  comfortableView: 舒适模式
   expandAll: 展开所有文件夹
   folderSetting: 文件夹设置
   folderColor: 文件夹颜色
@@ -1447,6 +1450,7 @@ modrinth:
   followers: 关注数
   gallery: 图片展示
   gameVersions:
+    any: 任意版本
     name: 游戏版本
     snapshots: 快照版
     releases: 正式版

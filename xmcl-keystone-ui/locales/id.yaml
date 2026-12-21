@@ -1041,6 +1041,8 @@ minecraftVersion:
   showAlpha: Tampilkan Snapshot
   snapshot: Snapshot
 mod:
+  disableMultiSelect: Nonaktifkan multi-pilih
+  enableMultiSelect: Aktifkan multi-pilih
   lockVersion: "Kunci versi"
   unlockVersion: "Buka kunci versi"
   versionLockedTooltip: "Versi dikunci dan akan dilewati saat pembaruan massal"
@@ -1048,6 +1050,7 @@ mod:
   collapseAllGroups: Ciutkan semua grup
   acceptVersion: Terima {version}
   applyGroupRules: Terapkan aturan pengelompokan tersimpan
+  comfortableView: Tampilan Nyaman
   compatible: Mod Kompatibel.
   createGroup: Buat Grup
   currentVersion: Saat Ini {current}
@@ -1415,6 +1418,7 @@ modrinth:
   followers: Pengikut
   gallery: Galeri
   gameVersions:
+    any: Versi apa saja
     name: Versi Game
     snapshots: Snapshot
     releases: Rilis

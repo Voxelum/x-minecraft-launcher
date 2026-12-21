@@ -933,6 +933,8 @@ minecraftVersion:
   showAlpha: Snapshot mutatása
   snapshot: Snapshot
 mod:
+  disableMultiSelect: Többeválasztás letiltása
+  enableMultiSelect: Többeválasztás engedélyezése
   lockVersion: "Verzió zárolása"
   unlockVersion: "Verziózár feloldása"
   versionLockedTooltip: "A verzió zárolva van, tömeges frissítéskor kimarad"
@@ -940,6 +942,7 @@ mod:
   collapseAllGroups: Összes csoport összecsukása
   acceptVersion: Elfogadás {version}
   applyGroupRules: Alkalmazza a mentett csoportosítási szabályokat
+  comfortableView: Kényelmes kilátás
   compatible: Kompatibilis mod.
   createGroup: Csoport létrehozása
   currentVersion: Jelenlegi {current}
@@ -1319,6 +1322,7 @@ modrinth:
   followers: Követők
   gallery: Galéria
   gameVersions:
+    any: Bármely verzió
     name: Játék verziók
     snapshots: Pillanatképek
     releases: Kiadások

@@ -201,28 +201,22 @@ const sourceLabel = computed(() => {
   line-height: 1.45;
 }
 
+/* The card lives in a sidebar column, so the stats grid reacts to the
+   card's own width instead of the viewport. Narrow cards stay on two
+   columns so the values are never clipped. Four columns need ~140px per
+   cell; localized dates (e.g. "28 grudnia 2016") are the widest value,
+   so the threshold keeps two columns until cells can actually fit one. */
+.upstream-header {
+  container-type: inline-size;
+}
+
 .upstream-header__infos-grid {
   display: grid;
   gap: 6px;
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-@media (min-width: 1024px) {
-  .upstream-header__infos-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .upstream-header--dense .upstream-header__infos-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 1280px) {
-  .upstream-header--dense .upstream-header__infos-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 1530px) {
+@container (min-width: 640px) {
   .upstream-header__infos-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }

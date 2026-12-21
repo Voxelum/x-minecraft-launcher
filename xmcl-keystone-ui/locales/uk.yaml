@@ -998,6 +998,8 @@ minecraftVersion:
   showAlpha: Показати знімки стану (Snapshot)
   snapshot: Знімок стану (Snapshot)
 mod:
+  disableMultiSelect: Вимкнути множинний вибір
+  enableMultiSelect: Увімкнути множинний вибір
   lockVersion: "Закріпити версію"
   unlockVersion: "Відкріпити версію"
   versionLockedTooltip: "Версію закріплено, її буде пропущено під час масового оновлення"
@@ -1011,6 +1013,7 @@ mod:
   ungroupAll: Розгрупувати все
   organization: Організація папок
   collapseAll: Згорнути всі папки
+  comfortableView: Комфортний вигляд
   expandAll: Розкрити всі папки
   folderSetting: Налаштування папки
   folderColor: Колір папки
@@ -1381,6 +1384,7 @@ modrinth:
   followers: Підписників
   gallery: Галерея
   gameVersions:
+    any: Будь-яка версія
     name: Версії гри
     snapshots: Знімки стану
     releases: Релізи

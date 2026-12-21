@@ -905,6 +905,8 @@ minecraftVersion:
   showAlpha: SHOW SNAPSHOT
   snapshot: SNAPSHOT
 mod:
+  disableMultiSelect: DISABLE MULTI-PICK
+  enableMultiSelect: ENABLE MULTI-PICK
   lockVersion: "Lock vershun"
   unlockVersion: "Unlock vershun"
   versionLockedTooltip: "Vershun iz lockd n will be skippd in big updatez"
@@ -912,6 +914,7 @@ mod:
   collapseAllGroups: COLLAPSE ALL GROUPZ
   acceptVersion: ACCEPT {version}
   applyGroupRules: APPLY SAVED GROUPING RULEZ
+  comfortableView: COMFY VUE
   compatible: COMPATIBLE MOD.
   createGroup: MAKE GROUP
   currentVersion: CURREN {current}
@@ -1280,6 +1283,7 @@ modrinth:
   followers: FOLLOWERS
   gallery: GALLRY
   gameVersions:
+    any: ENY VERSHUN
     name: GAME VERSHUNS
     snapshots: SNAPSHOTS
     releases: RELEASES

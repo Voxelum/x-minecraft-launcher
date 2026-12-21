@@ -8,17 +8,11 @@
     <div class="flex items-center gap-4">
       <div class="modrinth-header__icon flex shrink-0 items-center justify-center overflow-hidden">
         <img
-          v-if="instance.icon"
-          :src="instance.icon"
+          v-if="favicon"
+          :src="favicon"
           alt=""
           class="h-full w-full object-cover"
         >
-        <v-icon
-          v-else
-          size="40"
-        >
-          deployed_code
-        </v-icon>
       </div>
       <div class="flex min-w-0 flex-1 flex-col gap-1">
         <h1 class="m-0 overflow-hidden text-ellipsis whitespace-nowrap text-2xl font-bold">
@@ -102,6 +96,8 @@ import AvatarItemList from '@/components/AvatarItemList.vue'
 import { useExtensionItemsGamePlay, useExtensionItemsVersion } from '@/composables/extensionItems'
 import { kInstance } from '@/composables/instance'
 import { kInstanceVersion } from '@/composables/instanceVersion'
+import { useInstanceServerStatus } from '@/composables/serverStatus'
+import { getInstanceIcon } from '@/util/favicon'
 import { injection } from '@/util/inject'
 import { isBedrockInstance } from '@xmcl/instance'
 import HomeLaunchButton from './HomeLaunchButton.vue'
@@ -110,6 +106,11 @@ import HomeLaunchButtonStatus from './HomeLaunchButtonStatus.vue'
 defineProps<{ scrolled?: boolean }>()
 
 const { instance, name, runtime: version } = injection(kInstance)
+const { status } = useInstanceServerStatus(instance)
+// Same default-icon resolution as the sidebar and every other surface, so a
+// freshly created instance without an icon shows its builtin default here
+// instead of a placeholder glyph (or a broken raw icon reference).
+const favicon = computed(() => getInstanceIcon(instance.value, instance.value.server ? status.value : undefined))
 const { versionHeader } = injection(kInstanceVersion)
 const isBedrock = computed(() => isBedrockInstance(instance.value))
 const { t } = useI18n()

@@ -20,9 +20,7 @@
             :indeterminate="true"
           />
           <div v-roving-tabindex role="toolbar">
-            <slot
-              name="actions"
-            />
+            <slot name="actions" />
             <v-alert
               v-if="error && !dismissedError"
               v-shared-tooltip="error.message"
@@ -36,6 +34,41 @@
             </v-alert>
           </div>
           <slot v-if="$slots.options" name="options" />
+          <div
+            v-else-if="items.length > 0 && !virtual"
+            v-roving-tabindex="{ orientation: 'vertical', observe: false }"
+            id="left-pane"
+            role="listbox"
+            :aria-multiselectable="!!selectionMode"
+            class="visible-scroll h-full max-h-full w-full overflow-auto pl-1 pr-2 pt-2"
+            @scroll="onScroll"
+          >
+            <template v-for="(item, index) in items" :key="getMarketItemKey(item, index)">
+              <slot
+                name="item"
+                :item="item"
+                :index="index"
+                :has-update="typeof item !== 'object' || !('id' in item) ? false : !!plans[item.id]"
+                :checked="
+                  typeof item !== 'object' || !('id' in item) ? false : selections[item.id] || false
+                "
+                :selection-mode="
+                  typeof item !== 'object' || !('id' in item)
+                    ? false
+                    : selectionMode && item.installed && item.installed.length > 0
+                "
+                :selected="
+                  typeof item !== 'object' || !('id' in item)
+                    ? false
+                    : (selectedItem && selectedItem.id === item.id) || selections[item.id] || false
+                "
+                :on="{
+                  // @ts-ignore
+                  click: (event) => onSelect(event, item),
+                }"
+              />
+            </template>
+          </div>
           <v-virtual-scroll
             v-else-if="items.length > 0"
             v-roving-tabindex="{ orientation: 'vertical', observe: false }"
@@ -45,7 +78,7 @@
             :aria-multiselectable="!!selectionMode"
             :item-height="virtualItemHeight"
             :item-key="getMarketItemKey"
-            class="visible-scroll h-full max-h-full w-full overflow-auto pl-1 pt-2"
+            class="visible-scroll h-full max-h-full w-full overflow-auto pl-1 pr-2 pt-2"
             :items="items"
             @scroll="onScroll"
           >
@@ -55,20 +88,28 @@
                 :item="item"
                 :index="index"
                 :has-update="typeof item !== 'object' || !('id' in item) ? false : !!plans[item.id]"
-                :checked="typeof item !== 'object' || !('id' in item) ? false : (selections[item.id] || false)"
-                :selection-mode="typeof item !== 'object' || !('id' in item) ? false : (selectionMode && item.installed && item.installed.length > 0)"
-                :selected="typeof item !== 'object' || !('id' in item) ? false : ((selectedItem && (selectedItem.id === item.id) || selections[item.id]) || false)"
+                :checked="
+                  typeof item !== 'object' || !('id' in item) ? false : selections[item.id] || false
+                "
+                :selection-mode="
+                  typeof item !== 'object' || !('id' in item)
+                    ? false
+                    : selectionMode && item.installed && item.installed.length > 0
+                "
+                :selected="
+                  typeof item !== 'object' || !('id' in item)
+                    ? false
+                    : (selectedItem && selectedItem.id === item.id) || selections[item.id] || false
+                "
                 :on="{
                   // @ts-ignore
-                  click: (event) => onSelect(event, item)
+                  click: (event) => onSelect(event, item),
                 }"
               />
             </template>
           </v-virtual-scroll>
           <div v-else class="flex-1 min-h-0 h-full">
-            <slot
-              name="placeholder"
-            />
+            <slot name="placeholder" />
           </div>
           <slot name="list-footer" />
         </div>
@@ -106,7 +147,7 @@
   </div>
 </template>
 
-<script lang=ts setup>
+<script lang="ts" setup>
 import SplitPane from '@/components/SplitPane.vue'
 import { kDialogModel } from '@/composables/dialog'
 import { ProjectGroup } from '@/composables/modGroup'
@@ -116,11 +157,18 @@ import { vRovingTabindex } from '@/directives/rovingTabindex'
 import { vSharedTooltip } from '@/directives/sharedTooltip'
 import { injection } from '@/util/inject'
 import { getMarketItemKey } from '@/util/marketItemKey'
-import { hasMarketSelectionContent, isMarketMultiSelectionClick, updateMarketSelection } from '@/util/marketSelection'
+import {
+  hasMarketSelectionContent,
+  isMarketMultiSelectionClick,
+  updateMarketSelection,
+} from '@/util/marketSelection'
 import { ProjectEntry } from '@/util/search'
 import { useLocalStorage } from '@vueuse/core'
 
-const savedSplitPercent = useLocalStorage('marketSplitPercent', 30, { writeDefaults: false, flush: 'sync' })
+const savedSplitPercent = useLocalStorage('marketSplitPercent', 30, {
+  writeDefaults: false,
+  flush: 'sync',
+})
 function saveSplitPercent(percent: number) {
   savedSplitPercent.value = percent
 }
@@ -130,7 +178,7 @@ const splitPercent = computed(() => {
   return Number.isFinite(percent) && percent >= min && percent <= 100 - min ? percent : 30
 })
 
-const props = defineProps<{
+const props = withDefaults(defineProps<{
   plans: Record<string, UpgradePlan>
   items: (ProjectEntry | ProjectGroup | string)[]
   itemHeight: number
@@ -140,7 +188,16 @@ const props = defineProps<{
   loading?: boolean
   error?: any
   minPercentage?: number
-}>()
+  /**
+   * Virtualize the left list (uniform item heights, windowed rendering).
+   * Disable for short lists with group header rows: virtualization forces
+   * every row (including group labels) to reserve a full item height, which
+   * reads as a big empty band above the first entry.
+   */
+  virtual?: boolean
+}>(), {
+  virtual: true,
+})
 const emit = defineEmits<{
   (event: 'load'): void
   (event: 'drop', e: DragEvent): void
@@ -150,9 +207,13 @@ const emit = defineEmits<{
 const selectedId = useQuery('id')
 const selectedItem = computed(() => {
   if (!selectedId.value) return undefined
-  return props.items.find((i) => typeof i === 'object' && 'id' in i && i.id === selectedId.value) as ProjectEntry | undefined
+  return props.items.find(
+    (i) => typeof i === 'object' && 'id' in i && i.id === selectedId.value,
+  ) as ProjectEntry | undefined
 })
-const hasSelectedContent = computed(() => hasMarketSelectionContent(selectedId.value, selectedItem.value))
+const hasSelectedContent = computed(() =>
+  hasMarketSelectionContent(selectedId.value, selectedItem.value),
+)
 
 const selectedModrinthId = computed(() => {
   const id = selectedId.value
@@ -160,9 +221,7 @@ const selectedModrinthId = computed(() => {
     return id.substring('modrinth:'.length)
   }
   const item = selectedItem.value
-  return item?.modrinthProjectId ||
-    item?.modrinth?.project_id ||
-    ''
+  return item?.modrinthProjectId || item?.modrinth?.project_id || ''
 })
 const selectedCurseforgeId = computed(() => {
   const id = selectedId.value
@@ -178,9 +237,12 @@ const selectedCurseforgeId = computed(() => {
 // require leaving and re-entering selection mode.
 const anchorId = ref<string | undefined>()
 
-watch(() => props.selectionMode, (v) => {
-  anchorId.value = v ? (selectedId.value || undefined) : undefined
-})
+watch(
+  () => props.selectionMode,
+  (v) => {
+    anchorId.value = v ? selectedId.value || undefined : undefined
+  },
+)
 
 const onSelect = (event: MouseEvent, i: any) => {
   const modifiers = {
@@ -188,7 +250,11 @@ const onSelect = (event: MouseEvent, i: any) => {
     metaKey: event.metaKey,
     shiftKey: event.shiftKey,
   }
-  if (i.installed && i.installed.length > 0 && isMarketMultiSelectionClick(!!props.selectionMode, !!props.autoSelectionMode, modifiers)) {
+  if (
+    i.installed &&
+    i.installed.length > 0 &&
+    isMarketMultiSelectionClick(!!props.selectionMode, !!props.autoSelectionMode, modifiers)
+  ) {
     if (!props.selectionMode) emit('update:selectionMode', true)
     const next = updateMarketSelection(
       props.items,
@@ -208,9 +274,12 @@ const onSelect = (event: MouseEvent, i: any) => {
 }
 
 const dismissedError = ref(false)
-watch(() => props.error, () => {
-  dismissedError.value = false
-})
+watch(
+  () => props.error,
+  () => {
+    dismissedError.value = false
+  },
+)
 
 const onScroll = (e: Event) => {
   const target = e.target as HTMLElement
@@ -233,7 +302,11 @@ const onKeyPress = (e: KeyboardEvent) => {
     const _selections: Record<string, boolean> = {}
     for (const item of props.items) {
       if (typeof item === 'string' || !('id' in item)) continue
-      if ('installed' in item && Array.isArray((item as any).installed) && (item as any).installed.length > 0) {
+      if (
+        'installed' in item &&
+        Array.isArray((item as any).installed) &&
+        (item as any).installed.length > 0
+      ) {
         _selections[item.id] = true
       }
     }
@@ -251,7 +324,6 @@ onMounted(() => {
 onUnmounted(() => {
   document.removeEventListener('keydown', onKeyPress)
 })
-
 </script>
 
 <style scoped>
@@ -283,6 +355,16 @@ onUnmounted(() => {
   backdrop-filter: blur(var(--surface-blur));
   border: 1px solid var(--color-border, rgba(var(--v-border-color), var(--v-border-opacity)));
   border-radius: var(--card-radius);
+}
+
+.market-base :deep(.market-left),
+.market-base :deep(.market-right) {
+  padding-right: 8px;
+  padding-bottom: 12px;
+}
+
+.market-base :deep(.market-right) {
+  padding-top: 12px;
 }
 
 .market-base :deep(.splitter-pane-resizer.vertical) {
@@ -317,7 +399,8 @@ onUnmounted(() => {
 .market-base :deep(.market-filter-card > .overflow-y-auto::-webkit-scrollbar-track:vertical),
 .market-base :deep(.market-filter-card .tab::-webkit-scrollbar-track:vertical),
 .market-base :deep(.mod-detail::-webkit-scrollbar-track:vertical) {
-  margin-block: 12px;
+  margin-top: 12px;
+  margin-bottom: 12px;
 }
 
 .market-base :deep(.market-filter-card .tab > .v-card),
@@ -426,6 +509,15 @@ onUnmounted(() => {
 .market-filter-cache {
   overflow-x: hidden;
   overflow-y: auto;
+  /* Respect the .market-right padding (8px right / 12px bottom) the way the
+     left pane's scroller is inset, so the scrollbar keeps the same gutter as
+     the list pane instead of sitting flush against the card border. */
+  inset: 0 8px 12px 0;
+  /* Same content-to-scrollbar gutter as the left pane's scroller (pr-2), and
+     a left gutter matching the right-side stack (cache pr + .market-right pr)
+     so the filter card's margins to the pane edges balance out. */
+  padding-right: 8px;
+  padding-left: 16px;
 }
 
 .market-base :deep(.v-sheet.v-alert) {

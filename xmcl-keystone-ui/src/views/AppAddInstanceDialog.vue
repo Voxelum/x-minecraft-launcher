@@ -31,7 +31,7 @@
           </div>
         </div>
 
-        <div class="flex items-center gap-3">
+        <div class="add-instance-header-actions flex items-center gap-3">
           <v-btn-toggle
             v-if="steps[step - 1] === 'config' && hasMinecraftLicense && bedrockSupported"
             data-testid="add-instance-edition"
@@ -934,3 +934,13 @@ const { notify } = useNotifier()
 
 const { show: onMigrateFromOther } = useDialog('migrate-wizard')
 </script>
+<style scoped>
+/* Vuetify gives `.v-btn-group` (v-btn-toggle) its own fixed height per
+   density (48/40/36px) that ignores the buttons inside it, so the toggles
+   never line up with neighbouring `size="small"` buttons (28px). Pin both
+   the group wrapper and every button in this row to one height. */
+.add-instance-header-actions :deep(.v-btn),
+.add-instance-header-actions :deep(.v-btn-group) {
+  height: 28px;
+}
+</style>

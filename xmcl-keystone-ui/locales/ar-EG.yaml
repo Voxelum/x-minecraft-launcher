@@ -1041,6 +1041,8 @@ minecraftVersion:
   showAlpha: عرض التجريبية (Snapshot)
   snapshot: نسخة تجريبية (Snapshot)
 mod:
+  disableMultiSelect: تعطيل التحديد المتعدد
+  enableMultiSelect: تمكين التحديد المتعدد
   lockVersion: "تثبيت الإصدار"
   unlockVersion: "إلغاء تثبيت الإصدار"
   versionLockedTooltip: "الإصدار مثبّت وسيتم تخطيه أثناء التحديث الجماعي"
@@ -1048,6 +1050,7 @@ mod:
   collapseAllGroups: طي كل المجموعات
   acceptVersion: قبول {version}
   applyGroupRules: تطبيق قواعد التجميع المحفوظة
+  comfortableView: عرض مريح
   compatible: مود متوافق.
   createGroup: إنشاء مجموعة
   currentVersion: الحالي {current}
@@ -1415,6 +1418,7 @@ modrinth:
   followers: المتابعون
   gallery: المعرض
   gameVersions:
+    any: أي إصدار
     name: إصدارات اللعبة
     snapshots: النسخ التجريبية
     releases: الإصدارات المستقرة

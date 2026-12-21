@@ -255,6 +255,9 @@ export function isModFile(file: ProjectFile): file is ModFile {
 export interface ModDependent {
   id: string
   icon?: string
+  modrinthProjectId?: string
+  curseforgeProjectId?: number
+  path: string
   title: string
   description: string
   type: 'optional' | 'required'
@@ -294,6 +297,9 @@ export function getModDependents(
     return [{
       id: candidate.modrinth?.projectId || candidate.curseforge?.projectId.toString() || candidate.name,
       icon: candidate.icon,
+      modrinthProjectId: candidate.modrinth?.projectId,
+      curseforgeProjectId: candidate.curseforge?.projectId,
+      path: candidate.path,
       title: candidate.name,
       description: candidate.version,
       type: matched.every(dependency => dependency.optional) ? 'optional' : 'required',

@@ -1041,6 +1041,8 @@ minecraftVersion:
   showAlpha: स्नैपशॉट दिखाएं
   snapshot: स्नैपशॉट
 mod:
+  disableMultiSelect: मल्टी-सिलेक्ट अक्षम करें
+  enableMultiSelect: मल्टी-सिलेक्ट सक्षम करें
   lockVersion: "संस्करण लॉक करें"
   unlockVersion: "संस्करण अनलॉक करें"
   versionLockedTooltip: "संस्करण लॉक है और बल्क अपडेट के दौरान छोड़ा जाएगा"
@@ -1048,6 +1050,7 @@ mod:
   collapseAllGroups: सभी समूहों को संकुचित करें
   acceptVersion: '{version} स्वीकार करें'
   applyGroupRules: सहेजे गए समूहीकरण नियम लागू करें
+  comfortableView: आरामदायक दृश्य
   compatible: संगत मॉड।
   createGroup: समूह बनाएं
   currentVersion: वर्तमान {current}
@@ -1415,6 +1418,7 @@ modrinth:
   followers: अनुयायी
   gallery: गैलरी
   gameVersions:
+    any: कोई भी संस्करण
     name: गेम संस्करण
     snapshots: स्नैपशॉट
     releases: जारी संस्करण

@@ -13,7 +13,10 @@
     class="shared-tooltip z-1000"
     :location="location"
   >
-    {{ cached.text }}
+    <!-- Minecraft format codes (§c, ...) only render as colors through the
+         text component; plain interpolation would show the raw codes. -->
+    <TextComponent v-if="cached.text.includes('§')" :source="cached.text" />
+    <template v-else>{{ cached.text }}</template>
     <div
       v-if="cached.items"
       class="flex gap-1 items-center"
@@ -45,6 +48,7 @@
 
 <script lang="ts" setup>
 import { useSharedTooltipData } from '@/composables/sharedTooltip'
+import TextComponent from './TextComponent'
 import { Anchor } from 'vuetify'
 
 const { isShown, stack } = useSharedTooltipData()

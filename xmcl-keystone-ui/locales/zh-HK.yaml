@@ -1077,6 +1077,8 @@ minecraftVersion:
   showAlpha: 顯示快照版
   snapshot: 快照版
 mod:
+  disableMultiSelect: 停用多選
+  enableMultiSelect: 啟用多選
   lockVersion: "鎖定版本"
   unlockVersion: "取消鎖定版本"
   versionLockedTooltip: "版本已鎖定，批量更新時將會跳過"
@@ -1090,6 +1092,7 @@ mod:
   ungroupAll: 解散所有資料夾
   organization: 資料夾整理
   collapseAll: 折疊所有資料夾
+  comfortableView: 舒適檢視
   expandAll: 展開所有資料夾
   folderSetting: 資料夾設定
   folderColor: 資料夾顏色
@@ -1468,6 +1471,7 @@ modrinth:
   followers: 追蹤者
   gallery: 圖片展示
   gameVersions:
+    any: 任意版本
     name: 遊戲版本
     snapshots: 快照版
     releases: 正式版

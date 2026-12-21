@@ -896,6 +896,8 @@ minecraftVersion:
   showAlpha: 스냅샷 표시
   snapshot: 스냅샷
 mod:
+  disableMultiSelect: 다중 선택 해제
+  enableMultiSelect: 다중 선택 사용
   lockVersion: "버전 고정"
   unlockVersion: "버전 고정 해제"
   versionLockedTooltip: "버전이 고정되어 일괄 업데이트 시 건너뜁니다"
@@ -903,6 +905,7 @@ mod:
   collapseAllGroups: 모든 그룹 접기
   acceptVersion: '{version} 적용'
   applyGroupRules: 저장된 그룹 규칙 적용
+  comfortableView: 편한 보기
   compatible: 호환되는 모드입니다.
   createGroup: 그룹 생성
   currentVersion: 현재 {current}
@@ -1270,6 +1273,7 @@ modrinth:
   followers: 팔로워
   gallery: 갤러리
   gameVersions:
+    any: 모든 버전
     name: 게임 버전
     snapshots: 스냅샷
     releases: 정식 버전

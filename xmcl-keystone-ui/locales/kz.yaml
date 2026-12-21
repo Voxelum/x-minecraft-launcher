@@ -905,6 +905,8 @@ minecraftVersion:
   showAlpha: Snapshot-ты көрсету
   snapshot: Snapshot
 mod:
+  disableMultiSelect: Көп таңдауды өшіру
+  enableMultiSelect: Көп таңдауды қосу
   lockVersion: "Нұсқаны бекіту"
   unlockVersion: "Бекітуді алып тастау"
   versionLockedTooltip: "Нұсқа бекітілген және жаппай жаңарту кезінде өткізіп жіберіледі"
@@ -912,6 +914,7 @@ mod:
   collapseAllGroups: Барлық топтарды жию
   acceptVersion: '{version} нұсқасын қабылдау'
   applyGroupRules: Сақталған топтастыру ережелерін қолдану
+  comfortableView: Ыңғайлы көрініс
   compatible: Үйлесімді мод.
   createGroup: Топ жасау
   currentVersion: Ағымдағы {current}
@@ -1280,6 +1283,7 @@ modrinth:
   followers: Жазылушылар
   gallery: Галерея
   gameVersions:
+    any: Кез келген нұсқа
     name: Ойын нұсқалары
     snapshots: Snapshot нұсқалары
     releases: Тұрақты нұсқалар

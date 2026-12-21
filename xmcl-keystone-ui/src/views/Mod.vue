@@ -110,11 +110,13 @@
             </v-btn>
             <v-btn
               v-if="isLocalView"
+              v-shared-tooltip="() => selectionMode ? t('mod.disableMultiSelect') : t('mod.enableMultiSelect')"
               :class="{ 'v-btn--active': selectionMode }"
               icon
               variant="text"
               density="comfortable"
               data-testid="market-multi-select-toggle"
+              :aria-label="selectionMode ? t('mod.disableMultiSelect') : t('mod.enableMultiSelect')"
               @click="onUpdateSelectionMode(!selectionMode)"
             >
               <v-icon> checklist </v-icon>

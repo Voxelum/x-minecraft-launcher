@@ -61,6 +61,10 @@ function useLocalModsSearch(path: Ref<string>, runtime: Ref<InstanceData['runtim
       const obj = indices[name] || (modrinthId && indices[modrinthId]) || (curseforgeId && indices[curseforgeId])
       if (obj) {
         obj.files?.push(m)
+        // The entry icon comes from the file that created it; adopt an icon
+        // from later files when that one does not ship any, so the list row
+        // still shows the mod's own icon.
+        if (!obj.icon && m.icon) obj.icon = m.icon
         if (instanceFile) {
           if (!obj.installed.some(i => i.path === m.path)) {
             obj.installed?.push(m)

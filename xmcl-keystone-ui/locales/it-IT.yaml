@@ -929,6 +929,8 @@ minecraftVersion:
   showAlpha: Mostra snapshot
   snapshot: Snapshot
 mod:
+  disableMultiSelect: Disattiva selezione multipla
+  enableMultiSelect: Attiva selezione multipla
   lockVersion: "Blocca versione"
   unlockVersion: "Sblocca versione"
   versionLockedTooltip: "La versione è bloccata e verrà saltata negli aggiornamenti di massa"
@@ -936,6 +938,7 @@ mod:
   collapseAllGroups: Comprimi tutti i gruppi
   acceptVersion: Accetta {version}
   applyGroupRules: Applicare le regole di raggruppamento salvate
+  comfortableView: Vista confortevole
   compatible: Mod compatibile.
   createGroup: Crea gruppo
   currentVersion: Versione corrente {current}
@@ -1314,6 +1317,7 @@ modrinth:
   followers: Seguaci
   gallery: Galleria
   gameVersions:
+    any: Qualsiasi versione
     name: Versioni del gioco
     snapshots: Snapshot
     releases: Versioni stabili
