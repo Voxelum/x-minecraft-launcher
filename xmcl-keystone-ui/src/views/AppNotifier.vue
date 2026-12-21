@@ -5,32 +5,32 @@
     :timeout="timeout"
     :color="surfaceColor"
     rounded="lg"
-    :min-width="isBigPicture ? 380 : 320"
+    :min-width="isBigPicture ? 380 : 200"
     :max-width="isBigPicture ? 540 : 480"
     elevation="8"
     class="select-none app-notifier"
     :class="{ 'app-notifier--bp': isBigPicture, [`level-${data.level}`]: !!data.level }"
   >
-    <div class="flex items-center gap-3 py-1">
-      <div
-        v-if="data.level"
-        class="level-badge flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full"
-        :style="{ backgroundColor: `rgba(var(--v-theme-${colors[data.level]}), 0.18)` }"
-      >
-        <v-icon
-          :color="colors[data.level]"
-          size="small"
-        >
-          {{ icons[data.level] }}
-        </v-icon>
-      </div>
-
-      <div class="min-w-0 flex-1">
+    <div class="flex flex-col gap-1.5 py-1">
+      <div class="flex items-center gap-3">
         <div
-          v-if="data.title"
-          class="flex items-center gap-2 text-sm font-medium leading-snug"
+          v-if="data.level"
+          class="level-badge flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full"
+          :style="{ backgroundColor: `rgba(var(--v-theme-${colors[data.level]}), 0.18)` }"
         >
-          <span class="min-w-0 truncate">{{ data.title }}</span>
+          <v-icon
+            :color="colors[data.level]"
+            size="small"
+          >
+            {{ icons[data.level] }}
+          </v-icon>
+        </div>
+
+        <div
+          v-if="data.title || displayedCount > 1"
+          class="min-w-0 flex translate-y-[1.5px] items-center gap-2 text-sm font-medium leading-snug"
+        >
+          <span v-if="data.title" class="min-w-0 break-words">{{ data.title }}</span>
           <span
             v-if="displayedCount > 1"
             class="count-badge flex-shrink-0 rounded px-1.5 py-0.5 text-xs font-semibold opacity-80"
@@ -38,55 +38,63 @@
             × {{ displayedCount }}
           </span>
         </div>
-        <div
-          v-if="data.body"
-          class="text-caption mt-1 leading-relaxed opacity-80"
-        >
-          {{ data.body }}
-        </div>
 
-        <div
-          v-if="data.operations.length > 0"
-          class="mt-3 flex flex-wrap items-center gap-2"
-        >
-          <v-btn
-            v-for="op in data.operations"
-            :key="op.text"
-            :color="op.color || colors[data.level || 'info']"
-            :prepend-icon="op.icon"
-            size="small"
-            variant="tonal"
-            @click="op.handler(); close()"
+        <div class="ml-auto flex flex-shrink-0 items-center gap-1.5">
+          <div
+            v-if="isBigPicture && data.show"
+            class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 text-white/80 font-mono text-xs font-semibold select-none mr-1"
           >
-            {{ op.text }}
-          </v-btn>
+            <v-icon size="13" color="primary">schedule</v-icon>
+            <span>{{ remainingSeconds }}s</span>
+          </div>
+          <v-btn
+            v-if="data.more"
+            v-shared-tooltip="() => t('shared.next')"
+            icon="arrow_right"
+            variant="text"
+            size="small"
+            @click="more"
+          />
+          <v-btn
+            v-if="canCopy"
+            :icon="copied ? 'check' : 'content_copy'"
+            variant="text"
+            size="small"
+            @click="copyMessage"
+          />
+          <v-btn
+            icon="close"
+            variant="text"
+            size="small"
+            @click="close"
+          />
         </div>
+      </div>
+
+      <div
+        v-if="data.body"
+        class="notifier-body visible-scroll text-caption leading-relaxed opacity-80 overflow-y-auto pr-2 break-words"
+      >
+        {{ data.body }}
+      </div>
+
+      <div
+        v-if="data.operations.length > 0"
+        class="flex flex-wrap items-center gap-2"
+      >
+        <v-btn
+          v-for="op in data.operations"
+          :key="op.text"
+          :color="op.color || colors[data.level || 'info']"
+          :prepend-icon="op.icon"
+          size="small"
+          variant="tonal"
+          @click="op.handler(); close()"
+        >
+          {{ op.text }}
+        </v-btn>
       </div>
     </div>
-
-    <template #actions>
-      <div
-        v-if="isBigPicture && data.show"
-        class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 text-white/80 font-mono text-xs font-semibold select-none mr-1"
-      >
-        <v-icon size="13" color="primary">schedule</v-icon>
-        <span>{{ remainingSeconds }}s</span>
-      </div>
-      <v-btn
-        v-if="data.more"
-        v-shared-tooltip="() => t('shared.next')"
-        icon="arrow_right"
-        variant="text"
-        size="small"
-        @click="more"
-      />
-      <v-btn
-        icon="close"
-        variant="text"
-        size="small"
-        @click="close"
-      />
-    </template>
 
     <!-- 10s Countdown progress bar for Big Picture -->
     <div
@@ -154,18 +162,43 @@ const data = reactive({
     handler: () => void
   }[],
 })
+
 const queue = injection(kNotificationQueue)
+
+const copied = ref(false)
+// Copying is a diagnostics affordance (stack traces, paths); success and
+// info toasts are short statements where the button just adds noise.
+const canCopy = computed(() =>
+  !!(data.title || data.body) && data.level !== 'success' && data.level !== 'info',
+)
+let copyTimer: ReturnType<typeof setTimeout> | null = null
+async function copyMessage() {
+  const text = [data.title, data.body].filter(Boolean).join('\n')
+  if (!text) return
+  try {
+    await navigator.clipboard.writeText(text)
+  } catch {
+    return
+  }
+  copied.value = true
+  if (copyTimer) clearTimeout(copyTimer)
+  copyTimer = setTimeout(() => {
+    copied.value = false
+  }, 1500)
+}
 const queueLength = computed(() => queue.value.length)
+// Remove the currently-shown entry from the queue. Without this the watcher
+// below would immediately re-show the same notification.
+const dropCurrent = () => {
+  if (!currentRef.value) return
+  const idx = queue.value.indexOf(currentRef.value)
+  if (idx >= 0) queue.value.splice(idx, 1)
+  currentRef.value = null
+}
 const close = () => {
   clearCountdown()
   data.show = false
-  // Drop the currently-shown entry from the queue. Without this the watcher
-  // below would immediately re-show the same notification.
-  if (currentRef.value) {
-    const idx = queue.value.indexOf(currentRef.value)
-    if (idx >= 0) queue.value.splice(idx, 1)
-    currentRef.value = null
-  }
+  dropCurrent()
 }
 const more = () => {
   if (data.more) {
@@ -209,6 +242,10 @@ watch(queueLength, (newLength, oldLength) => {
 watch(() => data.show, (shown) => {
   if (!shown) {
     clearCountdown()
+    // The snackbar also hides on its own timeout without going through
+    // close(); in that case the entry is still queued and consume() would
+    // show the exact same toast again, forever. Drop it here as well.
+    dropCurrent()
     if (queue.value.length > 0) {
       setTimeout(consume, 200)
     }
@@ -242,7 +279,7 @@ const surfaceColor = computed(() => 'surface')
 <style scoped>
 .app-notifier :deep(.v-snackbar__wrapper) {
   border: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
-  /* Keep title + actions on one row; the inner content already truncates. */
+  /* Keep title + actions on one row; a long title wraps inside its own box. */
   flex-wrap: nowrap;
 }
 
@@ -253,9 +290,12 @@ const surfaceColor = computed(() => 'surface')
   min-width: 0;
 }
 
-.app-notifier :deep(.v-snackbar__actions) {
-  flex-shrink: 0;
-  flex-wrap: nowrap;
+/* Body height cap: viewport-proportional so the 800x400 minimum window
+   never clips the toast, with a design-px hard cap for very tall ones.
+   The visitor in vite.config.ts turns px literals into rem (the theme
+   font-size scales the whole UI), so the cap scales along with it. */
+.notifier-body {
+  max-height: min(60vh, 540px);
 }
 
 .count-badge {
