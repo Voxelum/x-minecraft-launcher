@@ -31,7 +31,7 @@
           variant="outlined"
           class="col-span-2"
           persistent-hint
-          :hint="t('modpack.authorHint')"
+          :hint="t('instance.authorHint')"
           :label="t('shared.author')"
         />
         <v-text-field
@@ -41,7 +41,7 @@
           class="col-span-4"
           variant="outlined"
           persistent-hint
-          :hint="t('modpack.descriptionHint')"
+          :hint="t('instance.descriptionHint')"
           :label="t('shared.description')"
         />
       </div>
