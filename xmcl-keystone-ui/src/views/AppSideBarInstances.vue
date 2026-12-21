@@ -1,5 +1,5 @@
 <template>
-  <div class="sidebar-instances">
+  <div ref="instanceListEl" class="sidebar-instances">
     <template v-if="isValidating && filteredGroups.length === 0">
       <v-skeleton-loader
         v-for="i in 5"
@@ -60,7 +60,48 @@ import AppSideBarInstanceItem from './AppSideBarInstanceItem.vue'
 import AppSideBarItem from './AppSideBarItem.vue'
 
 const { t } = useI18n()
-const { isValidating, selectedInstance } = injection(kInstances)
+const { isValidating, selectedInstance, instances } = injection(kInstances)
+const instanceListEl = ref<HTMLElement | null>(null)
+function scrollSelectedIntoView() {
+  if (!selectedInstance.value || !instanceListEl.value) return
+  const selector = selectedInstance.value.replace(/\\/g, '\\\\').replace(/"/g, '\\"')
+  const el = instanceListEl.value.querySelector<HTMLElement>(`[data-instance-path="${selector}"]`)
+  if (!el) return
+  let scroller: HTMLElement | null = el.parentElement
+  while (scroller && scroller !== document.body) {
+    const oy = getComputedStyle(scroller).overflowY
+    if ((oy === 'auto' || oy === 'scroll' || oy === 'hidden') && scroller.scrollHeight > scroller.clientHeight) break
+    scroller = scroller.parentElement
+  }
+  if (!scroller) return
+  const sr = scroller.getBoundingClientRect()
+  const er = el.getBoundingClientRect()
+  if (er.top < sr.top || er.bottom > sr.bottom) {
+    el.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+  }
+}
+watch([selectedInstance, instances], async () => {
+  await nextTick()
+  scrollSelectedIntoView()
+}, { immediate: true })
+// The selected item may not be rendered yet when the watch fires (async list
+// updates, collapsed groups), so re-check whenever the list mutates.
+let scrollRaf = 0
+const listObserver = new MutationObserver(() => {
+  cancelAnimationFrame(scrollRaf)
+  scrollRaf = requestAnimationFrame(() => scrollSelectedIntoView())
+})
+watch(instanceListEl, (el) => {
+  listObserver.disconnect()
+  if (el) {
+    listObserver.observe(el, { childList: true, subtree: true })
+    scrollSelectedIntoView()
+  }
+}, { immediate: true })
+onBeforeUnmount(() => {
+  listObserver.disconnect()
+  cancelAnimationFrame(scrollRaf)
+})
 const { show: showAddInstance } = useDialog(AddInstanceDialogKey)
 const { groups, move, group, edit } = useInstanceGroup()
 const {

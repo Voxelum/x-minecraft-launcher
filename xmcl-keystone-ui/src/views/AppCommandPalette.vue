@@ -725,9 +725,8 @@ async function launchInstance(inst: Instance) {
 
 async function selectInstance(inst: Instance) {
   hide()
-  if (router.currentRoute.value.path !== '/') {
-    await router.push('/')
-  }
+  // Keep the current page/tab across instance switches, matching the sidebar
+  // behaviour; HomeLayout redirects only on client <-> server type mismatch.
   instanceCtx.select(inst.path)
 }
 

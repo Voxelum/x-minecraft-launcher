@@ -2,6 +2,7 @@
   <div
     class="relative sidebar-instance-wrapper"
     :class="{ 'sidebar-instance-wrapper--dragging': dragging }"
+    :data-instance-path="path"
   >
     <AppSideBarGroupItemIndicator :state="overState" />
 
@@ -124,8 +125,6 @@ const runtimes = computed(() => {
   return iconAndVersion
 })
 
-const router = useRouter()
-
 const { select } = injection(kInstance)
 
 const { status } = useInstanceServerStatus(instance)
@@ -138,6 +137,7 @@ const favicon = computed(() => {
 const getItems = useInstanceContextMenuItems(instance)
 
 const route = useRoute()
+const router = useRouter()
 const isActive = computed(() => {
   if (props.path !== selectedInstance.value) return false
   // Active when the current route is hosted by the instance HomeLayout
@@ -146,10 +146,13 @@ const isActive = computed(() => {
 })
 
 const navigate = () => {
-  if (router.currentRoute.value.path !== '/') {
-    router.push('/').then(() => {
-      select(props.path)
-    })
+  // Switching instances keeps the current page/tab when it belongs to the
+  // instance (e.g. comparing mods across instances); HomeLayout is the single
+  // redirect authority for client <-> server mismatches. Global pages (e.g.
+  // /setting) have no instance page to keep, so return to the instance home
+  // before switching.
+  if (route.matched[0]?.path !== '/') {
+    void router.push('/').then(() => select(props.path))
   } else {
     select(props.path)
   }

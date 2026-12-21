@@ -44,8 +44,6 @@ const runtimes = computed(() => {
   return iconAndVersion
 })
 
-const router = useRouter()
-
 const { select } = injection(kInstance)
 
 const { status } = useInstanceServerStatus(instance)
@@ -58,13 +56,16 @@ const favicon = computed(() => {
 const getContextMenu = useInstanceContextMenuItems(instance)
 
 const route = useRoute()
+const router = useRouter()
 const isActive = computed(() => props.path === selectedInstance.value && route.path === '/')
 
 const navigate = () => {
-  if (router.currentRoute.value.path !== '/') {
-    router.push('/').then(() => {
-      select(props.path)
-    })
+  // Switching instances keeps the current page/tab when it belongs to the
+  // instance; HomeLayout is the single redirect authority for client <->
+  // server mismatches. Global pages (e.g. /setting) have no instance page to
+  // keep, so return to the instance home before switching.
+  if (route.matched[0]?.path !== '/') {
+    void router.push('/').then(() => select(props.path))
   } else {
     select(props.path)
   }
@@ -87,7 +88,7 @@ function onDragStart(event: DragEvent) {
 
 </script>
 <template>
-  <div class="notch-instance-wrapper" draggable="true" @dragstart="onDragStart">
+  <div class="notch-instance-wrapper" :data-instance-path="path" draggable="true" @dragstart="onDragStart">
     <AppSideBarNotchItem
       :image="favicon"
       :tooltip="() => ({ text: name, items: runtimes, direction: props.direction })"
