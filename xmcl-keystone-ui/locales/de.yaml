@@ -2,7 +2,7 @@ AppAddInstanceDialog:
   choiceTitle: |-
     Es werden mehrere Startprofile erkannt.
     Wählen Sie eine zum Importieren aus.
-  createTitle: Eine Instanz erstellen
+  createTitle: Instanz erstellen
   serverTitle: Geben Sie Ihre Serveradresse ein
 AppShareInstanceDialog:
   editScopeDescription: Wähle die Dateien aus, die andere Spieler abrufen können, nachdem sie dieses laufende Spiel im LAN gefunden haben.
@@ -555,12 +555,12 @@ instance:
   changeIcon: Icon ändern
   contents: Inhalt
   current: Aktuelle Instanz
-  delete: Deinstallieren Sie das Spiel
+  delete: Instanz löschen
   deleteFailed: Instanz konnte nicht gelöscht werden
   deleteFailedPermission: Ein anderes Programm hat die Datei belegt
   deleteFile: Instanzdateien löschen
   deleteHint: Die Instanzdaten werden dauerhaft von der Festplatte entfernt. Wie ist dies zu tun?
-  duplicate: Duplizieren einer Instanz
+  duplicate: Instanz duplizieren
   duplicatedName: Wiederholter Name
   fileApi: Dateiserver-Synchronisierungs-API-URL
   fileApiHint: URL zum Synchronisieren von Instanzdateien von einem entfernten Server Konfiguration.
@@ -699,7 +699,7 @@ instanceUpdate:
   update: Aktualisierung beginnen
   noFiles: Keine Dateiänderungen
 instances:
-  add: Ein Spiel erstellen
+  add: Instanz erstellen
   addCurseForgeDescription: |-
     Aus dem CurseForge-Datenordner importieren.
     Sie müssen den Stammdatenordner von CurseForge auswählen
@@ -3269,12 +3269,12 @@ bigPicture:
   noScreenshotsAvailable: Keine Screenshots in dieser Instanz gefunden
   noThemeBgAvailable: Kein Theme-Hintergrund für diese Instanz konfiguriert
   resetDefaultBg: Auf Standard zurücksetzen
-  newInstanceTitle: Spielinstanz erstellen
+  newInstanceTitle: Instanz erstellen
   newInstanceDesc: Wähle einen Modloader und eine Version für dein neues Spiel
   editionToggle: Spieledition
   loaderTitle: Mod-Loader
   mcVersion: Minecraft-Version
-  createGame: Spiel erstellen
+  createGame: Erstellen
   creatingGame: Wird erstellt…
   accountSwitcherTitle: Konten
   accountSwitcherHint: Aktives Konto auswählen oder ein neues hinzufügen

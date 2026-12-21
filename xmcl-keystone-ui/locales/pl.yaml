@@ -1,6 +1,6 @@
 AppAddInstanceDialog:
   choiceTitle: Wykryto wiele profili uruchamiania. Wybierz jeden do zaimportowania.
-  createTitle: Stwórz grę
+  createTitle: Utwórz instancję
   serverTitle: Wprowadź adres serwera
 AppShareInstanceDialog:
   alterDownloadDescription: Jeśli nie chcesz zepsuć bieżącej instancji. Możesz także utworzyć nową instancję na podstawie konfiguracji innego użytkownika. Kliknij przycisk poniżej, aby utworzyć instancję.
@@ -539,12 +539,12 @@ instance:
   changeIcon: Zmień ikonę
   contents: Treść
   current: Bieżące instancje
-  delete: Usuń
+  delete: Usuń instancję
   deleteFailed: Nie udało się usunąć instancji
   deleteFailedPermission: Plik zajmował inny program
   deleteFile: Usuń pliki instancji
   deleteHint: Dane instancji zostaną usunięte z dysku na zawsze. Na pewno chcesz to zrobić?
-  duplicate: Duplikuj
+  duplicate: Duplikuj instancję
   duplicatedName: Zduplikowana nazwa
   fileApi: Adres URL interfejsu API serwera synchronizacji plików
   fileApiHint: Adres URL do synchronizacji plików instancji ze zdalnego serwera konfiguracji.
@@ -681,7 +681,7 @@ instanceUpdate:
   update: Rozpoczęcie aktualizacji
   noFiles: Brak zmian w plikach
 instances:
-  add: Utwórz grę
+  add: Utwórz instancję
   addCurseForgeDescription: |-
     Importuj z folderu danych curveforge.
     Musisz wybrać główny folder danych Curveforge
@@ -3264,12 +3264,12 @@ bigPicture:
   noScreenshotsAvailable: Brak zrzutów ekranu w tej instancji
   noThemeBgAvailable: Nie skonfigurowano tła motywu dla tej instancji
   resetDefaultBg: Przywróć domyślne
-  newInstanceTitle: Utwórz instancję gry
+  newInstanceTitle: Utwórz instancję
   newInstanceDesc: Wybierz modloader i wersję dla swojej nowej gry
   editionToggle: Edycja gry
   loaderTitle: Modloader
   mcVersion: Wersja Minecraft
-  createGame: Utwórz grę
+  createGame: Utwórz
   creatingGame: Tworzenie…
   accountSwitcherTitle: Konta
   accountSwitcherHint: Wybierz aktywne konto lub dodaj nowe

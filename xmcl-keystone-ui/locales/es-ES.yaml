@@ -1,6 +1,6 @@
 AppAddInstanceDialog:
   choiceTitle: Se detectaron múltiples perfiles de lanzamiento. Selecciona uno para importar.
-  createTitle: Crear una instancia
+  createTitle: Crear instancia
   serverTitle: Introduce la dirección de tu servidor
 AppShareInstanceDialog:
   editScopeDescription: Selecciona los archivos que otros jugadores podrán obtener después de detectar esta partida en ejecución en la LAN.
@@ -651,13 +651,13 @@ instance:
   changeIcon: Cambiar el icono
   contents: Contenido
   current: Instancia Actual
-  delete: Eliminar juego
+  delete: Eliminar instancia
   deleteFailed: No se pudo eliminar la instancia
   deleteFailedPermission: Otro programa ocupó el archivo.
   deleteFile: Eliminar archivos de la instancia
   deleteHint: Los datos de la instancia se eliminarán permanentemente del disco. ¿Estás seguro de hacer esto?
   deleteHintBedrock: Minecraft Bedrock Edition y todos sus datos se eliminarán por completo de tu ordenador. ¿Estás seguro?
-  duplicate: Duplicar Juego
+  duplicate: Duplicar instancia
   duplicatedName: Nombre Duplicado
   fileApi: URL del servidor de archivos para sincronización
   fileApiHint: La URL para sincronizar archivos de instancia desde un servidor de configuración remoto.
@@ -793,7 +793,7 @@ instanceUpdate:
   title: Actualizar Instancia
   update: Iniciar Actualización
 instances:
-  add: Crear juego
+  add: Crear instancia
   addDescription: Crear una nueva instancia desde cero
   addCurseForgeDescription: |-
     Importar desde la carpeta de datos de curseforge.
@@ -3237,12 +3237,12 @@ bigPicture:
   noScreenshotsAvailable: No se encontraron capturas en esta instancia
   noThemeBgAvailable: No hay ningún fondo de tema configurado para esta instancia
   resetDefaultBg: Restablecer predeterminado
-  newInstanceTitle: Crear instancia de juego
+  newInstanceTitle: Crear instancia
   newInstanceDesc: Elige un modloader y una versión para tu nuevo juego
   editionToggle: Edición del juego
   loaderTitle: Cargador de mods
   mcVersion: Versión de Minecraft
-  createGame: Crear juego
+  createGame: Crear
   creatingGame: Creando…
   accountSwitcherTitle: Cuentas
   accountSwitcherHint: Selecciona una cuenta activa o añade una nueva

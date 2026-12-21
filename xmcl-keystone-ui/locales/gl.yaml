@@ -1,6 +1,6 @@
 AppAddInstanceDialog:
   choiceTitle: Meerdere opstartprofielen gedetecteerd. Selecteer er een om te importeren.
-  createTitle: Game aanmaken
+  createTitle: Crear instancia
   serverTitle: Voer je serveradres in
 AppShareInstanceDialog:
   editScopeDescription: Selecciona os ficheiros que os pares poderán obter despois de descubrir este xogo en execución na LAN.
@@ -541,12 +541,12 @@ instance:
   changeIcon: Icoon wijzigen
   contents: Inhoud
   current: Huidige Instantie
-  delete: Game verwijderen
+  delete: Eliminar instancia
   deleteFailed: Verwijderen van instantie mislukt
   deleteFailedPermission: Ander programma gebruikt het bestand
   deleteFile: Instantiebestanden verwijderen
   deleteHint: De instantiegegevens worden voorgoed van de schijf verwijderd. Weet je het zeker?
-  duplicate: Game dupliceren
+  duplicate: Duplicar instancia
   duplicatedName: Gedupliceerde naam
   fileApi: De synchronisatie bestandsserver API url
   fileApiHint: De url om instantiebestanden te synchroniseren vanaf een externe configuratieserver.
@@ -676,7 +676,7 @@ instanceUpdate:
   update: Start Update
   noFiles: Non hai cambios de ficheiros
 instances:
-  add: Game aanmaken
+  add: Crear instancia
   addCurseForgeDescription: Importeren uit curseforge datamap. Je moet de curseforge root datamap selecteren.
   addDescription: Maak een nieuwe instantie vanaf nul
   addMMCDescription: Importeer bestaande MultiMC instantie. Je moet de datamap van MultiMC selecteren.
@@ -3139,12 +3139,12 @@ bigPicture:
   noScreenshotsAvailable: Non se atoparon capturas nesta instancia
   noThemeBgAvailable: Non hai ningún fondo de tema configurado para esta instancia
   resetDefaultBg: Restablecer predeterminado
-  newInstanceTitle: Crear instancia de xogo
+  newInstanceTitle: Crear instancia
   newInstanceDesc: Escolle un modloader e unha versión para o teu novo xogo
   editionToggle: Edición do xogo
   loaderTitle: Cargador de mods
   mcVersion: Versión de Minecraft
-  createGame: Crear xogo
+  createGame: Crear
   creatingGame: Creando…
   accountSwitcherTitle: Contas
   accountSwitcherHint: Selecciona unha conta activa ou engade unha nova

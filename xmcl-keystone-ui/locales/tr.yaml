@@ -1,6 +1,6 @@
 AppAddInstanceDialog:
   choiceTitle: Birden fazla başlatma profili algılandı. Lütfen içe aktarmak için birini seçin.
-  createTitle: Oyun Oluştur
+  createTitle: Örnek Oluştur
   serverTitle: Sunucu adresini girin
 AppShareInstanceDialog:
   editScopeDescription: Eşlerin LAN'da çalışan bu oyunu keşfettikten sonra alabileceği dosyaları seçin.
@@ -541,12 +541,12 @@ instance:
   changeIcon: Simgeyi Değiştir
   contents: İçerik
   current: Mevcut Instance
-  delete: Oyunu Sil
+  delete: Instansı Sil
   deleteFailed: Instance silinemedi
   deleteFailedPermission: Dosya başka bir program tarafından kullanılıyor
   deleteFile: Örnek dosyalarını sil
   deleteHint: Instance verileri diskten sonsuza kadar silinecek. Emin misiniz?
-  duplicate: Oyunu Çoğalt
+  duplicate: Instansı Çoğalt
   duplicatedName: Çoğaltılmış İsim
   fileApi: Eşitleme dosya sunucusu API url'si
   fileApiHint: Instance dosyalarını uzak bir yapılandırma sunucusundan eşitlemek için url.
@@ -676,7 +676,7 @@ instanceUpdate:
   update: Güncellemeyi Başlat
   noFiles: Dosya değişikliği yok
 instances:
-  add: Oyun Oluştur
+  add: Örnek Oluştur
   addCurseForgeDescription: CurseForge veri klasöründen içe aktar. CurseForge'un kök veri klasörünü seçmeniz gerekir
   addDescription: Sıfırdan yeni bir instance oluştur
   addMMCDescription: Mevcut MultiMC instance'ını içe aktar. MultiMC'den veri klasörünü seçmeniz gerekir.
@@ -3180,12 +3180,12 @@ bigPicture:
   noScreenshotsAvailable: Bu örnekte ekran görüntüsü bulunamadı
   noThemeBgAvailable: Bu örnek için tema arka planı yapılandırılmamış
   resetDefaultBg: Varsayılana Sıfırla
-  newInstanceTitle: Oyun Örneği Oluştur
+  newInstanceTitle: Örnek Oluştur
   newInstanceDesc: Yeni oyununuz için bir mod yükleyici ve sürüm seçin
   editionToggle: Oyun Sürümü
   loaderTitle: Mod Yükleyici
   mcVersion: Minecraft Sürümü
-  createGame: Oyun Oluştur
+  createGame: Oluştur
   creatingGame: Oluşturuluyor…
   accountSwitcherTitle: Hesaplar
   accountSwitcherHint: Etkin bir hesap seçin veya yeni bir hesap ekleyin

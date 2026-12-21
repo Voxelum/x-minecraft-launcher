@@ -2510,12 +2510,12 @@ bigPicture:
   noScreenshotsAvailable: В этом экземпляре нет скриншотов
   noThemeBgAvailable: Для этого экземпляра не задан фон темы
   resetDefaultBg: Сбросить по умолчанию
-  newInstanceTitle: Создать экземпляр игры
+  newInstanceTitle: Создать экземпляр
   newInstanceDesc: Выберите загрузчик модов и версию для нового экземпляра
   editionToggle: Издание игры
   loaderTitle: Загрузчик модов
   mcVersion: Версия Minecraft
-  createGame: Создать игру
+  createGame: Создать
   creatingGame: Создание…
   accountSwitcherTitle: Аккаунты
   accountSwitcherHint: Выберите активный аккаунт или добавьте новый

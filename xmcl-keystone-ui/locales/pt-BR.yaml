@@ -1,6 +1,6 @@
 AppAddInstanceDialog:
   choiceTitle: Vários perfis de inicialização detectados. Por favor, selecione um para importar.
-  createTitle: Criar jogos
+  createTitle: Criar instância
   serverTitle: Insira o endereço do seu servidor
 AppShareInstanceDialog:
   editScopeDescription: Selecione os arquivos que os outros jogadores poderão baixar após descobrirem este jogo em execução na LAN.
@@ -543,12 +543,12 @@ instance:
   changeIcon: Alterar
   contents: Contente
   current: Instância atual
-  delete: Deletar jogo
+  delete: Excluir instância
   deleteFailed: Falha ao deletar instância
   deleteFailedPermission: Outro programa ocupou o arquivo
   deleteFile: Excluir arquivos da instância
   deleteHint: Os dados da instância serão deletados para sempre do disco. Você tem certeza?
-  duplicate: Duplicar versão
+  duplicate: Duplicar instância
   duplicatedName: Nome da versão duplicada
   fileApi: A URL da API do servidor de arquivos de sincronização
   fileApiHint: A URL para sincronizar arquivos de instância a partir de um servidor de configuração remoto.
@@ -681,7 +681,7 @@ instanceUpdate:
   update: Iniciar atualização
   noFiles: Nenhuma alteração de arquivo
 instances:
-  add: Criar jogo
+  add: Criar instância
   addCurseForgeDescription: Importar da pasta de dados do CurseForge. Você precisa selecionar a pasta raiz de dados do CurseForge.
   addDescription: Criar uma nova instância a partir do zero
   addMMCDescription: Importar instância existente do MultiMC. Você precisa selecionar os arquivos do MultiMC.
@@ -3163,12 +3163,12 @@ bigPicture:
   noScreenshotsAvailable: Nenhuma captura de tela encontrada nesta instância
   noThemeBgAvailable: Nenhum plano de fundo de tema configurado para esta instância
   resetDefaultBg: Restaurar padrão
-  newInstanceTitle: Criar instância de jogo
+  newInstanceTitle: Criar instância
   newInstanceDesc: Escolha um modloader e uma versão para o seu novo jogo
   editionToggle: Edição do jogo
   loaderTitle: Carregador de mods
   mcVersion: Versão do Minecraft
-  createGame: Criar jogo
+  createGame: Criar
   creatingGame: Criando…
   accountSwitcherTitle: Contas
   accountSwitcherHint: Selecione uma conta ativa ou adicione uma nova

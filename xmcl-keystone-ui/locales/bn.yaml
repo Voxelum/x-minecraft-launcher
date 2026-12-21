@@ -1,6 +1,6 @@
 AppAddInstanceDialog:
   choiceTitle: একাধিক লঞ্চ প্রোফাইল পাওয়া গেছে। অনুগ্রহ করে আমদানি করার জন্য একটি বেছে নিন।
-  createTitle: গেম তৈরি করুন
+  createTitle: ইনস্ট্যান্স তৈরি করুন
   serverTitle: আপনার সার্ভার ঠিকানা লিখুন
 AppShareInstanceDialog:
   editScopeDescription: ল্যানে চলমান এই গেমটি শনাক্ত করার পর পিয়াররা যেসব ফাইল আনতে পারবে সেগুলো নির্বাচন করুন।
@@ -649,13 +649,13 @@ instance:
   changeIcon: আইকন পরিবর্তন করুন
   contents: বিষয়বস্তু
   current: বর্তমান ইনস্ট্যান্স
-  delete: গেমটি মুছে ফেলুন
+  delete: ইনস্ট্যান্স মুছে ফেলুন
   deleteFailed: ইনস্ট্যান্স মুছে ফেলতে ব্যর্থ
   deleteFailedPermission: অন্য একটি প্রোগ্রাম ফাইলটি ব্যবহার করছে
   deleteFile: ইনস্ট্যান্সের ফাইলগুলি মুছে ফেলুন
   deleteHint: ইনস্ট্যান্স ডেটা ডিস্ক থেকে চিরতরে মুছে ফেলা হবে। আপনি কি নিশ্চিত?
   deleteHintBedrock: Minecraft Bedrock Edition এবং এর সমস্ত ডেটা আপনার কম্পিউটার থেকে সম্পূর্ণরূপে মুছে ফেলা হবে। আপনি কি নিশ্চিত?
-  duplicate: গেমের অনুলিপি তৈরি করুন
+  duplicate: ইনস্ট্যান্সের অনুলিপি তৈরি করুন
   duplicatedName: অনুলিপিকৃত নাম
   envVarKey: কী
   envVarKeyPlaceholder: MY_VAR
@@ -784,7 +784,7 @@ instanceUpdate:
   title: ইন্সট্যান্স আপডেট করুন
   update: আপডেট শুরু করুন
 instances:
-  add: গেম তৈরি করুন
+  add: ইনস্ট্যান্স তৈরি করুন
   addCurseForgeDescription: curseforge ডেটা ফোল্ডার থেকে ইম্পোর্ট করুন। আপনাকে curseforge-এর রুট ডেটা ফোল্ডারটি নির্বাচন করতে হবে
   addDescription: নতুন করে একটি নতুন ইন্সট্যান্স তৈরি করুন
   addMMCDescription: বিদ্যমান MultiMC ইন্সট্যান্স ইম্পোর্ট করুন। আপনাকে MultiMC থেকে ডেটা ফোল্ডারটি নির্বাচন করতে হবে।
@@ -3180,12 +3180,12 @@ bigPicture:
   noScreenshotsAvailable: এই ইনস্ট্যান্সে কোনো স্ক্রিনশট পাওয়া যায়নি
   noThemeBgAvailable: এই ইনস্ট্যান্সের জন্য কোনো থিম ব্যাকগ্রাউন্ড কনফিগার করা নেই
   resetDefaultBg: ডিফল্টে রিসেট করুন
-  newInstanceTitle: গেম ইনস্ট্যান্স তৈরি করুন
+  newInstanceTitle: ইনস্ট্যান্স তৈরি করুন
   newInstanceDesc: আপনার নতুন গেমের জন্য একটি মডলোডার এবং সংস্করণ বেছে নিন
   editionToggle: গেম এডিশন
   loaderTitle: মড লোডার
   mcVersion: Minecraft সংস্করণ
-  createGame: গেম তৈরি করুন
+  createGame: তৈরি করুন
   creatingGame: তৈরি হচ্ছে…
   accountSwitcherTitle: অ্যাকাউন্টসমূহ
   accountSwitcherHint: একটি সক্রিয় অ্যাকাউন্ট বেছে নিন বা নতুন একটি যোগ করুন

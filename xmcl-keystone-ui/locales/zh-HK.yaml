@@ -2,7 +2,7 @@ AppAddInstanceDialog:
   choiceTitle: |-
     我哋發現多個啟動設定檔案。
     請選擇其中嘅一項進行匯入。
-  createTitle: 建立遊戲
+  createTitle: 建立實例
   serverTitle: 輸入你嘅伺服器位址
 AppShareInstanceDialog:
   editScopeDescription: 選擇聯機夥伴發現這個正在運行的區域網絡遊戲後可以按需拉取的檔案。
@@ -660,13 +660,13 @@ instance:
   changeIcon: 更改圖示
   contents: 內容
   current: 目前實例
-  delete: 刪除遊戲
+  delete: 刪除執行個體
   deleteFailed: 刪除實例失敗
   deleteFailedPermission: 其他程式佔用咗該檔案
   deleteFile: 刪除實例檔案
   deleteHint: 遊戲資料將完全被移除。你確定要繼續此操作嗎？
   deleteHintBedrock: Minecraft 基岩版同佢所有數據將會從你嘅電腦完全刪除。你確定嗎？
-  duplicate: 建立備份
+  duplicate: 複製執行個體
   duplicatedName: 名稱重複！
   envVarKey: 變數名
   envVarKeyPlaceholder: 我的變量
@@ -808,7 +808,7 @@ instanceUpdate:
   title: 更新實例
   update: 開始更新實例
 instances:
-  add: 建立遊戲
+  add: 建立實例
   addCurseForgeDescription: |-
     從 CurseForge 儲存資料夾匯入。
     你需要選擇 CurseForge 嘅根儲存資料夾
@@ -3263,12 +3263,12 @@ bigPicture:
   noScreenshotsAvailable: 此實例入面找不到截圖
   noThemeBgAvailable: 此實例未設定主題背景
   resetDefaultBg: 重設為預設
-  newInstanceTitle: 建立遊戲實例
+  newInstanceTitle: 建立實例
   newInstanceDesc: 為新遊戲選擇模組載入器同版本
   editionToggle: 遊戲版本
   loaderTitle: 模組載入器
   mcVersion: Minecraft 版本
-  createGame: 建立遊戲
+  createGame: 建立
   creatingGame: 正在建立…
   accountSwitcherTitle: 帳戶
   accountSwitcherHint: 選擇使用中嘅帳戶或新增帳戶

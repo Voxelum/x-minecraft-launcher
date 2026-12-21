@@ -1,6 +1,6 @@
 AppAddInstanceDialog:
   choiceTitle: تم اكتشاف ملفات تعريف تشغيل متعددة. يرجى اختيار واحد لاستيراده.
-  createTitle: إنشاء لعبة
+  createTitle: إنشاء نسخة
   serverTitle: أدخل عنوان السيرفر بتاعك
 AppShareInstanceDialog:
   editScopeDescription: حدد الملفات التي يمكن للأقران سحبها بعد اكتشاف هذه اللعبة قيد التشغيل على الشبكة المحلية.
@@ -649,13 +649,13 @@ instance:
   changeIcon: تغيير الأيقونة
   contents: المحتوى
   current: النسخة الحالية
-  delete: حذف اللعبة
+  delete: حذف النسخة
   deleteFailed: فشل حذف النسخة
   deleteFailedPermission: ملف مستخدم بواسطة برنامج تاني حالياً
   deleteFile: مسح ملفات النسخة
   deleteHint: بيانات النسخة دي هتتمسح من القرص الصلب نهائياً. هل أنت متأكد؟
   deleteHintBedrock: إصدار Minecraft Bedrock وكل بياناته هيتحذف تماماً من جهازك. هل أنت متأكد؟
-  duplicate: نسخ اللعبة
+  duplicate: تكرار النسخة
   duplicatedName: الاسم مكرر
   envVarKey: المفتاح
   envVarKeyPlaceholder: MY_VAR
@@ -784,7 +784,7 @@ instanceUpdate:
   title: تحديث النسخة
   update: بدء التحديث
 instances:
-  add: إنشاء لعبة
+  add: إنشاء نسخة
   addCurseForgeDescription: استيراد من مجلد بيانات CurseForge. لازم تختار مجلد البيانات الرئيسي لـ CurseForge
   addDescription: إنشاء نسخة جديدة من الصفر
   addMMCDescription: استيراد نسخة MultiMC موجودة. لازم تختار مجلد البيانات الخاص بـ MultiMC.
@@ -3178,12 +3178,12 @@ bigPicture:
   noScreenshotsAvailable: مفيش لقطات شاشة في النسخة دي
   noThemeBgAvailable: مفيش خلفية سمة متظبطة للنسخة دي
   resetDefaultBg: إرجاع للافتراضي
-  newInstanceTitle: إنشاء نسخة لعبة
+  newInstanceTitle: إنشاء نسخة
   newInstanceDesc: اختار المودلودر والإصدار للعبتك الجديدة
   editionToggle: إصدار اللعبة
   loaderTitle: محمّل المودات
   mcVersion: إصدار ماينكرافت
-  createGame: إنشاء اللعبة
+  createGame: إنشاء
   creatingGame: جاري الإنشاء…
   accountSwitcherTitle: الحسابات
   accountSwitcherHint: اختار حساب نشط أو ضيف حساب جديد

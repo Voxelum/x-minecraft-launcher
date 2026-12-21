@@ -1,6 +1,6 @@
 AppAddInstanceDialog:
   choiceTitle: अनेकाः क्रीडाप्रवृत्तयः दृष्टाः। कृपया आयातनाय एकं चिनोतु।
-  createTitle: क्रीडां सृजतु
+  createTitle: दृष्टान्तं सृजतु
   serverTitle: स्वकीय-सेवाप्रदाता-सङ्केतम् लिखतु
 AppShareInstanceDialog:
   editScopeDescription: LAN-जाले प्रचलितमिदं क्रीडनं ज्ञात्वा समकक्षाः याः सञ्चिकाः प्राप्तुं शक्नुवन्ति ताः चिनुत।
@@ -649,13 +649,13 @@ instance:
   changeIcon: चिह्नं परिवर्तयतु
   contents: सामग्री
   current: वर्तमानक्षणः
-  delete: क्रीडाम् लोपयतु
+  delete: इंस्टेन्सं लोपयतु
   deleteFailed: क्षणं लोपयितुं विफला जाती
   deleteFailedPermission: अन्येन कार्यक्रमेण सञ्चिका व्यापृता
   deleteFile: क्षणसञ्चिकाः लोपयतु
   deleteHint: क्षणदत्तं डिस्क तः सदा कृते निष्कास्यते। किं भवान् निश्चितः?
   deleteHintBedrock: Minecraft Bedrock Edition तस्य सर्वाणि दत्तांशानि च भवतः संगणकात् पूर्णतया अपमroleष्यन्ते। किं भवान् दृढनिश्चयी?
-  duplicate: क्रीडायाः प्रतिकृतिं करोतु
+  duplicate: इंस्टेन्सस्य प्रतिकृतिं करोतु
   duplicatedName: पुनरावृत्तं नाम
   envVarKey: कुञ्जी
   envVarKeyPlaceholder: MY_VAR
@@ -784,7 +784,7 @@ instanceUpdate:
   title: क्षणं नवीकरोतु
   update: नवीकरणम् आरभताम्
 instances:
-  add: क्रीडां सृजतु
+  add: दृष्टान्तं सृजतु
   addCurseForgeDescription: CurseForge दत्तकोशात् आयातयतु। भवतः CurseForge इत्यस्य मूलदत्तकोशः चितव्यः
   addDescription: शून्यात् नूतनं क्षणम् सृजतु
   addMMCDescription: विद्यमानं MultiMC क्षणम् आयातयतु।
@@ -3178,12 +3178,12 @@ bigPicture:
   noScreenshotsAvailable: अस्मिन् उदाहरणे कानिचित् पटलचित्राणि न लब्धानि
   noThemeBgAvailable: अस्मै उदाहरणाय कापि विषयपृष्ठभूमिः न विन्यस्ता
   resetDefaultBg: पूर्वनिर्धारिते पुनः स्थापय
-  newInstanceTitle: क्रीडोदाहरणं रचय
+  newInstanceTitle: दृष्टान्तं सृजतु
   newInstanceDesc: स्वनूतनक्रीडायै मोडभारकं संस्करणं च चिनु
   editionToggle: क्रीडासंस्करणम्
   loaderTitle: मोडभारकः
   mcVersion: Minecraft संस्करणम्
-  createGame: क्रीडां रचय
+  createGame: सृजतु
   creatingGame: रच्यते…
   accountSwitcherTitle: खातानि
   accountSwitcherHint: सक्रियं खातं चिनु अथवा नूतनं योजय

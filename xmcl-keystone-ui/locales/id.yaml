@@ -1,6 +1,6 @@
 AppAddInstanceDialog:
   choiceTitle: Beberapa profil peluncuran terdeteksi. Silakan pilih salah satu untuk diimpor.
-  createTitle: Buat Game
+  createTitle: Buat Instans
   serverTitle: Masukkan alamat server Anda
 AppShareInstanceDialog:
   editScopeDescription: Pilih berkas yang dapat diambil peer setelah menemukan game yang sedang berjalan ini di LAN.
@@ -649,13 +649,13 @@ instance:
   changeIcon: Ubah Ikon
   contents: Konten
   current: Instansi Saat Ini
-  delete: Hapus Game
+  delete: Hapus Instance
   deleteFailed: Gagal menghapus instansi
   deleteFailedPermission: Program lain sedang menggunakan berkas ini
   deleteFile: Hapus Berkas Instansi
   deleteHint: Data instansi akan dihapus dari disk selamanya. Apakah Anda yakin?
   deleteHintBedrock: Minecraft Bedrock Edition dan semua datanya akan sepenuhnya dihapus dari komputer Anda. Apakah Anda yakin?
-  duplicate: Duplikat Game
+  duplicate: Duplikat Instance
   duplicatedName: Nama Duplikat
   envVarKey: Kunci
   envVarKeyPlaceholder: MY_VAR
@@ -784,7 +784,7 @@ instanceUpdate:
   title: Perbarui Instansi
   update: Mulai Pembaruan
 instances:
-  add: Buat Game
+  add: Buat Instans
   addCurseForgeDescription: Impor dari folder data CurseForge. Anda perlu memilih folder data utama CurseForge
   addDescription: Buat instansi baru dari awal
   addMMCDescription: Impor instansi MultiMC yang ada. Anda perlu memilih folder data dari MultiMC.
@@ -3180,12 +3180,12 @@ bigPicture:
   noScreenshotsAvailable: Tidak ada tangkapan layar di instansi ini
   noThemeBgAvailable: Tidak ada latar tema yang dikonfigurasi untuk instansi ini
   resetDefaultBg: Kembalikan ke Bawaan
-  newInstanceTitle: Buat Instansi Game
+  newInstanceTitle: Buat Instans
   newInstanceDesc: Pilih modloader dan versi untuk game baru Anda
   editionToggle: Edisi Game
   loaderTitle: Mod Loader
   mcVersion: Versi Minecraft
-  createGame: Buat Game
+  createGame: Buat
   creatingGame: Membuat…
   accountSwitcherTitle: Akun
   accountSwitcherHint: Pilih akun aktif atau tambahkan akun baru

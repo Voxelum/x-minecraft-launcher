@@ -1,6 +1,6 @@
 AppAddInstanceDialog:
   choiceTitle: Rilevati più profili di lancio. Selezionane uno da importare.
-  createTitle: Crea gioco
+  createTitle: Crea istanza
   serverTitle: Inserisci l'indirizzo del server
 AppShareInstanceDialog:
   editScopeDescription: Seleziona i file che gli altri peer potranno scaricare dopo aver rilevato questo gioco in esecuzione sulla LAN.
@@ -546,12 +546,12 @@ instance:
   changeIcon: Cambia icona
   contents: Contenuto
   current: Istanza corrente
-  delete: Elimina gioco
+  delete: Elimina istanza
   deleteFailed: Impossibile eliminare l'istanza
   deleteFailedPermission: Un altro programma occupava il file
   deleteFile: Elimina i file dell'istanza
   deleteHint: I dati dell'istanza verranno rimossi definitivamente dal disco. Sei sicuro di volerlerlo fare?
-  duplicate: Duplica gioco
+  duplicate: Duplica istanza
   duplicatedName: Nome duplicato
   fileApi: L'URL API del server di sincronizzazione dei file
   fileApiHint: L'URL per sincronizzare i file dell'istanza da un server di configurazione remoto.
@@ -690,7 +690,7 @@ instanceUpdate:
   update: Avvia aggiornamento
   noFiles: Nessuna modifica ai file
 instances:
-  add: Crea gioco
+  add: Crea istanza
   addCurseForgeDescription: |-
     Importa dalla cartella dei dati di curseforge.
     Devi selezionare la cartella dei dati root di curseforge
@@ -3187,12 +3187,12 @@ bigPicture:
   noScreenshotsAvailable: Nessuno screenshot trovato in questa istanza
   noThemeBgAvailable: Nessuno sfondo tema configurato per questa istanza
   resetDefaultBg: Ripristina predefinito
-  newInstanceTitle: Crea istanza di gioco
+  newInstanceTitle: Crea istanza
   newInstanceDesc: Scegli un modloader e una versione per il tuo nuovo gioco
   editionToggle: Edizione del gioco
   loaderTitle: Mod loader
   mcVersion: Versione di Minecraft
-  createGame: Crea gioco
+  createGame: Crea
   creatingGame: Creazione…
   accountSwitcherTitle: Account
   accountSwitcherHint: Seleziona un account attivo o aggiungine uno nuovo

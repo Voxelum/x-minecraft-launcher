@@ -1,6 +1,6 @@
 AppAddInstanceDialog:
   choiceTitle: பல தொடக்க சுயவிவரங்கள் கண்டறியப்பட்டன. இறக்குமதி செய்ய ஒன்றைத் தேர்ந்தெடுக்கவும்.
-  createTitle: விளையாட்டை உருவாக்கு
+  createTitle: நிகழ்வை உருவாக்கு
   serverTitle: உங்கள் சர்வர் முகவரியை உள்ளிடவும்
 AppShareInstanceDialog:
   editScopeDescription: LAN-இல் இயங்கும் இந்த விளையாட்டைக் கண்டறிந்த பிறகு மற்றவர்கள் பெறக்கூடிய கோப்புகளைத் தேர்ந்தெடுக்கவும்.
@@ -649,13 +649,13 @@ instance:
   changeIcon: சின்னத்தை மாற்று
   contents: உள்ளடக்கம்
   current: தற்போதைய நிகழ்வு
-  delete: விளையாட்டை அழி
+  delete: இன்ஸ்டன்ஸை அழி
   deleteFailed: நிகழ்வை அழிக்க முடியவில்லை
   deleteFailedPermission: மற்றொரு நிரல் கோப்பை ஆக்கிரமித்துள்ளது
   deleteFile: நிகழ்வுக் கோப்புகளை அழி
   deleteHint: நிகழ்வுத் தரவு வட்டில் இருந்து நிரந்தரமாக நீக்கப்படும். நீங்கள் உறுதியாக இருக்கிறீர்களா?
   deleteHintBedrock: Minecraft Bedrock பதிப்பும் அதன் அனைத்து தரவுகளும் உங்கள் கணினியிலிருந்து முழுமையாக நீக்கப்படும். நிச்சயமாக தொடர விரும்புகிறீர்களா?
-  duplicate: விளையாட்டை நகலெடு
+  duplicate: இன்ஸ்டன்ஸை நகலெடு
   duplicatedName: நகல் பெயர்
   envVarKey: விசை
   envVarKeyPlaceholder: MY_VAR
@@ -784,7 +784,7 @@ instanceUpdate:
   title: நிகழ்வை புதுப்பி
   update: புதுப்பிப்பைத் தொடங்கு
 instances:
-  add: விளையாட்டை உருவாக்கு
+  add: நிகழ்வை உருவாக்கு
   addCurseForgeDescription: curseforge தரவு கோப்புறையிலிருந்து இறக்குமதி செய்யவும். நீங்கள் curseforge இன் முதன்மை தரவு கோப்புறையைத் தேர்ந்தெடுக்க வேண்டும்
   addDescription: புதிதாக ஒரு புதிய நிகழ்வை உருவாக்கவும்
   addMMCDescription: ஏற்கனவே உள்ள MultiMC நிகழ்வை இறக்குமதி செய்யவும். MultiMC இலிருந்து தரவு கோப்புறையை நீங்கள் தேர்ந்தெடுக்க வேண்டும்.
@@ -3180,12 +3180,12 @@ bigPicture:
   noScreenshotsAvailable: இந்த நிகழ்வில் திரைப்பிடிப்புகள் எதுவும் இல்லை
   noThemeBgAvailable: இந்த நிகழ்வுக்கு தீம் பின்னணி எதுவும் அமைக்கப்படவில்லை
   resetDefaultBg: இயல்புநிலைக்கு மீட்டமை
-  newInstanceTitle: விளையாட்டு நிகழ்வை உருவாக்கு
+  newInstanceTitle: நிகழ்வை உருவாக்கு
   newInstanceDesc: உங்கள் புதிய விளையாட்டுக்கு மோட்லோடர் மற்றும் பதிப்பைத் தேர்ந்தெடு
   editionToggle: விளையாட்டு பதிப்பு
   loaderTitle: மோட் லோடர்
   mcVersion: Minecraft பதிப்பு
-  createGame: விளையாட்டை உருவாக்கு
+  createGame: உருவாக்கு
   creatingGame: உருவாக்குகிறது…
   accountSwitcherTitle: கணக்குகள்
   accountSwitcherHint: செயலில் உள்ள கணக்கைத் தேர்ந்தெடு அல்லது புதியதைச் சேர்

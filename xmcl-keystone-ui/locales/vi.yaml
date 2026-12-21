@@ -1,6 +1,6 @@
 AppAddInstanceDialog:
   choiceTitle: Đã phát hiện nhiều hồ sơ khởi chạy. Vui lòng chọn một hồ sơ để nhập.
-  createTitle: Tạo game
+  createTitle: Tạo phiên bản
   serverTitle: Nhập địa chỉ máy chủ của bạn
 AppShareInstanceDialog:
   editScopeDescription: Chọn các tệp mà người chơi khác có thể tải sau khi phát hiện trò chơi đang chạy này trên mạng LAN.
@@ -649,13 +649,13 @@ instance:
   changeIcon: Thay đổi biểu tượng
   contents: Nội dung
   current: Phiên bản hiện tại
-  delete: Xóa game
+  delete: Xóa instance
   deleteFailed: Xóa phiên bản thất bại
   deleteFailedPermission: Chương trình khác đang sử dụng tệp này
   deleteFile: Xóa các tệp phiên bản
   deleteHint: Dữ liệu phiên bản sẽ bị xóa vĩnh viễn khỏi đĩa. Bạn có chắc không?
   deleteHintBedrock: Minecraft Bedrock Edition và tất cả dữ liệu của nó sẽ bị xóa hoàn toàn khỏi máy tính của bạn. Bạn có chắc không?
-  duplicate: Sao chép game
+  duplicate: Sao chép instance
   duplicatedName: Tên bị trùng lặp
   envVarKey: Khóa
   envVarKeyPlaceholder: MY_VAR
@@ -784,7 +784,7 @@ instanceUpdate:
   title: Cập nhật phiên bản
   update: Bắt đầu cập nhật
 instances:
-  add: Tạo game
+  add: Tạo phiên bản
   addCurseForgeDescription: Nhập từ thư mục dữ liệu CurseForge. Bạn cần chọn thư mục dữ liệu gốc của CurseForge
   addDescription: Tạo một phiên bản mới từ đầu
   addMMCDescription: Nhập phiên bản MultiMC hiện có. Bạn cần chọn thư mục dữ liệu từ MultiMC.
@@ -3180,12 +3180,12 @@ bigPicture:
   noScreenshotsAvailable: Không tìm thấy ảnh chụp nào trong phiên bản này
   noThemeBgAvailable: Chưa thiết lập hình nền chủ đề cho phiên bản này
   resetDefaultBg: Đặt lại mặc định
-  newInstanceTitle: Tạo phiên bản trò chơi
+  newInstanceTitle: Tạo phiên bản
   newInstanceDesc: Chọn bộ nạp mod và phiên bản cho trò chơi mới
   editionToggle: Phiên bản trò chơi
   loaderTitle: Bộ nạp Mod
   mcVersion: Phiên bản Minecraft
-  createGame: Tạo trò chơi
+  createGame: Tạo
   creatingGame: Đang tạo…
   accountSwitcherTitle: Tài khoản
   accountSwitcherHint: Chọn tài khoản đang dùng hoặc thêm tài khoản mới

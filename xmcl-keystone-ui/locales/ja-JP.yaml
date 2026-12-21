@@ -1,6 +1,6 @@
 AppAddInstanceDialog:
   choiceTitle: 複数のランチャー構成が検出されました。インポートするものを一つ選択してください。
-  createTitle: ゲームを作成
+  createTitle: インスタンスを作成
   serverTitle: サーバーアドレスを入力
 AppShareInstanceDialog:
   editScopeDescription: LAN上で実行中のこのゲームを検出したピアが取得できるファイルを選択します。
@@ -541,12 +541,12 @@ instance:
   changeIcon: アイコンを変更
   contents: コンテンツ
   current: 現在の起動構成
-  delete: ゲームを削除
+  delete: インスタンスを削除
   deleteFailed: インスタンスの削除に失敗しました
   deleteFailedPermission: 他のプログラムがファイルを占有しています
   deleteFile: インスタンスのファイルを削除
   deleteHint: 起動構成はディスクから永久に削除されます。続行しますか?
-  duplicate: ゲームを複製
+  duplicate: インスタンスを複製
   duplicatedName: 複製された名前
   fileApi: ファイル同期サーバーのAPIのURL
   fileApiHint: このURLはリモートの同期サーバーから起動構成ファイルを同期します。
@@ -681,7 +681,7 @@ instanceUpdate:
   update: 更新を開始
   noFiles: ファイルの変更はありません
 instances:
-  add: ゲームを作成
+  add: インスタンスを作成
   addCurseForgeDescription: |-
     Cursforge データ フォルダーからインポートします。
     Cursforgeのルートデータフォルダーを選択する必要があります
@@ -3179,12 +3179,12 @@ bigPicture:
   noScreenshotsAvailable: このインスタンスにスクリーンショットが見つかりません
   noThemeBgAvailable: このインスタンスにテーマ背景が設定されていません
   resetDefaultBg: デフォルトにリセット
-  newInstanceTitle: ゲームインスタンスを作成
+  newInstanceTitle: インスタンスを作成
   newInstanceDesc: 新しいゲームの Mod ローダーとバージョンを選択してください
   editionToggle: ゲームエディション
   loaderTitle: Mod ローダー
   mcVersion: Minecraft バージョン
-  createGame: ゲームを作成
+  createGame: 作成
   creatingGame: 作成中…
   accountSwitcherTitle: アカウント
   accountSwitcherHint: 使用するアカウントを選択するか、新しく追加します

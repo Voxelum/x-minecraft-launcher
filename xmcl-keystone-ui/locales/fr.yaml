@@ -574,7 +574,7 @@ instance:
   changeIcon: Changer d'icône
   contents: Contenu
   current: Instance actuelle
-  delete: Supprimer le jeu
+  delete: 'Supprimer l''instance'
   deleteFailed: Échec de la suppression de l'instance
   deleteFailedPermission: Un autre programme a occupé le fichier
   deleteFile: Supprimer les fichiers de l'instance
@@ -646,7 +646,7 @@ instance:
   nameReservedName: Ce nom est réservé par le système et ne peut pas être utilisé
   nameTrailingDotOrSpace: Le nom ne peut pas se terminer par un point ou un espace
   nameWhitespaceOnly: Le nom ne peut pas être composé uniquement d'espaces ou de points
-  duplicate: Dupliquer le jeu
+  duplicate: 'Dupliquer l''instance'
 instanceAge:
   older: Plus âgée
   threeDay: Dans trois jours
@@ -718,7 +718,7 @@ instanceUpdate:
   update: Démarrer la Mise à Jour
   noFiles: Aucune modification de fichier
 instances:
-  add: Créer un jeu
+  add: Créer une instance
   addCurseForgeDescription: |-
     Importer depuis le dossier de données CurseForge.
     Vous devez sélectionner le dossier de données racine de CurseForge
@@ -3280,12 +3280,12 @@ bigPicture:
   noScreenshotsAvailable: Aucune capture d’écran trouvée dans cette instance
   noThemeBgAvailable: Aucun arrière-plan de thème configuré pour cette instance
   resetDefaultBg: Réinitialiser par défaut
-  newInstanceTitle: Créer une instance de jeu
+  newInstanceTitle: Créer une instance
   newInstanceDesc: Choisissez un modloader et une version pour votre nouveau jeu
   editionToggle: Édition du jeu
   loaderTitle: Chargeur de mods
   mcVersion: Version de Minecraft
-  createGame: Créer le jeu
+  createGame: Créer
   creatingGame: Création…
   accountSwitcherTitle: Comptes
   accountSwitcherHint: Sélectionnez un compte actif ou ajoutez-en un nouveau

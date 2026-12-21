@@ -1,6 +1,6 @@
 AppAddInstanceDialog:
   choiceTitle: Бірнеше іске қосу профильдері табылды. Импорттау үшін бірін таңдаңыз.
-  createTitle: Ойын жасау
+  createTitle: Экземпляр жасау
   serverTitle: Сервер мекенжайын енгізіңіз
 AppShareInstanceDialog:
   editScopeDescription: LAN желісінде іске қосылған осы ойынды анықтағаннан кейін пирлер жүктей алатын файлдарды таңдаңыз.
@@ -541,12 +541,12 @@ instance:
   changeIcon: Таңбашаны өзгерту
   contents: мазмұны
   current: Ағымдағы жеке жағдай
-  delete: Ойынды жою
+  delete: Инстансты жою
   deleteFailed: Жеке жағдайды жою сәтсіз аяқталды
   deleteFailedPermission: Файлды басқа бағдарлама иемденіп алған
   deleteFile: Жеке жағдай файлдарын жою
   deleteHint: Жеке жағдай деректері дискіден мәңгі жойылады. Сенімдісіз бе?
-  duplicate: Ойынды қайталау
+  duplicate: Инстансты қайталау
   duplicatedName: Қайталанатын атау
   fileApi: Файлдарды синхрондау сервері API мекенжайы
   fileApiHint: Қашықтаған конфигурация серверінен жеке жағдай файлдарын синхрондауға арналған URL.
@@ -676,7 +676,7 @@ instanceUpdate:
   update: Жаңартуды бастау
   noFiles: Файл өзгерістері жоқ
 instances:
-  add: Ойын жасау
+  add: Экземпляр жасау
   addCurseForgeDescription: CurseForge деректер қалтасынан импорттау. Сіз curseforge-тің түбірлік деректер қалтасын таңдауыңыз керек
   addDescription: Нөлден жаңа жеке жағдай жасау
   addMMCDescription: Бар болып тұрған MultiMC жеке жағдайын импорттау. Сіз MultiMC-ден деректер қалтасын таңдауыңыз керек.
@@ -3136,12 +3136,12 @@ bigPicture:
   noScreenshotsAvailable: Бұл данада скриншоттар табылмады
   noThemeBgAvailable: Бұл дана үшін тақырып фоны бапталмаған
   resetDefaultBg: Әдепкіге қайтару
-  newInstanceTitle: Ойын данасын жасау
+  newInstanceTitle: Экземпляр жасау
   newInstanceDesc: Жаңа ойыныңыз үшін мод жүктегіші мен нұсқасын таңдаңыз
   editionToggle: Ойын басылымы
   loaderTitle: Мод жүктегіші
   mcVersion: Minecraft нұсқасы
-  createGame: Ойын жасау
+  createGame: Жасау
   creatingGame: Жасалуда…
   accountSwitcherTitle: Тіркелгілер
   accountSwitcherHint: Белсенді тіркелгіні таңдаңыз немесе жаңасын қосыңыз

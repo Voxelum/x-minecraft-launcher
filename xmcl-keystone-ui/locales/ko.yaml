@@ -1,6 +1,6 @@
 AppAddInstanceDialog:
   choiceTitle: 여러 개의 실행 프로필이 감지되었습니다. 하나를 선택하여 가져오세요.
-  createTitle: 게임 생성
+  createTitle: 인스턴스 생성
   serverTitle: 서버 주소를 입력하세요.
 AppShareInstanceDialog:
   editScopeDescription: LAN에서 실행 중인 이 게임을 발견한 피어가 가져갈 수 있는 파일을 선택하세요.
@@ -536,12 +536,12 @@ instance:
   changeIcon: 아이콘 변경
   contents: 콘텐츠
   current: 현재 인스턴스
-  delete: 게임 삭제
+  delete: 인스턴스 삭제
   deleteFailed: 인스턴스 삭제 실패
   deleteFailedPermission: 다른 프로그램이 파일을 사용 중입니다
   deleteFile: 인스턴스 파일 삭제
   deleteHint: 인스턴스 데이터는 디스크에서 영구적으로 제거됩니다. 계속하시겠습니까?
-  duplicate: 게임 복제
+  duplicate: 인스턴스 복제
   duplicatedName: 중복된 이름
   fileApi: 동기화 파일 서버 API URL
   fileApiHint: 원격 구성 서버에서 인스턴스 파일을 동기화할 URL입니다.
@@ -667,7 +667,7 @@ instanceUpdate:
   update: 업데이트 시작
   noFiles: 파일 변경 사항 없음
 instances:
-  add: 게임 생성
+  add: 인스턴스 생성
   addCurseForgeDescription: CurseForge 데이터 폴더에서 가져오기. Curseforge의 루트 데이터 폴더를 선택해야 합니다
   addDescription: 처음부터 새 인스턴스 생성
   addMMCDescription: 기존 MultiMC 인스턴스 가져오기. MultiMC의 데이터 폴더를 선택해야 합니다.
@@ -3184,12 +3184,12 @@ bigPicture:
   noScreenshotsAvailable: 이 인스턴스에서 스크린샷을 찾을 수 없습니다
   noThemeBgAvailable: 이 인스턴스에 설정된 테마 배경이 없습니다
   resetDefaultBg: 기본값으로 재설정
-  newInstanceTitle: 게임 인스턴스 생성
+  newInstanceTitle: 인스턴스 생성
   newInstanceDesc: 새 게임의 모드로더와 버전을 선택하세요
   editionToggle: 게임 에디션
   loaderTitle: 모드 로더
   mcVersion: Minecraft 버전
-  createGame: 게임 생성
+  createGame: 생성
   creatingGame: 생성 중…
   accountSwitcherTitle: 계정
   accountSwitcherHint: 사용할 계정을 선택하거나 새 계정을 추가하세요

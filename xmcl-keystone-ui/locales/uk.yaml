@@ -1,6 +1,6 @@
 AppAddInstanceDialog:
   choiceTitle: Виявлено кілька профілів запуску. Будь ласка, виберіть один для імпорту.
-  createTitle: Створити гру
+  createTitle: Створити екземпляр
   serverTitle: Введіть адресу вашого сервера
 AppShareInstanceDialog:
   editScopeDescription: Виберіть файли, які інші учасники зможуть отримати після виявлення цієї запущеної гри в локальній мережі.
@@ -636,7 +636,7 @@ instance:
   changeIcon: Змінити іконку
   contents: Зміст
   current: Поточний екземпляр
-  delete: Видалити гру
+  delete: Видалити екземпляр
   deleteFailed: Не вдалося видалити екземпляр
   deleteFailedPermission: Інша програма зайняла файл
   deleteFile: Видалити файли екземпляра
@@ -767,7 +767,7 @@ instanceUpdate:
   title: Оновити екземпляр
   update: Почати оновлення
 instances:
-  add: Створити гру
+  add: Створити екземпляр
   addCurseForgeDescription: Імпортувати з папки даних CurseForge. Вам потрібно вибрати кореневу папку даних CurseForge
   addDescription: Створити новий екземпляр з нуля
   addMMCDescription: Імпортувати наявний екземпляр MultiMC. Вам потрібно вибрати папку даних з MultiMC.
@@ -3188,12 +3188,12 @@ bigPicture:
   noScreenshotsAvailable: У цьому екземплярі ще немає скріншотів
   noThemeBgAvailable: Для цього екземпляра не встановлено фону в темі
   resetDefaultBg: Скинути за замовчуванням
-  newInstanceTitle: Створення гри
+  newInstanceTitle: Створити екземпляр
   newInstanceDesc: Оберіть завантажувач модів та версію для нового екземпляра
   editionToggle: Версія гри
   loaderTitle: Завантажувач модів
   mcVersion: Версія Minecraft
-  createGame: Створити гру
+  createGame: Створити
   creatingGame: Створення…
   accountSwitcherTitle: Акаунти
   accountSwitcherHint: Оберіть активний акаунт або додайте новий

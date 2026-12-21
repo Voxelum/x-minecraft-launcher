@@ -1,6 +1,6 @@
 AppAddInstanceDialog:
   choiceTitle: कई लॉन्च प्रोफाइल पाए गए। कृपया आयात करने के लिए एक का चयन करें।
-  createTitle: गेम बनाएं
+  createTitle: इन्स्टेंस बनाएं
   serverTitle: अपना सर्वर पता दर्ज करें
 AppShareInstanceDialog:
   editScopeDescription: LAN पर चल रहे इस गेम का पता लगने के बाद पीयर जिन फ़ाइलों को प्राप्त कर सकते हैं, उन्हें चुनें।
@@ -649,13 +649,13 @@ instance:
   changeIcon: आिकन बदलें
   contents: सामग्री
   current: वर्तमान इंस्टेंस
-  delete: गेम हटाएं
+  delete: इंस्टेंस हटाएं
   deleteFailed: इंस्टेंस को हटाने में विफल
   deleteFailedPermission: अन्य प्रोग्राम ने फ़ाइल पर कब्ज़ा कर रखा है
   deleteFile: इंस्टेंस फ़ाइलें हटाएं
   deleteHint: इंस्टेंस डेटा हमेशा के लिए डिस्क से हटा दिया जाएगा। क्या आप सुनिश्चित हैं?
   deleteHintBedrock: Minecraft Bedrock Edition और इसका सारा डेटा आपके कंप्यूटर से पूरी तरह हटा दिया जाएगा। क्या आप वाकई ऐसा करना चाहते हैं?
-  duplicate: गेम की प्रतिलिपि बनाएँ
+  duplicate: इंस्टेंस की प्रतिलिपि बनाएँ
   duplicatedName: डुप्लिकेट नाम
   envVarKey: कुंजी (Key)
   envVarKeyPlaceholder: MY_VAR
@@ -784,7 +784,7 @@ instanceUpdate:
   title: इंस्टेंस अपडेट करें
   update: अपडेट शुरू करें
 instances:
-  add: गेम बनाएं
+  add: इन्स्टेंस बनाएं
   addCurseForgeDescription: कर्सफ़ोर्ज डेटा फ़ोल्डर से आयात करें। आपको कर्सफ़ोर्ज के रूट डेटा फ़ोल्डर का चयन करना होगा
   addDescription: शुरुआत से एक नया इंस्टेंस बनाएं
   addMMCDescription: मौजूदा MultiMC इंस्टेंस आयात करें। आपको MultiMC से डेटा फ़ोल्डर का चयन करना होगा।
@@ -3180,12 +3180,12 @@ bigPicture:
   noScreenshotsAvailable: इस इंस्टेंस में कोई स्क्रीनशॉट नहीं मिला
   noThemeBgAvailable: इस इंस्टेंस के लिए कोई थीम बैकग्राउंड कॉन्फ़िगर नहीं है
   resetDefaultBg: डिफ़ॉल्ट पर रीसेट करें
-  newInstanceTitle: गेम इंस्टेंस बनाएँ
+  newInstanceTitle: इन्स्टेंस बनाएं
   newInstanceDesc: अपने नए गेम के लिए एक मॉडलोडर और संस्करण चुनें
   editionToggle: गेम संस्करण
   loaderTitle: मॉड लोडर
   mcVersion: Minecraft संस्करण
-  createGame: गेम बनाएँ
+  createGame: बनाएं
   creatingGame: बनाया जा रहा है…
   accountSwitcherTitle: खाते
   accountSwitcherHint: एक सक्रिय खाता चुनें या नया खाता जोड़ें

@@ -1,6 +1,6 @@
 AppAddInstanceDialog:
   choiceTitle: Meerdere startprofielen gedetecteerd. Selecteer er een om te importeren.
-  createTitle: Spel Aanmaken
+  createTitle: Instant maken
   serverTitle: Voer je serveradres in
 AppShareInstanceDialog:
   editScopeDescription: Selecteer de bestanden die peers kunnen ophalen nadat ze dit actieve spel op het LAN hebben gevonden.
@@ -541,12 +541,12 @@ instance:
   changeIcon: Pictogram Wijzigen
   contents: Inhoud
   current: Huidige Instance
-  delete: Spel Verwijderen
+  delete: Instantie verwijderen
   deleteFailed: Verwijderen van instance mislukt
   deleteFailedPermission: Bestand is in gebruik door een ander programma
   deleteFile: Instantiebestanden verwijderen
   deleteHint: De instance-data wordt permanent van de schijf verwijderd. Weet u het zeker?
-  duplicate: Spel Dupliceren
+  duplicate: Instantie dupliceren
   duplicatedName: Gedupliceerde Naam
   fileApi: De API-URL van de bestandssynchronisatieserver
   fileApiHint: De URL om instance-bestanden te synchroniseren vanaf een externe configuratieserver.
@@ -676,7 +676,7 @@ instanceUpdate:
   update: Start Update
   noFiles: Geen bestandswijzigingen
 instances:
-  add: Spel Aanmaken
+  add: Instant maken
   addCurseForgeDescription: Importeer vanuit de CurseForge-datamap. U moet de hoofddatamap van CurseForge selecteren
   addDescription: Maak een nieuwe instance helemaal opnieuw
   addMMCDescription: Importeer een bestaande MultiMC instance. U moet de datamap van MultiMC selecteren.
@@ -3136,12 +3136,12 @@ bigPicture:
   noScreenshotsAvailable: Geen screenshots gevonden in deze instantie
   noThemeBgAvailable: Geen thema-achtergrond ingesteld voor deze instantie
   resetDefaultBg: Standaard herstellen
-  newInstanceTitle: Spelinstantie maken
+  newInstanceTitle: Instant maken
   newInstanceDesc: Kies een modloader en versie voor je nieuwe spel
   editionToggle: Speleditie
   loaderTitle: Modloader
   mcVersion: Minecraft-versie
-  createGame: Spel maken
+  createGame: Maken
   creatingGame: Maken…
   accountSwitcherTitle: Accounts
   accountSwitcherHint: Selecteer een actief account of voeg een nieuw account toe

@@ -1,6 +1,6 @@
 AppAddInstanceDialog:
   choiceTitle: Több profil észlelve. Válassz egyet az importáláshoz.
-  createTitle: Játék létrehozása
+  createTitle: Példány létrehozása
   serverTitle: Add meg a kiszolgáló címét
 AppShareInstanceDialog:
   editScopeDescription: Válaszd ki azokat a fájlokat, amelyeket a társak letölthetnek, miután felfedezték ezt a LAN-on futó játékot.
@@ -552,12 +552,12 @@ instance:
   changeIcon: Ikon módosítása
   contents: Tartalom
   current: Jelenlegi példány
-  delete: Játék törlése
+  delete: Instanz törlése
   deleteFailed: Nem sikerült törölni a példányt
   deleteFailedPermission: Más program foglalta el a fájlt
   deleteFile: Példányfájlok törlése
   deleteHint: A példányadatok örökre lekerülnek a lemezről. Biztos vagy benne, hogy ezt akarod csinálni?
-  duplicate: Duplikált játék
+  duplicate: Instanz duplikálása
   duplicatedName: Duplikált név
   fileApi: A szinkronizáló fájlkiszolgáló API url címe
   fileApiHint: Az url a példányfájlok szinkronizálásához egy távoli konfigurációs kiszolgálóról.
@@ -694,7 +694,7 @@ instanceUpdate:
   update: Frissítés indítása
   noFiles: Nincs fájlváltozás
 instances:
-  add: Játék létrehozása
+  add: Példány létrehozása
   addCurseForgeDescription: |-
     Importálás a cursefor adatmappából.
     Ki kell választania a curseforge gyökéradat-mappáját
@@ -3197,12 +3197,12 @@ bigPicture:
   noScreenshotsAvailable: Nem találhatók képernyőképek ebben a példányban
   noThemeBgAvailable: Nincs beállítva témaháttér ehhez a példányhoz
   resetDefaultBg: Visszaállítás alapértelmezettre
-  newInstanceTitle: Játékpéldány létrehozása
+  newInstanceTitle: Példány létrehozása
   newInstanceDesc: Válassz modbetöltőt és verziót az új játékhoz
   editionToggle: Játék kiadása
   loaderTitle: Modbetöltő
   mcVersion: Minecraft verzió
-  createGame: Játék létrehozása
+  createGame: Létrehozás
   creatingGame: Létrehozás…
   accountSwitcherTitle: Fiókok
   accountSwitcherHint: Válassz aktív fiókot vagy adj hozzá újat

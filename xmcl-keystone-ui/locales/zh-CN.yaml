@@ -2,7 +2,7 @@ AppAddInstanceDialog:
   choiceTitle: |-
     我们发现多个启动配置文件。
     请选择其中的一项进行导入。
-  createTitle: 创建游戏
+  createTitle: 创建实例
   serverTitle: 输入您的服务器地址
 AppShareInstanceDialog:
   alterDownloadDescription: |-
@@ -661,12 +661,12 @@ instance:
   changeIcon: 更改图标
   contents: 内容
   current: 当前实例
-  delete: 删除游戏
+  delete: 删除实例
   deleteFailed: 删除实例失败
   deleteFailedPermission: 其他程序占用了该文件
   deleteFile: 删除实例文件
   deleteHint: 游戏数据将完全被移除。您确定继续此操作吗？
-  duplicate: 创建备份
+  duplicate: 复制实例
   duplicatedName: 名字冲突！
   fileApi: 远程同步文件服务器 API 地址
   fileApiPlaceholder: 如需保持资源同步，请在此处填入远程同步地址
@@ -805,7 +805,7 @@ instanceUpdate:
   title: 更新实例
   update: 开始更新实例
 instances:
-  add: 添加或创建游戏
+  add: 创建实例
   addCurseForgeDescription: |-
     从curseforge 数据文件夹导入。
     您需要选择curseforge的根数据文件夹
@@ -3357,12 +3357,12 @@ bigPicture:
   noScreenshotsAvailable: 此实例中未找到截图
   noThemeBgAvailable: 此实例未配置主题背景
   resetDefaultBg: 恢复默认
-  newInstanceTitle: 创建游戏实例
+  newInstanceTitle: 创建实例
   newInstanceDesc: 为新游戏选择模组加载器和版本
   editionToggle: 游戏版本
   loaderTitle: 模组加载器
   mcVersion: Minecraft 版本
-  createGame: 创建游戏
+  createGame: 创建
   creatingGame: 正在创建…
   accountSwitcherTitle: 账号
   accountSwitcherHint: 选择当前使用的账号或添加新账号

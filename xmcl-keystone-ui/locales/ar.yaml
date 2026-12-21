@@ -1,6 +1,6 @@
 AppAddInstanceDialog:
   choiceTitle: تم اكتشاف ملفات تعريف تشغيل متعددة. الرجاء تحديد واحد لاستيراده.
-  createTitle: إنشاء لعبة
+  createTitle: إنشاء مثيل
   serverTitle: أدخل عنوان الخادم الخاص بك
 AppShareInstanceDialog:
   editScopeDescription: حدد الملفات التي يمكن للأقران سحبها بعد اكتشاف هذه اللعبة قيد التشغيل على الشبكة المحلية.
@@ -551,12 +551,12 @@ instance:
   changeIcon: تغيير الأيقونة
   contents: محتوى
   current: المثيل الحالي
-  delete: حذف اللعبة
+  delete: حذف النسخة
   deleteFailed: فشل في حذف المثيل
   deleteFailedPermission: برنامج آخر احتل الملف
   deleteFile: حذف ملفات المثيل
   deleteHint: ستتم إزالة بيانات المثيل من القرص إلى الأبد. هل أنت متأكد؟
-  duplicate: لعبة مكررة
+  duplicate: تكرار النسخة
   duplicatedName: اسم مكرر
   fileApi: عنوان URL لواجهة برمجة تطبيقات خادم الملفات المتزامنة
   fileApiHint: عنوان URL لمزامنة ملفات المثيل من خادم التكوين البعيد.
@@ -686,7 +686,7 @@ instanceUpdate:
   title: تحديث المثيل
   update: ابدأ التحديث
 instances:
-  add: إنشاء لعبة
+  add: إنشاء مثيل
   addCurseForgeDescription: الاستيراد من مجلد بيانات CurseForge. تحتاج إلى تحديد مجلد البيانات الجذر الخاص بـ CurseForge
   addDescription: إنشاء مثيل جديد من البداية
   addMMCDescription: استيراد مثيل MultiMC الموجود. تحتاج إلى تحديد مجلد البيانات من MultiMC.
@@ -3180,12 +3180,12 @@ bigPicture:
   noScreenshotsAvailable: لم يتم العثور على لقطات شاشة في هذا المثيل
   noThemeBgAvailable: لم يتم تعيين خلفية سمة لهذا المثيل
   resetDefaultBg: إعادة التعيين إلى الافتراضي
-  newInstanceTitle: إنشاء مثيل لعبة
+  newInstanceTitle: إنشاء مثيل
   newInstanceDesc: اختر محمّل مودات وإصدارًا للعبتك الجديدة
   editionToggle: إصدار اللعبة
   loaderTitle: محمّل المودات
   mcVersion: إصدار Minecraft
-  createGame: إنشاء اللعبة
+  createGame: إنشاء
   creatingGame: جارٍ الإنشاء…
   accountSwitcherTitle: الحسابات
   accountSwitcherHint: اختر حسابًا نشطًا أو أضف حسابًا جديدًا

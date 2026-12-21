@@ -1,6 +1,6 @@
 AppAddInstanceDialog:
   choiceTitle: Multiple launch profiles detected. Please select one to import.
-  createTitle: Create Game
+  createTitle: Create Instance
   serverTitle: Input your server address
 AppShareInstanceDialog:
   editScopeDescription: Select the files peers can pull after discovering this running game on LAN.
@@ -649,13 +649,13 @@ instance:
   changeIcon: Change Icon
   contents: Content
   current: Current Instances
-  delete: Delete Game
+  delete: Delete Instance
   deleteFailed: Fail to delete instance
   deleteFailedPermission: Other program occupied the file
   deleteFile: Delete Instance Files
   deleteHint: The instance data will be removed from the disk forever. Are you sure?
   deleteHintBedrock: Minecraft Bedrock Edition and all its data will be completely deleted from your computer. Are you sure?
-  duplicate: Duplicate Game
+  duplicate: Duplicate Instance
   duplicatedName: Duplicated Name
   envVarKey: Key
   envVarKeyPlaceholder: MY_VAR
@@ -784,7 +784,7 @@ instanceUpdate:
   title: Update Instance
   update: Start Update
 instances:
-  add: Create Game
+  add: Create Instance
   addCurseForgeDescription: Import from curseforge data folder. You need to select curseforge's root data folder
   addDescription: Create a new instance from scratch
   addMMCDescription: Import existing MultiMC instance. You need to select the data folder from MultiMC.
@@ -3180,12 +3180,12 @@ bigPicture:
   noScreenshotsAvailable: No screenshots found in this instance
   noThemeBgAvailable: No theme background configured for this instance
   resetDefaultBg: Reset to Default
-  newInstanceTitle: Create Game Instance
+  newInstanceTitle: Create Instance
   newInstanceDesc: Choose a modloader and version for your new game
   editionToggle: Game Edition
   loaderTitle: Mod Loader
   mcVersion: Minecraft Version
-  createGame: Create Game
+  createGame: Create
   creatingGame: Creating…
   accountSwitcherTitle: Accounts
   accountSwitcherHint: Select an active account or add a new one
