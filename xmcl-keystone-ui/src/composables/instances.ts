@@ -1,12 +1,12 @@
 import { uiJourney } from '@/uiJourney'
 import { useEventBus, useLocalStorage } from '@vueuse/core'
 import type { EditInstanceOptions, Instance, InstanceDataWithTime } from '@xmcl/instance'
-import { InstanceServiceKey, InstanceState, AUTHORITY_DEV, AUTHORITY_MICROSOFT } from '@xmcl/runtime-api'
+import { InstanceGroupDataOrStringArray, InstanceServiceKey, InstanceState, AUTHORITY_MICROSOFT } from '@xmcl/runtime-api'
 import { InjectionKey, inject } from 'vue'
 import { useService } from './service'
 import { useState } from './syncableState'
 import { InstanceOrGroupData } from './instanceGroup'
-import { autoGroupConfig } from './instanceAutoGroup'
+import { autoGroupConfig, reconcileInstanceGroups } from './instanceAutoGroup'
 import { kUserContext } from './user'
 import { useMinecraftReleaseTimes } from './version'
 import { useInstanceLayoutPreferences } from './uiLayout'
@@ -255,6 +255,27 @@ export function useInstances() {
   const groupsSet = (groups: InstanceOrGroupData[]) => {
     state.value?.instanceGroupsSet(groups)
   }
+
+  // The sidebar and My Stuff can mount before or after the shared state arrives.
+  // Migrate once here, never committing a legacy layout over the reconciled one.
+  watch([allInstances, minecraftReleaseTimes, ready], ([list, times, isReady], [previous, previousTimes, wasReady]) => {
+    if (!isReady || (!list.length && !previous?.length)) return
+    let layout = persistedGroups.value
+    if (!previous?.length && list.length) {
+      try {
+        const legacy = localStorage.getItem('instanceGroup')
+        if (legacy !== null) {
+          if (!layout.length) layout = InstanceGroupDataOrStringArray.parse(JSON.parse(legacy))
+          localStorage.removeItem('instanceGroup')
+        }
+      } catch {
+        // Unavailable storage or malformed legacy data must not hide instances.
+      }
+    }
+    const refreshVersionOrder = !!times && (!wasReady || times !== previousTimes)
+    groupsSet(reconcileInstanceGroups(layout, list, autoGroupConfig.value, times, refreshVersionOrder))
+  }, { immediate: true })
+
   return {
     selectedInstance: path,
     groups,

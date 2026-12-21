@@ -30,7 +30,7 @@ import { AnyError, isSystemError } from '@xmcl/utils'
 import filenamify from 'filenamify'
 import { fileTypeFromBuffer, fileTypeFromFile } from 'file-type'
 import { existsSync } from 'fs'
-import { ensureDir, readdir, readlink, readJson, rename, rm, writeFile, writeJson } from 'fs-extra'
+import { ensureDir, readdir, readlink, readJson, rename, rm, stat, writeFile, writeJson } from 'fs-extra'
 import { basename, dirname, extname, isAbsolute, join, relative, resolve, sep } from 'path'
 import { Inject, LauncherAppKey, kGameDataPath, type PathResolver } from '~/app'
 import { ImageStorage, kTasks, Tasks } from '~/infra'
@@ -45,6 +45,8 @@ import { getTracker } from '~/util/taskHelper'
 import { getJavaReferenceGate } from '~/java/javaReferenceGate'
 
 const INSTANCES_FOLDER = 'instances'
+// A broken sidebar layout must not invalidate the registry of external instances.
+const startupSchema = InstancesSchema.extend({ groups: InstancesSchema.shape.groups.catch([]) })
 
 /**
  * Provide instance splitting service. It can split the game into multiple environment and dynamically deploy the resource to run.
@@ -59,6 +61,11 @@ export class InstanceService extends StatefulService<InstanceState> implements I
   #removeHandlers: Record<string, Array<() => Promise<void> | void>> = {}
   #linkedDirInstances = new Map<string, Set<string>>()
   #excludedPaths = new Set<string>()
+  // Keep registrations across metadata writes while access is denied. Unlike
+  // managed folders, external instances cannot be rediscovered by readdir.
+  #deniedExternalPaths = new Set<string>()
+  #deniedLayout: InstanceState['groups'] = []
+  #registryReadError?: Error
   #pendingDiscovered = new Map<string, { dirId: string; item: DiscoveredInstance }>()
   #scheduleMetadataWrite?: () => void
   private selectedInstance = ''
@@ -85,9 +92,20 @@ export class InstanceService extends StatefulService<InstanceState> implements I
         const instancesPath = join(this.app.appDataPath, 'instances.json')
         const legacyInstancesPath = this.getPath('instances.json')
         const instanceConfig = await readJson(instancesPath)
-          .catch(() => readJson(legacyInstancesPath))
-          .then(InstancesSchema.parse)
-          .catch(() => InstancesSchema.parse({}))
+          .catch((e) => {
+            if (!isSystemError(e) || e.code !== ENOENT_ERROR || legacyInstancesPath === instancesPath) throw e
+            return readJson(legacyInstancesPath)
+          })
+          .then(startupSchema.parse)
+          .catch((e) => {
+            if (!isSystemError(e) || e.code !== ENOENT_ERROR) {
+              // We can still list managed folders, but a partial snapshot must
+              // not replace an unreadable registry on the next sidebar update.
+              this.#registryReadError = e
+              this.warn(e)
+            }
+            return InstancesSchema.parse({})
+          })
         for (const p of instanceConfig.excludedInstancePaths) {
           this.#excludedPaths.add(this.#toComparePath(p))
         }
@@ -97,7 +115,8 @@ export class InstanceService extends StatefulService<InstanceState> implements I
           `Found ${managed.length} managed instances and ${instanceConfig.instances.length} external instances.`,
         )
 
-        const all = [...new Set([...instanceConfig.instances, ...managed])]
+        const resolveInstancePath = (path: string) => isAbsolute(path) ? path : this.getPathUnder(path)
+        const all = [...new Set([...instanceConfig.instances.map(resolveInstancePath), ...managed])]
         const staleInstances = new Set<string>()
 
         const rename: [string, string][] = []
@@ -106,13 +125,13 @@ export class InstanceService extends StatefulService<InstanceState> implements I
             if (basename(path).startsWith('.')) {
               return
             }
-            if (!isAbsolute(path)) {
-              path = this.getPathUnder(path)
-            }
             if (this.#excludedPaths.has(this.#toComparePath(path))) {
               return
             }
-            if (!(await this.loadInstance(path, (old, newPath) => rename.push([old, newPath])))) {
+            const loaded = await this.loadInstance(path, (old, newPath) => rename.push([old, newPath]), () => {
+              if (!this.isUnderManaged(path)) this.#deniedExternalPaths.add(path)
+            })
+            if (!loaded && !this.#deniedExternalPaths.has(path)) {
               staleInstances.add(path)
             }
           }),
@@ -131,10 +150,10 @@ export class InstanceService extends StatefulService<InstanceState> implements I
 
         const groups = instanceConfig.groups.map((g) =>
           typeof g === 'string'
-            ? this.getPathUnder(g)
+            ? resolveInstancePath(g)
             : {
                 ...g,
-                instances: g.instances.map((s) => this.getPathUnder(s)),
+                instances: g.instances.map(resolveInstancePath),
               },
         )
 
@@ -157,6 +176,7 @@ export class InstanceService extends StatefulService<InstanceState> implements I
           }
         }
 
+        if (this.#deniedExternalPaths.size) this.#deniedLayout = groups
         this.state.instanceGroupsSet(groups)
         this.state.linkedDirectoriesSet(instanceConfig.linkedDirectories)
         for (const d of this.state.linkedDirectories) {
@@ -186,11 +206,11 @@ export class InstanceService extends StatefulService<InstanceState> implements I
           this.state.instanceGroupsSet(groups)
         }
 
-        if (staleInstances.size > 0 || rename.length > 0) {
+        if (!this.#registryReadError && (staleInstances.size > 0 || rename.length > 0)) {
           await writeJson(instancesPath, {
             selectedInstance: normalizeInstancePath(selectedInstance),
             instances: instanceConfig.instances
-              .filter((p) => !staleInstances.has(p))
+              .filter((p) => !staleInstances.has(resolveInstancePath(p)))
               .map(normalizeInstancePath),
             groups,
             linkedDirectories: instanceConfig.linkedDirectories,
@@ -200,12 +220,18 @@ export class InstanceService extends StatefulService<InstanceState> implements I
 
         const gate = getRestoreGate(app)
         const metadataWriter = gate.writer(async () => {
-          await writeFile(instancesPath, this.prepareRestoreInstances([]))
+          if (!this.#registryReadError) await writeFile(instancesPath, this.prepareRestoreInstances([]))
         })
         this.#scheduleMetadataWrite = () => metadataWriter.schedule()
         this.state.subscribe('instanceGroupsSet', () => metadataWriter.schedule())
-        this.state.subscribe('instanceAdd', () => metadataWriter.schedule())
-        this.state.subscribe('instanceRemove', () => metadataWriter.schedule())
+        this.state.subscribe('instanceAdd', ({ path }) => {
+          this.#deniedExternalPaths.delete(path)
+          metadataWriter.schedule()
+        })
+        this.state.subscribe('instanceRemove', (path) => {
+          this.#deniedExternalPaths.delete(path)
+          metadataWriter.schedule()
+        })
         this.state.subscribe('linkedDirectoriesSet', () => metadataWriter.schedule())
         this.state.subscribe('linkedDirectoryAdd', () => metadataWriter.schedule())
         this.state.subscribe('linkedDirectoryUpdate', () => metadataWriter.schedule())
@@ -257,7 +283,31 @@ export class InstanceService extends StatefulService<InstanceState> implements I
     javaGate.guardMethods(this, ['loadInstance', 'createInstance', 'duplicateInstance', 'editInstance'])
   }
 
+  // Renderer reconciliation only knows loaded instances. Restore unavailable
+  // members in the disk snapshot, not in the list of clickable sidebar items.
+  #groupsForPersistence() {
+    if (!this.#deniedExternalPaths.size) return this.state.groups
+    const groups = [...this.state.groups]
+    for (const [index, saved] of this.#deniedLayout.entries()) {
+      if (typeof saved === 'string') {
+        if (this.#deniedExternalPaths.has(saved) && !groups.includes(saved)) groups.splice(index, 0, saved)
+        continue
+      }
+      const unavailable = saved.instances.filter(path => this.#deniedExternalPaths.has(path))
+      if (!unavailable.length) continue
+      const pos = groups.findIndex(g => typeof g !== 'string' && g.id === saved.id)
+      const current = groups[pos]
+      if (current && typeof current !== 'string') {
+        groups[pos] = { ...current, instances: [...new Set([...current.instances, ...unavailable])] }
+      } else {
+        groups.splice(index, 0, { ...saved, instances: unavailable })
+      }
+    }
+    return groups
+  }
+
   prepareRestoreInstances(incoming: RestoreInstancePlan[]): Buffer {
+    if (this.#registryReadError) throw this.#registryReadError
     const root = resolve(this.getPathUnder())
     const normalize = (path: string) => {
       const full = resolve(path)
@@ -268,8 +318,8 @@ export class InstanceService extends StatefulService<InstanceState> implements I
       .filter(p => !this.#isOwnedByLinkedDirectory(p))
     const data = InstancesSchema.parse({
       selectedInstance: normalize(this.selectedInstance),
-      instances: [...new Set([...nonLinkedInstances, ...incoming.map(i => i.path)])].map(normalize),
-      groups: this.state.groups.map(g => typeof g === 'string' ? normalize(g) : { ...g, instances: g.instances.map(normalize) }),
+      instances: [...new Set([...nonLinkedInstances, ...this.#deniedExternalPaths, ...incoming.map(i => i.path)])].map(normalize),
+      groups: this.#groupsForPersistence().map(g => typeof g === 'string' ? normalize(g) : { ...g, instances: g.instances.map(normalize) }),
       linkedDirectories: this.state.linkedDirectories,
       excludedInstancePaths: [...this.#excludedPaths],
     })
@@ -345,6 +395,7 @@ export class InstanceService extends StatefulService<InstanceState> implements I
   async loadInstance(
     path: string,
     onRename: ((old: string, newPath: string) => void) | undefined = this.#onRenamedInstancePath,
+    onAccessDenied?: () => void,
   ): Promise<boolean> {
     requireString(path)
 
@@ -357,15 +408,13 @@ export class InstanceService extends StatefulService<InstanceState> implements I
 
     let option: InstanceDataWithTime
 
-    if (!(await isDirectory(path))) {
-      return false
-    }
-
-    this.log(`Start load instance under ${path}`)
     try {
+      if (!(await stat(path)).isDirectory()) return false
+      this.log(`Start load instance under ${path}`)
       option = await readJson(join(path, 'instance.json')).then(InstanceSchema.parse)
       delete option.path
     } catch (e) {
+      if (isSystemError(e) && (e.code === 'EACCES' || e.code === 'EPERM')) onAccessDenied?.()
       this.warn(`Cannot load instance json ${path}`)
       this.warn(e)
       return false
@@ -796,7 +845,9 @@ export class InstanceService extends StatefulService<InstanceState> implements I
   }
 
   isUnderManaged(path: string) {
-    return resolve(path).startsWith(resolve(this.getPathUnder()))
+    const root = resolve(this.getPathUnder())
+    const full = resolve(path)
+    return full === root || full.startsWith(root + sep)
   }
 
   async acquireInstanceById(id: string): Promise<string> {

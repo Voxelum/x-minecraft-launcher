@@ -2,6 +2,7 @@ import { InstanceState } from '@xmcl/runtime-api'
 import { EventEmitter } from 'events'
 import { InstanceSchema } from '@xmcl/instance'
 import { ensureDir, mkdtemp, pathExists, readFile, readJson, realpath, rm, writeJson } from 'fs-extra'
+import { chmod } from 'node:fs/promises'
 import { tmpdir } from 'os'
 import { join } from 'path'
 import { afterEach, expect, test, vi } from 'vitest'
@@ -14,7 +15,7 @@ const { InstanceService } = await import('./InstanceService')
 const roots: string[] = []
 afterEach(async () => { await Promise.all(roots.splice(0).map(root => rm(root, { recursive: true, force: true }))) })
 
-async function fixture() {
+async function fixture(seed?: (root: string) => Promise<void>) {
   const root = await realpath(await mkdtemp(join(tmpdir(), 'xmcl-restore-instance-')))
   roots.push(root)
   const original = join(root, 'instances', 'original')
@@ -23,6 +24,7 @@ async function fixture() {
   await writeJson(join(root, 'instances.json'), {
     selectedInstance: 'original', instances: ['original'], groups: [{ id: 'group', name: 'Group', color: '', instances: ['original'] }],
   })
+  await seed?.(root)
   const disposers: Array<() => Promise<void> | void> = []
   const logger = { log: vi.fn(), warn: vi.fn(), error: vi.fn() }
   const app = {
@@ -37,6 +39,67 @@ async function fixture() {
   await service.initialize()
   return { root, original, app, service, manager, dispose: async () => { for (const fn of disposers.reverse()) await fn() } }
 }
+
+async function seedExternal(root: string, groups: unknown) {
+  const external = join(root, 'external')
+  await ensureDir(external)
+  await writeJson(join(external, 'instance.json'), { name: 'External' })
+  await writeJson(join(root, 'instances.json'), { instances: [external], groups })
+  return external
+}
+
+test('restores absolute external paths in folders and at the top level without prefixing the managed root', async () => {
+  const f = await fixture(async root => {
+    const external = join(root, 'external')
+    await seedExternal(root, [external, { id: 'a', name: 'A', color: '', instances: ['original', external] }])
+  })
+  const external = join(f.root, 'external')
+  expect(f.service.state.groups).toEqual([external, expect.objectContaining({ instances: [f.original, external] })])
+  await f.dispose()
+})
+
+test('malformed folder metadata does not discard external registrations', async () => {
+  const f = await fixture(async root => { await seedExternal(root, [null]) })
+  expect(f.service.state.all[join(f.root, 'external')]?.name).toBe('External')
+  expect(f.service.state.groups).toEqual([])
+  await f.dispose()
+})
+
+const permissionTest = test.skipIf(process.platform === 'win32' || process.getuid?.() === 0)
+
+permissionTest('keeps denied external siblings and their folders through cleanup and later layout writes', async () => {
+  const f = await fixture(async root => {
+    const external = join(root, 'instances-backup', 'Pack')
+    await ensureDir(external)
+    await writeJson(join(external, 'instance.json'), { name: 'Pack' })
+    await chmod(join(external, 'instance.json'), 0)
+    await writeJson(join(root, 'instances.json'), {
+      instances: [external, join(root, 'gone')],
+      groups: [{ id: 'manual', name: 'Manual', color: '', instances: [external] }],
+    })
+  })
+  const external = join(f.root, 'instances-backup', 'Pack')
+  expect(f.service.state.instances.map(i => i.path)).toEqual([f.original])
+  expect((await readJson(join(f.root, 'instances.json'))).instances).toEqual([external])
+  f.service.state.instanceGroupsSet([f.original])
+  await f.dispose()
+  const saved = await readJson(join(f.root, 'instances.json'))
+  expect(saved.instances).toContain(external)
+  expect(saved.groups).toEqual([expect.objectContaining({ id: 'manual', instances: [external] }), 'original'])
+})
+
+permissionTest('does not overwrite a write-only registry with a partial managed snapshot', async () => {
+  const f = await fixture(async root => {
+    await seedExternal(root, [])
+    await chmod(join(root, 'instances.json'), 0o200)
+  })
+  expect(f.service.state.instances.map(i => i.path)).toEqual([f.original])
+  f.service.state.instanceGroupsSet([f.original])
+  await f.dispose()
+  const file = join(f.root, 'instances.json')
+  await chmod(file, 0o600)
+  expect((await readJson(file)).instances).toEqual([join(f.root, 'external')])
+})
 
 test('prepares relative launcher metadata without loading, renaming or writing prospective instances', async () => {
   const f = await fixture()
