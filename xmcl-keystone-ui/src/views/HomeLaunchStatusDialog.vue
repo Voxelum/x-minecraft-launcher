@@ -322,6 +322,18 @@ watch(windowReady, (ready) => {
   }
 })
 
+// Safety net: a late show can land with every content block hidden — e.g.
+// after the selection moved to an instance whose process list is empty,
+// windowReady is vacuously true while nothing is launching. Dismiss instead
+// of sitting open on an empty card.
+watch(
+  [isShown, exiting, javaIssue, refreshUserTimeout, authLibTimeout, launching, windowReady],
+  ([shown, ex, ji, rut, alt, lng, wr]) => {
+    if (shown && !ex && !ji && !rut && !alt && !lng && wr) hide()
+  },
+  { immediate: true },
+)
+
 function onLaunchAnyway() {
   const flow = dialogFunnelContext.value
   emitJavaIssueChoice('launch-anyway')
