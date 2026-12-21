@@ -1,5 +1,4 @@
 AppAddInstanceDialog:
-  aiAgentApiProtocol: Protocolo de API
   choiceTitle: Vários perfis de inicialização detectados. Por favor, selecione um para importar.
   createTitle: Criar instância
   serverTitle: Insira o endereço do seu servidor
@@ -222,8 +221,8 @@ baseSetting:
     saved: Salvo
     status: Status
     stopped: Parado
-    starting: Iniciando
     vanilla: Vanilla
+    starting: Iniciando
 browseApp:
   createShortcut: Criar atalho
   default: Padrão
@@ -490,8 +489,6 @@ gameType:
 help: Ajuda
 home: Início
 import: Importar
-importServerModpack:
-  name: Importar modpack de servidor
 importModpack:
   fromFileSubtitle: Escolha um arquivo .zip ou .mrpack
   fromUrl: Por link / URL...
@@ -692,9 +689,6 @@ instanceUpdate:
   update: Iniciar atualização
   noFiles: Nenhuma alteração de arquivo
 instances:
-  tabClient: Cliente
-  tabServer: Servidor
-  createServer: Criar servidor
   add: Criar instância
   addCurseForgeDescription: Importar da pasta de dados do CurseForge. Você precisa selecionar a pasta raiz de dados do CurseForge.
   addDescription: Criar uma nova instância a partir do zero
@@ -717,6 +711,9 @@ instances:
   addPrismDescription: Importar instância existente do PrismLauncher.
   instanceCount: '{count} instâncias'
   folder: Pasta
+  tabClient: Cliente
+  tabServer: Servidor
+  createServer: Criar servidor
 items:
   count: '{count} itens'
   total: '{total} total'
@@ -1781,11 +1778,6 @@ search:
   local: Instalado
   market: Mercado
 server:
-  closeWhileRunningTitle: O servidor ainda está em execução
-  closeWhileRunningBody: Ainda há um servidor dedicado em execução. Se você sair agora, ele continuará funcionando em segundo plano e o launcher não poderá gerenciá-lo após reabrir. Você precisará pará-lo manualmente, por exemplo com o gerenciador de tarefas do seu sistema.
-  closeWhileRunningQuit: Sair mesmo assim
-  closeWhileStartingTitle: O servidor está iniciando
-  closeWhileStartingBody: Um servidor dedicado está iniciando. Se você sair agora, o lançamento será interrompido e o servidor pode não concluir a inicialização.
   launch: Iniciar servidor
   stop: Parar servidor
   acceptingMinecraftVersion: Aceitando Versão do Minecraft
@@ -1834,23 +1826,6 @@ server:
   clearLog: Limpar log
   log: Log do servidor
   logWaiting: A saída do servidor aparecerá aqui após o lançamento.
-  installPack: 'Instalar servidor'
-  command: 'Comando do servidor'
-  sendCommand: 'Enviar'
-  processExited: 'O processo do servidor foi encerrado ({status}).'
-  packVersionsHint: 'O servidor está instalado e pronto para iniciar.'
-  packBundledHint: 'Os arquivos do servidor ainda não estão instalados. Use Instalar para baixá-los, ou inicie o servidor para que sejam instalados na primeira inicialização.'
-  packLoaderHint: 'Este pacote precisa de um mod loader. Selecione as versões necessárias do Minecraft e do loader; o loader será instalado quando o servidor iniciar.'
-  packLoaderIncomplete: 'A instalação do servidor foi interrompida ou falhou. Use Instalar para tentar novamente com a mesma versão.'
-  copyAddress: 'Copiar endereço'
-  difficulty: 'Dificuldade'
-  failedToStart: 'O servidor foi encerrado inesperadamente. Verifique o log acima e a pasta crash-reports para mais detalhes.'
-  forceStop: 'Forçar parada'
-  tabTitle: 'Servidor dedicado'
-  portInUse: 'A porta {port} já está em uso. O servidor pode não iniciar.'
-  propertiesSaved: 'Salvo.'
-  propertiesTitle: 'Propriedades do servidor'
-  whitelist: 'Lista de permissões'
   remoteActionSuccess: Done.
   remoteAdmin: Administração de Servidor Remoto
   remoteAuthMethod: Autenticação
@@ -1958,6 +1933,28 @@ server:
   worldPreserve: Preservar mundo de destino
   targetTogether: "XMCL Together"
   targetTogetherHint: "Servidor na nuvem gerenciado via XMCL Together — implante o modpack desta instância e pague apenas enquanto estiver rodando."
+  closeWhileRunningTitle: O servidor ainda está em execução
+  closeWhileRunningBody: Ainda há um servidor dedicado em execução. Se você sair agora, ele continuará funcionando em segundo plano e o launcher não poderá gerenciá-lo após reabrir. Você precisará pará-lo manualmente, por exemplo com o gerenciador de tarefas do seu sistema.
+  closeWhileRunningQuit: Sair mesmo assim
+  closeWhileStartingTitle: O servidor está iniciando
+  closeWhileStartingBody: Um servidor dedicado está iniciando. Se você sair agora, o lançamento será interrompido e o servidor pode não concluir a inicialização.
+  installPack: 'Instalar servidor'
+  command: 'Comando do servidor'
+  sendCommand: 'Enviar'
+  processExited: 'O processo do servidor foi encerrado ({status}).'
+  packVersionsHint: 'O servidor está instalado e pronto para iniciar.'
+  packBundledHint: 'Os arquivos do servidor ainda não estão instalados. Use Instalar para baixá-los, ou inicie o servidor para que sejam instalados na primeira inicialização.'
+  packLoaderHint: 'Este pacote precisa de um mod loader. Selecione as versões necessárias do Minecraft e do loader; o loader será instalado quando o servidor iniciar.'
+  packLoaderIncomplete: 'A instalação do servidor foi interrompida ou falhou. Use Instalar para tentar novamente com a mesma versão.'
+  copyAddress: 'Copiar endereço'
+  difficulty: 'Dificuldade'
+  failedToStart: 'O servidor foi encerrado inesperadamente. Verifique o log acima e a pasta crash-reports para mais detalhes.'
+  forceStop: 'Forçar parada'
+  tabTitle: 'Servidor dedicado'
+  portInUse: 'A porta {port} já está em uso. O servidor pode não iniciar.'
+  propertiesSaved: 'Salvo.'
+  propertiesTitle: 'Propriedades do servidor'
+  whitelist: 'Lista de permissões'
 serverStatus:
   nohost: Não foi possível encontrar o host!
   ping: Ping...
@@ -2414,8 +2411,6 @@ setting:
   aiAgentApiKey: Chave de API do Agente IA
   aiAgentEndpoint: Endpoint do Agente IA
   aiAgentEndpointDescription: URL do endpoint de chat completions.
-  aiAgentApiProtocol: Protocolo de API
-  aiAgentApiProtocolDescription: O formato das requisições que o inicializador usa para chamar seu endpoint (estilo OpenAI, Anthropic ou Google).
   aiAgentModel: Modelo do Agente IA
   aiAgentModelDescription: Nome do modelo a ser enviado nas solicitações de chat completions.
   aiAgentProviderTitle: Provedor de IA
@@ -2644,7 +2639,6 @@ shared:
   enable: Ativar
   filter: Filtro
   install: Instalar
-  installing: 'Instalando'
   installed: Instalado
   keepSelected: Manter seleção
   manage: Gerenciar
@@ -2677,6 +2671,7 @@ shared:
   copyFailedHint: Não foi possível copiar para a área de transferência
   save: Salvar
   loading: 'Carregando...'
+  installing: 'Instalando'
 sidebar:
   pin: Fixar
   unpin: Desafixar
@@ -3869,3 +3864,7 @@ forgeZip:
   enable: "Indexar pacotes de recursos ZIP"
   description: "Na próxima inicialização, um agente Java criará um índice na memória para acelerar a busca de recursos."
   unsupported: "Requer {loader} para Minecraft {versions}"
+
+
+importServerModpack:
+  name: Importar modpack de servidor

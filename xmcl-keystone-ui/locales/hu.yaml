@@ -1,5 +1,4 @@
 AppAddInstanceDialog:
-  aiAgentApiProtocol: API-protokoll
   choiceTitle: Több profil észlelve. Válassz egyet az importáláshoz.
   createTitle: Példány létrehozása
   serverTitle: Add meg a kiszolgáló címét
@@ -225,9 +224,9 @@ baseSetting:
     saved: Mentve
     status: Állapot
     stopped: Leállítva
-    starting: Indítás
     vanilla: Vanilla
     offline: Offline archívum
+    starting: Indítás
 browseApp:
   createShortcut: Parancsikon létrehozása
   default: ALAPÉRTELMEZETT
@@ -499,8 +498,6 @@ gameType:
 help: Súgó
 home: Kezdőlap
 import: Importálás
-importServerModpack:
-  name: Szerver modpack importálása
 importModpack:
   fromFileSubtitle: Válassz egy .zip vagy .mrpack fájlt
   fromUrl: Hivatkozásból / URL-ből...
@@ -705,9 +702,6 @@ instanceUpdate:
   update: Frissítés indítása
   noFiles: Nincs fájlváltozás
 instances:
-  tabClient: Ügyfél
-  tabServer: Szerver
-  createServer: Szerver létrehozása
   add: Példány létrehozása
   addCurseForgeDescription: |-
     Importálás a cursefor adatmappából.
@@ -736,6 +730,9 @@ instances:
   linkFailed: Nem sikerült a(z) {folder} mappát a megosztott mappához kapcsolni
   addPrismDescription: Meglévő PrismLauncher-példány importálása.
   instanceCount: '{count} példány'
+  tabClient: Ügyfél
+  tabServer: Szerver
+  createServer: Szerver létrehozása
 items:
   count: '{count} elem'
   total: '{total} összesen'
@@ -1811,11 +1808,6 @@ search:
   noResults: Nincs találat
   pageSize: Találatok oldalanként
 server:
-  closeWhileRunningTitle: A szerver még mindig fut
-  closeWhileRunningBody: Egy dedikált szerver még mindig fut. Ha kilépsz most, a háttérben fut tovább, és a Launcher újraindítás után már nem tudja kezelni. Manuálisan kell leállítanod, például a rendszer feladatkezelőjével.
-  closeWhileRunningQuit: Kilépés mindenképp
-  closeWhileStartingTitle: A szerver indul
-  closeWhileStartingBody: Egy dedikált szerver indul. Ha kilépsz most, az indítás megszakad, és lehet, hogy a szerver nem indul el.
   launch: Szerver indítása
   stop: Szerver leállítása
   acceptingMinecraftVersion: Minecraft verzió elfogadása
@@ -1864,23 +1856,6 @@ server:
   clearLog: Napló törlése
   log: Szervernapló
   logWaiting: A szerver kimenete az indítás után itt jelenik meg.
-  installPack: 'Szerver telepítése'
-  command: 'Szerverparancs'
-  sendCommand: 'Küldés'
-  processExited: 'A szerverfolyamat leállt ({status}).'
-  packVersionsHint: 'A szerver telepítve van és indításra kész.'
-  packBundledHint: 'A szerverfájlok még nincsenek telepítve. Használd a Telepítést a letöltéshez, vagy indítsd el a szervert — első indításkor települnek.'
-  packLoaderHint: 'Ehhez a csomaghoz modbetöltő kell. Válaszd ki a szükséges Minecraft- és betöltőverziókat; a betöltő a szerver indításakor települ.'
-  packLoaderIncomplete: 'A szerver telepítése megszakadt vagy sikertelen volt. Használd a Telepítést az újrapróbáláshoz ugyanazzal a verzióval.'
-  copyAddress: 'Cím másolása'
-  difficulty: 'Nehézség'
-  failedToStart: 'A kiszolgáló váratlanul leállt. A részletekért ellenőrizd a fenti naplót és a crash-reports mappát.'
-  forceStop: 'Kényszerű leállítás'
-  tabTitle: 'Dedikált szerver'
-  portInUse: 'A(z) {port} port már foglalt. A kiszolgáló nem indulhat el.'
-  propertiesSaved: 'Mentve.'
-  propertiesTitle: 'Kiszolgáló tulajdonságok'
-  whitelist: 'Fehérlista'
   remoteActionSuccess: Done.
   remoteAdmin: Távoli szerver adminisztráció
   remoteAuthMethod: Hitelesítés
@@ -1988,6 +1963,28 @@ server:
   worldPreserve: Célvilág megőrzése
   targetTogether: "XMCL Together"
   targetTogetherHint: "Kezelt felhőszerver az XMCL Together segítségével — telepítsd ennek a példánynak a modpackját, és csak futás közben fizess."
+  closeWhileRunningTitle: A szerver még mindig fut
+  closeWhileRunningBody: Egy dedikált szerver még mindig fut. Ha kilépsz most, a háttérben fut tovább, és a Launcher újraindítás után már nem tudja kezelni. Manuálisan kell leállítanod, például a rendszer feladatkezelőjével.
+  closeWhileRunningQuit: Kilépés mindenképp
+  closeWhileStartingTitle: A szerver indul
+  closeWhileStartingBody: Egy dedikált szerver indul. Ha kilépsz most, az indítás megszakad, és lehet, hogy a szerver nem indul el.
+  installPack: 'Szerver telepítése'
+  command: 'Szerverparancs'
+  sendCommand: 'Küldés'
+  processExited: 'A szerverfolyamat leállt ({status}).'
+  packVersionsHint: 'A szerver telepítve van és indításra kész.'
+  packBundledHint: 'A szerverfájlok még nincsenek telepítve. Használd a Telepítést a letöltéshez, vagy indítsd el a szervert — első indításkor települnek.'
+  packLoaderHint: 'Ehhez a csomaghoz modbetöltő kell. Válaszd ki a szükséges Minecraft- és betöltőverziókat; a betöltő a szerver indításakor települ.'
+  packLoaderIncomplete: 'A szerver telepítése megszakadt vagy sikertelen volt. Használd a Telepítést az újrapróbáláshoz ugyanazzal a verzióval.'
+  copyAddress: 'Cím másolása'
+  difficulty: 'Nehézség'
+  failedToStart: 'A kiszolgáló váratlanul leállt. A részletekért ellenőrizd a fenti naplót és a crash-reports mappát.'
+  forceStop: 'Kényszerű leállítás'
+  tabTitle: 'Dedikált szerver'
+  portInUse: 'A(z) {port} port már foglalt. A kiszolgáló nem indulhat el.'
+  propertiesSaved: 'Mentve.'
+  propertiesTitle: 'Kiszolgáló tulajdonságok'
+  whitelist: 'Fehérlista'
 serverStatus:
   nohost: Nem található a kiszolgáló!
   ping: Pingelés...
@@ -2456,8 +2453,6 @@ setting:
   aiAgentApiKeyStored: Kulcs elmentve — írj a cseréhez
   aiAgentBuiltin: Beépített
   aiAgentEndpointDescription: Chat completions végpont URL címe.
-  aiAgentApiProtocol: API-protokoll
-  aiAgentApiProtocolDescription: A formátum, amelyet az indító a végpontod hívásához használ (OpenAI-, Anthropic- vagy Google-stílus).
   aiAgentModelDescription: A chat completion kérésekben küldendő modell neve.
   aiAgentProviderTitle: AI-szolgáltató
   useDesktopBackground: Jelenlegi asztali háttérkép használata
@@ -2675,7 +2670,6 @@ shared:
   enable: Engedélyezés
   filter: Szűrő
   install: Telepítés
-  installing: 'Telepítés folyamatban'
   installed: Telepítve
   keepSelected: Tartsa kiválasztva
   manage: Modok kezelése
@@ -2707,6 +2701,7 @@ shared:
   failed: Sikertelen
   view: Megtekintés
   loading: 'Betöltés...'
+  installing: 'Telepítés folyamatban'
 sidebar:
   pin: Rögzít
   unpin: Rögzítés feloldása
@@ -3898,3 +3893,7 @@ forgeZip:
   enable: "ZIP erőforráscsomagok indexelése"
   description: "A következő indításkor egy Java-ügynök memóriabeli indexszel gyorsítja az erőforrások keresését."
   unsupported: "Szükséges a {loader} és a Minecraft {versions}"
+
+
+importServerModpack:
+  name: Szerver modpack importálása

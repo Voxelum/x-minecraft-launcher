@@ -1,5 +1,4 @@
 AppAddInstanceDialog:
-  aiAgentApiProtocol: Protokół API
   choiceTitle: Wykryto wiele profili uruchamiania. Wybierz jeden do zaimportowania.
   createTitle: Utwórz instancję
   serverTitle: Wprowadź adres serwera
@@ -217,9 +216,9 @@ baseSetting:
     saved: Zapisano
     status: Status
     stopped: Zatrzymano
-    starting: Uruchamianie
     vanilla: Vanilla
     offline: Archiwum offline
+    starting: Uruchamianie
 browseApp:
   createShortcut: Utwórz skrót
   default: DEFAULT
@@ -486,8 +485,6 @@ gameType:
 help: Pomoc
 home: Strona główna
 import: Importuj
-importServerModpack:
-  name: Importuj modpack serwera
 importModpack:
   fromFileSubtitle: Wybierz plik .zip lub .mrpack
   fromUrl: Z linku / adresu URL...
@@ -692,9 +689,6 @@ instanceUpdate:
   update: Rozpoczęcie aktualizacji
   noFiles: Brak zmian w plikach
 instances:
-  tabClient: Klient
-  tabServer: Serwer
-  createServer: Utwórz serwer
   add: Utwórz instancję
   addCurseForgeDescription: |-
     Importuj z folderu danych curveforge.
@@ -723,6 +717,9 @@ instances:
   addPrismDescription: Importuj istniejącą instancję PrismLauncher.
   instanceCount: '{count} instancji'
   folder: Folder
+  tabClient: Klient
+  tabServer: Serwer
+  createServer: Utwórz serwer
 items:
   count: '{count} pozycje'
   total: '{total} całkowity'
@@ -1895,11 +1892,6 @@ localCollection:
   noMatchingMods: Żadne mody nie pasują do Twojego wyszukiwania
   addSelectedMods: Dodaj {count} modów
 server:
-  closeWhileRunningTitle: Serwer nadal działa
-  closeWhileRunningBody: Dedykowany serwer nadal działa. Jeśli wyjdziesz teraz, będzie działał w tle, a Launcher nie będzie mógł nim zarządzać po ponownym otwarciu. Będziesz musiał zatrzymać go ręcznie, na przykład menedżerem zadań systemu.
-  closeWhileRunningQuit: Wyjdź mimo to
-  closeWhileStartingTitle: Serwer uruchamia się
-  closeWhileStartingBody: Dedykowany serwer uruchamia się. Jeśli wyjdziesz teraz, uruchamianie zostanie przerwane i serwer może się nie uruchomić.
   launch: Uruchom serwer
   stop: Zatrzymaj serwer
   acceptingMinecraftVersion: Akceptowanie wersji Minecraft
@@ -1948,23 +1940,6 @@ server:
   clearLog: Wyczyść dziennik
   log: Dziennik serwera
   logWaiting: Dane wyjściowe serwera pojawią się tutaj po uruchomieniu.
-  installPack: 'Zainstaluj serwer'
-  command: 'Polecenie serwera'
-  sendCommand: 'Wyślij'
-  processExited: 'Proces serwera zakończył się ({status}).'
-  packVersionsHint: 'Serwer jest zainstalowany i gotowy do uruchomienia.'
-  packBundledHint: 'Pliki serwera nie są jeszcze zainstalowane. Użyj przycisku Instaluj, aby je pobrać, albo uruchom serwer — zainstalują się przy pierwszym starcie.'
-  packLoaderHint: 'Ta paczka wymaga loadera modów. Wybierz wymagane wersje Minecrafta i loadera; loader zostanie zainstalowany przy uruchomieniu serwera.'
-  packLoaderIncomplete: 'Instalacja serwera została przerwana lub się nie powiodła. Użyj Instaluj, aby spróbować ponownie z tą samą wersją.'
-  copyAddress: 'Kopiuj adres'
-  difficulty: 'Trudność'
-  failedToStart: 'Serwer zakończył się nieoczekiwanie. Sprawdź powyższy log i folder crash-reports, aby uzyskać szczegóły.'
-  forceStop: 'Wymuś zatrzymanie'
-  tabTitle: 'Serwer dedykowany'
-  portInUse: 'Port {port} jest już zajęty. Serwer może nie wystartować.'
-  propertiesSaved: 'Zapisano.'
-  propertiesTitle: 'Właściwości serwera'
-  whitelist: 'Biała lista'
   remoteActionSuccess: Done.
   remoteAdmin: Zdalna administracja serwerem
   remoteAuthMethod: Uwierzytelnianie
@@ -2072,6 +2047,28 @@ server:
   worldPreserve: Zachowaj istniejący świat serwera
   targetTogether: "XMCL Together"
   targetTogetherHint: "Zarządzany serwer w chmurze przez XMCL Together — wdróż paczkę modów tej instancji i płać tylko za czas działania."
+  closeWhileRunningTitle: Serwer nadal działa
+  closeWhileRunningBody: Dedykowany serwer nadal działa. Jeśli wyjdziesz teraz, będzie działał w tle, a Launcher nie będzie mógł nim zarządzać po ponownym otwarciu. Będziesz musiał zatrzymać go ręcznie, na przykład menedżerem zadań systemu.
+  closeWhileRunningQuit: Wyjdź mimo to
+  closeWhileStartingTitle: Serwer uruchamia się
+  closeWhileStartingBody: Dedykowany serwer uruchamia się. Jeśli wyjdziesz teraz, uruchamianie zostanie przerwane i serwer może się nie uruchomić.
+  installPack: 'Zainstaluj serwer'
+  command: 'Polecenie serwera'
+  sendCommand: 'Wyślij'
+  processExited: 'Proces serwera zakończył się ({status}).'
+  packVersionsHint: 'Serwer jest zainstalowany i gotowy do uruchomienia.'
+  packBundledHint: 'Pliki serwera nie są jeszcze zainstalowane. Użyj przycisku Instaluj, aby je pobrać, albo uruchom serwer — zainstalują się przy pierwszym starcie.'
+  packLoaderHint: 'Ta paczka wymaga loadera modów. Wybierz wymagane wersje Minecrafta i loadera; loader zostanie zainstalowany przy uruchomieniu serwera.'
+  packLoaderIncomplete: 'Instalacja serwera została przerwana lub się nie powiodła. Użyj Instaluj, aby spróbować ponownie z tą samą wersją.'
+  copyAddress: 'Kopiuj adres'
+  difficulty: 'Trudność'
+  failedToStart: 'Serwer zakończył się nieoczekiwanie. Sprawdź powyższy log i folder crash-reports, aby uzyskać szczegóły.'
+  forceStop: 'Wymuś zatrzymanie'
+  tabTitle: 'Serwer dedykowany'
+  portInUse: 'Port {port} jest już zajęty. Serwer może nie wystartować.'
+  propertiesSaved: 'Zapisano.'
+  propertiesTitle: 'Właściwości serwera'
+  whitelist: 'Biała lista'
 serverStatus:
   nohost: Nie mogę znaleźć hosta!
   ping: Ping...
@@ -2538,8 +2535,6 @@ setting:
   aiAgentApiKeyStored: Klucz zapisany — zacznij pisać, aby zastąpić
   aiAgentBuiltin: Wbudowany
   aiAgentEndpointDescription: Adres URL endpointu chat completions.
-  aiAgentApiProtocol: Protokół API
-  aiAgentApiProtocolDescription: Format żądań, których launcher używa do wywoływania Twojego endpointu (styl OpenAI, Anthropic lub Google).
   aiAgentModelDescription: Nazwa modelu do wysyłania w zapytaniach chat completions.
   aiAgentProviderTitle: Dostawca AI
   appImageUpdateMode: Zarządzanie aktualizacjami AppImage
@@ -2760,7 +2755,6 @@ shared:
   failed: Niepowodzenie
   filter: Filtruj
   install: Instaluj
-  installing: 'Instalowanie'
   installed: Zainstalowe
   keepSelected: Zachowaj wybrane
   manage: Zarządzaj
@@ -2783,6 +2777,7 @@ shared:
   delete: Usuń
   view: Zobacz
   loading: 'Ładowanie...'
+  installing: 'Instalowanie'
 sidebar:
   pin: Przypnij
   unpin: Odepnij
@@ -3884,3 +3879,7 @@ forgeZip:
   enable: "Indeksuj paczki zasobów ZIP"
   description: "Przy kolejnym uruchomieniu agent Java utworzy indeks w pamięci, aby przyspieszyć wyszukiwanie zasobów."
   unsupported: "Wymaga {loader} dla Minecraft {versions}"
+
+
+importServerModpack:
+  name: Importuj modpack serwera

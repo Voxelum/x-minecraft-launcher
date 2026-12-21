@@ -1,5 +1,4 @@
 AppAddInstanceDialog:
-  aiAgentApiProtocol: API 通訊協定
   choiceTitle: |-
     我哋發現多個啟動設定檔案。
     請選擇其中嘅一項進行匯入。
@@ -321,8 +320,8 @@ baseSetting:
     saved: 已儲存
     status: 狀態
     stopped: 未运行
-    starting: 啟動中
     vanilla: 原版
+    starting: 啟動中
 browseApp:
   createShortcut: 建立捷徑
   default: 預設
@@ -603,8 +602,6 @@ gameType:
 help: 幫助
 home: 主頁
 import: 匯入
-importServerModpack:
-  name: 匯入伺服器模組包
 importModpack:
   fromFileSubtitle: 選擇 .zip 或 .mrpack 檔案
   fromUrl: 透過連結 / URL...
@@ -819,9 +816,6 @@ instanceUpdate:
   title: 更新實例
   update: 開始更新實例
 instances:
-  tabClient: 用戶端
-  tabServer: 伺服器
-  createServer: 建立伺服器
   add: 建立實例
   addCurseForgeDescription: |-
     從 CurseForge 儲存資料夾匯入。
@@ -852,6 +846,9 @@ instances:
   linkSharedFolders: 在多個實例間共享檔案夹
   linkSharedFoldersHint: 将这些檔案夹建立为指向啟動器共享檔案夹的連結，使此實例与其他所有已連結的實例共享其內容。这不是復製——在一個實例中所做的更改会顯示在所有實例中。未勾選的檔案夹将保持此實例私有。
   linkFailed: 無法将 {folder} 檔案夹連結到共享檔案夹
+  tabClient: 用戶端
+  tabServer: 伺服器
+  createServer: 建立伺服器
 items:
   count: '{count} 個'
   total: 共 {total} 個
@@ -2024,11 +2021,6 @@ search:
   noResults: 找唔到結果
   pageSize: 每頁結果數
 server:
-  closeWhileRunningTitle: 伺服器仍在執行
-  closeWhileRunningBody: 仍有专用伺服器在執行。如果現在離開，它會在背景繼續執行，且重新開啟啟動器後將無法再對其進行管理。您需要手動停止它，例如使用系統的工作管理員。
-  closeWhileRunningQuit: 仍然離開
-  closeWhileStartingTitle: 伺服器正在啟動
-  closeWhileStartingBody: 专用伺服器正在啟動。如果現在離開，啟動過程將被中斷，伺服器可能無法完成啟動。
   launch: 啟動伺服端
   stop: 停止伺服端
   acceptingMinecraftVersion: 接受 Minecraft 版本
@@ -2077,23 +2069,6 @@ server:
   clearLog: 清空日志
   log: 伺服端日志
   logWaiting: 啟動伺服端后，输出将显示在这里。
-  installPack: '安裝伺服端'
-  command: '伺服端指令'
-  sendCommand: '傳送'
-  processExited: '伺服端程序已結束（{status}）。'
-  packVersionsHint: '伺服器已安裝，可以啟動。'
-  packBundledHint: '伺服器檔案尚未安裝。使用「安裝」按鈕下載,或在啟動伺服器時於首次啟動自動安裝。'
-  packLoaderHint: '此模組包需要模組載入器。請選擇所需的 Minecraft 與載入器版本；載入器將於伺服器啟動時安裝。'
-  packLoaderIncomplete: '伺服器安裝被中斷或失敗。使用「安裝」按鈕以相同版本重試。'
-  copyAddress: '複製位址'
-  difficulty: '難度'
-  failedToStart: '伺服器意外結束。請查看上方記錄和 crash-reports 資料夾以了解更多。'
-  forceStop: '強制停止'
-  tabTitle: '专用服务器'
-  portInUse: '連接埠 {port} 已被使用。伺服器可能無法啟動。'
-  propertiesSaved: '已儲存。'
-  propertiesTitle: '伺服器屬性'
-  whitelist: '白名單'
   remoteActionSuccess: 操作完成。
   remoteAdmin: SSH 伺服端
   remoteAuthMethod: 身份驗證
@@ -2201,6 +2176,28 @@ server:
   worldPreserve: 保留目标现有世界
   targetTogether: "XMCL Together"
   targetTogetherHint: "透過 XMCL Together 託管雲端伺服器，一鍵部署目前實例整合包，按遊玩時長計費。"
+  closeWhileRunningTitle: 伺服器仍在執行
+  closeWhileRunningBody: 仍有专用伺服器在執行。如果現在離開，它會在背景繼續執行，且重新開啟啟動器後將無法再對其進行管理。您需要手動停止它，例如使用系統的工作管理員。
+  closeWhileRunningQuit: 仍然離開
+  closeWhileStartingTitle: 伺服器正在啟動
+  closeWhileStartingBody: 专用伺服器正在啟動。如果現在離開，啟動過程將被中斷，伺服器可能無法完成啟動。
+  installPack: '安裝伺服端'
+  command: '伺服端指令'
+  sendCommand: '傳送'
+  processExited: '伺服端程序已結束（{status}）。'
+  packVersionsHint: '伺服器已安裝，可以啟動。'
+  packBundledHint: '伺服器檔案尚未安裝。使用「安裝」按鈕下載,或在啟動伺服器時於首次啟動自動安裝。'
+  packLoaderHint: '此模組包需要模組載入器。請選擇所需的 Minecraft 與載入器版本；載入器將於伺服器啟動時安裝。'
+  packLoaderIncomplete: '伺服器安裝被中斷或失敗。使用「安裝」按鈕以相同版本重試。'
+  copyAddress: '複製位址'
+  difficulty: '難度'
+  failedToStart: '伺服器意外結束。請查看上方記錄和 crash-reports 資料夾以了解更多。'
+  forceStop: '強制停止'
+  tabTitle: '专用服务器'
+  portInUse: '連接埠 {port} 已被使用。伺服器可能無法啟動。'
+  propertiesSaved: '已儲存。'
+  propertiesTitle: '伺服器屬性'
+  whitelist: '白名單'
 serverStatus:
   nohost: 找唔到伺服器！
   ping: 延遲
@@ -2237,8 +2234,6 @@ setting:
   agentControlServerTitle: MCP 伺服器
   aiAgentEndpoint: AI 助理終端點
   aiAgentEndpointDescription: 對話補全（Chat completions）的終端點 URL。
-  aiAgentApiProtocol: API 通訊協定
-  aiAgentApiProtocolDescription: 啟動器呼叫你的端點時使用的要求格式（OpenAI、Anthropic 或 Google 風格）。
   aiAgentEndpointPlaceholder: https://api.openai.com/v1/chat/completions
   aiAgentModelPlaceholder: gpt-5.6 或 claude-sonnet-4-5
   aiAgentModel: AI 助理模型
@@ -2800,7 +2795,6 @@ shared:
   enable: 啟用
   filter: 搜尋
   install: 安裝
-  installing: '正在安裝'
   installed: 已安裝
   keepSelected: 保持選擇
   manage: 管理
@@ -2828,6 +2822,7 @@ shared:
   unused: 未使用
   failed: 失敗
   loading: '載入中...'
+  installing: '正在安裝'
 sidebar:
   pin: 釘選
   unpin: 取消釘選
@@ -3915,3 +3910,7 @@ forgeZip:
   enable: "啟用 ZIP 資源包索引"
   description: "下次啟動時透過 Java 代理程式在記憶體中建立索引，加快資源掃描。"
   unsupported: "僅支援 {loader} {versions}"
+
+
+importServerModpack:
+  name: 匯入伺服器模組包

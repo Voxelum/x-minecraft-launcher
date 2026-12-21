@@ -1,5 +1,4 @@
 AppAddInstanceDialog:
-  aiAgentApiProtocol: بروتوكول API
   choiceTitle: تم اكتشاف ملفات تعريف تشغيل متعددة. الرجاء تحديد واحد لاستيراده.
   createTitle: إنشاء مثيل
   serverTitle: أدخل عنوان الخادم الخاص بك
@@ -218,8 +217,8 @@ baseSetting:
     saved: تم الحفظ
     status: الحالة
     stopped: متوقف
-    starting: جارٍ البدء
     vanilla: فانيلا (أصلي)
+    starting: جارٍ البدء
 browseApp:
   createShortcut: إنشاء اختصار
   default: تقصير
@@ -494,8 +493,6 @@ gameType:
 help: يساعد
 home: بيت
 import: استيراد
-importServerModpack:
-  name: استيراد حزمة تعديلات الخادم
 importModpack:
   fromFileSubtitle: اختر ملف .zip أو .mrpack
   fromUrl: من رابط / URL...
@@ -697,9 +694,6 @@ instanceUpdate:
   title: تحديث المثيل
   update: ابدأ التحديث
 instances:
-  tabClient: العميل
-  tabServer: الخادم
-  createServer: إنشاء خادم
   add: إنشاء مثيل
   addCurseForgeDescription: الاستيراد من مجلد بيانات CurseForge. تحتاج إلى تحديد مجلد البيانات الجذر الخاص بـ CurseForge
   addDescription: إنشاء مثيل جديد من البداية
@@ -722,6 +716,9 @@ instances:
   linkSharedFoldersHint: أنشئ هذه المجلدات كروابط إلى المجلدات المشتركة للمشغّل حتى تشارك هذه النسخة محتواها مع جميع النسخ المرتبطة الأخرى. هذه ليست نسخة — التغييرات التي تُجرى في نسخة واحدة تظهر في جميع النسخ. تبقى المجلدات غير المحددة خاصة بهذه النسخة.
   linkFailed: فشل ربط المجلد {folder} بالمجلد المشترك
   instanceCount: '{count} نسخة'
+  tabClient: العميل
+  tabServer: الخادم
+  createServer: إنشاء خادم
 items:
   count: '{count} العناصر'
   total: '{total} الإجمالي'
@@ -1785,11 +1782,6 @@ search:
   noResults: لا توجد نتائج
   pageSize: عدد النتائج في كل صفحة
 server:
-  closeWhileRunningTitle: الخادم لا يزال يعمل
-  closeWhileRunningBody: لا يزال خادم مخصص يعمل. إذا خرجت الآن، فسيستمر في العمل في الخلفية، ولن يتمكن المشغل من إدارته بعد إعادة فتحه. ستحتاج إلى إيقافه يدويًا، مثلًا عبر مدير المهام في نظامك.
-  closeWhileRunningQuit: اخرج على أي حال
-  closeWhileStartingTitle: الخادم قيد البدء
-  closeWhileStartingBody: لا يزال خادم مخصص قيد البدء. إذا خرجت الآن، فسيتم مقاطعة البدء وقد لا يكتمل تشغيل الخادم.
   launch: تشغيل الخادم
   stop: إيقاف الخادم
   acceptingMinecraftVersion: قبول نسخة ماينكرافت
@@ -1838,23 +1830,6 @@ server:
   clearLog: مسح السجل
   log: سجل الخادم
   logWaiting: في انتظار مخرجات الخادم...
-  installPack: 'تثبيت الخادم'
-  command: 'أمر الخادم'
-  sendCommand: 'إرسال'
-  processExited: 'انتهت عملية الخادم ({status}).'
-  packVersionsHint: 'تم تثبيت الخادم وهو جاهز للبدء.'
-  packBundledHint: 'لم تُثبَّت ملفات الخادم بعد. استخدم تثبيت لتنزيلها، أو شغّل الخادم لتُثبَّت عند أول تشغيل.'
-  packLoaderHint: 'تحتاج هذه الحزمة إلى محمّل مودات. اختر إصدارات Minecraft والمحمّل المطلوبة؛ سيُثبَّت المحمّل عند بدء الخادم.'
-  packLoaderIncomplete: 'تم إيقاف تثبيت الخادم أو فشل. استخدم تثبيت للمحاولة مرة أخرى بالإصدار نفسه.'
-  copyAddress: 'نسخ العنوان'
-  difficulty: 'الصعوبة'
-  failedToStart: 'خرج الخادم بشكل غير متوقع. تحقق من السجل أعلاه ومن مجلد crash-reports للحصول على التفاصيل.'
-  forceStop: 'إيقاف قسري'
-  tabTitle: 'الخادم المخصص'
-  portInUse: 'المنفذ {port} مستخدم بالفعل. قد يفشل الخادم في البدء.'
-  propertiesSaved: 'تم الحفظ.'
-  propertiesTitle: 'خصائص الخادم'
-  whitelist: 'القائمة البيضاء'
   remoteActionSuccess: Done.
   remoteAdmin: إدارة الخادم عن بعد
   remoteAuthMethod: المصادقة
@@ -1962,6 +1937,28 @@ server:
   worldPreserve: الحفاظ على عالم الخادم البعيد
   targetTogether: "XMCL Together"
   targetTogetherHint: "خادم سحابي مُدار عبر XMCL Together — انشر حزمة مودات هذه النسخة وادفع فقط أثناء التشغيل."
+  closeWhileRunningTitle: الخادم لا يزال يعمل
+  closeWhileRunningBody: لا يزال خادم مخصص يعمل. إذا خرجت الآن، فسيستمر في العمل في الخلفية، ولن يتمكن المشغل من إدارته بعد إعادة فتحه. ستحتاج إلى إيقافه يدويًا، مثلًا عبر مدير المهام في نظامك.
+  closeWhileRunningQuit: اخرج على أي حال
+  closeWhileStartingTitle: الخادم قيد البدء
+  closeWhileStartingBody: لا يزال خادم مخصص قيد البدء. إذا خرجت الآن، فسيتم مقاطعة البدء وقد لا يكتمل تشغيل الخادم.
+  installPack: 'تثبيت الخادم'
+  command: 'أمر الخادم'
+  sendCommand: 'إرسال'
+  processExited: 'انتهت عملية الخادم ({status}).'
+  packVersionsHint: 'تم تثبيت الخادم وهو جاهز للبدء.'
+  packBundledHint: 'لم تُثبَّت ملفات الخادم بعد. استخدم تثبيت لتنزيلها، أو شغّل الخادم لتُثبَّت عند أول تشغيل.'
+  packLoaderHint: 'تحتاج هذه الحزمة إلى محمّل مودات. اختر إصدارات Minecraft والمحمّل المطلوبة؛ سيُثبَّت المحمّل عند بدء الخادم.'
+  packLoaderIncomplete: 'تم إيقاف تثبيت الخادم أو فشل. استخدم تثبيت للمحاولة مرة أخرى بالإصدار نفسه.'
+  copyAddress: 'نسخ العنوان'
+  difficulty: 'الصعوبة'
+  failedToStart: 'خرج الخادم بشكل غير متوقع. تحقق من السجل أعلاه ومن مجلد crash-reports للحصول على التفاصيل.'
+  forceStop: 'إيقاف قسري'
+  tabTitle: 'الخادم المخصص'
+  portInUse: 'المنفذ {port} مستخدم بالفعل. قد يفشل الخادم في البدء.'
+  propertiesSaved: 'تم الحفظ.'
+  propertiesTitle: 'خصائص الخادم'
+  whitelist: 'القائمة البيضاء'
 serverStatus:
   nohost: لا يمكن العثور على المضيف!
   ping: بينغ...
@@ -2415,8 +2412,6 @@ setting:
   aiAgentApiKey: مفتاح API لوكيل الذكاء الاصطناعي
   aiAgentEndpoint: نقطة نهاية وكيل الذكاء الاصطناعي
   aiAgentEndpointDescription: عنوان URL لنقطة نهاية إكمال المحادثات.
-  aiAgentApiProtocol: بروتوكول API
-  aiAgentApiProtocolDescription: تنسيق الطلبات الذي يستخدمه المشغّل للاتصال بنقطة نهايتك (أسلوب OpenAI أو Anthropic أو Google).
   aiAgentModel: نموذج وكيل الذكاء الاصطناعي
   aiAgentModelDescription: اسم النموذج المطلوب إرساله في طلبات إكمال الدردشة.
   aiAgentProviderTitle: مزود الذكاء الاصطناعي
@@ -2641,7 +2636,6 @@ shared:
   enable: يُمكَِن
   filter: فلتر
   install: ثَبَّتَ
-  installing: 'جارٍ التثبيت'
   installed: تم التثبيت
   keepSelected: إبقاء المحدد
   manage: يدير
@@ -2674,6 +2668,7 @@ shared:
   copyFailedHint: تعذر النسخ إلى الحافظة
   save: حفظ
   loading: 'جارٍ التحميل...'
+  installing: 'جارٍ التثبيت'
 sidebar:
   pin: دبوس
   unpin: إزالة التثبيت
@@ -3840,3 +3835,7 @@ forgeZip:
   enable: "فهرسة حزم موارد ZIP"
   description: "تسريع فحص الموارد عند التشغيل التالي باستخدام وكيل Java وفهرس في الذاكرة."
   unsupported: "يتطلب {loader} لإصدار Minecraft {versions}"
+
+
+importServerModpack:
+  name: استيراد حزمة تعديلات الخادم

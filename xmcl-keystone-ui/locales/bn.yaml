@@ -1,5 +1,4 @@
 AppAddInstanceDialog:
-  aiAgentApiProtocol: API প্রোটোকল
   choiceTitle: একাধিক লঞ্চ প্রোফাইল পাওয়া গেছে। অনুগ্রহ করে আমদানি করার জন্য একটি বেছে নিন।
   createTitle: ইনস্ট্যান্স তৈরি করুন
   serverTitle: আপনার সার্ভার ঠিকানা লিখুন
@@ -316,8 +315,8 @@ baseSetting:
     saved: সংরক্ষিত
     status: স্থিতি
     stopped: বন্ধ
-    starting: শুরু হচ্ছে
     vanilla: ভ্যানিলা
+    starting: শুরু হচ্ছে
 browseApp:
   createShortcut: শর্টকাট তৈরি করুন
   default: ডিফল্ট
@@ -592,8 +591,6 @@ gameType:
 help: সাহায্য
 home: হোম
 import: আমদানি
-importServerModpack:
-  name: সার্ভার মডপ্যাক ইমপোর্ট করুন
 importModpack:
   fromFileSubtitle: .zip বা .mrpack ফাইল বেছে নিন
   fromUrl: লিঙ্ক / URL থেকে...
@@ -795,9 +792,6 @@ instanceUpdate:
   title: ইন্সট্যান্স আপডেট করুন
   update: আপডেট শুরু করুন
 instances:
-  tabClient: ক্লায়েন্ট
-  tabServer: সার্ভার
-  createServer: সার্ভার তৈরি করুন
   add: ইনস্ট্যান্স তৈরি করুন
   addCurseForgeDescription: curseforge ডেটা ফোল্ডার থেকে ইম্পোর্ট করুন। আপনাকে curseforge-এর রুট ডেটা ফোল্ডারটি নির্বাচন করতে হবে
   addDescription: নতুন করে একটি নতুন ইন্সট্যান্স তৈরি করুন
@@ -820,6 +814,9 @@ instances:
   linkSharedFolders: ইনস্ট্যান্সগুলোর মধ্যে ফোল্ডার শেয়ার করুন
   linkSharedFoldersHint: এই ফোল্ডারগুলোকে লঞ্চারের শেয়ার করা ফোল্ডারের লিংক হিসেবে তৈরি করুন যাতে এই ইনস্ট্যান্স অন্যান্য সমস্ত সংযুক্ত ইনস্ট্যান্সের সাথে কন্টেন্ট শেয়ার করতে পারে। এটি কোনো কপি নয় — একটি ইনস্ট্যান্সে হওয়া পরিবর্তন সবগুলোতে দৃশ্যমান হবে। টিক না দেওয়া ফোল্ডারগুলো এই ইনস্ট্যান্সের নিজস্ব থাকবে।
   linkFailed: '{folder} ফোল্ডারটি শেয়ার করা ফোল্ডারের সাথে লিংক করতে ব্যর্থ হয়েছে'
+  tabClient: ক্লায়েন্ট
+  tabServer: সার্ভার
+  createServer: সার্ভার তৈরি করুন
 items:
   count: '{count}টি আইটেম'
   total: মোট {total}টি
@@ -1969,11 +1966,6 @@ search:
   noResults: কোনো ফলাফল পাওয়া যায়নি
   pageSize: প্রতি পৃষ্ঠায় ফলাফলের সংখ্যা
 server:
-  closeWhileRunningTitle: সার্ভার এখনও চলছে
-  closeWhileRunningBody: একটি ডেডিকেটেড সার্ভার এখনও চলছে। আপনি এখন প্রস্থান করলে এটি ব্যাকগ্রাউন্ডে চলতে থাকবে এবং লঞ্চার পরে আবার খোলার পর এটি আর পরিচালনা করতে পারবে না। আপনাকে এটি ম্যানুয়ালি থামাতে হবে, যেমন সিস্টেমের টাস্ক ম্যানেজার দিয়ে।
-  closeWhileRunningQuit: তবুও প্রস্থান করুন
-  closeWhileStartingTitle: সার্ভার শুরু হচ্ছে
-  closeWhileStartingBody: একটি ডেডিকেটেড সার্ভার শুরু হচ্ছে। আপনি এখন প্রস্থান করলে শুরু প্রক্রিয়াটি বাধাপ্রাপ্ত হবে এবং সার্ভারটি সম্ভবত শুরু হতে পারবে না।
   launch: সার্ভার চালু করুন
   stop: সার্ভার বন্ধ করুন
   acceptingMinecraftVersion: মাইনক্রাফট সংস্করণ গ্রহণ করা হচ্ছে
@@ -2022,23 +2014,6 @@ server:
   clearLog: লগ সাফ করুন
   log: সার্ভার লগ
   logWaiting: সার্ভার আউটপুটের জন্য অপেক্ষা করা হচ্ছে...
-  installPack: 'সার্ভার ইনস্টল করুন'
-  command: 'সার্ভার কমান্ড'
-  sendCommand: 'পাঠান'
-  processExited: 'সার্ভার প্রক্রিয়া শেষ হয়েছে ({status})।'
-  packVersionsHint: 'সার্ভার ইনস্টল হয়েছে এবং শুরু হওয়ার জন্য প্রস্তুত।'
-  packBundledHint: 'সার্ভার ফাইল এখনো ইনস্টল হয়নি। নামাতে ইনস্টল ব্যবহার করুন, অথবা সার্ভার চালু করলে প্রথম লঞ্চতেই ইনস্টল হবে।'
-  packLoaderHint: 'এই প্যাকের একটি মড লোডার প্রয়োজন। প্রয়োজনীয় Minecraft ও লোডার সংস্করণ বেছে নিন; লোডার সার্ভার শুরু হলে ইনস্টল হবে।'
-  packLoaderIncomplete: 'সার্ভার ইনস্টলেশন বাধাগ্রস্ত বা ব্যর্থ হয়েছে। একই সংস্করণে আবার চেষ্টা করতে ইনস্টল ব্যবহার করুন।'
-  copyAddress: 'ঠিকানা কপি করুন'
-  difficulty: 'কঠিনতা'
-  failedToStart: 'সার্ভার অপ্রত্যাশিতভাবে বন্ধ হয়েছে। বিস্তারিতের জন্য উপরের লগ এবং crash-reports ফোল্ডার দেখুন।'
-  forceStop: 'বালপূর্বক থামান'
-  tabTitle: 'ডেডিকেটেড সার্ভার'
-  portInUse: '{port} পোর্টটি ইতিমধ্যে ব্যবহৃত হচ্ছে। সার্ভার শুরু ব্যর্থ হতে পারে।'
-  propertiesSaved: 'সংরক্ষিত হয়েছে।'
-  propertiesTitle: 'সার্ভার বৈশিষ্ট্য'
-  whitelist: 'হোয়াইটলিস্ট'
   remoteActionSuccess: Done.
   remoteAdmin: রিমোট সার্ভার অ্যাডমিন
   remoteAuthMethod: প্রমাণীকরণ
@@ -2146,6 +2121,28 @@ server:
   worldPreserve: টার্গেট বিশ্ব সংরক্ষণ করুন
   targetTogether: "XMCL Together"
   targetTogetherHint: "XMCL Together-এর মাধ্যমে পরিচালিত ক্লাউড সার্ভার — এই ইনস্ট্যান্সের মডপ্যাক ডিপ্লয় করুন এবং শুধুমাত্র চালু থাকাকালীন অর্থ প্রদান করুন।"
+  closeWhileRunningTitle: সার্ভার এখনও চলছে
+  closeWhileRunningBody: একটি ডেডিকেটেড সার্ভার এখনও চলছে। আপনি এখন প্রস্থান করলে এটি ব্যাকগ্রাউন্ডে চলতে থাকবে এবং লঞ্চার পরে আবার খোলার পর এটি আর পরিচালনা করতে পারবে না। আপনাকে এটি ম্যানুয়ালি থামাতে হবে, যেমন সিস্টেমের টাস্ক ম্যানেজার দিয়ে।
+  closeWhileRunningQuit: তবুও প্রস্থান করুন
+  closeWhileStartingTitle: সার্ভার শুরু হচ্ছে
+  closeWhileStartingBody: একটি ডেডিকেটেড সার্ভার শুরু হচ্ছে। আপনি এখন প্রস্থান করলে শুরু প্রক্রিয়াটি বাধাপ্রাপ্ত হবে এবং সার্ভারটি সম্ভবত শুরু হতে পারবে না।
+  installPack: 'সার্ভার ইনস্টল করুন'
+  command: 'সার্ভার কমান্ড'
+  sendCommand: 'পাঠান'
+  processExited: 'সার্ভার প্রক্রিয়া শেষ হয়েছে ({status})।'
+  packVersionsHint: 'সার্ভার ইনস্টল হয়েছে এবং শুরু হওয়ার জন্য প্রস্তুত।'
+  packBundledHint: 'সার্ভার ফাইল এখনো ইনস্টল হয়নি। নামাতে ইনস্টল ব্যবহার করুন, অথবা সার্ভার চালু করলে প্রথম লঞ্চতেই ইনস্টল হবে।'
+  packLoaderHint: 'এই প্যাকের একটি মড লোডার প্রয়োজন। প্রয়োজনীয় Minecraft ও লোডার সংস্করণ বেছে নিন; লোডার সার্ভার শুরু হলে ইনস্টল হবে।'
+  packLoaderIncomplete: 'সার্ভার ইনস্টলেশন বাধাগ্রস্ত বা ব্যর্থ হয়েছে। একই সংস্করণে আবার চেষ্টা করতে ইনস্টল ব্যবহার করুন।'
+  copyAddress: 'ঠিকানা কপি করুন'
+  difficulty: 'কঠিনতা'
+  failedToStart: 'সার্ভার অপ্রত্যাশিতভাবে বন্ধ হয়েছে। বিস্তারিতের জন্য উপরের লগ এবং crash-reports ফোল্ডার দেখুন।'
+  forceStop: 'বালপূর্বক থামান'
+  tabTitle: 'ডেডিকেটেড সার্ভার'
+  portInUse: '{port} পোর্টটি ইতিমধ্যে ব্যবহৃত হচ্ছে। সার্ভার শুরু ব্যর্থ হতে পারে।'
+  propertiesSaved: 'সংরক্ষিত হয়েছে।'
+  propertiesTitle: 'সার্ভার বৈশিষ্ট্য'
+  whitelist: 'হোয়াইটলিস্ট'
 serverStatus:
   nohost: হোস্ট খুঁজে পাওয়া যাচ্ছে না!
   ping: পিং করা হচ্ছে...
@@ -2171,8 +2168,6 @@ setting:
   aiAgentApiKeyPlaceholder: OpenAI বা Claude প্রোভাইডারের API কী
   aiAgentEndpoint: এআই এজেন্ট এন্ডপয়েন্ট (AI Agent Endpoint)
   aiAgentEndpointDescription: চ্যাট সমাপ্তির এন্ডপয়েন্ট ইউআরএল (Endpoint URL)।
-  aiAgentApiProtocol: API প্রোটোকল
-  aiAgentApiProtocolDescription: আপনার এন্ডপয়েন্ট কল করতে লঞ্চার যে অনুরোধ ফরম্যাট ব্যবহার করে (OpenAI, Anthropic বা Google স্টাইল)।
   aiAgentEndpointPlaceholder: https://api.openai.com/v1/chat/completions
   aiAgentModelPlaceholder: gpt-5.6 বা claude-sonnet-4-5
   aiAgentModel: এআই এজেন্ট মডেল
@@ -2731,7 +2726,6 @@ shared:
   enable: সক্রিয় করুন
   filter: ফিল্টার
   install: ইনস্টল করুন
-  installing: 'ইনস্টল হচ্ছে'
   installed: ইনস্টল করা হয়েছে
   keepSelected: নির্বাচিত অংশ রাখুন
   manage: পরিচালনা করুন
@@ -2760,6 +2754,7 @@ shared:
   view: দেখুন
   upgrade: আপগ্রেড করুন
   loading: 'লোড হচ্ছে...'
+  installing: 'ইনস্টল হচ্ছে'
 sidebar:
   pin: পিন করুন
   unpin: আনপিন করুন
@@ -3840,3 +3835,7 @@ forgeZip:
   enable: "ZIP রিসোর্স প্যাক সূচিবদ্ধ করুন"
   description: "পরের বার চালুর সময় Java এজেন্ট ও মেমরির সূচি দিয়ে দ্রুত রিসোর্স খুঁজুন।"
   unsupported: "প্রয়োজন {loader} ও Minecraft {versions}"
+
+
+importServerModpack:
+  name: সার্ভার মডপ্যাক ইমপোর্ট করুন

@@ -1,5 +1,4 @@
 AppAddInstanceDialog:
-  aiAgentApiProtocol: API 프로토콜
   choiceTitle: 여러 개의 실행 프로필이 감지되었습니다. 하나를 선택하여 가져오세요.
   createTitle: 인스턴스 생성
   serverTitle: 서버 주소를 입력하세요.
@@ -218,8 +217,8 @@ baseSetting:
     saved: 저장됨
     status: 상태
     stopped: 중지됨
-    starting: 시작 중
     vanilla: 바닐라
+    starting: 시작 중
 browseApp:
   createShortcut: 바로가기 만들기
   default: 기본
@@ -483,8 +482,6 @@ gameType:
 help: 도움말
 home: 홈
 import: 가져오기
-importServerModpack:
-  name: 서버 모드팩 가져오기
 importModpack:
   fromFileSubtitle: .zip 또는 .mrpack 파일 선택
   fromUrl: 링크 / URL에서...
@@ -678,9 +675,6 @@ instanceUpdate:
   update: 업데이트 시작
   noFiles: 파일 변경 사항 없음
 instances:
-  tabClient: 클라이언트
-  tabServer: 서버
-  createServer: 서버 만들기
   add: 인스턴스 생성
   addCurseForgeDescription: CurseForge 데이터 폴더에서 가져오기. Curseforge의 루트 데이터 폴더를 선택해야 합니다
   addDescription: 처음부터 새 인스턴스 생성
@@ -703,6 +697,9 @@ instances:
   addPrismDescription: 기존 PrismLauncher 인스턴스 가져오기.
   folder: 폴더
   instanceCount: '{count}개 인스턴스'
+  tabClient: 클라이언트
+  tabServer: 서버
+  createServer: 서버 만들기
 items:
   count: '{count} 아이템'
   total: '{total} 총합'
@@ -1759,11 +1756,6 @@ search:
   noResults: 결과를 찾을 수 없습니다
   pageSize: 페이지당 결과 수
 server:
-  closeWhileRunningTitle: 서버가 계속 실행 중입니다
-  closeWhileRunningBody: 전용 서버가 계속 실행 중입니다. 지금 종료하면 서버가 백그라운드에서 계속 실행되며, 런처를 다시 열어도 관리할 수 없게 됩니다. 시스템 작업 관리자 등을 통해 수동으로 중지해야 합니다.
-  closeWhileRunningQuit: 그래도 종료
-  closeWhileStartingTitle: 서버 시작 중
-  closeWhileStartingBody: 전용 서버가 시작 중입니다. 지금 종료하면 시작 절차가 중단되어 서버가 시작을 완료하지 못할 수 있습니다.
   launch: 서버 시작
   stop: 서버 중지
   acceptingMinecraftVersion: 허용하는 마인크래프트 버전
@@ -1812,23 +1804,6 @@ server:
   clearLog: 로그 지우기
   log: 서버 로그
   logWaiting: 서버 출력은 시작 후 여기에 표시됩니다.
-  installPack: '서버 설치'
-  command: '서버 명령'
-  sendCommand: '전송'
-  processExited: '서버 프로세스가 종료되었습니다 ({status}).'
-  packVersionsHint: '서버가 설치되어 시작할 준비가 되었습니다.'
-  packBundledHint: '서버 파일이 아직 설치되지 않았습니다. "설치"를 눌러 다운로드하거나, 서버를 시작하면 첫 시작 시 설치됩니다.'
-  packLoaderHint: '이 팩에는 모드 로더가 필요합니다. 필요한 Minecraft 및 로더 버전을 선택하세요. 로더는 서버 시작 시 설치됩니다.'
-  packLoaderIncomplete: '서버 설치가 중단되었거나 실패했습니다. "설치"를 눌러 같은 버전으로 다시 시도하세요.'
-  copyAddress: '주소 복사'
-  difficulty: '난이도'
-  failedToStart: '서버가 예상치 않게 종료되었습니다. 자세한 내용은 위 로그와 crash-reports 폴더를 확인하세요.'
-  forceStop: '강제 중지'
-  tabTitle: '전용 서버'
-  portInUse: '{port} 포트가 이미 사용 중입니다. 서버가 시작되지 않을 수 있습니다.'
-  propertiesSaved: '저장됨.'
-  propertiesTitle: '서버 속성'
-  whitelist: '화이트리스트'
   remoteActionSuccess: Done.
   remoteAdmin: 원격 서버 관리
   remoteAuthMethod: 인증 방식
@@ -1936,6 +1911,28 @@ server:
   worldPreserve: 대상 서버 월드 보존
   targetTogether: "XMCL Together"
   targetTogetherHint: "XMCL Together 관리형 클라우드 서버 — 이 인스턴스의 모드팩을 배포하고 실행 중일 때만 요금을 지불합니다."
+  closeWhileRunningTitle: 서버가 계속 실행 중입니다
+  closeWhileRunningBody: 전용 서버가 계속 실행 중입니다. 지금 종료하면 서버가 백그라운드에서 계속 실행되며, 런처를 다시 열어도 관리할 수 없게 됩니다. 시스템 작업 관리자 등을 통해 수동으로 중지해야 합니다.
+  closeWhileRunningQuit: 그래도 종료
+  closeWhileStartingTitle: 서버 시작 중
+  closeWhileStartingBody: 전용 서버가 시작 중입니다. 지금 종료하면 시작 절차가 중단되어 서버가 시작을 완료하지 못할 수 있습니다.
+  installPack: '서버 설치'
+  command: '서버 명령'
+  sendCommand: '전송'
+  processExited: '서버 프로세스가 종료되었습니다 ({status}).'
+  packVersionsHint: '서버가 설치되어 시작할 준비가 되었습니다.'
+  packBundledHint: '서버 파일이 아직 설치되지 않았습니다. "설치"를 눌러 다운로드하거나, 서버를 시작하면 첫 시작 시 설치됩니다.'
+  packLoaderHint: '이 팩에는 모드 로더가 필요합니다. 필요한 Minecraft 및 로더 버전을 선택하세요. 로더는 서버 시작 시 설치됩니다.'
+  packLoaderIncomplete: '서버 설치가 중단되었거나 실패했습니다. "설치"를 눌러 같은 버전으로 다시 시도하세요.'
+  copyAddress: '주소 복사'
+  difficulty: '난이도'
+  failedToStart: '서버가 예상치 않게 종료되었습니다. 자세한 내용은 위 로그와 crash-reports 폴더를 확인하세요.'
+  forceStop: '강제 중지'
+  tabTitle: '전용 서버'
+  portInUse: '{port} 포트가 이미 사용 중입니다. 서버가 시작되지 않을 수 있습니다.'
+  propertiesSaved: '저장됨.'
+  propertiesTitle: '서버 속성'
+  whitelist: '화이트리스트'
 serverStatus:
   nohost: 호스트를 찾을 수 없습니다!
   ping: 핑 중...
@@ -2272,8 +2269,6 @@ setting:
   aiAgentApiKeyPlaceholder: OpenAI 또는 Claude 제공자 API 키
   aiAgentEndpoint: AI 에이전트 엔드포인트
   aiAgentEndpointDescription: 채팅 완성 엔드포인트 URL입니다.
-  aiAgentApiProtocol: API 프로토콜
-  aiAgentApiProtocolDescription: 런처가 엔드포인트를 호출할 때 사용하는 요청 형식(OpenAI, Anthropic 또는 Google 스타일).
   aiAgentEndpointPlaceholder: https://api.openai.com/v1/chat/completions
   aiAgentModelPlaceholder: gpt-5.6 또는 claude-sonnet-4-5
   aiAgentModel: AI 에이전트 모델
@@ -2520,7 +2515,6 @@ shared:
   enable: 활성화
   filter: 필터
   install: 설치
-  installing: '설치 중'
   installed: 설치됨
   keepSelected: 선택된 것 유지
   manage: 관리
@@ -2554,6 +2548,7 @@ shared:
   failed: 실패
   view: 보기
   loading: '불러오는 중...'
+  installing: '설치 중'
 sidebar:
   pin: 고정
   unpin: 고정 해제
@@ -3844,3 +3839,7 @@ forgeZip:
   enable: "ZIP 리소스 팩 색인 생성"
   description: "다음 실행 시 Java 에이전트가 메모리에 색인을 만들어 리소스 검색 속도를 높입니다."
   unsupported: "필요한 환경은 {loader} 및 Minecraft {versions}"
+
+
+importServerModpack:
+  name: 서버 모드팩 가져오기

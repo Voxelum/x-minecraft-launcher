@@ -1,5 +1,4 @@
 AppAddInstanceDialog:
-  aiAgentApiProtocol: API PROTOCOL
   choiceTitle: MANY LAUNCH PROFILEZ DETECTED! PLZ PICK ONE TO IMPORT.
   createTitle: MAKE INSTANCE
   serverTitle: TYP IN DA SERVR ADDWESS
@@ -217,9 +216,9 @@ baseSetting:
     saved: SAVED
     status: STATUS
     stopped: STOPPED
-    starting: STARTIN
     vanilla: VANILLA
     offline: OFFLINE ARCHIVE
+    starting: STARTIN
 browseApp:
   createShortcut: MAKE SHORTCUT
   default: DEFAULT
@@ -488,8 +487,6 @@ gameType:
 help: HALP
 home: HOME
 import: IMPORT
-importServerModpack:
-  name: IMPORT SERVR MODPACK
 importModpack:
   fromFileSubtitle: PICK A .zip OR .mrpack FILE
   fromUrl: FROM LINK / URL...
@@ -687,9 +684,6 @@ instanceUpdate:
   update: START UPDAT
   noFiles: NO FILE CHANGEZ
 instances:
-  tabClient: CLIENT
-  tabServer: SERVR
-  createServer: MAKE SERVR
   add: MAKE INSTANCE
   addCurseForgeDescription: IMPORT FROM CURSEFORGE DATA FOLDR. U NEED TO PICK CURSEFORGE'S ROOT DATA FOLDR
   addDescription: MAKE A NEW INSTANCE FROM SCRATCH
@@ -712,6 +706,9 @@ instances:
   linkFailed: COULD NOT LINK DA {folder} FOLDR TO DA SHARD FOLDR
   addPrismDescription: IMPRT EXSTING PRISMLAUNCHER INSTNCE.
   instanceCount: '{count} INSTANCEZ'
+  tabClient: CLIENT
+  tabServer: SERVR
+  createServer: MAKE SERVR
 items:
   count: '{count} ITEMZ'
   total: '{total} TOTAL'
@@ -1768,11 +1765,6 @@ search:
   noResults: NO REZULTS FOUNDZ
   pageSize: REZULTS PER PAGEZ
 server:
-  closeWhileRunningTitle: SERVR STOOL RUNNIN
-  closeWhileRunningBody: DA SERVR STOOL RUNNIN. IF U QUIT NOW, IT KEEPS RUNNIN IN DA BACKGROUND, AND DA LAUNCHER CANT MANAGE IT NO MOAR AFTER RESTART. U HAZ TO STOP IT URSELF, LYKE WIF DA COMPUTAH TASK MANAGR.
-  closeWhileRunningQuit: QUIT ANYWAY
-  closeWhileStartingTitle: SERVR STARTIN
-  closeWhileStartingBody: DA SERVR STARTIN RITE NOW. IF U QUIT, DA STARTIN GOT INTERRUPTED AND DA SERVR MITE BOOT UP PROPLA.
   launch: LAUNCH SERVR
   stop: STOP SERVR
   acceptingMinecraftVersion: ACCEPTING MINECWAFT VERSHUN
@@ -1821,23 +1813,6 @@ server:
   clearLog: CLEAR LOG
   log: SERVR LOG
   logWaiting: SERVR OUTPUT APPEARS HER AFTUR LAUNCH.
-  installPack: 'INSTALL SERVR'
-  command: 'SERVR COMMAND'
-  sendCommand: 'SEND'
-  processExited: 'SERVR PROCESS DUN ({status}).'
-  packVersionsHint: 'SERVR IS INSTALLD AND REDY TO START.'
-  packBundledHint: 'THE 5ERV3R F1L3Z AR N0T INSTALLD Y3T. U5E INSTALL 2 DOWNL04D TH3M, 0R 5T4RT TH3 5ERV3R 4ND TH3Y INSTALL 0N TH3 FIR5T L4UNCH.'
-  packLoaderHint: 'DIS PACK NEEDZ A MOD LAODR. PICK REQUIRD MINECRAFT AN LOADR VERSHUNZ; LOADR GETZ INSTALLD WEN SERVR STARTZ.'
-  packLoaderIncomplete: 'SERVR INSTALL STOPPD OR FAILD. U5E INSTALL 2 RETRY WIT SAEM VERSHUN.'
-  copyAddress: 'COPY ADREZ'
-  difficulty: 'DIFFICULTEE'
-  failedToStart: 'SERVR EXITD SURPRISINGLY. CHK DA LOG ABOVE AN CRASH-REPORTS FOLDER 4 DETAILZ.'
-  forceStop: 'FORC STOP'
-  tabTitle: 'DAEDICATED SERVR'
-  portInUse: 'PORT {port} IZ ALREDY IN USE. SERVR MITE FAIL 2 START.'
-  propertiesSaved: 'SAVD.'
-  propertiesTitle: 'SERVR PROPERTIEZ'
-  whitelist: 'WHITE LIST'
   remoteActionSuccess: DONE.
   remoteAdmin: REMOTE SERVR BOSS
   remoteAuthMethod: LOGIN WAY
@@ -1945,6 +1920,28 @@ server:
   worldPreserve: KEEP TARGET WORLD
   targetTogether: "XMCL Together"
   targetTogetherHint: "Cloud servur via XMCL Together — deploy dis modpack an pay only wen runnin."
+  closeWhileRunningTitle: SERVR STOOL RUNNIN
+  closeWhileRunningBody: DA SERVR STOOL RUNNIN. IF U QUIT NOW, IT KEEPS RUNNIN IN DA BACKGROUND, AND DA LAUNCHER CANT MANAGE IT NO MOAR AFTER RESTART. U HAZ TO STOP IT URSELF, LYKE WIF DA COMPUTAH TASK MANAGR.
+  closeWhileRunningQuit: QUIT ANYWAY
+  closeWhileStartingTitle: SERVR STARTIN
+  closeWhileStartingBody: DA SERVR STARTIN RITE NOW. IF U QUIT, DA STARTIN GOT INTERRUPTED AND DA SERVR MITE BOOT UP PROPLA.
+  installPack: 'INSTALL SERVR'
+  command: 'SERVR COMMAND'
+  sendCommand: 'SEND'
+  processExited: 'SERVR PROCESS DUN ({status}).'
+  packVersionsHint: 'SERVR IS INSTALLD AND REDY TO START.'
+  packBundledHint: 'THE 5ERV3R F1L3Z AR N0T INSTALLD Y3T. U5E INSTALL 2 DOWNL04D TH3M, 0R 5T4RT TH3 5ERV3R 4ND TH3Y INSTALL 0N TH3 FIR5T L4UNCH.'
+  packLoaderHint: 'DIS PACK NEEDZ A MOD LAODR. PICK REQUIRD MINECRAFT AN LOADR VERSHUNZ; LOADR GETZ INSTALLD WEN SERVR STARTZ.'
+  packLoaderIncomplete: 'SERVR INSTALL STOPPD OR FAILD. U5E INSTALL 2 RETRY WIT SAEM VERSHUN.'
+  copyAddress: 'COPY ADREZ'
+  difficulty: 'DIFFICULTEE'
+  failedToStart: 'SERVR EXITD SURPRISINGLY. CHK DA LOG ABOVE AN CRASH-REPORTS FOLDER 4 DETAILZ.'
+  forceStop: 'FORC STOP'
+  tabTitle: 'DAEDICATED SERVR'
+  portInUse: 'PORT {port} IZ ALREDY IN USE. SERVR MITE FAIL 2 START.'
+  propertiesSaved: 'SAVD.'
+  propertiesTitle: 'SERVR PROPERTIEZ'
+  whitelist: 'WHITE LIST'
 serverStatus:
   nohost: CANNOT FIND HOST!
   ping: PING...
@@ -2407,8 +2404,6 @@ setting:
   aiAgentApiKeyStored: KEY SAVED — TYPE 2 REPLACE
   aiAgentBuiltin: BUILT-IN
   aiAgentEndpointDescription: CHAT COMPLETIONS ENDPOINT URL.
-  aiAgentApiProtocol: API PROTOCOL
-  aiAgentApiProtocolDescription: TEH REQ FORMAT DAT TEH LAUNCHER USEZ 2 KOL YER ENDPOINT (OPENAI, ANTHROPIC OR GOOGLE STYLE).
   aiAgentModelDescription: MODEL NAEM 2 SEND IN CHAT COMPLETION REQUESTS.
   aiAgentProviderTitle: AI PROVIDER
   useDesktopBackground: USE CURRENT DESKTOP WALLPAPER
@@ -2625,7 +2620,6 @@ shared:
   enable: ENABL
   filter: FILTR
   install: INSTALL
-  installing: 'INSTALLIN'
   installed: INSTALLED
   keepSelected: KEEP SELECTED
   manage: MANAG
@@ -2657,6 +2651,7 @@ shared:
   failed: FAILED
   view: VIEW
   loading: 'LOADIN...'
+  installing: 'INSTALLIN'
 sidebar:
   pin: STIK IT
   unpin: UNSTIK IT
@@ -3840,3 +3835,7 @@ forgeZip:
   enable: "Index ZIP resource packs"
   description: "Speed up resource scans on the next launch. Uses an in-memory index and a Java agent."
   unsupported: "Requires {loader} for Minecraft {versions}"
+
+
+importServerModpack:
+  name: IMPORT SERVR MODPACK

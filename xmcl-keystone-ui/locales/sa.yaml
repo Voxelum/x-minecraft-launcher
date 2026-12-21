@@ -1,5 +1,4 @@
 AppAddInstanceDialog:
-  aiAgentApiProtocol: API-प्रोटोकॉलः
   choiceTitle: अनेकाः क्रीडाप्रवृत्तयः दृष्टाः। कृपया आयातनाय एकं चिनोतु।
   createTitle: दृष्टान्तं सृजतु
   serverTitle: स्वकीय-सेवाप्रदाता-सङ्केतम् लिखतु
@@ -316,8 +315,8 @@ baseSetting:
     saved: रक्षितम्
     status: स्थितिः
     stopped: स्थगितम्
-    starting: प्रारभ्यते
     vanilla: वेनिला (Vanilla)
+    starting: प्रारभ्यते
 browseApp:
   createShortcut: लघुमार्गं सृजतु
   default: पूर्वनिर्धारितम्
@@ -592,8 +591,6 @@ gameType:
 help: सहायता
 home: मुख्यम्
 import: आयात
-importServerModpack:
-  name: सर्वरमॉडपैकम् आयातय
 importModpack:
   fromFileSubtitle: .zip अथवा .mrpack सञ्चिकां चिनोतु
   fromUrl: सङ्केतात् / URL तः...
@@ -795,9 +792,6 @@ instanceUpdate:
   title: क्षणं नवीकरोतु
   update: नवीकरणम् आरभताम्
 instances:
-  tabClient: ग्राहकः
-  tabServer: सर्वरः
-  createServer: सर्वरं सृजतु
   add: दृष्टान्तं सृजतु
   addCurseForgeDescription: CurseForge दत्तकोशात् आयातयतु। भवतः CurseForge इत्यस्य मूलदत्तकोशः चितव्यः
   addDescription: शून्यात् नूतनं क्षणम् सृजतु
@@ -820,6 +814,9 @@ instances:
   linkSharedFolders: दृष्टान्तानां मध्ये सञ्चिकाकोशान् संविभजतु
   linkSharedFoldersHint: एतान् सञ्चिकाकोशान् प्रचालकस्य संविभक्तसञ्चिकाकोशानां सम्बद्धकत्वेन रचयतु यथा अयं दृष्टान्तः अन्यैः सर्वैः संयुक्तदृष्टान्तैः सह स्वविषयं संविभजते। एषा न प्रतिकृतिः — एकस्मिन् दृष्टान्ते कृतानि परिवर्तनानि सर्वेषु दृश्यन्ते। अचयनितसञ्चिकाकोशाः अस्य दृष्टान्तस्य कृते एव तिष्ठन्ति।
   linkFailed: '{folder} सञ्चिकाकोशं संविभक्तसञ्चिकाकोशेन सह संयोजयितुं विफलम्'
+  tabClient: ग्राहकः
+  tabServer: सर्वरः
+  createServer: सर्वरं सृजतु
 items:
   count: '{count} वस्तूनि'
   total: '{total} आहत्य'
@@ -1967,11 +1964,6 @@ search:
   noResults: कोऽपि परिणामः न मिलितः
   pageSize: प्रत्येकपृष्ठे परिणामसंख्या
 server:
-  closeWhileRunningTitle: वितरकः अद्यापि संचालितः
-  closeWhileRunningBody: अद्यापि एकं वितरकं संचालितः। यदि अबं निर्गच्छसि, सः पृष्ठभूमौ संचालितः भविष्यति; Launcher पुनः तं नियन्तुं न शक्नोति। पाणिना विरमयितव्यम्, यथा प्रणालीकार्यनिरीक्षकेन।
-  closeWhileRunningQuit: कथमपि निर्गच्छतु
-  closeWhileStartingTitle: वितरकः प्रारभ्यते
-  closeWhileStartingBody: अद्यापि एकं वितरकं प्रारभ्यते। यदि अबं निर्गच्छसि, आरम्भः विच्छिद्यते; वितरकः संभवतः प्रारम्भं न समाप्नोति।
   launch: वितरकं चालयतु
   stop: वितरकं विरमयतु
   acceptingMinecraftVersion: स्वीक्रियमाणं संस्करणम्
@@ -2020,23 +2012,6 @@ server:
   clearLog: विवरणं मार्जयतु
   log: वितरकविवरणम्
   logWaiting: वितरकनिर्गमस्य प्रतीक्षा अस्ति...
-  installPack: 'सर्वर इंस्टॉल करें'
-  command: 'सर्वर कमांड'
-  sendCommand: 'भेजें'
-  processExited: 'सर्वर प्रक्रिया समाप्त हो गई ({status})।'
-  packVersionsHint: 'सर्वर इंस्टॉल हो चुका है और शुरू होने के लिए तैयार है।'
-  packBundledHint: 'सर्वरसञ्चिकाः अब्यां स्थापिताः न सन्ति। त आहरणाय «स्थापय» पठत, अथवा सर्वरम् आरभतां — प्रथमारभे एव स्थाप्यन्ते।'
-  packLoaderHint: 'इस पैक को एक मॉड लोडर चाहिए। आवश्यक Minecraft और लोडर संस्करण चुनें; लोडर सर्वर शुरू होने पर इंस्टॉल हो जाएगा।'
-  packLoaderIncomplete: 'सर्वरस्थापना बाधिता वा विफला वा अभवत्। तत् समे संस्करणे पुनः प्रयत्नार्थ «स्थापय» पठत।'
-  copyAddress: 'पतिलिपिं प्रतिलिख्यताम्'
-  difficulty: 'कठिनाई'
-  failedToStart: 'सर्वर अचानक बन्द हो गया। विवरणार्थं ऊपरका लॉग तथा crash-reports फ़ोल्डर पश्यताम्।'
-  forceStop: 'बलात्‌रोकें'
-  tabTitle: 'समर्पित सर्वर'
-  portInUse: 'पोर्ट {port} पहलेसे ही उपयोग में अस्ति। सर्वर आरम्भः असफलः भवितुमर्हति।'
-  propertiesSaved: 'सहेजा गया।'
-  propertiesTitle: 'सर्वरगुणाः'
-  whitelist: 'श्वेतसूची'
   remoteActionSuccess: Done.
   remoteAdmin: दूरस्थवितरकप्रशासकः
   remoteAuthMethod: प्रमाणीकरणम्
@@ -2144,6 +2119,28 @@ server:
   worldPreserve: लक्ष्यलोकं रक्षतु
   targetTogether: "XMCL Together"
   targetTogetherHint: "XMCL Together द्वारा प्रबंधितः मेघसेवकः — अस्य उदाहरणस्य मोडपैकं स्थापयतु केवलं संचालनकाले एव शुल्कं ददातु।"
+  closeWhileRunningTitle: वितरकः अद्यापि संचालितः
+  closeWhileRunningBody: अद्यापि एकं वितरकं संचालितः। यदि अबं निर्गच्छसि, सः पृष्ठभूमौ संचालितः भविष्यति; Launcher पुनः तं नियन्तुं न शक्नोति। पाणिना विरमयितव्यम्, यथा प्रणालीकार्यनिरीक्षकेन।
+  closeWhileRunningQuit: कथमपि निर्गच्छतु
+  closeWhileStartingTitle: वितरकः प्रारभ्यते
+  closeWhileStartingBody: अद्यापि एकं वितरकं प्रारभ्यते। यदि अबं निर्गच्छसि, आरम्भः विच्छिद्यते; वितरकः संभवतः प्रारम्भं न समाप्नोति।
+  installPack: 'सर्वर इंस्टॉल करें'
+  command: 'सर्वर कमांड'
+  sendCommand: 'भेजें'
+  processExited: 'सर्वर प्रक्रिया समाप्त हो गई ({status})।'
+  packVersionsHint: 'सर्वर इंस्टॉल हो चुका है और शुरू होने के लिए तैयार है।'
+  packBundledHint: 'सर्वरसञ्चिकाः अब्यां स्थापिताः न सन्ति। त आहरणाय «स्थापय» पठत, अथवा सर्वरम् आरभतां — प्रथमारभे एव स्थाप्यन्ते।'
+  packLoaderHint: 'इस पैक को एक मॉड लोडर चाहिए। आवश्यक Minecraft और लोडर संस्करण चुनें; लोडर सर्वर शुरू होने पर इंस्टॉल हो जाएगा।'
+  packLoaderIncomplete: 'सर्वरस्थापना बाधिता वा विफला वा अभवत्। तत् समे संस्करणे पुनः प्रयत्नार्थ «स्थापय» पठत।'
+  copyAddress: 'पतिलिपिं प्रतिलिख्यताम्'
+  difficulty: 'कठिनाई'
+  failedToStart: 'सर्वर अचानक बन्द हो गया। विवरणार्थं ऊपरका लॉग तथा crash-reports फ़ोल्डर पश्यताम्।'
+  forceStop: 'बलात्‌रोकें'
+  tabTitle: 'समर्पित सर्वर'
+  portInUse: 'पोर्ट {port} पहलेसे ही उपयोग में अस्ति। सर्वर आरम्भः असफलः भवितुमर्हति।'
+  propertiesSaved: 'सहेजा गया।'
+  propertiesTitle: 'सर्वरगुणाः'
+  whitelist: 'श्वेतसूची'
 serverStatus:
   nohost: यजमानः न लब्धः!
   ping: पिङ्ग्...
@@ -2169,8 +2166,6 @@ setting:
   aiAgentApiKeyPlaceholder: OpenAI अथवा Claude प्रदातुः API कुञ्जी
   aiAgentEndpoint: एआय (AI) प्रतिनिधि-अन्त्यबिन्दुः
   aiAgentEndpointDescription: वार्तालापपूर्णतायाः अन्त्यबिन्दुः सङ्केतः।
-  aiAgentApiProtocol: API-प्रोटोकॉलः
-  aiAgentApiProtocolDescription: यन्त्रस्य तव अन्तिम-बिन्दुं आह्वानार्थं उपयुज्यमानम् अनुरोध-रूपम् (OpenAI, Anthropic, Google शैली)।
   aiAgentEndpointPlaceholder: https://api.openai.com/v1/chat/completions
   aiAgentModelPlaceholder: gpt-5.6 अथवा claude-sonnet-4-5
   aiAgentModel: एआय (AI) प्रतिनिधिप्रारूपम्
@@ -2729,7 +2724,6 @@ shared:
   enable: सक्रियं करोतु
   filter: शोधकम्
   install: संस्थापयतु
-  installing: 'स्थापना क्रियते'
   installed: संस्थापितम्
   keepSelected: क्रीडासञ्चयः रक्षितः
   manage: प्रबन्धयतु
@@ -2758,6 +2752,7 @@ shared:
   failed: विफलम्
   view: पश्यतु
   loading: 'आरोप्यते...'
+  installing: 'स्थापना क्रियते'
 sidebar:
   pin: कीलयतु
   unpin: अकीलनं करोतु
@@ -3838,3 +3833,7 @@ forgeZip:
   enable: "ZIP संसाधनसङ्ग्रहाणां सूचीकरणम्"
   description: "पुनरारम्भे Java अभिकर्ता स्मृतौ सूचीं निर्माय संसाधनान्वेषणं त्वरयति।"
   unsupported: "आवश्यकौ {loader} तथा Minecraft {versions}"
+
+
+importServerModpack:
+  name: सर्वरमॉडपैकम् आयातय

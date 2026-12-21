@@ -1,5 +1,4 @@
 AppAddInstanceDialog:
-  aiAgentApiProtocol: API-protocol
   choiceTitle: Meerdere startprofielen gedetecteerd. Selecteer er een om te importeren.
   createTitle: Instant maken
   serverTitle: Voer je serveradres in
@@ -217,9 +216,9 @@ baseSetting:
     saved: Opgeslagen
     status: Status
     stopped: Gestopt
-    starting: Opstarten
     vanilla: Vanilla
     offline: Offline archief
+    starting: Opstarten
 browseApp:
   createShortcut: Snelkoppeling Maken
   default: STANDAARD
@@ -488,8 +487,6 @@ gameType:
 help: Help
 home: Home
 import: Importeren
-importServerModpack:
-  name: Servermodpack importeren
 importModpack:
   fromFileSubtitle: Kies een .zip- of .mrpack-bestand
   fromUrl: Via link / URL...
@@ -687,9 +684,6 @@ instanceUpdate:
   update: Start Update
   noFiles: Geen bestandswijzigingen
 instances:
-  tabClient: Client
-  tabServer: Server
-  createServer: Server maken
   add: Instant maken
   addCurseForgeDescription: Importeer vanuit de CurseForge-datamap. U moet de hoofddatamap van CurseForge selecteren
   addDescription: Maak een nieuwe instance helemaal opnieuw
@@ -712,6 +706,9 @@ instances:
   linkFailed: Kan de map {folder} niet koppelen aan de gedeelde map
   addPrismDescription: Bestaande PrismLauncher-instantie importeren.
   instanceCount: '{count} instanties'
+  tabClient: Client
+  tabServer: Server
+  createServer: Server maken
 items:
   count: '{count} items'
   total: '{total} totaal'
@@ -1766,11 +1763,6 @@ search:
   noResults: Geen resultaten gevonden
   pageSize: Resultaten per pagina
 server:
-  closeWhileRunningTitle: Server is nog steeds actief
-  closeWhileRunningBody: Er draait nog een dedicated server. Als u nu afsluit, blijft de server op de achtergrond draaien en de launcher kan hem na heropening niet meer beheren. U moet hem handmatig stoppen, bijvoorbeeld via de taakmanager van uw systeem.
-  closeWhileRunningQuit: Toch afsluiten
-  closeWhileStartingTitle: Server start op
-  closeWhileStartingBody: Er wordt nu een dedicated server gestart. Als u nu afsluit, wordt het starten onderbroken en start de server mogelijk niet op.
   launch: Server starten
   stop: Server stoppen
   acceptingMinecraftVersion: Accepteert Minecraft Versie
@@ -1819,23 +1811,6 @@ server:
   clearLog: Logboek wissen
   log: Serverlogboek
   logWaiting: Serveruitvoer verschijnt hier na het starten.
-  installPack: 'Server installeren'
-  command: 'Serveropdracht'
-  sendCommand: 'Verzenden'
-  processExited: 'Serverproces beëindigd ({status}).'
-  packVersionsHint: 'De server is geïnstalleerd en klaar om te starten.'
-  packBundledHint: 'De serverbestanden zijn nog niet geïnstalleerd. Gebruik Installeren om ze te downloaden, of start de server; ze worden bij de eerste start geïnstalleerd.'
-  packLoaderHint: 'Dit pakket heeft een mod-loader nodig. Kies de vereiste Minecraft- en loaderversies; de loader wordt geïnstalleerd wanneer de server start.'
-  packLoaderIncomplete: 'De serverinstallatie is onderbroken of mislukt. Gebruik Installeren om opnieuw te proberen met dezelfde versie.'
-  copyAddress: 'Adres kopiëren'
-  difficulty: 'Moeilijkheidsgraad'
-  failedToStart: 'De server is onverwacht afgesloten. Controleer het logboek hierboven en de map crash-reports voor details.'
-  forceStop: 'Geforceerd stoppen'
-  tabTitle: 'Dedicated server'
-  portInUse: 'Poort {port} is al in gebruik. De server kan mogelijk niet starten.'
-  propertiesSaved: 'Opgeslagen.'
-  propertiesTitle: 'Servereigenschappen'
-  whitelist: 'Whitelist'
   remoteActionSuccess: Done.
   remoteAdmin: Externe serverbeheer
   remoteAuthMethod: Authenticatie
@@ -1943,6 +1918,28 @@ server:
   worldPreserve: Doelwereld behouden
   targetTogether: "XMCL Together"
   targetTogetherHint: "Beheerde cloudserver via XMCL Together — implementeer het modpack van deze instantie en betaal alleen tijdens gebruik."
+  closeWhileRunningTitle: Server is nog steeds actief
+  closeWhileRunningBody: Er draait nog een dedicated server. Als u nu afsluit, blijft de server op de achtergrond draaien en de launcher kan hem na heropening niet meer beheren. U moet hem handmatig stoppen, bijvoorbeeld via de taakmanager van uw systeem.
+  closeWhileRunningQuit: Toch afsluiten
+  closeWhileStartingTitle: Server start op
+  closeWhileStartingBody: Er wordt nu een dedicated server gestart. Als u nu afsluit, wordt het starten onderbroken en start de server mogelijk niet op.
+  installPack: 'Server installeren'
+  command: 'Serveropdracht'
+  sendCommand: 'Verzenden'
+  processExited: 'Serverproces beëindigd ({status}).'
+  packVersionsHint: 'De server is geïnstalleerd en klaar om te starten.'
+  packBundledHint: 'De serverbestanden zijn nog niet geïnstalleerd. Gebruik Installeren om ze te downloaden, of start de server; ze worden bij de eerste start geïnstalleerd.'
+  packLoaderHint: 'Dit pakket heeft een mod-loader nodig. Kies de vereiste Minecraft- en loaderversies; de loader wordt geïnstalleerd wanneer de server start.'
+  packLoaderIncomplete: 'De serverinstallatie is onderbroken of mislukt. Gebruik Installeren om opnieuw te proberen met dezelfde versie.'
+  copyAddress: 'Adres kopiëren'
+  difficulty: 'Moeilijkheidsgraad'
+  failedToStart: 'De server is onverwacht afgesloten. Controleer het logboek hierboven en de map crash-reports voor details.'
+  forceStop: 'Geforceerd stoppen'
+  tabTitle: 'Dedicated server'
+  portInUse: 'Poort {port} is al in gebruik. De server kan mogelijk niet starten.'
+  propertiesSaved: 'Opgeslagen.'
+  propertiesTitle: 'Servereigenschappen'
+  whitelist: 'Whitelist'
 serverStatus:
   nohost: Kan host niet vinden!
   ping: Pingen...
@@ -2405,8 +2402,6 @@ setting:
   aiAgentApiKeyStored: Sleutel opgeslagen — typ om te vervangen
   aiAgentBuiltin: Ingebouwd
   aiAgentEndpointDescription: URL voor chat completions-eindpunt.
-  aiAgentApiProtocol: API-protocol
-  aiAgentApiProtocolDescription: Het formaat van de aanvragen waarmee de launcher je endpoint aanroept (OpenAI-, Anthropic- of Google-stijl).
   aiAgentModelDescription: Modelnaam om te verzenden in chat completion-verzoeken.
   aiAgentProviderTitle: AI-provider
   useDesktopBackground: Huidige bureaubladachtergrond gebruiken
@@ -2622,7 +2617,6 @@ shared:
   enable: Inschakelen
   filter: Filter
   install: Installeren
-  installing: 'Bezig met installeren'
   installed: Geïnstalleerd
   keepSelected: Geselecteerde Behouden
   manage: Beheren
@@ -2655,6 +2649,7 @@ shared:
   failed: Mislukt
   view: Bekijken
   loading: 'Laden...'
+  installing: 'Bezig met installeren'
 sidebar:
   pin: Vastzetten
   unpin: Losmaken
@@ -3838,3 +3833,7 @@ forgeZip:
   enable: "ZIP-bronpakketten indexeren"
   description: "Bij de volgende start maakt een Java-agent een index in het geheugen om bronnen sneller te vinden."
   unsupported: "Vereist {loader} voor Minecraft {versions}"
+
+
+importServerModpack:
+  name: Servermodpack importeren

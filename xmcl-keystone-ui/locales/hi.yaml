@@ -1,5 +1,4 @@
 AppAddInstanceDialog:
-  aiAgentApiProtocol: API प्रोटोकॉल
   choiceTitle: कई लॉन्च प्रोफाइल पाए गए। कृपया आयात करने के लिए एक का चयन करें।
   createTitle: इन्स्टेंस बनाएं
   serverTitle: अपना सर्वर पता दर्ज करें
@@ -316,8 +315,8 @@ baseSetting:
     saved: सहेजा गया
     status: स्थिति
     stopped: रोका गया
-    starting: शुरू हो रहा है
     vanilla: वेनिला
+    starting: शुरू हो रहा है
 browseApp:
   createShortcut: शॉर्टकट बनाएं
   default: डिफ़ॉल्ट
@@ -592,8 +591,6 @@ gameType:
 help: सहायता
 home: होम
 import: आयात
-importServerModpack:
-  name: सर्वर मॉडपैक आयात करें
 importModpack:
   fromFileSubtitle: .zip या .mrpack फ़ाइल चुनें
   fromUrl: लिंक / URL से...
@@ -795,9 +792,6 @@ instanceUpdate:
   title: इंस्टेंस अपडेट करें
   update: अपडेट शुरू करें
 instances:
-  tabClient: क्लाइंट
-  tabServer: सर्वर
-  createServer: सर्वर बनाएं
   add: इन्स्टेंस बनाएं
   addCurseForgeDescription: कर्सफ़ोर्ज डेटा फ़ोल्डर से आयात करें। आपको कर्सफ़ोर्ज के रूट डेटा फ़ोल्डर का चयन करना होगा
   addDescription: शुरुआत से एक नया इंस्टेंस बनाएं
@@ -820,6 +814,9 @@ instances:
   linkSharedFolders: इंस्टेंस के बीच फ़ोल्डर साझा करें
   linkSharedFoldersHint: इन फ़ोल्डरों को लॉन्चर के साझा फ़ोल्डरों के लिंक के रूप में बनाएं ताकि यह इंस्टेंस अपनी सामग्री अन्य सभी लिंक किए गए इंस्टेंस के साथ साझा कर सके। यह कोई कॉपी नहीं है — एक इंस्टेंस में किए गए बदलाव सभी में दिखाई देंगे। अनचेक किए गए फ़ोल्डर इस इंस्टेंस के लिए निजी रहेंगे।
   linkFailed: '{folder} फ़ोल्डर को साझा फ़ोल्डर से लिंक करने में विफल'
+  tabClient: क्लाइंट
+  tabServer: सर्वर
+  createServer: सर्वर बनाएं
 items:
   count: '{count} आइटम'
   total: '{total} कुल'
@@ -1969,11 +1966,6 @@ search:
   noResults: कोई परिणाम नहीं मिला
   pageSize: प्रति पृष्ठ परिणाम
 server:
-  closeWhileRunningTitle: सर्वर अभी भी चल रहा है
-  closeWhileRunningBody: एक डेडिकेटेड सर्वर अभी भी चल रहा है। यदि आप अब बाहर निकलते हैं, तो यह पृष्ठभूमि में चलता रहेगा, और लॉन्चर इसे फिर से खोलने के बाद प्रबंधित नहीं कर पाएगा। आपको इसे मैन्युअल रूप से रोकना होगा, उदाहरण के लिए अपने सिस्टम के टास्क मैनेजर से।
-  closeWhileRunningQuit: फिर भी बाहर निकलें
-  closeWhileStartingTitle: सर्वर शुरू हो रहा है
-  closeWhileStartingBody: एक डेडिकेटेड सर्वर शुरू हो रहा है। यदि आप अब बाहर निकलते हैं, तो लॉन्च बाधित हो जाएगा और सर्वर संभवतः शुरू नहीं हो पाएगा।
   launch: सर्वर लॉन्च करें
   stop: सर्वर रोकें
   acceptingMinecraftVersion: माइनक्राफ्ट संस्करण स्वीकार कर रहा है
@@ -2022,23 +2014,6 @@ server:
   clearLog: लॉग साफ़ करें
   log: सर्वर लॉग
   logWaiting: सर्वर आउटपुट की प्रतीक्षा है...
-  installPack: 'सर्वर इंस्टॉल करें'
-  command: 'सर्वर कमांड'
-  sendCommand: 'भेजें'
-  processExited: 'सर्वर प्रक्रिया समाप्त हो गई ({status})।'
-  packVersionsHint: 'सर्वर इंस्टॉल हो चुका है और शुरू होने के लिए तैयार है।'
-  packBundledHint: 'सर्वर फ़ाइलें अभी इंस्टॉल नहीं हुई हैं। उन्हें डाउनलोड करने के लिए इंस्टॉल का उपयोग करें, या सर्वर शुरू करें तो पहले लॉन्च पर इंस्टॉल हो जाएँगी।'
-  packLoaderHint: 'इस पैक को एक मॉड लोडर चाहिए। आवश्यक Minecraft और लोडर संस्करण चुनें; लोडर सर्वर शुरू होने पर इंस्टॉल हो जाएगा।'
-  packLoaderIncomplete: 'सर्वर इंस्टॉलेशन बाधित हुआ या विफल रहा। उसी संस्करण के साथ दोबारा कोशिश करने के लिए इंस्टॉल का उपयोग करें।'
-  copyAddress: 'पता कॉपी करें'
-  difficulty: 'कठिनाई'
-  failedToStart: 'सर्वर अनपेक्षित रूप से बंद हो गया। विवरण के लिए ऊपर का लॉग और crash-reports फ़ोल्डर देखें।'
-  forceStop: 'जबरन रोकें'
-  tabTitle: 'डेडिकेटेड सर्वर'
-  portInUse: 'पोर्ट {port} पहले से ही उपयोग में है। सर्वर शुरू नहीं हो पा सकता।'
-  propertiesSaved: 'सहेजा गया।'
-  propertiesTitle: 'सर्वर विशेषताएँ'
-  whitelist: 'श्वेतसूची'
   remoteActionSuccess: Done.
   remoteAdmin: रिमोट सर्वर व्यवस्थापक
   remoteAuthMethod: प्रमाणीकरण
@@ -2146,6 +2121,28 @@ server:
   worldPreserve: लक्ष्य विश्व को संरक्षित रखें
   targetTogether: "XMCL Together"
   targetTogetherHint: "XMCL Together के ज़रिए प्रबंधित क्लाउड सर्वर — इस इंस्टेंस का मॉडपैक डिप्लॉय करें और केवल चलते समय भुगतान करें।"
+  closeWhileRunningTitle: सर्वर अभी भी चल रहा है
+  closeWhileRunningBody: एक डेडिकेटेड सर्वर अभी भी चल रहा है। यदि आप अब बाहर निकलते हैं, तो यह पृष्ठभूमि में चलता रहेगा, और लॉन्चर इसे फिर से खोलने के बाद प्रबंधित नहीं कर पाएगा। आपको इसे मैन्युअल रूप से रोकना होगा, उदाहरण के लिए अपने सिस्टम के टास्क मैनेजर से।
+  closeWhileRunningQuit: फिर भी बाहर निकलें
+  closeWhileStartingTitle: सर्वर शुरू हो रहा है
+  closeWhileStartingBody: एक डेडिकेटेड सर्वर शुरू हो रहा है। यदि आप अब बाहर निकलते हैं, तो लॉन्च बाधित हो जाएगा और सर्वर संभवतः शुरू नहीं हो पाएगा।
+  installPack: 'सर्वर इंस्टॉल करें'
+  command: 'सर्वर कमांड'
+  sendCommand: 'भेजें'
+  processExited: 'सर्वर प्रक्रिया समाप्त हो गई ({status})।'
+  packVersionsHint: 'सर्वर इंस्टॉल हो चुका है और शुरू होने के लिए तैयार है।'
+  packBundledHint: 'सर्वर फ़ाइलें अभी इंस्टॉल नहीं हुई हैं। उन्हें डाउनलोड करने के लिए इंस्टॉल का उपयोग करें, या सर्वर शुरू करें तो पहले लॉन्च पर इंस्टॉल हो जाएँगी।'
+  packLoaderHint: 'इस पैक को एक मॉड लोडर चाहिए। आवश्यक Minecraft और लोडर संस्करण चुनें; लोडर सर्वर शुरू होने पर इंस्टॉल हो जाएगा।'
+  packLoaderIncomplete: 'सर्वर इंस्टॉलेशन बाधित हुआ या विफल रहा। उसी संस्करण के साथ दोबारा कोशिश करने के लिए इंस्टॉल का उपयोग करें।'
+  copyAddress: 'पता कॉपी करें'
+  difficulty: 'कठिनाई'
+  failedToStart: 'सर्वर अनपेक्षित रूप से बंद हो गया। विवरण के लिए ऊपर का लॉग और crash-reports फ़ोल्डर देखें।'
+  forceStop: 'जबरन रोकें'
+  tabTitle: 'डेडिकेटेड सर्वर'
+  portInUse: 'पोर्ट {port} पहले से ही उपयोग में है। सर्वर शुरू नहीं हो पा सकता।'
+  propertiesSaved: 'सहेजा गया।'
+  propertiesTitle: 'सर्वर विशेषताएँ'
+  whitelist: 'श्वेतसूची'
 serverStatus:
   nohost: होस्ट नहीं मिल रहा!
   ping: पिंग किया जा रहा है...
@@ -2171,8 +2168,6 @@ setting:
   aiAgentApiKeyPlaceholder: OpenAI या Claude प्रदाता की API कुंजी
   aiAgentEndpoint: AI एजेंट एंडपॉइंट
   aiAgentEndpointDescription: चैट कम्पलीशन एंडपॉइंट URL।
-  aiAgentApiProtocol: API प्रोटोकॉल
-  aiAgentApiProtocolDescription: वह अनुरूप प्रारूप जिसका उपयोग लॉन्चर आपके एंडपॉइंट को कॉल करने में करता है (OpenAI, Anthropic या Google शैली)।
   aiAgentEndpointPlaceholder: https://api.openai.com/v1/chat/completions
   aiAgentModelPlaceholder: gpt-5.6 या claude-sonnet-4-5
   aiAgentModel: AI एजेंट मॉडल
@@ -2731,7 +2726,6 @@ shared:
   enable: सक्षम करें
   filter: फ़िल्टर
   install: इंस्टॉल करें
-  installing: 'इंस्टॉल हो रहा है'
   installed: इंस्टॉल हो गया
   keepSelected: चुना हुआ रखें
   manage: प्रबंधित करें
@@ -2760,6 +2754,7 @@ shared:
   failed: विफल
   view: देखें
   loading: 'लोड हो रहा है...'
+  installing: 'इंस्टॉल हो रहा है'
 sidebar:
   pin: Pin
   unpin: अनपिन करें
@@ -3840,3 +3835,7 @@ forgeZip:
   enable: "ZIP संसाधन पैक की सूची बनाएँ"
   description: "अगली बार शुरू करते समय Java एजेंट मेमोरी में सूची बनाकर संसाधनों की खोज तेज़ करेगा।"
   unsupported: "आवश्यक है {loader} और Minecraft {versions}"
+
+
+importServerModpack:
+  name: सर्वर मॉडपैक आयात करें

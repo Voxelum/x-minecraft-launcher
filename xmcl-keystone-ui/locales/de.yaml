@@ -1,5 +1,4 @@
 AppAddInstanceDialog:
-  aiAgentApiProtocol: API-Protokoll
   choiceTitle: |-
     Es werden mehrere Startprofile erkannt.
     Wählen Sie eine zum Importieren aus.
@@ -227,9 +226,9 @@ baseSetting:
     saved: Gespeichert
     status: Status
     stopped: Gestoppt
-    starting: Wird gestartet
     vanilla: Vanilla
     offline: Offline-Archiv
+    starting: Wird gestartet
 browseApp:
   createShortcut: Eine Verknüpfung erstellen
   default: DEFAULT
@@ -502,8 +501,6 @@ gameType:
 help: Referenz.
 home: Startseite
 import: Importieren
-importServerModpack:
-  name: Server-Modpack importieren
 importModpack:
   fromFileSubtitle: Datei im Format .zip oder .mrpack auswählen
   fromUrl: Über Link / URL...
@@ -710,9 +707,6 @@ instanceUpdate:
   update: Aktualisierung beginnen
   noFiles: Keine Dateiänderungen
 instances:
-  tabClient: Client
-  tabServer: Server
-  createServer: Server erstellen
   add: Instanz erstellen
   addCurseForgeDescription: |-
     Aus dem CurseForge-Datenordner importieren.
@@ -743,6 +737,9 @@ instances:
   linkFailed: Verknüpfung des Ordners {folder} mit dem gemeinsamen Ordner fehlgeschlagen
   addPrismDescription: Bestehende PrismLauncher-Instanz importieren.
   instanceCount: '{count} Instanzen'
+  tabClient: Client
+  tabServer: Server
+  createServer: Server erstellen
 items:
   count: '{count} Artikel'
   total: '{total} insgesamt'
@@ -1844,11 +1841,6 @@ search:
   noResults: Keine Ergebnisse gefunden
   pageSize: Ergebnisse pro Seite
 server:
-  closeWhileRunningTitle: Server läuft noch
-  closeWhileRunningBody: Ein dedizierter Server läuft noch. Wenn du jetzt beendest, läuft er im Hintergrund weiter, und der Launcher kann ihn nach einem Neustart nicht mehr verwalten. Du müsstest ihn manuell stoppen, zum Beispiel über den Task-Manager deines Systems.
-  closeWhileRunningQuit: Trotzdem beenden
-  closeWhileStartingTitle: Server startet
-  closeWhileStartingBody: Ein dedizierter Server startet gerade. Wenn du jetzt beendest, wird der Startvorgang unterbrochen und der Server startet möglicherweise nicht.
   launch: Server starten
   stop: Server stoppen
   acceptingMinecraftVersion: Eine Version von Minecraft adoptieren
@@ -1897,23 +1889,6 @@ server:
   clearLog: Protokoll löschen
   log: Serverprotokoll
   logWaiting: Die Serverausgabe wird hier nach dem Start angezeigt.
-  installPack: 'Server installieren'
-  command: 'Serverbefehl'
-  sendCommand: 'Senden'
-  processExited: 'Serverprozess beendet ({status}).'
-  packVersionsHint: 'Der Server ist installiert und startklar.'
-  packBundledHint: 'Die Serverdateien sind noch nicht installiert. Verwende „Installieren", um sie herunterzuladen, oder starte den Server, damit sie beim ersten Start installiert werden.'
-  packLoaderHint: 'Dieses Pack benötigt einen Mod-Loader. Wähle die erforderlichen Minecraft- und Loader-Versionen; der Loader wird beim Start des Servers installiert.'
-  packLoaderIncomplete: 'Die Serverinstallation wurde unterbrochen oder ist fehlgeschlagen. Verwende „Installieren", um mit derselben Version nochmals zu versuchen.'
-  copyAddress: 'Adresse kopieren'
-  difficulty: 'Schwierigkeitsgrad'
-  failedToStart: 'Der Server wurde unerwartet beendet. Prüfe das Log oben und den Ordner crash-reports für Details.'
-  forceStop: 'Erzwungen beenden'
-  tabTitle: 'Dedizierter Server'
-  portInUse: 'Port {port} ist bereits belegt. Der Server könnte nicht starten.'
-  propertiesSaved: 'Gespeichert.'
-  propertiesTitle: 'Servereigenschaften'
-  whitelist: 'Whitelist'
   remoteActionSuccess: Done.
   remoteAdmin: Remote-Server-Verwaltung
   remoteAuthMethod: Authentifizierung
@@ -2021,6 +1996,28 @@ server:
   worldPreserve: Zielwelt beibehalten
   targetTogether: "XMCL Together"
   targetTogetherHint: "Verwalteter Cloud-Server über XMCL Together — stelle das Modpack dieser Instanz bereit und zahle nur während der Laufzeit."
+  closeWhileRunningTitle: Server läuft noch
+  closeWhileRunningBody: Ein dedizierter Server läuft noch. Wenn du jetzt beendest, läuft er im Hintergrund weiter, und der Launcher kann ihn nach einem Neustart nicht mehr verwalten. Du müsstest ihn manuell stoppen, zum Beispiel über den Task-Manager deines Systems.
+  closeWhileRunningQuit: Trotzdem beenden
+  closeWhileStartingTitle: Server startet
+  closeWhileStartingBody: Ein dedizierter Server startet gerade. Wenn du jetzt beendest, wird der Startvorgang unterbrochen und der Server startet möglicherweise nicht.
+  installPack: 'Server installieren'
+  command: 'Serverbefehl'
+  sendCommand: 'Senden'
+  processExited: 'Serverprozess beendet ({status}).'
+  packVersionsHint: 'Der Server ist installiert und startklar.'
+  packBundledHint: 'Die Serverdateien sind noch nicht installiert. Verwende „Installieren", um sie herunterzuladen, oder starte den Server, damit sie beim ersten Start installiert werden.'
+  packLoaderHint: 'Dieses Pack benötigt einen Mod-Loader. Wähle die erforderlichen Minecraft- und Loader-Versionen; der Loader wird beim Start des Servers installiert.'
+  packLoaderIncomplete: 'Die Serverinstallation wurde unterbrochen oder ist fehlgeschlagen. Verwende „Installieren", um mit derselben Version nochmals zu versuchen.'
+  copyAddress: 'Adresse kopieren'
+  difficulty: 'Schwierigkeitsgrad'
+  failedToStart: 'Der Server wurde unerwartet beendet. Prüfe das Log oben und den Ordner crash-reports für Details.'
+  forceStop: 'Erzwungen beenden'
+  tabTitle: 'Dedizierter Server'
+  portInUse: 'Port {port} ist bereits belegt. Der Server könnte nicht starten.'
+  propertiesSaved: 'Gespeichert.'
+  propertiesTitle: 'Servereigenschaften'
+  whitelist: 'Whitelist'
 serverStatus:
   nohost: Host kann nicht gefunden werden!
   ping: Ping...
@@ -2499,8 +2496,6 @@ setting:
   aiAgentApiKeyStored: Schlüssel gespeichert – tippen zum Ersetzen
   aiAgentBuiltin: Integriert
   aiAgentEndpointDescription: Endpunkt-URL für Chat-Vervollständigungen.
-  aiAgentApiProtocol: API-Protokoll
-  aiAgentApiProtocolDescription: Das Format der Anfragen, mit denen der Launcher deinen Endpunkt aufruft (OpenAI-, Anthropic- oder Google-Stil).
   aiAgentModelDescription: Modellname für Anfragen an die Chat-Vervollständigung.
   aiAgentProviderTitle: KI-Anbieter
   useDesktopBackground: Aktuelles Desktop-Hintergrundbild verwenden
@@ -2734,7 +2729,6 @@ shared:
   enable: Aktivieren Sie
   filter: Filter.
   install: Installieren
-  installing: 'Wird installiert'
   installed: Installiert
   keepSelected: Ausgewählt behalten
   manage: Verwalten
@@ -2767,6 +2761,7 @@ shared:
   failed: Fehlgeschlagen
   view: Anzeigen
   loading: 'Wird geladen...'
+  installing: 'Wird installiert'
 sidebar:
   pin: Anheften
   unpin: Lösen
@@ -3975,3 +3970,7 @@ forgeZip:
   enable: "ZIP-Ressourcenpakete indizieren"
   description: "Ein Java-Agent erstellt beim nächsten Start einen Index im Arbeitsspeicher für schnellere Ressourcensuchen."
   unsupported: "Benötigt {loader} für Minecraft {versions}"
+
+
+importServerModpack:
+  name: Server-Modpack importieren

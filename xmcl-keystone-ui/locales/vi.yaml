@@ -1,5 +1,4 @@
 AppAddInstanceDialog:
-  aiAgentApiProtocol: Giao thức API
   choiceTitle: Đã phát hiện nhiều hồ sơ khởi chạy. Vui lòng chọn một hồ sơ để nhập.
   createTitle: Tạo phiên bản
   serverTitle: Nhập địa chỉ máy chủ của bạn
@@ -316,8 +315,8 @@ baseSetting:
     saved: Đã lưu
     status: Trạng thái
     stopped: Đã dừng
-    starting: Đang khởi động
     vanilla: Vanilla
+    starting: Đang khởi động
 browseApp:
   createShortcut: Tạo lối tắt (Shortcut)
   default: MẶC ĐỊNH
@@ -592,8 +591,6 @@ gameType:
 help: Trợ giúp
 home: Trang chủ
 import: Nhập
-importServerModpack:
-  name: Nhập modpack máy chủ
 importModpack:
   fromFileSubtitle: Chọn tệp .zip hoặc .mrpack
   fromUrl: Từ liên kết / URL...
@@ -795,9 +792,6 @@ instanceUpdate:
   title: Cập nhật phiên bản
   update: Bắt đầu cập nhật
 instances:
-  tabClient: Máy khách
-  tabServer: Máy chủ
-  createServer: Tạo máy chủ
   add: Tạo phiên bản
   addCurseForgeDescription: Nhập từ thư mục dữ liệu CurseForge. Bạn cần chọn thư mục dữ liệu gốc của CurseForge
   addDescription: Tạo một phiên bản mới từ đầu
@@ -820,6 +814,9 @@ instances:
   linkSharedFolders: Chia sẻ thư mục giữa các phiên bản
   linkSharedFoldersHint: Tạo các thư mục này dưới dạng liên kết đến các thư mục chia sẻ của trình khởi chạy để phiên bản này chia sẻ nội dung với mọi phiên bản được liên kết khác. Đây không phải là bản sao — các thay đổi được thực hiện trong một phiên bản sẽ xuất hiện trong tất cả các phiên bản. Các thư mục không được chọn sẽ vẫn ở chế độ riêng tư cho phiên bản này.
   linkFailed: Không thể liên kết thư mục {folder} với thư mục chia sẻ
+  tabClient: Máy khách
+  tabServer: Máy chủ
+  createServer: Tạo máy chủ
 items:
   count: '{count} mục'
   total: Tổng cộng {total}
@@ -1969,11 +1966,6 @@ search:
   noResults: Không tìm thấy kết quả
   pageSize: Số kết quả mỗi trang
 server:
-  closeWhileRunningTitle: Máy chủ vẫn đang chạy
-  closeWhileRunningBody: Một máy chủ chuyên dụng vẫn đang chạy. Nếu bạn thoát bây giờ, máy chủ sẽ tiếp tục chạy trong nền và trình khởi chạy sẽ không thể quản lý nó sau khi mở lại. Bạn sẽ phải dừng nó theo cách thủ công, ví dụ bằng trình quản lý tác vụ của hệ thống.
-  closeWhileRunningQuit: Vẫn thoát
-  closeWhileStartingTitle: Máy chủ đang khởi động
-  closeWhileStartingBody: Một máy chủ chuyên dụng đang khởi động. Nếu bạn thoát bây giờ, việc khởi động sẽ bị gián đoạn và máy chủ có thể không khởi động xong.
   launch: Khởi chạy máy chủ
   stop: Dừng máy chủ
   acceptingMinecraftVersion: Chấp nhận phiên bản Minecraft
@@ -2022,23 +2014,6 @@ server:
   clearLog: Xóa nhật ký
   log: Nhật ký máy chủ
   logWaiting: Đầu ra máy chủ sẽ xuất hiện ở đây sau khi khởi chạy.
-  installPack: 'Cài đặt máy chủ'
-  command: 'Lệnh máy chủ'
-  sendCommand: 'Gửi'
-  processExited: 'Tiến trình máy chủ đã thoát ({status}).'
-  packVersionsHint: 'Máy chủ đã được cài đặt và sẵn sàng khởi động.'
-  packBundledHint: 'Tệp máy chủ chưa được cài đặt. Dùng Cài đặt để tải xuống, hoặc khởi động máy chủ để tự cài đặt trong lần khởi động đầu tiên.'
-  packLoaderHint: 'Gói này cần trình tải mod. Hãy chọn phiên bản Minecraft và trình tải cần thiết; trình tải sẽ được cài khi máy chủ khởi động.'
-  packLoaderIncomplete: 'Việc cài đặt máy chủ bị gián đoạn hoặc thất bại. Dùng Cài đặt để thử lại với cùng phiên bản.'
-  copyAddress: 'Sao chép địa chỉ'
-  difficulty: 'Độ khó'
-  failedToStart: 'Máy chủ đã thoát một cách bất ngờ. Hãy kiểm tra nhật ký ở trên và thư mục crash-reports để biết chi tiết.'
-  forceStop: 'Buộc dừng'
-  tabTitle: 'Máy chủ riêng'
-  portInUse: 'Cổng {port} đã được sử dụng. Máy chủ có thể không khởi động được.'
-  propertiesSaved: 'Đã lưu.'
-  propertiesTitle: 'Thuộc tính máy chủ'
-  whitelist: 'Danh sách trắng'
   remoteActionSuccess: Done.
   remoteAdmin: Quản trị máy chủ từ xa
   remoteAuthMethod: Xác thực
@@ -2146,6 +2121,28 @@ server:
   worldPreserve: Bảo lưu thế giới trên máy chủ đích
   targetTogether: "XMCL Together"
   targetTogetherHint: "Máy chủ đám mây được quản lý qua XMCL Together — triển khai modpack của phiên bản này và chỉ trả phí khi đang chạy."
+  closeWhileRunningTitle: Máy chủ vẫn đang chạy
+  closeWhileRunningBody: Một máy chủ chuyên dụng vẫn đang chạy. Nếu bạn thoát bây giờ, máy chủ sẽ tiếp tục chạy trong nền và trình khởi chạy sẽ không thể quản lý nó sau khi mở lại. Bạn sẽ phải dừng nó theo cách thủ công, ví dụ bằng trình quản lý tác vụ của hệ thống.
+  closeWhileRunningQuit: Vẫn thoát
+  closeWhileStartingTitle: Máy chủ đang khởi động
+  closeWhileStartingBody: Một máy chủ chuyên dụng đang khởi động. Nếu bạn thoát bây giờ, việc khởi động sẽ bị gián đoạn và máy chủ có thể không khởi động xong.
+  installPack: 'Cài đặt máy chủ'
+  command: 'Lệnh máy chủ'
+  sendCommand: 'Gửi'
+  processExited: 'Tiến trình máy chủ đã thoát ({status}).'
+  packVersionsHint: 'Máy chủ đã được cài đặt và sẵn sàng khởi động.'
+  packBundledHint: 'Tệp máy chủ chưa được cài đặt. Dùng Cài đặt để tải xuống, hoặc khởi động máy chủ để tự cài đặt trong lần khởi động đầu tiên.'
+  packLoaderHint: 'Gói này cần trình tải mod. Hãy chọn phiên bản Minecraft và trình tải cần thiết; trình tải sẽ được cài khi máy chủ khởi động.'
+  packLoaderIncomplete: 'Việc cài đặt máy chủ bị gián đoạn hoặc thất bại. Dùng Cài đặt để thử lại với cùng phiên bản.'
+  copyAddress: 'Sao chép địa chỉ'
+  difficulty: 'Độ khó'
+  failedToStart: 'Máy chủ đã thoát một cách bất ngờ. Hãy kiểm tra nhật ký ở trên và thư mục crash-reports để biết chi tiết.'
+  forceStop: 'Buộc dừng'
+  tabTitle: 'Máy chủ riêng'
+  portInUse: 'Cổng {port} đã được sử dụng. Máy chủ có thể không khởi động được.'
+  propertiesSaved: 'Đã lưu.'
+  propertiesTitle: 'Thuộc tính máy chủ'
+  whitelist: 'Danh sách trắng'
 serverStatus:
   nohost: Không tìm thấy máy chủ!
   ping: Đang ping...
@@ -2171,8 +2168,6 @@ setting:
   aiAgentApiKeyPlaceholder: Khóa API của nhà cung cấp OpenAI hoặc Claude
   aiAgentEndpoint: Máy chủ trợ lý AI (Endpoint)
   aiAgentEndpointDescription: URL endpoint cho việc hoàn thành chat.
-  aiAgentApiProtocol: Giao thức API
-  aiAgentApiProtocolDescription: Định dạng yêu cầu mà launcher dùng để gọi endpoint của bạn (kiểu OpenAI, Anthropic hoặc Google).
   aiAgentEndpointPlaceholder: https://api.openai.com/v1/chat/completions
   aiAgentModelPlaceholder: gpt-5.6 hoặc claude-sonnet-4-5
   aiAgentModel: Mô hình trợ lý AI
@@ -2731,7 +2726,6 @@ shared:
   enable: Bật
   filter: Bộ lọc
   install: Cài đặt
-  installing: 'Đang cài đặt'
   installed: Đã cài đặt
   keepSelected: Giữ phần đã chọn
   manage: Quản lý
@@ -2760,6 +2754,7 @@ shared:
   failed: Thất bại
   view: Xem
   loading: 'Đang tải...'
+  installing: 'Đang cài đặt'
 sidebar:
   pin: Ghim
   unpin: Bỏ ghim
@@ -3840,3 +3835,7 @@ forgeZip:
   enable: "Lập chỉ mục gói tài nguyên ZIP"
   description: "Ở lần khởi động tiếp theo, tác nhân Java sẽ lập chỉ mục trong bộ nhớ để tìm tài nguyên nhanh hơn."
   unsupported: "Yêu cầu {loader} cho Minecraft {versions}"
+
+
+importServerModpack:
+  name: Nhập modpack máy chủ

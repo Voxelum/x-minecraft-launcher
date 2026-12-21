@@ -1,5 +1,4 @@
 AppAddInstanceDialog:
-  aiAgentApiProtocol: API протоколы
   choiceTitle: Бірнеше іске қосу профильдері табылды. Импорттау үшін бірін таңдаңыз.
   createTitle: Экземпляр жасау
   serverTitle: Сервер мекенжайын енгізіңіз
@@ -218,8 +217,8 @@ baseSetting:
     saved: Сақталды
     status: Күйі
     stopped: Тоқтатылды
-    starting: Іске қосылуда
     vanilla: Ванилла
+    starting: Іске қосылуда
 browseApp:
   createShortcut: Тікенше жасау
   default: ӘДЕПКІ
@@ -488,8 +487,6 @@ gameType:
 help: Көмек
 home: Басты бет
 import: Импорттау
-importServerModpack:
-  name: Сервер модпакын импорттау
 importModpack:
   fromFileSubtitle: .zip немесе .mrpack файлын таңдаңыз
   fromUrl: Сілтеме / URL арқылы...
@@ -687,9 +684,6 @@ instanceUpdate:
   update: Жаңартуды бастау
   noFiles: Файл өзгерістері жоқ
 instances:
-  tabClient: Клиент
-  tabServer: Сервер
-  createServer: Сервер жасау
   add: Экземпляр жасау
   addCurseForgeDescription: CurseForge деректер қалтасынан импорттау. Сіз curseforge-тің түбірлік деректер қалтасын таңдауыңыз керек
   addDescription: Нөлден жаңа жеке жағдай жасау
@@ -712,6 +706,9 @@ instances:
   linkFailed: '{folder} қалтасын ортақ қалтаға байланыстыру мүмкін болмады'
   addPrismDescription: Бар PrismLauncher данасын импорттау.
   instanceCount: '{count} инстанс'
+  tabClient: Клиент
+  tabServer: Сервер
+  createServer: Сервер жасау
 items:
   count: '{count} элемент'
   total: Барлығы {total}
@@ -1766,11 +1763,6 @@ search:
   noResults: Нәтиже табылмады
   pageSize: Беттегі нәтижелер саны
 server:
-  closeWhileRunningTitle: Сервер әлі жұмыс істеп тұр
-  closeWhileRunningBody: Арнайы сервер әлі жұмыс істеп тұр. Қазір шықсаңыз, ол фондында жұмыс істеп қалады, ал Launcher қайта ашқанда оны басқара алмайды. Оны қолмен тоқтату керек, мысалы жүйе диспетчері арқылы.
-  closeWhileRunningQuit: Бәрібір шығу
-  closeWhileStartingTitle: Сервер іске қосылуда
-  closeWhileStartingBody: Арнайы сервер іске қосылуда. Қазір шықсаңыз, іске қосу үзіліп, сервер толық іске қосылмауы мүмкін.
   launch: Серверді іске қосу
   stop: Серверді тоқтату
   acceptingMinecraftVersion: Қабылдайтын Minecraft нұсқасы
@@ -1819,23 +1811,6 @@ server:
   clearLog: Журналды тазалау
   log: Сервер журналы
   logWaiting: Сервер деректері күтілуде...
-  installPack: 'Серверді орнату'
-  command: 'Сервер пәрмені'
-  sendCommand: 'Жіберу'
-  processExited: 'Сервер процесі аяқталды ({status}).'
-  packVersionsHint: 'Сервер орнатылды және іске қосуға дайын.'
-  packBundledHint: 'Сервер файлдары әлі орнатылмаған. Оларды жүктеу үшін Орнату түймесін басыңыз, немесе серверді қоссаңыз, алғашқы қосылыста орнатылады.'
-  packLoaderHint: 'Бұл пакетке мод жүктеуіші қажет. Қажетті Minecraft және жүктеуіш нұсқаларын таңдаңыз; жүктеуіш сервер іске қосылғанда орнатылады.'
-  packLoaderIncomplete: 'Сервер орнату үзілді немесе сәтсіз аяқталды. Сол нұсқамен қайталау үшін Орнату түймесін басыңыз.'
-  copyAddress: 'Мекенжайды көшіру'
-  difficulty: 'Күрделілік'
-  failedToStart: 'Сервер күтпеген жерде тоқтатылды. Толық мәлімет үшін жоғарыдағы логты және crash-reports қалтасын тексеріңіз.'
-  forceStop: 'Мәжбүрлі тоқтату'
-  tabTitle: 'Арнайы сервер'
-  portInUse: '{port} порты қазірден пайдаланылып жатқан. Сервер іске қосылмауы мүмкін.'
-  propertiesSaved: 'Сақталды.'
-  propertiesTitle: 'Сервер қасиеттері'
-  whitelist: 'Ақ тізім'
   remoteActionSuccess: Done.
   remoteAdmin: Қашықтағы сервер әкімшісі
   remoteAuthMethod: Аутентификация
@@ -1943,6 +1918,28 @@ server:
   worldPreserve: Сервердегі әлемді сақтау
   targetTogether: "XMCL Together"
   targetTogetherHint: "XMCL Together арқылы басқарылатын бұлтты сервер — осы дананың модпагын орналастырып, тек жұмыс істеген кезде төлеңіз."
+  closeWhileRunningTitle: Сервер әлі жұмыс істеп тұр
+  closeWhileRunningBody: Арнайы сервер әлі жұмыс істеп тұр. Қазір шықсаңыз, ол фондында жұмыс істеп қалады, ал Launcher қайта ашқанда оны басқара алмайды. Оны қолмен тоқтату керек, мысалы жүйе диспетчері арқылы.
+  closeWhileRunningQuit: Бәрібір шығу
+  closeWhileStartingTitle: Сервер іске қосылуда
+  closeWhileStartingBody: Арнайы сервер іске қосылуда. Қазір шықсаңыз, іске қосу үзіліп, сервер толық іске қосылмауы мүмкін.
+  installPack: 'Серверді орнату'
+  command: 'Сервер пәрмені'
+  sendCommand: 'Жіберу'
+  processExited: 'Сервер процесі аяқталды ({status}).'
+  packVersionsHint: 'Сервер орнатылды және іске қосуға дайын.'
+  packBundledHint: 'Сервер файлдары әлі орнатылмаған. Оларды жүктеу үшін Орнату түймесін басыңыз, немесе серверді қоссаңыз, алғашқы қосылыста орнатылады.'
+  packLoaderHint: 'Бұл пакетке мод жүктеуіші қажет. Қажетті Minecraft және жүктеуіш нұсқаларын таңдаңыз; жүктеуіш сервер іске қосылғанда орнатылады.'
+  packLoaderIncomplete: 'Сервер орнату үзілді немесе сәтсіз аяқталды. Сол нұсқамен қайталау үшін Орнату түймесін басыңыз.'
+  copyAddress: 'Мекенжайды көшіру'
+  difficulty: 'Күрделілік'
+  failedToStart: 'Сервер күтпеген жерде тоқтатылды. Толық мәлімет үшін жоғарыдағы логты және crash-reports қалтасын тексеріңіз.'
+  forceStop: 'Мәжбүрлі тоқтату'
+  tabTitle: 'Арнайы сервер'
+  portInUse: '{port} порты қазірден пайдаланылып жатқан. Сервер іске қосылмауы мүмкін.'
+  propertiesSaved: 'Сақталды.'
+  propertiesTitle: 'Сервер қасиеттері'
+  whitelist: 'Ақ тізім'
 serverStatus:
   nohost: Хост табылмады!
   ping: Ping...
@@ -2375,8 +2372,6 @@ setting:
   aiAgentApiKey: AI Агентінің API кілті
   aiAgentEndpoint: AI Агентінің Endpoint мекенжайы
   aiAgentEndpointDescription: Chat completions endpoint URL мекенжайы.
-  aiAgentApiProtocol: API протоколы
-  aiAgentApiProtocolDescription: Лончер сіздің endpoint-іңізді шақыру үшін қолданатын сұраныс пішімі (OpenAI, Anthropic немесе Google стилі).
   aiAgentModel: AI Агентінің моделі
   aiAgentModelDescription: Сұрауда жіберілетін модель атауы.
   aiAgentProviderTitle: AI қамтамасыз етушісі
@@ -2623,7 +2618,6 @@ shared:
   enable: Қосу
   filter: Сүзгі
   install: Орнату
-  installing: 'Орнатылуда'
   installed: Орнатылған
   keepSelected: Таңдалғанды сақтау
   manage: Басқару
@@ -2655,6 +2649,7 @@ shared:
   failed: Сәтсіз
   view: Көру
   loading: 'Жүктелуде...'
+  installing: 'Орнатылуда'
 sidebar:
   pin: Бекіту
   unpin: Бекітуді алып тастау
@@ -3838,3 +3833,7 @@ forgeZip:
   enable: "ZIP ресурс бумаларын индекстеу"
   description: "Келесі іске қосуда Java агенті жадта индекс жасап, ресурстарды іздеуді жылдамдатады."
   unsupported: "Қажет нұсқалар – {loader} және Minecraft {versions}"
+
+
+importServerModpack:
+  name: Сервер модпакын импорттау

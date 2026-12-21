@@ -1,5 +1,4 @@
 AppAddInstanceDialog:
-  aiAgentApiProtocol: API Protocol
   choiceTitle: Multiple launch profiles detected. Please select one to import.
   createTitle: Create Instance
   serverTitle: Input your server address
@@ -316,8 +315,8 @@ baseSetting:
     saved: Saved
     status: Status
     stopped: Stopped
-    starting: Starting
     vanilla: Vanilla
+    starting: Starting
 browseApp:
   createShortcut: Create Shortcut
   default: DEFAULT
@@ -592,8 +591,6 @@ gameType:
 help: Help
 home: Home
 import: Import
-importServerModpack:
-  name: Import Server Modpack
 importModpack:
   fromFileSubtitle: Choose a .zip or .mrpack file
   fromUrl: From Link / URL...
@@ -795,9 +792,6 @@ instanceUpdate:
   title: Update Instance
   update: Start Update
 instances:
-  tabClient: Client
-  tabServer: Server
-  createServer: Create Server
   add: Create Instance
   addCurseForgeDescription: Import from curseforge data folder. You need to select curseforge's root data folder
   addDescription: Create a new instance from scratch
@@ -820,6 +814,9 @@ instances:
   linkSharedFolders: Share folders across instances
   linkSharedFoldersHint: Create these folders as links to the launcher's shared folders so this instance shares their content with every other linked instance. This is not a copy — changes made in one instance appear in all of them. Unchecked folders stay private to this instance.
   linkFailed: Failed to link the {folder} folder to the shared folder
+  tabClient: Client
+  tabServer: Server
+  createServer: Create Server
 items:
   count: '{count} items'
   total: '{total} total'
@@ -1969,11 +1966,6 @@ search:
   noResults: No results found
   pageSize: Results per page
 server:
-  closeWhileRunningTitle: Server still running
-  closeWhileRunningBody: A dedicated server is still running. If you quit now, it will keep running in the background, and the launcher will not be able to manage it after you reopen it. You would need to stop it manually, for example with your system's task manager.
-  closeWhileRunningQuit: Quit anyway
-  closeWhileStartingTitle: Server is starting
-  closeWhileStartingBody: A dedicated server is starting up. If you quit now, the launch will be interrupted and the server may not finish starting.
   launch: Launch server
   stop: Stop server
   acceptingMinecraftVersion: Accepting Minecraft Version
@@ -2022,23 +2014,6 @@ server:
   clearLog: Clear log
   log: Server Log
   logWaiting: Server output will appear here after launch.
-  installPack: 'Install server'
-  command: 'Server command'
-  sendCommand: 'Send'
-  processExited: 'Server process exited ({status}).'
-  packVersionsHint: 'The server is installed and ready to start.'
-  packBundledHint: 'The server files are not installed yet. Use Install to download them, or start the server to install them on first launch.'
-  packLoaderHint: 'This pack needs a mod loader. Select its required Minecraft and loader versions; the loader will be installed when the server starts.'
-  packLoaderIncomplete: 'The server installation was interrupted or failed. Use Install to try again with the same version.'
-  copyAddress: 'Copy address'
-  difficulty: 'Difficulty'
-  failedToStart: 'The server exited unexpectedly. Check the log above and the crash-reports folder for details.'
-  forceStop: 'Force Stop'
-  tabTitle: 'Dedicated Server'
-  portInUse: 'Port {port} is already in use. The server might fail to start.'
-  propertiesSaved: 'Saved.'
-  propertiesTitle: 'Server properties'
-  whitelist: 'Whitelist'
   remoteActionSuccess: Done.
   remoteAdmin: Remote Server Admin
   remoteAuthMethod: Authentication
@@ -2146,6 +2121,28 @@ server:
   worldPreserve: Preserve target world
   targetTogether: "XMCL Together"
   targetTogetherHint: "Managed cloud server via XMCL Together — deploy this instance's modpack and pay only while running."
+  closeWhileRunningTitle: Server still running
+  closeWhileRunningBody: A dedicated server is still running. If you quit now, it will keep running in the background, and the launcher will not be able to manage it after you reopen it. You would need to stop it manually, for example with your system's task manager.
+  closeWhileRunningQuit: Quit anyway
+  closeWhileStartingTitle: Server is starting
+  closeWhileStartingBody: A dedicated server is starting up. If you quit now, the launch will be interrupted and the server may not finish starting.
+  installPack: 'Install server'
+  command: 'Server command'
+  sendCommand: 'Send'
+  processExited: 'Server process exited ({status}).'
+  packVersionsHint: 'The server is installed and ready to start.'
+  packBundledHint: 'The server files are not installed yet. Use Install to download them, or start the server to install them on first launch.'
+  packLoaderHint: 'This pack needs a mod loader. Select its required Minecraft and loader versions; the loader will be installed when the server starts.'
+  packLoaderIncomplete: 'The server installation was interrupted or failed. Use Install to try again with the same version.'
+  copyAddress: 'Copy address'
+  difficulty: 'Difficulty'
+  failedToStart: 'The server exited unexpectedly. Check the log above and the crash-reports folder for details.'
+  forceStop: 'Force Stop'
+  tabTitle: 'Dedicated Server'
+  portInUse: 'Port {port} is already in use. The server might fail to start.'
+  propertiesSaved: 'Saved.'
+  propertiesTitle: 'Server properties'
+  whitelist: 'Whitelist'
 serverStatus:
   nohost: Cannot find host!
   ping: Ping...
@@ -2171,8 +2168,6 @@ setting:
   aiAgentApiKeyPlaceholder: OpenAI or Claude provider API key
   aiAgentEndpoint: AI Agent Endpoint
   aiAgentEndpointDescription: Chat completions endpoint URL.
-  aiAgentApiProtocol: API Protocol
-  aiAgentApiProtocolDescription: The request format the launcher uses to call your endpoint (OpenAI, Anthropic or Google style).
   aiAgentEndpointPlaceholder: https://api.openai.com/v1/chat/completions
   aiAgentModelPlaceholder: gpt-5.6 or claude-sonnet-4-5
   aiAgentModel: AI Agent Model
@@ -2732,7 +2727,6 @@ shared:
   enable: Enable
   filter: Filter
   install: Install
-  installing: 'Installing'
   installed: Installed
   keepSelected: Keep Selected
   manage: Manage
@@ -2760,6 +2754,7 @@ shared:
   failed: Failed
   view: View
   loading: 'Loading...'
+  installing: 'Installing'
 sidebar:
   pin: Pin
   unpin: Unpin
@@ -3840,3 +3835,7 @@ forgeZip:
   enable: "Index ZIP resource packs"
   description: "Speed up resource scans on the next launch. Uses an in-memory index and a Java agent."
   unsupported: "Requires {loader} for Minecraft {versions}"
+
+
+importServerModpack:
+  name: Import Server Modpack

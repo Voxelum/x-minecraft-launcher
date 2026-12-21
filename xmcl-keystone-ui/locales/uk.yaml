@@ -1,5 +1,4 @@
 AppAddInstanceDialog:
-  aiAgentApiProtocol: Протокол API
   choiceTitle: Виявлено кілька профілів запуску. Будь ласка, виберіть один для імпорту.
   createTitle: Створити екземпляр
   serverTitle: Введіть адресу вашого сервера
@@ -318,8 +317,8 @@ baseSetting:
     saved: Збережено
     status: Статус
     stopped: Зупинено
-    starting: Запускається
     vanilla: Ванільний
+    starting: Запускається
 browseApp:
   createShortcut: Створити ярлик
   default: ЗА ЗАМОВЧУВАННЯМ
@@ -583,8 +582,6 @@ gameType:
 help: Допомога
 home: Головна
 import: Імпортувати
-importServerModpack:
-  name: Імпортувати серверний модпак
 importModpack:
   name: Імпортувати модпак
   fromFileSubtitle: Виберіть файл .zip або .mrpack
@@ -778,9 +775,6 @@ instanceUpdate:
   title: Оновити екземпляр
   update: Почати оновлення
 instances:
-  tabClient: Клієнт
-  tabServer: Сервер
-  createServer: Створити сервер
   add: Створити екземпляр
   addCurseForgeDescription: Імпортувати з папки даних CurseForge. Вам потрібно вибрати кореневу папку даних CurseForge
   addDescription: Створити новий екземпляр з нуля
@@ -803,6 +797,9 @@ instances:
   addPrismDescription: Імпортувати існуючий інстанс PrismLauncher.
   instanceCount: '{count} екземплярів'
   folder: Папка
+  tabClient: Клієнт
+  tabServer: Сервер
+  createServer: Створити сервер
 items:
   count: '{count} елементів'
   total: '{total} всього'
@@ -1869,11 +1866,6 @@ search:
   noResults: Нічого не знайдено
   pageSize: Результатів на сторінці
 server:
-  closeWhileRunningTitle: Сервер усе ще працює
-  closeWhileRunningBody: Виділений сервер усе ще працює. Якщо ви вийдете зараз, він продовжить працювати у фоновому режимі, і лаунчер більше не зможе ним керувати після повторного відкриття. Його доведеться зупиняти вручну, наприклад через диспетчер завдань системи.
-  closeWhileRunningQuit: Усе одно вийти
-  closeWhileStartingTitle: Сервер запускається
-  closeWhileStartingBody: Виділений сервер запускається. Якщо ви вийдете зараз, запуск буде перервано і сервер може не запуститися.
   launch: Запустити сервер
   stop: Зупинити сервер
   acceptingMinecraftVersion: Приймає версію Minecraft
@@ -1922,23 +1914,6 @@ server:
   clearLog: Очистити журнал
   log: Журнал сервера
   logWaiting: Вивід сервера з'явиться тут після запуску.
-  installPack: 'Встановити сервер'
-  command: 'Команда сервера'
-  sendCommand: 'Надіслати'
-  processExited: 'Процес сервера завершився ({status}).'
-  packVersionsHint: 'Сервер встановлено і готовий до запуску.'
-  packBundledHint: 'Файли сервера ще не встановлено. Використайте «Встановити», щоб завантажити їх, або запустіть сервер — вони встановляться під час першого запуску.'
-  packLoaderHint: 'Для цієї збірки потрібен завантажувач модів. Виберіть потрібні версії Minecraft та завантажувача; завантажувач буде встановлено під час запуску сервера.'
-  packLoaderIncomplete: 'Встановлення сервера було перервано або не вдалося. Використайте «Встановити», щоб повторити спробу з тією самою версією.'
-  copyAddress: 'Копіювати адресу'
-  difficulty: 'Складність'
-  failedToStart: 'Сервер несподівано завершився. Перевірте лог вище та теку crash-reports для подробиць.'
-  forceStop: 'Примусова зупинка'
-  tabTitle: 'Виділений сервер'
-  portInUse: 'Порт {port} уже зайнятий. Сервер може не запуститися.'
-  propertiesSaved: 'Збережено.'
-  propertiesTitle: 'Властивості сервера'
-  whitelist: 'Білий список'
   remoteActionSuccess: Готово.
   remoteAdmin: Керування віддаленим сервером
   remoteAuthMethod: Автентифікація
@@ -2046,6 +2021,28 @@ server:
   worldPreserve: Зберегти світ на цілі
   targetTogether: "XMCL Together"
   targetTogetherHint: "Керований хмарний сервер через XMCL Together — розгорніть збірку цього екземпляра й платіть лише під час роботи."
+  closeWhileRunningTitle: Сервер усе ще працює
+  closeWhileRunningBody: Виділений сервер усе ще працює. Якщо ви вийдете зараз, він продовжить працювати у фоновому режимі, і лаунчер більше не зможе ним керувати після повторного відкриття. Його доведеться зупиняти вручну, наприклад через диспетчер завдань системи.
+  closeWhileRunningQuit: Усе одно вийти
+  closeWhileStartingTitle: Сервер запускається
+  closeWhileStartingBody: Виділений сервер запускається. Якщо ви вийдете зараз, запуск буде перервано і сервер може не запуститися.
+  installPack: 'Встановити сервер'
+  command: 'Команда сервера'
+  sendCommand: 'Надіслати'
+  processExited: 'Процес сервера завершився ({status}).'
+  packVersionsHint: 'Сервер встановлено і готовий до запуску.'
+  packBundledHint: 'Файли сервера ще не встановлено. Використайте «Встановити», щоб завантажити їх, або запустіть сервер — вони встановляться під час першого запуску.'
+  packLoaderHint: 'Для цієї збірки потрібен завантажувач модів. Виберіть потрібні версії Minecraft та завантажувача; завантажувач буде встановлено під час запуску сервера.'
+  packLoaderIncomplete: 'Встановлення сервера було перервано або не вдалося. Використайте «Встановити», щоб повторити спробу з тією самою версією.'
+  copyAddress: 'Копіювати адресу'
+  difficulty: 'Складність'
+  failedToStart: 'Сервер несподівано завершився. Перевірте лог вище та теку crash-reports для подробиць.'
+  forceStop: 'Примусова зупинка'
+  tabTitle: 'Виділений сервер'
+  portInUse: 'Порт {port} уже зайнятий. Сервер може не запуститися.'
+  propertiesSaved: 'Збережено.'
+  propertiesTitle: 'Властивості сервера'
+  whitelist: 'Білий список'
 serverStatus:
   nohost: Не вдалося знайти хост!
   ping: Пінг...
@@ -2089,8 +2086,6 @@ setting:
   aiAgentApiKeyPlaceholder: Введіть ваш API ключ (sk-...)
   aiAgentEndpoint: Endpoint AI Agent
   aiAgentEndpointDescription: URL endpoint для chat completions.
-  aiAgentApiProtocol: Протокол API
-  aiAgentApiProtocolDescription: Формат запитів, які лончер використовує для виклику вашої кінцевої точки (у стилі OpenAI, Anthropic або Google).
   aiAgentEndpointPlaceholder: https://api.openai.com/v1/chat/completions
   aiAgentModelPlaceholder: gpt-5.6 або claude-sonnet-4-5
   aiAgentModel: Модель AI Agent
@@ -2639,7 +2634,6 @@ shared:
   enable: Увімкнути
   filter: Фільтр
   install: Встановити
-  installing: 'Встановлення'
   installed: Встановлено
   keepSelected: Залишити вибране
   manage: Керувати модами
@@ -2664,6 +2658,7 @@ shared:
   copied: Скопійовано
   copy: Копіювати
   loading: 'Завантаження...'
+  installing: 'Встановлення'
 sidebar:
   pin: Закріпити
   unpin: Відкріпити
@@ -3848,3 +3843,7 @@ forgeZip:
   enable: "Індексувати ZIP-пакети ресурсів"
   description: "Під час наступного запуску Java-агент створить індекс у пам’яті для швидшого пошуку ресурсів."
   unsupported: "Потрібен {loader} для Minecraft {versions}"
+
+
+importServerModpack:
+  name: Імпортувати серверний модпак

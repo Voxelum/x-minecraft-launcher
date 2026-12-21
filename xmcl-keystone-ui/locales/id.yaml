@@ -1,5 +1,4 @@
 AppAddInstanceDialog:
-  aiAgentApiProtocol: Protokol API
   choiceTitle: Beberapa profil peluncuran terdeteksi. Silakan pilih salah satu untuk diimpor.
   createTitle: Buat Instans
   serverTitle: Masukkan alamat server Anda
@@ -316,8 +315,8 @@ baseSetting:
     saved: Tersimpan
     status: Status
     stopped: Berhenti
-    starting: Memulai
     vanilla: Vanilla
+    starting: Memulai
 browseApp:
   createShortcut: Buat Pintasan
   default: BAWAAN
@@ -592,8 +591,6 @@ gameType:
 help: Bantuan
 home: Beranda
 import: Impor
-importServerModpack:
-  name: Impor modpack server
 importModpack:
   fromFileSubtitle: Pilih berkas .zip atau .mrpack
   fromUrl: Dari tautan / URL...
@@ -795,9 +792,6 @@ instanceUpdate:
   title: Perbarui Instansi
   update: Mulai Pembaruan
 instances:
-  tabClient: Klien
-  tabServer: Server
-  createServer: Buat server
   add: Buat Instans
   addCurseForgeDescription: Impor dari folder data CurseForge. Anda perlu memilih folder data utama CurseForge
   addDescription: Buat instansi baru dari awal
@@ -820,6 +814,9 @@ instances:
   linkSharedFolders: Bagikan folder antar instance
   linkSharedFoldersHint: Buat folder ini sebagai tautan ke folder bersama peluncur sehingga instance ini membagikan kontennya dengan setiap instance tertaut lainnya. Ini bukan salinan — perubahan yang dibuat dalam satu instance muncul di semua instance. Folder yang tidak dicentang tetap bersifat pribadi untuk instance ini.
   linkFailed: Gagal menautkan folder {folder} ke folder bersama
+  tabClient: Klien
+  tabServer: Server
+  createServer: Buat server
 items:
   count: '{count} item'
   total: total {total}
@@ -1969,11 +1966,6 @@ search:
   noResults: Tidak menemukan hasil
   pageSize: Hasil per halaman
 server:
-  closeWhileRunningTitle: Server masih berjalan
-  closeWhileRunningBody: Server khusus masih berjalan. Jika Anda keluar sekarang, server akan terus berjalan di latar belakang, dan Peluncur tidak dapat mengelolanya lagi setelah dibuka kembali. Anda perlu menghentikannya secara manual, misalnya melalui Task Manager sistem Anda.
-  closeWhileRunningQuit: Tetap keluar
-  closeWhileStartingTitle: Server sedang dimulai
-  closeWhileStartingBody: Server khusus sedang dimulai. Jika Anda keluar sekarang, proses peluncuran akan terputus dan server mungkin tidak selesai dimulai.
   launch: Luncurkan server
   stop: Hentikan server
   acceptingMinecraftVersion: Menerima Versi Minecraft
@@ -2022,23 +2014,6 @@ server:
   clearLog: Bersihkan log
   log: Log server
   logWaiting: Keluaran server akan muncul di sini setelah peluncuran.
-  installPack: 'Instal server'
-  command: 'Perintah server'
-  sendCommand: 'Kirim'
-  processExited: 'Proses server berhenti ({status}).'
-  packVersionsHint: 'Server sudah terpasang dan siap dimulai.'
-  packBundledHint: 'Berkas server belum terpasang. Gunakan Instal untuk mengunduhnya, atau mulai server agar terpasang saat peluncuran pertama.'
-  packLoaderHint: 'Paket ini memerlukan loader mod. Pilih versi Minecraft dan loader yang dibutuhkan; loader akan dipasang saat server dimulai.'
-  packLoaderIncomplete: 'Instalasi server terhenti atau gagal. Gunakan Instal untuk mencoba lagi dengan versi yang sama.'
-  copyAddress: 'Salin alamat'
-  difficulty: 'Kesulitan'
-  failedToStart: 'Server berhenti secara tak terduga. Periksa log di atas dan folder crash-reports untuk detailnya.'
-  forceStop: 'Paksa berhenti'
-  tabTitle: 'Server khusus'
-  portInUse: 'Port {port} sudah digunakan. Server mungkin gagal dimulai.'
-  propertiesSaved: 'Tersimpan.'
-  propertiesTitle: 'Properti server'
-  whitelist: 'Daftar putih'
   remoteActionSuccess: Done.
   remoteAdmin: Admin Server Jarak Jauh
   remoteAuthMethod: Autentikasi
@@ -2146,6 +2121,28 @@ server:
   worldPreserve: Pertahankan dunia target
   targetTogether: "XMCL Together"
   targetTogetherHint: "Server cloud terkelola melalui XMCL Together — terapkan modpack instans ini dan bayar hanya saat berjalan."
+  closeWhileRunningTitle: Server masih berjalan
+  closeWhileRunningBody: Server khusus masih berjalan. Jika Anda keluar sekarang, server akan terus berjalan di latar belakang, dan Peluncur tidak dapat mengelolanya lagi setelah dibuka kembali. Anda perlu menghentikannya secara manual, misalnya melalui Task Manager sistem Anda.
+  closeWhileRunningQuit: Tetap keluar
+  closeWhileStartingTitle: Server sedang dimulai
+  closeWhileStartingBody: Server khusus sedang dimulai. Jika Anda keluar sekarang, proses peluncuran akan terputus dan server mungkin tidak selesai dimulai.
+  installPack: 'Instal server'
+  command: 'Perintah server'
+  sendCommand: 'Kirim'
+  processExited: 'Proses server berhenti ({status}).'
+  packVersionsHint: 'Server sudah terpasang dan siap dimulai.'
+  packBundledHint: 'Berkas server belum terpasang. Gunakan Instal untuk mengunduhnya, atau mulai server agar terpasang saat peluncuran pertama.'
+  packLoaderHint: 'Paket ini memerlukan loader mod. Pilih versi Minecraft dan loader yang dibutuhkan; loader akan dipasang saat server dimulai.'
+  packLoaderIncomplete: 'Instalasi server terhenti atau gagal. Gunakan Instal untuk mencoba lagi dengan versi yang sama.'
+  copyAddress: 'Salin alamat'
+  difficulty: 'Kesulitan'
+  failedToStart: 'Server berhenti secara tak terduga. Periksa log di atas dan folder crash-reports untuk detailnya.'
+  forceStop: 'Paksa berhenti'
+  tabTitle: 'Server khusus'
+  portInUse: 'Port {port} sudah digunakan. Server mungkin gagal dimulai.'
+  propertiesSaved: 'Tersimpan.'
+  propertiesTitle: 'Properti server'
+  whitelist: 'Daftar putih'
 serverStatus:
   nohost: Tidak dapat menemukan host!
   ping: Ping...
@@ -2171,8 +2168,6 @@ setting:
   aiAgentApiKeyPlaceholder: Kunci API penyedia OpenAI atau Claude
   aiAgentEndpoint: Endpoint Agen AI
   aiAgentEndpointDescription: URL endpoint pelengkap obrolan.
-  aiAgentApiProtocol: Protokol API
-  aiAgentApiProtocolDescription: Format permintaan yang launcher gunakan untuk memanggil endpoint kamu (gaya OpenAI, Anthropic, atau Google).
   aiAgentEndpointPlaceholder: https://api.openai.com/v1/chat/completions
   aiAgentModelPlaceholder: gpt-5.6 atau claude-sonnet-4-5
   aiAgentModel: Model Agen AI
@@ -2731,7 +2726,6 @@ shared:
   enable: Aktifkan
   filter: Filter
   install: Pasang
-  installing: 'Memasang'
   installed: Terpasang
   keepSelected: Pertahankan yang Terpilih
   manage: Kelola
@@ -2760,6 +2754,7 @@ shared:
   failed: Gagal
   view: Lihat
   loading: 'Memuat...'
+  installing: 'Memasang'
 sidebar:
   pin: Sematkan
   unpin: Batal Sematkan
@@ -3840,3 +3835,7 @@ forgeZip:
   enable: "Indeks paket sumber daya ZIP"
   description: "Saat mulai berikutnya, agen Java membuat indeks di memori untuk mempercepat pencarian sumber daya."
   unsupported: "Memerlukan {loader} untuk Minecraft {versions}"
+
+
+importServerModpack:
+  name: Impor modpack server
