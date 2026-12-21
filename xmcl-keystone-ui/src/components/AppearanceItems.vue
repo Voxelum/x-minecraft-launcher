@@ -247,7 +247,7 @@
     </template>
   </SettingItem>
   <v-divider v-if="!props.dense && backgroundType === BackgroundType.VIDEO" class="my-3" />
-  <SettingItem :title="t('setting.backgroundMusic')" long-action>
+  <SettingItem :title="t('setting.backgroundMusic')" :description="t('setting.backgroundMusicDescription')" long-action>
     <template #action>
       <v-menu :disabled="backgroundMusic.length === 0">
         <template #activator="{ props: activatorProps }">

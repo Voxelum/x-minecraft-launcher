@@ -174,11 +174,11 @@ backup:
   description: Cadangkan dan pulihkan pengaturan, koleksi, tema, dan instance game Anda.
   launcherData: Data Peluncur
   includeSettingsTitle: Pengaturan Peluncur
-  includeSettingsHint: Preferensi umum, bahasa, mode pengembang, dan pengaturan tampilan
+  includeSettingsHint: Preferensi umum, bahasa, mode pengembang, dan pengaturan tampilan.
   includeCollectionsTitle: Koleksi Tersimpan
-  includeCollectionsHint: Koleksi mod dan resource yang dikelola peluncur
+  includeCollectionsHint: Koleksi mod dan resource yang dikelola peluncur.
   includeThemesTitle: Tema & Media Kustom
-  includeThemesHint: Warna tema, gaya CSS kustom, dan media latar belakang
+  includeThemesHint: Warna tema, gaya CSS kustom, dan media latar belakang.
   instances: Instance
   selectAll: Pilih Semua
   deselectAll: Batalkan Pilihan
@@ -242,11 +242,11 @@ backup:
   changeFile: Ganti File
   dataToRestore: Data untuk Dipulihkan
   restoreSettings: Pulihkan Pengaturan
-  restoreSettingsHint: Timpa preferensi peluncur saat ini dengan salinan cadangan
+  restoreSettingsHint: Timpa preferensi peluncur saat ini dengan salinan cadangan.
   restoreCollections: Pulihkan Koleksi
-  restoreCollectionsHint: Impor dan gabungkan koleksi tersimpan ke peluncur
+  restoreCollectionsHint: Impor dan gabungkan koleksi tersimpan ke peluncur.
   restoreThemes: Pulihkan Tema & Media
-  restoreThemesHint: Instal ulang tema, CSS kustom, dan media latar belakang
+  restoreThemesHint: Instal ulang tema, CSS kustom, dan media latar belakang.
   noLauncherDataInBackup: Tidak ada pengaturan atau tema peluncur dalam arsip cadangan ini.
   conflictStrategyTitle: Penanganan Konflik Nama Instance
   conflictRename: Pertahankan yang ada dan ganti nama instance yang dipulihkan (mis. name-restored)
@@ -265,7 +265,7 @@ backup:
   portableArchiveNoticeTitle: Cadangan Satu File Portabel
   portableArchiveNoticeDescription: Cadangan disimpan sebagai arsip .xmclbackup tunggal yang mudah disalin ke USB atau disinkronkan ke cloud.
   autoBackupTitle: Cadangan Otomatis Latar Belakang
-  autoBackupDescription: Cadangkan satu atau beberapa instance yang dipilih secara otomatis di latar belakang sesuai jadwal
+  autoBackupDescription: Cadangkan satu atau beberapa instance yang dipilih secara otomatis di latar belakang sesuai jadwal.
   autoBackupStatusRunning: Mencadangkan...
   autoBackupStatusEnabled: Aktif
   autoBackupStatusDisabled: Nonaktif
@@ -650,11 +650,11 @@ instance:
   authorHint: Nama pembuat atau tim instans ini
   deleteSavesTitle: Instansi ini berisi {count} berkas save. Apa yang harus dilakukan terhadapnya?
   deleteSavesShared: Pindahkan ke save bersama
-  deleteSavesSharedHint: Dunia berpindah ke folder save bersama dan tetap tersedia untuk semua instansi
+  deleteSavesSharedHint: Dunia berpindah ke folder save bersama dan tetap tersedia untuk semua instansi.
   deleteSavesDelete: Hapus bersama instansi
-  deleteSavesDeleteHint: Dunia dihapus secara permanen bersama instansi dan tidak dapat dipulihkan
+  deleteSavesDeleteHint: Dunia dihapus secara permanen bersama instansi dan tidak dapat dipulihkan.
   deleteSavesMoveToTrash: Ke tempat sampah bersama instance
-  deleteSavesMoveToTrashHint: Dunia akan pindah ke tempat sampah bersama instance dan dapat dipulihkan dari sana
+  deleteSavesMoveToTrashHint: Dunia akan pindah ke tempat sampah bersama instance dan dapat dipulihkan dari sana.
   changeIcon: Ubah Ikon
   contents: Konten
   current: Instansi Saat Ini
@@ -704,7 +704,7 @@ instance:
   preExecCommand: Perintah Pra-Eksekusi
   preExecCommandHint: Perintah untuk dieksekusi sebelum meluncurkan Minecraft
   prependCommand: Perintah Awal
-  prependCommandHint: Ini akan menambahkan perintah ini di depan semua perintah peluncuran
+  prependCommandHint: Menempatkan perintah ini di depan semua perintah peluncuran lainnya
   requireName: Nama diperlukan
   resolution: Resolusi
   resolutionPreset: Preset Resolusi
@@ -770,17 +770,18 @@ instanceLauncher:
   title: Semua Instansi
 instanceSetting:
   disableAuthlibInjector: Nonaktifkan authlib-injector
-  disableAuthlibInjectorDescription: Jika Anda menggunakan sistem skin pihak ketiga, authlib-injector dapat membantu Anda menampilkan skin dalam game.
+  disableAuthlibInjectorDescription: Menghentikan XMCL dari memasang plugin authlib-injector yang menjadi andalan server skin pihak ketiga untuk menampilkan skin di game.
   disableElyByAuthlib: Nonaktifkan pengganti authlib ely.by
-  disableElyByAuthlibDescription: Ely.by memiliki pengganti authlib unik untuk menampilkan skin secara universal di server mana pun.
+  disableElyByAuthlibDescription: Menonaktifkan pengganti authlib ely.by, yang menampilkan skin di server mana pun.
   fastLaunch: Peluncuran Turbo
-  fastLaunchHint: Abaikan status pengguna dan masalah yang ada yang belum diperbaiki
+  fastLaunchHint: Abaikan status pengguna dan masalah yang ada yang belum diperbaiki.
   hideLauncher: Sembunyikan peluncur setelah meluncurkan game
+  hideLauncherDescription: Menysembunyikan jendela launcher saat jendela game siap. Kembalikan dari baki sistem.
   icon: Pilih gambar
   showLog: Tampilkan Log Minecraft
-  showLogHint: Ini akan memunculkan jendela untuk mengalirkan log Minecraft setelah game dimulai
+  showLogHint: Membuka jendela yang menyiarkan log Minecraft setelah game dimulai.
   syncGameLanguage: Sinkronkan Bahasa Game
-  syncGameLanguageDescription: Sinkronkan bahasa Minecraft secara otomatis dengan bahasa peluncur saat memulai
+  syncGameLanguageDescription: Sinkronkan bahasa Minecraft secara otomatis dengan bahasa peluncur saat memulai.
 instanceTemplate:
   ftb: Ini adalah modpack FTB
   preview: Pratinjau Modpack
@@ -795,8 +796,8 @@ instanceUpdate:
   update: Mulai Pembaruan
 instances:
   add: Buat Instans
-  addCurseForgeDescription: Impor dari folder data CurseForge. Anda perlu memilih folder data utama CurseForge
-  addDescription: Buat instansi baru dari awal
+  addCurseForgeDescription: Impor dari folder data CurseForge. Anda perlu memilih folder data utama CurseForge.
+  addDescription: Buat instansi baru dari awal.
   addMMCDescription: Impor instansi MultiMC yang ada. Anda perlu memilih folder data dari MultiMC.
   addModrinthDescription: Impor instansi Modrinth yang ada. Anda perlu memilih folder data utama Modrinth.
   addPrismDescription: Impor instansi PrismLauncher yang ada.
@@ -1117,7 +1118,7 @@ mod:
   folderIcon: Ikon Folder
   pinGroup: Sematkan ke Atas
   pinToTop: Sematkan ke Atas
-  pinToTopHint: Folder akan muncul di bagian atas daftar
+  pinToTopHint: Folder akan muncul di bagian atas daftar.
   pinned: Disematkan
   unpinGroup: Lepas Sematan Folder
   customColor: Warna Kustom
@@ -1191,7 +1192,7 @@ modpack:
   emitModrinthStrictDescription: Hanya URL dari 4 domain yang terdaftar di dokumen Modrinth yang diizinkan
   export: Ekspor sebagai Modpack
   exportDirectory: Ekspor Direktori
-  exportDirectoryDescription: Modpack akan diekspor ke folder Unduhan secara default
+  exportDirectoryDescription: Modpack akan diekspor ke folder Unduhan secara default.
   includeAssets: Sertakan Aset
   includes: Berkas yang akan disertakan
   modpackVersion: Versi Modpack
@@ -1199,8 +1200,8 @@ modpack:
   overrides: Pengesampingan
   url: URL
   urlHint: URL beranda modpack Anda
-  emitCurseforgeDescription: Arsip zip modpack standar untuk CurseForge
-  emitModrinthDescription: Format resmi ringan dengan unduhan CDN cepat
+  emitCurseforgeDescription: Arsip zip modpack standar untuk CurseForge.
+  emitModrinthDescription: Format resmi ringan dengan unduhan CDN cepat.
   emitPackwiz: Ekspor Modpack Packwiz
   emitPackwizDescription: Format ringan yang ramah git (file pack.toml, index.toml, dan .pw.toml)
   exportSuccess: Modpack berhasil diekspor!
@@ -1208,7 +1209,7 @@ modpack:
   exportSkippedFiles: '{count} file yang tidak dapat dibaca atau terkunci dilewati selama ekspor'
   exportFailed: Gagal mengekspor modpack
   skippedFilesDialogTitle: Beberapa file tidak dapat diekspor
-  skippedFilesDialogDescription: Modpack dibuat, tetapi {count} file dilewati
+  skippedFilesDialogDescription: Modpack dibuat, tetapi {count} file dilewati.
   skippedReasonEperm: Akses ditolak (dikunci oleh OS atau proses lain)
   skippedReasonEbusy: File sedang digunakan oleh program lain
   skippedReasonEnoent: File tidak ditemukan atau rusak
@@ -1977,7 +1978,7 @@ server:
   bindUpstream: Tautkan sebagai hulu (upstream)
   boundUpstream: Server hulu tertaut
   boundUpstreamHint: Instansi ini mengikuti versi Minecraft server yang ditautkan.
-  creationHint: Silakan isi alamat server dan ping server
+  creationHint: Silakan isi alamat server dan ping server.
   editServer: Edit Server
   emptyHint: Belum ada server di servers.dat instansi ini. Tambahkan untuk memulai.
   entryCount: '{count} server'
@@ -2110,7 +2111,7 @@ server:
   targetRemoteHint: Hubungkan, instal, luncurkan, dan pantau server via SSH.
   unbindUpstream: Lepaskan tautan
   unknown: Server Tidak Dikenal
-  unknownDescription: Server Tidak Dikenal. Silakan Segarkan
+  unknownDescription: Server Tidak Dikenal. Silakan Segarkan.
   unpin: Batal Sematkan
   upload: Unggah Server
   upstreamUpToDate: Instansi Anda cocok dengan server ({version}).
@@ -2154,9 +2155,9 @@ setting:
   aboutLauncherNotice: BUKAN PRODUK RESMI MINECRAFT. TIDAK DISETUJUI OLEH ATAU TERKAIT DENGAN MOJANG ATAU MICROSOFT.
   about: Tentang
   aboutHint: "Periksa pembaruan, informasi lisensi, dan kontributor."
-  aboutBmclDescription: BMCL API menyediakan unduhan yang nyaman bagi pengguna di Tiongkok Daratan
+  aboutBmclDescription: BMCL API menyediakan unduhan yang nyaman bagi pengguna di Tiongkok Daratan.
   aboutContributors: 🧑‍💻 Kontributor 🧑‍💻
-  aboutDenoDescription: XMCL memanfaatkan platform bebas repot Deno Deploy untuk aplikasi JavaScript serverless
+  aboutDenoDescription: XMCL memanfaatkan platform bebas repot Deno Deploy untuk aplikasi JavaScript serverless.
   aboutLicense: LISENSI MIT
   aboutLicenseInfo: Penandatanganan kode gratis di Windows disediakan oleh SignPath.io, sertifikat oleh SignPath Foundation
   aboutSponsors: 😇 Sponsor 😇
@@ -2187,7 +2188,7 @@ setting:
   backgroundColorAboveDescription: Ini akan membuat warna latar belakang ditampilkan di atas gambar atau video latar belakang.
   backgroundImage: Gambar latar belakang
   backgroundImageClear: bersihkan
-  backgroundImageDescription: Pilih gambar sebagai latar belakang atau bersihkan
+  backgroundImageDescription: Pilih gambar sebagai latar belakang atau bersihkan.
   useDesktopBackground: Gunakan wallpaper desktop saat ini
   backgroundImageFit:
     contain: Paskan
@@ -2195,7 +2196,8 @@ setting:
     name: Kesesuaian Gambar
   backgroundImageUrl: URL Gambar
   backgroundImageUrlPlaceholder: Masukkan URL HTTP/HTTPS untuk gambar
-  backgroundMusic: Musik Latar Belakang Tema
+  backgroundMusic: Musik latar
+  backgroundMusicDescription: Memutar URL musik yang Anda tambahkan sebagai audio latar saat tema aktif berjalan.
   backgroundMusicUrl: URL Musik
   backgroundMusicUrlPlaceholder: Masukkan URL HTTP/HTTPS untuk musik
   backgroundType: Tipe Latar Belakang
@@ -2207,11 +2209,11 @@ setting:
     particle: Partikel
     video: Video
   backgroundVideo: Video Latar Belakang
-  backgroundVideoDescription: Pilih atau bersihkan video
+  backgroundVideoDescription: Pilih atau bersihkan video.
   backgroundVideoUrl: URL Video
   backgroundVideoUrlPlaceholder: Masukkan URL HTTP/HTTPS untuk video
   backgroundVideoVolume: Volume video
-  backgroundVideoVolumeDescription: Seret untuk menyesuaikan volume video
+  backgroundVideoVolumeDescription: Seret untuk menyesuaikan volume video.
   changeRootLocation: Ubah
   checkUpdate: Periksa Pembaruan
   colorTheme:
@@ -2240,10 +2242,10 @@ setting:
     title: CSS Kustom
     warning: CSS Kustom memungkinkan Anda untuk menyesuaikan aspek apa pun dari peluncur. Hati-hati saat menempelkan CSS dari sumber yang tidak dipercaya, karena dapat mengubah tata letak antarmuka.
   darkTheme: Tema
-  darkThemeDescription: Pilih antara tema gelap atau terang
+  darkThemeDescription: Pilih antara tema gelap atau terang.
   devModeLabel: DEV
   developerMode: Mode Pengembang
-  developerModeDescription: Mode Pengembang adalah untuk menguji mod Anda sendiri
+  developerModeDescription: Mode Pengembang adalah untuk menguji mod Anda sendiri.
   apiEnvironment: Lingkungan API
   apiEnvironmentDescription: Pilih lingkungan backend XMCL yang ingin dihubungkan. Staging menggunakan server uji terisolasi dan sesi akun terpisah; diperlukan mulai ulang untuk menerapkan.
   apiEnvironmentOverriddenDescription: Dikontrol oleh variabel lingkungan XMCL_API_ENV untuk sesi ini.
@@ -2254,18 +2256,18 @@ setting:
   apiEnvironmentRestartHint: Mulai ulang XMCL untuk menerapkan lingkungan API baru.
   apiEnvironmentRestartNow: Mulai Ulang Sekarang
   disableTelemetry: Nonaktifkan Telemetri
-  disableTelemetryDescription: XMCL akan mengumpulkan peristiwa peluncuran game dan masuk pengguna.
+  disableTelemetryDescription: Menghentikan XMCL dari mengirim acara penggunaan seperti peluncuran game dan login.
   enableDedicatedGPUOptimization: Tetapkan GPU Khusus
   enableDedicatedGPUOptimizationDescription: Opsi ini akan menetapkan GPU khusus ke proses Minecraft.
   enableDiscord: Aktifkan Discord Presence
-  enableDiscordDescription: Ini akan memperbarui status Discord ke peluncur
+  enableDiscordDescription: Menghubungkan Discord Rich Presence untuk menampilkan aktivitas XMCL Anda di profil Anda.
   enableSandbox: Aktifkan Sandbox Proses
   enableSandboxDescription: Isolasi proses Minecraft menggunakan sandbox OS (AppContainer / Seatbelt / Bubblewrap) untuk melindungi file sensitif.
   moveToTrash: Pindahkan item yang dihapus ke tempat sampah
   moveToTrashDescription: Instance, save, dan file lain yang dihapus dipindahkan ke tempat sampah sistem agar dapat dipulihkan, alih-alih dihapus secara permanen.
   enterUrl: Masukkan URL
   exportSettings: Ekspor Pengaturan
-  exportSettingsHint: Simpan pengaturan saat ini ke berkas
+  exportSettingsHint: Simpan pengaturan saat ini ke berkas.
   general: Umum
   generalHint: "Bahasa peluncur, lokasi penyimpanan, perilaku penghapusan, sandbox, dan opsi pengembang."
   githubRelease: Rilis GitHub
@@ -2274,7 +2276,7 @@ setting:
   globalSetting: Default Instance
   globalSettingHint: Instansi akan menggunakan pengaturan ini secara default.
   importSettings: Impor Pengaturan
-  importSettingsHint: Muat pengaturan dari berkas yang diekspor sebelumnya
+  importSettingsHint: Muat pengaturan dari berkas yang diekspor sebelumnya.
   installJava: Pasang Java
   instanceTheme:
     activeDescription: Instansi ini menggunakan tema kustom. Anda dapat menghapusnya untuk menggunakan tema global.
@@ -2293,12 +2295,12 @@ setting:
   javaVmOptionsMergeModeMerge: Gabungkan opsi JVM global dan profil Java
   javaVmOptionsMergeModeOnly: Gunakan hanya opsi JVM profil Java
   language: Bahasa
-  languageDescription: Bahasa tampilan
+  languageDescription: Bahasa tampilan antarmuka launcher.
   latestVersion: Versi Terbaru
   layout:
     default: Tata Letak Default
     focus: Tata Letak Fokus
-  layoutDescription: Pilih gaya antarmuka yang Anda sukai
+  layoutDescription: Pilih gaya antarmuka yang Anda sukai.
   layoutTitle: Tata Letak Antarmuka
   expandNewInstances: 'Buka instance baru dalam tampilan diperluas'
   expandNewInstancesDescription: 'Instance baru dibuka dengan dasbor diperluas. Tata letak instance yang sudah ada tidak berubah.'
@@ -2308,11 +2310,11 @@ setting:
   linuxEnableDedicatedGPUOptimization: Penetapan prosesor grafis khusus
   linuxEnableDedicatedGPUOptimizationDescription: Opsi ini menetapkan GPU khusus ke proses Minecraft.
   linuxTitlebar: Bilah judul bawaan
-  linuxTitlebarDescription: Gunakan bilah judul linux bawaan untuk peluncur
+  linuxTitlebarDescription: Gunakan bilah judul linux bawaan untuk peluncur.
   livePreview: Pratinjau Langsung
   location: Lokasi penyimpanan
   linkedDirectoriesPrimary: Utama
-  linkedDirectoriesDescription: Kelola folder game utama Anda dan tautkan folder Minecraft tambahan untuk memuat profil, mod, dan simpanannya secara langsung tanpa menyalin
+  linkedDirectoriesDescription: Kelola folder game utama Anda dan tautkan folder Minecraft tambahan untuk memuat profil, mod, dan simpanannya secara langsung tanpa menyalin.
   linkedDirectoriesAdd: Tambah Folder
   linkedDirectoriesScanAll: Pindai Ulang Semua
   linkedDirectoriesScan: Pindai ulang folder
@@ -2347,12 +2349,12 @@ setting:
     push: Dorong
     remove: Hapus
     repulse: Tolak
-  particleModeDescription: Pilih perilaku klik partikel
+  particleModeDescription: Pilih perilaku klik partikel.
   privacyPresence: "Privasi dan presence"
   privacyPresenceDescription: "Kontrol informasi yang meninggalkan perangkat Anda: telemetri, privasi streaming, dan Discord Rich Presence."
   quickLaunchSettings: Peluncuran Cepat
   replaceNative: Ganti Pustaka Bawaan
-  replaceNativeDescription: Ganti pustaka bawaan sesuai dengan arsitektur komputer Anda.
+  replaceNativeDescription: Ganti pustaka native dengan yang sesuai arsitektur perangkat Anda. Hanya diperlukan pada perangkat ARM dan hanya untuk versi Minecraft sebelum 1.19, yang pustaka native bawaannya tidak mendukung ARM.
   replaceNatives:
     all: Semua
     legacy: Hanya Versi Warisan
@@ -2380,15 +2382,15 @@ setting:
   showRootLocation: Tampilkan
   sidebarAlign: Penyelarasan Bilah Samping
   sidebarAutoHide: Sembunyikan Otomatis Bilah Samping
-  sidebarAutoHideHint: Sembunyikan bilah samping secara otomatis dan tampilkan saat didekati mouse
+  sidebarAutoHideHint: Sembunyikan bilah samping secara otomatis dan tampilkan saat didekati mouse.
   sidebarClassic: Klasik
   sidebarNotch: Notch
   sidebarPosition: Posisi Bilah Samping
   sidebarScale: Skala Bilah Samping
   sidebarShowOnlyPinned: Hanya Tampilkan Instansi yang Disematkan
-  sidebarShowOnlyPinnedHint: Hanya tampilkan instansi yang disematkan di bilah samping
+  sidebarShowOnlyPinnedHint: Hanya tampilkan instansi yang disematkan di bilah samping.
   sidebarStyle: Gaya Bilah Samping
-  sidebarStyleHint: Pilih antara desain notch klasik dan modern
+  sidebarStyleHint: Pilih antara desain notch klasik dan modern.
   sidebarTabLayout: Tata Letak
   sidebarTabItems: Item & Urutan
   sidebarTabTools: Alat Tambahan
@@ -2401,23 +2403,23 @@ setting:
   sidebarShapeCircle: Lingkaran
   sidebarShapeSquare: Persegi
   sidebarCompact: Mode Ringkas
-  sidebarCompactHint: Gunakan bilah samping yang lebih ramping dengan jarak ikon lebih rapat
+  sidebarCompactHint: Gunakan bilah samping yang lebih ramping dengan jarak ikon lebih rapat.
   sidebarShowDividers: Tampilkan Pembatas
-  sidebarShowDividersHint: Tampilkan garis pemisah antar bagian bilah samping
+  sidebarShowDividersHint: Tampilkan garis pemisah antar bagian bilah samping.
   sidebarShowInstances: Tampilkan Daftar Instansi
-  sidebarShowInstancesHint: Tampilkan instansi dan folder Anda langsung di dalam bilah samping
+  sidebarShowInstancesHint: Tampilkan instansi dan folder Anda langsung di dalam bilah samping.
   sidebarShowAddInstance: Tampilkan Tombol Tambah Instansi
-  sidebarShowAddInstanceHint: Tampilkan tombol buat instansi cepat (+) di bilah samping
+  sidebarShowAddInstanceHint: Tampilkan tombol buat instansi cepat (+) di bilah samping.
   sidebarNotchStyle: Gaya Dock Notch
   sidebarNotchFloating: Mengambang
   sidebarNotchAttached: Tempel Tepi
   sidebarNotchShowTrigger: Tampilkan Indikator Tepi
-  sidebarNotchShowTriggerHint: Tampilkan bilah pil tepi tipis saat bilah samping Notch disembunyikan
+  sidebarNotchShowTriggerHint: Tampilkan bilah pil tepi tipis saat bilah samping Notch disembunyikan.
   sidebarNotchHideDelay: Jeda Sembunyi Otomatis
   sidebarNotchMaxInstances: Instansi Terlihat
   sidebarAlwaysVisible: Selalu terlihat
   sidebarDragHint: Seret item di sini atau langsung di bilah samping untuk mengurutkan ulang atau memindahkan antar bagian. Pengaturan selalu tetap terlihat.
-  sidebarDragNotchHint: Seret untuk memindahkan dengan bebas atau lepas di dekat tepi untuk menempelkan
+  sidebarDragNotchHint: Seret untuk memindahkan dengan bebas atau lepas di dekat tepi untuk menempelkan.
   sidebarSectionTop: Bagian Atas
   sidebarSectionBottom: Bagian Bawah
   sidebarSectionEmpty: "Tidak ada item di bagian ini."
@@ -2446,20 +2448,20 @@ setting:
   sidebarHoverScale: Perbesar
   sidebarHoverLift: Angkat
   sidebarShowBorder: Bingkai Kaca
-  sidebarShowBorderHint: Tambahkan bingkai tepi semi-transparan tipis di sekitar bilah samping
+  sidebarShowBorderHint: Tambahkan bingkai tepi semi-transparan tipis di sekitar bilah samping.
   sidebarAutoHideShortcutHint: Sembunyikan otomatis saat kursor tidak berada di atasnya (Alt+S untuk mengintip)
   sidebarExport: Ekspor
   sidebarExportCopied: Disalin
   sidebarImport: Impor
   sidebarImportPlaceholder: Tempel konfigurasi JSON bilah samping yang diekspor...
-  sidebarImportHint: Tempel konfigurasi JSON yang sebelumnya diekspor untuk menerapkannya
+  sidebarImportHint: Tempel konfigurasi JSON yang sebelumnya diekspor untuk menerapkannya.
   sidebarImportInvalid: JSON konfigurasi bilah samping tidak valid
   sidebarImportApply: Terapkan
   sidebarCategoryAll: Semua
   sidebarCategoryInstance: Instansi
   sidebarCategoryUtility: Utilitas
   streamerMode: Mode Streaming
-  streamerModeDescription: Ini akan menyembunyikan informasi pribadi Anda seperti email di peluncur.
+  streamerModeDescription: Menyembunyikan detail akun seperti email di launcher saat Anda streaming atau merekam.
   theme:
     dark: Tema Gelap
     light: Tema Terang
@@ -2493,14 +2495,14 @@ setting:
   useBmclAPI: Gunakan BMCL API
   useBmclAPIDescription: Gunakan BMCLAPI untuk mengunduh Minecraft saat Anda berada di Tiongkok Daratan (Ini tidak akan memengaruhi Anda jika tidak berada di Tiongkok Daratan).
   useProxy: Proksi HTTP
-  useProxyDescription: Alamat server proksi untuk permintaan HTTP
+  useProxyDescription: Alamat server proksi untuk permintaan HTTP.
   viewBackgroundMusic: Lihat Musik
   multiplayerTransport: Transport Together
   multiplayerTransportDescription: Pilih implementasi WebRTC yang digunakan oleh Together. Mengubah transport akan memutuskan koneksi peer yang aktif.
   aiAgentApiKeyClear: Hapus kunci
   aiAgentApiKeyEmpty: Tempel kunci API Anda
   aiAgentApiKeyNotNeeded: Tidak diperlukan
-  aiAgentApiKeyNotNeededHint: Penyedia ini berjalan secara lokal dan tidak memerlukan kunci API
+  aiAgentApiKeyNotNeededHint: Penyedia ini berjalan secara lokal dan tidak memerlukan kunci API.
   aiAgentApiKeySaved: Tersimpan
   aiAgentApiKeyStored: Kunci disimpan - ketik untuk mengganti
   aiAgentBuiltin: Bawaan
@@ -2544,9 +2546,9 @@ setting:
     sortDescending: "Z–A"
 settingLabel:
   global: Global
-  globalHint: Pengaturan ini akan mengikuti pengaturan global
+  globalHint: Pengaturan ini akan mengikuti pengaturan global.
   local: Lokal
-  localHint: Pengaturan ini dimodifikasi oleh instansi saat ini
+  localHint: Pengaturan ini dimodifikasi oleh instansi saat ini.
 setup:
   layout:
     description: Based on your previous launcher and playstyles, here is the layout we recommend. You can pick any option below.
@@ -2686,7 +2688,7 @@ shaderPack:
   noPacks: Tidak ada paket shader terpasang
   noPacksInstalled: Anda tidak memiliki paket shader terpasang.
   noShaderMod: Tidak Ada Mod Shader Terpasang
-  noShaderModHint: Anda tidak dapat menggunakan shader tanpa mod shader
+  noShaderModHint: Anda tidak dapat menggunakan shader tanpa mod shader.
   noShaderModInstallHint: Anda perlu memasang salah satu mod berikut untuk memuat paket shader.
   search: Cari Paket Shader...
   searchHint: Cari paket shader di Modrinth dan CurseForge
@@ -3162,7 +3164,7 @@ bigPicture:
   newsSubtitle: Pembaruan Minecraft terbaru dan artikel Blog XMCL
   newsEmpty: Tidak ada berita yang tersedia saat ini
   randomInstance: Pilih Acak
-  randomInstanceHint: Lompat ke instansi acak dari pustaka Anda
+  randomInstanceHint: Lompat ke instansi acak dari pustaka Anda.
   totalPlaytime: Total Waktu Bermain
   aiAssistant: Asisten AI
   aiAssistantDesc: Minta AI memasang mod, memperbaiki crash, atau mengelola instansi
@@ -3170,7 +3172,7 @@ bigPicture:
   selectControllerTitle: Pilih Pengontrol
   selectControllerHint: '{count} pengontrol terhubung — pilih mana yang mengendalikan Big Picture.'
   switchController: Ganti Pengontrol
-  switchControllerHint: Ganti pengontrol aktif
+  switchControllerHint: Ganti pengontrol aktif.
   controllerSlot: 'Pengontrol #{index}'
   pcNoticeTitle: Dirancang untuk gamepad & TV
   pcNoticeBody: Pengontrol tidak terdeteksi. Mode Big Picture paling nyaman digunakan dengan gamepad, namun Anda tetap dapat bernavigasi dengan keyboard dan mouse atau kembali ke Mode Desktop kapan saja.
@@ -3242,7 +3244,7 @@ bigPicture:
   createGame: Buat
   creatingGame: Membuat…
   accountSwitcherTitle: Akun
-  accountSwitcherHint: Pilih akun aktif atau tambahkan akun baru
+  accountSwitcherHint: Pilih akun aktif atau tambahkan akun baru.
   currentAccount: Saat Ini
   tokenExpired: Sesi Kedaluwarsa
   addAccount: Tambah Akun Baru
@@ -3544,7 +3546,7 @@ dedicatedServer:
   lodgeBrandTitle: "Together Lodge"
   lodgeBrandSubtitle: "Pay-as-you-play dedicated cloud server with saved worlds & one-click modpack deployment."
   expectedPlayersLabel: "Expected players"
-  expectedPlayersHint: "Pick your group size — specs scale automatically"
+  expectedPlayersHint: "Pick your group size — specs scale automatically."
   expectedPlayersRange: "{range} players"
   playerTierCampShort: "Vanilla & light mods"
   playerTierLodgeShort: "Modded & standard"

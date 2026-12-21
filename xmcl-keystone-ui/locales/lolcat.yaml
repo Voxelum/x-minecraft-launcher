@@ -76,11 +76,11 @@ backup:
   description: BACK UP AND RESTORE YOUR SETTINGS, COLLECTIONS, THEMES, AND GAME INSTANCES.
   launcherData: LAUNCHER DATA
   includeSettingsTitle: LAUNCHER SETTINGS
-  includeSettingsHint: GENERAL PREFERENCES, LANGUAGE, DEVELOPER MODE, AND APPEARANCE SETTINGS
+  includeSettingsHint: GENERAL PREFERENCES, LANGUAGE, DEVELOPER MODE, AND APPEARANCE SETTINGS.
   includeCollectionsTitle: SAVED COLLECTIONS
-  includeCollectionsHint: LAUNCHER-MANAGED MOD AND RESOURCE COLLECTIONS
+  includeCollectionsHint: LAUNCHER-MANAGED MOD AND RESOURCE COLLECTIONS.
   includeThemesTitle: CUSTOM THEMES & MEDIA
-  includeThemesHint: THEME COLORS, CUSTOM CSS STYLES, AND BACKGROUND MEDIA
+  includeThemesHint: THEME COLORS, CUSTOM CSS STYLES, AND BACKGROUND MEDIA.
   instances: INSTANCES
   selectAll: SELECT ALL
   deselectAll: DESELECT ALL
@@ -144,11 +144,11 @@ backup:
   changeFile: CHANGE FILE
   dataToRestore: DATA TO RESTORE
   restoreSettings: RESTORE SETTINGS
-  restoreSettingsHint: OVERWRITE CURRENT LAUNCHER PREFERENCES WITH THE BACKUP COPY
+  restoreSettingsHint: OVERWRITE CURRENT LAUNCHER PREFERENCES WITH THE BACKUP COPY.
   restoreCollections: RESTORE COLLECTIONS
-  restoreCollectionsHint: IMPORT AND MERGE SAVED COLLECTIONS INTO THE LAUNCHER
+  restoreCollectionsHint: IMPORT AND MERGE SAVED COLLECTIONS INTO THE LAUNCHER.
   restoreThemes: RESTORE THEMES & MEDIA
-  restoreThemesHint: REINSTALL THEMES, CUSTOM CSS, AND BACKGROUND MEDIA
+  restoreThemesHint: REINSTALL THEMES, CUSTOM CSS, AND BACKGROUND MEDIA.
   noLauncherDataInBackup: NO LAUNCHER SETTINGS OR THEMES FOUND IN THIS BACKUP ARCHIVE.
   conflictStrategyTitle: INSTANCE NAME CONFLICT HANDLING
   conflictRename: KEEP EXISTING AND RENAME RESTORED INSTANCE (E.G. NAME-RESTORED)
@@ -167,7 +167,7 @@ backup:
   portableArchiveNoticeTitle: PORTABLE SINGLE-FILE BACKUPS
   portableArchiveNoticeDescription: BACKUPS ARE SAVED AS SINGLE .xmclbackup ARCHIVES. YOU CAN EASILY KEEP THEM SAFE, COPY THEM TO A USB DRIVE, OR SYNC THEM WITH CLOUD SERVICES LIKE GOOGLE DRIVE OR ONEDRIVE.
   autoBackupTitle: SNEAKY BACKGROUND AUTO-BACKUP
-  autoBackupDescription: AUTOMATIKALLY SAVIN UR FAVRIT INSTANCES IN TEH BACKGROUND
+  autoBackupDescription: AUTOMATIKALLY SAVIN UR FAVRIT INSTANCES IN TEH BACKGROUND.
   autoBackupStatusRunning: BACKING UP...
   autoBackupStatusEnabled: ACTIVE
   autoBackupStatusDisabled: DISABLED
@@ -542,11 +542,11 @@ instance:
   authorHint: teh creator or team name of dis instanz
   deleteSavesTitle: diz instanz haz {count} save finz. wat haz do??
   deleteSavesShared: muv 2 shared saves
-  deleteSavesSharedHint: wrldz muv 2 shared saves folder n stays avail 4 evry instanz
+  deleteSavesSharedHint: wrldz muv 2 shared saves folder n stays avail 4 evry instanz.
   deleteSavesDelete: delet wiv da instanz
-  deleteSavesDeleteHint: wrldz gets permadeletd wiv da instanz n cant b recovered
+  deleteSavesDeleteHint: wrldz gets permadeletd wiv da instanz n cant b recovered.
   deleteSavesMoveToTrash: Move to da trash wif da instance
-  deleteSavesMoveToTrashHint: Da worlds goes to da trash wif da instance an can be restored from dere
+  deleteSavesMoveToTrashHint: Da worlds goes to da trash wif da instance an can be restored from dere.
   changeIcon: CHANGE ICON
   contents: CONTENT
   current: CURREN INSTANCEZ
@@ -585,7 +585,7 @@ instance:
   preExecCommand: PRE-EXECUTE COMMAND
   preExecCommandHint: COMMAND TO EXECUTE BEFORE LAUNCHING MINECWAFT
   prependCommand: PREPEND COMMAND
-  prependCommandHint: THIS WILL PREPEND THIS COMMAND BEFORE ALL DA LAUNCH COMMANDS
+  prependCommandHint: PREPENDS THIS COMMAND AHEAD OF ALL OTHER LAUNCH COMMANDS
   requireName: TEH NAME IS REQUIRED
   resolution: RESOLUSHUN
   resolutionPreset: RESOLUSHUN PRESET
@@ -662,17 +662,18 @@ instanceLauncher:
   title: ALL INSTNCEZ
 instanceSetting:
   disableAuthlibInjector: DISABL AUTHLIB INJECTOR
-  disableAuthlibInjectorDescription: IF U R USING THIRD-PARTY SKIN SYSTEM. TEH AUTHLIB INJECTOR CAN HALP U TO DISPLAY SKIN IN GAME.
+  disableAuthlibInjectorDescription: STOPS XMCL FROM INSTALLING THE AUTHLIB-INJECTOR PLUGIN THAT THIRD-PARTY SKIN SERVERS RELY ON TO RENDER SKINS IN GAME.
   disableElyByAuthlib: DISABL ELY.BY'S AUTHLIB REPLACEMENT
-  disableElyByAuthlibDescription: ELY.BY HAZ A UNIQUE AUTHLIB REPLACEMENT TO DISPLAY SKIN UNIVERSALLY IN ANY SERVR.
+  disableElyByAuthlibDescription: DISABLES THE ELY.BY AUTHLIB REPLACEMENT THAT SHOWS SKINS ON ANY SERVER.
   fastLaunch: TURBO LAUNCH!
-  fastLaunchHint: IGNORE DA USER STATUS AN EXISTING UNFIXED PROBLEMZ
+  fastLaunchHint: IGNORE DA USER STATUS AN EXISTING UNFIXED PROBLEMZ.
   hideLauncher: HIDE DA LAUNCHER AFTER LAUNCH
+  hideLauncherDescription: HIDES THE LAUNCHER WUN WHEN THE GAME WUN IS READDY. BRING IT BACK FROM THE SYSTEM TRAY.
   icon: PICK AN IMAG
   showLog: SHOW MINECWAFT LOG
-  showLogHint: THIS WILL POPUP A WINDOW TO STREAM MINECWAFT LOG AFTER GAME STARTED
+  showLogHint: OPENS A WINDOW THAT STREAMS THE MINECRAFT LOG ONCE THE GAME HAS STARTED.
   syncGameLanguage: SYNCRONIZ GAEM LANGWIDGE
-  syncGameLanguageDescription: AUTOMATICKLY SYNC MAINCRAFT LANGWIDGE WIF LAUNCHR LANGWIDGE ON LAUNCH
+  syncGameLanguageDescription: AUTOMATICKLY SYNC MAINCRAFT LANGWIDGE WIF LAUNCHR LANGWIDGE ON LAUNCH.
 instanceTemplate:
   ftb: THIS IS A FTB MODPACK
   preview: MODPACK PREVUE
@@ -687,8 +688,8 @@ instanceUpdate:
   noFiles: NO FILE CHANGEZ
 instances:
   add: MAKE INSTANCE
-  addCurseForgeDescription: IMPORT FROM CURSEFORGE DATA FOLDR. U NEED TO PICK CURSEFORGE'S ROOT DATA FOLDR
-  addDescription: MAKE A NEW INSTANCE FROM SCRATCH
+  addCurseForgeDescription: IMPORT FROM CURSEFORGE DATA FOLDR. U NEED TO PICK CURSEFORGE'S ROOT DATA FOLDR.
+  addDescription: MAKE A NEW INSTANCE FROM SCRATCH.
   addMMCDescription: IMPORT EXISTING MULTIMC INSTANCE. U NEED TO PICK DA DATA FOLDR FROM MULTIMC.
   addModrinthDescription: IMPORT EXISTING MODRINTH INSTANCE. U NEED TO PICK DA MODRINTH ROOT DATA FOLDR.
   addVanilla: MAKE FROM VANILLA-LIKE MINECWAFT
@@ -981,7 +982,7 @@ mod:
   folderIcon: FOLDER ICON
   pinGroup: PIN 2 TOP
   pinToTop: PIN 2 TOP
-  pinToTopHint: FOLDER WILL APPEAR AT TOP OF LIST
+  pinToTopHint: FOLDER WILL APPEAR AT TOP OF LIST.
   pinned: PINNED
   unpinGroup: UNPIN FOLDER
   customColor: CUSTOM COLOR
@@ -1055,7 +1056,7 @@ modpack:
   emitModrinthStrictDescription: ONLY DA URLS FROM 4 DOMAINS LISTED IN MODRINTH DOCUMENT ARE ALLOWED
   export: EXPORT AS MODPACK
   exportDirectory: EXPORT DIRECTORY
-  exportDirectoryDescription: TEH MODPACK WILL BE EXPORTED TO DOWNLODS FOLDR BY DEFAULT
+  exportDirectoryDescription: TEH MODPACK WILL BE EXPORTED TO DOWNLODS FOLDR BY DEFAULT.
   includeAssets: INCLUDE ASSETZ
   includes: FILEZ TO INCLUDE
   modpackVersion: MODPACK VERSHUN
@@ -1063,13 +1064,13 @@ modpack:
   overrides: OVERRIDES
   url: URL
   urlHint: TEH HOME PAGE URL OF UR MODPACK
-  emitCurseforgeDescription: STANDRD ZIP MODPACK ARCHIVE 4 CURSEFORGE
-  emitModrinthDescription: LITE OFFISHUL FORMAT WIT FAST CDN DOWNLODZ
+  emitCurseforgeDescription: STANDRD ZIP MODPACK ARCHIVE 4 CURSEFORGE.
+  emitModrinthDescription: LITE OFFISHUL FORMAT WIT FAST CDN DOWNLODZ.
   emitPackwiz: EXPORT PACKWIZ MODPACK
   emitPackwizDescription: GIT-FRENLI METADATA FORMAT, GREAT 4 VERSIUN CONTROL
   exportSkippedFiles: '{count} UNREADABLE OR LOCKED FILEZ WERE SKIPPED DURIN EXPORT'
   exportSuccessWithWarnings: MODPACK EXPORTED WIT WARNINZ
-  skippedFilesDialogDescription: MODPACK CREATED, BUT {count} FILEZ WERE SKIPPED
+  skippedFilesDialogDescription: MODPACK CREATED, BUT {count} FILEZ WERE SKIPPED.
   skippedFilesDialogTitle: SKIPPED FILEZ DURIN EXPORT
   modrinthProject: MODRINTH PROJECT
   bindProject: BIND PROJECT
@@ -1776,7 +1777,7 @@ server:
   bindUpstream: BIND 2 UPSTREAM
   boundUpstream: UPSTREAM SERVR BOUND
   boundUpstreamHint: DIS INSTANC FOLLOWZ MINECRAFT VERSION OF DIS SERVR.
-  creationHint: PLZ FILL DA SERVR ADDWESS AN PING DA SERVR
+  creationHint: PLZ FILL DA SERVR ADDWESS AN PING DA SERVR.
   editServer: EDIT SERVR
   emptyHint: NO SERVRZ IN SERVERS.DAT YET. ADD ONE PLZ!
   entryCount: '{count} SERVR | {count} SERVRZ'
@@ -1909,7 +1910,7 @@ server:
   targetRemoteHint: CONNECT, INSTALL, LAUNCH N WATCH SERVR OVER SSH.
   unbindUpstream: UNBIND
   unknown: UNKNOWN SERVR
-  unknownDescription: UNKNOWN SERVR. PLZ REFRESH
+  unknownDescription: UNKNOWN SERVR. PLZ REFRESH.
   unpin: UNPIN
   upload: UPLOAD SERVR
   upstreamUpToDate: UR INSTANC MATCHES SERVR ({version}).
@@ -2067,9 +2068,9 @@ setting:
     loadTheme: LOAD TEEM
   about: ABOUT
   aboutHint: "CHECK UPDTAZ, LICENSE INFOZ N CONTRIBUTORZ."
-  aboutBmclDescription: BMCL API PROVIDEZ CONVENEENT DOWNLODZ FUR USRZ IN CHINEEZ MAINLUND
+  aboutBmclDescription: BMCL API PROVIDEZ CONVENEENT DOWNLODZ FUR USRZ IN CHINEEZ MAINLUND.
   aboutContributors: 🧑‍💻 CONTRUBUTORS 🧑‍💻
-  aboutDenoDescription: XMCL LEVERAGEZ DENO DEPLOY'S HASSEL-FRU PLATFURM FUR SERVERLUS JAVASCRIPT APPLICASHUNZ
+  aboutDenoDescription: XMCL LEVERAGEZ DENO DEPLOY'S HASSEL-FRU PLATFURM FUR SERVERLUS JAVASCRIPT APPLICASHUNZ.
   aboutLicense: MIT LICENSE
   aboutLicenseInfo: FRU CUD SINING ON WUNDUZ PROVDED BI SIGNPATH.IO, CERTIFICAT BI SIGNPATH FUNDASHUN
   aboutSponsors: 😇 SPONORZ 😇
@@ -2088,14 +2089,15 @@ setting:
   backgroundColorAboveDescription: THIS WILL MAKE BACKGROUND COLOR DISPLAY ABOVE DA BACKGROUND IMAG OR VIDEO.
   backgroundImage: BACKGROUND IMAG
   backgroundImageClear: CLEAR
-  backgroundImageDescription: PICK AN IMAG AS BACKGROUND OR CLEAR
+  backgroundImageDescription: PICK AN IMAG AS BACKGROUND OR CLEAR.
   backgroundImageFit:
     contain: CONTAIN
     cover: COVER
     name: IMAGE FIT
   backgroundImageUrl: IMAGE URL
   backgroundImageUrlPlaceholder: ENTER HTTP/HTTPS URL FUR IMAG
-  backgroundMusic: THEME BACKGROUND MUSIC
+  backgroundMusic: BACKGROUND MUSIC
+  backgroundMusicDescription: PLAYS THE MUSIC URLS YOU ADD AS BACKGROUN AUDIO WHILE THE CURRENT THEME IS ACTIVE.
   backgroundMusicUrl: MUSIC URL
   backgroundMusicUrlPlaceholder: ENTER HTTP/HTTPS URL FUR MUSIC
   backgroundType: BACKGROUND TYP
@@ -2107,11 +2109,11 @@ setting:
     particle: PARTICLE
     video: VIDEO
   backgroundVideo: BACKGROUND VIDEO
-  backgroundVideoDescription: PICK OR CLEAR VIDEO
+  backgroundVideoDescription: PICK OR CLEAR VIDEO.
   backgroundVideoUrl: VIDEO URL
   backgroundVideoUrlPlaceholder: ENTER HTTP/HTTPS URL FUR VIDEO
   backgroundVideoVolume: VIDEO VOLUME
-  backgroundVideoVolumeDescription: DRAG TO ADJUST VIDEO VOLUME
+  backgroundVideoVolumeDescription: DRAG TO ADJUST VIDEO VOLUME.
   changeRootLocation: CHANGE
   checkUpdate: CHECK UPDAT
   colorTheme:
@@ -2128,9 +2130,9 @@ setting:
     sideBarColor: SIDEBAR COLOR
     warningColor: WARNING COLOR
   darkTheme: THEEM
-  darkThemeDescription: PICK BETWEEN DARK OR LIGHT THEEM
+  darkThemeDescription: PICK BETWEEN DARK OR LIGHT THEEM.
   developerMode: DEVELOPR MODE
-  developerModeDescription: DEVELOPR MODE IS FUR TESTING UR OWN MODZ
+  developerModeDescription: DEVELOPR MODE IS FUR TESTING UR OWN MODZ.
   apiEnvironment: API ENVIRONMNT
   apiEnvironmentDescription: PICK WHICH XMCL BACKEND 2 CONNECT 2. STAGING USES SEPARATE TEST SERVRZ N ACCOUNT SESHUNZ; GOTTA RESTART 2 APPLY.
   apiEnvironmentOverriddenDescription: CONTROLLED BY XMCL_API_ENV ENV VAR 4 DIS SESHUN.
@@ -2141,18 +2143,18 @@ setting:
   apiEnvironmentRestartHint: RESTART XMCL 2 APPLY NEW API ENVIRONMNT.
   apiEnvironmentRestartNow: RESTART NAO
   disableTelemetry: DISABL TELEMETRY
-  disableTelemetryDescription: XMCL WILL COLLECT DA GAME LAUNCH AN USER LOGIN EVENTS.
+  disableTelemetryDescription: STOPS XMCL FROM SENDING USE EVENTS LIKE GAME LAUNCHES AND LOGINS.
   enableDedicatedGPUOptimization: ASSIGN DEDICATED GPU
   enableDedicatedGPUOptimizationDescription: THIS OPSHUN WILL ASSIGN DEDICATED GPU TO MINECWAFT PROCESS.
   enableDiscord: ENABL DISCORD PRESENCE
-  enableDiscordDescription: THIS WILL UPDAT DISCORD STATUS TO DA LAWNCHER
+  enableDiscordDescription: CONNECTS DISCORD RICH PRESENCE TO SHOW UR XMCL ACTIVITY ON UR PROFILE.
   enableSandbox: Enabl Process Sandboks
   enableSandboxDescription: Isolate Minecraft processez usin OS sandboxin (AppContainer / Seatbelt / Bubblewrap) 2 protecc secret filez.
   moveToTrash: Move deletd stuf 2 trah
   moveToTrashDescription: Instanzes, sevz and other deletd filez get moved 2 system trah instead of gone 4evr, so u can get em back wen u need em.
   enterUrl: ENTER URL
   exportSettings: EXPORT SETTINGZ
-  exportSettingsHint: SAVE UR CURREN SETTINGZ TO A FILE
+  exportSettingsHint: SAVE UR CURREN SETTINGZ TO A FILE.
   general: GENERAL
   generalHint: "LANGUAJE, STORAGE SPOT, TRASH BEHAVIOR, SANDBOX N DEVZ OPTX."
   githubRelease: GITHUB RELEASE
@@ -2161,7 +2163,7 @@ setting:
   globalSetting: INSTANCE DEFAULTS
   globalSettingHint: INSTANCE WILL USE THESE SETTINGZ BY DEFAULT.
   importSettings: IMPORT SETTINGZ
-  importSettingsHint: LOAD SETTINGZ FROM A PREVIOUSLY EXPORTED FILE
+  importSettingsHint: LOAD SETTINGZ FROM A PREVIOUSLY EXPORTED FILE.
   installJava: INSTALL JAVA
   instanceTheme:
     activeDescription: THIS INSTANCE IS USING A CUSTOM THEEM. U CAN DELET IT TO USE DA GLOBAL THEEM.
@@ -2180,7 +2182,7 @@ setting:
   javaVmOptionsMergeModeMerge: MERGE GLOBAL AND JAVA PROFILE JVM OPTIONZ
   javaVmOptionsMergeModeOnly: ONLY USE JAVA PROFILE JVM OPTIONZ
   language: LANGUAG
-  languageDescription: TEH DISPLAY LANGUAG
+  languageDescription: TEH DISPLAY LANGUAGE OF THE LAUNCHER INTERFACE.
   latestVersion: LATEST VERSHUN
   layout:
     default: DEFAULT LAYOUT
@@ -2195,10 +2197,10 @@ setting:
   linuxEnableDedicatedGPUOptimization: USE DEDICATED GPU ON LINUX
   linuxEnableDedicatedGPUOptimizationDescription: LAUNCH GAEM WIT DISCRETE GPU ENVS (DRI_PRIME=1, __NV_PRIME_RENDER_OFFLOAD=1).
   linuxTitlebar: NATIVE TITLE BAR
-  linuxTitlebarDescription: USE NATIVE LINUX TITLE BAR FUR LAUNCHER
+  linuxTitlebarDescription: USE NATIVE LINUX TITLE BAR FUR LAUNCHER.
   location: STORAGE LOCASHUN
   linkedDirectoriesPrimary: MAIN ONE
-  linkedDirectoriesDescription: MANAGE UR MAIN GAEM FOLDR AN LINK MOAR MINECWAFT FOLDRZ TO LOAD DER INSTANCEZ, MODZ, AN SAVEZ DIRECTLY WITHOUT COPYIN
+  linkedDirectoriesDescription: MANAGE UR MAIN GAEM FOLDR AN LINK MOAR MINECWAFT FOLDRZ TO LOAD DER INSTANCEZ, MODZ, AN SAVEZ DIRECTLY WITHOUT COPYIN.
   linkedDirectoriesAdd: ADD FOLDR
   linkedDirectoriesScanAll: RESCAN ALL
   linkedDirectoriesScan: RESCAN FOLDR
@@ -2233,12 +2235,12 @@ setting:
     push: PUSH
     remove: REMOVE
     repulse: REPULSE
-  particleModeDescription: PICK DA PARTICLE CLICK BEHAVIOR
+  particleModeDescription: PICK DA PARTICLE CLICK BEHAVIOR.
   privacyPresence: "PRIVATAY N PRESENCE"
   privacyPresenceDescription: "KTRL QUELLE INFOZ SORTINT DE VOTRE MACHINEZ: TELEMETRY, STREAM PRIVACY, N DISCORD RICH PRESENCE."
   quickLaunchSettings: QUICK LAUNCH
   replaceNative: REPLACE NATIVE LIBRAWRIES
-  replaceNativeDescription: REPLACE NATIVE LIBRAWRIES ACCORDING TO UR COMPUTER'S ARCH.
+  replaceNativeDescription: REPLACE NATIVE LIBRAWRIES WIT OHN THAT MATCH UR DEVICE'S ARCH. ONLY NEEDED ON ARM DEVICES FOR MINECRAFT VERSIONS OLDER THAN 1.19, WICH BUNDLED NAWTIVES LACK ARM SUPPORT.
   replaceNatives:
     all: ALL
     legacy: LEGACY VERSHUN ONLY
@@ -2260,13 +2262,13 @@ setting:
   showRootLocation: SHOW
   sidebarAlign: SIDEBAR ALIGNMENT
   sidebarAutoHide: AUTO-HIDE SIDEBAR
-  sidebarAutoHideHint: HIDE SIDEBAR AUTOMATICALLY AN SHOW ON HOVER
+  sidebarAutoHideHint: HIDE SIDEBAR AUTOMATICALLY AN SHOW ON HOVER.
   sidebarClassic: CLASSIC
   sidebarNotch: NOTCH
   sidebarPosition: SIDEBAR POSISHUN
   sidebarScale: SIDEBAR SCALE
   sidebarStyle: SIDEBAR STYLE
-  sidebarStyleHint: PICK BETWEEN CLASSIC AN MODERN NOTCH DESIGN
+  sidebarStyleHint: PICK BETWEEN CLASSIC AN MODERN NOTCH DESIGN.
   sidebarTabLayout: LAYOUT
   sidebarTabItems: THINGZ AN ORDER
   sidebarTabTools: XTRA TOOLZ
@@ -2279,23 +2281,23 @@ setting:
   sidebarShapeCircle: CIRCL
   sidebarShapeSquare: SKWARE
   sidebarCompact: SMOL MODE
-  sidebarCompactHint: USE SLIMMER SIDEBAR WIT TITER ICON SPACIN
+  sidebarCompactHint: USE SLIMMER SIDEBAR WIT TITER ICON SPACIN.
   sidebarShowDividers: SHOW DIVIDRZ
-  sidebarShowDividersHint: SHOW SEPARATOR LINEZ BETWEEN SIDEBAR SECSHUNZ
+  sidebarShowDividersHint: SHOW SEPARATOR LINEZ BETWEEN SIDEBAR SECSHUNZ.
   sidebarShowInstances: SHOW GAEMS LIST
-  sidebarShowInstancesHint: SHOW UR GAEMS AN FOLDERS RITE INSIDE DA SIDEBAR
+  sidebarShowInstancesHint: SHOW UR GAEMS AN FOLDERS RITE INSIDE DA SIDEBAR.
   sidebarShowAddInstance: SHOW ADD GAEM BUTTN
-  sidebarShowAddInstanceHint: SHOW DA KWIK MAEK GAEM (+) BUTTN IN DA SIDEBAR
+  sidebarShowAddInstanceHint: SHOW DA KWIK MAEK GAEM (+) BUTTN IN DA SIDEBAR.
   sidebarNotchStyle: NOTCH DOCK STYLE
   sidebarNotchFloating: FLOATIN
   sidebarNotchAttached: EDGE DOCK
   sidebarNotchShowTrigger: SHOW EDGE PILL
-  sidebarNotchShowTriggerHint: SHOW SNEAKY EDGE PILL WEN NOTCH SIDEBAR IS HIDIN
+  sidebarNotchShowTriggerHint: SHOW SNEAKY EDGE PILL WEN NOTCH SIDEBAR IS HIDIN.
   sidebarNotchHideDelay: AUTO-HIDE WAIT TIEM
   sidebarNotchMaxInstances: VISIBLE GAEMS
   sidebarAlwaysVisible: ALWAYS VISIBLE
   sidebarDragHint: DRAG THINGZ HERE OR RITE ON DA SIDEBAR 2 REORDER OR MOOV BETWEEN SECSHUNZ. SETTINGZ ALWAYS STAYS VISIBLE.
-  sidebarDragNotchHint: DRAG 2 MOOV FREELY OR DROP NEAR AN EDGE 2 DOCK
+  sidebarDragNotchHint: DRAG 2 MOOV FREELY OR DROP NEAR AN EDGE 2 DOCK.
   sidebarSectionTop: TOP SECSHUN
   sidebarSectionBottom: BOTTOM SECSHUN
   sidebarSectionEmpty: "no items in dis section."
@@ -2324,20 +2326,20 @@ setting:
   sidebarHoverScale: ZOOMIES
   sidebarHoverLift: LIFT UP
   sidebarShowBorder: GLASS BORDR
-  sidebarShowBorderHint: ADD SHINY TRANSLUCENT EDGE BORDR AROUND DA SIDEBAR
+  sidebarShowBorderHint: ADD SHINY TRANSLUCENT EDGE BORDR AROUND DA SIDEBAR.
   sidebarAutoHideShortcutHint: AUTO HIDE WEN NOT HOVERED (ALT+S 2 PEEK)
   sidebarExport: EXPORT
   sidebarExportCopied: COPIED
   sidebarImport: IMPORT
   sidebarImportPlaceholder: PASTE EXPORTED SIDEBAR JSON CONFIG...
-  sidebarImportHint: PASTE A PREVIOUSLY EXPORTED JSON CONFIG 2 APPLY IT
+  sidebarImportHint: PASTE A PREVIOUSLY EXPORTED JSON CONFIG 2 APPLY IT.
   sidebarImportInvalid: INVALID SIDEBAR JSON CONFIG
   sidebarImportApply: APPLY
   sidebarCategoryAll: ALL
   sidebarCategoryInstance: GAEM
   sidebarCategoryUtility: TOOLZ
   streamerMode: STREAMING MODE
-  streamerModeDescription: THIS WILL HIDE UR PRIVATE INFORMASHUN LIKE EMAIL IN LAUNCHER.
+  streamerModeDescription: HIDES ACCOUNT DETAILS LIKE UR EMAIL IN THE LAUNCHER WHILE U STREAM OR RECORD.
   theme:
     dark: DARK THEEM
     light: LIGHT THEEM
@@ -2359,7 +2361,7 @@ setting:
   useBmclAPI: USE BMCL API
   useBmclAPIDescription: USE BMCLAPI TO DOWNLOD MINECWAFT WHEN U R IN CHINESE MAINLAND. (THIS WONT AFFECT U IF U R NOT IN CHINESE MAINLAND)
   useProxy: HTTP PROXY
-  useProxyDescription: TEH PROXY SERVR ADDWESS FUR DA HTTP REQUEST
+  useProxyDescription: TEH PROXY SERVR ADDWESS FUR DA HTTP REQUEST.
   viewBackgroundMusic: VUE MUSICS
   setAsBackground:
     global: MAEK LANCHRZ BAKGROUND
@@ -2412,7 +2414,7 @@ setting:
   devModeLabel: DEV
   livePreview: LIVE PREVIEW
   sidebarShowOnlyPinned: ONLY SHOW PINNED GAEMS
-  sidebarShowOnlyPinnedHint: ONLY DISPLAY PINNED GAEMS IN SIDEBAR
+  sidebarShowOnlyPinnedHint: ONLY DISPLAY PINNED GAEMS IN SIDEBAR.
   appImageUpdateMode: APPIMAGE UPDATE BOSS
   appImageExternalMode: OUTSYD MANAGR / HAND SWAP (DEFAWLT)
   appImageSelfMode: XMCL SELF-BOSS (I OWNS DIS APPIMAGE)
@@ -2441,9 +2443,9 @@ setting:
     sortDescending: "Z–A"
 settingLabel:
   global: GLOBAL
-  globalHint: THIS SETTING WILL FOLLOW DA GLOBAL SETTING
+  globalHint: THIS SETTING WILL FOLLOW DA GLOBAL SETTING.
   local: LOCAL
-  localHint: THIS SETTING IS MODIFIED BY CURREN INSTANCE
+  localHint: THIS SETTING IS MODIFIED BY CURREN INSTANCE.
 setup:
   layout:
     description: Based on your previous launcher and playstyles, here is the layout we recommend. You can pick any option below.
@@ -2579,7 +2581,7 @@ shaderPack:
   manage: MANAG SHADER PAKS
   name: SHADER PAK
   noShaderMod: NO SHADER MOD INSTALLED
-  noShaderModHint: U CANNOT USE SHADER WITHOUT A SHADER MOD
+  noShaderModHint: U CANNOT USE SHADER WITHOUT A SHADER MOD.
   noShaderModInstallHint: U NEED TO INSTALL ONE OF DA FOLLOWING MOD TO LOAD SHADER PAK.
   searchHint: SEARCH SHADER PAK
   selectSearchHint: SEARCH AN PICK SHADER PAK
@@ -3121,7 +3123,7 @@ bigPicture:
   newsSubtitle: LATEST MINECWAFT UPDATEZ N XMCL BLOG STORIEZ
   newsEmpty: NO NEWZ RITE NOW
   randomInstance: SURPRIZE ME
-  randomInstanceHint: JUMP TO A RANDOM INSTANCE FROM UR LIBRARY
+  randomInstanceHint: JUMP TO A RANDOM INSTANCE FROM UR LIBRARY.
   totalPlaytime: TOTAL PLAYTIEM
   aiAssistant: AI HALPR
   aiAssistantDesc: ASK AI TO INSTALL MODZ, FIX CRASHEZ, OR MANAGE INSTANCEZ
@@ -3129,7 +3131,7 @@ bigPicture:
   selectControllerTitle: PICK CONTROLLR
   selectControllerHint: '{count} CONTROLLRZ PLUGGED IN — PICK WHICH ONE CONTROLZ BIG PICTURE.'
   switchController: SWITCH CONTROLLR
-  switchControllerHint: SWITCH ACTIVE CONTROLLR
+  switchControllerHint: SWITCH ACTIVE CONTROLLR.
   controllerSlot: 'CONTROLLR #{index}'
   pcNoticeTitle: MAED FOR GAMEPADZ & TVZ
   pcNoticeBody: NO CONTROLLR FOUND. BIG PICTURE MODE WORKZ BEST WIT A GAMEPAD, BUT U CAN STILL USE KEYBOARD N MOUS OR GO BACK TO DESKTOP MODE ANYTIEM.
@@ -3201,7 +3203,7 @@ bigPicture:
   createGame: MAKE
   creatingGame: CREATING…
   accountSwitcherTitle: ACCOUNTS
-  accountSwitcherHint: SELECT AN ACTIVE ACCOUNT OR ADD A NEW ONE
+  accountSwitcherHint: SELECT AN ACTIVE ACCOUNT OR ADD A NEW ONE.
   currentAccount: CURRENT
   tokenExpired: SESSION EXPIRED
   addAccount: ADD NEW ACCOUNT
@@ -3544,7 +3546,7 @@ dedicatedServer:
   lodgeBrandTitle: "Together Lodge"
   lodgeBrandSubtitle: "Pay-as-you-play dedicated cloud server with saved worlds & one-click modpack deployment."
   expectedPlayersLabel: "Expected players"
-  expectedPlayersHint: "Pick your group size — specs scale automatically"
+  expectedPlayersHint: "Pick your group size — specs scale automatically."
   expectedPlayersRange: "{range} players"
   playerTierCampShort: "Vanilla & light mods"
   playerTierLodgeShort: "Modded & standard"

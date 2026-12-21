@@ -179,11 +179,11 @@ backup:
   description: 備份與還原您的啟動器設定、收藏夾、主題與遊戲實例.
   launcherData: 啟動器資料
   includeSettingsTitle: 啟動器設定
-  includeSettingsHint: 一般偏好、語言、開發者模式與外觀設定
+  includeSettingsHint: 一般偏好、語言、開發者模式與外觀設定。
   includeCollectionsTitle: 已儲存收藏夾
-  includeCollectionsHint: 啟動器管理的模組與資源收藏夾
+  includeCollectionsHint: 啟動器管理的模組與資源收藏夾。
   includeThemesTitle: 自訂主題與媒體
-  includeThemesHint: 主題色彩、自訂 CSS 樣式與背景媒體
+  includeThemesHint: 主題色彩、自訂 CSS 樣式與背景媒體。
   instances: 遊戲實例
   selectAll: 全選
   deselectAll: 取消全選
@@ -247,11 +247,11 @@ backup:
   changeFile: 更換檔案
   dataToRestore: 要還原的資料
   restoreSettings: 還原設定
-  restoreSettingsHint: 使用備份副本覆寫目前啟動器偏好設定
+  restoreSettingsHint: 使用備份副本覆寫目前啟動器偏好設定。
   restoreCollections: 還原收藏夾
-  restoreCollectionsHint: 匯入並合併已儲存的收藏夾至啟動器
+  restoreCollectionsHint: 匯入並合併已儲存的收藏夾至啟動器。
   restoreThemes: 還原主題與媒體
-  restoreThemesHint: 重新安裝主題、自訂 CSS 與背景媒體
+  restoreThemesHint: 重新安裝主題、自訂 CSS 與背景媒體。
   noLauncherDataInBackup: 此備份封存檔中未包含啟動器設定或主題。
   conflictStrategyTitle: 實例名稱衝突處理
   conflictRename: 保留現有實例並重新命名還原的實例 (例如 name-restored)
@@ -270,7 +270,7 @@ backup:
   portableArchiveNoticeTitle: 可攜式單檔備份
   portableArchiveNoticeDescription: 備份會儲存為單一 .xmclbackup 封存檔。您可以安全保存、複製到隨身碟，或透過 Google Drive、OneDrive 等雲端服務同步。
   autoBackupTitle: 背景自動備份
-  autoBackupDescription: 依排程在背景自動備份一個或多個選取的實例
+  autoBackupDescription: 依排程在背景自動備份一個或多個選取的實例。
   autoBackupStatusRunning: 備份中...
   autoBackupStatusEnabled: 已啟用
   autoBackupStatusDisabled: 已停用
@@ -661,11 +661,11 @@ instance:
   authorHint: 此實例的創建者或團隊名稱
   deleteSavesTitle: 此執行個體包含 {count} 個存檔檔案。要如何處理？
   deleteSavesShared: 移動到共用存檔
-  deleteSavesSharedHint: 世界將移動到共用存檔資料夾，並對所有執行個體可用
+  deleteSavesSharedHint: 世界將移動到共用存檔資料夾，並對所有執行個體可用。
   deleteSavesDelete: 與執行個體一起刪除
-  deleteSavesDeleteHint: 世界將與執行個體一起被永久刪除，無法恢復
+  deleteSavesDeleteHint: 世界將與執行個體一起被永久刪除，無法恢復。
   deleteSavesMoveToTrash: 隨執行個體移入回收筒
-  deleteSavesMoveToTrashHint: 世界將隨執行個體進入回收筒，並可從回收筒恢復
+  deleteSavesMoveToTrashHint: 世界將隨執行個體進入回收筒，並可從回收筒恢復。
   changeIcon: 更改圖示
   contents: 內容
   current: 目前實例
@@ -717,7 +717,7 @@ instance:
   preExecCommand: 預先啟動指令
   preExecCommandHint: 啟動 Minecraft 前要執行嘅指令
   prependCommand: 前置命令
-  prependCommandHint: 呢個將會喺所有啟動命令之前添加此命令
+  prependCommandHint: 將此命令放喺所有其他啟動命令之前
   requireName: 必須填寫名稱
   resolution: 分辨率
   resolutionPreset: 分辨率預設
@@ -787,19 +787,20 @@ instanceLauncher:
   title: 所有實例
 instanceSetting:
   disableAuthlibInjector: 停用 authlib 注入器
-  disableAuthlibInjectorDescription: |-
+  disableAuthlibInjectorDescription: 阻止 XMCL 安裝第三方 skin 伺服器喺遊戲入面顯示 skin 所依賴嘅 authlib-injector 外掛。
     如果你使用嘅是第三方皮膚系統。
     authlib 注入器可以協助你喺遊戲中顯示皮膚。
   disableElyByAuthlib: 停用 ely.by 嘅 authlib 替代方案
-  disableElyByAuthlibDescription: Ely.by 提供獨特的 authlib 替代方案，可以讓你喺任何伺服器中通用顯示皮膚。
+  disableElyByAuthlibDescription: 停用 ely.by 嘅 authlib 替代方案，佢可以喺任何伺服器顯示 skin。
   fastLaunch: 快速啟動
-  fastLaunchHint: 啟動時略過使用者狀態與尚未修復嘅問題
+  fastLaunchHint: 啟動時略過使用者狀態與尚未修復嘅問題。
   hideLauncher: Minecraft 啟動後隱藏啟動器
+  hideLauncherDescription: 遊戲視窗準備好之後會隱藏啟動器視窗，可以喺系統匣返轉嚟。
   icon: 選擇圖片
   showLog: Minecraft 啟動後顯示日誌
-  showLogHint: 遊戲開啟後將彈出一個顯示 Minecraft 日誌嘅視窗
+  showLogHint: 喺遊戲啟動後開啟一個視窗，串流 Minecraft 紀錄。
   syncGameLanguage: 同步遊戲語言
-  syncGameLanguageDescription: 啟動遊戲時自動將 Minecraft 語言同步為啟動器當前語言
+  syncGameLanguageDescription: 啟動遊戲時自動將 Minecraft 語言同步為啟動器當前語言。
 instanceTemplate:
   ftb: 呢個係一個 FTB 嘅模組包設定
   preview: 預覽
@@ -821,8 +822,8 @@ instances:
   add: 建立實例
   addCurseForgeDescription: |-
     從 CurseForge 儲存資料夾匯入。
-    你需要選擇 CurseForge 嘅根儲存資料夾
-  addDescription: 從零開始建立一個新實例
+    你需要選擇 CurseForge 嘅根儲存資料夾。
+  addDescription: 從零開始建立一個新實例。
   addMMCDescription: |-
     匯入現有嘅 MultiMC 實例。
     你需要從 MultiMC 中選擇儲存資料夾。
@@ -1112,7 +1113,7 @@ mod:
   folderIcon: 資料夾圖示
   pinGroup: 置頂資料夾
   pinToTop: 置頂顯示
-  pinToTopHint: 資料夾將始終顯示在清單頂部
+  pinToTopHint: 資料夾將始終顯示在清單頂部。
   pinned: 已置頂
   unpinGroup: 取消置頂
   customColor: 自訂顏色
@@ -1244,7 +1245,7 @@ modpack:
   emitModrinthStrictDescription: 下載連結只允許包含 Modrinth 官網定義嘅四個網域
   export: 匯出模組包
   exportDirectory: 导出目錄
-  exportDirectoryDescription: 默認情況下，modpack將導出到下載文件夾
+  exportDirectoryDescription: 默認情況下，modpack將導出到下載文件夾。
   includeAssets: 是否包含遊戲資源 (Assets) 檔案
   includes: 打包檔案
   modpackVersion: 模組包版本
@@ -1254,8 +1255,8 @@ modpack:
   autoSelectServerCompatible: "自動選擇伺服器相容檔案"
   url: URL
   urlHint: 模組包嘅主頁 URL 位址
-  emitCurseforgeDescription: 适用于 CurseForge 的標准 zip 模組包歸檔
-  emitModrinthDescription: 帶有高速 CDN 下載的官方轻量格式
+  emitCurseforgeDescription: 适用于 CurseForge 的標准 zip 模組包歸檔。
+  emitModrinthDescription: 帶有高速 CDN 下載的官方轻量格式。
   emitPackwiz: 匯出 Packwiz 模組包
   emitPackwizDescription: 轻量且對 git 友好的格式（pack.toml、index.toml 和 .pw.toml 檔案）
   exportSuccess: 模組包匯出成功！
@@ -1263,7 +1264,7 @@ modpack:
   exportSkippedFiles: 匯出過程中略過了 {count} 個無法读取或已鎖定的檔案
   exportFailed: 匯出模組包失敗
   skippedFilesDialogTitle: 部分檔案無法匯出
-  skippedFilesDialogDescription: 模組包已建立，但略過了 {count} 個檔案
+  skippedFilesDialogDescription: 模組包已建立，但略過了 {count} 個檔案。
   skippedReasonEperm: 拒絕存取（已被系統或其他進程鎖定）
   skippedReasonEbusy: 檔案正被另一個程式使用
   skippedReasonEnoent: 檔案未找到或損壞
@@ -2032,7 +2033,7 @@ server:
   bindUpstream: 绑定为上游
   boundUpstream: 已绑定伺服器上游
   boundUpstreamHint: 此執行個體将跟随所绑定伺服器的 Minecraft 版本。
-  creationHint: 请填写伺服器地址并尝试 Ping 伺服器
+  creationHint: 请填写伺服器地址并尝试 Ping 伺服器。
   editServer: 编辑伺服器
   emptyHint: 此執行個體的 servers.dat 中暂无伺服器，添加一个以开始。
   entryCount: '{count} 个伺服器'
@@ -2209,9 +2210,9 @@ setting:
   aboutLauncherNotice: 非官方 MINECRAFT 產品。未經 MOJANG 或 MICROSOFT 批准，亦無關聯。
   about: 關於
   aboutHint: "檢查更新、授權資訊與貢獻者名單。"
-  aboutBmclDescription: BMCL API 為中國地區用戶提供便捷嘅下載服務
+  aboutBmclDescription: BMCL API 為中國地區用戶提供便捷嘅下載服務。
   aboutContributors: 🧑‍💻 貢獻者 🧑‍💻
-  aboutDenoDescription: XMCL 使用 Deno Deploy 平台提供嘅無伺服器 JavaScript 應用程式
+  aboutDenoDescription: XMCL 使用 Deno Deploy 平台提供嘅無伺服器 JavaScript 應用程式。
   aboutLicense: MIT 授權
   aboutLicenseInfo: Windows 代碼簽名由 SignPath.io 免費提供，簽署人為 SignPath Foundation
   aboutSponsors: 😇 贊助商 😇
@@ -2253,7 +2254,7 @@ setting:
   backgroundColorAboveDescription: 呢個將會使背景顏色顯示喺背景影象或影片上方。
   backgroundImage: 背景圖片
   backgroundImageClear: 清空
-  backgroundImageDescription: 選擇一張背景圖片或清空目前圖片
+  backgroundImageDescription: 選擇一張背景圖片或清空目前圖片。
   useDesktopBackground: 使用當前桌面背景圖片
   backgroundImageFit:
     contain: 包含
@@ -2261,7 +2262,8 @@ setting:
     name: 放置方式
   backgroundImageUrl: 圖片網址
   backgroundImageUrlPlaceholder: 輸入圖像嘅 HTTP/HTTPS URL
-  backgroundMusic: 主題背景音樂
+  backgroundMusic: 背景音樂
+  backgroundMusicDescription: 喺當前主題生效期間，播放你加嘅音樂 URL 做背景音樂。
   backgroundMusicUrl: 音樂網址
   backgroundMusicUrlPlaceholder: 輸入音樂嘅 HTTP/HTTPS URL
   backgroundType: 背景效果
@@ -2273,11 +2275,11 @@ setting:
     particle: 粒子
     video: 影片
   backgroundVideo: 背景影片
-  backgroundVideoDescription: 選擇一個背景影片或清空目前
+  backgroundVideoDescription: 選擇一個背景影片或清空目前。
   backgroundVideoUrl: 視頻網址
   backgroundVideoUrlPlaceholder: 輸入視頻嘅 HTTP/HTTPS URL
   backgroundVideoVolume: 影片音量
-  backgroundVideoVolumeDescription: 拖動以調整影片音量
+  backgroundVideoVolumeDescription: 拖動以調整影片音量。
   changeRootLocation: 更改
   checkUpdate: 檢查更新
   colorTheme:
@@ -2306,10 +2308,10 @@ setting:
     title: 自訂 CSS
     warning: 自訂 CSS 允許你自訂啟動器嘅任何部分。從唔可以信來源貼上 CSS 時請務必小心，因為佢可能會修改介面佈局。
   darkTheme: 主題
-  darkThemeDescription: 選擇深色或淺色主題
+  darkThemeDescription: 選擇深色或淺色主題。
   devModeLabel: 開發
   developerMode: 開發者模式
-  developerModeDescription: 開發者模式旨喺協助你測試自己寫嘅模組
+  developerModeDescription: 開發者模式旨喺協助你測試自己寫嘅模組。
   apiEnvironment: API 環境
   apiEnvironmentDescription: 揀選啟動器連接嘅 XMCL 後端服務環境。Staging 使用獨立嘅測試伺服器同帳號登入槽位，切換後需要重新啟動先會生效。
   apiEnvironmentOverriddenDescription: 目前由環境變數 XMCL_API_ENV 強制指定。
@@ -2320,18 +2322,18 @@ setting:
   apiEnvironmentRestartHint: 重新啟動 XMCL 以套用新嘅 API 環境。
   apiEnvironmentRestartNow: 立即重新啟動
   disableTelemetry: 停用遙測
-  disableTelemetryDescription: XMCL 會收集遊戲啟動以及使用者登入事件
+  disableTelemetryDescription: 阻止 XMCL 發送遊戲啟動同登入等使用事件。
   enableDedicatedGPUOptimization: 分配專用 GPU
   enableDedicatedGPUOptimizationDescription: 此選項將為 Minecraft 程序分配專用 GPU。
   enableDiscord: 啟用 Discord Presence
-  enableDiscordDescription: 根據 XMCL 實時更新 Discord 嘅狀態
+  enableDiscordDescription: 連接 Discord Rich Presence，喺你個人資料度顯示 XMCL 動態。
   enableSandbox: 啟用進程沙盒
   enableSandboxDescription: 使用作業系統原生沙盒（AppContainer / Seatbelt / Bubblewrap）隔離 Minecraft 進程，保護敏感檔案。
   moveToTrash: 刪除時移入回收桶
   moveToTrashDescription: 刪除實例、存檔等檔案時將移入系統回收桶，而非直接永久刪除，以便還原。
   enterUrl: 輸入網址
   exportSettings: 匯出設定
-  exportSettingsHint: 將目前設定儲存到檔案
+  exportSettingsHint: 將目前設定儲存到檔案。
   general: 基本設定
   generalHint: "啟動器語言、儲存位置、刪除行為、沙盒與開發者選項。"
   githubRelease: Github
@@ -2340,7 +2342,7 @@ setting:
   globalSetting: 實例預設值
   globalSettingHint: 實例預設情況下會使用呢啲全域設定
   importSettings: 匯入設定
-  importSettingsHint: 從先前匯出嘅檔案中載入設定
+  importSettingsHint: 從先前匯出嘅檔案中載入設定。
   installJava: 安裝 Java
   instanceTheme:
     activeDescription: 此實例使用自定義主題。你可以將其刪除以使用全局主題。
@@ -2360,12 +2362,12 @@ setting:
   javaVmOptionsMergeModeOnly: 只用 Java 設定檔嘅 JVM 參數
   javaPerVersionOverride: 為每個 Java 版本單獨設定參數
   language: 語言
-  languageDescription: 目前顯示嘅語言
+  languageDescription: 啟動器介面的顯示語言。
   latestVersion: 最新版本
   layout:
     default: 預設佈局
     focus: 聚焦佈局
-  layoutDescription: 不同佈局有不同嘅 UI 互動邏輯
+  layoutDescription: 不同佈局有不同嘅 UI 互動邏輯。
   layoutTitle: 佈局
   expandNewInstances: '預設展開新實例'
   expandNewInstancesDescription: '新實例會以展開的控制面板開啟。現有實例的佈局不會改變。'
@@ -2375,11 +2377,11 @@ setting:
   linuxEnableDedicatedGPUOptimization: 指派專用嘅圖形處理器
   linuxEnableDedicatedGPUOptimizationDescription: 此選項為 Minecraft 程序指定專用 GPU。
   linuxTitlebar: 原生頂端欄
-  linuxTitlebarDescription: 使用 Linux 系統原生嘅頂端欄
+  linuxTitlebarDescription: 使用 Linux 系統原生嘅頂端欄。
   livePreview: 實時預覽
   location: 儲存位置
   linkedDirectoriesPrimary: 主目錄
-  linkedDirectoriesDescription: 管理你嘅主遊戲資料夾並連結其他 Minecraft 資料夾，無需複製即可直接載入入面嘅實例、模組同存檔
+  linkedDirectoriesDescription: 管理你嘅主遊戲資料夾並連結其他 Minecraft 資料夾，無需複製即可直接載入入面嘅實例、模組同存檔。
   linkedDirectoriesAdd: 新增資料夾
   linkedDirectoriesScanAll: 全部重新掃描
   linkedDirectoriesScan: 重新掃描資料夾
@@ -2416,12 +2418,12 @@ setting:
     push: 增加
     remove: 移除
     repulse: 擊退
-  particleModeDescription: 選擇當你按一下粒子時嘅特效
+  particleModeDescription: 選擇當你按一下粒子時嘅特效。
   privacyPresence: "隱私與線上狀態"
   privacyPresenceDescription: "控制哪些資訊會離開您的裝置：遙測、直播隱私和 Discord Rich Presence。"
   quickLaunchSettings: 快速啟動
   replaceNative: 替換函式庫為 Native (原生)
-  replaceNativeDescription: 根據你嘅電腦架構替換原生函式庫。
+  replaceNativeDescription: 替換成配合你裝置架構嘅原生函式庫。只係 ARM 裝置需要，而且只適用於 1.19 之前嘅 Minecraft 版本（自帶嘅原生函式庫唔支援 ARM）。
   replaceNatives:
     all: 全部
     legacy: 僅舊版本
@@ -2449,15 +2451,15 @@ setting:
   showRootLocation: 顯示
   sidebarAlign: 側邊欄對齊
   sidebarAutoHide: 自動隱藏側邊欄
-  sidebarAutoHideHint: 當滑鼠移開時自動隱藏側邊欄
+  sidebarAutoHideHint: 當滑鼠移開時自動隱藏側邊欄。
   sidebarClassic: 經典
   sidebarNotch: 缺口
   sidebarPosition: 側邊欄位置
   sidebarScale: 側邊欄縮放
   sidebarShowOnlyPinned: 僅顯示已固定
-  sidebarShowOnlyPinnedHint: 僅喺側邊欄中顯示已固定嘅實例
+  sidebarShowOnlyPinnedHint: 僅喺側邊欄中顯示已固定嘅實例。
   sidebarStyle: 側邊欄樣式
-  sidebarStyleHint: 選擇側邊欄嘅外觀樣式
+  sidebarStyleHint: 選擇側邊欄嘅外觀樣式。
   sidebarTabLayout: 佈局
   sidebarTabItems: 項目與排序
   sidebarTabTools: 額外工具
@@ -2470,23 +2472,23 @@ setting:
   sidebarShapeCircle: 圓形
   sidebarShapeSquare: 方形
   sidebarCompact: 緊湊模式
-  sidebarCompactHint: 使用較窄嘅側邊欄同更緊密嘅圖示間距
+  sidebarCompactHint: 使用較窄嘅側邊欄同更緊密嘅圖示間距。
   sidebarShowDividers: 顯示分隔線
-  sidebarShowDividersHint: 喺側邊欄各分區之間顯示分隔線
+  sidebarShowDividersHint: 喺側邊欄各分區之間顯示分隔線。
   sidebarShowInstances: 顯示實例清單
-  sidebarShowInstancesHint: 直接喺側邊欄入面顯示你嘅實例同資料夾
+  sidebarShowInstancesHint: 直接喺側邊欄入面顯示你嘅實例同資料夾。
   sidebarShowAddInstance: 顯示新增實例按鈕
-  sidebarShowAddInstanceHint: 喺側邊欄顯示快速建立實例 (+) 按鈕
+  sidebarShowAddInstanceHint: 喺側邊欄顯示快速建立實例 (+) 按鈕。
   sidebarNotchStyle: 缺口停靠樣式
   sidebarNotchFloating: 懸浮
   sidebarNotchAttached: 邊緣停靠
   sidebarNotchShowTrigger: 顯示邊緣指示器
-  sidebarNotchShowTriggerHint: 當缺口側邊欄隱藏時顯示低調嘅邊緣藥丸指示條
+  sidebarNotchShowTriggerHint: 當缺口側邊欄隱藏時顯示低調嘅邊緣藥丸指示條。
   sidebarNotchHideDelay: 自動隱藏延遲
   sidebarNotchMaxInstances: 可見實例數量
   sidebarAlwaysVisible: 始終可見
   sidebarDragHint: 喺呢度或直接喺側邊欄拖曳項目以重新排序或喺分區之間移動。設定項目會始終保持可見。
-  sidebarDragNotchHint: 拖曳以自由移動，或放喺邊緣附近以停靠
+  sidebarDragNotchHint: 拖曳以自由移動，或放喺邊緣附近以停靠。
   sidebarSectionTop: 頂部分區
   sidebarSectionBottom: 底部分區
   sidebarSectionEmpty: "此部分暫無項目。"
@@ -2515,20 +2517,20 @@ setting:
   sidebarHoverScale: 縮放
   sidebarHoverLift: 上浮
   sidebarShowBorder: 玻璃邊框
-  sidebarShowBorderHint: 喺側邊欄周圍加入細微嘅半透明邊緣邊框
+  sidebarShowBorderHint: 喺側邊欄周圍加入細微嘅半透明邊緣邊框。
   sidebarAutoHideShortcutHint: 未懸停時自動隱藏（按 Alt+S 快速檢視）
   sidebarExport: 匯出
   sidebarExportCopied: 已複製
   sidebarImport: 匯入
   sidebarImportPlaceholder: 貼上已匯出嘅側邊欄 JSON 設定...
-  sidebarImportHint: 貼上先前匯出嘅 JSON 設定以套用
+  sidebarImportHint: 貼上先前匯出嘅 JSON 設定以套用。
   sidebarImportInvalid: 無效嘅側邊欄設定 JSON
   sidebarImportApply: 套用
   sidebarCategoryAll: 全部
   sidebarCategoryInstance: 實例
   sidebarCategoryUtility: 實用工具
   streamerMode: 屏幕分享模式
-  streamerModeDescription: 此功能可以保護你嘅隱私。開啟後，你嘅電子郵件等隱私資訊將會被隱藏。
+  streamerModeDescription: 喺直播或錄製時隱藏啟動器入面嘅電郵等帳戶資料。
   theme:
     dark: 暗色主題
     light: 亮色主題
@@ -2563,14 +2565,14 @@ setting:
   useBmclAPIDescription: |
     "BMCLAPI 是由 bangbang93 建立嘅映象服務。呢個服務由 bangbang93 和 OpenBMCLAPI 社群共同提供。佢透過提供國內下載伺服器嚟改善從 Mojang 官方 S3 物件儲存下載檔案慢嘅問題。由於 MCBBS 源已停服，BMCLAPI 會喺下載高峰期時下載緩慢。有關 OpenBMCLAPI 伺服器嘅服務狀態，請存取 OpenBMCLAPI 排行榜網站 bd.bangbang93.com"
   useProxy: HTTP 代理伺服器設定
-  useProxyDescription: HTTP 請求嘅代理伺服器位址
+  useProxyDescription: HTTP 請求嘅代理伺服器位址。
   viewBackgroundMusic: 檢視背景音樂
   multiplayerTransport: Together 傳輸核心
   multiplayerTransportDescription: 選擇 Together 使用的 WebRTC 實現。切換核心会斷開当前連接。
   aiAgentApiKeyClear: 清除密鑰
   aiAgentApiKeyEmpty: 粘貼你的 API Key
   aiAgentApiKeyNotNeeded: 無需密鑰
-  aiAgentApiKeyNotNeededHint: 该服务在本機运行，無需 API Key
+  aiAgentApiKeyNotNeededHint: 该服务在本機运行，無需 API Key。
   aiAgentApiKeySaved: 已儲存
   aiAgentApiKeyStored: 已儲存密鑰，輸入可替換
   aiAgentBuiltin: 內置
@@ -2603,9 +2605,9 @@ setting:
     sortDescending: "Z–A"
 settingLabel:
   global: 全域設定
-  globalHint: 此設定已使用全域設定
+  globalHint: 此設定已使用全域設定。
   local: 實例設定
-  localHint: 此設定已被目前實例修改
+  localHint: 此設定已被目前實例修改。
 setup:
   layout:
     description: 根據你之前的啟動器和玩法偏好，我們為你推薦了最順手的初始版面，你也可以隨時自由切換。
@@ -2754,7 +2756,7 @@ shaderPack:
   noPacks: 未安裝光影包
   noPacksInstalled: 你未安裝任何光影包。
   noShaderMod: 未安裝著色器模組
-  noShaderModHint: 冇著色器模組就無法使用著色器
+  noShaderModHint: 冇著色器模組就無法使用著色器。
   noShaderModInstallHint: 你需要安裝以下 mod 之一來載入著色器套件。
   search: 搜尋光影包...
   searchHint: 搜尋光影包
@@ -3245,7 +3247,7 @@ bigPicture:
   newsSubtitle: 最新 Minecraft 更新同 XMCL 網誌文章
   newsEmpty: 暫時未有最新消息
   randomInstance: 隨機挑選
-  randomInstanceHint: 隨機跳轉至遊戲庫內嘅一個實例
+  randomInstanceHint: 隨機跳轉至遊戲庫內嘅一個實例。
   totalPlaytime: 總遊玩時間
   aiAssistant: AI 助手
   aiAssistantDesc: 叫 AI 幫手安裝模組、修復崩潰或管理實例
@@ -3253,7 +3255,7 @@ bigPicture:
   selectControllerTitle: 選擇手掣
   selectControllerHint: '已連線 {count} 個手掣 — 選擇用邊個控制 Big Picture。'
   switchController: 切換手掣
-  switchControllerHint: 切換目前使用嘅手掣
+  switchControllerHint: 切換目前使用嘅手掣。
   controllerSlot: '手掣 #{index}'
   pcNoticeTitle: 專為手掣與電視設計
   pcNoticeBody: 偵測唔到手掣。Big Picture 模式配合手掣體驗最佳，不過你依然可以用鍵盤同滑鼠操作，或者隨時返回桌面模式。
@@ -3325,7 +3327,7 @@ bigPicture:
   createGame: 建立
   creatingGame: 正在建立…
   accountSwitcherTitle: 帳戶
-  accountSwitcherHint: 選擇使用中嘅帳戶或新增帳戶
+  accountSwitcherHint: 選擇使用中嘅帳戶或新增帳戶。
   currentAccount: 目前使用
   tokenExpired: 登入階段已過期
   addAccount: 新增帳戶
@@ -3633,7 +3635,7 @@ dedicatedServer:
   lodgeBrandTitle: "Together Lodge"
   lodgeBrandSubtitle: "按遊玩時數計費嘅專屬雲端伺服器，安全保存世界存檔並支援一鍵部署模組包。"
   expectedPlayersLabel: "預計遊玩人數"
-  expectedPlayersHint: "揀選開黑人數，規格同費率自動配對"
+  expectedPlayersHint: "揀選開黑人數，規格同費率自動配對。"
   expectedPlayersRange: "{range} 人"
   playerTierCampShort: "原版 / 輕量模組"
   playerTierLodgeShort: "常規模組包推薦"

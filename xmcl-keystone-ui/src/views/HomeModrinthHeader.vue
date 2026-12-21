@@ -1,5 +1,6 @@
 <template>
   <div
+    ref="headerRef"
     class="modrinth-header select-none px-6 pb-0 pt-6"
     :class="{ 'is-scrolled': scrolled }"
     data-testid="modrinth-header"
@@ -97,6 +98,7 @@ import { useExtensionItemsGamePlay, useExtensionItemsVersion } from '@/composabl
 import { kInstance } from '@/composables/instance'
 import { kInstanceVersion } from '@/composables/instanceVersion'
 import { useInstanceServerStatus } from '@/composables/serverStatus'
+import { useResizeObserver } from '@vueuse/core'
 import { getInstanceIcon } from '@/util/favicon'
 import { injection } from '@/util/inject'
 import { isBedrockInstance } from '@xmcl/instance'
@@ -159,6 +161,19 @@ const hasContextualPrimaryAction = computed(() => {
 
 // The client launch flow does not apply to dedicated server instances.
 const showClientLaunchButton = computed(() => !isServerInstance.value && !hasContextualPrimaryAction.value)
+
+// The instance-page modpack sidebar sticks right below this bar; publish its
+// rendered height so the sticky offset tracks theme, DPI and compact mode.
+const headerRef = ref<HTMLElement | null>(null)
+useResizeObserver(headerRef, () => {
+  const height = headerRef.value?.offsetHeight
+  if (height) {
+    document.documentElement.style.setProperty('--modrinth-header-h', `${height}px`)
+  }
+})
+onUnmounted(() => {
+  document.documentElement.style.removeProperty('--modrinth-header-h')
+})
 </script>
 
 <style scoped>

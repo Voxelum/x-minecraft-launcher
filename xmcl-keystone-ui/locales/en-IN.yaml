@@ -174,11 +174,11 @@ backup:
   description: Back up and restore your settings, collections, themes, and game instances.
   launcherData: Launcher Data
   includeSettingsTitle: Launcher Settings
-  includeSettingsHint: General preferences, language, developer mode, and appearance settings
+  includeSettingsHint: General preferences, language, developer mode, and appearance settings.
   includeCollectionsTitle: Saved Collections
-  includeCollectionsHint: Launcher-managed mod and resource collections
+  includeCollectionsHint: Launcher-managed mod and resource collections.
   includeThemesTitle: Custom Themes & Media
-  includeThemesHint: Theme colors, custom CSS styles, and background media
+  includeThemesHint: Theme colors, custom CSS styles, and background media.
   instances: Instances
   selectAll: Select All
   deselectAll: Deselect All
@@ -242,11 +242,11 @@ backup:
   changeFile: Change File
   dataToRestore: Data to Restore
   restoreSettings: Restore Settings
-  restoreSettingsHint: Overwrite current launcher preferences with the backup copy
+  restoreSettingsHint: Overwrite current launcher preferences with the backup copy.
   restoreCollections: Restore Collections
-  restoreCollectionsHint: Import and merge saved collections into the launcher
+  restoreCollectionsHint: Import and merge saved collections into the launcher.
   restoreThemes: Restore Themes & Media
-  restoreThemesHint: Reinstall themes, custom CSS, and background media
+  restoreThemesHint: Reinstall themes, custom CSS, and background media.
   noLauncherDataInBackup: No launcher settings or themes found in this backup archive.
   conflictStrategyTitle: Instance Name Conflict Handling
   conflictRename: Keep existing and rename restored instance (e.g. name-restored)
@@ -265,7 +265,7 @@ backup:
   portableArchiveNoticeTitle: Portable Single-File Backups
   portableArchiveNoticeDescription: Backups are saved as single .xmclbackup archives. You can easily keep them safe, copy them to a USB drive, or sync them with cloud services like Google Drive or OneDrive.
   autoBackupTitle: Background Auto-Backup
-  autoBackupDescription: Automatically back up one or more selected instances in the background on a schedule
+  autoBackupDescription: Automatically back up one or more selected instances in the background on a schedule.
   autoBackupStatusRunning: Backing up...
   autoBackupStatusEnabled: Active
   autoBackupStatusDisabled: Disabled
@@ -650,11 +650,11 @@ instance:
   authorHint: The creator or team name for this instance
   deleteSavesTitle: This instance contains {count} save file(s). What should happen to them?
   deleteSavesShared: Move to shared saves
-  deleteSavesSharedHint: The worlds move to the shared saves folder and stay available to every instance
+  deleteSavesSharedHint: The worlds move to the shared saves folder and stay available to every instance.
   deleteSavesDelete: Delete with the instance
-  deleteSavesDeleteHint: The worlds are permanently deleted along with the instance and cannot be recovered
+  deleteSavesDeleteHint: The worlds are permanently deleted along with the instance and cannot be recovered.
   deleteSavesMoveToTrash: Move to trash with the instance
-  deleteSavesMoveToTrashHint: The worlds move to the trash with the instance and can be restored from there
+  deleteSavesMoveToTrashHint: The worlds move to the trash with the instance and can be restored from there.
   changeIcon: Change Icon
   contents: Content
   current: Current Instances
@@ -704,7 +704,7 @@ instance:
   preExecCommand: Pre-Execute Command
   preExecCommandHint: Command to execute before launching Minecraft
   prependCommand: Prepend Command
-  prependCommandHint: This will prepend this command before all the launch commands
+  prependCommandHint: Prepends this command ahead of all other launch commands
   requireName: The name is required
   resolution: Resolution
   resolutionPreset: Resolution Preset
@@ -770,17 +770,18 @@ instanceLauncher:
   title: All Instances
 instanceSetting:
   disableAuthlibInjector: Disable authlib injector
-  disableAuthlibInjectorDescription: If you are using third-party skin system. The authlib injector can help you to display skin in game.
+  disableAuthlibInjectorDescription: Stops XMCL from installing the authlib-injector plugin that third-party skin servers rely on to render skins in game.
   disableElyByAuthlib: Disable ely.by's authlib replacement
-  disableElyByAuthlibDescription: Ely.by has a unique authlib replacement to display skin universally in any server.
+  disableElyByAuthlibDescription: Disables the ely.by authlib replacement that renders skins on any server.
   fastLaunch: Turbo Launch
-  fastLaunchHint: Ignore the user status and existing unfixed problems
+  fastLaunchHint: Ignore the user status and existing unfixed problems.
   hideLauncher: Hide the launcher after launch
+  hideLauncherDescription: Hides the launcher window when the game window is ready. Bring it back from the system tray.
   icon: Pick an image
   showLog: Show Minecraft Log
-  showLogHint: This will popup a window to stream Minecraft log after game started
+  showLogHint: Opens a window that streams the Minecraft log once the game has started.
   syncGameLanguage: Synchronize Game Language
-  syncGameLanguageDescription: Automatically synchronize Minecraft's language with the launcher language on launch
+  syncGameLanguageDescription: Automatically synchronize Minecraft's language with the launcher language on launch.
 instanceTemplate:
   ftb: This is a FTB modpack
   preview: Modpack Preview
@@ -795,8 +796,8 @@ instanceUpdate:
   update: Start Update
 instances:
   add: Create Instance
-  addCurseForgeDescription: Import from curseforge data folder. You need to select curseforge's root data folder
-  addDescription: Create a new instance from scratch
+  addCurseForgeDescription: Import from curseforge data folder. You need to select curseforge's root data folder.
+  addDescription: Create a new instance from scratch.
   addMMCDescription: Import existing MultiMC instance. You need to select the data folder from MultiMC.
   addModrinthDescription: Import existing Modrinth instance. You need to select the Modrinth root data folder.
   addPrismDescription: Import existing PrismLauncher instance.
@@ -1117,7 +1118,7 @@ mod:
   folderIcon: Folder Icon
   pinGroup: Pin to Top
   pinToTop: Pin to Top
-  pinToTopHint: Folder will appear at the top of the list
+  pinToTopHint: Folder will appear at the top of the list.
   pinned: Pinned
   unpinGroup: Unpin Folder
   customColor: Custom Color
@@ -1191,7 +1192,7 @@ modpack:
   emitModrinthStrictDescription: Only the URLs from 4 domains listed in modrinth document are allowed
   export: Export as Modpack
   exportDirectory: Export Directory
-  exportDirectoryDescription: The modpack will be exported to Downloads folder by default
+  exportDirectoryDescription: The modpack will be exported to Downloads folder by default.
   includeAssets: Include Assets
   includes: Files to include
   modpackVersion: Modpack Version
@@ -1199,8 +1200,8 @@ modpack:
   overrides: Overrides
   url: URL
   urlHint: The home page url of your modpack
-  emitCurseforgeDescription: Standard zip modpack archive for CurseForge
-  emitModrinthDescription: Lightweight official format with fast CDN downloads
+  emitCurseforgeDescription: Standard zip modpack archive for CurseForge.
+  emitModrinthDescription: Lightweight official format with fast CDN downloads.
   emitPackwiz: Export Packwiz Modpack
   emitPackwizDescription: Lightweight git-friendly format (pack.toml, index.toml, and .pw.toml files)
   exportSuccess: Modpack exported successfully!
@@ -1208,7 +1209,7 @@ modpack:
   exportSkippedFiles: '{count} unreadable or locked files were skipped during export'
   exportFailed: Failed to export modpack
   skippedFilesDialogTitle: Some files could not be exported
-  skippedFilesDialogDescription: Modpack created, but {count} files were skipped
+  skippedFilesDialogDescription: Modpack created, but {count} files were skipped.
   skippedReasonEperm: Access denied (locked by OS or another process)
   skippedReasonEbusy: File is in use by another program
   skippedReasonEnoent: File not found or broken
@@ -1977,7 +1978,7 @@ server:
   bindUpstream: Bind as upstream
   boundUpstream: Server upstream bound
   boundUpstreamHint: This instance follows the bound server's Minecraft version.
-  creationHint: Please Fill the server address and ping the server
+  creationHint: Please Fill the server address and ping the server.
   editServer: Edit Server
   emptyHint: No servers in this instance's servers.dat yet. Add one to get started.
   entryCount: '{count} server | {count} servers'
@@ -2110,7 +2111,7 @@ server:
   targetRemoteHint: Connect, install, launch, and monitor a server over SSH.
   unbindUpstream: Unbind
   unknown: Unknown Server
-  unknownDescription: Unknown Server. Please Refresh
+  unknownDescription: Unknown Server. Please Refresh.
   unpin: Unpin
   upload: Upload Server
   upstreamUpToDate: Your instance matches the server ({version}).
@@ -2154,9 +2155,9 @@ setting:
   aboutLauncherNotice: NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.
   about: About
   aboutHint: "Check for updates, license information, and contributor credits."
-  aboutBmclDescription: BMCL API provides convenient downloads for users in Chinese Mainland
+  aboutBmclDescription: BMCL API provides convenient downloads for users in Chinese Mainland.
   aboutContributors: 🧑‍💻 Contributors 🧑‍💻
-  aboutDenoDescription: XMCL leverages Deno Deploy's hassle-free platform for serverless JavaScript applications
+  aboutDenoDescription: XMCL leverages Deno Deploy's hassle-free platform for serverless JavaScript applications.
   aboutLicense: MIT LICENSE
   aboutLicenseInfo: Free code signing on Windows provided by SignPath.io, certificate by SignPath Foundation
   aboutSponsors: 😇 Sponsors 😇
@@ -2185,9 +2186,9 @@ setting:
   backdropBlur: Backdrop Blur
   backgroundColorAbove: Show background color as overlay
   backgroundColorAboveDescription: This will make background color display above the background image or video.
-  backgroundImage: Background image
+  backgroundImage: Background Image
   backgroundImageClear: Clear
-  backgroundImageDescription: Select an image as background or clear
+  backgroundImageDescription: Select an image as background or clear.
   useDesktopBackground: Use current desktop wallpaper
   backgroundImageFit:
     contain: Contain
@@ -2195,7 +2196,8 @@ setting:
     name: Image Fit
   backgroundImageUrl: Image URL
   backgroundImageUrlPlaceholder: Enter HTTP/HTTPS URL for image
-  backgroundMusic: Theme Background Music
+  backgroundMusic: Background Music
+  backgroundMusicDescription: Plays the music URLs you add as background audio while the current theme is active.
   backgroundMusicUrl: Music URL
   backgroundMusicUrlPlaceholder: Enter HTTP/HTTPS URL for music
   backgroundType: Background Type
@@ -2207,11 +2209,11 @@ setting:
     particle: Particle
     video: Video
   backgroundVideo: Background Video
-  backgroundVideoDescription: Select or clear video
+  backgroundVideoDescription: Select or clear video.
   backgroundVideoUrl: Video URL
   backgroundVideoUrlPlaceholder: Enter HTTP/HTTPS URL for video
   backgroundVideoVolume: Video Volume
-  backgroundVideoVolumeDescription: Drag to adjust video volume
+  backgroundVideoVolumeDescription: Drag to adjust video volume.
   changeRootLocation: Change
   checkUpdate: Check Update
   colorTheme:
@@ -2240,10 +2242,10 @@ setting:
     title: Custom CSS
     warning: Custom CSS allows you to customize any aspect of the launcher. Be careful when pasting CSS from untrusted sources, as it can modify the UI layout.
   darkTheme: Theme
-  darkThemeDescription: Choose between dark or light theme
+  darkThemeDescription: Choose between dark or light theme.
   devModeLabel: DEV
   developerMode: Developer Mode
-  developerModeDescription: Developer Mode is for testing your own mods
+  developerModeDescription: Developer Mode is for testing your own mods.
   apiEnvironment: API Environment
   apiEnvironmentDescription: Choose which XMCL backend environment to connect to. Staging uses isolated test servers and separate account sessions; restart required to apply.
   apiEnvironmentOverriddenDescription: Controlled by the XMCL_API_ENV environment variable for this session.
@@ -2254,18 +2256,18 @@ setting:
   apiEnvironmentRestartHint: Restart XMCL to apply the new API environment.
   apiEnvironmentRestartNow: Restart Now
   disableTelemetry: Disable Telemetry
-  disableTelemetryDescription: XMCL will collect the game launch and user login events.
+  disableTelemetryDescription: Stops XMCL from sending usage events such as game launches and user logins.
   enableDedicatedGPUOptimization: Assign Dedicated GPU
   enableDedicatedGPUOptimizationDescription: This option will assign dedicated GPU to Minecraft process.
   enableDiscord: Enable Discord Presence
-  enableDiscordDescription: This will update Discord status to the launcher
+  enableDiscordDescription: Connects Discord Rich Presence to show your XMCL activity on your profile.
   enableSandbox: Enable Process Sandbox
   enableSandboxDescription: Isolate Minecraft processes using OS sandboxing (AppContainer / Seatbelt / Bubblewrap) to protect sensitive files.
   moveToTrash: Move deleted items to trash
   moveToTrashDescription: Instances, saves and other deleted files are moved to the system trash so they can be recovered, instead of being permanently deleted.
   enterUrl: Enter URL
   exportSettings: Export Settings
-  exportSettingsHint: Save your current settings to a file
+  exportSettingsHint: Save your current settings to a file.
   general: General
   generalHint: "Launcher language, storage location, deletion behavior, sandboxing, and developer options."
   githubRelease: Github Release
@@ -2274,7 +2276,7 @@ setting:
   globalSetting: Instance Defaults
   globalSettingHint: Instance will use these settings by default.
   importSettings: Import Settings
-  importSettingsHint: Load settings from a previously exported file
+  importSettingsHint: Load settings from a previously exported file.
   installJava: Install Java
   instanceTheme:
     activeDescription: This instance is using a custom theme. You can delete it to use the global theme.
@@ -2293,12 +2295,12 @@ setting:
   javaVmOptionsMergeModeMerge: Merge global and Java profile JVM options
   javaVmOptionsMergeModeOnly: Only use Java profile JVM options
   language: Language
-  languageDescription: The display language
+  languageDescription: The display language of the launcher interface.
   latestVersion: Latest Version
   layout:
     default: Default Layout
     focus: Focus Layout
-  layoutDescription: Choose your preferred interface style
+  layoutDescription: Choose your preferred interface style.
   layoutTitle: Interface Layout
   expandNewInstances: 'Expand new instances by default'
   expandNewInstancesDescription: 'New instances open in the expanded dashboard. Existing instance layouts are unchanged.'
@@ -2308,11 +2310,11 @@ setting:
   linuxEnableDedicatedGPUOptimization: Assignment of a dedicated graphics processor
   linuxEnableDedicatedGPUOptimizationDescription: This option assigns a dedicated GPU to the Minecraft process.
   linuxTitlebar: Native title bar
-  linuxTitlebarDescription: Use native linux title bar for launcher
+  linuxTitlebarDescription: Use native linux title bar for launcher.
   livePreview: Live Preview
   location: Storage Location
   linkedDirectoriesPrimary: Primary
-  linkedDirectoriesDescription: Manage your primary game folder and link additional Minecraft folders to load their instances, mods, and saves directly without copying
+  linkedDirectoriesDescription: Manage your primary game folder and link additional Minecraft folders to load their instances, mods, and saves directly without copying.
   linkedDirectoriesAdd: Add Folder
   linkedDirectoriesScanAll: Rescan All
   linkedDirectoriesScan: Rescan folder
@@ -2347,12 +2349,12 @@ setting:
     push: Push
     remove: Remove
     repulse: Repulse
-  particleModeDescription: Select the particle click behavior
+  particleModeDescription: Select the particle click behavior.
   privacyPresence: "Privacy & Presence"
   privacyPresenceDescription: "Control what information leaves your machine: telemetry, streaming privacy, and Discord Rich Presence."
   quickLaunchSettings: Quick Launch
   replaceNative: Replace Native Libraries
-  replaceNativeDescription: Replace native libraries according to your computer's arch.
+  replaceNativeDescription: Replace native libraries with ones matching your device's architecture. Needed on ARM devices for Minecraft versions older than 1.19, whose bundled natives lack ARM support.
   replaceNatives:
     all: All
     legacy: Legacy Version Only
@@ -2380,15 +2382,15 @@ setting:
   showRootLocation: Show
   sidebarAlign: Sidebar Alignment
   sidebarAutoHide: Auto-hide Sidebar
-  sidebarAutoHideHint: Hide sidebar automatically and show on hover
+  sidebarAutoHideHint: Hide sidebar automatically and show on hover.
   sidebarClassic: Classic
   sidebarNotch: Notch
   sidebarPosition: Sidebar Position
   sidebarScale: Sidebar Scale
   sidebarShowOnlyPinned: Show Only Pinned Instances
-  sidebarShowOnlyPinnedHint: Only display pinned instances in the sidebar
+  sidebarShowOnlyPinnedHint: Only display pinned instances in the sidebar.
   sidebarStyle: Sidebar Style
-  sidebarStyleHint: Choose between classic and modern notch design
+  sidebarStyleHint: Choose between classic and modern notch design.
   sidebarTabLayout: Layout
   sidebarTabItems: Items & Order
   sidebarTabTools: Extra Tools
@@ -2401,23 +2403,23 @@ setting:
   sidebarShapeCircle: Circle
   sidebarShapeSquare: Square
   sidebarCompact: Compact Mode
-  sidebarCompactHint: Use a slimmer sidebar with tighter icon spacing
+  sidebarCompactHint: Use a slimmer sidebar with tighter icon spacing.
   sidebarShowDividers: Show Dividers
-  sidebarShowDividersHint: Display separator lines between sidebar sections
+  sidebarShowDividersHint: Display separator lines between sidebar sections.
   sidebarShowInstances: Show Instances List
-  sidebarShowInstancesHint: Display your instances and folders directly inside the sidebar
+  sidebarShowInstancesHint: Display your instances and folders directly inside the sidebar.
   sidebarShowAddInstance: Show Add Instance Button
-  sidebarShowAddInstanceHint: Display the quick create instance (+) button in the sidebar
+  sidebarShowAddInstanceHint: Display the quick create instance (+) button in the sidebar.
   sidebarNotchStyle: Notch Dock Style
   sidebarNotchFloating: Floating
   sidebarNotchAttached: Edge Dock
   sidebarNotchShowTrigger: Show Edge Indicator
-  sidebarNotchShowTriggerHint: Show a subtle edge pill when the Notch sidebar is hidden
+  sidebarNotchShowTriggerHint: Show a subtle edge pill when the Notch sidebar is hidden.
   sidebarNotchHideDelay: Auto-Hide Delay
   sidebarNotchMaxInstances: Visible Instances
   sidebarAlwaysVisible: Always visible
   sidebarDragHint: Drag items here or directly on the sidebar to reorder or move between sections. Settings is always kept visible.
-  sidebarDragNotchHint: Drag to move freely or drop near an edge to dock
+  sidebarDragNotchHint: Drag to move freely or drop near an edge to dock.
   sidebarSectionTop: Top Section
   sidebarSectionBottom: Bottom Section
   sidebarSectionEmpty: "No items in this section."
@@ -2446,20 +2448,20 @@ setting:
   sidebarHoverScale: Zoom
   sidebarHoverLift: Lift
   sidebarShowBorder: Glass Border
-  sidebarShowBorderHint: Add a subtle translucent edge border around the sidebar
+  sidebarShowBorderHint: Add a subtle translucent edge border around the sidebar.
   sidebarAutoHideShortcutHint: Automatically hide when not hovered (Alt+S to peek)
   sidebarExport: Export
   sidebarExportCopied: Copied
   sidebarImport: Import
   sidebarImportPlaceholder: Paste exported sidebar JSON configuration...
-  sidebarImportHint: Paste a previously exported JSON config to apply it
+  sidebarImportHint: Paste a previously exported JSON config to apply it.
   sidebarImportInvalid: Invalid sidebar configuration JSON
   sidebarImportApply: Apply
   sidebarCategoryAll: All
   sidebarCategoryInstance: Instance
   sidebarCategoryUtility: Utilities
   streamerMode: Streaming Mode
-  streamerModeDescription: This will hide your private information like email in launcher.
+  streamerModeDescription: Hides account details such as your email in the launcher while you stream or record.
   theme:
     dark: Dark Theme
     light: Light Theme
@@ -2493,14 +2495,14 @@ setting:
   useBmclAPI: Use BMCL API
   useBmclAPIDescription: Use BMCLAPI to download Minecraft when you are in Chinese Mainland. (This won't affect you if you're not in Chinese Mainland)
   useProxy: HTTP Proxy
-  useProxyDescription: The proxy server address for the http request
+  useProxyDescription: The proxy server address for the http request.
   viewBackgroundMusic: View Musics
   multiplayerTransport: Together transport
   multiplayerTransportDescription: Choose the WebRTC implementation used by Together. Changing transport disconnects active peers.
   aiAgentApiKeyClear: Clear key
   aiAgentApiKeyEmpty: Paste your API key
   aiAgentApiKeyNotNeeded: Not required
-  aiAgentApiKeyNotNeededHint: This provider runs locally and needs no API key
+  aiAgentApiKeyNotNeededHint: This provider runs locally and needs no API key.
   aiAgentApiKeySaved: Saved
   aiAgentApiKeyStored: Key saved - type to replace
   aiAgentBuiltin: Built-in
@@ -2544,9 +2546,9 @@ setting:
     sortDescending: "Z–A"
 settingLabel:
   global: Global
-  globalHint: This setting will follow the global setting
+  globalHint: This setting will follow the global setting.
   local: Local
-  localHint: This setting is modified by current instance
+  localHint: This setting is modified by current instance.
 setup:
   layout:
     description: Based on your previous launcher and playstyles, here is the layout we recommend. You can pick any option below.
@@ -2686,7 +2688,7 @@ shaderPack:
   noPacks: No shader packs installed
   noPacksInstalled: You don't have any shader packs installed.
   noShaderMod: No Shader Mod Installed
-  noShaderModHint: You cannot use shader without a shader mod
+  noShaderModHint: You cannot use shader without a shader mod.
   noShaderModInstallHint: You need to install one of the following mod to load shader pack.
   search: Search Shader Packs...
   searchHint: Search for shader packs on Modrinth and CurseForge
@@ -3162,7 +3164,7 @@ bigPicture:
   newsSubtitle: Latest Minecraft updates and XMCL Blog stories
   newsEmpty: No news available right now
   randomInstance: Surprise Me
-  randomInstanceHint: Jump to a random instance from your library
+  randomInstanceHint: Jump to a random instance from your library.
   totalPlaytime: Total Playtime
   aiAssistant: AI Assistant
   aiAssistantDesc: Ask AI to install mods, fix crashes, or manage instances
@@ -3170,7 +3172,7 @@ bigPicture:
   selectControllerTitle: Select Controller
   selectControllerHint: '{count} controllers connected — choose which one controls Big Picture.'
   switchController: Switch Controller
-  switchControllerHint: Switch active controller
+  switchControllerHint: Switch active controller.
   controllerSlot: 'Controller #{index}'
   pcNoticeTitle: Designed for gamepads & TVs
   pcNoticeBody: No controller detected. Big Picture Mode works best with a gamepad, though you can still navigate using keyboard and mouse or return to Desktop Mode anytime.
@@ -3242,7 +3244,7 @@ bigPicture:
   createGame: Create
   creatingGame: Creating…
   accountSwitcherTitle: Accounts
-  accountSwitcherHint: Select an active account or add a new one
+  accountSwitcherHint: Select an active account or add a new one.
   currentAccount: Current
   tokenExpired: Session Expired
   addAccount: Add New Account
@@ -3544,7 +3546,7 @@ dedicatedServer:
   lodgeBrandTitle: "Together Lodge"
   lodgeBrandSubtitle: "Pay-as-you-play dedicated cloud server with saved worlds & one-click modpack deployment."
   expectedPlayersLabel: "Expected players"
-  expectedPlayersHint: "Pick your group size — specs scale automatically"
+  expectedPlayersHint: "Pick your group size — specs scale automatically."
   expectedPlayersRange: "{range} players"
   playerTierCampShort: "Vanilla & light mods"
   playerTierLodgeShort: "Modded & standard"

@@ -461,11 +461,11 @@ instance:
   authorHint: Имя создателя или команды этого инстанса
   deleteSavesTitle: В этом экземпляре есть {count} файл(ов) сохранений. Что с ними сделать?
   deleteSavesShared: Переместить в общие сохранения
-  deleteSavesSharedHint: Миры перемещаются в папку общих сохранений и остаются доступными во всех экземплярах
+  deleteSavesSharedHint: Миры перемещаются в папку общих сохранений и остаются доступными во всех экземплярах.
   deleteSavesDelete: Удалить вместе с экземпляром
-  deleteSavesDeleteHint: Миры безвозвратно удаляются вместе с экземпляром и не могут быть восстановлены
+  deleteSavesDeleteHint: Миры безвозвратно удаляются вместе с экземпляром и не могут быть восстановлены.
   deleteSavesMoveToTrash: В корзину вместе с инстанцией
-  deleteSavesMoveToTrashHint: Миры отправятся в корзину вместе с инстанцией и могут быть восстановлены оттуда
+  deleteSavesMoveToTrashHint: Миры отправятся в корзину вместе с инстанцией и могут быть восстановлены оттуда.
   changeIcon: Изменить значок
   contents: Содержание
   current: Текущий экземпляр
@@ -507,7 +507,7 @@ instance:
   preExecCommand: Команда предварительного запуска
   preExecCommandHint: Команда для выполнения перед запуском Minecraft
   prependCommand: Добавить команду в начало
-  prependCommandHint: Это добавит эту команду перед всеми командами запуска.
+  prependCommandHint: Ставит эту команду перед всеми остальными командами запуска
   requireName: Требуется имя
   resolution: Разрешение окна
   resolutionPreset: Резолюция предустановлена
@@ -577,19 +577,20 @@ instanceInstallSkip:
     Если вы подтвердите, что текущие файлы действительны, вы можете пропустить проверку.
 instanceSetting:
   disableAuthlibInjector: Отключить authlib injector
-  disableAuthlibInjectorDescription: >-
+  disableAuthlibInjectorDescription: Останавливает установку XMCL плагина authlib-injector, от которого зависят серверы сторонних скинов для отображения скинов в игре.
     Если вы используете систему скинов от сторонних разработчиков, authlib injector может помочь отображать скины в игре.
   disableElyByAuthlib: Отключить замену authlib от ely.by
-  disableElyByAuthlibDescription: >-
+  disableElyByAuthlibDescription: Отключает замену authlib от ely.by, которая показывает скины на любом сервере.
     Ely.by имеет уникальную замену authlib для универсального отображения скинов на любом сервере.
   fastLaunch: Быстрый запуск
   fastLaunchHint: Игнорировать статус пользователя и существующие неисправленные проблемы.
   hideLauncher: Скрыть лаунчер после запуска
+  hideLauncherDescription: Скрывает окно лончера, когда игровое окно готово. Вернуть его можно из системного трея.
   icon: Выбрать изображение
   showLog: Показывать журнал Minecraft
-  showLogHint: Это откроет окно журнала Minecraft после запуска экземпляра
+  showLogHint: Открывает окно, транслирующее журнал Minecraft после запуска игры.
   syncGameLanguage: Синхронизировать язык игры
-  syncGameLanguageDescription: Автоматически синхронизировать язык Minecraft с языком лаунчера при запуске
+  syncGameLanguageDescription: Автоматически синхронизировать язык Minecraft с языком лаунчера при запуске.
 instanceTemplate:
   ftb: Это сборка модов FTB
   preview: Предварительный просмотр сборки модов
@@ -611,7 +612,7 @@ instances:
   addCurseForgeDescription: |-
     Импортируйте из папки данных CurseForge.
     Вам нужно выбрать корневую папку данных CurseForge.
-  addDescription: Создать новый экземпляр с нуля
+  addDescription: Создать новый экземпляр с нуля.
   addMMCDescription: |-
     Импортируйте существующий экземпляр MultiMC.
     Вам нужно выбрать папку с данными из MultiMC.
@@ -866,7 +867,7 @@ mod:
   folderIcon: Иконка папки
   pinGroup: Закрепить наверху
   pinToTop: Закрепить наверху
-  pinToTopHint: Папка будет отображаться первой в списке
+  pinToTopHint: Папка будет отображаться первой в списке.
   pinned: Закреплено
   unpinGroup: Открепить папку
   customColor: Пользовательский цвет
@@ -1001,7 +1002,7 @@ modpack:
   export: Экспортировать как сборку модов
   exportDirectory: Экспортный каталог
   autoSelectServerCompatible: "Автовыбор файлов, совместимых с сервером"
-  exportDirectoryDescription: Modpack будет экспортирован в папку загрузки по умолчанию
+  exportDirectoryDescription: Modpack будет экспортирован в папку загрузки по умолчанию.
   includeAssets: Включить ресурсы
   includes: Файлы для включения
   modpackVersion: Версия сборки модов
@@ -1470,7 +1471,7 @@ server:
   clearLog: 'Очистить журнал'
   logWaiting: 'Вывод сервера появится здесь после запуска.'
   acceptingMinecraftVersion: Принятие версии Minecraft
-  creationHint: Пожалуйста, заполните адрес сервера и протестируйте сервер
+  creationHint: Пожалуйста, заполните адрес сервера и протестируйте сервер.
   expectedVersions: Поддерживаемые версии
   export: Экспортный сервер
   exportNoFilesHint: >-
@@ -1563,9 +1564,9 @@ setting:
     loadTheme: Загрузить тему
   about: О
   aboutHint: "Проверка обновлений, лицензионная информация и вклад участников."
-  aboutBmclDescription: BMCL API предоставляет удобные загрузки для пользователей материка
+  aboutBmclDescription: BMCL API предоставляет удобные загрузки для пользователей материка.
   aboutContributors: 🧑‍💻 Участники 🧑‍💻
-  aboutDenoDescription: XMCL использует серверную платформу Deno Deploy для приложений JavaScript
+  aboutDenoDescription: XMCL использует серверную платформу Deno Deploy для приложений JavaScript.
   aboutLicense: Лицензия MIT
   aboutLicenseInfo: Благодарим SignPath.io за бесплатную подпись кода Windows
   aboutSponsors: 😇 Спонсоры 😇
@@ -1605,6 +1606,7 @@ setting:
   backgroundImageUrl: URL-адрес изображения
   backgroundImageUrlPlaceholder: Введите URL-адрес HTTP/HTTPS для изображения
   backgroundMusic: Фоновая музыка
+  backgroundMusicDescription: Воспроизводит добавленные URL музыки как фоновый звук, пока активна текущая тема.
   backgroundMusicUrl: URL-адрес музыки
   backgroundMusicUrlPlaceholder: Введите URL-адрес HTTP/HTTPS для музыки
   backgroundType: Фоновой эффект
@@ -1621,7 +1623,7 @@ setting:
   backgroundVideoUrl: URL-адрес видео
   backgroundVideoUrlPlaceholder: Введите URL-адрес HTTP/HTTPS для видео
   backgroundVideoVolume: Громкость видео
-  backgroundVideoVolumeDescription: Перетащите, чтобы отрегулировать громкость видео
+  backgroundVideoVolumeDescription: Перетащите, чтобы отрегулировать громкость видео.
   changeRootLocation: Изменить
   checkUpdate: Проверить обновление
   colorTheme:
@@ -1652,19 +1654,19 @@ setting:
   apiEnvironmentRestartHint: 'Перезапустите XMCL, чтобы применить новую среду API.'
   apiEnvironmentRestartNow: Перезапустить сейчас
   disableTelemetry: Отключить телеметрию
-  disableTelemetryDescription: >-
+  disableTelemetryDescription: Останавливает отправку XMCL событий использования, таких как запуски игр и входы в систему.
     Если включено, XMCL будет собирать информацию о запуске экземпляра и входа пользователя.
   enableDedicatedGPUOptimization: Назначить выделенный графический процессор
   enableDedicatedGPUOptimizationDescription: Эта опция назначит выделенный графический процессор процессу Minecraft.
   enableDiscord: Включить активность Discord
-  enableDiscordDescription: Эта опция будет показывать статус лаунчера в Discord.
+  enableDiscordDescription: Подключает Discord Rich Presence, чтобы показывать вашу активность XMCL в профиле.
   enableSandbox: Включить песочницу процессов
   enableSandboxDescription: Изолировать процессы Minecraft с помощью песочницы ОС (AppContainer / Seatbelt / Bubblewrap) для защиты конфиденциальных файлов.
   moveToTrash: Перемещать удалённые элементы в корзину
   moveToTrashDescription: Удалённые экземпляры, сохранения и другие файлы перемещаются в системную корзину, чтобы их можно было восстановить, вместо безвозвратного удаления.
   enterUrl: Введите URL
   exportSettings: Экспорт настроек
-  exportSettingsHint: Сохранить текущие настройки в файл
+  exportSettingsHint: Сохранить текущие настройки в файл.
   general: Общее
   generalHint: "Язык лаунчера, место хранения, поведение при удалении, песочница и параметры разработчика."
   githubRelease: Релиз GitHub
@@ -1673,7 +1675,7 @@ setting:
   globalSetting: Настройки экземпляров по умолчанию
   globalSettingHint: Экземпляр будет использовать эти настройки по умолчанию.
   importSettings: Импорт настроек
-  importSettingsHint: Загрузить настройки из ранее экспортированного файла
+  importSettingsHint: Загрузить настройки из ранее экспортированного файла.
   installJava: Установить Java
   instanceTheme:
     activeDescription: |-
@@ -1696,7 +1698,7 @@ setting:
   javaVmOptionsMergeModeMerge: Объединять глобальные параметры JVM и параметры профиля Java
   javaVmOptionsMergeModeOnly: Использовать только параметры JVM профиля Java
   language: Язык
-  languageDescription: Отображаемый язык интерфейса.
+  languageDescription: Язык отображения интерфейса лончера.
   latestVersion: Последняя версия
   layout:
     default: Стандартный
@@ -1741,8 +1743,7 @@ setting:
   privacyPresenceDescription: "Контролируйте, какая информация покидает ваш компьютер: телеметрия, приватность во время стримов и Discord Rich Presence."
   quickLaunchSettings: Быстрый запуск
   replaceNative: Заменить нативные библиотеки
-  replaceNativeDescription: >-
-    Заменить нативные библиотеки в соответствии с архитектурой вашего компьютера.
+  replaceNativeDescription: Заменяет нативные библиотеки на подходящие архитектуре вашего устройства. Нужно только на устройствах ARM и только для версий Minecraft старше 1.19, встроенные нативные библиотеки которых не поддерживают ARM.
   replaceNatives:
     all: Все
     legacy: Только старые версии
@@ -1765,15 +1766,15 @@ setting:
   showRootLocation: Открыть папку
   sidebarAlign: Выравнивание боковой панели
   sidebarAutoHide: Авто-скрытие боковой панели
-  sidebarAutoHideHint: Скрывать боковую панель автоматически и показывать при наведении
+  sidebarAutoHideHint: Скрывать боковую панель автоматически и показывать при наведении.
   sidebarClassic: Классический
   sidebarNotch: Notch
   sidebarPosition: Положение боковой панели
   sidebarScale: Масштаб боковой панели
   sidebarShowOnlyPinned: Показывать только закрепленные экземпляры
-  sidebarShowOnlyPinnedHint: Отображать только закрепленные экземпляры на боковой панели
+  sidebarShowOnlyPinnedHint: Отображать только закрепленные экземпляры на боковой панели.
   sidebarStyle: Стиль боковой панели
-  sidebarStyleHint: Выберите между классическим и современным дизайном Notch
+  sidebarStyleHint: Выберите между классическим и современным дизайном Notch.
   sidebarTabLayout: Макет
   sidebarTabItems: Элементы и порядок
   sidebarTabTools: Дополнительные инструменты
@@ -1786,23 +1787,23 @@ setting:
   sidebarShapeCircle: Круглые
   sidebarShapeSquare: Квадратные
   sidebarCompact: Компактный режим
-  sidebarCompactHint: Более узкая боковая панель с плотным расположением иконок
+  sidebarCompactHint: Более узкая боковая панель с плотным расположением иконок.
   sidebarShowDividers: Показывать разделители
-  sidebarShowDividersHint: Отображать разделительные линии между секциями боковой панели
+  sidebarShowDividersHint: Отображать разделительные линии между секциями боковой панели.
   sidebarShowInstances: Показывать список сборок
-  sidebarShowInstancesHint: Отображать сборки и папки прямо на боковой панели
+  sidebarShowInstancesHint: Отображать сборки и папки прямо на боковой панели.
   sidebarShowAddInstance: Показывать кнопку добавления сборки
-  sidebarShowAddInstanceHint: Отображать кнопку быстрого создания сборки (+) на боковой панели
+  sidebarShowAddInstanceHint: Отображать кнопку быстрого создания сборки (+) на боковой панели.
   sidebarNotchStyle: Стиль панели Notch
   sidebarNotchFloating: Плавающая
   sidebarNotchAttached: Прикреплённая к краю
   sidebarNotchShowTrigger: Показывать индикатор края
-  sidebarNotchShowTriggerHint: Отображать тонкую полоску у края экрана, когда панель Notch скрыта
+  sidebarNotchShowTriggerHint: Отображать тонкую полоску у края экрана, когда панель Notch скрыта.
   sidebarNotchHideDelay: Задержка авто-скрытия
   sidebarNotchMaxInstances: Видимые сборки
   sidebarAlwaysVisible: Всегда отображается
   sidebarDragHint: Перетаскивайте элементы здесь или прямо на боковой панели, чтобы изменить порядок или перенести между секциями. Настройки всегда остаются видимыми.
-  sidebarDragNotchHint: Перетащите для свободного перемещения или отпустите у края, чтобы прикрепить
+  sidebarDragNotchHint: Перетащите для свободного перемещения или отпустите у края, чтобы прикрепить.
   sidebarSectionTop: Верхняя секция
   sidebarSectionBottom: Нижняя секция
   sidebarSectionEmpty: "В этом разделе нет элементов."
@@ -1831,20 +1832,20 @@ setting:
   sidebarHoverScale: Увеличение
   sidebarHoverLift: Подъём
   sidebarShowBorder: Стеклянная рамка
-  sidebarShowBorderHint: Добавить тонкую полупрозрачную рамку вокруг боковой панели
+  sidebarShowBorderHint: Добавить тонкую полупрозрачную рамку вокруг боковой панели.
   sidebarAutoHideShortcutHint: Автоматически скрывать, когда курсор убран (Alt+S для показа)
   sidebarExport: Экспорт
   sidebarExportCopied: Скопировано
   sidebarImport: Импорт
   sidebarImportPlaceholder: Вставьте экспортированную JSON-конфигурацию боковой панели...
-  sidebarImportHint: Вставьте ранее экспортированную JSON-конфигурацию для применения
+  sidebarImportHint: Вставьте ранее экспортированную JSON-конфигурацию для применения.
   sidebarImportInvalid: Некорректный JSON конфигурации боковой панели
   sidebarImportApply: Применить
   sidebarCategoryAll: Все
   sidebarCategoryInstance: Сборка
   sidebarCategoryUtility: Утилиты
   streamerMode: Режим стримера
-  streamerModeDescription: >-
+  streamerModeDescription: Скрывает данные учётной записи, например e-mail, в лончере во время стрима или записи.
     Эта опция скроет вашу личную информацию, такую как электронная почта, в лаунчере.
   theme:
     dark: Тёмная тема
@@ -1867,7 +1868,7 @@ setting:
   useBmclAPI: Использовать BMCL API
   useBmclAPIDescription: Скачайте Minecraft в Китае с помощью BMCL-API
   useProxy: HTTP-прокси
-  useProxyDescription: Адрес прокси-сервера для http-запроса
+  useProxyDescription: Адрес прокси-сервера для http-запроса.
   viewBackgroundMusic: Просмотр музыки
   setAsBackground:
     global: Сделать фоном лаунчера
@@ -2525,7 +2526,7 @@ bigPicture:
   newsSubtitle: Последние обновления Minecraft и записи в блоге XMCL
   newsEmpty: Пока нет новостей
   randomInstance: Удиви меня
-  randomInstanceHint: Перейти к случайному экземпляру в библиотеке
+  randomInstanceHint: Перейти к случайному экземпляру в библиотеке.
   totalPlaytime: Общее время в игре
   aiAssistant: ИИ-помощник
   aiAssistantDesc: Попросите ИИ установить моды, устранить сбои или настроить экземпляры
@@ -2533,7 +2534,7 @@ bigPicture:
   selectControllerTitle: Выбор геймпада
   selectControllerHint: 'Подключено геймпадов: {count}. Выберите, каким из них управлять в режиме Big Picture.'
   switchController: Сменить геймпад
-  switchControllerHint: Выбрать другой геймпад для управления
+  switchControllerHint: Выбрать другой геймпад для управления.
   controllerSlot: 'Геймпад №{index}'
   pcNoticeTitle: Для геймпада и телевизора
   pcNoticeBody: Геймпад не обнаружен. В режиме Big Picture удобнее играть с геймпадом, но вы можете пользоваться клавиатурой и мышью или в любой момент вернуться в обычный режим.
@@ -2605,7 +2606,7 @@ bigPicture:
   createGame: Создать
   creatingGame: Создание…
   accountSwitcherTitle: Аккаунты
-  accountSwitcherHint: Выберите активный аккаунт или добавьте новый
+  accountSwitcherHint: Выберите активный аккаунт или добавьте новый.
   currentAccount: Текущий
   tokenExpired: Сеанс истёк
   addAccount: Добавить аккаунт
@@ -2840,7 +2841,7 @@ dedicatedServer:
   lodgeBrandTitle: "Together Lodge"
   lodgeBrandSubtitle: "Pay-as-you-play dedicated cloud server with saved worlds & one-click modpack deployment."
   expectedPlayersLabel: "Expected players"
-  expectedPlayersHint: "Pick your group size — specs scale automatically"
+  expectedPlayersHint: "Pick your group size — specs scale automatically."
   expectedPlayersRange: "{range} players"
   playerTierCampShort: "Vanilla & light mods"
   playerTierLodgeShort: "Modded & standard"

@@ -76,11 +76,11 @@ backup:
   description: قم بنسخ إعداداتك ومجموعاتك وسماتك ونسخ اللعبة احتياطيًا واستعادتها.
   launcherData: بيانات المشغل
   includeSettingsTitle: إعدادات المشغل
-  includeSettingsHint: التفضيلات العامة واللغة ووضع المطور وإعدادات المظهر
+  includeSettingsHint: التفضيلات العامة واللغة ووضع المطور وإعدادات المظهر.
   includeCollectionsTitle: المجموعات المحفوظة
-  includeCollectionsHint: مجموعات المودات والموارد التي يديرها المشغل
+  includeCollectionsHint: مجموعات المودات والموارد التي يديرها المشغل.
   includeThemesTitle: السمات والوسائط المخصصة
-  includeThemesHint: ألوان السمات وأنماط CSS المخصصة ووسائط الخلفية
+  includeThemesHint: ألوان السمات وأنماط CSS المخصصة ووسائط الخلفية.
   instances: النسخ (Instances)
   selectAll: تحديد الكل
   deselectAll: إلغاء تحديد الكل
@@ -144,11 +144,11 @@ backup:
   changeFile: تغيير الملف
   dataToRestore: البيانات المراد استعادتها
   restoreSettings: استعادة الإعدادات
-  restoreSettingsHint: الكتابة فوق تفضيلات المشغل الحالية بنسخة الاحتياط
+  restoreSettingsHint: الكتابة فوق تفضيلات المشغل الحالية بنسخة الاحتياط.
   restoreCollections: استعادة المجموعات
-  restoreCollectionsHint: استيراد ودمج المجموعات المحفوظة في المشغل
+  restoreCollectionsHint: استيراد ودمج المجموعات المحفوظة في المشغل.
   restoreThemes: استعادة السمات والوسائط
-  restoreThemesHint: إعادة تثبيت السمات وملفات CSS المخصصة ووسائط الخلفية
+  restoreThemesHint: إعادة تثبيت السمات وملفات CSS المخصصة ووسائط الخلفية.
   noLauncherDataInBackup: لم يتم العثور على إعدادات أو سمات في هذا الأرشيف.
   conflictStrategyTitle: التعامل مع تعارض أسماء النسخ
   conflictRename: الاحتفاظ بالموجودة وإعادة تسمية المستعادة (مثل name-restored)
@@ -167,7 +167,7 @@ backup:
   portableArchiveNoticeTitle: نسخ احتياطية محمولة في ملف واحد
   portableArchiveNoticeDescription: يتم حفظ النسخ الاحتياطية كملفات .xmclbackup مفردة يسهل نسخها إلى USB أو مزامنتها سحابيًا.
   autoBackupTitle: النسخ الاحتياطي التلقائي في الخلفية
-  autoBackupDescription: نسخ نسخة واحدة أو أكثر من النسخ المحددة احتياطيًا في الخلفية تلقائيًا وفق جدول زمني
+  autoBackupDescription: نسخ نسخة واحدة أو أكثر من النسخ المحددة احتياطيًا في الخلفية تلقائيًا وفق جدول زمني.
   autoBackupStatusRunning: جاري النسخ الاحتياطي...
   autoBackupStatusEnabled: نشط
   autoBackupStatusDisabled: معطل
@@ -552,11 +552,11 @@ instance:
   authorHint: اسم منشئ أو فريق هذه الحزمة
   deleteSavesTitle: تحتوي هذه النسخة على {count} ملف(ات) حفظ. ماذا يجب أن يحدث لها؟
   deleteSavesShared: نقل إلى ملفات الحفظ المشتركة
-  deleteSavesSharedHint: ستنتقل العوالم إلى مجلد الحفظ المشتركة وتبقى متاحة لجميع النسخ
+  deleteSavesSharedHint: ستنتقل العوالم إلى مجلد الحفظ المشتركة وتبقى متاحة لجميع النسخ.
   deleteSavesDelete: حذف مع النسخة
-  deleteSavesDeleteHint: ستُحذف العوالم نهائيًا مع النسخة ولا يمكن استعادتها
+  deleteSavesDeleteHint: ستُحذف العوالم نهائيًا مع النسخة ولا يمكن استعادتها.
   deleteSavesMoveToTrash: إلى سلة المهملات مع النسخة
-  deleteSavesMoveToTrashHint: ستنتقل العوالم إلى سلة المهملات مع النسخة ويمكن استعادتها من هناك
+  deleteSavesMoveToTrashHint: ستنتقل العوالم إلى سلة المهملات مع النسخة ويمكن استعادتها من هناك.
   changeIcon: تغيير الأيقونة
   contents: محتوى
   current: المثيل الحالي
@@ -601,7 +601,7 @@ instance:
   preExecCommand: أمر ما قبل التنفيذ
   preExecCommandHint: أمر يجب تنفيذه قبل تشغيل لعبة Minecraft
   prependCommand: الأمر المسبق
-  prependCommandHint: سيؤدي هذا إلى إضافة هذا الأمر قبل كافة أوامر التشغيل
+  prependCommandHint: تقدّم هذا الأمر قبل جميع أوامر بدء التشغيل
   requireName: الاسم مطلوب
   resolution: دقة
   resolutionPreset: القرار مسبقا
@@ -672,17 +672,18 @@ instanceLauncher:
   title: جميع الحالات
 instanceSetting:
   disableAuthlibInjector: تعطيل حاقن autlib
-  disableAuthlibInjectorDescription: إذا كنت تستخدم نظام جلد تابع لجهة خارجية. يمكن أن يساعدك حاقن Authlib في عرض الجلد في اللعبة.
+  disableAuthlibInjectorDescription: يمنع XMCL من تثبيت إضافة authlib-injector التي تعتمد عليها خوادم skins خارجية لعرض الـ skins في اللعبة.
   disableElyByAuthlib: تعطيل استبدال autlib الخاص بـ ely.by
-  disableElyByAuthlibDescription: لدى Ely.by بديل Authlib فريد لعرض المظهر عالميًا في أي خادم.
+  disableElyByAuthlibDescription: يعطل بديل authlib الخاص بـ ely.by الذي يعرض الـ skins على أي خادم.
   fastLaunch: إطلاق توربو
-  fastLaunchHint: تجاهل حالة المستخدم والمشكلات الموجودة التي لم يتم إصلاحها
+  fastLaunchHint: تجاهل حالة المستخدم والمشكلات الموجودة التي لم يتم إصلاحها.
   hideLauncher: إخفاء المشغل بعد الإطلاق
+  hideLauncherDescription: يخفي نافذة المشغّل عند جاهزية نافذة اللعبة. أعدها من صينية النظام.
   icon: اختر صورة
   showLog: عرض سجل ماين كرافت
-  showLogHint: سيؤدي هذا إلى ظهور نافذة لدفق سجل Minecraft بعد بدء اللعبة
+  showLogHint: يفتح نافذة تبث سجل Minecraft بعد بدء اللعبة.
   syncGameLanguage: مزامنة لغة اللعبة
-  syncGameLanguageDescription: مزامنة لغة Minecraft تلقائيًا مع لغة المشغل عند بدء التشغيل
+  syncGameLanguageDescription: مزامنة لغة Minecraft تلقائيًا مع لغة المشغل عند بدء التشغيل.
 instanceTemplate:
   ftb: هذه حزمة تعديل FTB
   preview: معاينة مودباك
@@ -697,8 +698,8 @@ instanceUpdate:
   update: ابدأ التحديث
 instances:
   add: إنشاء مثيل
-  addCurseForgeDescription: الاستيراد من مجلد بيانات CurseForge. تحتاج إلى تحديد مجلد البيانات الجذر الخاص بـ CurseForge
-  addDescription: إنشاء مثيل جديد من البداية
+  addCurseForgeDescription: الاستيراد من مجلد بيانات CurseForge. تحتاج إلى تحديد مجلد البيانات الجذر الخاص بـ CurseForge.
+  addDescription: إنشاء مثيل جديد من البداية.
   addMMCDescription: استيراد مثيل MultiMC الموجود. تحتاج إلى تحديد مجلد البيانات من MultiMC.
   addModrinthDescription: استيراد مثيل Modrinth الموجود. تحتاج إلى تحديد مجلد البيانات الجذر Modrinth.
   addPrismDescription: استيراد مثيل PrismLauncher الموجود.
@@ -993,7 +994,7 @@ mod:
   folderIcon: أيقونة المجلد
   pinGroup: تثبيت في الأعلى
   pinToTop: تثبيت في الأعلى
-  pinToTopHint: سيظهر المجلد في أعلى القائمة
+  pinToTopHint: سيظهر المجلد في أعلى القائمة.
   pinned: مثبت
   unpinGroup: إلغاء تثبيت المجلد
   customColor: لون مخصص
@@ -1067,7 +1068,7 @@ modpack:
   emitModrinthStrictDescription: يُسمح فقط بعناوين URL من 4 نطاقات مدرجة في مستند modrinth
   export: تصدير كمودباك
   exportDirectory: دليل التصدير
-  exportDirectoryDescription: سيتم تصدير modpack إلى مجلد التنزيلات بشكل افتراضي
+  exportDirectoryDescription: سيتم تصدير modpack إلى مجلد التنزيلات بشكل افتراضي.
   includeAssets: تضمين الأصول
   includes: الملفات المراد تضمينها
   modpackVersion: نسخة مودباك
@@ -1075,8 +1076,8 @@ modpack:
   overrides: يتجاوز
   url: عنوان URL
   urlHint: عنوان URL للصفحة الرئيسية الخاصة بـ modpack الخاص بك
-  emitCurseforgeDescription: أرشيف zip قياسي لحزمة تعديلات CurseForge
-  emitModrinthDescription: تنسيق رسمي خفيف مع تنزيل فائق السرعة عبر CDN
+  emitCurseforgeDescription: أرشيف zip قياسي لحزمة تعديلات CurseForge.
+  emitModrinthDescription: تنسيق رسمي خفيف مع تنزيل فائق السرعة عبر CDN.
   emitPackwiz: تصدير حزمة تعديلات Packwiz
   emitPackwizDescription: تنسيق خفيف متوافق مع git (ملفات pack.toml و index.toml و .pw.toml)
   exportSuccess: تم تصدير حزمة التعديلات بنجاح!
@@ -1084,7 +1085,7 @@ modpack:
   exportSkippedFiles: تم تخطي {count} ملف للقراءة فقط أو مقفل أثناء التصدير
   exportFailed: فشل تصدير حزمة التعديلات
   skippedFilesDialogTitle: تعذر تصدير بعض الملفات
-  skippedFilesDialogDescription: تم إنشاء حزمة التعديلات، ولكن تم تخطي {count} ملف
+  skippedFilesDialogDescription: تم إنشاء حزمة التعديلات، ولكن تم تخطي {count} ملف.
   skippedReasonEperm: تم رفض الوصول (مقفل بواسطة نظام التشغيل أو عملية أخرى)
   skippedReasonEbusy: الملف قيد الاستخدام بواسطة برنامج آخر
   skippedReasonEnoent: الملف غير موجود أو تالف
@@ -1793,7 +1794,7 @@ server:
   bindUpstream: ربط كمصدر رئيسي
   boundUpstream: تم ربط الخادم الرئيسي
   boundUpstreamHint: يتبع هذا المثيل إصدار Minecraft الخاص بالخادم المرتبط.
-  creationHint: يرجى ملء عنوان الخادم واختبار اتصال الخادم
+  creationHint: يرجى ملء عنوان الخادم واختبار اتصال الخادم.
   editServer: تعديل الخادم
   emptyHint: لا توجد خوادم في servers.dat لهذا المثيل. أضف خادماً للبدء.
   entryCount: '{count} خادم'
@@ -1926,7 +1927,7 @@ server:
   targetRemoteHint: إدارة خادم لينكس بعيد عبر بروتوكول SSH
   unbindUpstream: إلغاء الربط
   unknown: خادم غير معروف
-  unknownDescription: خادم غير معروف. يرجى التحديث
+  unknownDescription: خادم غير معروف. يرجى التحديث.
   unpin: Unpin
   upload: تحميل الخادم
   upstreamUpToDate: المثيل يطابق إصدار الخادم ({version}).
@@ -2072,9 +2073,9 @@ setting:
   aiAgentModelPlaceholder: gpt-5.6 أو claude-sonnet-4-5
   about: عن
   aboutHint: "التحقق من التحديثات، ومعلومات الترخيص، والمساهمون."
-  aboutBmclDescription: يوفر BMCL API تنزيلات مريحة للمستخدمين في البر الرئيسي الصيني
+  aboutBmclDescription: يوفر BMCL API تنزيلات مريحة للمستخدمين في البر الرئيسي الصيني.
   aboutContributors: 🧑‍💻 المساهمون 🧑‍💻
-  aboutDenoDescription: تستفيد XMCL من منصة Deno Deploy الخالية من المتاعب لتطبيقات JavaScript بدون خادم
+  aboutDenoDescription: تستفيد XMCL من منصة Deno Deploy الخالية من المتاعب لتطبيقات JavaScript بدون خادم.
   aboutLicense: رخصة معهد ماساتشوستس للتكنولوجيا
   aboutLicenseInfo: توقيع رمز مجاني على Windows مقدم من SignPath.io، وشهادة من SignPath Foundation
   aboutSponsors: 😇 الرعاة 😇
@@ -2093,14 +2094,15 @@ setting:
   backgroundColorAboveDescription: سيؤدي هذا إلى عرض لون الخلفية فوق صورة الخلفية أو الفيديو.
   backgroundImage: صورة الخلفية
   backgroundImageClear: واضح
-  backgroundImageDescription: حدد صورة كخلفية أو واضحة
+  backgroundImageDescription: حدد صورة كخلفية أو واضحة.
   backgroundImageFit:
     contain: يحتوي
     cover: غطاء
     name: تناسب الصورة
   backgroundImageUrl: عنوان URL للصورة
   backgroundImageUrlPlaceholder: أدخل عنوان URL الخاص بـ HTTP/HTTPS للصورة
-  backgroundMusic: موضوع الموسيقى الخلفية
+  backgroundMusic: موسيقى الخلفية
+  backgroundMusicDescription: يشغّل روابط الموسيقى التي تضيفها كموسيقى خلفية أثناء تفعيل السمة الحالية.
   backgroundMusicUrl: عنوان URL للموسيقى
   backgroundMusicUrlPlaceholder: أدخل عنوان URL HTTP/HTTPS للموسيقى
   backgroundType: نوع الخلفية
@@ -2118,11 +2120,11 @@ setting:
     particle: جسيم
     video: فيديو
   backgroundVideo: فيديو الخلفية
-  backgroundVideoDescription: تحديد أو مسح الفيديو
+  backgroundVideoDescription: تحديد أو مسح الفيديو.
   backgroundVideoUrl: عنوان URL للفيديو
   backgroundVideoUrlPlaceholder: أدخل عنوان URL الخاص بـ HTTP/HTTPS للفيديو
   backgroundVideoVolume: مستوى صوت الفيديو
-  backgroundVideoVolumeDescription: اسحب لضبط مستوى صوت الفيديو
+  backgroundVideoVolumeDescription: اسحب لضبط مستوى صوت الفيديو.
   themeStore:
     name: متجر الموضوع
     description: حفظ وإدارة المواضيع العالمية
@@ -2151,10 +2153,10 @@ setting:
     sideBarColor: لون الشريط الجانبي
     warningColor: لون التحذير
   darkTheme: سمة
-  darkThemeDescription: اختر بين المظهر الداكن أو الفاتح
+  darkThemeDescription: اختر بين المظهر الداكن أو الفاتح.
   devModeLabel: ديف
   developerMode: وضع المطور
-  developerModeDescription: وضع المطور مخصص لاختبار التعديلات الخاصة بك
+  developerModeDescription: وضع المطور مخصص لاختبار التعديلات الخاصة بك.
   apiEnvironment: بيئة واجهة برمجة التطبيقات (API)
   apiEnvironmentDescription: اختر بيئة خوادم XMCL التي سيتصل بها المشغل. تستخدم بيئة Staging خوادم اختبار معزولة وجلسات حساب منفصلة، ويتطلب التطبيق إعادة التشغيل.
   apiEnvironmentOverriddenDescription: يتم التحكم بها عبر متغير البيئة XMCL_API_ENV لهذه الجلسة.
@@ -2165,18 +2167,18 @@ setting:
   apiEnvironmentRestartHint: أعد تشغيل XMCL لتطبيق بيئة الـ API الجديدة.
   apiEnvironmentRestartNow: إعادة التشغيل الآن
   disableTelemetry: تعطيل القياس عن بعد
-  disableTelemetryDescription: سيقوم XMCL بجمع أحداث إطلاق اللعبة وتسجيل دخول المستخدم.
+  disableTelemetryDescription: يوقف XMCL عن إرسال أحداث الاستخدام مثل تشغيل الألعاب وتسجيل الدخول.
   enableDedicatedGPUOptimization: تعيين GPU مخصص
   enableDedicatedGPUOptimizationDescription: سيقوم هذا الخيار بتعيين GPU مخصص لعملية Minecraft.
   enableDiscord: تمكين وجود الخلاف
-  enableDiscordDescription: سيؤدي هذا إلى تحديث حالة Discord إلى المشغل
+  enableDiscordDescription: يوصل Discord Rich Presence لإظهار نشاطك في XMCL على ملفك الشخصي.
   enableSandbox: تفعيل وضع الحماية للعمليات (Sandbox)
   enableSandboxDescription: عزل عمليات Minecraft باستخدام وضع الحماية في نظام التشغيل (AppContainer / Seatbelt / Bubblewrap) لحماية الملفات الحساسة.
   moveToTrash: نقل العناصر المحذوفة إلى سلة المهملات
   moveToTrashDescription: تُنقل النسخ والحفظات وغيرها من الملفات المحذوفة إلى سلة مهملات النظام لاستعادتها بدلاً من حذفها نهائيًا.
   enterUrl: أدخل عنوان URL
   exportSettings: إعدادات التصدير
-  exportSettingsHint: احفظ إعداداتك الحالية في ملف
+  exportSettingsHint: احفظ إعداداتك الحالية في ملف.
   general: عام
   generalHint: "لغة المشغل، وموقع التخزين، وسلوك الحذف، وحاوية العمليات، وخيارات المطور."
   githubRelease: إصدار جيثب
@@ -2185,7 +2187,7 @@ setting:
   globalSetting: إعدادات النسخ الافتراضية
   globalSettingHint: سيستخدم المثيل هذه الإعدادات بشكل افتراضي.
   importSettings: إعدادات الاستيراد
-  importSettingsHint: تحميل الإعدادات من ملف تم تصديره مسبقًا
+  importSettingsHint: تحميل الإعدادات من ملف تم تصديره مسبقًا.
   installJava: تثبيت جافا
   instanceTheme:
     activeDescription: يستخدم هذا المثيل سمة مخصصة. يمكنك حذفه لاستخدام السمة العالمية.
@@ -2204,12 +2206,12 @@ setting:
   javaVmOptionsMergeModeMerge: دمج خيارات JVM العامة وخيارات ملف تعريف جافا
   javaVmOptionsMergeModeOnly: استخدام خيارات JVM الخاصة بملف تعريف جافا فقط
   language: لغة
-  languageDescription: لغة العرض
+  languageDescription: لغة عرض واجهة المشغّل.
   latestVersion: أحدث نسخة
   layout:
     default: التخطيط الافتراضي
     focus: تخطيط التركيز
-  layoutDescription: اختر نمط الواجهة المفضل لديك
+  layoutDescription: اختر نمط الواجهة المفضل لديك.
   layoutTitle: تخطيط الواجهة
   expandNewInstances: 'فتح المثيلات الجديدة بالعرض الموسّع'
   expandNewInstancesDescription: 'تُفتح المثيلات الجديدة بلوحة المعلومات الموسّعة. لا تتغير تخطيطات المثيلات الموجودة.'
@@ -2219,11 +2221,11 @@ setting:
   linuxEnableDedicatedGPUOptimization: تخصيص معالج رسومي خاص
   linuxEnableDedicatedGPUOptimizationDescription: يقوم هذا الخيار بتعيين وحدة معالجة رسومات مخصصة لعملية Minecraft.
   linuxTitlebar: شريط العنوان الأصلي
-  linuxTitlebarDescription: استخدم شريط عنوان Linux الأصلي للمشغل
+  linuxTitlebarDescription: استخدم شريط عنوان Linux الأصلي للمشغل.
   livePreview: المعاينة المباشرة
   location: موقع التخزين
   linkedDirectoriesPrimary: أساسي
-  linkedDirectoriesDescription: قم بإدارة مجلد اللعبة الأساسي وربط مجلدات ماين كرافت إضافية لتحميل مثيلاتها وموداتها وملفات الحفظ الخاصة بها مباشرة دون نسخ
+  linkedDirectoriesDescription: قم بإدارة مجلد اللعبة الأساسي وربط مجلدات ماين كرافت إضافية لتحميل مثيلاتها وموداتها وملفات الحفظ الخاصة بها مباشرة دون نسخ.
   linkedDirectoriesAdd: إضافة مجلد
   linkedDirectoriesScanAll: إعادة فحص الكل
   linkedDirectoriesScan: إعادة فحص المجلد
@@ -2258,12 +2260,12 @@ setting:
     push: يدفع
     remove: يزيل
     repulse: صد
-  particleModeDescription: حدد سلوك نقر الجسيمات
+  particleModeDescription: حدد سلوك نقر الجسيمات.
   privacyPresence: "الخصوصية والحضور"
   privacyPresenceDescription: "تحكم في المعلومات التي تغادر جهازك: القياس عن بُعد، وخصوصية البث، و Discord Rich Presence."
   quickLaunchSettings: التشغيل السريع
   replaceNative: استبدال المكتبات الأصلية
-  replaceNativeDescription: استبدل المكتبات الأصلية وفقًا لقوس جهاز الكمبيوتر الخاص بك.
+  replaceNativeDescription: استبدل المكتبات الأصلية بأخرى تتوافق مع بنية جهازك. يلزم ذلك على أجهزة ARM لنسخ Minecraft الأقدم من 1.19، حيث تفتقد المكتبات المرفقة دعم ARM.
   replaceNatives:
     all: الجميع
     legacy: الإصدار القديم فقط
@@ -2285,15 +2287,15 @@ setting:
   showRootLocation: إظهار
   sidebarAlign: محاذاة الشريط الجانبي
   sidebarAutoHide: إخفاء الشريط الجانبي تلقائيًا
-  sidebarAutoHideHint: إخفاء الشريط الجانبي تلقائيًا وإظهاره عند التمرير
+  sidebarAutoHideHint: إخفاء الشريط الجانبي تلقائيًا وإظهاره عند التمرير.
   sidebarClassic: كلاسيكي
   sidebarNotch: الشق
   sidebarPosition: موقف الشريط الجانبي
   sidebarScale: مقياس الشريط الجانبي
   sidebarShowOnlyPinned: إظهار المثيلات المثبتة فقط
-  sidebarShowOnlyPinnedHint: عرض المثيلات المثبتة فقط في الشريط الجانبي
+  sidebarShowOnlyPinnedHint: عرض المثيلات المثبتة فقط في الشريط الجانبي.
   sidebarStyle: نمط الشريط الجانبي
-  sidebarStyleHint: اختر بين التصميم الكلاسيكي والحديث
+  sidebarStyleHint: اختر بين التصميم الكلاسيكي والحديث.
   sidebarTabLayout: التخطيط
   sidebarTabItems: العناصر والترتيب
   sidebarTabTools: أدوات إضافية
@@ -2306,23 +2308,23 @@ setting:
   sidebarShapeCircle: دائري
   sidebarShapeSquare: مربع
   sidebarCompact: الوضع المضغوط
-  sidebarCompactHint: استخدام شريط جانبي أنحف مع تباعد أضيق بين الأيقونات
+  sidebarCompactHint: استخدام شريط جانبي أنحف مع تباعد أضيق بين الأيقونات.
   sidebarShowDividers: إظهار الفواصل
-  sidebarShowDividersHint: عرض خطوط فاصلة بين أقسام الشريط الجانبي
+  sidebarShowDividersHint: عرض خطوط فاصلة بين أقسام الشريط الجانبي.
   sidebarShowInstances: إظهار قائمة المثيلات
-  sidebarShowInstancesHint: عرض المثيلات والمجلدات الخاصة بك مباشرة داخل الشريط الجانبي
+  sidebarShowInstancesHint: عرض المثيلات والمجلدات الخاصة بك مباشرة داخل الشريط الجانبي.
   sidebarShowAddInstance: إظهار زر إضافة مثيل
-  sidebarShowAddInstanceHint: عرض زر الإنشاء السريع لمثيل (+) في الشريط الجانبي
+  sidebarShowAddInstanceHint: عرض زر الإنشاء السريع لمثيل (+) في الشريط الجانبي.
   sidebarNotchStyle: نمط إرساء الشق
   sidebarNotchFloating: عائم
   sidebarNotchAttached: إرساء على الحافة
   sidebarNotchShowTrigger: إظهار مؤشر الحافة
-  sidebarNotchShowTriggerHint: إظهار شريط حافة خفيف عند إخفاء الشريط الجانبي ذي الشق
+  sidebarNotchShowTriggerHint: إظهار شريط حافة خفيف عند إخفاء الشريط الجانبي ذي الشق.
   sidebarNotchHideDelay: تأخير الإخفاء التلقائي
   sidebarNotchMaxInstances: المثيلات المرئية
   sidebarAlwaysVisible: مرئي دائمًا
   sidebarDragHint: اسحب العناصر هنا أو مباشرة على الشريط الجانبي لإعادة ترتيبها أو نقلها بين الأقسام. تبقى الإعدادات مرئية دائمًا.
-  sidebarDragNotchHint: اسحب للتحريك بحرية أو أفلت بالقرب من الحافة للإرساء
+  sidebarDragNotchHint: اسحب للتحريك بحرية أو أفلت بالقرب من الحافة للإرساء.
   sidebarSectionTop: القسم العلوي
   sidebarSectionBottom: القسم السفلي
   sidebarSectionEmpty: "لا توجد عناصر في هذا القسم."
@@ -2351,20 +2353,20 @@ setting:
   sidebarHoverScale: تكبير
   sidebarHoverLift: رفع
   sidebarShowBorder: إطار زجاجي
-  sidebarShowBorderHint: إضافة إطار حافة شفاف خفيف حول الشريط الجانبي
+  sidebarShowBorderHint: إضافة إطار حافة شفاف خفيف حول الشريط الجانبي.
   sidebarAutoHideShortcutHint: إخفاء تلقائي عند عدم التمرير (Alt+S للمعاينة)
   sidebarExport: تصدير
   sidebarExportCopied: تم النسخ
   sidebarImport: استيراد
   sidebarImportPlaceholder: الصق تكوين JSON المصدّر للشريط الجانبي...
-  sidebarImportHint: الصق تكوين JSON تم تصديره مسبقًا لتطبيقه
+  sidebarImportHint: الصق تكوين JSON تم تصديره مسبقًا لتطبيقه.
   sidebarImportInvalid: تكوين JSON للشريط الجانبي غير صالح
   sidebarImportApply: تطبيق
   sidebarCategoryAll: الكل
   sidebarCategoryInstance: المثيل
   sidebarCategoryUtility: الأدوات المساعدة
   streamerMode: وضع الدفق
-  streamerModeDescription: سيؤدي هذا إلى إخفاء معلوماتك الخاصة مثل البريد الإلكتروني في المشغل.
+  streamerModeDescription: يخفي تفاصيل الحساب مثل بريدك الإلكتروني في المشغّل أثناء البث أو التسجيل.
   theme:
     dark: موضوع الظلام
     light: موضوع الضوء
@@ -2386,14 +2388,14 @@ setting:
   useBmclAPI: استخدم واجهة برمجة تطبيقات BMCL
   useBmclAPIDescription: استخدم BMCLAPI لتنزيل لعبة Minecraft عندما تكون في البر الرئيسي للصين. (لن يؤثر هذا عليك إذا لم تكن في البر الرئيسي الصيني)
   useProxy: وكيل HTTP
-  useProxyDescription: عنوان الخادم الوكيل لطلب http
+  useProxyDescription: عنوان الخادم الوكيل لطلب http.
   viewBackgroundMusic: عرض الموسيقى
   multiplayerTransport: بروتوكول نقل Together
   multiplayerTransportDescription: اختر تطبيق WebRTC المستخدم بواسطة Together. سيؤدي تغيير بروتوكول النقل إلى قطع اتصال الأجهزة المتصلة.
   aiAgentApiKeyClear: مسح المفتاح
   aiAgentApiKeyEmpty: الصق مفتاح API الخاص بك
   aiAgentApiKeyNotNeeded: غير مطلوب
-  aiAgentApiKeyNotNeededHint: يعمل هذا المزوّد محليًا ولا يتطلب مفتاح API
+  aiAgentApiKeyNotNeededHint: يعمل هذا المزوّد محليًا ولا يتطلب مفتاح API.
   aiAgentApiKeySaved: تم الحفظ
   aiAgentApiKeyStored: تم حفظ المفتاح - اكتب للاستبدال
   aiAgentBuiltin: مدمج (Built-in)
@@ -2458,9 +2460,9 @@ setting:
     sortDescending: "Z–A"
 settingLabel:
   global: عالمي
-  globalHint: سيتبع هذا الإعداد الإعداد العام
+  globalHint: سيتبع هذا الإعداد الإعداد العام.
   local: محلي
-  localHint: تم تعديل هذا الإعداد بواسطة المثيل الحالي
+  localHint: تم تعديل هذا الإعداد بواسطة المثيل الحالي.
 setup:
   layout:
     description: Based on your previous launcher and playstyles, here is the layout we recommend. You can pick any option below.
@@ -2600,7 +2602,7 @@ shaderPack:
   noPacksInstalled: ليس لديك أية حزم تظليل مثبتة.
   noLocalPacksFound: لم يتم العثور على حزم تظليل محلية مطابقة لبحثك.
   noShaderMod: لم يتم تثبيت تعديل تظليل
-  noShaderModHint: لا يمكنك استخدام التظليل بدون تعديل التظليل
+  noShaderModHint: لا يمكنك استخدام التظليل بدون تعديل التظليل.
   noShaderModInstallHint: تحتاج إلى تثبيت أحد التعديلات التالية لتحميل حزمة التظليل.
   search: البحث في حزم التظليل...
   searchHint: ابحث عن حزم التظليل على Modrinth وCurseForge
@@ -3162,7 +3164,7 @@ bigPicture:
   newsSubtitle: أحدث تحديثات Minecraft ومقالات مدونة XMCL
   newsEmpty: لا توجد أخبار متاحة حاليًا
   randomInstance: فاجئني
-  randomInstanceHint: الانتقال إلى مثيل عشوائي من مكتبتك
+  randomInstanceHint: الانتقال إلى مثيل عشوائي من مكتبتك.
   totalPlaytime: إجمالي وقت اللعب
   aiAssistant: مساعد الذكاء الاصطناعي
   aiAssistantDesc: اطلب من الذكاء الاصطناعي تثبيت المودات أو إصلاح الأعطال أو إدارة المثيلات
@@ -3170,7 +3172,7 @@ bigPicture:
   selectControllerTitle: اختيار يد التحكم
   selectControllerHint: 'تم توصيل {count} أيدي تحكم — اختر اليد التي تتحكم في وضع Big Picture.'
   switchController: تبديل يد التحكم
-  switchControllerHint: تبديل يد التحكم النشطة
+  switchControllerHint: تبديل يد التحكم النشطة.
   controllerSlot: 'يد التحكم #{index}'
   pcNoticeTitle: مصمم لأيدي التحكم وأجهزة التلفاز
   pcNoticeBody: لم يتم اكتشاف يد تحكم. يعمل وضع Big Picture بشكل أفضل مع يد تحكم، لكن لا يزال بإمكانك التنقل باستخدام لوحة المفاتيح والفأرة أو العودة إلى وضع سطح المكتب في أي وقت.
@@ -3242,7 +3244,7 @@ bigPicture:
   createGame: إنشاء
   creatingGame: جارٍ الإنشاء…
   accountSwitcherTitle: الحسابات
-  accountSwitcherHint: اختر حسابًا نشطًا أو أضف حسابًا جديدًا
+  accountSwitcherHint: اختر حسابًا نشطًا أو أضف حسابًا جديدًا.
   currentAccount: الحالي
   tokenExpired: انتهت الجلسة
   addAccount: إضافة حساب جديد
@@ -3544,7 +3546,7 @@ dedicatedServer:
   lodgeBrandTitle: "Together Lodge"
   lodgeBrandSubtitle: "Pay-as-you-play dedicated cloud server with saved worlds & one-click modpack deployment."
   expectedPlayersLabel: "Expected players"
-  expectedPlayersHint: "Pick your group size — specs scale automatically"
+  expectedPlayersHint: "Pick your group size — specs scale automatically."
   expectedPlayersRange: "{range} players"
   playerTierCampShort: "Vanilla & light mods"
   playerTierLodgeShort: "Modded & standard"

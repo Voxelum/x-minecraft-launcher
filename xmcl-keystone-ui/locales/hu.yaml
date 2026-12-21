@@ -84,11 +84,11 @@ backup:
   description: Beállítások, gyűjtemények, témák és játékpéldányok biztonsági mentése és visszaállítása.
   launcherData: Indító adatai
   includeSettingsTitle: Indító beállításai
-  includeSettingsHint: Általános beállítások, nyelv, fejlesztői mód és megjelenés
+  includeSettingsHint: Általános beállítások, nyelv, fejlesztői mód és megjelenés.
   includeCollectionsTitle: Mentett gyűjtemények
-  includeCollectionsHint: Az indító által kezelt mod- és erőforrás-gyűjtemények
+  includeCollectionsHint: Az indító által kezelt mod- és erőforrás-gyűjtemények.
   includeThemesTitle: Egyéni témák és média
-  includeThemesHint: Témaszínek, egyéni CSS-stílusok és háttérmédia
+  includeThemesHint: Témaszínek, egyéni CSS-stílusok és háttérmédia.
   instances: Példányok
   selectAll: Összes kijelölése
   deselectAll: Kijelölés megszüntetése
@@ -152,11 +152,11 @@ backup:
   changeFile: Fájl módosítása
   dataToRestore: Visszaállítandó adatok
   restoreSettings: Beállítások visszaállítása
-  restoreSettingsHint: Jelenlegi beállítások felülírása a biztonsági mentéssel
+  restoreSettingsHint: Jelenlegi beállítások felülírása a biztonsági mentéssel.
   restoreCollections: Gyűjtemények visszaállítása
-  restoreCollectionsHint: Mentett gyűjtemények importálása és összefésülése
+  restoreCollectionsHint: Mentett gyűjtemények importálása és összefésülése.
   restoreThemes: Témák és média visszaállítása
-  restoreThemesHint: Témák, egyéni CSS és háttérmédia újratelepítése
+  restoreThemesHint: Témák, egyéni CSS és háttérmédia újratelepítése.
   noLauncherDataInBackup: Nem találhatók beállítások vagy témák ebben a mentésben.
   conflictStrategyTitle: Példánynév-ütközések kezelése
   conflictRename: Meglévő megtartása és a visszaállított átnevezése (pl. name-restored)
@@ -175,7 +175,7 @@ backup:
   portableArchiveNoticeTitle: Hordozható egyfájlos mentések
   portableArchiveNoticeDescription: A mentések egyetlen .xmclbackup fájlként kerülnek mentésre, így könnyen másolhatók USB-re vagy felhőbe.
   autoBackupTitle: Háttérbeli automatikus mentés
-  autoBackupDescription: Egy vagy több kiválasztott példány automatikus biztonsági mentése a háttérben ütemezés szerint
+  autoBackupDescription: Egy vagy több kiválasztott példány automatikus biztonsági mentése a háttérben ütemezés szerint.
   autoBackupStatusRunning: Mentés folyamatban...
   autoBackupStatusEnabled: Aktív
   autoBackupStatusDisabled: Kikapcsolva
@@ -553,11 +553,11 @@ instance:
   authorHint: A jelenlegi instance készítőjének vagy csapatának neve
   deleteSavesTitle: Ez a példány {count} mentésfájlt tartalmaz. Mi történjen velük?
   deleteSavesShared: Áthelyezés a megosztott mentésekbe
-  deleteSavesSharedHint: A világok a megosztott mentések mappájába kerülnek és minden példányban elérhetők maradnak
+  deleteSavesSharedHint: A világok a megosztott mentések mappájába kerülnek és minden példányban elérhetők maradnak.
   deleteSavesDelete: Törlés a példánnyal együtt
-  deleteSavesDeleteHint: A világok véglegesen törlődnek a példánnyal együtt és nem állíthatók vissza
+  deleteSavesDeleteHint: A világok véglegesen törlődnek a példánnyal együtt és nem állíthatók vissza.
   deleteSavesMoveToTrash: A kukába az instance-szel
-  deleteSavesMoveToTrashHint: A világok az instance-szel együtt kerülnek a kukába, és onnan visszaállíthatók
+  deleteSavesMoveToTrashHint: A világok az instance-szel együtt kerülnek a kukába, és onnan visszaállíthatók.
   changeIcon: Ikon módosítása
   contents: Tartalom
   current: Jelenlegi példány
@@ -598,7 +598,7 @@ instance:
   preExecCommand: Indítás előtti parancs
   preExecCommandHint: A Minecraft elindítása előtt végrehajtandó parancs
   prependCommand: Parancs elé fűzni
-  prependCommandHint: Ez a parancs az összes indítási parancs elé kerül
+  prependCommandHint: Ezt a parancsot mind a többi indítási parancs elé helyezi
   requireName: A név megadása kötelező
   resolution: Ablakfelbontás
   resolutionPreset: Felbontás
@@ -675,17 +675,18 @@ instanceInstallSkip:
     Ha megerősíti, hogy az aktuális fájlok érvényesek, kihagyhatja az érvényesítési ellenőrzést.
 instanceSetting:
   disableAuthlibInjector: Az authlib injektor kikapcsolása
-  disableAuthlibInjectorDescription: Ha harmadik féltől származó kinézet rendszert használsz. Az authlib injector segíthet a skin megjelenítésében a játékban.
+  disableAuthlibInjectorDescription: Megakadályozza, hogy az XMCL telepítse az authlib-injector plugint, amelyre a harmadik féltől származó skin szerverek a játékon belüli megjelenítéshez támaszkodnak.
   disableElyByAuthlib: Az ely.by authlib cseréjének kikapcsolása
-  disableElyByAuthlibDescription: Az Ely.by rendelkezik egy egyedi authlib cserével a kinézet univerzális megjelenítéséhez bármilyen szerveren.
+  disableElyByAuthlibDescription: Kikapcsolja az ely.by authlib-pótlót, amely minden szerveren megjeleníti a skineket.
   fastLaunch: Gyors indítás
-  fastLaunchHint: Figyelmen kívül hagyja a felhasználói státuszt és a létező, nem javított problémákat
+  fastLaunchHint: Figyelmen kívül hagyja a felhasználói státuszt és a létező, nem javított problémákat.
   hideLauncher: A Launcher elrejtése indítás után
+  hideLauncherDescription: Elrejti a launcher ablakot, amint az játék ablaka kész. A rendszer tálcájából hozza vissza.
   icon: Kép kiválasztása
   showLog: Minecraft napló megnézése
-  showLogHint: Felugrik egy ablak a Minecraft naplójának streamelésére a játék elindulása után.
+  showLogHint: Ablakot nyit, amely a játék elindítása után közvetíti a Minecraft-naplót.
   syncGameLanguage: Játék nyelvének szinkronizálása
-  syncGameLanguageDescription: Indításkor automatikusan szinkronizálja a Minecraft nyelvét az indító nyelvével
+  syncGameLanguageDescription: Indításkor automatikusan szinkronizálja a Minecraft nyelvét az indító nyelvével.
 instanceTemplate:
   ftb: Ez egy FTB modcsomag
   preview: Modcsomag előznézet
@@ -707,8 +708,8 @@ instances:
   add: Példány létrehozása
   addCurseForgeDescription: |-
     Importálás a cursefor adatmappából.
-    Ki kell választania a curseforge gyökéradat-mappáját
-  addDescription: Új példány létrehozása az alapoktól
+    Ki kell választania a curseforge gyökéradat-mappáját.
+  addDescription: Új példány létrehozása az alapoktól.
   addMMCDescription: |-
     Importálja a meglévő MultiMC példányt.
     Ki kell választania az adatmappát a MultiMC-ből.
@@ -1016,7 +1017,7 @@ mod:
   folderIcon: Mappa ikonja
   pinGroup: Rögzítés felülre
   pinToTop: Rögzítés felülre
-  pinToTopHint: A mappa a lista tetején fog megjelenni
+  pinToTopHint: A mappa a lista tetején fog megjelenni.
   pinned: Rögzítve
   unpinGroup: Rögzítés feloldása
   customColor: Egyéni szín
@@ -1092,7 +1093,7 @@ modpack:
   emitModrinthStrictDescription: Csak a modrinth dokumentumban felsorolt 4 domain URL-je engedélyezett.
   export: Exportálás modcsomagként
   exportDirectory: Exportkönyvtár
-  exportDirectoryDescription: A modpack alapértelmezés szerint a Modpack -t a letöltési mappába exportálják
+  exportDirectoryDescription: A modpack alapértelmezés szerint a Modpack -t a letöltési mappába exportálják.
   includeAssets: Erőforrások belefoglalása
   includes: Fájlok, amelyek tartalmazzák
   modpackVersion: Modpcsomag verzió
@@ -1100,13 +1101,13 @@ modpack:
   overrides: Felülírások
   url: URL
   urlHint: A modcsomag kezdőlapjának url-je
-  emitCurseforgeDescription: Standard zip formátumú modcsomag archívum CurseForge-hoz
-  emitModrinthDescription: Könnyű hivatalos formátum gyors CDN letöltésekkel
+  emitCurseforgeDescription: Standard zip formátumú modcsomag archívum CurseForge-hoz.
+  emitModrinthDescription: Könnyű hivatalos formátum gyors CDN letöltésekkel.
   emitPackwiz: Packwiz modcsomag exportálása
   emitPackwizDescription: Git-barát metaadatalapú formátum, ideális verziókövetéshez
   exportSkippedFiles: '{count} nem olvasható vagy zárolt fájl kihagyva az exportálás során'
   exportSuccessWithWarnings: Modcsomag figyelmeztetésekkel exportálva
-  skippedFilesDialogDescription: A modcsomag létrejött, de {count} fájl kihagyásra került
+  skippedFilesDialogDescription: A modcsomag létrejött, de {count} fájl kihagyásra került.
   skippedFilesDialogTitle: Kihagyott fájlok az exportálás során
   modrinthProject: Modrinth projekt
   bindProject: Projekt összekapcsolása
@@ -1819,7 +1820,7 @@ server:
   bindUpstream: Összekapcsolás forrásként (upstream)
   boundUpstream: Forrásszerver összekapcsolva
   boundUpstreamHint: Ez a példány a csatlakoztatott szerver Minecraft verzióját követi.
-  creationHint: Kérlek, töltsd ki a szerver címét és pingeld a szervert
+  creationHint: Kérlek, töltsd ki a szerver címét és pingeld a szervert.
   editServer: Szerver szerkesztése
   emptyHint: Még nincsenek szerverek a példány servers.dat fájljában. Adj hozzá egyet a kezdéshez.
   entryCount: '{count} szerver'
@@ -1952,7 +1953,7 @@ server:
   targetRemoteHint: Csatlakozás, telepítés, indítás és figyelés SSH-n keresztül.
   unbindUpstream: Szétkapcsolás
   unknown: Ismeretlen szerver
-  unknownDescription: Ismeretlen szerver. Frissítsd újra
+  unknownDescription: Ismeretlen szerver. Frissítsd újra.
   unpin: Unpin
   upload: Feltöltő szerver
   upstreamUpToDate: A példányod verziója megegyezik a szerverével ({version}).
@@ -2110,9 +2111,9 @@ setting:
     loadTheme: Téma betöltése
   about: Körülbelül
   aboutHint: "Frissítések keresése, licencinformáció és közreműködők."
-  aboutBmclDescription: A BMCL API kényelmes letöltéseket biztosít a Kínai Kontinensen lévő felhasználók számára
+  aboutBmclDescription: A BMCL API kényelmes letöltéseket biztosít a Kínai Kontinensen lévő felhasználók számára.
   aboutContributors: 🧑‍💻 Közreműködők 🧑‍💻
-  aboutDenoDescription: Az XMCL a Deno Deploy egyszerű platformját használja kiszolgáló nélküli JavaScript alkalmazásokhoz
+  aboutDenoDescription: Az XMCL a Deno Deploy egyszerű platformját használja kiszolgáló nélküli JavaScript alkalmazásokhoz.
   aboutLicense: MIT LICENSE
   aboutLicenseInfo: Ingyenes kódaláírás Windows alatt a SignPath.io által biztosított, SignPath Foundation által tanúsított
   aboutSponsors: 😇 Szponzorok 😇
@@ -2131,14 +2132,15 @@ setting:
   backgroundColorAboveDescription: Ezzel a háttérszín jelenik meg a háttérkép vagy a videó felett.
   backgroundImage: Háttérkép
   backgroundImageClear: törlés
-  backgroundImageDescription: Válassz ki egy képet háttérként vagy töröld
+  backgroundImageDescription: Válassz ki egy képet háttérként vagy töröld.
   backgroundImageFit:
     contain: Tartalmazza
     cover: Elfedje
     name: Illeszkedjen
   backgroundImageUrl: Kép URL-je
   backgroundImageUrlPlaceholder: Adja meg a kép HTTP/HTTPS URL-jét
-  backgroundMusic: Téma Háttérzene
+  backgroundMusic: Háttérzene
+  backgroundMusicDescription: Lejátsza a hozzáadott zenéket háttéraudióként, amíg az aktuális téma aktív.
   backgroundMusicUrl: Zenei URL
   backgroundMusicUrlPlaceholder: Írja be a zenéhez tartozó HTTP/HTTPS URL-t
   backgroundType: Háttérkép típusa
@@ -2150,11 +2152,11 @@ setting:
     particle: Részecskék
     video: Videó
   backgroundVideo: Háttér videó
-  backgroundVideoDescription: válassz vagy törölj videót
+  backgroundVideoDescription: válassz vagy törölj videót.
   backgroundVideoUrl: Videó URL-je
   backgroundVideoUrlPlaceholder: Adja meg a videó HTTP/HTTPS URL-címét
   backgroundVideoVolume: Videó hangereje
-  backgroundVideoVolumeDescription: Húzd el a csúszkát a videó hangerejének beállításához
+  backgroundVideoVolumeDescription: Húzd el a csúszkát a videó hangerejének beállításához.
   changeRootLocation: Módosítás
   checkUpdate: Frissítés keresése
   colorTheme:
@@ -2171,9 +2173,9 @@ setting:
     sideBarColor: Oldalsáv színe
     warningColor: Figyelmeztetés színe
   darkTheme: Téma
-  darkThemeDescription: Válaszd a sötét vagy világos témát
+  darkThemeDescription: Válaszd a sötét vagy világos témát.
   developerMode: Fejlesztői mód
-  developerModeDescription: Fejlesztői mód a saját írt mod tesztelésére irányul
+  developerModeDescription: Fejlesztői mód a saját írt mod tesztelésére irányul.
   apiEnvironment: API-környezet
   apiEnvironmentDescription: 'Válaszd ki, melyik XMCL háttérkörnyezethez csatlakozzon az indító. A Staging elkülönített tesztszervereket és külön fiók-munkameneteket használ; az alkalmazáshoz újraindítás szükséges.'
   apiEnvironmentOverriddenDescription: Ebben a munkamenetben az XMCL_API_ENV környezeti változó vezérli.
@@ -2184,18 +2186,18 @@ setting:
   apiEnvironmentRestartHint: Indítsd újra az XMCL-t az új API-környezet alkalmazásához.
   apiEnvironmentRestartNow: Újraindítás most
   disableTelemetry: Telemetria kikapcsolása
-  disableTelemetryDescription: Az XMCL összegyűjti a játékindítási és a felhasználói bejelentkezési eseményeket.
+  disableTelemetryDescription: Megakadályozza, hogy az XMCL használati eseményeket, például játékindításokat és bejelentkezéseket küldjön.
   enableDedicatedGPUOptimization: Dedikált GPU hozzárendelése
   enableDedicatedGPUOptimizationDescription: Ez az opció dedikált GPU-t rendel a Minecraft folyamathoz.
   enableDiscord: Discord státusz engedélyezése
-  enableDiscordDescription: Ez folyamatosan frissíti az launcher állapotát a discordra.
+  enableDiscordDescription: Kapcsolja a Discord Rich Presence-t, hogy az XMCL-tevékenysége megjelenjen a profilján.
   enableSandbox: Folyamat-homokozó engedélyezése
   enableSandboxDescription: A Minecraft folyamatainak elkülönítése operációs rendszer szintű homokozóval (AppContainer / Seatbelt / Bubblewrap) az érzékeny fájlok védelme érdekében.
   moveToTrash: A törölt elemek a kukába kerüljenek
   moveToTrashDescription: A törölt példányok, mentések és egyéb fájlok a rendszer kukájába kerülnek, hogy szükség esetén helyreállíthatók legyenek, végleges törlés helyett.
   enterUrl: Írja be az URL-t
   exportSettings: Beállítások exportálása
-  exportSettingsHint: Jelenlegi beállítások mentése fájlba
+  exportSettingsHint: Jelenlegi beállítások mentése fájlba.
   general: Általános
   generalHint: "Nyelv, tárolási hely, törlési viselkedés, sandbox és fejlesztői beállítások."
   githubRelease: Github kiadás
@@ -2204,7 +2206,7 @@ setting:
   globalSetting: Példány alapértelmezései
   globalSettingHint: Az példány alapértelmezés szerint ezeket a beállításokat fogja használni.
   importSettings: Beállítások importálása
-  importSettingsHint: Beállítások betöltése korábban exportált fájlból
+  importSettingsHint: Beállítások betöltése korábban exportált fájlból.
   installJava: Java telepítése
   instanceTheme:
     activeDescription: |-
@@ -2227,7 +2229,7 @@ setting:
   javaVmOptionsMergeModeMerge: A globális és Java-profil JVM opciók összevonása
   javaVmOptionsMergeModeOnly: Csak a Java-profil JVM opciók használata
   language: Nyelv
-  languageDescription: A megjelenített nyelv
+  languageDescription: A launcher felület megjelenítési nyelve.
   latestVersion: Legújabb verzió
   layout:
     default: Alap elrendezés
@@ -2242,10 +2244,10 @@ setting:
   linuxEnableDedicatedGPUOptimization: Dedikált GPU engedélyezése Linuxon
   linuxEnableDedicatedGPUOptimizationDescription: A játékot dedikált videokártyás környezeti változókkal indítja (DRI_PRIME=1, __NV_PRIME_RENDER_OFFLOAD=1).
   linuxTitlebar: Saját címsáv
-  linuxTitlebarDescription: A natív linuxos címsor használata az launcherhez
+  linuxTitlebarDescription: A natív linuxos címsor használata az launcherhez.
   location: Tárolási hely
   linkedDirectoriesPrimary: Elsődleges
-  linkedDirectoriesDescription: Kezeld az elsődleges játékmappádat, és csatolj további Minecraft mappákat, hogy azok példányait, modjait és mentéseit másolás nélkül, közvetlenül tölthesd be
+  linkedDirectoriesDescription: Kezeld az elsődleges játékmappádat, és csatolj további Minecraft mappákat, hogy azok példányait, modjait és mentéseit másolás nélkül, közvetlenül tölthesd be.
   linkedDirectoriesAdd: Mappa hozzáadása
   linkedDirectoriesScanAll: Összes újravizsgálata
   linkedDirectoriesScan: Mappa újravizsgálata
@@ -2280,12 +2282,12 @@ setting:
     push: Tolás
     remove: Eltávolítás
     repulse: Visszaverődés
-  particleModeDescription: Jelöld ki a részecske kattintási viselkedését
+  particleModeDescription: Jelöld ki a részecske kattintási viselkedését.
   privacyPresence: "Privát és jelenlét"
   privacyPresenceDescription: "Szabályozza, milyen információ hagyja el a gépét: telemetria, streamelési privátosság és Discord Rich Presence."
   quickLaunchSettings: Gyors indítás
   replaceNative: Natív könyvtárak helyettesítése
-  replaceNativeDescription: Cserélje ki a natív könyvtárakat a számítógép archívumának megfelelően.
+  replaceNativeDescription: Cserélje ki a natív könyvtárakat olyanokra, amelyek illeszkednek eszközének architektúrájához. ARM eszközökre szükséges, és ott is csak a 1.19-nél régebbi Minecraft-verziókra, amelyek csatolt natív könyvtára nem támogatja az ARM-et.
   replaceNatives:
     all: Összes
     legacy: Csak a Legacy verzió
@@ -2307,15 +2309,15 @@ setting:
   showRootLocation: Megjelenítés
   sidebarAlign: Oldalsáv igazítása
   sidebarAutoHide: Oldalsáv automatikus elrejtése
-  sidebarAutoHideHint: Az oldalsáv automatikus elrejtése, amikor az egér eltávozik
+  sidebarAutoHideHint: Az oldalsáv automatikus elrejtése, amikor az egér eltávozik.
   sidebarClassic: Klasszikus
   sidebarNotch: Bevágás
   sidebarPosition: Oldalsáv pozíciója
   sidebarScale: Oldalsáv méretezése
   sidebarShowOnlyPinned: Csak rögzítettek megjelenítése
-  sidebarShowOnlyPinnedHint: Csak a rögzített példányok megjelenítése az oldalsávon
+  sidebarShowOnlyPinnedHint: Csak a rögzített példányok megjelenítése az oldalsávon.
   sidebarStyle: Oldalsáv stílusa
-  sidebarStyleHint: Válassza ki az oldalsáv megjelenési stílusát
+  sidebarStyleHint: Válassza ki az oldalsáv megjelenési stílusát.
   sidebarTabLayout: Elrendezés
   sidebarTabItems: Elemek és sorrend
   sidebarTabTools: Extra eszközök
@@ -2328,23 +2330,23 @@ setting:
   sidebarShapeCircle: Kör
   sidebarShapeSquare: Négyzet
   sidebarCompact: Kompakt mód
-  sidebarCompactHint: Keskenyebb oldalsáv használata szorosabb ikontávolsággal
+  sidebarCompactHint: Keskenyebb oldalsáv használata szorosabb ikontávolsággal.
   sidebarShowDividers: Elválasztók megjelenítése
-  sidebarShowDividersHint: Elválasztóvonalak megjelenítése az oldalsáv szakaszai között
+  sidebarShowDividersHint: Elválasztóvonalak megjelenítése az oldalsáv szakaszai között.
   sidebarShowInstances: Példánylista megjelenítése
-  sidebarShowInstancesHint: A példányok és mappák megjelenítése közvetlenül az oldalsávon
+  sidebarShowInstancesHint: A példányok és mappák megjelenítése közvetlenül az oldalsávon.
   sidebarShowAddInstance: Példány hozzáadása gomb megjelenítése
-  sidebarShowAddInstanceHint: A gyors példánylétrehozó (+) gomb megjelenítése az oldalsávon
+  sidebarShowAddInstanceHint: A gyors példánylétrehozó (+) gomb megjelenítése az oldalsávon.
   sidebarNotchStyle: Bevágás dokkolási stílusa
   sidebarNotchFloating: Lebegő
   sidebarNotchAttached: Szélhez dokkolt
   sidebarNotchShowTrigger: Széljelző megjelenítése
-  sidebarNotchShowTriggerHint: Finom széljelző megjelenítése, amikor a bevágás stílusú oldalsáv rejtve van
+  sidebarNotchShowTriggerHint: Finom széljelző megjelenítése, amikor a bevágás stílusú oldalsáv rejtve van.
   sidebarNotchHideDelay: Automatikus elrejtés késleltetése
   sidebarNotchMaxInstances: Látható példányok
   sidebarAlwaysVisible: Mindig látható
   sidebarDragHint: Húzza ide vagy közvetlenül az oldalsávra az elemeket az átrendezéshez vagy szakaszok közötti áthelyezéshez. A Beállítások mindig látható marad.
-  sidebarDragNotchHint: Húzza a szabad mozgatáshoz, vagy engedje el egy szél közelében a dokkoláshoz
+  sidebarDragNotchHint: Húzza a szabad mozgatáshoz, vagy engedje el egy szél közelében a dokkoláshoz.
   sidebarSectionTop: Felső szakasz
   sidebarSectionBottom: Alsó szakasz
   sidebarSectionEmpty: "Nincs elem ebben a szekcióban."
@@ -2373,20 +2375,20 @@ setting:
   sidebarHoverScale: Nagyítás
   sidebarHoverLift: Megemelés
   sidebarShowBorder: Üvegkeret
-  sidebarShowBorderHint: Finom, félig áttetsző keret hozzáadása az oldalsáv köré
+  sidebarShowBorderHint: Finom, félig áttetsző keret hozzáadása az oldalsáv köré.
   sidebarAutoHideShortcutHint: Automatikus elrejtés, ha nincs rajta az egér (Alt+S a megtekintéshez)
   sidebarExport: Exportálás
   sidebarExportCopied: Másolva
   sidebarImport: Importálás
   sidebarImportPlaceholder: Illessze be az exportált oldalsáv JSON-konfigurációt...
-  sidebarImportHint: Illesszen be egy korábban exportált JSON-konfigurációt az alkalmazásához
+  sidebarImportHint: Illesszen be egy korábban exportált JSON-konfigurációt az alkalmazásához.
   sidebarImportInvalid: Érvénytelen oldalsáv JSON-konfiguráció
   sidebarImportApply: Alkalmazás
   sidebarCategoryAll: Összes
   sidebarCategoryInstance: Példány
   sidebarCategoryUtility: Eszközök
   streamerMode: Közvetítés mód
-  streamerModeDescription: Ez elrejti a személyes adatait, például az e-mail címét az launcherben.
+  streamerModeDescription: Elrejti a fiók adatait, például az e-mailt a launcheren, amíg streamel vagy felveszel.
   theme:
     dark: Sötét téma
     light: Világos téma
@@ -2408,7 +2410,7 @@ setting:
   useBmclAPI: BMCL API használata
   useBmclAPIDescription: Használd a BMCLAPI-t a Minecraft letöltéséhez, ha a kínai kontinensen tartózkodsz. (Ez nem befolyásolja, ha nem a kínai kontinensen tartózkodik.)
   useProxy: HTTP Proxy
-  useProxyDescription: A http-kérés proxy-kiszolgálójának címe
+  useProxyDescription: A http-kérés proxy-kiszolgálójának címe.
   viewBackgroundMusic: Zenék megtekintése
   setAsBackground:
     global: Beállítás indító háttereként
@@ -2488,9 +2490,9 @@ setting:
     sortDescending: "Z–A"
 settingLabel:
   global: Globális
-  globalHint: Ez a beállítás követi a globális beállítást
+  globalHint: Ez a beállítás követi a globális beállítást.
   local: Helyi
-  localHint: Ezt a beállítást az aktuális példány módosítja
+  localHint: Ezt a beállítást az aktuális példány módosítja.
 setup:
   layout:
     description: Based on your previous launcher and playstyles, here is the layout we recommend. You can pick any option below.
@@ -2629,7 +2631,7 @@ shaderPack:
   manage: Shader packek kezelése
   name: Shader Pack
   noShaderMod: Nincs telepítve Shader Mod
-  noShaderModHint: A shader nem használható shader mod nélkül
+  noShaderModHint: A shader nem használható shader mod nélkül.
   noShaderModInstallHint: A shader csomag betöltéséhez telepítenie kell a következő modok egyikét.
   searchHint: Shader Pack keresése
   selectSearchHint: Keresés és Shader Pack kiválasztása
@@ -3179,7 +3181,7 @@ bigPicture:
   newsSubtitle: Legfrissebb Minecraft-frissítések és az XMCL Blog cikkei
   newsEmpty: Jelenleg nincsenek elérhető hírek
   randomInstance: Lepj meg
-  randomInstanceHint: Ugrás egy véletlenszerű példányra a könyvtáradból
+  randomInstanceHint: Ugrás egy véletlenszerű példányra a könyvtáradból.
   totalPlaytime: Összes játékidő
   aiAssistant: AI Asszisztens
   aiAssistantDesc: Kérd meg az AI-t modok telepítésére, összeomlások javítására vagy példányok kezelésére
@@ -3187,7 +3189,7 @@ bigPicture:
   selectControllerTitle: Vezérlő kiválasztása
   selectControllerHint: '{count} vezérlő csatlakoztatva — válaszd ki, melyik irányítsa a Big Picture módot.'
   switchController: Vezérlő váltása
-  switchControllerHint: Aktív vezérlő váltása
+  switchControllerHint: Aktív vezérlő váltása.
   controllerSlot: 'Vezérlő #{index}'
   pcNoticeTitle: Vezérlőkhöz és tévékhez tervezve
   pcNoticeBody: Nem észlelhető vezérlő. A Big Picture mód játékvezérlővel működik a legjobban, de billentyűzettel és egérrel is navigálhatsz, vagy bármikor visszatérhetsz az Asztali módba.
@@ -3259,7 +3261,7 @@ bigPicture:
   createGame: Létrehozás
   creatingGame: Létrehozás…
   accountSwitcherTitle: Fiókok
-  accountSwitcherHint: Válassz aktív fiókot vagy adj hozzá újat
+  accountSwitcherHint: Válassz aktív fiókot vagy adj hozzá újat.
   currentAccount: Jelenlegi
   tokenExpired: A munkamenet lejárt
   addAccount: Új fiók hozzáadása
@@ -3602,7 +3604,7 @@ dedicatedServer:
   lodgeBrandTitle: "Together Lodge"
   lodgeBrandSubtitle: "Pay-as-you-play dedicated cloud server with saved worlds & one-click modpack deployment."
   expectedPlayersLabel: "Expected players"
-  expectedPlayersHint: "Pick your group size — specs scale automatically"
+  expectedPlayersHint: "Pick your group size — specs scale automatically."
   expectedPlayersRange: "{range} players"
   playerTierCampShort: "Vanilla & light mods"
   playerTierLodgeShort: "Modded & standard"

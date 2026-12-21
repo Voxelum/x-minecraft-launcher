@@ -76,11 +76,11 @@ backup:
   description: Maak back-ups en herstel je instellingen, collecties, thema’s en game-instanties.
   launcherData: Launcher-gegevens
   includeSettingsTitle: Launcher-instellingen
-  includeSettingsHint: Algemene voorkeuren, taal, ontwikkelaarsmodus en uiterlijk
+  includeSettingsHint: Algemene voorkeuren, taal, ontwikkelaarsmodus en uiterlijk.
   includeCollectionsTitle: Opgeslagen collecties
-  includeCollectionsHint: Door de launcher beheerde mod- en broncollecties
+  includeCollectionsHint: Door de launcher beheerde mod- en broncollecties.
   includeThemesTitle: Aangepaste thema’s & media
-  includeThemesHint: Themakleuren, aangepaste CSS-stijlen en achtergrondmedia
+  includeThemesHint: Themakleuren, aangepaste CSS-stijlen en achtergrondmedia.
   instances: Instanties
   selectAll: Alles selecteren
   deselectAll: Alles deselecteren
@@ -144,11 +144,11 @@ backup:
   changeFile: Bestand wijzigen
   dataToRestore: Te herstellen gegevens
   restoreSettings: Instellingen herstellen
-  restoreSettingsHint: Huidige launcher-voorkeuren overschrijven met de back-up
+  restoreSettingsHint: Huidige launcher-voorkeuren overschrijven met de back-up.
   restoreCollections: Collecties herstellen
-  restoreCollectionsHint: Opgeslagen collecties importeren en samenvoegen
+  restoreCollectionsHint: Opgeslagen collecties importeren en samenvoegen.
   restoreThemes: Thema’s & media herstellen
-  restoreThemesHint: Thema’s, aangepaste CSS en achtergrondmedia opnieuw installeren
+  restoreThemesHint: Thema’s, aangepaste CSS en achtergrondmedia opnieuw installeren.
   noLauncherDataInBackup: Geen launcher-instellingen of thema’s gevonden in dit back-uparchief.
   conflictStrategyTitle: Afhandeling van naamconflicten
   conflictRename: Bestaande behouden en herstelde instantie hernoemen (bijv. name-restored)
@@ -167,7 +167,7 @@ backup:
   portableArchiveNoticeTitle: Draagbare back-ups in één bestand
   portableArchiveNoticeDescription: Back-ups worden opgeslagen als enkele .xmclbackup-archieven die je eenvoudig kunt bewaren of synchroniseren met de cloud.
   autoBackupTitle: Automatische back-up op de achtergrond
-  autoBackupDescription: Maak volgens schema automatisch op de achtergrond een back-up van een of meer geselecteerde instanties
+  autoBackupDescription: Maak volgens schema automatisch op de achtergrond een back-up van een of meer geselecteerde instanties.
   autoBackupStatusRunning: Back-up maken...
   autoBackupStatusEnabled: Actief
   autoBackupStatusDisabled: Uitgeschakeld
@@ -542,11 +542,11 @@ instance:
   authorHint: De naam van de maker of het team van deze instantie
   deleteSavesTitle: Deze instantie bevat {count} savebestand(en). Wat moet er gebeuren?
   deleteSavesShared: Verplaatsen naar gedeelde saves
-  deleteSavesSharedHint: De werelden verhuizen naar de gedeelde saves-map en blijven beschikbaar voor alle instanties
+  deleteSavesSharedHint: De werelden verhuizen naar de gedeelde saves-map en blijven beschikbaar voor alle instanties.
   deleteSavesDelete: Verwijderen met de instantie
-  deleteSavesDeleteHint: De werelden worden permanent verwijderd met de instantie en kunnen niet worden hersteld
+  deleteSavesDeleteHint: De werelden worden permanent verwijderd met de instantie en kunnen niet worden hersteld.
   deleteSavesMoveToTrash: Naar de prullenbak met de instantie
-  deleteSavesMoveToTrashHint: De werelden gaan met de instantie naar de prullenbak en kunnen daar worden hersteld
+  deleteSavesMoveToTrashHint: De werelden gaan met de instantie naar de prullenbak en kunnen daar worden hersteld.
   changeIcon: Pictogram Wijzigen
   contents: Inhoud
   current: Huidige Instance
@@ -585,7 +585,7 @@ instance:
   preExecCommand: Pre-uitvoer Commando
   preExecCommandHint: Commando om uit te voeren voordat Minecraft wordt gestart
   prependCommand: Voorvoegsel Commando
-  prependCommandHint: Dit zal dit commando voor alle startcommando's plaatsen
+  prependCommandHint: Plaatst deze opdracht vóór alle andere startopdrachten
   requireName: Naam is verplicht
   resolution: Resolutie
   resolutionPreset: Resolutie Preset
@@ -662,17 +662,18 @@ instanceLauncher:
   title: Alle instanties
 instanceSetting:
   disableAuthlibInjector: Schakel authlib injector uit
-  disableAuthlibInjectorDescription: Als u een third-party skin-systeem gebruikt. De authlib injector kan u helpen om de skin in de game weer te geven.
+  disableAuthlibInjectorDescription: Voorkomt dat XMCL de authlib-injector-plugin installeert waar externe skin-servers op vertrouwen om skins in het spel te tonen.
   disableElyByAuthlib: Schakel de authlib-vervanging van ely.by uit
-  disableElyByAuthlibDescription: Ely.by heeft een unieke authlib-vervanging om de skin universeel weer te geven op elke server.
+  disableElyByAuthlibDescription: Schakelt de authlib-vervanging van ely.by uit, die skins op elke server toont.
   fastLaunch: Turbo Starten
-  fastLaunchHint: Negeer de gebruikersstatus en bestaande onopgeloste problemen
+  fastLaunchHint: Negeer de gebruikersstatus en bestaande onopgeloste problemen.
   hideLauncher: Verberg de launcher na het starten
+  hideLauncherDescription: Verbergt het launcher-venster zodra het game-venster gereed is. Haal het terug via het systeemvak.
   icon: Kies een afbeelding
   showLog: Toon Minecraft Log
-  showLogHint: Dit zal een venster openen om de Minecraft-log te streamen nadat de game is gestart
+  showLogHint: Opent een venster dat het Minecraft-log streamt nadat het spel is gestart.
   syncGameLanguage: Speltaal synchroniseren
-  syncGameLanguageDescription: Synchroniseer automatisch de Minecraft-taal met de taal van het opstartprogramma bij het starten
+  syncGameLanguageDescription: Synchroniseer automatisch de Minecraft-taal met de taal van het opstartprogramma bij het starten.
 instanceTemplate:
   ftb: Dit is een FTB modpack
   preview: Modpack Voorbeeld
@@ -687,8 +688,8 @@ instanceUpdate:
   noFiles: Geen bestandswijzigingen
 instances:
   add: Instant maken
-  addCurseForgeDescription: Importeer vanuit de CurseForge-datamap. U moet de hoofddatamap van CurseForge selecteren
-  addDescription: Maak een nieuwe instance helemaal opnieuw
+  addCurseForgeDescription: Importeer vanuit de CurseForge-datamap. U moet de hoofddatamap van CurseForge selecteren.
+  addDescription: Maak een nieuwe instance helemaal opnieuw.
   addMMCDescription: Importeer een bestaande MultiMC instance. U moet de datamap van MultiMC selecteren.
   addModrinthDescription: Importeer een bestaande Modrinth instance. U moet de Modrinth hoofddatamap selecteren.
   addVanilla: Aanmaken vanaf vanilla-achtige Minecraft
@@ -981,7 +982,7 @@ mod:
   folderIcon: Mappictogram
   pinGroup: Bovenaan vastmaken
   pinToTop: Bovenaan vastmaken
-  pinToTopHint: Map verschijnt bovenaan de lijst
+  pinToTopHint: Map verschijnt bovenaan de lijst.
   pinned: Vastgemaakt
   unpinGroup: Map losmaken
   customColor: Aangepaste kleur
@@ -1055,7 +1056,7 @@ modpack:
   emitModrinthStrictDescription: Alleen URL's van de 4 domeinen die in de Modrinth-documentatie zijn vermeld zijn toegestaan
   export: Exporteer als Modpack
   exportDirectory: Export Map
-  exportDirectoryDescription: De modpack wordt standaard geëxporteerd naar de Downloads map
+  exportDirectoryDescription: De modpack wordt standaard geëxporteerd naar de Downloads map.
   includeAssets: Assets opnemen
   includes: Bestanden om in te sluiten
   modpackVersion: Modpack Versie
@@ -1063,13 +1064,13 @@ modpack:
   overrides: Overschrijvingen
   url: URL
   urlHint: De startpagina URL van uw modpack
-  emitCurseforgeDescription: Standaard ZIP-modpackarchief voor CurseForge
-  emitModrinthDescription: Lichtgewicht officieel formaat met snelle CDN-downloads
+  emitCurseforgeDescription: Standaard ZIP-modpackarchief voor CurseForge.
+  emitModrinthDescription: Lichtgewicht officieel formaat met snelle CDN-downloads.
   emitPackwiz: Packwiz-modpack exporteren
   emitPackwizDescription: Git-vriendelijk metadatagebaseerd formaat, ideaal voor versiebeheer
   exportSkippedFiles: '{count} onleesbare of vergrendelde bestanden zijn overgeslagen tijdens exporteren'
   exportSuccessWithWarnings: Modpack geëxporteerd met waarschuwingen
-  skippedFilesDialogDescription: Modpack aangemaakt, maar {count} bestanden zijn overgeslagen
+  skippedFilesDialogDescription: Modpack aangemaakt, maar {count} bestanden zijn overgeslagen.
   skippedFilesDialogTitle: Overgeslagen bestanden bij exporteren
   modrinthProject: Modrinth-project
   bindProject: Project koppelen
@@ -1774,7 +1775,7 @@ server:
   bindUpstream: Koppelen als upstream
   boundUpstream: Upstream-server gekoppeld
   boundUpstreamHint: Deze instantie volgt de Minecraft-versie van de gekoppelde server.
-  creationHint: Vul het serveradres in en ping de server
+  creationHint: Vul het serveradres in en ping de server.
   editServer: Server bewerken
   emptyHint: Nog geen servers in de servers.dat van deze instantie. Voeg er een toe om te beginnen.
   entryCount: '{count} server | {count} servers'
@@ -1907,7 +1908,7 @@ server:
   targetRemoteHint: Verbind, installeer, start en bewaak een server via SSH.
   unbindUpstream: Ontkoppelen
   unknown: Onbekende Server
-  unknownDescription: Onbekende Server. Vernieuw
+  unknownDescription: Onbekende Server. Vernieuw.
   unpin: Unpin
   upload: Server Uploaden
   upstreamUpToDate: Je instantie komt overeen met de server ({version}).
@@ -2065,9 +2066,9 @@ setting:
     loadTheme: Thema laden
   about: Over
   aboutHint: "Updates controleren, licentie-informatie en contributors."
-  aboutBmclDescription: BMCL API biedt handige downloads voor gebruikers in Chinees Vasteland
+  aboutBmclDescription: BMCL API biedt handige downloads voor gebruikers in Chinees Vasteland.
   aboutContributors: 🧑‍💻 Bijdragers 🧑‍💻
-  aboutDenoDescription: XMCL maakt gebruik van het probleemloze platform van Deno Deploy voor serverloze JavaScript-toepassingen
+  aboutDenoDescription: XMCL maakt gebruik van het probleemloze platform van Deno Deploy voor serverloze JavaScript-toepassingen.
   aboutLicense: MIT LICENSE
   aboutLicenseInfo: Gratis codetekening op Windows verzorgd door SignPath.io, certificaat door SignPath Foundation
   aboutSponsors: 😇 Sponsors 😇
@@ -2086,14 +2087,15 @@ setting:
   backgroundColorAboveDescription: Dit zal de achtergrondkleur boven de achtergrondafbeelding of video weergeven.
   backgroundImage: Achtergrondafbeelding
   backgroundImageClear: wissen
-  backgroundImageDescription: Selecteer een afbeelding als achtergrond of wis deze
+  backgroundImageDescription: Selecteer een afbeelding als achtergrond of wis deze.
   backgroundImageFit:
     contain: Bevat
     cover: Bedekken
     name: Afbeeldingspassing
   backgroundImageUrl: Afbeelding URL
   backgroundImageUrlPlaceholder: Voer HTTP/HTTPS URL in voor afbeelding
-  backgroundMusic: Thema Achtergrondmuziek
+  backgroundMusic: Achtergrondmuziek
+  backgroundMusicDescription: Speelt de door u toegevoegde muziek-URLs als achtergrondaudio zolang het huidige thema actief is.
   backgroundMusicUrl: Muziek URL
   backgroundMusicUrlPlaceholder: Voer HTTP/HTTPS URL in voor muziek
   backgroundType: Achtergrondtype
@@ -2105,11 +2107,11 @@ setting:
     particle: Deeltje
     video: Video
   backgroundVideo: Achtergrondvideo
-  backgroundVideoDescription: Selecteer of wis video
+  backgroundVideoDescription: Selecteer of wis video.
   backgroundVideoUrl: Video URL
   backgroundVideoUrlPlaceholder: Voer HTTP/HTTPS URL in voor video
   backgroundVideoVolume: Videovolume
-  backgroundVideoVolumeDescription: Sleep om het videovolume aan te passen
+  backgroundVideoVolumeDescription: Sleep om het videovolume aan te passen.
   changeRootLocation: Wijzigen
   checkUpdate: Controleer Update
   colorTheme:
@@ -2126,9 +2128,9 @@ setting:
     sideBarColor: Kleur van de zijbalk
     warningColor: Waarschuwingskleur
   darkTheme: Thema
-  darkThemeDescription: Kies tussen een donker of licht thema
+  darkThemeDescription: Kies tussen een donker of licht thema.
   developerMode: Ontwikkelaarsmodus
-  developerModeDescription: Ontwikkelaarsmodus is voor het testen van uw eigen mods
+  developerModeDescription: Ontwikkelaarsmodus is voor het testen van uw eigen mods.
   apiEnvironment: API-omgeving
   apiEnvironmentDescription: Kies met welke XMCL-backendomgeving je wilt verbinden. Staging gebruikt geïsoleerde testservers en aparte accountsessies; herstarten is vereist om toe te passen.
   apiEnvironmentOverriddenDescription: Wordt voor deze sessie bepaald door de omgevingsvariabele XMCL_API_ENV.
@@ -2139,18 +2141,18 @@ setting:
   apiEnvironmentRestartHint: Herstart XMCL om de nieuwe API-omgeving toe te passen.
   apiEnvironmentRestartNow: Nu herstarten
   disableTelemetry: Telemetrie Uitschakelen
-  disableTelemetryDescription: XMCL zal game-start en gebruikersinloggebeurtenissen verzamelen.
+  disableTelemetryDescription: Voorkomt dat XMCL gebruiksgebeurtenissen zoals game-starts en logins verzendt.
   enableDedicatedGPUOptimization: Toewijzen van Dedicated GPU
   enableDedicatedGPUOptimizationDescription: Deze optie zal een dedicated GPU toewijzen aan het Minecraft-proces.
   enableDiscord: Discord Presence Inschakelen
-  enableDiscordDescription: Dit zal de status van Discord bijwerken naar de launcher
+  enableDiscordDescription: Verbindt Discord Rich Presence om je XMCL-activiteit op je profiel te tonen.
   enableSandbox: Proces-sandbox inschakelen
   enableSandboxDescription: Isoleer Minecraft-processen met OS-sandboxing (AppContainer / Seatbelt / Bubblewrap) om gevoelige bestanden te beschermen.
   moveToTrash: Verwijderde items naar prullenbak verplaatsen
   moveToTrashDescription: Instances, saves en andere verwijderde bestanden worden naar de prullenbak van het systeem verplaatst zodat ze herstelbaar blijven, in plaats van definitief verwijderd te worden.
   enterUrl: Voer URL in
   exportSettings: Instellingen exporteren
-  exportSettingsHint: Sla uw huidige instellingen op naar een bestand
+  exportSettingsHint: Sla uw huidige instellingen op naar een bestand.
   general: Algemeen
   generalHint: "Taal, opslaglocatie, verwijdergedrag, sandbox en ontwikkelaarsopties."
   githubRelease: Github Release
@@ -2159,7 +2161,7 @@ setting:
   globalSetting: Instant-standaarden
   globalSettingHint: Instance zal deze instellingen standaard gebruiken.
   importSettings: Instellingen Importeren
-  importSettingsHint: Laad instellingen van een eerder geëxporteerd bestand
+  importSettingsHint: Laad instellingen van een eerder geëxporteerd bestand.
   installJava: Java installeren
   instanceTheme:
     activeDescription: Deze instance gebruikt een aangepast thema. U kunt het verwijderen om het globale thema te gebruiken.
@@ -2178,7 +2180,7 @@ setting:
   javaVmOptionsMergeModeMerge: Globale en Java-profiel JVM-opties samenvoegen
   javaVmOptionsMergeModeOnly: Alleen Java-profiel JVM-opties gebruiken
   language: Taal
-  languageDescription: De weergavetaal
+  languageDescription: De weergavetaal van de launcher-interface.
   latestVersion: Laatste Versie
   layout:
     default: Standaard Lay-out
@@ -2193,10 +2195,10 @@ setting:
   linuxEnableDedicatedGPUOptimization: Toegewezen GPU inschakelen op Linux
   linuxEnableDedicatedGPUOptimizationDescription: Start het spel met omgevingsvariabelen voor afzonderlijke GPU's (DRI_PRIME=1, __NV_PRIME_RENDER_OFFLOAD=1).
   linuxTitlebar: Native titelbalk
-  linuxTitlebarDescription: Gebruik native linux titelbalk voor de launcher
+  linuxTitlebarDescription: Gebruik native linux titelbalk voor de launcher.
   location: Opslaglocatie
   linkedDirectoriesPrimary: Primair
-  linkedDirectoriesDescription: Beheer je primaire spelmap en koppel extra Minecraft-mappen om hun instances, mods en opgeslagen werelden direct te laden zonder te kopiëren
+  linkedDirectoriesDescription: Beheer je primaire spelmap en koppel extra Minecraft-mappen om hun instances, mods en opgeslagen werelden direct te laden zonder te kopiëren.
   linkedDirectoriesAdd: Map toevoegen
   linkedDirectoriesScanAll: Alles opnieuw scannen
   linkedDirectoriesScan: Map opnieuw scannen
@@ -2231,12 +2233,12 @@ setting:
     push: Duwen
     remove: Verwijderen
     repulse: Afstoten
-  particleModeDescription: Selecteer het deeltjes klikgedrag
+  particleModeDescription: Selecteer het deeltjes klikgedrag.
   privacyPresence: "Privacy en aanwezigheid"
   privacyPresenceDescription: "Beheer welke informatie je computer verlaat: telemetry, streamingprivacy en Discord Rich Presence."
   quickLaunchSettings: Snel Starten
   replaceNative: Vervang Native Bibliotheken
-  replaceNativeDescription: Vervang native bibliotheken volgens de architectuur van uw computer.
+  replaceNativeDescription: Vervang native libraries door exemplaren die passen bij de architectuur van uw apparaat. Alleen nodig op ARM-apparaten en alleen voor Minecraft-versies ouder dan 1.19, waarvan de bijgeleverde natives geen ARM-ondersteuning hebben.
   replaceNatives:
     all: Alle
     legacy: Alleen Legacy Versie
@@ -2258,13 +2260,13 @@ setting:
   showRootLocation: Tonen
   sidebarAlign: Uitlijning van de zijbalk
   sidebarAutoHide: Zijbalk automatisch verbergen
-  sidebarAutoHideHint: Verberg de zijbalk automatisch en toon bij hover
+  sidebarAutoHideHint: Verberg de zijbalk automatisch en toon bij hover.
   sidebarClassic: Klassiek
   sidebarNotch: Inkeping
   sidebarPosition: Positie van de zijbalk
   sidebarScale: Schaal van de zijbalk
   sidebarStyle: Stijl van de zijbalk
-  sidebarStyleHint: Kies tussen klassiek en modern inkeping ontwerp
+  sidebarStyleHint: Kies tussen klassiek en modern inkeping ontwerp.
   sidebarTabLayout: Indeling
   sidebarTabItems: Items & volgorde
   sidebarTabTools: Extra hulpmiddelen
@@ -2277,23 +2279,23 @@ setting:
   sidebarShapeCircle: Cirkel
   sidebarShapeSquare: Vierkant
   sidebarCompact: Compacte modus
-  sidebarCompactHint: Gebruik een smallere zijbalk met kleinere afstand tussen pictogrammen
+  sidebarCompactHint: Gebruik een smallere zijbalk met kleinere afstand tussen pictogrammen.
   sidebarShowDividers: Scheidingslijnen tonen
-  sidebarShowDividersHint: Scheidingslijnen weergeven tussen secties van de zijbalk
+  sidebarShowDividersHint: Scheidingslijnen weergeven tussen secties van de zijbalk.
   sidebarShowInstances: Instantielijst tonen
-  sidebarShowInstancesHint: Instanties en mappen rechtstreeks in de zijbalk weergeven
+  sidebarShowInstancesHint: Instanties en mappen rechtstreeks in de zijbalk weergeven.
   sidebarShowAddInstance: Knop voor instantie toevoegen tonen
-  sidebarShowAddInstanceHint: De snelle knop (+) voor het maken van een instantie in de zijbalk weergeven
+  sidebarShowAddInstanceHint: De snelle knop (+) voor het maken van een instantie in de zijbalk weergeven.
   sidebarNotchStyle: Inkeping-dockstijl
   sidebarNotchFloating: Zwevend
   sidebarNotchAttached: Randdock
   sidebarNotchShowTrigger: Randindicator tonen
-  sidebarNotchShowTriggerHint: Toon een subtiele randpil wanneer de inkeping-zijbalk verborgen is
+  sidebarNotchShowTriggerHint: Toon een subtiele randpil wanneer de inkeping-zijbalk verborgen is.
   sidebarNotchHideDelay: Vertraging bij automatisch verbergen
   sidebarNotchMaxInstances: Zichtbare instanties
   sidebarAlwaysVisible: Altijd zichtbaar
   sidebarDragHint: Sleep items hierheen of rechtstreeks op de zijbalk om ze opnieuw te ordenen of tussen secties te verplaatsen. Instellingen blijven altijd zichtbaar.
-  sidebarDragNotchHint: Sleep om vrij te verplaatsen of zet bij een rand neer om vast te zetten
+  sidebarDragNotchHint: Sleep om vrij te verplaatsen of zet bij een rand neer om vast te zetten.
   sidebarSectionTop: Bovenste sectie
   sidebarSectionBottom: Onderste sectie
   sidebarSectionEmpty: "Geen items in dit onderdeel."
@@ -2322,20 +2324,20 @@ setting:
   sidebarHoverScale: Zoomen
   sidebarHoverLift: Optillen
   sidebarShowBorder: Glasrand
-  sidebarShowBorderHint: Voeg een subtiele doorschijnende rand toe rond de zijbalk
+  sidebarShowBorderHint: Voeg een subtiele doorschijnende rand toe rond de zijbalk.
   sidebarAutoHideShortcutHint: Automatisch verbergen wanneer niet aangewezen (Alt+S om te bekijken)
   sidebarExport: Exporteren
   sidebarExportCopied: Gekopieerd
   sidebarImport: Importeren
   sidebarImportPlaceholder: Plak geëxporteerde JSON-configuratie van de zijbalk...
-  sidebarImportHint: Plak een eerder geëxporteerde JSON-configuratie om deze toe te passen
+  sidebarImportHint: Plak een eerder geëxporteerde JSON-configuratie om deze toe te passen.
   sidebarImportInvalid: Ongeldige JSON-configuratie voor de zijbalk
   sidebarImportApply: Toepassen
   sidebarCategoryAll: Alle
   sidebarCategoryInstance: Instantie
   sidebarCategoryUtility: Hulpmiddelen
   streamerMode: Streamer Modus
-  streamerModeDescription: Dit zal uw privé-informatie zoals e-mail in de launcher verbergen.
+  streamerModeDescription: Verbergt accountgegevens zoals je e-mail in de launcher tijdens het streamen of opnemen.
   theme:
     dark: Donker Thema
     light: Licht Thema
@@ -2357,7 +2359,7 @@ setting:
   useBmclAPI: Gebruik BMCL API
   useBmclAPIDescription: Gebruik BMCLAPI om Minecraft te downloaden wanneer u in het vasteland van China bent. (Dit heeft geen invloed op u als u niet in het vasteland van China bent)
   useProxy: HTTP Proxy
-  useProxyDescription: Het adres van de proxyserver voor het http-verzoek
+  useProxyDescription: Het adres van de proxyserver voor het http-verzoek.
   viewBackgroundMusic: Muziek Bekijken
   setAsBackground:
     global: Instellen als achtergrond van launcher
@@ -2410,7 +2412,7 @@ setting:
   devModeLabel: Ontwikkelaarsmodus
   livePreview: Live voorbeeld
   sidebarShowOnlyPinned: Alleen vastgemaakte instanties tonen
-  sidebarShowOnlyPinnedHint: Alleen vastgemaakte instanties weergeven in de zijbalk
+  sidebarShowOnlyPinnedHint: Alleen vastgemaakte instanties weergeven in de zijbalk.
   appImageUpdateMode: AppImage-updatebeheer
   appImageExternalMode: Externe beheerder / handmatige vervanging (standaard)
   appImageSelfMode: Zelfbeheerd door XMCL (ik beheer deze AppImage)
@@ -2439,9 +2441,9 @@ setting:
     sortDescending: "Z–A"
 settingLabel:
   global: Globaal
-  globalHint: Deze instelling volgt de globale instelling
+  globalHint: Deze instelling volgt de globale instelling.
   local: Lokaal
-  localHint: Deze instelling is gewijzigd door de huidige instance
+  localHint: Deze instelling is gewijzigd door de huidige instance.
 setup:
   layout:
     description: Based on your previous launcher and playstyles, here is the layout we recommend. You can pick any option below.
@@ -2577,7 +2579,7 @@ shaderPack:
   manage: Shader Packs Beheren
   name: Shader Pack
   noShaderMod: Geen Shader Mod Geïnstalleerd
-  noShaderModHint: U kunt geen shader gebruiken zonder een shader mod
+  noShaderModHint: U kunt geen shader gebruiken zonder een shader mod.
   noShaderModInstallHint: U moet een van de volgende mods installeren om een shader pack te laden.
   searchHint: Zoek Shader Pack
   selectSearchHint: Zoek en selecteer Shader Pack
@@ -3118,7 +3120,7 @@ bigPicture:
   newsSubtitle: Nieuwste Minecraft-updates en artikelen van de XMCL-blog
   newsEmpty: Momenteel geen nieuws beschikbaar
   randomInstance: Verras me
-  randomInstanceHint: Ga naar een willekeurige instantie uit je bibliotheek
+  randomInstanceHint: Ga naar een willekeurige instantie uit je bibliotheek.
   totalPlaytime: Totale speeltijd
   aiAssistant: AI-assistent
   aiAssistantDesc: Vraag de AI om mods te installeren, crashes op te lossen of instanties te beheren
@@ -3126,7 +3128,7 @@ bigPicture:
   selectControllerTitle: Controller selecteren
   selectControllerHint: '{count} controllers verbonden — kies welke Big Picture bestuurt.'
   switchController: Controller wisselen
-  switchControllerHint: Actieve controller wisselen
+  switchControllerHint: Actieve controller wisselen.
   controllerSlot: 'Controller #{index}'
   pcNoticeTitle: Ontworpen voor gamepads en tv's
   pcNoticeBody: Geen controller gedetecteerd. Big Picture-modus werkt het best met een gamepad, maar je kunt nog steeds navigeren met toetsenbord en muis of op elk moment terugkeren naar de bureaubladmodus.
@@ -3198,7 +3200,7 @@ bigPicture:
   createGame: Maken
   creatingGame: Maken…
   accountSwitcherTitle: Accounts
-  accountSwitcherHint: Selecteer een actief account of voeg een nieuw account toe
+  accountSwitcherHint: Selecteer een actief account of voeg een nieuw account toe.
   currentAccount: Actief
   tokenExpired: Sessie verlopen
   addAccount: Nieuw account toevoegen
@@ -3542,7 +3544,7 @@ dedicatedServer:
   lodgeBrandTitle: "Together Lodge"
   lodgeBrandSubtitle: "Pay-as-you-play dedicated cloud server with saved worlds & one-click modpack deployment."
   expectedPlayersLabel: "Expected players"
-  expectedPlayersHint: "Pick your group size — specs scale automatically"
+  expectedPlayersHint: "Pick your group size — specs scale automatically."
   expectedPlayersRange: "{range} players"
   playerTierCampShort: "Vanilla & light mods"
   playerTierLodgeShort: "Modded & standard"

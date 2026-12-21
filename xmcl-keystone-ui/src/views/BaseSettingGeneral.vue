@@ -58,6 +58,7 @@
       <SettingItemCheckbox
         v-model="hideLauncher"
         :title="t('instanceSetting.hideLauncher')"
+        :description="t('instanceSetting.hideLauncherDescription')"
       >
         <BaseSettingGlobalLabel
           :global="isGlobalHideLauncher"

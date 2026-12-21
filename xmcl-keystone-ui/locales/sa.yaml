@@ -174,11 +174,11 @@ backup:
   description: Back up and restore your settings, collections, themes, and game instances.
   launcherData: Launcher Data
   includeSettingsTitle: Launcher Settings
-  includeSettingsHint: General preferences, language, developer mode, and appearance settings
+  includeSettingsHint: General preferences, language, developer mode, and appearance settings।
   includeCollectionsTitle: Saved Collections
-  includeCollectionsHint: Launcher-managed mod and resource collections
+  includeCollectionsHint: Launcher-managed mod and resource collections।
   includeThemesTitle: Custom Themes & Media
-  includeThemesHint: Theme colors, custom CSS styles, and background media
+  includeThemesHint: Theme colors, custom CSS styles, and background media।
   instances: Instances
   selectAll: Select All
   deselectAll: Deselect All
@@ -242,11 +242,11 @@ backup:
   changeFile: Change File
   dataToRestore: Data to Restore
   restoreSettings: Restore Settings
-  restoreSettingsHint: Overwrite current launcher preferences with the backup copy
+  restoreSettingsHint: Overwrite current launcher preferences with the backup copy।
   restoreCollections: Restore Collections
-  restoreCollectionsHint: Import and merge saved collections into the launcher
+  restoreCollectionsHint: Import and merge saved collections into the launcher।
   restoreThemes: Restore Themes & Media
-  restoreThemesHint: Reinstall themes, custom CSS, and background media
+  restoreThemesHint: Reinstall themes, custom CSS, and background media।
   noLauncherDataInBackup: No launcher settings or themes found in this backup archive.
   conflictStrategyTitle: Instance Name Conflict Handling
   conflictRename: Keep existing and rename restored instance (e.g. name-restored)
@@ -265,7 +265,7 @@ backup:
   portableArchiveNoticeTitle: Portable Single-File Backups
   portableArchiveNoticeDescription: Backups are saved as single .xmclbackup archives. You can easily keep them safe, copy them to a USB drive, or sync them with cloud services like Google Drive or OneDrive.
   autoBackupTitle: नेपथ्ये स्वचालित-रक्षितानुकृतिः
-  autoBackupDescription: Automatically back up one or more selected instances in the background on a schedule
+  autoBackupDescription: Automatically back up one or more selected instances in the background on a schedule।
   autoBackupStatusRunning: Backing up...
   autoBackupStatusEnabled: Active
   autoBackupStatusDisabled: Disabled
@@ -650,11 +650,11 @@ instance:
   authorHint: अस्य इन्स्टेन्सस्य निर्माता-दलस्य वा नाम
   deleteSavesTitle: अस्मिन् अनुबन्धे {count} रक्षक-सञ्चिका(ः) सन्ति। तेषां किं कर्तव्यम्?
   deleteSavesShared: साझा-रक्षणेन सह नयतु
-  deleteSavesSharedHint: विश्वानि साझा-रक्षक-सञ्चयं नयन्ति सर्वासु अनुबन्धेषु उपलब्धानि भविष्यन्ति
+  deleteSavesSharedHint: विश्वानि साझा-रक्षक-सञ्चयं नयन्ति सर्वासु अनुबन्धेषु उपलब्धानि भविष्यन्ति।
   deleteSavesDelete: अनुबन्धेन सह विनश्यतु
-  deleteSavesDeleteHint: विश्वानि अनुबन्धेन सह समुल्लास्यन्ति पुनः न प्राप्याणि भविष्यन्ति
+  deleteSavesDeleteHint: विश्वानि अनुबन्धेन सह समुल्लास्यन्ति पुनः न प्राप्याणि भविष्यन्ति।
   deleteSavesMoveToTrash: संस्थागम् सह क्रियया नयेत्
-  deleteSavesMoveToTrashHint: विश्वाः संस्थागम् सह क्रियया सह गच्छन्ति ततः तत्र पुनः प्राप्यन्ते
+  deleteSavesMoveToTrashHint: विश्वाः संस्थागम् सह क्रियया सह गच्छन्ति ततः तत्र पुनः प्राप्यन्ते।
   changeIcon: चिह्नं परिवर्तयतु
   contents: सामग्री
   current: वर्तमानक्षणः
@@ -704,7 +704,7 @@ instance:
   preExecCommand: पूर्वनिष्पादननिर्देशः
   preExecCommandHint: माइनक्राफ्ट् प्रवर्तनात् पूर्वं निष्पादनीयः निर्देशः
   prependCommand: पूर्वतः योज्य निर्देशः
-  prependCommandHint: एतेन सर्वप्रवर्तननिर्देशेभ्यः पूर्वं एषः निर्देशः योक्ष्यते
+  prependCommandHint: इयं आज्ञां सर्वेषाम् अन्येभ्यो आरम्भ-आज्ञाभ्यः पूर्वं स्थापयति
   requireName: नाम आवश्यकम् अस्ति
   resolution: विभेदनम् (Resolution)
   resolutionPreset: विभेदनपूर्वनिर्धारणम्
@@ -770,17 +770,18 @@ instanceLauncher:
   title: सर्वे क्षणाः
 instanceSetting:
   disableAuthlibInjector: authlib-injector निष्क्रियं करोतु
-  disableAuthlibInjectorDescription: यदि भवान् तृतीयपक्षस्य त्वचा-प्रणालीं प्रयुङ्क्ते, तर्हि authlib injector क्रीडायां त्वचां प्रदर्शयितुं साहाय्यं कर्तुं शक्नोति।
+  disableAuthlibInjectorDescription: XMCL authlib-injector-प्लगइन-स्थापनां निरोधयति। तृतीय-पक्षचर्मसर्वराः क्रीडायां चर्मदर्शनेन तया आश्रिताः।
   disableElyByAuthlib: ely.by इत्यस्य authlib प्रतिस्थापनं निष्क्रियं करोतु
-  disableElyByAuthlibDescription: Ely.by इत्यस्य विशिष्टं authlib प्रतिस्थापनं कस्मिन्नपि सेवाप्रदातरि त्वचां प्रदर्शयितुं साहाय्यं करोति।
+  disableElyByAuthlibDescription: ely.by-authlib-प्रतिस्थापनं निष्क्रियं करोति। यत् सर्व्वत्र-सर्व्বেषु चर्मं दर्शयति।
   fastLaunch: त्वरितप्रवर्तनम्
-  fastLaunchHint: प्रयोक्तुः स्थितिं तथा अनिर्णीताः समस्याः उपेक्षताम्
+  fastLaunchHint: प्रयोक्तुः स्थितिं तथा अनिर्णीताः समस्याः उपेक्षताम्।
   hideLauncher: प्रवर्तनात् परं प्रवर्तकं गोपयतु
+  hideLauncherDescription: क्रीडा-विंडो सिद्धा तापस लान्चर-विंडो प्रतिच्छादयति। सिस्टम-ट्रेयात् सा पुनः आनीतुम्।
   icon: चित्रं चिनोतु
   showLog: माइनक्राफ्ट् वृत्तलेखं दर्शयतु
-  showLogHint: एतेन क्रीडारम्भात् परं माइनक्राफ्ट् वृत्तलेखं प्रदर्शयितुं नूतनं गवाक्षम् उद्घाटयिष्यते
+  showLogHint: क्रीडा-ारम्भानन्तरं Minecraft-लॉगं प्रसारयन् विंडो उद्घाटयति।
   syncGameLanguage: क्रीडाभाषां समकालिकं कुर्वन्तु
-  syncGameLanguageDescription: प्रवर्तनावसरे Minecraft भाषां प्रवर्तकभाषया सह स्वयमेव समकालिकं कुर्वन्तु
+  syncGameLanguageDescription: प्रवर्तनावसरे Minecraft भाषां प्रवर्तकभाषया सह स्वयमेव समकालिकं कुर्वन्तु।
 instanceTemplate:
   ftb: एतत् FTB मोडप्याक् अस्ति
   preview: मोडप्याक् पूर्वावलोकनम्
@@ -795,8 +796,8 @@ instanceUpdate:
   update: नवीकरणम् आरभताम्
 instances:
   add: दृष्टान्तं सृजतु
-  addCurseForgeDescription: CurseForge दत्तकोशात् आयातयतु। भवतः CurseForge इत्यस्य मूलदत्तकोशः चितव्यः
-  addDescription: शून्यात् नूतनं क्षणम् सृजतु
+  addCurseForgeDescription: CurseForge दत्तकोशात् आयातयतु। भवतः CurseForge इत्यस्य मूलदत्तकोशः चितव्यः।
+  addDescription: शून्यात् नूतनं क्षणम् सृजतु।
   addMMCDescription: विद्यमानं MultiMC क्षणम् आयातयतु।
   addModrinthDescription: विद्यमानं Modrinth क्षणम् आयातयतु।
   addPrismDescription: विद्यमानं PrismLauncher क्षणम् आयातयतु।
@@ -1117,7 +1118,7 @@ mod:
   folderIcon: सञ्चिकाकोशस्य चिह्नम्
   pinGroup: उपरि कीलयतु (Pin)
   pinToTop: उपरि कीलयतु
-  pinToTopHint: सञ्चिकाकोशः सूच्याः उपरि दृश्यते
+  pinToTopHint: सञ्चिकाकोशः सूच्याः उपरि दृश्यते।
   pinned: कीलितम्
   unpinGroup: सञ्चिकाकोशम् अकीलितं करोतु
   customColor: इष्टवर्णः
@@ -1191,7 +1192,7 @@ modpack:
   emitModrinthStrictDescription: केवलम् ४ क्षेत्राणां सङ्केताः एव अनुमताः सन्ति
   export: मोडप्याक् रूपेण निर्यातयतु
   exportDirectory: निर्देशिकां निर्यातयतु
-  exportDirectoryDescription: पूर्वनिर्धारितरूपेण मोडप्याक् अवतरणकोशे निर्यातयिष्यते
+  exportDirectoryDescription: पूर्वनिर्धारितरूपेण मोडप्याक् अवतरणकोशे निर्यातयिष्यते।
   includeAssets: सम्पदः योजयतु
   includes: योजनीयाः सञ्चिकाः
   modpackVersion: मोडप्याक् संस्करणम्
@@ -1199,8 +1200,8 @@ modpack:
   overrides: अतिलेखनानि (Overrides)
   url: URL
   urlHint: भवतः मोडप्याक् इत्यस्य मुख्यपृष्ठसङ्केतः
-  emitCurseforgeDescription: CurseForge कृते मानकं zip मोडसङ्ग्रह-अभिलेखागारम्
-  emitModrinthDescription: शीघ्र CDN अवतरणैः सह लघु आधिकारिकं प्रारूपम्
+  emitCurseforgeDescription: CurseForge कृते मानकं zip मोडसङ्ग्रह-अभिलेखागारम्।
+  emitModrinthDescription: शीघ्र CDN अवतरणैः सह लघु आधिकारिकं प्रारूपम्।
   emitPackwiz: Packwiz मोडसङ्ग्रहं निर्यापयतु
   emitPackwizDescription: Git-अनुकूलं लघु प्रारूपम् (pack.toml, index.toml, तथा .pw.toml सञ्चिकाः)
   exportSuccess: मोडसङ्ग्रहः सफलतापूर्वकं निर्यापितः!
@@ -1208,7 +1209,7 @@ modpack:
   exportSkippedFiles: निर्याते {count} अपठनीयाः कीलिताः वा सञ्चिकाः त्यक्ताः
   exportFailed: मोडसङ्ग्रहस्य निर्याते विफलम्
   skippedFilesDialogTitle: काश्चन सञ्चिकाः निर्यापयितुं न शकिताः
-  skippedFilesDialogDescription: मोडसङ्ग्रहः रचितः, किन्तु {count} सञ्चिकाः त्यक्ताः
+  skippedFilesDialogDescription: मोडसङ्ग्रहः रचितः, किन्तु {count} सञ्चिकाः त्यक्ताः।
   skippedReasonEperm: अभिगमनं निषिद्धम् (OS अथवा अन्यप्रक्रियया कीलितम्)
   skippedReasonEbusy: सञ्चिका अन्यकार्यक्रमेण प्रयुक्ता अस्ति
   skippedReasonEnoent: सञ्चिका न प्राप्ता त्रुटिता वा
@@ -1975,7 +1976,7 @@ server:
   bindUpstream: उपरिप्रवाहरूपेण संयोजयतु
   boundUpstream: उपरिप्रवाहवितरकः संयोजितः
   boundUpstreamHint: इदमुदाहरणं संयोजितवितरकस्य Minecraft आवृत्तेः अनुसरणं करोति।
-  creationHint: कृपया सेवाप्रदातासङ्केतं लिखत्वा पिङ्ग् (ping) करोतु
+  creationHint: कृपया सेवाप्रदातासङ्केतं लिखत्वा पिङ्ग् (ping) करोतु।
   editServer: वितरकं सम्पादयतु
   emptyHint: अस्योदाहरणस्य servers.dat मध्ये अद्यापि वितरकाः न सन्ति। आरब्धुं योजयन्तु।
   entryCount: '{count} वितरकाः'
@@ -2108,7 +2109,7 @@ server:
   targetRemoteHint: SSH द्वारा दूरस्थ-Linux-वितरकं प्रबन्धयतु
   unbindUpstream: संयोजनं विमोचयतु
   unknown: अज्ञातसेवाप्रदाता
-  unknownDescription: अज्ञातसेवाप्रदाता। कृपया पुनः पश्यतु
+  unknownDescription: अज्ञातसेवाप्रदाता। कृपया पुनः पश्यतु।
   unpin: अकीलनं करोतु
   upload: सेवाप्रदाताम् आरोपयतु
   upstreamUpToDate: भवत उदाहरणं वितरकेण सह सङ्गच्छते ({version})।
@@ -2185,7 +2186,7 @@ setting:
   backgroundColorAboveDescription: एतेन पृष्ठभूमिवर्णः चित्रस्य भित्तेः वा उपरि दृश्यते।
   backgroundImage: पृष्ठभूमिचित्रम्
   backgroundImageClear: मार्जयतु
-  backgroundImageDescription: पृष्ठभूमिरूपेण चित्रं चिनोतु अथवा मार्जयतु
+  backgroundImageDescription: पृष्ठभूमिरूपेण चित्रं चिनोतु अथवा मार्जयतु।
   useDesktopBackground: वर्तमानस्य डेस्कटॉप-पृष्ठभूमिचित्रं प्रयुङ्क्ताम्
   backgroundImageFit:
     contain: अन्तरभावयतु
@@ -2193,7 +2194,8 @@ setting:
     name: चित्रसमायोजनम्
   backgroundImageUrl: चित्रसङ्केतः
   backgroundImageUrlPlaceholder: चित्राय HTTP/HTTPS सङ्केतं लिखतु
-  backgroundMusic: प्रसङ्ग-पृष्ठभूमिध्वनिः
+  backgroundMusic: पृष्ठभूमि-सङ्गीतः
+  backgroundMusicDescription: वर्तमान-प्रसङ्गसक्रियतायां यद्-यद्-सङ्गीत-URL-योजयितवन्तः तानि पृष्ठभूमि-ध्वनिः रवयति।
   backgroundMusicUrl: ध्वनिसङ्केतः
   backgroundMusicUrlPlaceholder: ध्वनये HTTP/HTTPS सङ्केतं लिखतु
   backgroundType: पृष्ठभूमिप्रकारः
@@ -2205,11 +2207,11 @@ setting:
     particle: कणः (Particle)
     video: चलचित्रम्
   backgroundVideo: पृष्ठभूमिचलचित्रम्
-  backgroundVideoDescription: चलचित्रं चिनोतु मार्जयतु वा
+  backgroundVideoDescription: चलचित्रं चिनोतु मार्जयतु वा।
   backgroundVideoUrl: चलचित्रसङ्केतः
   backgroundVideoUrlPlaceholder: चलचित्राय HTTP/HTTPS सङ्केतं लिखतु
   backgroundVideoVolume: चलच्चित्रस्य ध्वनिस्तरः
-  backgroundVideoVolumeDescription: चलच्चित्रस्य ध्वनिस्तरं समायोजयितुं कर्षतु
+  backgroundVideoVolumeDescription: चलच्चित्रस्य ध्वनिस्तरं समायोजयितुं कर्षतु।
   changeRootLocation: परिवर्तयतु
   checkUpdate: नवीकरणं परीक्षताम्
   colorTheme:
@@ -2238,10 +2240,10 @@ setting:
     title: प्रथा-CSS
     warning: प्रथा-CSS भवतः कृते सर्वं परिवर्तयितुं मार्गं ददाति। अविश्वसनीयस्रोतेभ्यः CSS मा लेपयतु।
   darkTheme: प्रसङ्गः
-  darkThemeDescription: तमिस्रः अथवा श्वेतः प्रसङ्गः चिनोतु
+  darkThemeDescription: तमिस्रः अथवा श्वेतः प्रसङ्गः चिनोतु।
   devModeLabel: DEV
   developerMode: विकासकप्रणाली
-  developerModeDescription: विकासकप्रणाली स्वकीयमोड्स परीक्षणाय अस्ति
+  developerModeDescription: विकासकप्रणाली स्वकीयमोड्स परीक्षणाय अस्ति।
   apiEnvironment: API वातावरणम्
   apiEnvironmentDescription: कस्मै XMCL पश्चाद्भाग-वातावरणाय संयोक्तव्यमिति चिनोतु। Staging पृथक् परीक्षण-वितरकान् पृथक् खाता-सत्राणि च उपयुङ्क्ते; प्रयोगाय पुनरारम्भः आवश्यकः।
   apiEnvironmentOverriddenDescription: अस्मिन् सत्रे XMCL_API_ENV वातावरण-चरेण नियन्त्रितम्।
@@ -2252,18 +2254,18 @@ setting:
   apiEnvironmentRestartHint: नूतनं API वातावरणं प्रयोक्तुं XMCL पुनरारभतु।
   apiEnvironmentRestartNow: अधुना पुनरारभतु
   disableTelemetry: टेलीमेट्री (Telemetry) निष्क्रियं करोतु
-  disableTelemetryDescription: XMCL क्रीडाप्रवर्तनस्य प्रवेशस्य च घटनाः सङ्ग्रहीष्यति।
+  disableTelemetryDescription: XMCL क्रीडा-ारम्भ-उपवेश-प्रवेशादि-घटनाः प्रेषयितुं निरोधयति।
   enableDedicatedGPUOptimization: विशिष्टं GPU विनियुङ्क्त
   enableDedicatedGPUOptimizationDescription: एषः विकल्पः माइनक्राफ्ट् प्रप्रक्रिये विशिष्टं GPU विनियुङ्क्ते।
   enableDiscord: Discord सक्रियं करोतु
-  enableDiscordDescription: एतेन Discord स्थितिः प्रवर्तके नवीक्रियते
+  enableDiscordDescription: स्वकीय-प्रोफाइले XMCL-क्रियां दर्शयितुं Discord Rich Presence विनियोजयति।
   enableSandbox: प्रक्रिया-सिकताकोष्ठं सक्रियं कुरु
   enableSandboxDescription: संवेदनशीलसञ्चिकानां रक्षणाय प्रचालनतन्त्रस्य सिकताकोष्ठेन (AppContainer / Seatbelt / Bubblewrap) Minecraft प्रक्रियाः पृथक् कुरु।
   moveToTrash: निरस्तानि वस्तूनि कचनपात्रं नयतु
   moveToTrashDescription: निर्गतानि उदाहरणानि, समाहितानि च अन्यानि च सञ्चिकाः सदा त्यक्तुं न त्यक्तव्याः, सञ्चालकस्य कचनपात्रं नयन्ताम्, यानि पुनः प्राप्यन्ते।
   enterUrl: URL लिखतु
   exportSettings: विकल्पान् निर्यातयतु
-  exportSettingsHint: वर्तमानविकल्पान् सञ्चिकायां रक्षतु
+  exportSettingsHint: वर्तमानविकल्पान् सञ्चिकायां रक्षतु।
   general: सामान्यम्
   generalHint: "भाषा, भण्डारणस्थानं, विलोपनव्यवहारः, सैंडबॉक्सं विकासकविकल्पान् च।"
   githubRelease: Github विमोचनम्
@@ -2272,7 +2274,7 @@ setting:
   globalSetting: प्रतिरूप-पूर्वनियतिः
   globalSettingHint: क्षणाः पूर्वनिर्धारितरूपेण एतान् विकल्पान् प्रयुञ्जते।
   importSettings: विकल्पान् आयातयतु
-  importSettingsHint: पूर्वरक्षितसञ्चिकातः विकल्पान् आयातयतु
+  importSettingsHint: पूर्वरक्षितसञ्चिकातः विकल्पान् आयातयतु।
   installJava: जावां संस्थापयतु
   instanceTheme:
     activeDescription: एषः क्षणः प्रथाप्रसङ्गं प्रयुङ्क्ते। वैश्विकप्रसङ्गप्रयोगाय भवान् एतत् लोपयितुं शक्नोति।
@@ -2291,12 +2293,12 @@ setting:
   javaVmOptionsMergeModeMerge: जागतिक-जावाप्रोफाइल JVM-विकल्पान् संयुञ्जत
   javaVmOptionsMergeModeOnly: केवलं जावाप्रोफाइल JVM-विकल्पान् उपयुज्यताम्
   language: भाषा
-  languageDescription: प्रदर्शनी भाषा
+  languageDescription: लान्चर-मूखस्य प्रदर्शन-भाषा।
   latestVersion: अद्यतनसंस्करणम्
   layout:
     default: पूर्वनिर्धारितं विन्यासम्
     focus: केन्द्रितं विन्यासम्
-  layoutDescription: इच्छितं विन्यासप्रकारं चिनोतु
+  layoutDescription: इच्छितं विन्यासप्रकारं चिनोतु।
   layoutTitle: अन्तराफलकविन्यासः
   expandNewInstances: 'नूतनान् दृष्टान्तान् विस्तृतदृश्ये उद्घाटयतु'
   expandNewInstancesDescription: 'नूतनाः दृष्टान्ताः विस्तृतफलके उद्घटन्ते। वर्तमानदृष्टान्तानां विन्यासः अपरिवर्तितः तिष्ठति।'
@@ -2306,11 +2308,11 @@ setting:
   linuxEnableDedicatedGPUOptimization: विशिष्टस्य चित्रसंसाधकस्य (GPU) विनियोगः
   linuxEnableDedicatedGPUOptimizationDescription: एषः विकल्पः माइनक्राफ्ट् प्रक्रिये विशिष्टं GPU विनियुङ्क्ते।
   linuxTitlebar: प्राकृतिकशीर्षकपट्टिका
-  linuxTitlebarDescription: प्रवर्तके लिनक्स शीर्षकपट्टिकां प्रयुङ्क्त
+  linuxTitlebarDescription: प्रवर्तके लिनक्स शीर्षकपट्टिकां प्रयुङ्क्त।
   livePreview: सजीवपूर्वावलोकनम्
   location: सञ्चयस्थानम्
   linkedDirectoriesPrimary: मुख्यम्
-  linkedDirectoriesDescription: स्वस्य मुख्यं क्रीडापुटं प्रबन्धयतु तथा प्रतिकृतिं विना तेषां क्षणान्, मोडान्, सञ्चितानि च साक्षात् आरोपयितुम् अतिरिक्त-माइनक्राफ्ट्-पुटानि संयोजयतु
+  linkedDirectoriesDescription: स्वस्य मुख्यं क्रीडापुटं प्रबन्धयतु तथा प्रतिकृतिं विना तेषां क्षणान्, मोडान्, सञ्चितानि च साक्षात् आरोपयितुम् अतिरिक्त-माइनक्राफ्ट्-पुटानि संयोजयतु।
   linkedDirectoriesAdd: पुटं योजयतु
   linkedDirectoriesScanAll: सर्वं पुनः परीक्षताम्
   linkedDirectoriesScan: पुटं पुनः परीक्षताम्
@@ -2345,12 +2347,12 @@ setting:
     push: नुदतु (Push)
     remove: निष्कासयतु
     repulse: प्रतिकर्षतु (Repulse)
-  particleModeDescription: कण-नुदन-व्यवहारं चिनोतु
+  particleModeDescription: कण-नुदन-व्यवहारं चिनोतु।
   privacyPresence: "गोपनीयता उपस्थितिश्च"
   privacyPresenceDescription: "यत् सूचनां भवतः कण्णिन्याः निर्गच्छति तत्नियन्तु — टेलीमेट्री, प्रवाहगोपनीयता, Discord Rich Presence च।"
   quickLaunchSettings: त्वरितप्रवर्तनम्
   replaceNative: स्थानिकग्रन्थालयान् प्रतिस्थापयतु
-  replaceNativeDescription: सङ्गणकस्य वास्तुकला आधारेण स्थानिकग्रन्थालयान् प्रतिस्थापयतु।
+  replaceNativeDescription: यन्त्रस्य संरचनायानुगुणाः स्थानिकग्रन्थालयान् प्रतिस्थापयतु। ARM-यन्त्रेषु केवलम् 1.19-पूर्व Minecraft संस्करणानां निमित्तम् आवश्यकम्, येषां सह निहितानि स्थानिकग्रन्थालयानि ARM-समर्थनं नयन्ति।
   replaceNatives:
     all: सर्वम्
     legacy: केवलम् पुरातनसंस्करणानि
@@ -2378,15 +2380,15 @@ setting:
   showRootLocation: दर्शयतु
   sidebarAlign: पार्श्वपट्टिकासमायोजनम्
   sidebarAutoHide: पार्श्वपट्टिकां स्वयमेव गोपयतु
-  sidebarAutoHideHint: पार्श्वपट्टिकां स्वयं गोपयित्वा स्पर्शकाले दर्शयतु
+  sidebarAutoHideHint: पार्श्वपट्टिकां स्वयं गोपयित्वा स्पर्शकाले दर्शयतु।
   sidebarClassic: पारम्परिकम्
   sidebarNotch: नॉच (Notch)
   sidebarPosition: पार्श्वपट्टिकास्थानम्
   sidebarScale: पार्श्वपट्टिकामानम्
   sidebarShowOnlyPinned: केवलम् कीलितान् क्षणान् दर्शयतु
-  sidebarShowOnlyPinnedHint: पार्श्वपट्टिकां केवलं कीलितान् क्षणान् दर्शयतु
+  sidebarShowOnlyPinnedHint: पार्श्वपट्टिकां केवलं कीलितान् क्षणान् दर्शयतु।
   sidebarStyle: पार्श्वपट्टिकाशैली
-  sidebarStyleHint: पारम्परिक-आधुनिकयोः मध्ये चिनोतु
+  sidebarStyleHint: पारम्परिक-आधुनिकयोः मध्ये चिनोतु।
   sidebarTabLayout: विन्यासः
   sidebarTabItems: वस्तूनि क्रमश्च
   sidebarTabTools: अतिरिक्तोपकरणानि
@@ -2399,23 +2401,23 @@ setting:
   sidebarShapeCircle: वृत्तम्
   sidebarShapeSquare: वर्गः
   sidebarCompact: संक्षिप्तप्रणाली
-  sidebarCompactHint: न्यूनप्रतीकान्तरालेन सह सूक्ष्मपार्श्वपट्टिकां उपयुङ्क्ष्व
+  sidebarCompactHint: न्यूनप्रतीकान्तरालेन सह सूक्ष्मपार्श्वपट्टिकां उपयुङ्क्ष्व।
   sidebarShowDividers: विभाजकान् दर्शयतु
-  sidebarShowDividersHint: पार्श्वपट्टिकाविभागानां मध्ये विभाजकरेखाः दर्शयतु
+  sidebarShowDividersHint: पार्श्वपट्टिकाविभागानां मध्ये विभाजकरेखाः दर्शयतु।
   sidebarShowInstances: क्षणसूचीं दर्शयतु
-  sidebarShowInstancesHint: स्वकीयान् क्षणान् पुटानि च साक्षात् पार्श्वपट्टिकायां दर्शयतु
+  sidebarShowInstancesHint: स्वकीयान् क्षणान् पुटानि च साक्षात् पार्श्वपट्टिकायां दर्शयतु।
   sidebarShowAddInstance: क्षणयोजनपिञ्जं दर्शयतु
-  sidebarShowAddInstanceHint: पार्श्वपट्टिकायां शीघ्रक्षणनिर्माणपिञ्जं (+) दर्शयतु
+  sidebarShowAddInstanceHint: पार्श्वपट्टिकायां शीघ्रक्षणनिर्माणपिञ्जं (+) दर्शयतु।
   sidebarNotchStyle: नॉच-संयोजनशैली
   sidebarNotchFloating: प्लवमानम्
   sidebarNotchAttached: प्रान्तसंयोजनम्
   sidebarNotchShowTrigger: प्रान्तसूचकं दर्शयतु
-  sidebarNotchShowTriggerHint: यदा नॉच-पार्श्वपट्टिका गुप्ता भवति तदा सूक्ष्मं प्रान्तसूचकं दर्शयतु
+  sidebarNotchShowTriggerHint: यदा नॉच-पार्श्वपट्टिका गुप्ता भवति तदा सूक्ष्मं प्रान्तसूचकं दर्शयतु।
   sidebarNotchHideDelay: स्वयंगोपनविलम्बः
   sidebarNotchMaxInstances: दृश्यमानाः क्षणाः
   sidebarAlwaysVisible: सर्वदा दृश्यमानम्
   sidebarDragHint: वस्तूनि पुनः क्रमीकर्तुं विभागयोः मध्ये च नेतुम् अत्र अथवा साक्षात् पार्श्वपट्टिकायां कर्षतु। विन्यासाः सर्वदा दृश्यमानाः तिष्ठन्ति।
-  sidebarDragNotchHint: स्वतन्त्रतया चालयितुं कर्षतु अथवा संयोजनाय प्रान्तस्य समीपे मुञ्चतु
+  sidebarDragNotchHint: स्वतन्त्रतया चालयितुं कर्षतु अथवा संयोजनाय प्रान्तस्य समीपे मुञ्चतु।
   sidebarSectionTop: उपरिविभागः
   sidebarSectionBottom: अधोविभागः
   sidebarSectionEmpty: "अस्मिन् खण्डे न कोऽपि वस्तुः अस्ति।"
@@ -2444,20 +2446,20 @@ setting:
   sidebarHoverScale: विवर्धनम्
   sidebarHoverLift: उत्थानम्
   sidebarShowBorder: काचसीमा
-  sidebarShowBorderHint: पार्श्वपट्टिकां परितः सूक्ष्माम् अर्धपारदर्शिनीं प्रान्तसीमां योजयतु
+  sidebarShowBorderHint: पार्श्वपट्टिकां परितः सूक्ष्माम् अर्धपारदर्शिनीं प्रान्तसीमां योजयतु।
   sidebarAutoHideShortcutHint: अस्पर्शकाले स्वयमेव गोपयतु (द्रष्टुं Alt+S)
   sidebarExport: निर्यातयतु
   sidebarExportCopied: प्रतिलिपीकृतम्
   sidebarImport: आयातयतु
   sidebarImportPlaceholder: निर्यातितं पार्श्वपट्टिकायाः JSON विन्यासं श्लेषयतु...
-  sidebarImportHint: प्रयोक्तुं पूर्वं निर्यातितं JSON विन्यासं श्लेषयतु
+  sidebarImportHint: प्रयोक्तुं पूर्वं निर्यातितं JSON विन्यासं श्लेषयतु।
   sidebarImportInvalid: अमान्यः पार्श्वपट्टिकायाः JSON विन्यासः
   sidebarImportApply: प्रयुङ्क्ष्व
   sidebarCategoryAll: सर्वम्
   sidebarCategoryInstance: क्षणः
   sidebarCategoryUtility: उपयोगिताः
   streamerMode: प्रसारणप्रणाली (Streamer Mode)
-  streamerModeDescription: एतेन भवतः व्यक्तिगतसूचना (यथा विद्युत्पत्रम्) गोप्यते।
+  streamerModeDescription: प्रसारण-अनुलेखन-काले लान्चरे में विद्युत्पत्रम् समेतानि खातविवरणानि प्रतिच्छादयति।
   theme:
     dark: तमिस्रप्रसङ्गः
     light: श्वेतप्रसङ्गः
@@ -2491,14 +2493,14 @@ setting:
   useBmclAPI: BMCL API प्रयुङ्क्त
   useBmclAPIDescription: माइनक्राफ्ट् अवतारेतुं BMCLAPI प्रयुङ्क्त।
   useProxy: HTTP प्रॉक्सी
-  useProxyDescription: HTTP अनुरोधाय प्रॉक्सीसङ्केतः
+  useProxyDescription: HTTP अनुरोधाय प्रॉक्सीसङ्केतः।
   viewBackgroundMusic: ध्वनीन् पश्यतु
   multiplayerTransport: Together संवहनम् (Transport)
   multiplayerTransportDescription: Together द्वारा प्रयुक्तं WebRTC विधानं चिनोतु। संवहनपरिवर्तनेन सक्रियाः सहचराः विच्छिद्यन्ते।
   aiAgentApiKeyClear: कुञ्जीं मार्जयतु
   aiAgentApiKeyEmpty: स्व API कुञ्जीं लेपयतु
   aiAgentApiKeyNotNeeded: न आवश्यकम्
-  aiAgentApiKeyNotNeededHint: अयं प्रदाता स्थानीयतया चलति तथा अस्य कृते API कुञ्जी न आवश्यकी
+  aiAgentApiKeyNotNeededHint: अयं प्रदाता स्थानीयतया चलति तथा अस्य कृते API कुञ्जी न आवश्यकी।
   aiAgentApiKeySaved: रक्षितम्
   aiAgentApiKeyStored: कुञ्जी रक्षिता - परिवर्तयितुं टङ्कयतु
   aiAgentBuiltin: अन्तर्निर्मितम् (Built-in)
@@ -2542,9 +2544,9 @@ setting:
     sortDescending: "Z–A"
 settingLabel:
   global: वैश्विकम्
-  globalHint: एषः विकल्पः वैश्विकविकल्पम् अनुसरेत्
+  globalHint: एषः विकल्पः वैश्विकविकल्पम् अनुसरेत्।
   local: स्थानिकम्
-  localHint: एषः विकल्पः वर्तमानक्षणेन परिवर्तितः
+  localHint: एषः विकल्पः वर्तमानक्षणेन परिवर्तितः।
 setup:
   layout:
     description: Based on your previous launcher and playstyles, here is the layout we recommend. You can pick any option below.
@@ -2684,7 +2686,7 @@ shaderPack:
   noPacks: कोऽपि छायाकारसञ्चयः न संस्थापितः
   noPacksInstalled: भवता कोऽपि छायाकारसञ्चयः न संस्थापितः।
   noShaderMod: कोऽपि छायाकारमोडः न संस्थापितः
-  noShaderModHint: छायाकारमोडं विना भवान् छायाकारं प्रयोक्तुं न शक्नोति
+  noShaderModHint: छायाकारमोडं विना भवान् छायाकारं प्रयोक्तुं न शक्नोति।
   noShaderModInstallHint: छायाकारसञ्चयभाराय अधस्तनेषु एकं मोडं संस्थापयितुं आवश्यकम्।
   search: छायाकारसञ्चयान् अन्विषतु...
   searchHint: Modrinth तथा CurseForge इत्यत्र छायाकारसञ्चयान् अन्विषतु
@@ -3160,7 +3162,7 @@ bigPicture:
   newsSubtitle: नूतनानि Minecraft अद्यतनानि XMCL ब्लोग्-वार्ताश्च
   newsEmpty: साम्प्रतं कापि वार्ता न उपलभ्यते
   randomInstance: मां विस्मापय
-  randomInstanceHint: स्वसङ्ग्रहालयात् यादृच्छिकम् उदाहरणं प्रति गच्छ
+  randomInstanceHint: स्वसङ्ग्रहालयात् यादृच्छिकम् उदाहरणं प्रति गच्छ।
   totalPlaytime: कुलक्रीडासमयः
   aiAssistant: AI सहायकः
   aiAssistantDesc: मोड्-स्थापनाय, दोषनिवारणाय, उदाहरणप्रबन्धनाय वा AI पृच्छ
@@ -3168,7 +3170,7 @@ bigPicture:
   selectControllerTitle: नियन्त्रकं चिनु
   selectControllerHint: '{count} नियन्त्रकाः सन्धिताः — कः बृहच्चित्रं नियन्त्रयति इति चिनु।'
   switchController: नियन्त्रकं परिवर्तय
-  switchControllerHint: सक्रियं नियन्त्रकं परिवर्तय
+  switchControllerHint: सक्रियं नियन्त्रकं परिवर्तय।
   controllerSlot: 'नियन्त्रकः #{index}'
   pcNoticeTitle: क्रीडाफलकेभ्यः दूरदर्शनेभ्यश्च निर्मितम्
   pcNoticeBody: कोऽपि नियन्त्रकः न लब्धः। बृहच्चित्रप्रकारः क्रीडाफलकेन सह उत्तमरूपेण कार्यं करोति, तथापि भवान् कुञ्जीपटलेन मूषकेण च सञ्चरितुं शक्नोति अथवा कदापि सङ्गणकप्रकारं प्रति प्रत्यागन्तुं शक्नोति।
@@ -3240,7 +3242,7 @@ bigPicture:
   createGame: सृजतु
   creatingGame: रच्यते…
   accountSwitcherTitle: खातानि
-  accountSwitcherHint: सक्रियं खातं चिनु अथवा नूतनं योजय
+  accountSwitcherHint: सक्रियं खातं चिनु अथवा नूतनं योजय।
   currentAccount: वर्तमानम्
   tokenExpired: सत्रं समाप्तम्
   addAccount: नूतनं खातं योजय
@@ -3542,7 +3544,7 @@ dedicatedServer:
   lodgeBrandTitle: "Together Lodge"
   lodgeBrandSubtitle: "Pay-as-you-play dedicated cloud server with saved worlds & one-click modpack deployment."
   expectedPlayersLabel: "Expected players"
-  expectedPlayersHint: "Pick your group size — specs scale automatically"
+  expectedPlayersHint: "Pick your group size — specs scale automatically।"
   expectedPlayersRange: "{range} players"
   playerTierCampShort: "Vanilla & light mods"
   playerTierLodgeShort: "Modded & standard"

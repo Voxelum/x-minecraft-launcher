@@ -76,11 +76,11 @@ backup:
   description: Ayarlarınızı, koleksiyonlarınızı, temalarınızı ve oyun örneklerinizi yedekleyin ve geri yükleyin.
   launcherData: Başlatıcı Verileri
   includeSettingsTitle: Başlatıcı Ayarları
-  includeSettingsHint: Genel tercihler, dil, geliştirici modu ve görünüm ayarları
+  includeSettingsHint: Genel tercihler, dil, geliştirici modu ve görünüm ayarları.
   includeCollectionsTitle: Kaydedilen Koleksiyonlar
-  includeCollectionsHint: Başlatıcı tarafından yönetilen mod ve kaynak koleksiyonları
+  includeCollectionsHint: Başlatıcı tarafından yönetilen mod ve kaynak koleksiyonları.
   includeThemesTitle: Özel Temalar ve Medya
-  includeThemesHint: Tema renkleri, özel CSS stilleri ve arka plan medyası
+  includeThemesHint: Tema renkleri, özel CSS stilleri ve arka plan medyası.
   instances: Örnekler (Instances)
   selectAll: Tümünü Seç
   deselectAll: Seçimi Kaldır
@@ -144,11 +144,11 @@ backup:
   changeFile: Dosyayı Değiştir
   dataToRestore: Geri Yüklenecek Veriler
   restoreSettings: Ayarları Geri Yükle
-  restoreSettingsHint: Mevcut başlatıcı tercihlerini yedek kopyayla değiştir
+  restoreSettingsHint: Mevcut başlatıcı tercihlerini yedek kopyayla değiştir.
   restoreCollections: Koleksiyonları Geri Yükle
-  restoreCollectionsHint: Kaydedilen koleksiyonları içe aktar ve birleştir
+  restoreCollectionsHint: Kaydedilen koleksiyonları içe aktar ve birleştir.
   restoreThemes: Temaları ve Medyayı Geri Yükle
-  restoreThemesHint: Temaları, özel CSS ve arka plan medyasını yeniden yükle
+  restoreThemesHint: Temaları, özel CSS ve arka plan medyasını yeniden yükle.
   noLauncherDataInBackup: Bu yedek arşivinde başlatıcı ayarı veya tema bulunamadı.
   conflictStrategyTitle: Örnek Adı Çakışması Yönetimi
   conflictRename: Mevcut olanı koru ve geri yükleneni yeniden adlandır (örn. name-restored)
@@ -167,7 +167,7 @@ backup:
   portableArchiveNoticeTitle: Taşınabilir Tek Dosyalı Yedekler
   portableArchiveNoticeDescription: Yedekler tek bir .xmclbackup arşivi olarak kaydedilir. USB belleğe kopyalayabilir veya bulut hizmetleriyle eşitleyebilirsiniz.
   autoBackupTitle: Arka Planda Otomatik Yedekleme
-  autoBackupDescription: Seçilen bir veya daha fazla örneği zamanlamaya göre arka planda otomatik olarak yedekleyin
+  autoBackupDescription: Seçilen bir veya daha fazla örneği zamanlamaya göre arka planda otomatik olarak yedekleyin.
   autoBackupStatusRunning: Yedekleniyor...
   autoBackupStatusEnabled: Aktif
   autoBackupStatusDisabled: Devre Dışı
@@ -542,11 +542,11 @@ instance:
   authorHint: Bu instance'ın oluşturucusunun veya takımının adı
   deleteSavesTitle: Bu örnekte {count} kayıt dosyası var. Onlarla ne yapılmalı?
   deleteSavesShared: Paylaşılan kayıtlara taşı
-  deleteSavesSharedHint: Dünyalar paylaşılan kayıtlar klasörüne taşınır ve tüm örneklerde kullanılabilir kalır
+  deleteSavesSharedHint: Dünyalar paylaşılan kayıtlar klasörüne taşınır ve tüm örneklerde kullanılabilir kalır.
   deleteSavesDelete: Örnek ile birlikte sil
-  deleteSavesDeleteHint: Dünyalar örnek ile birlikte kalıcı olarak silinir ve geri getirilemez
+  deleteSavesDeleteHint: Dünyalar örnek ile birlikte kalıcı olarak silinir ve geri getirilemez.
   deleteSavesMoveToTrash: Örnekle birlikte çöp kutusuna taşı
-  deleteSavesMoveToTrashHint: Dünyalar örnekle birlikte çöp kutusuna gider ve oradan geri yüklenebilir
+  deleteSavesMoveToTrashHint: Dünyalar örnekle birlikte çöp kutusuna gider ve oradan geri yüklenebilir.
   changeIcon: Simgeyi Değiştir
   contents: İçerik
   current: Mevcut Instance
@@ -583,7 +583,7 @@ instance:
   preExecCommand: Ön-Yürütme Komutu
   preExecCommandHint: Minecraft başlatılmadan önce yürütülecek komut
   prependCommand: Komut Ekle (Başa)
-  prependCommandHint: Bu, tüm başlatma komutlarından önce bu komutu ekleyecektir
+  prependCommandHint: Bu komutu diğer tüm başlatma komutlarının önüne ekler
   requireName: İsim gereklidir
   resolution: Çözünürlük
   resolutionPreset: Çözünürlük Ön Ayarı
@@ -662,17 +662,18 @@ instanceLauncher:
   title: Tüm örnekler
 instanceSetting:
   disableAuthlibInjector: Authlib injector'ı devre dışı bırak
-  disableAuthlibInjectorDescription: Üçüncü taraf bir cilt (skin) sistemi kullanıyorsanız. Authlib injector, cildin oyunda görüntülenmesine yardımcı olabilir.
+  disableAuthlibInjectorDescription: XMCL'nin, üçüncü parti skin sunucularının oyunda skin göstermek için güvendiği authlib-injector eklentisini kurmasını durdurur.
   disableElyByAuthlib: Ely.by'ın authlib değişimini devre dışı bırak
-  disableElyByAuthlibDescription: Ely.by, cildi herhangi bir sunucuda evrensel olarak görüntülemek için benzersiz bir authlib değişimine sahiptir.
+  disableElyByAuthlibDescription: Herhangi bir sunucuda skin gösteren ely.by authlib değiştiricisini devre dışı bırakır.
   fastLaunch: Hızlı Başlat
-  fastLaunchHint: Kullanıcı durumunu ve mevcut düzeltilmemiş sorunları yoksay
+  fastLaunchHint: Kullanıcı durumunu ve mevcut düzeltilmemiş sorunları yoksay.
   hideLauncher: Başlattıktan sonra başlatıcıyı gizle
+  hideLauncherDescription: Oyun penceresi hazır olduğunda başlatıcı penceresini gizler. Sistem tepsisinden geri getirin.
   icon: Bir resim seçin
   showLog: Minecraft Günlüğünü Göster
-  showLogHint: Bu, oyun başladıktan sonra Minecraft günlüğünü yayınlamak için bir pencere açacaktır
+  showLogHint: Oyun başladıktan sonra Minecraft günlüğünü akıtan bir pencere açar.
   syncGameLanguage: Oyun Dilini Senkronize Et
-  syncGameLanguageDescription: Başlatma sırasında Minecraft dilini başlatıcı diliyle otomatik olarak senkronize et
+  syncGameLanguageDescription: Başlatma sırasında Minecraft dilini başlatıcı diliyle otomatik olarak senkronize et.
 instanceTemplate:
   ftb: Bu bir FTB mod paketidir
   preview: Mod Paketi Önizlemesi
@@ -687,8 +688,8 @@ instanceUpdate:
   noFiles: Dosya değişikliği yok
 instances:
   add: Örnek Oluştur
-  addCurseForgeDescription: CurseForge veri klasöründen içe aktar. CurseForge'un kök veri klasörünü seçmeniz gerekir
-  addDescription: Sıfırdan yeni bir instance oluştur
+  addCurseForgeDescription: CurseForge veri klasöründen içe aktar. CurseForge'un kök veri klasörünü seçmeniz gerekir.
+  addDescription: Sıfırdan yeni bir instance oluştur.
   addMMCDescription: Mevcut MultiMC instance'ını içe aktar. MultiMC'den veri klasörünü seçmeniz gerekir.
   addModrinthDescription: Mevcut Modrinth instance'ını içe aktar. Modrinth kök veri klasörünü seçmeniz gerekir.
   addVanilla: Vanilla benzeri Minecraft'tan oluştur
@@ -981,7 +982,7 @@ mod:
   folderIcon: Klasör Simgesi
   pinGroup: Üste Sabitle
   pinToTop: Üste Sabitle
-  pinToTopHint: Klasör listenin en üstünde görünecektir
+  pinToTopHint: Klasör listenin en üstünde görünecektir.
   pinned: Sabitlendi
   unpinGroup: Klasör Sabitlemesini Kaldır
   customColor: Özel Renk
@@ -1055,7 +1056,7 @@ modpack:
   emitModrinthStrictDescription: Sadece modrinth belgesinde listelenen 4 alandan URL'lere izin verilir
   export: Mod Paketi Olarak Dışa Aktar
   exportDirectory: Dışa Aktarma Dizini
-  exportDirectoryDescription: Mod paketi varsayılan olarak İndirilenler klasörüne aktarılacaktır
+  exportDirectoryDescription: Mod paketi varsayılan olarak İndirilenler klasörüne aktarılacaktır.
   includeAssets: Varlıkları Dahil Et
   includes: Dahil edilecek dosyalar
   modpackVersion: Mod Paketi Sürümü
@@ -1063,8 +1064,8 @@ modpack:
   overrides: Geçersiz Kılmalar (Overrides)
   url: URL
   urlHint: Mod paketinizin ana sayfa url'si
-  emitCurseforgeDescription: CurseForge için standart zip mod paketi arşivi
-  emitModrinthDescription: Hızlı CDN indirmeleri ile hafif resmi biçim
+  emitCurseforgeDescription: CurseForge için standart zip mod paketi arşivi.
+  emitModrinthDescription: Hızlı CDN indirmeleri ile hafif resmi biçim.
   emitPackwiz: Packwiz Mod Paketini Dışa Aktar
   emitPackwizDescription: Hafif git dostu biçim (pack.toml, index.toml ve .pw.toml dosyaları)
   exportSuccess: Mod paketi başarıyla dışa aktarıldı!
@@ -1072,7 +1073,7 @@ modpack:
   exportSkippedFiles: Dışa aktarma sırasında okunamayan veya kilitli {count} dosya atlandı
   exportFailed: Mod paketi dışa aktarılamadı
   skippedFilesDialogTitle: Bazı dosyalar dışa aktarılamadı
-  skippedFilesDialogDescription: Mod paketi oluşturuldu, ancak {count} dosya atlandı
+  skippedFilesDialogDescription: Mod paketi oluşturuldu, ancak {count} dosya atlandı.
   skippedReasonEperm: Erişim reddedildi (işletim sistemi veya başka bir işlem tarafından kilitlendi)
   skippedReasonEbusy: Dosya başka bir program tarafından kullanılıyor
   skippedReasonEnoent: Dosya bulunamadı veya bozuk
@@ -1776,7 +1777,7 @@ server:
   bindUpstream: Üst kaynak olarak bağla
   boundUpstream: Üst sunucu bağlandı
   boundUpstreamHint: Bu örnek bağlı sunucunun Minecraft sürümünü takip eder.
-  creationHint: Lütfen sunucu adresini doldurun ve sunucuya ping atın
+  creationHint: Lütfen sunucu adresini doldurun ve sunucuya ping atın.
   editServer: Sunucuyu Düzenle
   emptyHint: Bu örneğin servers.dat dosyasında sunucu yok. Başlamak için bir tane ekleyin.
   entryCount: '{count} sunucu'
@@ -1909,7 +1910,7 @@ server:
   targetRemoteHint: SSH üzerinden sunucuya bağlanın, kurun, başlatın ve izleyin.
   unbindUpstream: Bağı kaldır
   unknown: Bilinmeyen Sunucu
-  unknownDescription: Bilinmeyen Sunucu. Lütfen Yenileyin
+  unknownDescription: Bilinmeyen Sunucu. Lütfen Yenileyin.
   unpin: Sabitlemeyi Kaldır
   upload: Sunucu Yükle
   upstreamUpToDate: Örneğiniz sunucuyla eşleşiyor ({version}).
@@ -1980,14 +1981,15 @@ setting:
   backgroundColorAboveDescription: Bu, arka plan renginin arka plan resmi veya videosunun üzerinde görüntülenmesini sağlar.
   backgroundImage: Arka plan resmi
   backgroundImageClear: temizle
-  backgroundImageDescription: Arka plan olarak bir resim seçin veya temizleyin
+  backgroundImageDescription: Arka plan olarak bir resim seçin veya temizleyin.
   backgroundImageFit:
     contain: Sığdır (Contain)
     cover: Kapla (Cover)
     name: Resim Uyumu
   backgroundImageUrl: Resim URL'si
   backgroundImageUrlPlaceholder: Resim için HTTP/HTTPS URL'si girin
-  backgroundMusic: Tema Arka Plan Müziği
+  backgroundMusic: Arka plan müziği
+  backgroundMusicDescription: Ekleyeceğiniz müzik URL’lerini geçerli tema etkin olduğu sürede arka plan sesi olarak çalar.
   backgroundMusicUrl: Müzik URL'si
   backgroundMusicUrlPlaceholder: Müzik için HTTP/HTTPS URL'si girin
   backgroundType: Arka Plan Türü
@@ -1999,11 +2001,11 @@ setting:
     particle: Parçacık
     video: Video
   backgroundVideo: Arka Plan Videosu
-  backgroundVideoDescription: Video seçin veya temizleyin
+  backgroundVideoDescription: Video seçin veya temizleyin.
   backgroundVideoUrl: Video URL'si
   backgroundVideoUrlPlaceholder: Video için HTTP/HTTPS URL'si girin
   backgroundVideoVolume: Video ses seviyesi
-  backgroundVideoVolumeDescription: Video ses seviyesini ayarlamak için sürükleyin
+  backgroundVideoVolumeDescription: Video ses seviyesini ayarlamak için sürükleyin.
   changeRootLocation: Değiştir
   checkUpdate: Güncellemeyi Kontrol Et
   colorTheme:
@@ -2020,9 +2022,9 @@ setting:
     sideBarColor: Kenar Çubuğu Rengi
     warningColor: Uyarı Rengi
   darkTheme: Tema
-  darkThemeDescription: Koyu veya açık tema arasında seçim yapın
+  darkThemeDescription: Koyu veya açık tema arasında seçim yapın.
   developerMode: Geliştirici Modu
-  developerModeDescription: Geliştirici Modu kendi modlarınızı test etmek içindir
+  developerModeDescription: Geliştirici Modu kendi modlarınızı test etmek içindir.
   apiEnvironment: API Ortamı
   apiEnvironmentDescription: Bağlanılacak XMCL arka uç ortamını seçin. Staging izole test sunucuları ve ayrı hesap oturumları kullanır; uygulanması için yeniden başlatma gerekir.
   apiEnvironmentOverriddenDescription: Bu oturum için XMCL_API_ENV ortam değişkeni tarafından kontrol ediliyor.
@@ -2033,18 +2035,18 @@ setting:
   apiEnvironmentRestartHint: "Yeni API ortamını uygulamak için XMCL'yi yeniden başlatın."
   apiEnvironmentRestartNow: Şimdi Yeniden Başlat
   disableTelemetry: Telemetriyi Devre Dışı Bırak
-  disableTelemetryDescription: XMCL oyun başlatma ve kullanıcı giriş olaylarını toplayacaktır.
+  disableTelemetryDescription: XMCL'nin oyun başlatma ve oturum açma gibi kullanım olayları göndermesini durdurur.
   enableDedicatedGPUOptimization: Özel GPU Ata
   enableDedicatedGPUOptimizationDescription: Bu seçenek Minecraft işlemine özel GPU atayacaktır.
   enableDiscord: Discord Durumunu Etkinleştir
-  enableDiscordDescription: Bu, Discord durumunu başlatıcıya güncelleyecektir
+  enableDiscordDescription: Profilinizde XMCL etkinliğinizi göstermek için Discord Rich Presence'ı bağlar.
   enableSandbox: İşlem Korumalı Alanını (Sandbox) Etkinleştir
   enableSandboxDescription: Hassas dosyaları korumak için Minecraft işlemlerini işletim sistemi korumalı alanı (AppContainer / Seatbelt / Bubblewrap) kullanarak izole eder.
   moveToTrash: Silinen öğeleri çöp kutusuna taşı
   moveToTrashDescription: Örnekler, kayıtlar ve diğer silinen dosyalar kalıcı olarak silinmek yerine sistem çöp kutusuna taşınır ve gerektiğinde geri alınabilir.
   enterUrl: URL Girin
   exportSettings: Ayarları Dışa Aktar
-  exportSettingsHint: Mevcut ayarlarınızı bir dosyaya kaydedin
+  exportSettingsHint: Mevcut ayarlarınızı bir dosyaya kaydedin.
   general: Genel
   generalHint: "Dil, depolama konumu, silme davranışı, sandbox ve geliştirici seçenekleri."
   githubRelease: Github Yayını
@@ -2053,7 +2055,7 @@ setting:
   globalSetting: Instance varsayılanları
   globalSettingHint: Instance varsayılan olarak bu ayarları kullanacaktır.
   importSettings: Ayarları İçe Aktar
-  importSettingsHint: Daha önce dışa aktarılan bir dosyadan ayarları yükleyin
+  importSettingsHint: Daha önce dışa aktarılan bir dosyadan ayarları yükleyin.
   installJava: Java’yı kur
   instanceTheme:
     activeDescription: Bu instance özel bir tema kullanıyor. Global temayı kullanmak için bunu silebilirsiniz.
@@ -2072,12 +2074,12 @@ setting:
   javaVmOptionsMergeModeMerge: Genel ve Java profili JVM seçeneklerini birleştir
   javaVmOptionsMergeModeOnly: Yalnızca Java profili JVM seçeneklerini kullan
   language: Dil
-  languageDescription: Görüntüleme dili
+  languageDescription: Başlatıcı arayüzünün görüntüleme dili.
   latestVersion: En Son Sürüm
   layout:
     default: Varsayılan Düzen
     focus: Odak Düzeni
-  layoutDescription: Tercih ettiğiniz arayüz stilini seçin
+  layoutDescription: Tercih ettiğiniz arayüz stilini seçin.
   layoutTitle: Arayüz Düzeni
   expandNewInstances: 'Yeni örnekleri genişletilmiş görünümde aç'
   expandNewInstancesDescription: 'Yeni örnekler genişletilmiş panelle açılır. Mevcut örneklerin düzeni değişmez.'
@@ -2087,10 +2089,10 @@ setting:
   linuxEnableDedicatedGPUOptimization: Özel grafik işlemcisi atama
   linuxEnableDedicatedGPUOptimizationDescription: Bu seçenek Minecraft işlemine özel bir GPU atar.
   linuxTitlebar: Yerel başlık çubuğu
-  linuxTitlebarDescription: Başlatıcı için yerel linux başlık çubuğunu kullan
+  linuxTitlebarDescription: Başlatıcı için yerel linux başlık çubuğunu kullan.
   location: Depolama konumu
   linkedDirectoriesPrimary: Birincil
-  linkedDirectoriesDescription: Birincil oyun klasörünüzü yönetin ve kopyalamadan doğrudan örneklerini, modlarını ve kayıtlarını yüklemek için ek Minecraft klasörleri bağlayın
+  linkedDirectoriesDescription: Birincil oyun klasörünüzü yönetin ve kopyalamadan doğrudan örneklerini, modlarını ve kayıtlarını yüklemek için ek Minecraft klasörleri bağlayın.
   linkedDirectoriesAdd: Klasör Ekle
   linkedDirectoriesScanAll: Tümünü Yeniden Tara
   linkedDirectoriesScan: Klasörü yeniden tara
@@ -2125,12 +2127,12 @@ setting:
     push: İt (Push)
     remove: Kaldır
     repulse: Püskürt (Repulse)
-  particleModeDescription: Parçacık tıklama davranışını seçin
+  particleModeDescription: Parçacık tıklama davranışını seçin.
   privacyPresence: "Gizlilik ve presence"
   privacyPresenceDescription: "Cihazınızdan hangi bilgilerin ayrıldığını kontrol edin: telemetri, yayın gizliliği ve Discord Rich Presence."
   quickLaunchSettings: Hızlı Başlatma
   replaceNative: Yerel Kütüphaneleri Değiştir
-  replaceNativeDescription: Yerel kütüphaneleri bilgisayarınızın mimarisine göre değiştirin.
+  replaceNativeDescription: Yerel kütüphaneleri cihazınızın mimarisine uygun olanlarıyla değiştirin. Yalnızca ARM cihazlarda ve yerel kütüphaneleri ARM desteklemeyen 1.19'dan önceki Minecraft sürümleri için gereklidir.
   replaceNatives:
     all: Tümü
     legacy: Sadece Eski Sürüm
@@ -2152,13 +2154,13 @@ setting:
   showRootLocation: Göster
   sidebarAlign: Kenar Çubuğu Hizalaması
   sidebarAutoHide: Kenar Çubuğunu Otomatik Gizle
-  sidebarAutoHideHint: Kenar çubuğunu otomatik olarak gizle ve üzerine gelindiğinde göster
+  sidebarAutoHideHint: Kenar çubuğunu otomatik olarak gizle ve üzerine gelindiğinde göster.
   sidebarClassic: Klasik
   sidebarNotch: Çentik
   sidebarPosition: Kenar Çubuğu Konumu
   sidebarScale: Kenar Çubuğu Ölçeği
   sidebarStyle: Kenar Çubuğu Stili
-  sidebarStyleHint: Klasik ve modern çentik tasarımı arasında seçim yapın
+  sidebarStyleHint: Klasik ve modern çentik tasarımı arasında seçim yapın.
   sidebarTabLayout: Düzen
   sidebarTabItems: Öğeler ve Sıralama
   sidebarTabTools: Ek Araçlar
@@ -2171,23 +2173,23 @@ setting:
   sidebarShapeCircle: Daire
   sidebarShapeSquare: Kare
   sidebarCompact: Kompakt Mod
-  sidebarCompactHint: Daha dar simge aralığıyla daha ince bir kenar çubuğu kullan
+  sidebarCompactHint: Daha dar simge aralığıyla daha ince bir kenar çubuğu kullan.
   sidebarShowDividers: Ayırıcıları Göster
-  sidebarShowDividersHint: Kenar çubuğu bölümleri arasında ayırıcı çizgiler göster
+  sidebarShowDividersHint: Kenar çubuğu bölümleri arasında ayırıcı çizgiler göster.
   sidebarShowInstances: Örnek Listesini Göster
-  sidebarShowInstancesHint: Örneklerinizi ve klasörlerinizi doğrudan kenar çubuğunda göster
+  sidebarShowInstancesHint: Örneklerinizi ve klasörlerinizi doğrudan kenar çubuğunda göster.
   sidebarShowAddInstance: Örnek Ekle Düğmesini Göster
-  sidebarShowAddInstanceHint: Kenar çubuğunda hızlı örnek oluşturma (+) düğmesini göster
+  sidebarShowAddInstanceHint: Kenar çubuğunda hızlı örnek oluşturma (+) düğmesini göster.
   sidebarNotchStyle: Çentik Yerleştirme Stili
   sidebarNotchFloating: Yüzen
   sidebarNotchAttached: Kenara Sabitlenmiş
   sidebarNotchShowTrigger: Kenar Göstergesini Göster
-  sidebarNotchShowTriggerHint: Çentik kenar çubuğu gizliyken kenarda hafif bir gösterge göster
+  sidebarNotchShowTriggerHint: Çentik kenar çubuğu gizliyken kenarda hafif bir gösterge göster.
   sidebarNotchHideDelay: Otomatik Gizleme Gecikmesi
   sidebarNotchMaxInstances: Görünür Örnekler
   sidebarAlwaysVisible: Her zaman görünür
   sidebarDragHint: Sıralamak veya bölümler arasında taşımak için öğeleri buraya ya da doğrudan kenar çubuğuna sürükleyin. Ayarlar her zaman görünür kalır.
-  sidebarDragNotchHint: Serbestçe taşımak için sürükleyin veya sabitlemek için bir kenara yakın bırakın
+  sidebarDragNotchHint: Serbestçe taşımak için sürükleyin veya sabitlemek için bir kenara yakın bırakın.
   sidebarSectionTop: Üst Bölüm
   sidebarSectionBottom: Alt Bölüm
   sidebarSectionEmpty: "Bu bölümde öğe yok."
@@ -2216,20 +2218,20 @@ setting:
   sidebarHoverScale: Yakınlaştır
   sidebarHoverLift: Yükselt
   sidebarShowBorder: Cam Kenarlık
-  sidebarShowBorderHint: Kenar çubuğunun etrafına hafif, yarı saydam bir kenarlık ekle
+  sidebarShowBorderHint: Kenar çubuğunun etrafına hafif, yarı saydam bir kenarlık ekle.
   sidebarAutoHideShortcutHint: Üzerine gelinmediğinde otomatik gizle (göz atmak için Alt+S)
   sidebarExport: Dışa Aktar
   sidebarExportCopied: Kopyalandı
   sidebarImport: İçe Aktar
   sidebarImportPlaceholder: Dışa aktarılan kenar çubuğu JSON yapılandırmasını yapıştırın...
-  sidebarImportHint: Uygulamak için daha önce dışa aktarılan bir JSON yapılandırması yapıştırın
+  sidebarImportHint: Uygulamak için daha önce dışa aktarılan bir JSON yapılandırması yapıştırın.
   sidebarImportInvalid: Geçersiz kenar çubuğu JSON yapılandırması
   sidebarImportApply: Uygula
   sidebarCategoryAll: Tümü
   sidebarCategoryInstance: Örnek
   sidebarCategoryUtility: Yardımcı Araçlar
   streamerMode: Yayıncı Modu
-  streamerModeDescription: Bu, başlatıcıda e-posta gibi özel bilgilerinizi gizleyecektir.
+  streamerModeDescription: Yayın veya kayıt sırasında başlatıcıda e-postanız gibi hesap detaylarını gizler.
   theme:
     dark: Koyu Tema
     light: Açık Tema
@@ -2251,7 +2253,7 @@ setting:
   useBmclAPI: BMCL API Kullan
   useBmclAPIDescription: Çin Anakarasındayken Minecraft indirmek için BMCLAPI kullanın. (Çin Anakarasında değilseniz bu sizi etkilemez)
   useProxy: HTTP Proxy
-  useProxyDescription: Http isteği için proxy sunucu adresi
+  useProxyDescription: Http isteği için proxy sunucu adresi.
   viewBackgroundMusic: Müzikleri Görüntüle
   setAsBackground:
     global: Başlatıcı arka planı yap
@@ -2259,9 +2261,9 @@ setting:
     successGlobal: Arka plan resmi güncellendi.
     successInstance: Örnek arka plan resmi güncellendi.
     failed: Arka plan resmi ayarlanamadı
-  aboutBmclDescription: BMCL API, Çin Anakarası'ndaki kullanıcılar için kolay indirmeler sağlar
+  aboutBmclDescription: BMCL API, Çin Anakarası'ndaki kullanıcılar için kolay indirmeler sağlar.
   aboutContributors: 🧑‍💻 Katkıda Bulunanlar 🧑‍💻
-  aboutDenoDescription: XMCL, sunucusuz JavaScript uygulamaları için Deno Deploy'un sorunsuz platformundan yararlanır
+  aboutDenoDescription: XMCL, sunucusuz JavaScript uygulamaları için Deno Deploy'un sorunsuz platformundan yararlanır.
   aboutLicense: MIT LİSANSI
   aboutLicenseInfo: Windows'ta ücretsiz kod imzalama SignPath.io tarafından, sertifika ise SignPath Foundation tarafından sağlanmaktadır
   aboutSponsors: 😇 Sponsorlar 😇
@@ -2293,13 +2295,13 @@ setting:
   devModeLabel: GELİŞTİRİCİ
   livePreview: Canlı Önizleme
   sidebarShowOnlyPinned: Yalnızca Sabitlenmiş Örnekleri Göster
-  sidebarShowOnlyPinnedHint: Kenar çubuğunda yalnızca sabitlenmiş örnekleri göster
+  sidebarShowOnlyPinnedHint: Kenar çubuğunda yalnızca sabitlenmiş örnekleri göster.
   multiplayerTransport: Together aktarımı
   multiplayerTransportDescription: Together tarafından kullanılan WebRTC uygulamasını seçin. Aktarımın değiştirilmesi etkin eşlerin bağlantısını keser.
   aiAgentApiKeyClear: Anahtarı temizle
   aiAgentApiKeyEmpty: API anahtarınızı yapıştırın
   aiAgentApiKeyNotNeeded: Gerekli değil
-  aiAgentApiKeyNotNeededHint: Bu sağlayıcı yerel olarak çalışır ve API anahtarı gerektirmez
+  aiAgentApiKeyNotNeededHint: Bu sağlayıcı yerel olarak çalışır ve API anahtarı gerektirmez.
   aiAgentApiKeySaved: Kaydedildi
   aiAgentApiKeyStored: Anahtar kaydedildi - değiştirmek için yazın
   aiAgentBuiltin: Yerleşik
@@ -2343,9 +2345,9 @@ setting:
     sortDescending: "Z–A"
 settingLabel:
   global: Global
-  globalHint: Bu ayar global ayarı takip edecektir
+  globalHint: Bu ayar global ayarı takip edecektir.
   local: Yerel
-  localHint: Bu ayar mevcut instance tarafından değiştirildi
+  localHint: Bu ayar mevcut instance tarafından değiştirildi.
 setup:
   layout:
     description: Based on your previous launcher and playstyles, here is the layout we recommend. You can pick any option below.
@@ -2481,7 +2483,7 @@ shaderPack:
   manage: Gölgelendirici Paketlerini Yönet
   name: Gölgelendirici Paketi
   noShaderMod: Gölgelendirici Modu Yüklü Değil
-  noShaderModHint: Gölgelendirici modu olmadan gölgelendirici kullanamazsınız
+  noShaderModHint: Gölgelendirici modu olmadan gölgelendirici kullanamazsınız.
   noShaderModInstallHint: Gölgelendirici paketini yüklemek için aşağıdaki modlardan birini yüklemeniz gerekir.
   searchHint: Gölgelendirici Paketi Ara
   selectSearchHint: Gölgelendirici Paketi ara ve seç
@@ -3162,7 +3164,7 @@ bigPicture:
   newsSubtitle: En son Minecraft güncellemeleri ve XMCL Blog yazıları
   newsEmpty: Şu anda haber bulunmuyor
   randomInstance: Beni Şaşırt
-  randomInstanceHint: Kütüphanenizden rastgele bir örneğe geçin
+  randomInstanceHint: Kütüphanenizden rastgele bir örneğe geçin.
   totalPlaytime: Toplam Oynama Süresi
   aiAssistant: Yapay Zeka Asistanı
   aiAssistantDesc: Mod yüklemek, çökmeleri düzeltmek veya örnekleri yönetmek için yapay zekadan yardım isteyin
@@ -3170,7 +3172,7 @@ bigPicture:
   selectControllerTitle: Kontrolcü Seç
   selectControllerHint: "{count} kontrolcü bağlı — Big Picture'ı hangisinin kontrol edeceğini seçin."
   switchController: Kontrolcüyü Değiştir
-  switchControllerHint: Etkin kontrolcüyü değiştir
+  switchControllerHint: Etkin kontrolcüyü değiştir.
   controllerSlot: 'Kontrolcü #{index}'
   pcNoticeTitle: Oyun kumandaları ve TV'ler için tasarlandı
   pcNoticeBody: Kontrolcü algılanmadı. Big Picture Modu en iyi oyun kumandasıyla çalışır, ancak yine de klavye ve fare ile gezinebilir veya istediğiniz zaman Masaüstü Moduna dönebilirsiniz.
@@ -3242,7 +3244,7 @@ bigPicture:
   createGame: Oluştur
   creatingGame: Oluşturuluyor…
   accountSwitcherTitle: Hesaplar
-  accountSwitcherHint: Etkin bir hesap seçin veya yeni bir hesap ekleyin
+  accountSwitcherHint: Etkin bir hesap seçin veya yeni bir hesap ekleyin.
   currentAccount: Geçerli
   tokenExpired: Oturum Süresi Doldu
   addAccount: Yeni Hesap Ekle
@@ -3544,7 +3546,7 @@ dedicatedServer:
   lodgeBrandTitle: "Together Lodge"
   lodgeBrandSubtitle: "Pay-as-you-play dedicated cloud server with saved worlds & one-click modpack deployment."
   expectedPlayersLabel: "Expected players"
-  expectedPlayersHint: "Pick your group size — specs scale automatically"
+  expectedPlayersHint: "Pick your group size — specs scale automatically."
   expectedPlayersRange: "{range} players"
   playerTierCampShort: "Vanilla & light mods"
   playerTierLodgeShort: "Modded & standard"

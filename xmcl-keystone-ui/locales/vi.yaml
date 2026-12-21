@@ -174,11 +174,11 @@ backup:
   description: Sao lưu và khôi phục cài đặt, bộ sưu tập, giao diện và các phiên bản trò chơi của bạn.
   launcherData: Dữ liệu trình khởi chạy
   includeSettingsTitle: Cài đặt trình khởi chạy
-  includeSettingsHint: Tùy chọn chung, ngôn ngữ, chế độ nhà phát triển và giao diện
+  includeSettingsHint: Tùy chọn chung, ngôn ngữ, chế độ nhà phát triển và giao diện.
   includeCollectionsTitle: Bộ sưu tập đã lưu
-  includeCollectionsHint: Bộ sưu tập mod và tài nguyên do trình khởi chạy quản lý
+  includeCollectionsHint: Bộ sưu tập mod và tài nguyên do trình khởi chạy quản lý.
   includeThemesTitle: Giao diện & Phương tiện tùy chỉnh
-  includeThemesHint: Màu chủ đề, CSS tùy chỉnh và hình nền
+  includeThemesHint: Màu chủ đề, CSS tùy chỉnh và hình nền.
   instances: Phiên bản (Instances)
   selectAll: Chọn tất cả
   deselectAll: Bỏ chọn tất cả
@@ -242,11 +242,11 @@ backup:
   changeFile: Đổi tệp
   dataToRestore: Dữ liệu cần khôi phục
   restoreSettings: Khôi phục cài đặt
-  restoreSettingsHint: Ghi đè tùy chọn hiện tại bằng bản sao lưu
+  restoreSettingsHint: Ghi đè tùy chọn hiện tại bằng bản sao lưu.
   restoreCollections: Khôi phục bộ sưu tập
-  restoreCollectionsHint: Nhập và hợp nhất các bộ sưu tập đã lưu
+  restoreCollectionsHint: Nhập và hợp nhất các bộ sưu tập đã lưu.
   restoreThemes: Khôi phục giao diện & phương tiện
-  restoreThemesHint: Cài đặt lại giao diện, CSS tùy chỉnh và phương tiện nền
+  restoreThemesHint: Cài đặt lại giao diện, CSS tùy chỉnh và phương tiện nền.
   noLauncherDataInBackup: Không tìm thấy cài đặt hoặc giao diện trong bản sao lưu này.
   conflictStrategyTitle: Xử lý trùng tên phiên bản
   conflictRename: 'Giữ bản hiện có và đổi tên bản khôi phục (ví dụ: name-restored)'
@@ -265,7 +265,7 @@ backup:
   portableArchiveNoticeTitle: Sao lưu một tệp di động
   portableArchiveNoticeDescription: Bản sao lưu được lưu dưới dạng tệp .xmclbackup duy nhất, dễ dàng sao chép sang USB hoặc đồng bộ đám mây.
   autoBackupTitle: Tự động sao lưu dưới nền
-  autoBackupDescription: Tự động sao lưu một hoặc nhiều phiên bản đã chọn trong nền theo lịch trình
+  autoBackupDescription: Tự động sao lưu một hoặc nhiều phiên bản đã chọn trong nền theo lịch trình.
   autoBackupStatusRunning: Đang sao lưu...
   autoBackupStatusEnabled: Đang bật
   autoBackupStatusDisabled: Đã tắt
@@ -650,11 +650,11 @@ instance:
   authorHint: Tên người tạo hoặc nhóm của instance này
   deleteSavesTitle: Instance này chứa {count} tệp lưu. Chuyện gì sẽ xảy ra với chúng?
   deleteSavesShared: Chuyển sang lưu chia sẻ
-  deleteSavesSharedHint: Thế giới chuyển vào thư mục lưu chia sẻ và vẫn khả dụng cho mọi instance
+  deleteSavesSharedHint: Thế giới chuyển vào thư mục lưu chia sẻ và vẫn khả dụng cho mọi instance.
   deleteSavesDelete: Xóa cùng instance
-  deleteSavesDeleteHint: Thế giới bị xóa vĩnh viễn cùng instance và không thể khôi phục
+  deleteSavesDeleteHint: Thế giới bị xóa vĩnh viễn cùng instance và không thể khôi phục.
   deleteSavesMoveToTrash: Chuyển vào thùng rác cùng instance
-  deleteSavesMoveToTrashHint: Các thế giới sẽ vào thùng rác cùng instance và có thể khôi phục từ đó
+  deleteSavesMoveToTrashHint: Các thế giới sẽ vào thùng rác cùng instance và có thể khôi phục từ đó.
   changeIcon: Thay đổi biểu tượng
   contents: Nội dung
   current: Phiên bản hiện tại
@@ -704,7 +704,7 @@ instance:
   preExecCommand: Lệnh thực thi trước (Pre-Execute)
   preExecCommandHint: Lệnh cần thực thi trước khi khởi chạy Minecraft
   prependCommand: Lệnh thêm vào trước (Prepend)
-  prependCommandHint: Thao tác này sẽ thêm lệnh này vào trước tất cả các lệnh khởi chạy
+  prependCommandHint: Đặt lệnh này trước tất cả các lệnh khởi động khác
   requireName: Tên là bắt buộc
   resolution: Độ phân giải
   resolutionPreset: Độ phân giải cài sẵn
@@ -770,17 +770,18 @@ instanceLauncher:
   title: Tất cả phiên bản
 instanceSetting:
   disableAuthlibInjector: Vô hiệu hóa authlib injector
-  disableAuthlibInjectorDescription: Nếu bạn đang sử dụng hệ thống skin của bên thứ ba, authlib injector có thể giúp bạn hiển thị skin trong game.
+  disableAuthlibInjectorDescription: Ngăn XMCL cài đặt plugin authlib-injector mà các máy chủ skin bên thứ ba phụ thuộc để hiển thị skin trong game.
   disableElyByAuthlib: Vô hiệu hóa thay thế authlib của ely.by
-  disableElyByAuthlibDescription: Ely.by có một authlib thay thế độc đáo để hiển thị skin trên mọi máy chủ.
+  disableElyByAuthlibDescription: Vô hiệu hóa bản thay thế authlib của ely.by, thứ hiển thị skin trên mọi máy chủ.
   fastLaunch: Khởi chạy tăng tốc
-  fastLaunchHint: Bỏ qua trạng thái người dùng và các sự cố hiện tại chưa được khắc phục
+  fastLaunchHint: Bỏ qua trạng thái người dùng và các sự cố hiện tại chưa được khắc phục.
   hideLauncher: Ẩn trình khởi chạy sau khi khởi chạy game
+  hideLauncherDescription: Ẩn cửa sổ launcher khi cửa sổ game đã sẵn sàng. Khôi phục từ khay hệ thống.
   icon: Chọn một ảnh
   showLog: Hiển thị nhật ký Minecraft
-  showLogHint: Thao tác này sẽ hiển thị một cửa sổ để truyền nhật ký Minecraft sau khi game bắt đầu
+  showLogHint: Mở cửa sổ phát trực tuyến nhật ký Minecraft sau khi trò chơi bắt đầu.
   syncGameLanguage: Đồng bộ hóa ngôn ngữ trò chơi
-  syncGameLanguageDescription: Tự động đồng bộ hóa ngôn ngữ của Minecraft với ngôn ngữ trình khởi chạy khi khởi động
+  syncGameLanguageDescription: Tự động đồng bộ hóa ngôn ngữ của Minecraft với ngôn ngữ trình khởi chạy khi khởi động.
 instanceTemplate:
   ftb: Đây là một modpack FTB
   preview: Xem trước Modpack
@@ -795,8 +796,8 @@ instanceUpdate:
   update: Bắt đầu cập nhật
 instances:
   add: Tạo phiên bản
-  addCurseForgeDescription: Nhập từ thư mục dữ liệu CurseForge. Bạn cần chọn thư mục dữ liệu gốc của CurseForge
-  addDescription: Tạo một phiên bản mới từ đầu
+  addCurseForgeDescription: Nhập từ thư mục dữ liệu CurseForge. Bạn cần chọn thư mục dữ liệu gốc của CurseForge.
+  addDescription: Tạo một phiên bản mới từ đầu.
   addMMCDescription: Nhập phiên bản MultiMC hiện có. Bạn cần chọn thư mục dữ liệu từ MultiMC.
   addModrinthDescription: Nhập phiên bản Modrinth hiện có. Bạn cần chọn thư mục dữ liệu gốc của Modrinth.
   addPrismDescription: Nhập phiên bản PrismLauncher hiện có.
@@ -1117,7 +1118,7 @@ mod:
   folderIcon: Biểu tượng thư mục
   pinGroup: Ghim lên đầu
   pinToTop: Ghim lên đầu
-  pinToTopHint: Thư mục sẽ xuất hiện ở đầu danh sách
+  pinToTopHint: Thư mục sẽ xuất hiện ở đầu danh sách.
   pinned: Đã ghim
   unpinGroup: Bỏ ghim thư mục
   customColor: Màu tùy chỉnh
@@ -1191,7 +1192,7 @@ modpack:
   emitModrinthStrictDescription: Chỉ cho phép các URL từ 4 miền được liệt kê trong tài liệu Modrinth
   export: Xuất dưới dạng Modpack
   exportDirectory: Thư mục xuất
-  exportDirectoryDescription: Modpack sẽ được xuất vào thư mục Tải xuống theo mặc định
+  exportDirectoryDescription: Modpack sẽ được xuất vào thư mục Tải xuống theo mặc định.
   includeAssets: Bao gồm các tài nguyên
   includes: Các tệp cần bao gồm
   modpackVersion: Phiên bản Modpack
@@ -1199,8 +1200,8 @@ modpack:
   overrides: Ghi đè
   url: URL
   urlHint: URL trang chủ của modpack của bạn
-  emitCurseforgeDescription: Kho lưu trữ modpack dạng zip tiêu chuẩn cho CurseForge
-  emitModrinthDescription: Định dạng chính thức nhẹ với tải xuống CDN nhanh
+  emitCurseforgeDescription: Kho lưu trữ modpack dạng zip tiêu chuẩn cho CurseForge.
+  emitModrinthDescription: Định dạng chính thức nhẹ với tải xuống CDN nhanh.
   emitPackwiz: Xuất modpack Packwiz
   emitPackwizDescription: Định dạng nhẹ, thân thiện với git (các tệp pack.toml, index.toml và .pw.toml)
   exportSuccess: Đã xuất modpack thành công!
@@ -1208,7 +1209,7 @@ modpack:
   exportSkippedFiles: Đã bỏ qua {count} tệp không đọc được hoặc bị khóa trong quá trình xuất
   exportFailed: Xuất modpack thất bại
   skippedFilesDialogTitle: Không thể xuất một số tệp
-  skippedFilesDialogDescription: Đã tạo modpack, nhưng {count} tệp đã bị bỏ qua
+  skippedFilesDialogDescription: Đã tạo modpack, nhưng {count} tệp đã bị bỏ qua.
   skippedReasonEperm: Bị từ chối truy cập (bị khóa bởi hệ điều hành hoặc tiến trình khác)
   skippedReasonEbusy: Tệp đang được chương trình khác sử dụng
   skippedReasonEnoent: Tệp không tìm thấy hoặc bị hỏng
@@ -1977,7 +1978,7 @@ server:
   bindUpstream: Liên kết làm nguồn
   boundUpstream: Đã liên kết máy chủ nguồn
   boundUpstreamHint: Bản cài đặt này sẽ đi theo phiên bản Minecraft của máy chủ được liên kết.
-  creationHint: Vui lòng điền địa chỉ máy chủ và ping máy chủ
+  creationHint: Vui lòng điền địa chỉ máy chủ và ping máy chủ.
   editServer: Chỉnh sửa máy chủ
   emptyHint: Chưa có máy chủ nào trong servers.dat của bản cài đặt này. Hãy thêm một máy chủ.
   entryCount: '{count} máy chủ'
@@ -2110,7 +2111,7 @@ server:
   targetRemoteHint: Kết nối, cài đặt, khởi chạy và giám sát máy chủ qua SSH.
   unbindUpstream: Hủy liên kết
   unknown: Máy chủ không xác định
-  unknownDescription: Máy chủ không xác định. Vui lòng làm mới
+  unknownDescription: Máy chủ không xác định. Vui lòng làm mới.
   unpin: Bỏ ghim
   upload: Tải lên máy chủ
   upstreamUpToDate: Bản cài đặt của bạn khớp với phiên bản máy chủ ({version}).
@@ -2154,7 +2155,7 @@ setting:
   aboutLauncherNotice: KHÔNG PHẢI SẢN PHẨM CHÍNH THỨC CỦA MINECRAFT. KHÔNG ĐƯỢC PHÊ DUYỆT BỞI HOẶC LIÊN KẾT VỚI MOJANG HOẶC MICROSOFT.
   about: Giới thiệu
   aboutHint: "Kiểm tra cập nhật, thông tin giấy phép và những người đóng góp."
-  aboutBmclDescription: BMCL API cung cấp các bản tải xuống thuận tiện cho người dùng tại Trung Quốc Đại Lục
+  aboutBmclDescription: BMCL API cung cấp các bản tải xuống thuận tiện cho người dùng tại Trung Quốc Đại Lục.
   aboutContributors: 🧑‍💻 Những người đóng góp 🧑‍💻
   aboutDenoDescription: XMCL tận dụng nền tảng tiện lợi của Deno Deploy cho các ứng dụng JavaScript không máy chủ (serverless)
   aboutLicense: GIẤY PHÉP MIT
@@ -2187,7 +2188,7 @@ setting:
   backgroundColorAboveDescription: Điều này sẽ khiến màu nền hiển thị đè lên trên hình ảnh hoặc video nền.
   backgroundImage: Hình nền
   backgroundImageClear: xóa
-  backgroundImageDescription: Chọn một hình ảnh làm hình nền hoặc xóa nó
+  backgroundImageDescription: Chọn một hình ảnh làm hình nền hoặc xóa nó.
   useDesktopBackground: Sử dụng hình nền máy tính hiện tại
   backgroundImageFit:
     contain: Chứa (Contain)
@@ -2195,7 +2196,8 @@ setting:
     name: Chế độ vừa màn hình
   backgroundImageUrl: URL hình ảnh
   backgroundImageUrlPlaceholder: Nhập URL HTTP/HTTPS cho hình ảnh
-  backgroundMusic: Nhạc nền chủ đề
+  backgroundMusic: Nhạc nền
+  backgroundMusicDescription: Phát các URL nhạc bạn thêm làm âm thanh nền trong khi chủ đề hiện tại đang bật.
   backgroundMusicUrl: URL âm nhạc
   backgroundMusicUrlPlaceholder: Nhập URL HTTP/HTTPS cho nhạc
   backgroundType: Loại hình nền
@@ -2207,11 +2209,11 @@ setting:
     particle: Hạt (Particle)
     video: Video
   backgroundVideo: Video nền
-  backgroundVideoDescription: Chọn hoặc xóa video
+  backgroundVideoDescription: Chọn hoặc xóa video.
   backgroundVideoUrl: URL video
   backgroundVideoUrlPlaceholder: Nhập URL HTTP/HTTPS cho video
   backgroundVideoVolume: Âm lượng video
-  backgroundVideoVolumeDescription: Kéo để điều chỉnh âm lượng video
+  backgroundVideoVolumeDescription: Kéo để điều chỉnh âm lượng video.
   changeRootLocation: Thay đổi
   checkUpdate: Kiểm tra cập nhật
   colorTheme:
@@ -2240,10 +2242,10 @@ setting:
     title: CSS tùy chỉnh
     warning: CSS tùy chỉnh cho phép bạn tùy biến bất kỳ khía cạnh nào của trình khởi chạy. Hãy cẩn thận khi dán mã CSS từ các nguồn không đáng tin cậy, vì nó có thể thay đổi bố cục giao diện.
   darkTheme: Chủ đề
-  darkThemeDescription: Chọn giữa chủ đề tối hoặc sáng
+  darkThemeDescription: Chọn giữa chủ đề tối hoặc sáng.
   devModeLabel: DEV
   developerMode: Chế độ nhà phát triển
-  developerModeDescription: Chế độ nhà phát triển dùng để thử nghiệm các bản mod của riêng bạn
+  developerModeDescription: Chế độ nhà phát triển dùng để thử nghiệm các bản mod của riêng bạn.
   apiEnvironment: Môi trường API
   apiEnvironmentDescription: Chọn môi trường máy chủ XMCL để kết nối. Staging sử dụng máy chủ thử nghiệm tách biệt và phiên đăng nhập riêng; cần khởi động lại để áp dụng.
   apiEnvironmentOverriddenDescription: Được điều khiển bởi biến môi trường XMCL_API_ENV cho phiên này.
@@ -2254,18 +2256,18 @@ setting:
   apiEnvironmentRestartHint: Khởi động lại XMCL để áp dụng môi trường API mới.
   apiEnvironmentRestartNow: Khởi động lại ngay
   disableTelemetry: Vô hiệu hóa đo lường từ xa (Telemetry)
-  disableTelemetryDescription: XMCL sẽ thu thập dữ liệu về các sự kiện khởi chạy trò chơi và đăng nhập của người dùng.
+  disableTelemetryDescription: Ngăn XMCL gửi các sự kiện sử dụng như khởi động trò chơi và đăng nhập.
   enableDedicatedGPUOptimization: Chỉ định GPU rời
   enableDedicatedGPUOptimizationDescription: Tùy chọn này sẽ chỉ định GPU rời (Dedicated GPU) cho tiến trình Minecraft.
   enableDiscord: Bật trạng thái hoạt động Discord (Rich Presence)
-  enableDiscordDescription: Điều này sẽ cập nhật trạng thái Discord của trình khởi chạy
+  enableDiscordDescription: Kết nối Discord Rich Presence để hiển thị hoạt động XMCL của bạn trên hồ sơ.
   enableSandbox: Bật hộp cát tiến trình
   enableSandboxDescription: Cô lập các tiến trình Minecraft bằng hộp cát hệ điều hành (AppContainer / Seatbelt / Bubblewrap) để bảo vệ tệp nhạy cảm.
   moveToTrash: Chuyển mục đã xóa vào thùng rác
   moveToTrashDescription: Instance, save và các tệp khác bị xóa sẽ được chuyển vào thùng rác của hệ thống để có thể khôi phục, thay vì bị xóa vĩnh viễn.
   enterUrl: Nhập URL
   exportSettings: Xuất cài đặt
-  exportSettingsHint: Lưu các cài đặt hiện tại của bạn vào một tệp
+  exportSettingsHint: Lưu các cài đặt hiện tại của bạn vào một tệp.
   general: Chung
   generalHint: "Ngôn ngữ, vị trí lưu trữ, hành vi xóa, sandbox và tùy chọn nhà phát triển."
   githubRelease: Bản phát hành Github
@@ -2274,7 +2276,7 @@ setting:
   globalSetting: Mặc định của instance
   globalSettingHint: Các phiên bản game sẽ sử dụng các cài đặt này theo mặc định.
   importSettings: Nhập cài đặt
-  importSettingsHint: Tải các cài đặt từ một tệp đã xuất trước đó
+  importSettingsHint: Tải các cài đặt từ một tệp đã xuất trước đó.
   installJava: Cài đặt Java
   instanceTheme:
     activeDescription: Phiên bản này đang sử dụng chủ đề tùy chỉnh. Bạn có thể xóa nó để sử dụng chủ đề toàn cục.
@@ -2293,12 +2295,12 @@ setting:
   javaVmOptionsMergeModeMerge: Gộp tùy chọn JVM toàn cầu và hồ sơ Java
   javaVmOptionsMergeModeOnly: Chỉ sử dụng tùy chọn JVM hồ sơ Java
   language: Ngôn ngữ
-  languageDescription: Ngôn ngữ hiển thị
+  languageDescription: Ngôn ngữ hiển thị của giao diện launcher.
   latestVersion: Phiên bản mới nhất
   layout:
     default: Bố cục mặc định
     focus: Bố cục tập trung
-  layoutDescription: Chọn phong cách giao diện ưa thích của bạn
+  layoutDescription: Chọn phong cách giao diện ưa thích của bạn.
   layoutTitle: Bố cục giao diện
   expandNewInstances: 'Mở phiên bản mới ở chế độ mở rộng'
   expandNewInstancesDescription: 'Phiên bản mới mở với bảng điều khiển mở rộng. Bố cục của các phiên bản hiện có không thay đổi.'
@@ -2308,11 +2310,11 @@ setting:
   linuxEnableDedicatedGPUOptimization: Chỉ định bộ xử lý đồ họa rời
   linuxEnableDedicatedGPUOptimizationDescription: Tùy chọn này chỉ định một GPU rời cho tiến trình Minecraft.
   linuxTitlebar: Thanh tiêu đề hệ thống
-  linuxTitlebarDescription: Sử dụng thanh tiêu đề mặc định của hệ điều hành Linux cho trình khởi chạy
+  linuxTitlebarDescription: Sử dụng thanh tiêu đề mặc định của hệ điều hành Linux cho trình khởi chạy.
   livePreview: Xem trước trực tiếp
   location: Vị trí lưu trữ
   linkedDirectoriesPrimary: Chính
-  linkedDirectoriesDescription: Quản lý thư mục trò chơi chính và liên kết thêm các thư mục Minecraft khác để tải trực tiếp hồ sơ, mod và thế giới lưu mà không cần sao chép
+  linkedDirectoriesDescription: Quản lý thư mục trò chơi chính và liên kết thêm các thư mục Minecraft khác để tải trực tiếp hồ sơ, mod và thế giới lưu mà không cần sao chép.
   linkedDirectoriesAdd: Thêm thư mục
   linkedDirectoriesScanAll: Quét lại tất cả
   linkedDirectoriesScan: Quét lại thư mục
@@ -2347,12 +2349,12 @@ setting:
     push: Đẩy (Push)
     remove: Xóa (Remove)
     repulse: Đẩy ra (Repulse)
-  particleModeDescription: Chọn hành vi khi nhấp chuột vào các hạt
+  particleModeDescription: Chọn hành vi khi nhấp chuột vào các hạt.
   privacyPresence: "Quyền riêng tư và hiện diện"
   privacyPresenceDescription: "Kiểm soát thông tin rời khỏi máy của bạn: telemetry, quyền riêng tư khi phát trực tiếp và Discord Rich Presence."
   quickLaunchSettings: Khởi chạy nhanh
   replaceNative: Thay thế thư viện gốc (Native Libraries)
-  replaceNativeDescription: Thay thế các thư viện gốc tùy thuộc vào kiến trúc máy tính của bạn.
+  replaceNativeDescription: Thay thế các thư viện native bằng thư viện phù hợp với kiến trúc thiết bị của bạn. Chỉ cần thiết bị ARM và chỉ cho các phiên bản Minecraft cũ hơn 1.19, vốn có thư viện native đi kèm không hỗ trợ ARM.
   replaceNatives:
     all: Tài cả
     legacy: Chỉ phiên bản Legacy
@@ -2380,15 +2382,15 @@ setting:
   showRootLocation: Hiển thị
   sidebarAlign: Căn chỉnh thanh bên
   sidebarAutoHide: Tự động ẩn thanh bên
-  sidebarAutoHideHint: Tự động ẩn thanh bên và hiện khi di chuột lên
+  sidebarAutoHideHint: Tự động ẩn thanh bên và hiện khi di chuột lên.
   sidebarClassic: Cổ điển
   sidebarNotch: Tai thỏ (Notch)
   sidebarPosition: Vị trí thanh bên
   sidebarScale: Tỷ lệ thanh bên
   sidebarShowOnlyPinned: Chỉ hiển thị phiên bản đã ghim
-  sidebarShowOnlyPinnedHint: Chỉ hiển thị các phiên bản đã ghim trên thanh bên
+  sidebarShowOnlyPinnedHint: Chỉ hiển thị các phiên bản đã ghim trên thanh bên.
   sidebarStyle: Kiểu thanh bên
-  sidebarStyleHint: Chọn giữa thiết kế cổ điển và thiết kế tai thỏ (notch) hiện đại
+  sidebarStyleHint: Chọn giữa thiết kế cổ điển và thiết kế tai thỏ (notch) hiện đại.
   sidebarTabLayout: Bố cục
   sidebarTabItems: Mục & Thứ tự
   sidebarTabTools: Công cụ bổ sung
@@ -2401,23 +2403,23 @@ setting:
   sidebarShapeCircle: Hình tròn
   sidebarShapeSquare: Hình vuông
   sidebarCompact: Chế độ thu gọn
-  sidebarCompactHint: Sử dụng thanh bên mảnh hơn với khoảng cách biểu tượng sát nhau hơn
+  sidebarCompactHint: Sử dụng thanh bên mảnh hơn với khoảng cách biểu tượng sát nhau hơn.
   sidebarShowDividers: Hiển thị đường phân cách
-  sidebarShowDividersHint: Hiển thị các đường phân cách giữa các phần của thanh bên
+  sidebarShowDividersHint: Hiển thị các đường phân cách giữa các phần của thanh bên.
   sidebarShowInstances: Hiển thị danh sách phiên bản
-  sidebarShowInstancesHint: Hiển thị trực tiếp các phiên bản và thư mục của bạn bên trong thanh bên
+  sidebarShowInstancesHint: Hiển thị trực tiếp các phiên bản và thư mục của bạn bên trong thanh bên.
   sidebarShowAddInstance: Hiển thị nút Thêm phiên bản
-  sidebarShowAddInstanceHint: Hiển thị nút tạo nhanh phiên bản (+) trên thanh bên
+  sidebarShowAddInstanceHint: Hiển thị nút tạo nhanh phiên bản (+) trên thanh bên.
   sidebarNotchStyle: Kiểu neo tai thỏ (Notch)
   sidebarNotchFloating: Nổi
   sidebarNotchAttached: Neo cạnh
   sidebarNotchShowTrigger: Hiển thị chỉ báo cạnh
-  sidebarNotchShowTriggerHint: Hiển thị thanh chỉ báo cạnh tinh tế khi thanh bên Notch đang ẩn
+  sidebarNotchShowTriggerHint: Hiển thị thanh chỉ báo cạnh tinh tế khi thanh bên Notch đang ẩn.
   sidebarNotchHideDelay: Độ trễ tự động ẩn
   sidebarNotchMaxInstances: Số phiên bản hiển thị
   sidebarAlwaysVisible: Luôn hiển thị
   sidebarDragHint: Kéo các mục tại đây hoặc trực tiếp trên thanh bên để sắp xếp lại hoặc chuyển giữa các phần. Mục Cài đặt luôn được giữ hiển thị.
-  sidebarDragNotchHint: Kéo để di chuyển tự do hoặc thả gần cạnh để neo lại
+  sidebarDragNotchHint: Kéo để di chuyển tự do hoặc thả gần cạnh để neo lại.
   sidebarSectionTop: Phần trên
   sidebarSectionBottom: Phần dưới
   sidebarSectionEmpty: "Không có mục nào trong phần này."
@@ -2446,20 +2448,20 @@ setting:
   sidebarHoverScale: Phóng to
   sidebarHoverLift: Nâng lên
   sidebarShowBorder: Viền kính
-  sidebarShowBorderHint: Thêm viền cạnh bán trong suốt tinh tế xung quanh thanh bên
+  sidebarShowBorderHint: Thêm viền cạnh bán trong suốt tinh tế xung quanh thanh bên.
   sidebarAutoHideShortcutHint: Tự động ẩn khi không di chuột vào (nhấn Alt+S để xem nhanh)
   sidebarExport: Xuất
   sidebarExportCopied: Đã sao chép
   sidebarImport: Nhập
   sidebarImportPlaceholder: Dán cấu hình JSON thanh bên đã xuất...
-  sidebarImportHint: Dán cấu hình JSON đã xuất trước đó để áp dụng
+  sidebarImportHint: Dán cấu hình JSON đã xuất trước đó để áp dụng.
   sidebarImportInvalid: Cấu hình JSON thanh bên không hợp lệ
   sidebarImportApply: Áp dụng
   sidebarCategoryAll: Tất cả
   sidebarCategoryInstance: Phiên bản
   sidebarCategoryUtility: Tiện ích
   streamerMode: Chế độ phát trực tuyến (Streamer)
-  streamerModeDescription: Điều này sẽ ẩn thông tin cá nhân của bạn như email trên trình khởi chạy.
+  streamerModeDescription: Ẩn thông tin tài khoản như email trong launcher khi bạn phát trực tuyến hoặc ghi hình.
   theme:
     dark: Chủ đề tối
     light: Chủ đề sáng
@@ -2493,14 +2495,14 @@ setting:
   useBmclAPI: Sử dụng BMCL API
   useBmclAPIDescription: Sử dụng BMCLAPI để tải xuống Minecraft khi bạn ở Trung Quốc Đại Lục. (Điều này không ảnh hưởng đến bạn nếu bạn không ở Trung Quốc Đại Lục)
   useProxy: Proxy HTTP
-  useProxyDescription: Địa chỉ máy chủ proxy cho các yêu cầu http
+  useProxyDescription: Địa chỉ máy chủ proxy cho các yêu cầu http.
   viewBackgroundMusic: Xem danh sách nhạc
   multiplayerTransport: Giao thức truyền tải Together
   multiplayerTransportDescription: Chọn bản triển khai WebRTC được sử dụng bởi Together. Việc thay đổi giao thức truyền tải sẽ ngắt kết nối các đồng nghiệp đang hoạt động.
   aiAgentApiKeyClear: Xóa khóa
   aiAgentApiKeyEmpty: Dán khóa API của bạn
   aiAgentApiKeyNotNeeded: Không yêu cầu
-  aiAgentApiKeyNotNeededHint: Nhà cung cấp này chạy cục bộ và không cần khóa API
+  aiAgentApiKeyNotNeededHint: Nhà cung cấp này chạy cục bộ và không cần khóa API.
   aiAgentApiKeySaved: Đã lưu
   aiAgentApiKeyStored: Đã lưu khóa - nhập để thay thế
   aiAgentBuiltin: Tích hợp sẵn
@@ -2544,9 +2546,9 @@ setting:
     sortDescending: "Z–A"
 settingLabel:
   global: Toàn cục
-  globalHint: Cài đặt này sẽ áp dụng theo cài đặt toàn cục
+  globalHint: Cài đặt này sẽ áp dụng theo cài đặt toàn cục.
   local: Cục bộ
-  localHint: Cài đặt này được sửa đổi riêng bởi phiên bản hiện tại
+  localHint: Cài đặt này được sửa đổi riêng bởi phiên bản hiện tại.
 setup:
   layout:
     description: Based on your previous launcher and playstyles, here is the layout we recommend. You can pick any option below.
@@ -2686,7 +2688,7 @@ shaderPack:
   noPacks: Chưa cài đặt gói shader nào
   noPacksInstalled: Bạn chưa cài đặt bất kỳ gói shader nào.
   noShaderMod: Chưa cài đặt Mod Shader nào
-  noShaderModHint: Bạn không thể dùng shader nếu không cài đặt mod hỗ trợ shader
+  noShaderModHint: Bạn không thể dùng shader nếu không cài đặt mod hỗ trợ shader.
   noShaderModInstallHint: Bạn cần cài đặt một trong các mod sau để tải gói shader.
   search: Tìm kiếm gói Shader...
   searchHint: Tìm kiếm các gói shader trên Modrinth và CurseForge
@@ -3162,7 +3164,7 @@ bigPicture:
   newsSubtitle: Cập nhật Minecraft mới nhất và bài viết trên Blog XMCL
   newsEmpty: Hiện không có tin tức nào
   randomInstance: Chọn ngẫu nhiên
-  randomInstanceHint: Chuyển đến một phiên bản ngẫu nhiên trong thư viện của bạn
+  randomInstanceHint: Chuyển đến một phiên bản ngẫu nhiên trong thư viện của bạn.
   totalPlaytime: Tổng thời gian chơi
   aiAssistant: Trợ lý AI
   aiAssistantDesc: Nhờ AI cài đặt mod, sửa lỗi sập game hoặc quản lý phiên bản
@@ -3170,7 +3172,7 @@ bigPicture:
   selectControllerTitle: Chọn bộ điều khiển
   selectControllerHint: 'Đã kết nối {count} bộ điều khiển — chọn bộ điều khiển dùng cho Big Picture.'
   switchController: Chuyển bộ điều khiển
-  switchControllerHint: Chuyển bộ điều khiển đang hoạt động
+  switchControllerHint: Chuyển bộ điều khiển đang hoạt động.
   controllerSlot: 'Bộ điều khiển #{index}'
   pcNoticeTitle: Thiết kế cho tay cầm & TV
   pcNoticeBody: Không phát hiện bộ điều khiển nào. Chế độ Big Picture hoạt động tốt nhất với tay cầm, nhưng bạn vẫn có thể điều hướng bằng bàn phím và chuột hoặc quay lại Chế độ máy tính để bàn bất cứ lúc nào.
@@ -3242,7 +3244,7 @@ bigPicture:
   createGame: Tạo
   creatingGame: Đang tạo…
   accountSwitcherTitle: Tài khoản
-  accountSwitcherHint: Chọn tài khoản đang dùng hoặc thêm tài khoản mới
+  accountSwitcherHint: Chọn tài khoản đang dùng hoặc thêm tài khoản mới.
   currentAccount: Hiện tại
   tokenExpired: Phiên đã hết hạn
   addAccount: Thêm tài khoản mới
@@ -3544,7 +3546,7 @@ dedicatedServer:
   lodgeBrandTitle: "Together Lodge"
   lodgeBrandSubtitle: "Pay-as-you-play dedicated cloud server with saved worlds & one-click modpack deployment."
   expectedPlayersLabel: "Expected players"
-  expectedPlayersHint: "Pick your group size — specs scale automatically"
+  expectedPlayersHint: "Pick your group size — specs scale automatically."
   expectedPlayersRange: "{range} players"
   playerTierCampShort: "Vanilla & light mods"
   playerTierLodgeShort: "Modded & standard"
