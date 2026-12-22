@@ -1401,6 +1401,11 @@ watch(output, () =>
   font-size: 0.78rem;
   line-height: 1.55;
   text-shadow: none !important;
+  /* Console text must stay mouse-selectable: copying stack traces and
+     server lines is routine, and ancestors may opt out of selection. */
+  user-select: text;
+  -webkit-user-select: text;
+  cursor: text;
 }
 
 /* The app hides scrollbars by default; opt this log in (visible-scroll) and
