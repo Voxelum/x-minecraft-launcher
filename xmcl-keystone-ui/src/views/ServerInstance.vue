@@ -269,13 +269,13 @@
             <v-card class="pa-6">
               <h2 class="text-lg font-weight-bold mb-3">{{ t('eula.title') }}</h2>
               <v-checkbox
-                :model-value="eula"
+                :model-value="eulaDialogDraft"
                 :disabled="!!pid || busy || !eulaLoaded"
                 color="primary"
                 density="compact"
                 hide-details
                 class="server-eula-checkbox"
-                @update:model-value="setEula"
+                @update:model-value="onEulaDialogDraft"
               >
                 <template #label>
                   <i18n-t keypath="eula.body" tag="span">
@@ -296,14 +296,14 @@
                 <v-btn
                   v-else
                   variant="text"
-                  @click="eulaDialog = false"
+                  @click="onEulaDialogClose"
                 >
                   {{ t('shared.close') }}
                 </v-btn>
                 <v-btn
                   v-if="!eulaDialogReview"
                   color="primary"
-                  :disabled="!eula || busy || !eulaLoaded"
+                  :disabled="!eulaDialogDraft || busy || !eulaLoaded"
                   @click="onEulaAccept"
                 >
                   {{ t('eula.accept') }}
@@ -460,12 +460,32 @@ const eulaLoaded = ref(false)
 const eulaDialog = ref(false)
 const eulaDialogReview = ref(false)
 const eulaDialogLaunch = ref(false)
+// The checkbox stages its value; eula.txt is written only when Accept commits
+// (or an explicit untick in review mode), so Cancel records nothing.
+const eulaDialogDraft = ref(false)
 function openEulaDialog(review: boolean, launchAfter = false) {
   eulaDialogReview.value = review
   eulaDialogLaunch.value = launchAfter
+  eulaDialogDraft.value = eula.value
   eulaDialog.value = true
 }
+function onEulaDialogDraft(value: boolean | null) {
+  eulaDialogDraft.value = value === true
+}
+// Review mode's untick is the only undo path, so a staged untick commits on
+// close there; launch-mode Cancel stays a true no-op.
+async function onEulaDialogClose() {
+  if (eulaDialogReview.value && eulaDialogDraft.value !== eula.value) {
+    await setEula(eulaDialogDraft.value)
+    if (eula.value !== eulaDialogDraft.value) return
+  }
+  eulaDialog.value = false
+}
 async function onEulaAccept() {
+  if (eulaDialogDraft.value !== eula.value) {
+    await setEula(eulaDialogDraft.value)
+    if (eula.value !== eulaDialogDraft.value) return
+  }
   eulaDialog.value = false
   if (eulaDialogLaunch.value) {
     eulaDialogLaunch.value = false
