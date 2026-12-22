@@ -509,10 +509,27 @@ export class InstanceService extends StatefulService<InstanceState> implements I
       this.error(e)
       return ''
     })
+    if (instance.serverConfig?.serverIcon) {
+      instance.serverConfig = {
+        ...instance.serverConfig,
+        serverIcon: await this.#resolveIncomingInstanceIcon(instance.path, instance.serverConfig.serverIcon).catch((e) => {
+          this.error(e)
+          return instance.serverConfig?.serverIcon ?? ''
+        }),
+      }
+    }
 
     const metadata = {
       ...instance,
       icon: serializeInstanceIcon(instance.icon, instance.path),
+    }
+    if (metadata.serverConfig) {
+      metadata.serverConfig = {
+        ...metadata.serverConfig,
+        serverIcon: metadata.serverConfig.serverIcon
+          ? serializeInstanceIcon(metadata.serverConfig.serverIcon, instance.path)
+          : undefined,
+      }
     }
     await writeJson(join(instance.path, 'instance.json'), instance.instanceType === 'serverInstance' ? ServerInstanceSchema.parse(metadata) : metadata)
     this.state.instanceAdd(instance)
@@ -871,6 +888,17 @@ export class InstanceService extends StatefulService<InstanceState> implements I
     )
     if (result.icon) {
       result.icon = await this.#resolveIncomingInstanceIcon(instancePath, result.icon)
+    }
+    if (result.serverConfig && result.serverConfig.serverIcon !== undefined) {
+      result.serverConfig = {
+        ...result.serverConfig,
+        serverIcon: result.serverConfig.serverIcon
+          ? serializeInstanceIcon(
+              await this.#resolveIncomingInstanceIcon(instancePath, result.serverConfig.serverIcon),
+              instancePath,
+            )
+          : undefined,
+      }
     }
 
     if (Object.keys(result).length > 0) {

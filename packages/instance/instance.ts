@@ -237,6 +237,8 @@ export const InstanceServerConfigSchema = z.object({
   }).catch({ enabled: false, name: '' }).default({ enabled: false, name: '' }),
   /** Client instance to launch when joining this server from the instance page. */
   joinInstancePath: z.string().optional().catch(undefined),
+  /** Server-list icon source (instance-folder path or media/URL); seeded as server-icon.png on launch. */
+  serverIcon: z.string().optional().catch(undefined),
 })
 
 export type InstanceServerConfig = z.infer<typeof InstanceServerConfigSchema>

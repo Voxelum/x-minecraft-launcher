@@ -4,13 +4,18 @@ import { getRestoreGate } from '~/infra/restoreGate'
 import { getDefaultJvmArgs, getResolvedVersionHeader, MinecraftFolder, type LaunchOption as ResolvedLaunchOptions, type ResolvedVersion, type ServerOptions, type ResolvedServerVersion, createMinecraftProcessWatcher, generateArguments, generateArgumentsServer, launch, launchServer } from '@xmcl/core'
 import { AUTHORITY_DEV, createPromiseSignal, type CreateLaunchShortcutOptions, type GameProcess, type LaunchService as ILaunchService, LaunchException, type LaunchOptions, LaunchServiceKey, LockKey, isDemoUserProfile, type ServerWhitelistPlayer } from '@xmcl/runtime-api'
 import { offline } from '@xmcl/user'
-import { ChildProcess, spawn } from 'child_process'
+import { ChildProcess, execFile, spawn } from 'child_process'
+import { materializeServerIcon } from './serverIcon'
+import { parseProcVmRssKb, parseTasklistMemKb } from './processStats'
 import createDesktopShortcut, { type ShortcutOptions } from 'create-desktop-shortcuts'
 import vbTextContent from 'create-desktop-shortcuts/src/windows.vbs'
 import { randomUUID } from 'crypto'
 import { constants, existsSync } from 'fs'
 import { access, readFile, stat, writeFile } from 'fs-extra'
 import { EOL } from 'os'
+import { promisify } from 'util'
+
+const execFileAsync = promisify(execFile)
 import { basename, dirname, join } from 'path'
 import { Readable } from 'stream'
 import { finished } from 'stream/promises'
@@ -643,6 +648,11 @@ export class LaunchService extends AbstractService implements ILaunchService {
       const lockKey = javaRuntimeLockKey(this.app, options.java, this.getPath('jre'))
       return withJavaRuntimeLock(this.app, lockKey, async () => {
         const instance = await this.#requireServerInstance(options.gameDirectory)
+        // Seed the in-game server list icon before the server boots: vanilla
+        // reads server-icon.png at startup, so this is the latest safe moment.
+        await materializeServerIcon(this.app, instance, options.gameDirectory).catch((e) => {
+          this.warn(`Failed to seed server icon: ${e}`)
+        })
         const runtime = instance.runtime
         const report = (content: string) => this.emit('server-setup-output', { gameDirectory: options.gameDirectory, content })
         // Mirror the client launch flow: the pre-execute command runs in the

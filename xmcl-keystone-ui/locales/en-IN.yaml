@@ -2137,6 +2137,9 @@ server:
   statusLatencyHint: Ping round-trip time; green under 150 ms, amber under 300 ms, red above
   statusVersionHint: Version reported by the server-list ping
   statusUptimeHint: Time since the server process started
+  iconTitle: Server icon
+  iconHint: Shown as the in-game server list icon. Seeded as server-icon.png on the next launch; falls back to the instance icon when empty.
+  iconPick: Pick image…
   join: Join
   joinWith: Join with
   statusTitle: Server status

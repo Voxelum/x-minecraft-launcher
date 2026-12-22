@@ -1934,6 +1934,9 @@ server:
   statusLatencyHint: Ping round-trip; groen onder 150 ms, amber onder 300 ms, rood daarboven
   statusVersionHint: Versie gemeld door de lijst-ping
   statusUptimeHint: Tijd sinds het starten van het serverproces
+  iconTitle: Serverpictogram
+  iconHint: Weergegeven als pictogram in de serverslijst in het spel. Gemaakt als server-icon.png bij de volgende start; bij leeg wordt het instance-pictogram gebruikt.
+  iconPick: Afbeelding kiezen…
   join: Deelnemen
   joinWith: Deelnemen met
   statusTitle: Serverstatus

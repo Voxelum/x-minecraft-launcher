@@ -2012,6 +2012,9 @@ server:
   statusLatencyHint: Ping-Umlaufzeit; grün unter 150 ms, bernstein unter 300 ms, rot darüber
   statusVersionHint: Vom Serverliste-Ping gemeldete Version
   statusUptimeHint: Zeit seit Start des Serverprozesses
+  iconTitle: Server-Icon
+  iconHint: Wird als Icon der Serverliste im Spiel angezeigt. Wird beim nächsten Start als server-icon.png angelegt; ohne Auswahl greift das Instanz-Icon.
+  iconPick: Bild auswählen…
   join: Beitreten
   joinWith: Beitreten mit
   statusTitle: Serverstatus

@@ -1979,6 +1979,9 @@ server:
   statusLatencyHint: Ping-köridő; zöld 150 ms alatt, borostyán 300 ms alatt, piros felette
   statusVersionHint: A lista-ping által jelentett verzió
   statusUptimeHint: Az szerverprocess indulása óta eltelt idő
+  iconTitle: Szerverikon
+  iconHint: A játékban a szerverlista ikonjaként jelenik meg. A következő indításkor server-icon.png néven jön létre; ha üres, az instancia ikonját használja.
+  iconPick: Kép kiválasztása…
   join: Csatlakozás
   joinWith: "Csatlakozás ezzel:"
   statusTitle: Szerverállapot

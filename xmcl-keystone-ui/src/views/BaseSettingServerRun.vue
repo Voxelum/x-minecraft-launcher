@@ -352,6 +352,8 @@
           </v-alert>
         </div>
       </section>
+
+      <AppChangeServerIconCard :icon="serverIconDisplay" @update:icon="persistServerIcon" />
     </div>
   </SettingCard>
 </template>
@@ -359,6 +361,7 @@
 <script lang="ts" setup>
 import { runInRendererAction, type RendererActionScope } from '@/rendererAction'
 import SettingCard from '@/components/SettingCard.vue'
+import AppChangeServerIconCard from '@/components/AppChangeServerIconCard.vue'
 import { useRefreshable } from '@/composables'
 import { kInstance } from '@/composables/instance'
 import { kInstanceLaunch } from '@/composables/instanceLaunch'
@@ -901,6 +904,7 @@ function getDesiredConfiguration(): InstanceServerConfig {
         ? instance.value.serverConfig?.service.startCommand || '/bin/sh server.sh'
         : undefined,
     },
+    serverIcon: instance.value.serverConfig?.serverIcon,
   }
 }
 
@@ -910,6 +914,25 @@ async function persistDesiredConfiguration(action?: RendererActionScope) {
   await runInRendererAction(action, () => editInstance({
     instancePath: path.value,
     serverConfig: getDesiredConfiguration(),
+  }))
+}
+
+// Server-list icon: display resolves the persisted reference (relative path or
+// URL) against the instance folder; picking writes the raw value and the
+// runtime copies it into the instance folder and re-serializes it. The renderer
+// is sandboxed, so the join is done by hand instead of importing node's path.
+const serverIconDisplay = computed(() => {
+  const raw = instance.value.serverConfig?.serverIcon
+  if (!raw) return ''
+  if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(raw)) return raw
+  const base = instance.value.path
+  const sep = base.endsWith('/') || base.endsWith('\\') ? '' : base.includes('\\') ? '\\' : '/'
+  return `http://launcher/media?path=${base}${sep}${raw}`
+})
+async function persistServerIcon(value: string) {
+  await runInRendererAction(undefined, () => editInstance({
+    instancePath: path.value,
+    serverConfig: { ...getDesiredConfiguration(), serverIcon: value || undefined },
   }))
 }
 

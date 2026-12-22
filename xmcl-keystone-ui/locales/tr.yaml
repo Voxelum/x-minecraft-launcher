@@ -1936,6 +1936,9 @@ server:
   statusLatencyHint: Ping gidiş-dönüş süresi; yeşil 150 ms altında, kehribar 300 ms altında, üstü kırmızı
   statusVersionHint: Liste pinginin bildirdiği sürüm
   statusUptimeHint: Sunucu işleminin başlamasından beri geçen süre
+  iconTitle: Sunucu simgesi
+  iconHint: Oyun içi sunucu listesinde simge olarak gösterilir. Sonraki başlatmada server-icon.png olarak oluşturulur; boşsa instance simgesi kullanılır.
+  iconPick: Görsel seç…
   join: Katıl
   joinWith: Şununla katıl
   statusTitle: Sunucu durumu

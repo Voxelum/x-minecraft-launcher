@@ -2203,6 +2203,9 @@ server:
   statusLatencyHint: ping 往返时间；150 ms 以下为绿，300 ms 以下为黄，更高为红
   statusVersionHint: 列表 ping 报告的版本
   statusUptimeHint: 服务器进程启动以来的时间
+  iconTitle: 服务器图标
+  iconHint: 在游戏内服务器列表中显示为图标。下次启动时生成为 server-icon.png；为空时使用实例图标。
+  iconPick: 选择图片…
   join: 加入
   joinWith: 加入实例
   statusTitle: 服务器状态

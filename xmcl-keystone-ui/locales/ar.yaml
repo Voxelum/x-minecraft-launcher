@@ -1953,6 +1953,9 @@ server:
   statusLatencyHint: زمن ذهاب ping وإياب؛ أخضر تحت 150 ms، كهرماني تحت 300 ms، أحمر فوقها
   statusVersionHint: الإصدار المبلّغ عنه من ping القائمة
   statusUptimeHint: الزمن منذ بدء عملية الخادم
+  iconTitle: أيقونة الخادم
+  iconHint: تظهر كأيقونة في قائمة الخادم داخل اللعبة. تُنشأ كـ server-icon.png عند التشغيل التالي؛ وإذا كانت فارغة تُستخدم أيقونة النسخة.
+  iconPick: اختر صورة…
   join: انضم
   joinWith: انضمام عبر
   statusTitle: حالة الخادم

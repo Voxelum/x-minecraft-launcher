@@ -2083,6 +2083,9 @@ server:
   statusLatencyHint: Tiempo de ida y vuelta del ping; verde bajo 150 ms, ámbar bajo 300 ms, rojo por encima
   statusVersionHint: Versión informada por el ping de lista
   statusUptimeHint: Tiempo desde el inicio del proceso del servidor
+  iconTitle: Icono del servidor
+  iconHint: Se muestra como icono en la lista de servidores dentro del juego. Se crea como server-icon.png en el próximo inicio; si está vacía, se usa el icono de la instancia.
+  iconPick: Elegir imagen…
   join: Unirse
   joinWith: Unirse con
   statusTitle: Estado del servidor

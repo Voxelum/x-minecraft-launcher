@@ -2137,6 +2137,9 @@ server:
   statusLatencyHint: Thời gian khứ hồi ping; xanh dưới 150 ms, hổ phách dưới 300 ms, đỏ vượt mức
   statusVersionHint: Phiên bản do ping danh sách báo cáo
   statusUptimeHint: Thời gian kể từ khi tiến trình máy chủ khởi động
+  iconTitle: Biểu tượng máy chủ
+  iconHint: Hiển thị như biểu tượng danh sách server trong game. Được tạo thành server-icon.png ở lần khởi động sau; nếu trống, dùng biểu tượng instance.
+  iconPick: Chọn ảnh…
   join: Tham gia
   joinWith: Tham gia bằng
   statusTitle: Trạng thái máy chủ

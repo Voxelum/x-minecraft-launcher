@@ -2137,6 +2137,9 @@ server:
   statusLatencyHint: Waktu bolak-balik ping; hijau di bawah 150 ms, kuning di bawah 300 ms, merah di atasnya
   statusVersionHint: Versi yang dilaporkan ping daftar
   statusUptimeHint: Waktu sejak proses server dimulai
+  iconTitle: Ikon server
+  iconHint: Ditampilkan sebagai ikon daftar server di dalam game. Dibuat sebagai server-icon.png pada peluncuran berikutnya; jika kosong, ikon instance digunakan.
+  iconPick: Pilih gambar…
   join: Bergabung
   joinWith: Bergabung dengan
   statusTitle: Status server

@@ -1927,6 +1927,9 @@ server:
   statusLatencyHint: ping 왕복 시간; 150 ms 미만 초록, 300 ms 미만 호박색, 그 이상 빨강
   statusVersionHint: 목록 ping이 보고한 버전
   statusUptimeHint: 서버 프로세스 시작 이후 경과 시간
+  iconTitle: 서버 아이콘
+  iconHint: 게임 내 서버 목록에서 아이콘으로 표시됩니다. 다음 시작 시 server-icon.png로 생성되며 비어 있으면 인스턴스 아이콘을 사용합니다.
+  iconPick: 이미지 선택…
   join: 참가
   joinWith: 참가할 인스턴스
   statusTitle: 서버 상태
