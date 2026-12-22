@@ -844,6 +844,13 @@ useTutorial(
                         >push_pin</v-icon
                       >
                     </div>
+                    <div
+                      v-if="instance.instanceType === 'serverInstance'"
+                      class="server-badge"
+                      aria-hidden="true"
+                    >
+                      <v-icon size="x-small" color="white" class="text-[8px]">dns</v-icon>
+                    </div>
                   </div>
                   <div class="instance-info">
                     <div class="instance-name">{{ instance.name }}</div>
@@ -1280,6 +1287,21 @@ useTutorial(
   width: 14px;
   height: 14px;
   background-color: #eab308;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+}
+
+.server-badge {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  width: 14px;
+  height: 14px;
+  background-color: rgba(var(--v-theme-info), 1);
   border-radius: 50%;
   display: flex;
   align-items: center;
