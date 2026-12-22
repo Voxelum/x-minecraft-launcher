@@ -4856,10 +4856,12 @@ export function createServiceLauncherPort(services: XmclControlServices): Launch
                 return services.dedicatedRental!.releaseDedicatedRentalService(input.serviceId)
             }
           },
-          async stopDedicatedRentalService(input: { serviceId: string; idempotencyKey?: string }) {
+          async stopDedicatedRentalService({ serviceId, generation }: { serviceId: string; generation: number }) {
+            if (!Number.isSafeInteger(generation) || generation < 1) throw new Error('invalid_generation')
             return services.dedicatedRental!.stopDedicatedRentalService(
-              input.serviceId,
-              input.idempotencyKey || randomUUID(),
+              serviceId,
+              `stop-${serviceId}-g${generation}`,
+              generation,
             )
           },
           async getDedicatedRentalConsole(serviceId: string) {

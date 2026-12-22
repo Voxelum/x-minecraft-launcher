@@ -998,7 +998,9 @@ export const dedicatedServerAdvanceSchema = toolObject('dedicated_server_advance
 
 export const dedicatedServerStopSchema = toolObject('dedicated_server_stop', {
   serviceId: dedicatedServerIdSchema,
-  idempotencyKey: z.string().trim().min(1).optional().describe('Optional idempotency key.'),
+  generation: z.number().int().positive().max(Number.MAX_SAFE_INTEGER)
+    .describe('The explicitly approved activeAllocation.generation. Never substitute a newer generation.'),
+  idempotencyKey: z.string().trim().min(1).optional().describe('Deprecated; ignored. Stop keys are derived from service and generation.'),
 })
 
 export const dedicatedServerConsoleCommandSchema = toolObject('dedicated_server_console_command', {

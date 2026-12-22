@@ -714,6 +714,7 @@ export function describeDynamicToolConfirmation(
     }
     case 'dedicated_server_stop': {
       pushDetail(details, 'Server', args.serviceId)
+      pushDetail(details, 'Generation', args.generation)
       return {
         title: 'Stop dedicated server',
         description,

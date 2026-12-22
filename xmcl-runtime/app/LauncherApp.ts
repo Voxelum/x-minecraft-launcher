@@ -497,5 +497,7 @@ export class LauncherApp extends EventEmitter {
 
   fetch = fetch
 
+  async resolveSystemProxy(origin: string): Promise<string> { throw new Error('System proxy unavailable') }
+
   setProxy(url: string) {}
 }

@@ -327,14 +327,32 @@ export class DedicatedRentalService extends AbstractService implements IDedicate
   async stopDedicatedRentalService(
     serviceId: string,
     idempotencyKey: string,
+    generation?: number,
   ): Promise<DedicatedRentalAllocation> {
-    return await this.request<DedicatedRentalAllocation>(
-      `/v1/dedicated-rental/services/${encodeURIComponent(serviceId)}/stop`,
-      {
-        method: 'POST',
-        idempotencyKey,
-      },
-    )
+    if (generation !== undefined && (!Number.isSafeInteger(generation) || generation < 1)) {
+      throw new DedicatedRentalApiError(400, 'invalid_generation')
+    }
+    const query = generation === undefined ? '' : `?generation=${generation}`
+    try {
+      return await this.request<DedicatedRentalAllocation>(
+        `/v1/dedicated-rental/services/${encodeURIComponent(serviceId)}/stop${query}`,
+        { method: 'POST', idempotencyKey },
+      )
+    } catch (error) {
+      if (generation === undefined || (error instanceof DedicatedRentalApiError && error.status < 500)) {
+        throw error
+      }
+      // A dropped response is not proof of failure. Never replay a mutation against a
+      // potentially newer run. Only accept a confirmed stop of the requested generation.
+      const detail = await this.getDedicatedRentalService(serviceId).catch(() => undefined)
+      const run = detail?.activeAllocation
+      if (detail?.service?.serviceId === serviceId && detail.service.generation === generation
+        && run?.serviceId === serviceId && run.generation === generation
+        && run.desiredState === 'stop' && ['stopping', 'saved', 'releasing'].includes(run.stage)) {
+        return run
+      }
+      throw error
+    }
   }
 
   async releaseDedicatedRentalService(

@@ -1,4 +1,13 @@
 <template>
+  <SettingCard v-if="cancelledService && !requiresSignIn" class="base-setting-card--wide">
+    <div>{{ cancelledService.name }} · {{ stageLabel(cancelledService) }}</div>
+    <template v-if="hasConfirmedRentalWorld(cancelledService)">
+      <span class="text-sm mr-2">{{ t('dedicatedServer.retainedWorld') }}</span>
+      <v-btn size="small" prepend-icon="download" :loading="downloading" @click="downloadWorld(cancelledService)">
+        {{ t('dedicatedServer.downloadWorld') }}
+      </v-btn>
+    </template>
+  </SettingCard>
   <!-- Loading state -->
   <SettingCard
     v-if="loading && !services.length && !offers.length && !requiresSignIn"
@@ -1162,6 +1171,7 @@ import {
   formatGraceCountdown,
   estimateRentalCost,
   getDedicatedStagePresentation,
+  hasConfirmedRentalWorld,
   shouldPollRental,
   isDedicatedOfferHourly,
   isDedicatedServerTransitional,
@@ -1398,6 +1408,10 @@ const defaultSubdomain = computed(() =>
 const defaultServerName = computed(() =>
   instance.value?.name || instance.value?.runtime?.minecraft || '',
 )
+
+const cancelledService = computed(() => services.value.find(s =>
+  s.status === 'cancelled' && !!path.value && bindings.value[s.serviceId] === path.value,
+))
 
 const activeService = computed(() =>
   resolveInstanceBoundService(services.value, bindings.value, path.value),
@@ -2062,7 +2076,7 @@ async function confirmCreate(payload: {
 
 async function bindExistingService() {
   const targetId = pendingLinkServiceId.value
-  if (!targetId) return
+  if (!targetId || !unassignedServices.value.some(s => s.serviceId === targetId)) return
   bind(targetId, path.value)
   pendingLinkServiceId.value = undefined
   deploySummary.value = ''
@@ -2189,12 +2203,16 @@ async function stopActiveServer() {
   busy.value = true
   errorMessage.value = undefined
   try {
+    const generation = service.activeAllocation?.generation ?? service.generation ?? 0
     await dedicatedService.stopDedicatedRentalService(
       service.serviceId,
-      createIdempotencyKey('stop'),
+      `stop-${service.serviceId}-g${generation}`,
+      generation,
     )
     await refresh()
   } catch (err) {
+    // The response can be lost even after release; refresh without replaying stop.
+    await refresh()
     errorMessage.value = getErrorMessage(err) || t('dedicatedServer.stopError')
   } finally {
     busy.value = false

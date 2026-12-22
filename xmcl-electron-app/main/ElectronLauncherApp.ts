@@ -13,7 +13,7 @@ import { ElectronSession } from './ElectronSession'
 import { IS_DEV } from './constant'
 import defaultApp from './defaultApp'
 import { definedPlugins } from './definedPlugins'
-import { isReplayableFetchBody, splitFetchBody } from './fetchBody'
+import { requiresExplicitRetry, isReplayableFetchBody, splitFetchBody } from './fetchBody'
 import { getOzonePlatform } from './ozonePlatform'
 import { ElectronUpdater } from './utils/updater'
 import { getWindowsUtils } from './utils/windowsUtils'
@@ -208,9 +208,10 @@ export default class ElectronLauncherApp extends LauncherApp {
   }
 
   fetch: typeof fetch = async (...args: any[]) => {
+    const allowFallback = !requiresExplicitRetry(args[0], args[1])
     const bodies = splitFetchBody(
       await adaptFormDataForElectron(args[1]?.body),
-      isReplayableFetchBody(args[1]?.headers),
+      allowFallback && isReplayableFetchBody(args[1]?.headers),
     )
     const init = {
       ...args[1],
@@ -284,7 +285,7 @@ export default class ElectronLauncherApp extends LauncherApp {
         assertError(e)
         return await handlError(
           e,
-          bodies.retryable
+          allowFallback && bodies.retryable
             ? () => {
                 retryCount++
                 span?.setAttribute('http.request.resend_count', retryCount)
@@ -340,6 +341,10 @@ export default class ElectronLauncherApp extends LauncherApp {
     })
 
     await super.setup()
+  }
+
+  resolveSystemProxy(origin: string) {
+    return this.session.resolveSystemProxy(origin)
   }
 
   setProxy(url: string): void {

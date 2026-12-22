@@ -104,6 +104,52 @@ describe('DedicatedRentalService', () => {
     expect(calls[2].init?.headers).toMatchObject({ 'Idempotency-Key': 'idem-start-1' })
   })
 
+  it('pins a stop to the displayed generation and only reads back a lost acknowledgement', async () => {
+    const run = { serviceId: 's1', generation: 3, desiredState: 'stop', stage: 'stopping' }
+    const fetch = vi.fn()
+      .mockRejectedValueOnce(new Error('connection reset'))
+      .mockResolvedValueOnce(Response.json({ service: { serviceId: 's1', generation: 3 }, activeAllocation: run }))
+    const svc = new DedicatedRentalService({
+      fetch,
+      registry: { get: async () => ({ [XMCL_API_ENVIRONMENT_FLIGHT]: 'staging' }) },
+    } as any, { [kXmclSessionAuthorization]: async () => ({ tokenType: 'Bearer', accessToken: 'test' }) } as any)
+    await expect(svc.stopDedicatedRentalService('s1', 'stop-s1-g3', 3)).resolves.toEqual(run)
+    const url = 'https://api-staging.xmcl.app/v1/dedicated-rental/services/s1'
+    expect(fetch).toHaveBeenCalledTimes(2)
+    expect(fetch).toHaveBeenNthCalledWith(1, `${url}/stop?generation=3`, expect.objectContaining({
+      method: 'POST', headers: expect.objectContaining({ 'Idempotency-Key': 'stop-s1-g3' }),
+    }))
+    expect(fetch).toHaveBeenNthCalledWith(2, url, expect.objectContaining({ method: 'GET' }))
+  })
+
+  it.each([
+    { generation: 4, desiredState: 'stop', stage: 'stopping' },
+    { generation: 3, desiredState: 'running', stage: 'ready' },
+    undefined,
+  ])('never treats a different or unconfirmed run as a stop receipt: %o', async (activeAllocation) => {
+    const fetch = vi.fn().mockResolvedValueOnce(Response.json({ error: 'internal_error' }, { status: 500 }))
+    const svc = new DedicatedRentalService({
+      fetch, registry: { get: async () => ({}) },
+    } as any, { [kXmclSessionAuthorization]: async () => ({ tokenType: 'Bearer', accessToken: 'test' }) } as any)
+    vi.spyOn(svc, 'getDedicatedRentalService').mockResolvedValue({
+      service: { serviceId: 's1', generation: 3 },
+      activeAllocation: activeAllocation && { serviceId: 's1', ...activeAllocation },
+    } as any)
+    await expect(svc.stopDedicatedRentalService('s1', 'stop-s1-g3', 3)).rejects.toMatchObject({ status: 500 })
+    expect(fetch).toHaveBeenCalledTimes(1)
+  })
+
+  it('rejects invalid generations before sending a stop and leaves legacy calls unmodified', async () => {
+    const fetch = vi.fn().mockResolvedValueOnce(Response.json({ error: 'stale_allocation' }, { status: 409 }))
+    const svc = new DedicatedRentalService({ fetch, registry: { get: async () => ({}) } } as any,
+      { [kXmclSessionAuthorization]: async () => ({ tokenType: 'Bearer', accessToken: 'test' }) } as any)
+    await expect(svc.stopDedicatedRentalService('s1', 'stop', 0)).rejects.toMatchObject({ status: 400 })
+    expect(fetch).not.toHaveBeenCalled()
+    await expect(svc.stopDedicatedRentalService('s1', 'stop')).rejects.toMatchObject({ status: 409 })
+    expect(fetch).toHaveBeenCalledTimes(1)
+    expect(fetch.mock.calls[0][0]).toMatch(/\/s1\/stop$/)
+  })
+
   it('rejects unauthenticated calls cleanly', async () => {
     const app = {
       fetch: vi.fn(),

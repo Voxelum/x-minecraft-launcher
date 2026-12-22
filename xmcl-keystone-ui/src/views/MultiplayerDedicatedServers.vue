@@ -94,7 +94,7 @@
               <span>{{ service.offer.vcpu }} vCPU · {{ service.offer.memoryGiB }} GiB</span>
               <span class="opacity-40">·</span>
               <span>{{ offerMeta(service.offer).regionLabel }}</span>
-              <template v-if="isDedicatedOfferHourly(service.offer)">
+              <template v-if="service.status !== 'cancelled' && isDedicatedOfferHourly(service.offer)">
                 <span class="opacity-40">·</span>
                 <span>{{ formatMoney(service.offer.currency, service.offer.hourlyMinor) }}{{ t('dedicatedServer.perHourShort') }}</span>
               </template>
@@ -104,7 +104,7 @@
                   MC {{ service.modpack.minecraftVersion }} {{ service.modpack.loader.kind }}
                 </span>
               </template>
-              <template v-if="service.funding">
+              <template v-if="service.status !== 'cancelled' && service.funding">
                 <span class="opacity-40">·</span>
                 <span class="font-medium text-success" data-testid="dedicated-server-friend-pool">
                   {{ t('dedicatedServer.friendPoolShort') }}:
@@ -115,7 +115,7 @@
             </div>
           </div>
 
-          <div class="flex shrink-0 flex-wrap items-center gap-2">
+          <div v-if="service.status !== 'cancelled'" class="flex shrink-0 flex-wrap items-center gap-2">
             <v-btn
               v-if="hasConsole(service)"
               size="small"
@@ -193,17 +193,18 @@
         </div>
 
         <!-- Allocation and save state are independent. -->
-        <div class="mt-2.5 text-xs opacity-75">
+        <div v-if="stageHint(service)" class="mt-2.5 text-xs opacity-75">
           {{ stageHint(service) }}
         </div>
 
         <!-- Row 2: Compact Connection Address Bar -->
         <div
+          v-if="service.status !== 'cancelled' || hasConfirmedRentalWorld(service)"
           class="address-panel mt-3 rounded-lg px-3 py-2"
           data-testid="dedicated-server-address-panel"
         >
           <div
-            v-if="editingSubdomainServiceId === service.serviceId"
+            v-if="service.status !== 'cancelled' && editingSubdomainServiceId === service.serviceId"
             class="flex flex-wrap items-center gap-2"
           >
             <v-text-field
@@ -239,7 +240,7 @@
           </div>
 
           <div v-else class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex flex-wrap items-center gap-2 min-w-0">
+            <div v-if="service.status !== 'cancelled'" class="flex flex-wrap items-center gap-2 min-w-0">
               <v-icon size="15" color="primary" class="opacity-80">public</v-icon>
               <AppCopyChip
                 v-if="primaryAddress(service)"
@@ -274,6 +275,7 @@
                 }}
               </span>
               <v-btn
+                v-if="service.status !== 'cancelled'"
                 size="x-small"
                 variant="tonal"
                 color="primary"
@@ -284,6 +286,7 @@
                 {{ t('dedicatedServer.shareChipInLink') }}
               </v-btn>
               <v-btn
+                v-if="service.status !== 'cancelled'"
                 size="x-small"
                 variant="text"
                 prepend-icon="edit"
@@ -333,7 +336,7 @@
 
         <!-- Low-Balance Grace Period Alert -->
         <v-alert
-          v-if="graceCountdown(service)"
+          v-if="service.status !== 'cancelled' && graceCountdown(service)"
           type="warning"
           variant="tonal"
           density="compact"
@@ -392,7 +395,7 @@
         </v-alert>
 
         <v-alert
-          v-if="service.activeAllocation?.lastError"
+          v-if="service.status !== 'cancelled' && service.activeAllocation?.lastError"
           type="error"
           variant="tonal"
           density="compact"
@@ -538,6 +541,7 @@ import {
   formatGraceCountdown,
   canCancelRental,
   getDedicatedStagePresentation,
+  hasConfirmedRentalWorld,
   shouldPollRental,
   getDedicatedTierPresentation,
   isDedicatedOfferHourly,
@@ -664,7 +668,7 @@ function graceCountdown(service: DedicatedRentalServiceRecord) {
 const fundingShareDialogOpen = ref(false)
 const fundingShareServiceId = ref<string>()
 const activeFundingShareService = computed(() =>
-  services.value.find((s) => s.serviceId === fundingShareServiceId.value),
+  services.value.find((s) => s.status !== 'cancelled' && s.serviceId === fundingShareServiceId.value),
 )
 
 function openFundingShare(service: DedicatedRentalServiceRecord) {
@@ -691,13 +695,13 @@ const savingSubdomainServiceId = ref<string>()
 const consoleDialogOpen = ref(false)
 const consoleServiceId = ref<string>()
 const activeConsoleService = computed(() =>
-  services.value.find((s) => s.serviceId === consoleServiceId.value),
+  services.value.find((s) => s.status !== 'cancelled' && s.serviceId === consoleServiceId.value),
 )
 
 const settingsDialogOpen = ref(false)
 const settingsServiceId = ref<string>()
 const activeSettingsService = computed(() =>
-  services.value.find((s) => s.serviceId === settingsServiceId.value),
+  services.value.find((s) => s.status !== 'cancelled' && s.serviceId === settingsServiceId.value),
 )
 
 const confirmDialogOpen = ref(false)
@@ -877,6 +881,7 @@ function cancelEditSubdomain() {
 }
 
 async function saveSubdomain(service: DedicatedRentalServiceRecord) {
+  if (!services.value.some(s => s.serviceId === service.serviceId && s.status !== 'cancelled')) return
   const nextSubdomain = editingSubdomainValue.value.trim()
   if (!nextSubdomain) return
   savingSubdomainServiceId.value = service.serviceId
@@ -922,12 +927,16 @@ async function stop(service: DedicatedRentalServiceRecord) {
   busyServiceId.value = service.serviceId
   errorMessage.value = undefined
   try {
+    const generation = service.activeAllocation?.generation ?? service.generation ?? 0
     await dedicatedService.stopDedicatedRentalService(
       service.serviceId,
-      createIdempotencyKey('stop'),
+      `stop-${service.serviceId}-g${generation}`,
+      generation,
     )
     await refresh()
   } catch (err) {
+    // The response can be lost even after release; refresh without replaying stop.
+    await refresh()
     errorMessage.value = formatDedicatedRentalError(err, t, 'dedicatedServer.stopError')
   } finally {
     busyServiceId.value = undefined
@@ -1058,6 +1067,7 @@ function stageLabel(service: DedicatedRentalServiceRecord) {
 
 function stageHint(service: DedicatedRentalServiceRecord) {
   const { hint } = getDedicatedStagePresentation(service, t)
+  if (service.status === 'cancelled') return hint
   const time = service.canonical?.committedAt
   const snapshot = time ? t('dedicatedServer.restorePoint', { time: formatDateTime(time) }) : t('dedicatedServer.noSnapshotYet')
   return `${hint} · ${snapshot}`

@@ -911,7 +911,7 @@ export function getDedicatedTierPresentation(
 
 export interface DedicatedStagePresentation {
   color: 'default' | 'success' | 'error' | 'warning'
-  icon: 'check_circle' | 'error' | 'pause_circle'
+  icon: 'check_circle' | 'error' | 'pause_circle' | 'cancel'
   label: string
   hint: string
   canStart: boolean
@@ -923,6 +923,7 @@ export function canCancelRental(service: DedicatedRentalServiceRecord) {
 }
 
 export function shouldPollRental(service: DedicatedRentalServiceRecord) {
+  if (service.status === 'cancelled') return false
   return service.saveStatus !== 'recovery_required' && (service.saveStatus === 'saving' || isDedicatedServerTransitional(service.activeAllocation?.stage))
 }
 
@@ -932,10 +933,29 @@ export function estimateRentalCost(readyAt: string, stoppedAt: string | undefine
   return Math.round(hourly * seconds / 3600)
 }
 
+type RentalStageInput = Pick<DedicatedRentalServiceRecord, 'activeAllocation' | 'saveStatus' | 'canonical' | 'activeAllocationId'>
+  & Partial<Pick<DedicatedRentalServiceRecord, 'generation' | 'status'>>
+
+export function hasConfirmedRentalWorld(service: RentalStageInput) {
+  return !!service.canonical?.revisionId?.trim()
+    && service.canonical.generation === service.generation
+    && service.saveStatus !== 'saving' && service.saveStatus !== 'recovery_required'
+}
+
 export function getDedicatedStagePresentation(
-  service: Pick<DedicatedRentalServiceRecord, 'activeAllocation' | 'saveStatus' | 'canonical' | 'activeAllocationId'> & { generation?: number },
+  service: RentalStageInput,
   t: (key: string, params?: Record<string, unknown>) => string,
 ): DedicatedStagePresentation {
+  if (service.status === 'cancelled') {
+    return {
+      color: 'default',
+      icon: 'cancel',
+      label: t('dedicatedServer.cancelled'),
+      hint: hasConfirmedRentalWorld(service) ? t('dedicatedServer.retainedWorld') : '',
+      canStart: false,
+      canStop: false,
+    }
+  }
   const stage = service.activeAllocation?.stage
   const stageKey = stage ?? 'idle'
   const idle = !stage || stage === 'released'

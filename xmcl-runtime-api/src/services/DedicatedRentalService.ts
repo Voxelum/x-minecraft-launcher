@@ -367,6 +367,8 @@ export interface DedicatedRentalService {
   stopDedicatedRentalService(
     serviceId: string,
     idempotencyKey: string,
+    /** Pin the request to the run shown to the user. Omitted by legacy callers. */
+    generation?: number,
   ): Promise<DedicatedRentalAllocation>
   releaseDedicatedRentalService(
     serviceId: string,

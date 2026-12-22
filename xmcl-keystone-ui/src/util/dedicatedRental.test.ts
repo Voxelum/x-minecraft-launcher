@@ -721,3 +721,21 @@ it('does not poll a stuck recovery or prevent cancellation once the allocation i
   service.status = 'cancelled'
   expect(canCancelRental(service)).toBe(false)
 })
+
+it('prioritizes cancellation over stale allocation state and only advertises confirmed saves', () => {
+  const service = makeRecord('ready')
+  service.status = 'cancelled'
+  service.generation = 2
+  const stage = () => getDedicatedStagePresentation(service, key => key)
+  expect(stage()).toMatchObject({ label: 'dedicatedServer.cancelled', hint: '', canStart: false, canStop: false })
+  service.canonical = { generation: 2, revisionId: 'retained' } as NonNullable<DedicatedRentalServiceRecord['canonical']>
+  expect(stage().hint).toBe('dedicatedServer.retainedWorld')
+  service.saveStatus = 'saving'
+  expect(shouldPollRental(service)).toBe(false)
+  expect(stage().hint).toBe('')
+  service.saveStatus = 'recovery_required'
+  expect(stage().hint).toBe('')
+  service.saveStatus = 'saved'
+  service.generation++
+  expect(stage().hint).toBe('')
+})
