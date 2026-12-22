@@ -274,6 +274,7 @@
                 color="primary"
                 density="compact"
                 hide-details
+                class="server-eula-checkbox"
                 @update:model-value="setEula"
               >
                 <template #label>
@@ -1341,6 +1342,12 @@ watch(output, () =>
 .server-instance__section-title h2 {
   font-size: 0.95rem;
   font-weight: 600;
+}
+
+/* Vuetify selection controls render the box and its label flush; give the
+   EULA dialog checkbox an explicit gap so the body text breathes. */
+.server-eula-checkbox :deep(.v-label) {
+  padding-inline-start: 8px;
 }
 
 /* Blur-only frost for the join-with field, per design preference: the
