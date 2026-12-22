@@ -1938,6 +1938,7 @@ server:
   usageMemoryHint: Сервер процесінің резидент жады
   usageCpuHint: Сервер процесі пайдаланатын машина CPU қуатының үлесі
   usageCpu: ЦП {percent}
+  usageDisk: Сервер дискісі {used}
   uptime: Жұмыс уақыты {uptime}
   usageTitle: Сервер Жүктемесі
   usageMemory: "{total} жедел жадының {used} бөлігі"

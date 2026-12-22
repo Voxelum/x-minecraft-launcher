@@ -166,7 +166,7 @@ export interface GameProcess {
 export interface ServerProcessStats {
   /** Resident memory of the process in bytes. */
   memory?: number
-  /** Share of the machine's total CPU capacity in percent (0-100). */
+  /** CPU utilization percent of the process, summed over cores. */
   cpuPercent?: number
   /** Seconds the process has been running. */
   uptimeSeconds?: number

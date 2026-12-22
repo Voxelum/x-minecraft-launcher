@@ -2016,6 +2016,7 @@ server:
   usageMemoryHint: Belegter Speicher des Serverprozesses
   usageCpuHint: Anteil der Maschinen-CPU-Kapazität, den der Serverprozess nutzt
   usageCpu: CPU {percent}
+  usageDisk: Serverfestplatte {used}
   uptime: Laufzeit {uptime}
   usageTitle: Serverauslastung
   usageMemory: "{used} von {total} Speicher"

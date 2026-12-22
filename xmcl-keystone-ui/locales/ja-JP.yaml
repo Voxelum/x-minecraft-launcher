@@ -2023,6 +2023,7 @@ server:
   usageMemoryHint: サーバープロセスの常駐メモリ
   usageCpuHint: サーバープロセスが使用するマシンの CPU 容量の割合
   usageCpu: CPU {percent}
+  usageDisk: サーバーディスク {used}
   uptime: 稼働時間 {uptime}
   usageTitle: サーバー使用量
   usageMemory: メモリ {used} / {total}

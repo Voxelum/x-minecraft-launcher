@@ -1940,6 +1940,7 @@ server:
   usageMemoryHint: RESIDENT MEMORY OF THE SERVER PROCESS
   usageCpuHint: SHARE OF THE MACHINE'S CPU CAPACITY USED BY THE SERVER PROCESS
   usageCpu: CPU {percent}
+  usageDisk: SERVER DISK {used}
   uptime: UPTIME {uptime}
   usageTitle: SERVER USAGE
   usageMemory: "{used} OF {total} MEMORY"

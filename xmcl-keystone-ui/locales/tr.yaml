@@ -1940,6 +1940,7 @@ server:
   usageMemoryHint: Sunucu işleminin yerleşik belleği
   usageCpuHint: Makinenin CPU kapasitesinin sunucu işleminin kullandığı pay
   usageCpu: CPU {percent}
+  usageDisk: Sunucu diski {used}
   uptime: Çalışma süresi {uptime}
   usageTitle: Sunucu Kullanımı
   usageMemory: "{total} belleğin {used} kadarı"

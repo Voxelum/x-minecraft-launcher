@@ -2141,6 +2141,7 @@ server:
   usageMemoryHint: சேவையக செயல்முறையின் குறிப்பு நினைவகம்
   usageCpuHint: சேவையக செயல்முறை பயன்படுத்தும் இயந்திர CPU திறனின் பங்கு
   usageCpu: CPU {percent}
+  usageDisk: சேவையக வட்டு {used}
   uptime: இயக்க நேரம் {uptime}
   usageTitle: சேவையக பயன்பாடு
   usageMemory: நினைவகத்தில் {total} இல் {used}

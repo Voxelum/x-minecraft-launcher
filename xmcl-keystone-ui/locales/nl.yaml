@@ -1938,6 +1938,7 @@ server:
   usageMemoryHint: Gereserveerd geheugen van het serverproces
   usageCpuHint: Deel van de CPU-capaciteit van de machine dat het serverproces gebruikt
   usageCpu: CPU {percent}
+  usageDisk: Server-schijf {used}
   uptime: Looptijd {uptime}
   usageTitle: Servergebruik
   usageMemory: "{used} van {total} geheugen"

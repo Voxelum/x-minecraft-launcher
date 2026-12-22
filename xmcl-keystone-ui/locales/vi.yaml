@@ -2141,6 +2141,7 @@ server:
   usageMemoryHint: Bộ nhớ resident của tiến trình máy chủ
   usageCpuHint: Tỷ lệ năng lực CPU của máy mà tiến trình máy chủ sử dụng
   usageCpu: CPU {percent}
+  usageDisk: Đĩa máy chủ {used}
   uptime: Thời gian chạy {uptime}
   usageTitle: Mức Sử Dụng Máy Chủ
   usageMemory: "{used} trên {total} bộ nhớ"

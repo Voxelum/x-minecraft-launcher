@@ -2073,6 +2073,7 @@ server:
   usageMemoryHint: 伺服器處理序的常駐記憶體
   usageCpuHint: 伺服器處理序佔用的機器 CPU 容量份額
   usageCpu: CPU {percent}
+  usageDisk: 伺服器磁碟 {used}
   uptime: 執行時間 {uptime}
   usageTitle: 伺服器用量
   usageMemory: 記憶體 {used} / {total}

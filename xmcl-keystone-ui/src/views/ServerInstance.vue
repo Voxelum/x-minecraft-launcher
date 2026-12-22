@@ -215,11 +215,7 @@
                 prepend-icon="memory"
                 v-shared-tooltip="() => t('server.usageMemoryHint')"
               >
-                {{
-                  allocatedMemoryBytes !== undefined
-                    ? t('server.usageMemory', { used: formatBytes(serverStats.memory), total: formatBytes(allocatedMemoryBytes) })
-                    : formatBytes(serverStats.memory)
-                }}
+                {{ t('server.usageMemory', { used: formatBytes(serverStats.memory), total: allocatedMemoryBytes !== undefined ? formatBytes(allocatedMemoryBytes) : t('server.unknown') }) }}
               </v-chip>
               <v-chip
                 v-if="serverStats?.cpuPercent !== undefined"
@@ -239,7 +235,7 @@
                 prepend-icon="storage"
                 v-shared-tooltip="() => t('server.usageDiskHint')"
               >
-                {{ formatBytes(serverStats.diskUsed) }}
+                {{ t('server.usageDisk', { used: formatBytes(serverStats.diskUsed) }) }}
               </v-chip>
             </div>
           </v-card>

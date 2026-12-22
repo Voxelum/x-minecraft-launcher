@@ -2034,6 +2034,7 @@ server:
   usageMemoryHint: Mémoire résidente du processus serveur
   usageCpuHint: Part de la capacité CPU de la machine utilisée par le processus serveur
   usageCpu: CPU {percent}
+  usageDisk: Disque du serveur {used}
   uptime: Durée de fonctionnement {uptime}
   usageTitle: Utilisation Du Serveur
   usageMemory: "{used} de {total} de mémoire"
