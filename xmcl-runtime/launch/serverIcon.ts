@@ -63,6 +63,9 @@ export async function readIconBytes(
   }
 }
 
+/** Vanilla servers (1.12.2 validates it strictly) require a 64x64 icon. */
+export const SERVER_ICON_SIZE = 64
+
 const PNG_MAGIC = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]
 
 /**
@@ -75,23 +78,43 @@ export function isPngBytes(bytes: Buffer): boolean {
 }
 
 /**
- * Resolve icon bytes to something plantable: PNGs pass through untouched;
- * anything else goes through the host converter (when one exists) and must
- * come back as a PNG, otherwise the write is skipped.
+ * Parse the PNG IHDR header for the pixel size; undefined when the bytes are
+ * not a PNG with a readable header.
  */
-async function toPlantablePng(app: ServerIconApp, bytes: Buffer): Promise<Buffer | undefined> {
-  if (isPngBytes(bytes)) return bytes
+export function pngSize(bytes: Buffer): { width: number; height: number } | undefined {
+  if (bytes.length < 24 || !isPngBytes(bytes)) return undefined
+  const chunk = String.fromCharCode(bytes[12], bytes[13], bytes[14], bytes[15])
+  if (chunk !== 'IHDR') return undefined
+  return { width: bytes.readUInt32BE(16), height: bytes.readUInt32BE(20) }
+}
+
+/**
+ * Resolve icon bytes to something the vanilla server accepts: a PNG that is
+ * already exactly {@link SERVER_ICON_SIZE} squared passes through untouched;
+ * anything else (wrong size, other format) goes through the host converter,
+ * which must return a 64x64 PNG, otherwise the write is skipped.
+ */
+export async function toServerIconPng(app: ServerIconApp, bytes: Buffer): Promise<Buffer | undefined> {
+  const size = pngSize(bytes)
+  if (size && size.width === SERVER_ICON_SIZE && size.height === SERVER_ICON_SIZE) return bytes
   if (!app.toPng) return undefined
   const converted = await app.toPng(bytes)
-  return converted && isPngBytes(converted) ? converted : undefined
+  if (!converted || !isPngBytes(converted)) return undefined
+  const convertedSize = pngSize(converted)
+  if (!convertedSize || convertedSize.width !== SERVER_ICON_SIZE || convertedSize.height !== SERVER_ICON_SIZE) {
+    return undefined
+  }
+  return converted
 }
 
 /**
  * Write the picker selection to `<gameDirectory>/server-icon.png` following
  * {@link pickServerIconSource}. Returns whether a file was written. Never
  * deletes an existing file; only the picker selection may overwrite it.
- * Non-PNG sources are converted through {@link ServerIconApp.toPng} when the
- * host provides a converter, and skipped otherwise.
+ * Sources that are not a 64x64 PNG are converted through
+ * {@link ServerIconApp.toPng} when the host provides a converter, and
+ * skipped otherwise; an existing file the server cannot use is repaired the
+ * same way instead of being preserved.
  */
 export async function materializeServerIcon(
   app: ServerIconApp,
@@ -103,23 +126,34 @@ export async function materializeServerIcon(
     serverIcon: instance.serverConfig?.serverIcon,
     serverIconFileExists: existsSync(target),
   })
-  if (source !== 'picker') return false
-  const value = instance.serverConfig?.serverIcon
-  if (!value) return false
-  const bytes = await readIconBytes(app, value, instance.path)
-  const plantable = bytes ? await toPlantablePng(app, bytes) : undefined
-  if (!plantable) return false
-  await writeFile(target, plantable)
-  return true
+  if (source === 'picker') {
+    const value = instance.serverConfig?.serverIcon
+    if (!value) return false
+    const bytes = await readIconBytes(app, value, instance.path)
+    const plantable = bytes ? await toServerIconPng(app, bytes) : undefined
+    if (!plantable) return false
+    await writeFile(target, plantable)
+    return true
+  }
+  // Preserve: keep only files the server can actually use. Wrong-sized or
+  // undecodable ones get repaired through the host converter when possible.
+  if (source === 'preserve') {
+    const existing = await readFile(target)
+    const repaired = await toServerIconPng(app, existing)
+    if (!repaired || repaired === existing) return false
+    await writeFile(target, repaired)
+    return true
+  }
+  return false
 }
 
 
 /**
  * Copy the instance icon into `<gameDirectory>/server-icon.png` right after
  * install when the pack does not bundle one, so the in-game server list icon
- * is on disk before the first launch instead of only after it. Non-PNG icons
- * are converted through {@link ServerIconApp.toPng} when the host provides a
- * converter, and skipped otherwise.
+ * is on disk before the first launch instead of only after it. Sources that
+ * are not a 64x64 PNG are converted through {@link ServerIconApp.toPng} when
+ * the host provides a converter, and skipped otherwise.
  */
 export async function seedServerIconFromInstanceIcon(
   app: ServerIconApp,
@@ -130,7 +164,7 @@ export async function seedServerIconFromInstanceIcon(
   if (existsSync(target)) return false
   if (!instanceIcon) return false
   const bytes = await readIconBytes(app, instanceIcon, instancePath)
-  const plantable = bytes ? await toPlantablePng(app, bytes) : undefined
+  const plantable = bytes ? await toServerIconPng(app, bytes) : undefined
   if (!plantable) return false
   await writeFile(target, plantable)
   return true

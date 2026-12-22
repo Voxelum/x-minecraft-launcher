@@ -1,5 +1,6 @@
 import { NetworkErrorCode, NetworkException } from '@xmcl/runtime-api'
 import { LauncherApp, Shell } from '@xmcl/runtime/app'
+import { SERVER_ICON_SIZE } from '@xmcl/runtime/launch/serverIcon'
 import { LAUNCHER_NAME } from '@xmcl/runtime/constant'
 import { kFlights, runWithExternalHttpTrace } from '@xmcl/runtime/infra'
 import { AnyError } from '@xmcl/utils'
@@ -15,6 +16,7 @@ import defaultApp from './defaultApp'
 import { definedPlugins } from './definedPlugins'
 import { isReplayableFetchBody, splitFetchBody } from './fetchBody'
 import { getOzonePlatform } from './ozonePlatform'
+import { resizeToServerIconBitmap } from './serverIconResize'
 import { ElectronUpdater } from './utils/updater'
 import { getWindowsUtils } from './utils/windowsUtils'
 
@@ -218,12 +220,26 @@ export default class ElectronLauncherApp extends LauncherApp {
 
   /** Electron's nativeImage decodes whatever Chromium can (PNG/JPEG/GIF/
    *  WebP/BMP); the runtime uses it to plant server icons converted from
-   *  non-PNG instance icons or picker selections. */
+   *  non-PNG or wrong-sized instance icons or picker selections. Vanilla
+   *  validates a strict 64x64, so the decoded bitmap is resampled into the
+   *  box and centered on a transparent canvas before encoding. */
   async toPng(bytes: Buffer): Promise<Buffer | undefined> {
     try {
       const image = nativeImage.createFromBuffer(bytes)
       if (image.isEmpty()) return undefined
-      return image.toPNG()
+      const size = image.getSize()
+      if (!size.width || !size.height) return undefined
+      const resized = resizeToServerIconBitmap({
+        width: size.width,
+        height: size.height,
+        bytes: image.toBitmap(),
+      })
+      const converted = nativeImage.createFromBitmap(Buffer.from(resized), {
+        width: SERVER_ICON_SIZE,
+        height: SERVER_ICON_SIZE,
+      })
+      if (converted.isEmpty()) return undefined
+      return converted.toPNG()
     } catch {
       return undefined
     }
