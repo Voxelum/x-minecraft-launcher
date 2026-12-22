@@ -1520,10 +1520,10 @@ server:
   statusVersionHint: Версия, сообщённая пингом списка
   statusUptimeHint: Время с запуска процесса сервера
   statusPlayersHint: Игроки онлайн vs макс. слоты из пинга списка
-  statusLatencyHint: Время отклика пинга; зелёный до 150 мс, янтарный до 300 мс, красный выше
+  statusLatencyHint: Время отклика пинга; зелёный до 150 мс, оранжевый до 300 мс, красный выше
   usageDiskHint: Место на диске, занимаемое файлами сервера
   statusOnlineHint: Живой пинг списка серверов к адресу привязки
-  usageMemoryHint: Резидентная память процесса сервера
+  usageMemoryHint: Потребление RAM процессом сервера
   usageCpuHint: Доля CPU-ёмкости машины, используемая процессом сервера
   usageCpu: ЦП {percent}
   uptime: Время работы {uptime}

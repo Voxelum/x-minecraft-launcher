@@ -2135,10 +2135,10 @@ server:
   statusVersionHint: Phiên bản do ping danh sách báo cáo
   statusUptimeHint: Thời gian kể từ khi tiến trình máy chủ khởi động
   statusPlayersHint: Người chơi online vs slot tối đa, từ ping danh sách
-  statusLatencyHint: Thời gian khứ hồi ping; xanh dưới 150 ms, hổ phách dưới 300 ms, đỏ vượt mức
+  statusLatencyHint: Thời gian khứ hồi ping; xanh dưới 150 ms, cam dưới 300 ms, đỏ vượt mức
   usageDiskHint: Dung lượng đĩa mà tệp máy chủ chiếm
   statusOnlineHint: Ping danh sách server trực tiếp tới địa chỉ bind
-  usageMemoryHint: Bộ nhớ resident của tiến trình máy chủ
+  usageMemoryHint: Mức dùng RAM của tiến trình máy chủ
   usageCpuHint: Tỷ lệ năng lực CPU của máy mà tiến trình máy chủ sử dụng
   usageCpu: CPU {percent}
   uptime: Thời gian chạy {uptime}

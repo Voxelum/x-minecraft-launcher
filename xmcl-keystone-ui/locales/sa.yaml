@@ -2133,10 +2133,10 @@ server:
   statusVersionHint: सूचि-पिङ्गेन ज्ञातः संस्करणः
   statusUptimeHint: सर्वर-प्रक्रियायाः आरम्भात् यत् कालः अतीतः
   statusPlayersHint: अन्तर्जाल-क्रीडकाः vs अधिकतम-स्थानानि, सूचि-पिङ्गात्
-  statusLatencyHint: पिङ्ग-गमन-आगमन-कालः; 150 ms अधः हरितः, 300 ms अधः आम्रः, तस्य ऊर्ध्वम् रक्तः
+  statusLatencyHint: पिङ्ग-गमन-आगमन-कालः; 150 ms अधः हरितः, 300 ms अधः नारङ्गी, तस्य ऊर्ध्वम् रक्तः
   usageDiskHint: डिस्क-स्थानं यत् सर्वर-सञ्चिकाः अधि करोति
   statusOnlineHint: बन्ध-पते प्रति जीवित-सर्वर-सूचि-पिङ्गः
-  usageMemoryHint: सर्वर-प्रक्रियायाः निवासी-स्मृतिः
+  usageMemoryHint: सर्वर-प्रक्रियायाः RAM-उपयोगः
   usageCpuHint: सर्वर-प्रक्रियायाः यन्त्रस्य CPU-शक्तेः भागः
   usageCpu: संसाधकः {percent}
   uptime: सञ्चालन-कालः {uptime}

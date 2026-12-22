@@ -2061,10 +2061,10 @@ server:
   statusVersionHint: Wersja zgłoszona przez ping listy
   statusUptimeHint: Czas od uruchomienia procesu serwera
   statusPlayersHint: Gracze online vs maks. sloty z pingu listy
-  statusLatencyHint: Czas przejścia pingu; zielony poniżej 150 ms, bursztynowy poniżej 300 ms, czerwony powyżej
+  statusLatencyHint: Czas przejścia pingu; zielony poniżej 150 ms, pomarańczowy poniżej 300 ms, czerwony powyżej
   usageDiskHint: Miejsce na dysku zajmowane przez pliki serwera
   statusOnlineHint: Żywy ping listy serwerów do adresu wiązania
-  usageMemoryHint: Zajęta pamięć procesu serwera
+  usageMemoryHint: Zużycie RAM przez proces serwera
   usageCpuHint: Udział w pojemności CPU maszyny wykorzystywany przez proces serwera
   usageCpu: CPU {percent}
   uptime: Czas działania {uptime}

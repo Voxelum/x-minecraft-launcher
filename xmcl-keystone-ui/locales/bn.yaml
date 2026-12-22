@@ -2135,10 +2135,10 @@ server:
   statusVersionHint: তালিকা পিং যে সংস্করণ জানায়
   statusUptimeHint: সার্ভার প্রসেস শুরু হওয়ার পরের সময়
   statusPlayersHint: অনলাইন প্লেয়ার vs সর্বোচ্চ স্লট, তালিকা পিং থেকে
-  statusLatencyHint: পিং রাউন্ড-ট্রিপ সময়; ১৫ ms এর নিচে সবুজ, ৩০০ ms এর নিচে অ্যাম্বার, তার উপরে লাল
+  statusLatencyHint: পিং রাউন্ড-ট্রিপ সময়; ১৫ ms এর নিচে সবুজ, ৩০০ ms এর নিচে কমলা, তার উপরে লাল
   usageDiskHint: সার্ভার ফাইলের দখলে থাকা ডিস্ক জায়গা
   statusOnlineHint: বাইন্ড ঠিকানায় লাইভ সার্ভার তালিকা পিং
-  usageMemoryHint: সার্ভার প্রসেসের রেসিডেন্ট মেমোরি
+  usageMemoryHint: সার্ভার প্রসেসের RAM ব্যবহার
   usageCpuHint: সার্ভার প্রসেস যে মেশিনের CPU ক্ষমতা ব্যবহার করে
   usageCpu: CPU {percent}
   uptime: আপটাইম {uptime}

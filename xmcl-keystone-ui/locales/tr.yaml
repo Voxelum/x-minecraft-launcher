@@ -1934,10 +1934,10 @@ server:
   statusVersionHint: Liste pinginin bildirdiği sürüm
   statusUptimeHint: Sunucu işleminin başlamasından beri geçen süre
   statusPlayersHint: Çevrimiçi oyuncular vs maks. yuvalar, liste pinginden
-  statusLatencyHint: Ping gidiş-dönüş süresi; yeşil 150 ms altında, kehribar 300 ms altında, üstü kırmızı
+  statusLatencyHint: Ping gidiş-dönüş süresi; yeşil 150 ms altında, turuncu 300 ms altında, üstü kırmızı
   usageDiskHint: Sunucu dosyalarının kapladığı disk alanı
   statusOnlineHint: Bağlama adresine canlı sunucu listesi pingi
-  usageMemoryHint: Sunucu işleminin yerleşik belleği
+  usageMemoryHint: Sunucu işleminin RAM kullanımı
   usageCpuHint: Makinenin CPU kapasitesinin sunucu işleminin kullandığı pay
   usageCpu: CPU {percent}
   uptime: Çalışma süresi {uptime}

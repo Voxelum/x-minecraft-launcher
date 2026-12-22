@@ -2081,10 +2081,10 @@ server:
   statusVersionHint: Versión informada por el ping de lista
   statusUptimeHint: Tiempo desde el inicio del proceso del servidor
   statusPlayersHint: Jugadores en línea vs slots máx., del ping de lista
-  statusLatencyHint: Tiempo de ida y vuelta del ping; verde bajo 150 ms, ámbar bajo 300 ms, rojo por encima
+  statusLatencyHint: Tiempo de ida y vuelta del ping; verde bajo 150 ms, naranja bajo 300 ms, rojo por encima
   usageDiskHint: Espacio en disco que ocupan los archivos del servidor
   statusOnlineHint: Ping vivo a la lista de servidores contra la dirección de enlace
-  usageMemoryHint: Memoria residente del proceso del servidor
+  usageMemoryHint: Uso de RAM del proceso del servidor
   usageCpuHint: Parte de la capacidad de CPU de la máquina que usa el proceso del servidor
   usageCpu: CPU {percent}
   uptime: Tiempo activo {uptime}

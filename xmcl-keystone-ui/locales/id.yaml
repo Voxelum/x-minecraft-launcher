@@ -2135,10 +2135,10 @@ server:
   statusVersionHint: Versi yang dilaporkan ping daftar
   statusUptimeHint: Waktu sejak proses server dimulai
   statusPlayersHint: Pemain online vs slot maks., dari ping daftar
-  statusLatencyHint: Waktu bolak-balik ping; hijau di bawah 150 ms, kuning di bawah 300 ms, merah di atasnya
+  statusLatencyHint: Waktu bolak-balik ping; hijau di bawah 150 ms, oranye di bawah 300 ms, merah di atasnya
   usageDiskHint: Ruang disk yang ditempati file server
   statusOnlineHint: Ping daftar server langsung ke alamat bind
-  usageMemoryHint: Memori resident proses server
+  usageMemoryHint: Penggunaan RAM oleh proses server
   usageCpuHint: Bagian kapasitas CPU mesin yang digunakan proses server
   usageCpu: CPU {percent}
   uptime: Waktu aktif {uptime}

@@ -2205,10 +2205,10 @@ server:
   statusVersionHint: Version reported by the server-list ping
   statusUptimeHint: Time since the server process started
   statusPlayersHint: Players online vs max slots, from the server-list ping
-  statusLatencyHint: Ping round-trip time; green under 150 ms, amber under 300 ms, red above
+  statusLatencyHint: Ping round-trip time; green under 150 ms, orange under 300 ms, red above
   usageDiskHint: Disk space the server files occupy
   statusOnlineHint: Live server-list ping against the bind address
-  usageMemoryHint: Resident memory of the server process
+  usageMemoryHint: RAM usage of the server process
   usageCpuHint: Share of the machine's CPU capacity used by the server process
   usageCpu: CPU {percent}
   uptime: Uptime {uptime}

@@ -2035,10 +2035,10 @@ server:
   statusVersionHint: Версія, повідомлена пінгом списку
   statusUptimeHint: Час із запуску процесу сервера
   statusPlayersHint: Гравці онлайн vs макс. слоти з пінгу списку
-  statusLatencyHint: Час відгуку пінгу; зелений до 150 мс, бурштиновий до 300 мс, червоний вище
+  statusLatencyHint: Час відгуку пінгу; зелений до 150 мс, помаранчевий до 300 мс, червоний вище
   usageDiskHint: Місце на диску, яке займають файли сервера
   statusOnlineHint: Живий пінг списку серверів до адреси прив'язки
-  usageMemoryHint: Резидентна пам'ять процесу сервера
+  usageMemoryHint: Споживання RAM процесом сервера
   usageCpuHint: Частка CPU-ємності машини, яку використовує процес сервера
   usageCpu: ЦП {percent}
   uptime: Час роботи {uptime}

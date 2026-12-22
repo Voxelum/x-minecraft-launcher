@@ -2017,10 +2017,10 @@ server:
   statusVersionHint: リスト ping が報告するバージョン
   statusUptimeHint: サーバープロセスの起動からの時間
   statusPlayersHint: オンラインプレイヤーと最大スロット、リスト ping より
-  statusLatencyHint: ping のラウンドトリップ；150 ms 未満は緑、300 ms 未満は黄、それ以上は赤
+  statusLatencyHint: ping のラウンドトリップ；150 ms 未満は緑、300 ms 未満はオレンジ、それ以上は赤
   usageDiskHint: サーバーファイルが占有するディスク領域
   statusOnlineHint: バインドアドレスへのライブサーバーリスト ping
-  usageMemoryHint: サーバープロセスの常駐メモリ
+  usageMemoryHint: サーバープロセスの RAM 使用量
   usageCpuHint: サーバープロセスが使用するマシンの CPU 容量の割合
   usageCpu: CPU {percent}
   uptime: 稼働時間 {uptime}

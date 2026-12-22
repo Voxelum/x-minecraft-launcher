@@ -2010,10 +2010,10 @@ server:
   statusVersionHint: Vom Serverliste-Ping gemeldete Version
   statusUptimeHint: Zeit seit Start des Serverprozesses
   statusPlayersHint: Spieler online vs. max. Slots, aus dem Serverliste-Ping
-  statusLatencyHint: Ping-Umlaufzeit; grün unter 150 ms, bernstein unter 300 ms, rot darüber
+  statusLatencyHint: Ping-Umlaufzeit; grün unter 150 ms, orange unter 300 ms, rot darüber
   usageDiskHint: Festplattenplatz, den die Serverdateien belegen
   statusOnlineHint: Live-Serverliste-Ping gegen die Bind-Adresse
-  usageMemoryHint: Belegter Speicher des Serverprozesses
+  usageMemoryHint: RAM-Belegung des Serverprozesses
   usageCpuHint: Anteil der Maschinen-CPU-Kapazität, den der Serverprozess nutzt
   usageCpu: CPU {percent}
   uptime: Laufzeit {uptime}

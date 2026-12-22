@@ -2028,10 +2028,10 @@ server:
   statusVersionHint: Version rapportée par le ping de liste
   statusUptimeHint: Durée depuis le démarrage du processus serveur
   statusPlayersHint: Joueurs en ligne vs slots max, issu du ping de liste
-  statusLatencyHint: Temps d'aller-retour du ping ; vert sous 150 ms, ambre sous 300 ms, rouge au-dessus
+  statusLatencyHint: Temps d'aller-retour du ping ; vert sous 150 ms, orange sous 300 ms, rouge au-dessus
   usageDiskHint: Espace disque occupé par les fichiers du serveur
   statusOnlineHint: Ping live de la liste de serveurs vers l'adresse de liaison
-  usageMemoryHint: Mémoire résidente du processus serveur
+  usageMemoryHint: Utilisation de la RAM par le processus serveur
   usageCpuHint: Part de la capacité CPU de la machine utilisée par le processus serveur
   usageCpu: CPU {percent}
   uptime: Durée de fonctionnement {uptime}

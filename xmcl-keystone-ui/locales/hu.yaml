@@ -1977,10 +1977,10 @@ server:
   statusVersionHint: A lista-ping által jelentett verzió
   statusUptimeHint: Az szerverprocess indulása óta eltelt idő
   statusPlayersHint: Online játékosok vs max. slotok a lista-pingből
-  statusLatencyHint: Ping-köridő; zöld 150 ms alatt, borostyán 300 ms alatt, piros felette
+  statusLatencyHint: Ping-köridő; zöld 150 ms alatt, narancssárga 300 ms alatt, piros felette
   usageDiskHint: Lemezterület, amit a szerverfájlok foglalnak
   statusOnlineHint: Élő szerverlista-ping a kötési címre
-  usageMemoryHint: A szerverprocess foglalt memória
+  usageMemoryHint: A szerverprocess RAM-fogyasztása
   usageCpuHint: A gép CPU-kapacitásának a szerverprocess által használt része
   usageCpu: CPU {percent}
   uptime: Üzemidő {uptime}

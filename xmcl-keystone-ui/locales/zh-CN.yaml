@@ -2201,10 +2201,10 @@ server:
   statusVersionHint: 列表 ping 报告的版本
   statusUptimeHint: 服务器进程启动以来的时间
   statusPlayersHint: 在线玩家与最大槽位，来自列表 ping
-  statusLatencyHint: ping 往返时间；150 ms 以下为绿，300 ms 以下为黄，更高为红
+  statusLatencyHint: ping 往返时间；150 ms 以下为绿，300 ms 以下为橙色，更高为红
   usageDiskHint: 服务器文件占用的磁盘空间
   statusOnlineHint: 对绑定地址的实时服务器列表 ping
-  usageMemoryHint: 服务器进程的常驻内存
+  usageMemoryHint: 服务器进程的 RAM 占用
   usageCpuHint: 服务器进程占用的机器 CPU 容量份额
   usageCpu: CPU {percent}
   uptime: 运行时间 {uptime}

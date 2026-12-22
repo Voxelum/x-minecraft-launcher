@@ -1932,10 +1932,10 @@ server:
   statusVersionHint: Тізім пингі хабарлаған нұсқа
   statusUptimeHint: Сервер процесі іске қосылғаннан бергі уақыт
   statusPlayersHint: Желідегі ойыншылар vs макс. ұяшықтар, тізім пингінен
-  statusLatencyHint: Пинг кері байланыс уақыты; жасыл 150 ms дейін, күлтес 300 ms дейін, одан жоғары қызыл
+  statusLatencyHint: Пинг кері байланыс уақыты; жасыл 150 ms дейін, қызғылт сары 300 ms дейін, одан жоғары қызыл
   usageDiskHint: Сервер файлдары алатын диск орны
   statusOnlineHint: Байланысу мекенжайына тірі сервер тізімі пингі
-  usageMemoryHint: Сервер процесінің резидент жады
+  usageMemoryHint: Сервер процесінің RAM пайдалануы
   usageCpuHint: Сервер процесі пайдаланатын машина CPU қуатының үлесі
   usageCpu: ЦП {percent}
   uptime: Жұмыс уақыты {uptime}
