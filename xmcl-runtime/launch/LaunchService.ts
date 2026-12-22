@@ -651,8 +651,9 @@ export class LaunchService extends AbstractService implements ILaunchService {
       const lockKey = javaRuntimeLockKey(this.app, options.java, this.getPath('jre'))
       return withJavaRuntimeLock(this.app, lockKey, async () => {
         const instance = await this.#requireServerInstance(options.gameDirectory)
-        // Seed the in-game server list icon before the server boots: vanilla
-        // reads server-icon.png at startup, so this is the latest safe moment.
+        // The picker selection must land before the server boots: vanilla
+        // reads server-icon.png at startup; bundled and install-seeded icons
+        // are already on disk by then.
         await materializeServerIcon(this.app, instance, options.gameDirectory).catch((e) => {
           this.warn(`Failed to seed server icon: ${e}`)
         })

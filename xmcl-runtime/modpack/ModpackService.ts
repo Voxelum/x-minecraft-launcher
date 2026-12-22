@@ -89,6 +89,7 @@ import { detectServerPackRuntime } from './detectServerPackRuntime'
 import { extractModrinthServerPack } from './extractModrinthServerPack'
 import { getArchiveFiles } from './utils/archiveFiles'
 import { deduplicateInstanceFiles } from '~/util/deduplicateInstanceFiles'
+import { seedServerIconFromInstanceIcon } from '../launch/serverIcon'
 import {
   addExportFileAsOverride,
   getModrinthProfileFiles,
@@ -282,15 +283,18 @@ export class ModpackService extends AbstractService implements IModpackService {
         runtime.fabricLoader ||= detected.fabricLoader
         runtime.quiltLoader ||= detected.quiltLoader
       }
+      const icon = project.icon_url ?? undefined
       await this.instanceService.createInstance({
         path,
         name,
         instanceType: 'serverInstance',
-        icon: project.icon_url ?? undefined,
+        icon,
         description: project.description,
         upstream: { type: 'modrinth-modpack', projectId: project.id, versionId: version.id },
         runtime,
       })
+      // Seed the server list icon at install time when the pack ships none.
+      await seedServerIconFromInstanceIcon(this.app, path, icon).catch(() => undefined)
       return path
     } catch (error) {
       await rm(path, { recursive: true, force: true })
@@ -313,16 +317,19 @@ export class ModpackService extends AbstractService implements IModpackService {
       await extractServerPack(archive, path)
       const minecraft = file.gameVersions.find(version => /^1\.\d+(?:\.\d+)?$/.test(version))
       const runtime = await detectServerPackRuntime(path, minecraft)
+      const icon = project.logo?.thumbnailUrl
       await this.instanceService.createInstance({
         path,
         name,
         instanceType: 'serverInstance',
-        icon: project.logo?.thumbnailUrl,
+        icon,
         description: project.summary,
         author: project.authors.map(author => author.name).join(', '),
         upstream: { type: 'curseforge-modpack', modId, fileId },
         ...(runtime ? { runtime } : {}),
       })
+      // Seed the server list icon at install time when the pack ships none.
+      await seedServerIconFromInstanceIcon(this.app, path, icon).catch(() => undefined)
       return path
     } catch (error) {
       await rm(path, { recursive: true, force: true })
