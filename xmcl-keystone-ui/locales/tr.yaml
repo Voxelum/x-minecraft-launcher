@@ -199,6 +199,7 @@ backup:
   interval24h: Her 24 saatte bir
   keepCount: Son {count} yedeği sakla
 baseSetting:
+  serverTitle: "Sunucu ayarları"
   title: Instance Ayarları
   info:
     address: Adres

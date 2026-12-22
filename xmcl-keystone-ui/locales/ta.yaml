@@ -297,6 +297,7 @@ backup:
   interval24h: ஒவ்வொரு 24 மணி நேரத்திற்கும்
   keepCount: கடைசி {count} காப்புப்பிரதிகளை வைத்திரு
 baseSetting:
+  serverTitle: "சர்வர் அமைப்புகள்"
   title: நிகழ்வு அமைப்புகள்
   info:
     address: முகவரி

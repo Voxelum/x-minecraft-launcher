@@ -199,6 +199,7 @@ backup:
   interval24h: Cada 24 horas
   keepCount: Conservar las últimas {count} copias
 baseSetting:
+  serverTitle: "Axustes do servidor"
   title: Instantie-instellingen
   info:
     address: Enderezo

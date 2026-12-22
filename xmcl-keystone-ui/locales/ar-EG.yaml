@@ -297,6 +297,7 @@ backup:
   interval24h: كل 24 ساعة
   keepCount: الاحتفاظ بآخر {count} نسخ احتياطية
 baseSetting:
+  serverTitle: "إعدادات السيرفر"
   title: إعدادات النسخة
   info:
     address: العنوان

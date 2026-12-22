@@ -215,6 +215,7 @@ backup:
   interval24h: Toutes les 24 heures
   keepCount: Conserver les {count} dernières sauvegardes
 baseSetting:
+  serverTitle: "Paramètres du serveur"
   title: Paramètres de base
   info:
     address: Adresse

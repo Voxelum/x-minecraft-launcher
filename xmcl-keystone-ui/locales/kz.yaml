@@ -199,6 +199,7 @@ backup:
   interval24h: Әр 24 сағат сайын
   keepCount: Соңғы {count} көшірмені сақтау
 baseSetting:
+  serverTitle: "Сервер баптаулары"
   title: Жеке жағдай баптаулары
   info:
     address: Мекенжай

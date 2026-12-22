@@ -302,6 +302,7 @@ backup:
   interval24h: 每 24 小時
   keepCount: 保留最近 {count} 個備份
 baseSetting:
+  serverTitle: "伺服器設定"
   title: 一般設定
   info:
     address: 地址

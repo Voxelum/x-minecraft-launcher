@@ -209,6 +209,7 @@ backup:
   interval24h: Alle 24 Stunden
   keepCount: Letzte {count} Sicherungen behalten
 baseSetting:
+  serverTitle: "Servereinstellungen"
   title: Grundeinstellungen
   info:
     address: Adresse

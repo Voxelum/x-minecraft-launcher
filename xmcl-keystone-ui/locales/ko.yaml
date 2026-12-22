@@ -199,6 +199,7 @@ backup:
   interval24h: 24시간마다
   keepCount: 최근 {count}개 백업 유지
 baseSetting:
+  serverTitle: "서버 설정"
   title: 인스턴스 설정
   info:
     address: 주소

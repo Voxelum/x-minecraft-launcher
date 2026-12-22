@@ -297,6 +297,7 @@ backup:
   interval24h: हर 24 घंटे
   keepCount: अंतिम {count} बैकअप रखें
 baseSetting:
+  serverTitle: "सर्वर सेटिंग्स"
   title: इंस्टेंस सेटिंग्स
   info:
     address: पता

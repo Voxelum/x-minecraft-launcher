@@ -207,6 +207,7 @@ backup:
   interval24h: 24 óránként
   keepCount: Utolsó {count} mentés megtartása
 baseSetting:
+  serverTitle: "Szerverbeállítások"
   title: Alapbeállítások
   info:
     address: Cím

@@ -297,6 +297,7 @@ backup:
   interval24h: Setiap 24 jam
   keepCount: Simpan {count} cadangan terakhir
 baseSetting:
+  serverTitle: "Pengaturan server"
   title: Pengaturan Instansi
   info:
     address: Alamat

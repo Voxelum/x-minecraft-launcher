@@ -9,14 +9,16 @@
       <nav
         data-testid="base-setting-navigation"
         class="base-setting-sidebar"
-        :aria-label="t('baseSetting.title', 2)"
+        :aria-label="
+          isStandaloneServer ? t('baseSetting.serverTitle', 2) : t('baseSetting.title', 2)
+        "
         :style="{
           backgroundColor: cardColor,
           backdropFilter: `blur(${blurCard}px)`,
         }"
       >
         <div class="base-setting-sidebar__heading">
-          <span class="base-setting-sidebar__eyebrow">{{ t('baseSetting.title') }}</span>
+          <span class="base-setting-sidebar__eyebrow">{{ settingsTitleLabel }}</span>
         </div>
         <v-list
           nav
@@ -187,6 +189,9 @@ const { cardColor, blurCard } = injection(kTheme)
 const { name, instance, runtime } = injection(kInstance)
 const isBedrock = computed(() => instance.value.edition === 'bedrock')
 const isStandaloneServer = computed(() => instance.value.instanceType === 'serverInstance')
+const settingsTitleLabel = computed(() =>
+  isStandaloneServer.value ? t('baseSetting.serverTitle') : t('baseSetting.title'),
+)
 const { edit: _edit } = injection(kInstances)
 const edit = useInstanceEdit(instance, _edit)
 const { t } = useI18n()

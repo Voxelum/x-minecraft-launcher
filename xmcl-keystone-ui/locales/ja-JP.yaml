@@ -201,6 +201,7 @@ backup:
   interval24h: 24時間ごと
   keepCount: 最新 {count} 件を保持
 baseSetting:
+  serverTitle: "サーバー設定"
   title: 基本設定
   info:
     address: アドレス

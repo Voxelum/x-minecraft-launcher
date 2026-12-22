@@ -60,7 +60,7 @@
             tune
           </v-icon>
           <span class="text-subtitle-2 font-weight-medium">
-            {{ t('baseSetting.title') }}
+            {{ t('baseSetting.serverTitle') }}
           </span>
         </div>
 

@@ -199,6 +199,7 @@ backup:
   interval24h: Elke 24 uur
   keepCount: Laatste {count} back-ups bewaren
 baseSetting:
+  serverTitle: "Serverinstellingen"
   title: Basisinstellingen
   info:
     address: Adres

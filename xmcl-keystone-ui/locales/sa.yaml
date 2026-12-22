@@ -297,6 +297,7 @@ backup:
   interval24h: Every 24 hours
   keepCount: Keep last {count} backups
 baseSetting:
+  serverTitle: "सेवक-विन्यासाः"
   title: क्षणविकल्पाः
   info:
     address: सङ्केतः

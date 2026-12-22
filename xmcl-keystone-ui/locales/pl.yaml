@@ -199,6 +199,7 @@ backup:
   interval24h: Co 24 godziny
   keepCount: Zachowaj ostatnie {count} kopii
 baseSetting:
+  serverTitle: "Ustawienia serwera"
   title: Ustawienia podstawowe
   info:
     address: Adres

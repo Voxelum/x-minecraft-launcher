@@ -316,6 +316,7 @@ baseSetting:
     stopped: Stopped
     vanilla: Vanilla
     starting: Starting
+  serverTitle: "Server Settings"
   title: Instance Settings
 browseApp:
   createShortcut: Create Shortcut
@@ -3699,7 +3700,7 @@ dedicatedServer:
   consoleCommandError: "Failed to send command."
   inspectLogs: "Inspect logs"
   settings: "Settings"
-  settingsTitle: "Server settings"
+  settingsTitle: "Server Settings"
   settingsNextStartHint: "Gameplay property changes will apply the next time the server starts."
   settingsSave: "Save settings"
   settingsSaveError: "Failed to save server settings."

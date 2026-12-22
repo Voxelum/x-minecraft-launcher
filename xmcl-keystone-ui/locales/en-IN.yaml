@@ -297,6 +297,7 @@ backup:
   interval24h: Every 24 hours
   keepCount: Keep last {count} backups
 baseSetting:
+  serverTitle: "Server Settings"
   title: Instance Settings
   info:
     address: Address
@@ -3676,7 +3677,7 @@ dedicatedServer:
   consoleCommandError: "Failed to send command."
   inspectLogs: "Inspect logs"
   settings: "Settings"
-  settingsTitle: "Server settings"
+  settingsTitle: "Server Settings"
   settingsNextStartHint: "Gameplay property changes will apply the next time the server starts."
   settingsSave: "Save settings"
   settingsSaveError: "Failed to save server settings."

@@ -131,7 +131,7 @@ const items = computed(() => isServerInstance.value
 const tabs = computed(() => isServerInstance.value
   ? [
       { id: 'server', to: '/server-instance', icon: 'dns', label: t('server.tabTitle') },
-      { id: 'settings', to: '/base-setting', icon: 'settings', label: t('baseSetting.title', 2) },
+      { id: 'settings', to: '/base-setting', icon: 'settings', label: t('baseSetting.serverTitle') },
       { id: 'mods', to: '/mods', icon: 'extension', label: t('mod.name', 2) },
     ]
   : [

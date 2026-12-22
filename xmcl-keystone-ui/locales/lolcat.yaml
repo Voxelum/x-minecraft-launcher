@@ -199,6 +199,7 @@ backup:
   interval24h: EVERY 24 HOURS
   keepCount: KEEP LAST {count} BACKUPS
 baseSetting:
+  serverTitle: "Servr settinz"
   title: BASE SETTINGZ
   info:
     address: ADDWESS

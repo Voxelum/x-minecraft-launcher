@@ -297,6 +297,7 @@ backup:
   interval24h: প্রতি ২৪ ঘণ্টায়
   keepCount: শেষ {count}টি ব্যাকআপ রাখুন
 baseSetting:
+  serverTitle: "সার্ভার সেটিংস"
   title: ইনস্ট্যান্স সেটিংস
   info:
     address: ঠিকানা

@@ -299,6 +299,7 @@ backup:
   interval24h: Кожні 24 години
   keepCount: Зберігати останні {count} копій
 baseSetting:
+  serverTitle: "Налаштування сервера"
   title: Основні налаштування
   info:
     offline: Офлайн режим

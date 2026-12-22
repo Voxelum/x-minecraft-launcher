@@ -297,6 +297,7 @@ backup:
   interval24h: Mỗi 24 giờ
   keepCount: Giữ {count} bản sao lưu gần nhất
 baseSetting:
+  serverTitle: "Cài đặt máy chủ"
   title: Cài đặt phiên bản
   info:
     address: Địa chỉ

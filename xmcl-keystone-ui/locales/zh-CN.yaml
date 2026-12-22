@@ -323,6 +323,7 @@ baseSetting:
     stopped: 未运行
     vanilla: 原版
     starting: 启动中
+  serverTitle: "服务器设置"
   title: 实例设置
 browseApp:
   createShortcut: 创建快捷方式

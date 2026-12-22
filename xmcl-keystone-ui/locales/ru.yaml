@@ -132,6 +132,7 @@ bedrock:
   launchFailed: Failed to launch this Bedrock version
   removeFailed: 'Failed to remove Bedrock {version}'
 baseSetting:
+  serverTitle: "Настройки сервера"
   title: Локальные настройки
   info:
     address: 'Адрес'

@@ -106,7 +106,7 @@
             variant="text"
             @click="router.push('/base-setting')"
           >
-            {{ t('baseSetting.title') }}
+            {{ t('baseSetting.serverTitle') }}
           </v-btn>
         </div>
       </v-alert>

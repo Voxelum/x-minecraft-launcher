@@ -276,6 +276,7 @@ backup:
   interval24h: Cada 24 horas
   keepCount: Conservar las últimas {count} copias
 baseSetting:
+  serverTitle: "Ajustes del servidor"
   title: Configuración de la Instancia
   info:
     address: Dirección

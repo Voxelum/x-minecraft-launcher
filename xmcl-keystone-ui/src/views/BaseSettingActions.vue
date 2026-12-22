@@ -4,7 +4,9 @@
     v-roving-tabindex
     role="toolbar"
     aria-orientation="horizontal"
-    :aria-label="t('baseSetting.title', 2)"
+    :aria-label="
+      isStandaloneServer ? t('baseSetting.serverTitle', 2) : t('baseSetting.title', 2)
+    "
     class="grid xl:gap-4 gap-1 home-actions"
     :style="{
       'grid-template-columns': `repeat(${

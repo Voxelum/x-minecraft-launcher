@@ -199,6 +199,7 @@ backup:
   interval24h: كل 24 ساعة
   keepCount: الاحتفاظ بآخر {count} نسخ احتياطية
 baseSetting:
+  serverTitle: "إعدادات الخادم"
   title: إعدادات المثيل
   info:
     address: العنوان
