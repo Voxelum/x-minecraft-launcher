@@ -2032,6 +2032,20 @@ server:
   installPack: 'Встановити сервер'
   command: 'Команда сервера'
   sendCommand: 'Надіслати'
+  statusOnlineHint: Живий пінг списку серверів до адреси прив'язки
+  statusPlayersHint: Гравці онлайн vs макс. слоти з пінгу списку
+  statusLatencyHint: Час відгуку пінгу; зелений до 150 мс, бурштиновий до 300 мс, червоний вище
+  statusVersionHint: Версія, повідомлена пінгом списку
+  statusUptimeHint: Час із запуску процесу сервера
+  join: Приєднатися
+  joinWith: Приєднатися через
+  statusTitle: Статус сервера
+  statusOnline: Онлайн
+  statusOffline: Офлайн
+  statusUnknown: Ще не перевірялося
+  statusPlayers: "{online}/{max} гравців"
+  statusLatency: "{ms} мс"
+  statusRefresh: Оновити статус
   processExited: 'Процес сервера завершився ({status}).'
   packVersionsHint: 'Сервер встановлено і готовий до запуску.'
   packBundledHint: 'Файли сервера ще не встановлено. Використайте «Встановити», щоб завантажити їх, або запустіть сервер — вони встановляться під час першого запуску.'

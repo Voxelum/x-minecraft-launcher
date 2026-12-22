@@ -2198,6 +2198,20 @@ server:
   installPack: '安装服务端'
   command: '服务端命令'
   sendCommand: '发送'
+  statusOnlineHint: 对绑定地址的实时服务器列表 ping
+  statusPlayersHint: 在线玩家与最大槽位，来自列表 ping
+  statusLatencyHint: ping 往返时间；150 ms 以下为绿，300 ms 以下为黄，更高为红
+  statusVersionHint: 列表 ping 报告的版本
+  statusUptimeHint: 服务器进程启动以来的时间
+  join: 加入
+  joinWith: 加入实例
+  statusTitle: 服务器状态
+  statusOnline: 在线
+  statusOffline: 离线
+  statusUnknown: 尚未检测
+  statusPlayers: "{online}/{max} 名玩家"
+  statusLatency: "{ms} 毫秒"
+  statusRefresh: 刷新状态
   processExited: '服务端进程已退出（{status}）。'
   packVersionsHint: '服务器已安装，可以启动。'
   packBundledHint: '服务器文件尚未安装。使用“安装”按钮下载,或在启动服务器时于首次启动自动安装。'

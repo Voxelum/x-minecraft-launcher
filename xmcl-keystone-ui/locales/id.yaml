@@ -2132,6 +2132,20 @@ server:
   installPack: 'Instal server'
   command: 'Perintah server'
   sendCommand: 'Kirim'
+  statusOnlineHint: Ping daftar server langsung ke alamat bind
+  statusPlayersHint: Pemain online vs slot maks., dari ping daftar
+  statusLatencyHint: Waktu bolak-balik ping; hijau di bawah 150 ms, kuning di bawah 300 ms, merah di atasnya
+  statusVersionHint: Versi yang dilaporkan ping daftar
+  statusUptimeHint: Waktu sejak proses server dimulai
+  join: Bergabung
+  joinWith: Bergabung dengan
+  statusTitle: Status server
+  statusOnline: Online
+  statusOffline: Offline
+  statusUnknown: Belum diperiksa
+  statusPlayers: "{online}/{max} pemain"
+  statusLatency: "{ms} ms"
+  statusRefresh: Perbarui status
   processExited: 'Proses server berhenti ({status}).'
   packVersionsHint: 'Server sudah terpasang dan siap dimulai.'
   packBundledHint: 'Berkas server belum terpasang. Gunakan Instal untuk mengunduhnya, atau mulai server agar terpasang saat peluncuran pertama.'

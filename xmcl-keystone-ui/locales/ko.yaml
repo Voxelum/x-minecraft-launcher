@@ -1922,6 +1922,20 @@ server:
   installPack: '서버 설치'
   command: '서버 명령'
   sendCommand: '전송'
+  statusOnlineHint: 바인드 주소에 대한 라이브 서버 목록 ping
+  statusPlayersHint: 온라인 플레이어 vs 최대 슬롯, 목록 ping 기준
+  statusLatencyHint: ping 왕복 시간; 150 ms 미만 초록, 300 ms 미만 호박색, 그 이상 빨강
+  statusVersionHint: 목록 ping이 보고한 버전
+  statusUptimeHint: 서버 프로세스 시작 이후 경과 시간
+  join: 참가
+  joinWith: 참가할 인스턴스
+  statusTitle: 서버 상태
+  statusOnline: 온라인
+  statusOffline: 오프라인
+  statusUnknown: 아직 확인하지 않음
+  statusPlayers: 플레이어 {online}/{max}명
+  statusLatency: "{ms} ms"
+  statusRefresh: 상태 새로 고침
   processExited: '서버 프로세스가 종료되었습니다 ({status}).'
   packVersionsHint: '서버가 설치되어 시작할 준비가 되었습니다.'
   packBundledHint: '서버 파일이 아직 설치되지 않았습니다. "설치"를 눌러 다운로드하거나, 서버를 시작하면 첫 시작 시 설치됩니다.'

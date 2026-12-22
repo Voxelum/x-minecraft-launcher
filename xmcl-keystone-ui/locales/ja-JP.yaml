@@ -2014,6 +2014,20 @@ server:
   installPack: 'サーバーをインストール'
   command: 'サーバーコマンド'
   sendCommand: '送信'
+  statusOnlineHint: バインドアドレスへのライブサーバーリスト ping
+  statusPlayersHint: オンラインプレイヤーと最大スロット、リスト ping より
+  statusLatencyHint: ping のラウンドトリップ；150 ms 未満は緑、300 ms 未満は黄、それ以上は赤
+  statusVersionHint: リスト ping が報告するバージョン
+  statusUptimeHint: サーバープロセスの起動からの時間
+  join: 参加
+  joinWith: 参加するインスタンス
+  statusTitle: サーバーの状態
+  statusOnline: オンライン
+  statusOffline: オフライン
+  statusUnknown: 未確認
+  statusPlayers: "{online}/{max} プレイヤー"
+  statusLatency: "{ms} ms"
+  statusRefresh: 状態を再取得
   processExited: 'サーバープロセスが終了しました ({status})。'
   packVersionsHint: 'サーバーはインストール済みで、起動できます。'
   packBundledHint: 'サーバーファイルはまだインストールされていません。「インストール」でダウンロードするか、サーバーを起動すると初回起動時にインストールされます。'

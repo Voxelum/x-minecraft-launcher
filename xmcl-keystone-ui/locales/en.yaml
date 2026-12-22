@@ -2202,6 +2202,20 @@ server:
   installPack: Install server
   command: Server command
   sendCommand: Send
+  statusOnlineHint: Live server-list ping against the bind address
+  statusPlayersHint: Players online vs max slots, from the server-list ping
+  statusLatencyHint: Ping round-trip time; green under 150 ms, amber under 300 ms, red above
+  statusVersionHint: Version reported by the server-list ping
+  statusUptimeHint: Time since the server process started
+  join: Join
+  joinWith: Join with
+  statusTitle: Server status
+  statusOnline: Online
+  statusOffline: Offline
+  statusUnknown: Not checked yet
+  statusPlayers: "{online}/{max} players"
+  statusLatency: "{ms} ms"
+  statusRefresh: Refresh status
   processExited: 'Server process exited ({status}).'
   packVersionsHint: The server is installed and ready to start.
   packBundledHint: 'The server files are not installed yet. Use Install to download them, or start the server to install them on first launch.'

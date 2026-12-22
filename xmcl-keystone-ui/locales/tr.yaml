@@ -1931,6 +1931,20 @@ server:
   installPack: 'Sunucuyu kur'
   command: 'Sunucu komutu'
   sendCommand: 'Gönder'
+  statusOnlineHint: Bağlama adresine canlı sunucu listesi pingi
+  statusPlayersHint: Çevrimiçi oyuncular vs maks. yuvalar, liste pinginden
+  statusLatencyHint: Ping gidiş-dönüş süresi; yeşil 150 ms altında, kehribar 300 ms altında, üstü kırmızı
+  statusVersionHint: Liste pinginin bildirdiği sürüm
+  statusUptimeHint: Sunucu işleminin başlamasından beri geçen süre
+  join: Katıl
+  joinWith: Şununla katıl
+  statusTitle: Sunucu durumu
+  statusOnline: Çevrimiçi
+  statusOffline: Çevrimdışı
+  statusUnknown: Henüz kontrol edilmedi
+  statusPlayers: "{online}/{max} oyuncu"
+  statusLatency: "{ms} ms"
+  statusRefresh: Durumu yenile
   processExited: 'Sunucu işlemi sona erdi ({status}).'
   packVersionsHint: 'Sunucu kuruldu ve başlatılmaya hazır.'
   packBundledHint: 'Sunucu dosyaları henüz yüklenmedi. İndirmek için Yükleyi kullanın, ya da sunucuyu başlatın; ilk açılışta yüklenecekler.'

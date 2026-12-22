@@ -2025,6 +2025,20 @@ server:
   installPack: 'Installer le serveur'
   command: 'Commande du serveur'
   sendCommand: 'Envoyer'
+  statusOnlineHint: Ping live de la liste de serveurs vers l'adresse de liaison
+  statusPlayersHint: Joueurs en ligne vs slots max, issu du ping de liste
+  statusLatencyHint: Temps d'aller-retour du ping ; vert sous 150 ms, ambre sous 300 ms, rouge au-dessus
+  statusVersionHint: Version rapportée par le ping de liste
+  statusUptimeHint: Durée depuis le démarrage du processus serveur
+  join: Rejoindre
+  joinWith: Rejoindre avec
+  statusTitle: État du serveur
+  statusOnline: En ligne
+  statusOffline: Hors ligne
+  statusUnknown: Non vérifié
+  statusPlayers: "{online}/{max} joueurs"
+  statusLatency: "{ms} ms"
+  statusRefresh: Actualiser l'état
   processExited: 'Le processus du serveur s''est arrêté ({status}).'
   packVersionsHint: 'Le serveur est installé et prêt à démarrer.'
   packBundledHint: 'Les fichiers du serveur ne sont pas encore installés. Utilisez Installer pour les télécharger, ou démarrez le serveur pour qu''ils s''installent au premier lancement.'

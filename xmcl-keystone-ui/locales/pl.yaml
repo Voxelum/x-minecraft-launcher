@@ -2058,6 +2058,20 @@ server:
   installPack: 'Zainstaluj serwer'
   command: 'Polecenie serwera'
   sendCommand: 'Wyślij'
+  statusOnlineHint: Żywy ping listy serwerów do adresu wiązania
+  statusPlayersHint: Gracze online vs maks. sloty z pingu listy
+  statusLatencyHint: Czas przejścia pingu; zielony poniżej 150 ms, bursztynowy poniżej 300 ms, czerwony powyżej
+  statusVersionHint: Wersja zgłoszona przez ping listy
+  statusUptimeHint: Czas od uruchomienia procesu serwera
+  join: Dołącz
+  joinWith: Dołącz za pomocą
+  statusTitle: Status serwera
+  statusOnline: Online
+  statusOffline: Offline
+  statusUnknown: Jeszcze nie sprawdzono
+  statusPlayers: "{online}/{max} graczy"
+  statusLatency: "{ms} ms"
+  statusRefresh: Odśwież status
   processExited: 'Proces serwera zakończył się ({status}).'
   packVersionsHint: 'Serwer jest zainstalowany i gotowy do uruchomienia.'
   packBundledHint: 'Pliki serwera nie są jeszcze zainstalowane. Użyj przycisku Instaluj, aby je pobrać, albo uruchom serwer — zainstalują się przy pierwszym starcie.'

@@ -1974,6 +1974,20 @@ server:
   installPack: 'Szerver telepítése'
   command: 'Szerverparancs'
   sendCommand: 'Küldés'
+  statusOnlineHint: Élő szerverlista-ping a kötési címre
+  statusPlayersHint: Online játékosok vs max. slotok a lista-pingből
+  statusLatencyHint: Ping-köridő; zöld 150 ms alatt, borostyán 300 ms alatt, piros felette
+  statusVersionHint: A lista-ping által jelentett verzió
+  statusUptimeHint: Az szerverprocess indulása óta eltelt idő
+  join: Csatlakozás
+  joinWith: "Csatlakozás ezzel:"
+  statusTitle: Szerverállapot
+  statusOnline: Online
+  statusOffline: Offline
+  statusUnknown: Még nem ellenőrizve
+  statusPlayers: "{online}/{max} játékos"
+  statusLatency: "{ms} ms"
+  statusRefresh: Állapot frissítése
   processExited: 'A szerverfolyamat leállt ({status}).'
   packVersionsHint: 'A szerver telepítve van és indításra kész.'
   packBundledHint: 'A szerverfájlok még nincsenek telepítve. Használd a Telepítést a letöltéshez, vagy indítsd el a szervert — első indításkor települnek.'

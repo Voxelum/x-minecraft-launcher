@@ -1948,6 +1948,20 @@ server:
   installPack: 'تثبيت الخادم'
   command: 'أمر الخادم'
   sendCommand: 'إرسال'
+  statusOnlineHint: ping حي لقائمة الخادم نحو عنوان الربط
+  statusPlayersHint: اللاعبون المتصلون vs الحد الأقصى للخانات، من ping القائمة
+  statusLatencyHint: زمن ذهاب ping وإياب؛ أخضر تحت 150 ms، كهرماني تحت 300 ms، أحمر فوقها
+  statusVersionHint: الإصدار المبلّغ عنه من ping القائمة
+  statusUptimeHint: الزمن منذ بدء عملية الخادم
+  join: انضم
+  joinWith: انضمام عبر
+  statusTitle: حالة الخادم
+  statusOnline: متصل
+  statusOffline: غير متصل
+  statusUnknown: لم يُفحص بعد
+  statusPlayers: "{online}/{max} لاعبًا"
+  statusLatency: "{ms} ms"
+  statusRefresh: تحديث الحالة
   processExited: 'انتهت عملية الخادم ({status}).'
   packVersionsHint: 'تم تثبيت الخادم وهو جاهز للبدء.'
   packBundledHint: 'لم تُثبَّت ملفات الخادم بعد. استخدم تثبيت لتنزيلها، أو شغّل الخادم لتُثبَّت عند أول تشغيل.'

@@ -1931,6 +1931,20 @@ server:
   installPack: 'INSTALL SERVR'
   command: 'SERVR COMMAND'
   sendCommand: 'SEND'
+  statusOnlineHint: LIVE SERVER-LIST PING AGAINST THE BIND ADDRESS
+  statusPlayersHint: PLAYERS ONLINE VS MAX SLOTS, FROM THE SERVER-LIST PING
+  statusLatencyHint: PING ROUND-TRIP; GREEN UNDER 150 MS, AMBER UNDER 300 MS, RED ABOVE
+  statusVersionHint: VERSION REPORTED BY THE SERVER-LIST PING
+  statusUptimeHint: TIME SINCE THE SERVER PROCESS STARTED
+  join: JOIN
+  joinWith: JOIN WITH
+  statusTitle: SERVER STATUS
+  statusOnline: ONLINE
+  statusOffline: OFFLINE
+  statusUnknown: NOT CHECKED YET
+  statusPlayers: "{online}/{max} PLAYERS"
+  statusLatency: "{ms} ms"
+  statusRefresh: REFRESH STATUS
   processExited: 'SERVR PROCESS DUN ({status}).'
   packVersionsHint: 'SERVR IS INSTALLD AND REDY TO START.'
   packBundledHint: 'THE 5ERV3R F1L3Z AR N0T INSTALLD Y3T. U5E INSTALL 2 DOWNL04D TH3M, 0R 5T4RT TH3 5ERV3R 4ND TH3Y INSTALL 0N TH3 FIR5T L4UNCH.'

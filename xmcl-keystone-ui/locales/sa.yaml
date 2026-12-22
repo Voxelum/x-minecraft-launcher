@@ -2130,6 +2130,20 @@ server:
   installPack: 'सर्वर इंस्टॉल करें'
   command: 'सर्वर कमांड'
   sendCommand: 'भेजें'
+  statusOnlineHint: बन्ध-पते प्रति जीवित-सर्वर-सूचि-पिङ्गः
+  statusPlayersHint: अन्तर्जाल-क्रीडकाः vs अधिकतम-स्थानानि, सूचि-पिङ्गात्
+  statusLatencyHint: पिङ्ग-गमन-आगमन-कालः; 150 ms अधः हरितः, 300 ms अधः आम्रः, तस्य ऊर्ध्वम् रक्तः
+  statusVersionHint: सूचि-पिङ्गेन ज्ञातः संस्करणः
+  statusUptimeHint: सर्वर-प्रक्रियायाः आरम्भात् यत् कालः अतीतः
+  join: योजयतु
+  joinWith: येन युज्यताम्
+  statusTitle: सर्वर-स्थितिः
+  statusOnline: अनलाइन
+  statusOffline: अनफ़लाइन
+  statusUnknown: न परीक्षित
+  statusPlayers: "{online}/{max} क्रीडकाः"
+  statusLatency: "{ms} ms"
+  statusRefresh: स्थितिं नवीकुरुत
   processExited: 'सर्वर प्रक्रिया समाप्त हो गई ({status})।'
   packVersionsHint: 'सर्वर इंस्टॉल हो चुका है और शुरू होने के लिए तैयार है।'
   packBundledHint: 'सर्वरसञ्चिकाः अब्यां स्थापिताः न सन्ति। त आहरणाय «स्थापय» पठत, अथवा सर्वरम् आरभतां — प्रथमारभे एव स्थाप्यन्ते।'

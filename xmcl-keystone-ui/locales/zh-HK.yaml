@@ -2187,6 +2187,20 @@ server:
   installPack: '安裝伺服端'
   command: '伺服端指令'
   sendCommand: '傳送'
+  statusOnlineHint: 對綁定位址的即時伺服器列表 ping
+  statusPlayersHint: 線上玩家與最大槽位，來自列表 ping
+  statusLatencyHint: ping 往返時間；150 ms 以下為綠，300 ms 以下為黃，更高為紅
+  statusVersionHint: 列表 ping 報告的版本
+  statusUptimeHint: 伺服器處理序啟動以來的時間
+  join: 加入
+  joinWith: 加入實例
+  statusTitle: 伺服器狀態
+  statusOnline: 線上
+  statusOffline: 離線
+  statusUnknown: 尚未檢查
+  statusPlayers: "{online}/{max} 名玩家"
+  statusLatency: "{ms} 毫秒"
+  statusRefresh: 更新狀態
   processExited: '伺服端程序已結束（{status}）。'
   packVersionsHint: '伺服器已安裝，可以啟動。'
   packBundledHint: '伺服器檔案尚未安裝。使用「安裝」按鈕下載,或在啟動伺服器時於首次啟動自動安裝。'

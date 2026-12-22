@@ -2132,6 +2132,20 @@ server:
   installPack: 'সার্ভার ইনস্টল করুন'
   command: 'সার্ভার কমান্ড'
   sendCommand: 'পাঠান'
+  statusOnlineHint: বাইন্ড ঠিকানায় লাইভ সার্ভার তালিকা পিং
+  statusPlayersHint: অনলাইন প্লেয়ার vs সর্বোচ্চ স্লট, তালিকা পিং থেকে
+  statusLatencyHint: পিং রাউন্ড-ট্রিপ সময়; ১৫ ms এর নিচে সবুজ, ৩০০ ms এর নিচে অ্যাম্বার, তার উপরে লাল
+  statusVersionHint: তালিকা পিং যে সংস্করণ জানায়
+  statusUptimeHint: সার্ভার প্রসেস শুরু হওয়ার পরের সময়
+  join: যোগ দিন
+  joinWith: যার সাথে যোগ দেবেন
+  statusTitle: সার্ভারের অবস্থা
+  statusOnline: অনলাইন
+  statusOffline: অফলাইন
+  statusUnknown: পরীক্ষা করা হয়নি
+  statusPlayers: "{online}/{max} জন খেলোয়াড়"
+  statusLatency: "{ms} ms"
+  statusRefresh: অবস্থা রিফ্রেশ
   processExited: 'সার্ভার প্রক্রিয়া শেষ হয়েছে ({status})।'
   packVersionsHint: 'সার্ভার ইনস্টল হয়েছে এবং শুরু হওয়ার জন্য প্রস্তুত।'
   packBundledHint: 'সার্ভার ফাইল এখনো ইনস্টল হয়নি। নামাতে ইনস্টল ব্যবহার করুন, অথবা সার্ভার চালু করলে প্রথম লঞ্চতেই ইনস্টল হবে।'

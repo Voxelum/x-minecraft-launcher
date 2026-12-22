@@ -2132,6 +2132,20 @@ server:
   installPack: 'सर्वर इंस्टॉल करें'
   command: 'सर्वर कमांड'
   sendCommand: 'भेजें'
+  statusOnlineHint: बाइंड पते के विरुद्ध लाइव सर्वर सूची पिंग
+  statusPlayersHint: ऑनलाइन खिलाड़ी vs अधिकतम स्लॉट, सूची पिंग से
+  statusLatencyHint: पिंग राउंड-ट्रिप समय; 150 ms से कम हरा, 300 ms से कम एम्बर, उससे ऊपर लाल
+  statusVersionHint: सूची पिंग द्वारा रिपोर्ट संस्करण
+  statusUptimeHint: सर्वर प्रक्रिया शुरू होने से बीता समय
+  join: जोड़ें
+  joinWith: जिससे जुड़ें
+  statusTitle: सर्वर स्थिति
+  statusOnline: ऑनलाइन
+  statusOffline: ऑफ़लाइन
+  statusUnknown: अभी जाँचा नहीं गया
+  statusPlayers: "{online}/{max} खिलाड़ी"
+  statusLatency: "{ms} ms"
+  statusRefresh: स्थिति ताज़ा करें
   processExited: 'सर्वर प्रक्रिया समाप्त हो गई ({status})।'
   packVersionsHint: 'सर्वर इंस्टॉल हो चुका है और शुरू होने के लिए तैयार है।'
   packBundledHint: 'सर्वर फ़ाइलें अभी इंस्टॉल नहीं हुई हैं। उन्हें डाउनलोड करने के लिए इंस्टॉल का उपयोग करें, या सर्वर शुरू करें तो पहले लॉन्च पर इंस्टॉल हो जाएँगी।'

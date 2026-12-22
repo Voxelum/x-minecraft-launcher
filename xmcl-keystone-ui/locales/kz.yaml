@@ -1929,6 +1929,20 @@ server:
   installPack: 'Серверді орнату'
   command: 'Сервер пәрмені'
   sendCommand: 'Жіберу'
+  statusOnlineHint: Байланысу мекенжайына тірі сервер тізімі пингі
+  statusPlayersHint: Желідегі ойыншылар vs макс. ұяшықтар, тізім пингінен
+  statusLatencyHint: Пинг кері байланыс уақыты; жасыл 150 ms дейін, күлтес 300 ms дейін, одан жоғары қызыл
+  statusVersionHint: Тізім пингі хабарлаған нұсқа
+  statusUptimeHint: Сервер процесі іске қосылғаннан бергі уақыт
+  join: Қосылу
+  joinWith: Қосылатын инстанс
+  statusTitle: Сервер күйді
+  statusOnline: Желіде
+  statusOffline: Желіде емес
+  statusUnknown: Әзірге тексерілмеген
+  statusPlayers: "{online}/{max} ойыншы"
+  statusLatency: "{ms} ms"
+  statusRefresh: Күйді жаңарту
   processExited: 'Сервер процесі аяқталды ({status}).'
   packVersionsHint: 'Сервер орнатылды және іске қосуға дайын.'
   packBundledHint: 'Сервер файлдары әлі орнатылмаған. Оларды жүктеу үшін Орнату түймесін басыңыз, немесе серверді қоссаңыз, алғашқы қосылыста орнатылады.'

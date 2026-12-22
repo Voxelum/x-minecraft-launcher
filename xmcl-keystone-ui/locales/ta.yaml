@@ -2132,6 +2132,20 @@ server:
   installPack: 'சேவையகத்தை நிறுவு'
   command: 'சேவையக கட்டளை'
   sendCommand: 'அனுப்பு'
+  statusOnlineHint: பிண்டி முகவரிக்கு நேரடி சேவையக பட்டியல் பிங்
+  statusPlayersHint: ஆன்லைன் விளையாட்டாளர்கள் vs அதிகபட்ச இடங்கள், பட்டியல் பிங்கிலிருந்து
+  statusLatencyHint: பிங் செலவு நேரம்; 150 ms கீழ் பச்சை, 300 ms கீழ் பச்சாம்பல், மேலே சிவப்பு
+  statusVersionHint: பட்டியல் பிங் தெரிவிக்கும் பதிப்பு
+  statusUptimeHint: சேவையக செயல்முறை தொடங்கியதிலிருந்து காலம்
+  join: இணைக
+  joinWith: இணைக்கும் நிகழ்வு
+  statusTitle: சேவையக நிலை
+  statusOnline: ஆன்லைன்
+  statusOffline: ஆஃப்லைன்
+  statusUnknown: இதுவரை சோதிக்கப்படவில்லை
+  statusPlayers: "{online}/{max} வீரர்கள்"
+  statusLatency: "{ms} ms"
+  statusRefresh: நிலையைப் புதுப்பி
   processExited: 'சேவையக செயல்முறை முடிந்தது ({status}).'
   packVersionsHint: 'சேவையகம் நிறுவப்பட்டு தொடங்க தயாராக உள்ளது.'
   packBundledHint: 'சர்வர் கோப்புகள் இன்னும் நிறுவப்படவில்லை. அவற்றைப் பதிவிறக்க நிறுவைப் பயன்படுத்தவும், அல்லது சர்வரைத் தொடங்கினால் முதல் துவக்கத்திலேயே நிறுவப்படும்.'

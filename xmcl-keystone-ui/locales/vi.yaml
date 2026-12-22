@@ -2132,6 +2132,20 @@ server:
   installPack: 'Cài đặt máy chủ'
   command: 'Lệnh máy chủ'
   sendCommand: 'Gửi'
+  statusOnlineHint: Ping danh sách server trực tiếp tới địa chỉ bind
+  statusPlayersHint: Người chơi online vs slot tối đa, từ ping danh sách
+  statusLatencyHint: Thời gian khứ hồi ping; xanh dưới 150 ms, hổ phách dưới 300 ms, đỏ vượt mức
+  statusVersionHint: Phiên bản do ping danh sách báo cáo
+  statusUptimeHint: Thời gian kể từ khi tiến trình máy chủ khởi động
+  join: Tham gia
+  joinWith: Tham gia bằng
+  statusTitle: Trạng thái máy chủ
+  statusOnline: Trực tuyến
+  statusOffline: Ngoại tuyến
+  statusUnknown: Chưa kiểm tra
+  statusPlayers: "{online}/{max} người chơi"
+  statusLatency: "{ms} ms"
+  statusRefresh: Làm mới trạng thái
   processExited: 'Tiến trình máy chủ đã thoát ({status}).'
   packVersionsHint: 'Máy chủ đã được cài đặt và sẵn sàng khởi động.'
   packBundledHint: 'Tệp máy chủ chưa được cài đặt. Dùng Cài đặt để tải xuống, hoặc khởi động máy chủ để tự cài đặt trong lần khởi động đầu tiên.'

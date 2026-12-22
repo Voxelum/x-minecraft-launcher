@@ -235,6 +235,8 @@ export const InstanceServerConfigSchema = z.object({
     name: z.string().catch('').default(''),
     startCommand: z.string().optional().catch(undefined),
   }).catch({ enabled: false, name: '' }).default({ enabled: false, name: '' }),
+  /** Client instance to launch when joining this server from the instance page. */
+  joinInstancePath: z.string().optional().catch(undefined),
 })
 
 export type InstanceServerConfig = z.infer<typeof InstanceServerConfigSchema>

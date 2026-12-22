@@ -1,7 +1,37 @@
 <template>
   <main class="server-instance mx-auto w-full max-w-[88rem] px-4 pb-8 pt-3">
     <Teleport defer to="#modrinth-header-primary-action-slot">
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-2 flex-wrap">
+        <v-select
+          v-if="!serverInstallMode"
+          v-model="joinSelect"
+          :items="clientInstances"
+          item-title="text"
+          item-value="value"
+          :label="t('server.joinWith')"
+          density="compact"
+          variant="outlined"
+          hide-details
+          clearable
+          style="max-width: 240px"
+        />
+
+        <v-btn
+          v-if="!serverInstallMode"
+          color="primary"
+          :variant="serverReady ? undefined : 'tonal'"
+          rounded="pill"
+          size="x-large"
+          class="pl-4 pr-6 text-xl"
+          prepend-icon="login"
+          data-testid="dedicated-server-join"
+          :disabled="!joinTargetExists"
+          :loading="joining"
+          @click="onJoin"
+        >
+          {{ t('server.join') }}
+        </v-btn>
+
         <div class="relative inline-flex">
           <v-btn
             :color="pid ? 'error' : serverInstallMode ? 'info' : 'primary'"
@@ -105,6 +135,57 @@
       <div class="flex flex-col lg:flex-row items-stretch justify-center gap-4 lg:min-h-[45rem]">
         <div class="flex flex-col gap-4 min-w-0 lg:w-2/3 lg:max-w-[52rem]">
           <v-card
+            class="server-instance__panel pa-4"
+            :color="cardColor"
+            :style="{ 'backdrop-filter': `blur(${blurCard}px)` }"
+          >
+            <div class="server-instance__panel-heading">
+              <div class="flex items-center gap-2">
+                <v-icon color="primary" size="small">monitor_heart</v-icon>
+                <h2>{{ t('server.statusTitle') }}</h2>
+              </div>
+              <div class="flex items-center gap-2">
+                <v-btn
+                  icon
+                  size="small"
+                  variant="text"
+                  :aria-label="t('server.statusRefresh')"
+                  :loading="statusPinging"
+                  @click="probeStatus"
+                >
+                  <v-icon size="18">refresh</v-icon>
+                </v-btn>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <v-chip size="small" variant="tonal" :color="statusChipColor" prepend-icon="circle" v-shared-tooltip="() => t('server.statusOnlineHint')">
+                {{ statusChipText }}
+              </v-chip>
+              <v-chip v-if="statusPlayersVisible" size="small" color="info" variant="tonal" prepend-icon="people" v-shared-tooltip="() => t('server.statusPlayersHint')">
+                {{ t('server.statusPlayers', { online: serverStatusData.players.online, max: serverStatusData.players.max }) }}
+              </v-chip>
+              <v-chip v-if="statusLatencyVisible" size="small" :color="latencyColor" variant="tonal" prepend-icon="timer" v-shared-tooltip="() => t('server.statusLatencyHint')">
+                {{ t('server.statusLatency', { ms: serverStatusData.ping }) }}
+              </v-chip>
+              <v-chip v-if="statusVersionVisible" size="small" color="secondary" variant="tonal" prepend-icon="tag" v-shared-tooltip="() => t('server.statusVersionHint')">
+                {{ serverStatusData.version.name }}
+              </v-chip>
+              <v-chip
+                size="small"
+                color="secondary"
+                variant="tonal"
+                label
+                class="cursor-pointer ml-auto"
+                v-shared-tooltip="() => t('server.copyAddress')"
+                @click="copyAddress"
+              >
+                {{ serverIp }}:{{ serverPort }}
+                <v-icon class="ml-2 mr-n1">content_copy</v-icon>
+              </v-chip>
+            </div>
+          </v-card>
+
+          <v-card
             class="eula-agreement d-flex align-center"
             :color="cardColor"
             :style="{ 'backdrop-filter': `blur(${blurCard}px)` }"
@@ -142,17 +223,6 @@
                 <h2>{{ t('server.log') }}</h2>
               </div>
               <div class="flex items-center gap-2 flex-wrap justify-end">
-                <v-chip
-                  size="small"
-                  color="secondary"
-                  variant="tonal"
-                  label
-                  class="cursor-pointer"
-                  @click="copyAddress"
-                >
-                  {{ serverIp }}:{{ serverPort }}
-                  <v-icon class="ml-2 mr-n1">content_copy</v-icon>
-                </v-chip>
                 <v-chip
                   size="small"
                   variant="tonal"
@@ -221,18 +291,27 @@
 import { kInstance } from '@/composables/instance'
 import { kInstances } from '@/composables/instances'
 import { InstanceEditInjectionKey, useInstanceEdit } from '@/composables/instanceEdit'
-import { kInstanceLaunch } from '@/composables/instanceLaunch'
+import { useInstanceJava } from '@/composables/instanceJava'
+import { kInstanceLaunch, useInstanceLaunch } from '@/composables/instanceLaunch'
+import { useInstanceMods } from '@/composables/instanceMods'
+import { useInstanceVersion } from '@/composables/instanceVersion'
+import { kJavaContext } from '@/composables/java'
+import { kLocalVersions } from '@/composables/versionLocal'
+import { kSettingsState } from '@/composables/setting'
 import { kCompact } from '@/composables/scrollTop'
 import { useNotifier } from '@/composables/notifier'
+import { vSharedTooltip } from '@/directives/sharedTooltip'
 import { markServerLaunching, unmarkServerLaunching } from '@/composables/runningServers'
 import { useService } from '@/composables/service'
-import { isServerOffline } from '@/composables/serverStatus'
+import { useMinecraftProtocol } from '@/composables/protocol'
+import { isServerOffline, useServerStatus } from '@/composables/serverStatus'
 import { useServerReadyProbe } from '@/composables/serverReadyProbe'
 import { useUpstreamData } from '@/composables/upstreamData'
 import { kUserContext } from '@/composables/user'
 import { getErrorMessage } from '@/util/error'
 import { injection } from '@/util/inject'
 import { LaunchServiceKey, ServerStatusServiceKey } from '@xmcl/runtime-api'
+import type { Instance } from '@xmcl/instance'
 import HomeUpstreamHeader from './HomeUpstreamHeader.vue'
 import { useGamepadAction } from '@/composables/gamepad'
 import { kTheme } from '@/composables/theme.js'
@@ -240,7 +319,7 @@ import { kTheme } from '@/composables/theme.js'
 const { t } = useI18n()
 const router = useRouter()
 const { instance, path } = injection(kInstance)
-const { edit: editInstance } = injection(kInstances)
+const { edit: editInstance, instances } = injection(kInstances)
 const { cardColor, blurCard } = injection(kTheme)
 const instanceEdit = useInstanceEdit(instance, editInstance)
 provide(InstanceEditInjectionKey, instanceEdit)
@@ -386,6 +465,195 @@ const DEFAULT_SERVER_PORT = 25565
 const serverPort = ref(DEFAULT_SERVER_PORT)
 // Bind address from server.properties; the chip falls back to localhost.
 const serverIp = ref('localhost')
+// Live status card: reuse the shared cached ping plumbing (stale-while-
+// revalidate + cross-component dedup) against the bind address.
+const {
+  status: serverStatusData,
+  offline: serverOffline,
+  pinging: statusPinging,
+  refresh: refreshServerStatus,
+  refreshIfStale: refreshServerStatusIfStale,
+} = useServerStatus(
+  computed(() => ({ host: serverIp.value, port: serverPort.value })),
+  useMinecraftProtocol(computed(() => instance.value?.runtime.minecraft)),
+)
+const statusProbed = ref(false)
+const statusChipColor = computed(() => {
+  if (!statusProbed.value) return 'secondary'
+  return serverOffline.value ? 'error' : 'success'
+})
+const statusChipText = computed(() => {
+  if (!statusProbed.value) return t('server.statusUnknown')
+  return serverOffline.value ? t('server.statusOffline') : t('server.statusOnline')
+})
+const statusPlayersVisible = computed(
+  () => statusProbed.value && !serverOffline.value && serverStatusData.value.players.online >= 0,
+)
+const statusVersionVisible = computed(
+  () => statusProbed.value && !serverOffline.value && !!serverStatusData.value.version.name,
+)
+const statusLatencyVisible = computed(
+  () => statusProbed.value && !serverOffline.value && serverStatusData.value.ping >= 0,
+)
+// Latency doubles as a connection-quality readout: green for local/LAN
+// speeds, amber for acceptable internet ping, red for a struggling link.
+const latencyColor = computed(() => {
+  const ms = serverStatusData.value.ping
+  if (ms < 150) return 'success'
+  if (ms < 300) return 'warning'
+  return 'error'
+})
+async function probeStatus() {
+  try {
+    await refreshServerStatus()
+  } finally {
+    statusProbed.value = true
+  }
+}
+function pollServerStatus() {
+  refreshServerStatusIfStale(30_000).catch(() => {})
+}
+let statusPollTimer: ReturnType<typeof setInterval> | undefined
+onMounted(() => {
+  statusPollTimer = setInterval(pollServerStatus, 30_000)
+})
+onUnmounted(() => clearInterval(statusPollTimer))
+// Keep the status card in step with the ready chip: every `serverReady`
+// transition (boot confirmed, or stop) fires exactly one extra ping so the
+// online/offline chip never lags the process chip by up to a poll tick.
+watch(serverReady, () => probeStatus())
+// Join shortcut: launch a client instance (assigned, or an auto-detected
+// version match against the live ping) straight into this server.
+const joining = ref(false)
+const joinInstancePath = ref<string | undefined>(undefined)
+watch(
+  () => instance.value?.serverConfig?.joinInstancePath,
+  (v) => { joinInstancePath.value = v },
+  { immediate: true },
+)
+const clientInstances = computed(() =>
+  instances.value
+    .filter((i) => i.instanceType !== 'serverInstance' && i.path !== path.value)
+    .map((i) => ({ text: i.name, value: i.path })),
+)
+// Modpack identity of an instance, used to auto-detect the client instance
+// that matches a modpack server (e.g. a Break Out server wants a Break Out
+// client). Falls back to the display name, then to the live ping's MC version.
+function modpackKey(inst: Instance | undefined) {
+  const up = inst?.upstream
+  if (!up) return undefined
+  if (up.type === 'modrinth-modpack') return `modrinth:${up.projectId}`
+  if (up.type === 'curseforge-modpack') return `curseforge:${up.modId}`
+  if (up.type === 'ftb-modpack') return `ftb:${up.id}`
+  if (up.type === 'local-modpack') return `local:${up.id}`
+  return undefined
+}
+const joinSuggestion = computed(() => {
+  const candidates = clientInstances.value
+    .map((i) => instances.value.find((v) => v.path === i.value))
+    .filter((v): v is Instance => !!v)
+  const pack = modpackKey(instance.value)
+  if (pack) {
+    const m = candidates.find((c) => modpackKey(c) === pack)
+    if (m) return m.path
+  }
+  const name = instance.value.name.trim().toLowerCase()
+  if (name) {
+    const m = candidates.find((c) => c.name.trim().toLowerCase() === name)
+    if (m) return m.path
+  }
+  const version = serverStatusData.value?.version?.name
+  if (version) {
+    const m = candidates.find((c) => c.runtime?.minecraft === version)
+    if (m) return m.path
+  }
+  return undefined
+})
+const joinTarget = computed(() => joinInstancePath.value ?? joinSuggestion.value)
+const joinTargetExists = computed(
+  () => !!joinTarget.value && clientInstances.value.some((i) => i.value === joinTarget.value),
+)
+const joinSelect = computed({
+  get: () => joinInstancePath.value ?? joinSuggestion.value,
+  set: (v) => persistJoinInstance(v),
+})
+async function persistJoinInstance(p: string | undefined) {
+  joinInstancePath.value = p
+  try {
+    const current = instance.value.serverConfig
+    await editInstance({
+      instancePath: path.value,
+      serverConfig: current
+        ? { ...current, joinInstancePath: p }
+        : {
+            eula: false,
+            motd: 'A Minecraft Server',
+            port: 25565,
+            maxPlayers: 20,
+            onlineMode: false,
+            nogui: true,
+            world: { mode: 'create' },
+            deployment: {
+              config: { policy: 'mirror' },
+              mods: { policy: 'mirror' },
+              world: { policy: 'initialize' },
+              extra: { policy: 'overlay' },
+            },
+            service: { enabled: false, name: '' },
+            joinInstancePath: p,
+          },
+    })
+  } catch (error) {
+    report(error)
+  }
+}
+// The shared launch composable is bound to the selected instance — on this
+// page that is the server — so generating client options through it would
+// reuse the server instance's runtime and java context for the client.
+// Mirror the Context.ts wiring against the join target instead.
+const joinTargetPath = computed(() => joinInstancePath.value ?? joinSuggestion.value)
+const launchTarget = computed(
+  () => instances.value.find((i) => i.path === joinTargetPath.value) ?? instance.value,
+)
+const localVersions = injection(kLocalVersions)
+const javaContext = injection(kJavaContext)
+const settingsState = injection(kSettingsState)
+const targetVersion = useInstanceVersion(launchTarget, localVersions.versions, localVersions.servers)
+const targetJava = useInstanceJava(
+  launchTarget,
+  targetVersion.resolvedVersion,
+  javaContext.all,
+  computed(() => settingsState.state.value?.globalJava),
+)
+const targetMods = useInstanceMods(
+  computed(() => launchTarget.value.path),
+  computed(() => launchTarget.value.runtime),
+  targetJava.java,
+)
+const targetLaunch = useInstanceLaunch(
+  launchTarget,
+  targetVersion.versionId,
+  targetVersion.serverVersionId,
+  targetJava.java,
+  userProfile,
+  settingsState,
+  targetMods.mods,
+)
+
+async function onJoin() {
+  const target = joinTargetPath.value
+  if (!target || joining.value) return
+  joining.value = true
+  try {
+    await targetLaunch.launch('client', {
+      server: { host: serverIp.value, port: serverPort.value },
+    })
+  } catch (error) {
+    report(error)
+  } finally {
+    joining.value = false
+  }
+}
 // High-confidence crash markers. Checked only during startup, before the
 // ready line; a crash after readiness surfaces through the exit code.
 const FATAL_STARTUP_PATTERN = /Exception in server tick loop|Failed to start/i
@@ -588,6 +856,7 @@ function resetServerState() {
   pid.value = undefined
   serverReady.value = false
   serverStopping.value = false
+  statusProbed.value = false
   setupState.value = undefined
   startupFailed.value = false
   serverPort.value = DEFAULT_SERVER_PORT
@@ -631,6 +900,14 @@ async function load() {
       : DEFAULT_SERVER_PORT
     const rawIp = (properties['server-ip'] ?? '').trim()
     serverIp.value = rawIp || 'localhost'
+    // Probe as soon as the bind address is known: the status card must be
+    // populated on page open and on instance switch without waiting for the
+    // first poll tick. It deliberately runs before the console read below —
+    // a failing console attach must not skip the ping. (Probing from
+    // onMounted would ping the defaults before load() resolved, and
+    // resetServerState would immediately clear the result whenever the
+    // address did not change.)
+    probeStatus()
     const running = processes.find(
       (p) => p.side === 'server' && p.options.gameDirectory === current,
     )

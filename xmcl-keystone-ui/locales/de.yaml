@@ -2007,6 +2007,20 @@ server:
   installPack: 'Server installieren'
   command: 'Serverbefehl'
   sendCommand: 'Senden'
+  statusOnlineHint: Live-Serverliste-Ping gegen die Bind-Adresse
+  statusPlayersHint: Spieler online vs. max. Slots, aus dem Serverliste-Ping
+  statusLatencyHint: Ping-Umlaufzeit; grün unter 150 ms, bernstein unter 300 ms, rot darüber
+  statusVersionHint: Vom Serverliste-Ping gemeldete Version
+  statusUptimeHint: Zeit seit Start des Serverprozesses
+  join: Beitreten
+  joinWith: Beitreten mit
+  statusTitle: Serverstatus
+  statusOnline: Online
+  statusOffline: Offline
+  statusUnknown: Nicht geprüft
+  statusPlayers: "{online}/{max} Spieler"
+  statusLatency: "{ms} ms"
+  statusRefresh: Status aktualisieren
   processExited: 'Serverprozess beendet ({status}).'
   packVersionsHint: 'Der Server ist installiert und startklar.'
   packBundledHint: 'Die Serverdateien sind noch nicht installiert. Verwende „Installieren", um sie herunterzuladen, oder starte den Server, damit sie beim ersten Start installiert werden.'
