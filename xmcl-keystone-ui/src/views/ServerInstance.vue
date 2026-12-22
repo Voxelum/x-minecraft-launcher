@@ -130,8 +130,9 @@
         </div>
       </v-alert>
 
-      <!-- 45rem row floor (675px at the 15px root) gives the console ~430px
-           of log before it scrolls; the info card keeps its natural height. -->
+      <!-- The console pane carries its own height floor (28rem) so megabyte-
+           raw logs scroll internally instead of dictating the row; the 45rem
+           row floor just keeps the two columns balanced on wide screens. -->
       <div class="flex flex-col lg:flex-row items-stretch justify-center gap-4 lg:min-h-[45rem]">
         <div class="flex flex-col gap-4 min-w-0 lg:w-2/3 lg:max-w-[52rem]">
           <v-card
@@ -331,7 +332,7 @@
               </v-btn>
             </form>
 
-            <div class="relative min-h-[17rem] flex-1">
+            <div class="relative min-h-[28rem] flex-1">
               <pre ref="logElement" class="visible-scroll server-console" @scroll="onLogScroll">{{
                 displayOutput || t('server.logWaiting')
               }}</pre>
