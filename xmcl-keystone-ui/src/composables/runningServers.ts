@@ -68,3 +68,8 @@ export function unmarkServerLaunching(path: string) {
   next.delete(path)
   launchingServers.value = next
 }
+
+/** True when a pre-spawn launch or provisioning is in flight for `path`. */
+export function isServerLaunching(path: string): boolean {
+  return launchingServers.value.has(path)
+}

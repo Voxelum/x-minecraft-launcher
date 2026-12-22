@@ -45,7 +45,7 @@
           >
             {{
               serverInstallMode
-                ? serverInstalling
+                ? (serverInstalling || serverPreparing)
                   ? t('shared.installing')
                   : t('shared.install')
                 : pid
@@ -62,7 +62,7 @@
             tabindex="-1"
             aria-hidden="true"
             class="server-launch-play"
-            :loading="serverInstalling || busy || serverStopping"
+            :loading="serverInstalling || serverPreparing || busy || serverStopping"
             :disabled="launchDisabled"
           >
             <v-icon class="server-launch-play__icon">{{
@@ -395,7 +395,8 @@ import { kSettingsState } from '@/composables/setting'
 import { kCompact } from '@/composables/scrollTop'
 import { useNotifier } from '@/composables/notifier'
 import { vSharedTooltip } from '@/directives/sharedTooltip'
-import { markServerLaunching, unmarkServerLaunching } from '@/composables/runningServers'
+import { useServerSetupLog } from '@/composables/serverSetupLog'
+import { isServerLaunching, markServerLaunching, unmarkServerLaunching } from '@/composables/runningServers'
 import { useService } from '@/composables/service'
 import { useMinecraftProtocol } from '@/composables/protocol'
 import { isServerOffline, useServerStatus } from '@/composables/serverStatus'
@@ -423,6 +424,10 @@ const { generateLaunchOptions } = injection(kInstanceLaunch)
 const service = useService(LaunchServiceKey)
 const { pingServer } = useService(ServerStatusServiceKey)
 const { notify } = useNotifier()
+// Pre-spawn provisioning lines are buffered per game directory so they
+// survive tab/instance switches; `get` seeds the pane on load, `clear`
+// starts each fresh provisioning run clean.
+const { get: getSetupOutput, clear: clearSetupOutput } = useServerSetupLog()
 // Page compact: this page always starts with the full-size header title, like
 // the classic home page. Other pages (e.g. Base Settings, Mods) force the
 // compact header while mounted, so reset it on entry — otherwise the small
@@ -437,7 +442,7 @@ const { headerData } = useUpstreamData()
 useGamepadAction('X', {
   label: () => (pid.value ? t('launch.stop') : t('launch.launch')),
   handler: () => {
-    if (busy.value) return
+    if (busy.value || serverPreparing.value) return
     if (!pid.value && !eula.value) openEulaDialog(false, true)
     else void toggleServer()
   },
@@ -512,23 +517,31 @@ const setupAlertText = computed(() => {
 })
 
 const serverInstalling = ref(false)
+// Pre-spawn provisioning outlives this component: the module-level launching
+// registry keeps the indicator alive across tab/instance switches, where the
+// local refs above would reset.
+const serverPreparing = computed(() => isServerLaunching(path.value))
 const serverInstallMode = computed(
   () => !pid.value && (setupState.value === 'missingFiles' || setupState.value === 'incomplete'),
 )
 const launchDisabled = computed(() =>
-  serverInstallMode.value
-    ? serverInstalling.value
-    : // During boot the pill stays an enabled Stop: a normal instance offers
-      // Cancel/Stop while starting, and a hung start must not leave the user
-      // without an in-app escape hatch. Only a stop in flight disables it.
-      // Consent is no longer a disable gate: an unaccepted EULA opens the
-      // dialog from the click handler instead.
-      !!pid.value && serverStopping.value,
+  // A pre-spawn launch in flight (surviving remounts via the registry) blocks
+  // a second attempt from any entry point.
+  serverPreparing.value
+    ? true
+    : serverInstallMode.value
+      ? serverInstalling.value
+      : // During boot the pill stays an enabled Stop: a normal instance offers
+        // Cancel/Stop while starting, and a hung start must not leave the user
+        // without an in-app escape hatch. Only a stop in flight disables it.
+        // Consent is no longer a disable gate: an unaccepted EULA opens the
+        // dialog from the click handler instead.
+        !!pid.value && serverStopping.value,
 )
 
 async function onLaunchToggleClick() {
   // The spawn window between click and pid resolution must not double-launch.
-  if (busy.value) return
+  if (busy.value || serverPreparing.value) return
   if (serverInstallMode.value) {
     await installServerFiles()
     return
@@ -552,6 +565,8 @@ async function installServerFiles() {
   const target = path.value
   // Cover the download phase with the quit confirmation, like the launch.
   markServerLaunching(target)
+  setOutput('')
+  clearSetupOutput(target)
   try {
     const options = await generateLaunchOptions(
       target,
@@ -1092,13 +1107,13 @@ async function load() {
     const running = processes.find(
       (p) => p.side === 'server' && p.options.gameDirectory === current,
     )
-    const currentOutput = running ? await service.getServerConsole(running.pid) : ''
+    const consoleOutput = running ? await service.getServerConsole(running.pid) : ''
     if (path.value !== current) return
     pid.value = running?.pid
-    // setOutput → flushOutput re-arms the readiness probe for a server
-    // already running with the ready line in its log (the ping probe
-    // confirms it instead of trusting the line outright).
-    setOutput(currentOutput)
+    // Pre-spawn provisioning lines live in the module-level buffer; a running
+    // server's console is appended after them so the pane keeps one timeline.
+    const buffered = getSetupOutput(current)
+    setOutput(buffered ? (consoleOutput ? buffered + consoleOutput : buffered) : consoleOutput)
     serverStopping.value = !!running && isServerStopping(rawOutput)
   } catch (error) {
     if (!eulaResolved) {
@@ -1146,6 +1161,7 @@ async function toggleServer() {
       // Mark the pre-spawn phase (pack setup, downloads) so a quit
       // confirmation covers the whole launch, not just the spawned process.
       markServerLaunching(launchingPath)
+      clearSetupOutput(launchingPath)
       // Warn, but do not block, when the configured port is already taken.
       const portAvailable = await service.isServerPortAvailable(path.value).catch(() => true)
       if (!portAvailable) {
@@ -1180,6 +1196,7 @@ async function toggleServer() {
 
 function clearLog() {
   setOutput('')
+  clearSetupOutput(path.value)
 }
 
 async function sendCommand() {
@@ -1233,6 +1250,9 @@ function onExit(event: { pid: number; code?: number; signal?: string }) {
   serverStopping.value = false
   cancelForceStop()
   readyProbe.stop()
+  // The run is over: drop its buffered provisioning lines so a later remount
+  // starts empty instead of reviving a dead run's log.
+  clearSetupOutput(path.value)
   appendOutput(
     `\n[XMCL] ${t('server.processExited', { status: event.code ?? event.signal ?? '?' })}\n`,
   )
