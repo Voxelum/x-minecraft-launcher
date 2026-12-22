@@ -3,7 +3,7 @@ import { LauncherApp, Shell } from '@xmcl/runtime/app'
 import { LAUNCHER_NAME } from '@xmcl/runtime/constant'
 import { kFlights, runWithExternalHttpTrace } from '@xmcl/runtime/infra'
 import { AnyError } from '@xmcl/utils'
-import { Menu, app, net, shell } from 'electron'
+import { Menu, app, nativeImage, net, shell } from 'electron'
 import { stat } from 'fs-extra'
 import { join } from 'path'
 import { fetch as ufetch, FormData as UndiciFormData } from 'undici'
@@ -214,6 +214,19 @@ export default class ElectronLauncherApp extends LauncherApp {
 
   get systemLocale(): string {
     return app.getSystemLocale()
+  }
+
+  /** Electron's nativeImage decodes whatever Chromium can (PNG/JPEG/GIF/
+   *  WebP/BMP); the runtime uses it to plant server icons converted from
+   *  non-PNG instance icons or picker selections. */
+  async toPng(bytes: Buffer): Promise<Buffer | undefined> {
+    try {
+      const image = nativeImage.createFromBuffer(bytes)
+      if (image.isEmpty()) return undefined
+      return image.toPNG()
+    } catch {
+      return undefined
+    }
   }
 
   fetch: typeof fetch = async (...args: any[]) => {

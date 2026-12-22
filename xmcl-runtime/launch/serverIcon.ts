@@ -6,6 +6,13 @@ import { getMediaIconPath } from '../instance/instanceIcon'
 /** Which input wins when materializing `server-icon.png` before a launch. */
 export type ServerIconSource = 'picker' | 'preserve' | undefined
 
+/** Host capabilities the icon write paths need: fetch for remote icons plus
+ *  an optional converter for formats the vanilla server cannot decode. */
+export type ServerIconApp = {
+  fetch: (url: string) => Promise<Response>
+  toPng?: (bytes: Buffer) => Promise<Buffer | undefined>
+}
+
 /**
  * Priority chain for the in-game server list icon:
  * 1. an explicit picker selection always wins (user intent);
@@ -56,13 +63,38 @@ export async function readIconBytes(
   }
 }
 
+const PNG_MAGIC = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]
+
+/**
+ * Whether the bytes start with the PNG signature. Vanilla only decodes PNGs
+ * for `server-icon.png` and logs `Couldn't load server icon` when the file is
+ * present but undecodable, so nothing else may ever be planted there.
+ */
+export function isPngBytes(bytes: Buffer): boolean {
+  return bytes.length >= PNG_MAGIC.length && PNG_MAGIC.every((byte, index) => bytes[index] === byte)
+}
+
+/**
+ * Resolve icon bytes to something plantable: PNGs pass through untouched;
+ * anything else goes through the host converter (when one exists) and must
+ * come back as a PNG, otherwise the write is skipped.
+ */
+async function toPlantablePng(app: ServerIconApp, bytes: Buffer): Promise<Buffer | undefined> {
+  if (isPngBytes(bytes)) return bytes
+  if (!app.toPng) return undefined
+  const converted = await app.toPng(bytes)
+  return converted && isPngBytes(converted) ? converted : undefined
+}
+
 /**
  * Write the picker selection to `<gameDirectory>/server-icon.png` following
  * {@link pickServerIconSource}. Returns whether a file was written. Never
  * deletes an existing file; only the picker selection may overwrite it.
+ * Non-PNG sources are converted through {@link ServerIconApp.toPng} when the
+ * host provides a converter, and skipped otherwise.
  */
 export async function materializeServerIcon(
-  app: { fetch: (url: string) => Promise<Response> },
+  app: ServerIconApp,
   instance: { path: string; serverConfig?: { serverIcon?: string } },
   gameDirectory: string,
 ): Promise<boolean> {
@@ -75,8 +107,9 @@ export async function materializeServerIcon(
   const value = instance.serverConfig?.serverIcon
   if (!value) return false
   const bytes = await readIconBytes(app, value, instance.path)
-  if (!bytes || bytes.length === 0) return false
-  await writeFile(target, bytes)
+  const plantable = bytes ? await toPlantablePng(app, bytes) : undefined
+  if (!plantable) return false
+  await writeFile(target, plantable)
   return true
 }
 
@@ -84,10 +117,12 @@ export async function materializeServerIcon(
 /**
  * Copy the instance icon into `<gameDirectory>/server-icon.png` right after
  * install when the pack does not bundle one, so the in-game server list icon
- * is on disk before the first launch instead of only after it.
+ * is on disk before the first launch instead of only after it. Non-PNG icons
+ * are converted through {@link ServerIconApp.toPng} when the host provides a
+ * converter, and skipped otherwise.
  */
 export async function seedServerIconFromInstanceIcon(
-  app: { fetch: (url: string) => Promise<Response> },
+  app: ServerIconApp,
   instancePath: string,
   instanceIcon: string | undefined,
 ): Promise<boolean> {
@@ -95,7 +130,8 @@ export async function seedServerIconFromInstanceIcon(
   if (existsSync(target)) return false
   if (!instanceIcon) return false
   const bytes = await readIconBytes(app, instanceIcon, instancePath)
-  if (!bytes) return false
-  await writeFile(target, bytes)
+  const plantable = bytes ? await toPlantablePng(app, bytes) : undefined
+  if (!plantable) return false
+  await writeFile(target, plantable)
   return true
 }
