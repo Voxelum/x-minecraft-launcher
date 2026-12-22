@@ -171,6 +171,16 @@
                 {{ serverStatusData.version.name }}
               </v-chip>
               <v-chip
+                v-if="serverStats?.uptimeSeconds !== undefined"
+                size="small"
+                variant="tonal"
+                color="secondary"
+                prepend-icon="schedule"
+                v-shared-tooltip="() => t('server.statusUptimeHint')"
+              >
+                {{ t('server.uptime', { uptime: formatUptime(serverStats.uptimeSeconds) }) }}
+              </v-chip>
+              <v-chip
                 size="small"
                 color="secondary"
                 variant="tonal"
@@ -181,6 +191,55 @@
               >
                 {{ serverIp }}:{{ serverPort }}
                 <v-icon class="ml-2 mr-n1">content_copy</v-icon>
+              </v-chip>
+            </div>
+          </v-card>
+
+          <v-card
+            class="server-instance__panel pa-4"
+            :color="cardColor"
+            :style="{ 'backdrop-filter': `blur(${blurCard}px)` }"
+          >
+            <div class="server-instance__panel-heading">
+              <div class="flex items-center gap-2">
+                <v-icon color="primary" size="small">donut_large</v-icon>
+                <h2>{{ t('server.usageTitle') }}</h2>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <v-chip
+                v-if="serverStats?.memory !== undefined"
+                size="small"
+                variant="tonal"
+                color="info"
+                prepend-icon="memory"
+                v-shared-tooltip="() => t('server.usageMemoryHint')"
+              >
+                {{
+                  allocatedMemoryBytes !== undefined
+                    ? t('server.usageMemory', { used: formatBytes(serverStats.memory), total: formatBytes(allocatedMemoryBytes) })
+                    : formatBytes(serverStats.memory)
+                }}
+              </v-chip>
+              <v-chip
+                v-if="serverStats?.cpuPercent !== undefined"
+                size="small"
+                variant="tonal"
+                color="primary"
+                prepend-icon="speed"
+                v-shared-tooltip="() => t('server.usageCpuHint')"
+              >
+                {{ t('server.usageCpu', { percent: `${Math.round(serverStats.cpuPercent)}%` }) }}
+              </v-chip>
+              <v-chip
+                v-if="serverStats?.diskUsed !== undefined"
+                size="small"
+                variant="tonal"
+                color="secondary"
+                prepend-icon="storage"
+                v-shared-tooltip="() => t('server.usageDiskHint')"
+              >
+                {{ formatBytes(serverStats.diskUsed) }}
               </v-chip>
             </div>
           </v-card>
@@ -288,6 +347,7 @@
 </template>
 
 <script setup lang="ts">
+import type { ServerProcessStats } from '@xmcl/runtime-api'
 import { kInstance } from '@/composables/instance'
 import { kInstances } from '@/composables/instances'
 import { InstanceEditInjectionKey, useInstanceEdit } from '@/composables/instanceEdit'
@@ -502,6 +562,48 @@ const latencyColor = computed(() => {
   if (ms < 150) return 'success'
   if (ms < 300) return 'warning'
   return 'error'
+})
+// Live usage readout: the disk chip is always available, the process chips
+// (memory, CPU, uptime) only while a server process is attached.
+const serverStats = ref<ServerProcessStats | undefined>(undefined)
+let usageTimer: ReturnType<typeof setInterval> | undefined
+function sampleServerStats() {
+  service
+    .getServerStats(pid.value || undefined, instance.value.path)
+    .then((stats) => {
+      serverStats.value = stats
+    })
+    .catch(() => undefined)
+}
+watch(pid, () => {
+  sampleServerStats()
+})
+onMounted(() => {
+  sampleServerStats()
+  usageTimer = setInterval(sampleServerStats, 5_000)
+})
+onUnmounted(() => {
+  if (usageTimer) clearInterval(usageTimer)
+})
+function formatBytes(bytes: number): string {
+  const gib = bytes / 1024 ** 3
+  if (gib >= 0.1) return `${Math.round(gib * 10) / 10} GiB`
+  return `${Math.round(bytes / 1024 ** 2)} MiB`
+}
+function formatUptime(totalSeconds: number): string {
+  const seconds = Math.max(0, Math.floor(totalSeconds))
+  const days = Math.floor(seconds / 86400)
+  const hours = Math.floor((seconds % 86400) / 3600)
+  const minutes = Math.floor((seconds % 3600) / 60)
+  const rest = seconds % 60
+  if (days > 0) return `${days}d ${hours}h ${minutes}m`
+  if (hours > 0) return `${hours}h ${minutes}m`
+  if (minutes > 0) return `${minutes}m ${rest}s`
+  return `${rest}s`
+}
+const allocatedMemoryBytes = computed(() => {
+  const memory = instance.value.maxMemory
+  return memory ? memory * 1024 * 1024 : undefined
 })
 async function probeStatus() {
   try {

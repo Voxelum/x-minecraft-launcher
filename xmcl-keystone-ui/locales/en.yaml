@@ -2202,17 +2202,24 @@ server:
   installPack: Install server
   command: Server command
   sendCommand: Send
-  statusOnlineHint: Live server-list ping against the bind address
-  statusPlayersHint: Players online vs max slots, from the server-list ping
-  statusLatencyHint: Ping round-trip time; green under 150 ms, amber under 300 ms, red above
   statusVersionHint: Version reported by the server-list ping
   statusUptimeHint: Time since the server process started
+  statusPlayersHint: Players online vs max slots, from the server-list ping
+  statusLatencyHint: Ping round-trip time; green under 150 ms, amber under 300 ms, red above
+  usageDiskHint: Disk space the server files occupy
+  statusOnlineHint: Live server-list ping against the bind address
+  usageMemoryHint: Resident memory of the server process
+  usageCpuHint: Share of the machine's CPU capacity used by the server process
+  usageCpu: CPU {percent}
+  uptime: Uptime {uptime}
+  usageTitle: Server Usage
+  usageMemory: "{used} of {total} memory"
   iconTitle: Server icon
   iconHint: Shown as the in-game server list icon. Seeded as server-icon.png on the next launch; falls back to the instance icon when empty.
   iconPick: Pick image…
   join: Join
   joinWith: Join with
-  statusTitle: Server status
+  statusTitle: Server Status
   statusOnline: Online
   statusOffline: Offline
   statusUnknown: Not checked yet

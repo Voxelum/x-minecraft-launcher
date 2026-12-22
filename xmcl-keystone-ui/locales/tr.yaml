@@ -1931,17 +1931,24 @@ server:
   installPack: 'Sunucuyu kur'
   command: 'Sunucu komutu'
   sendCommand: 'Gönder'
-  statusOnlineHint: Bağlama adresine canlı sunucu listesi pingi
-  statusPlayersHint: Çevrimiçi oyuncular vs maks. yuvalar, liste pinginden
-  statusLatencyHint: Ping gidiş-dönüş süresi; yeşil 150 ms altında, kehribar 300 ms altında, üstü kırmızı
   statusVersionHint: Liste pinginin bildirdiği sürüm
   statusUptimeHint: Sunucu işleminin başlamasından beri geçen süre
+  statusPlayersHint: Çevrimiçi oyuncular vs maks. yuvalar, liste pinginden
+  statusLatencyHint: Ping gidiş-dönüş süresi; yeşil 150 ms altında, kehribar 300 ms altında, üstü kırmızı
+  usageDiskHint: Sunucu dosyalarının kapladığı disk alanı
+  statusOnlineHint: Bağlama adresine canlı sunucu listesi pingi
+  usageMemoryHint: Sunucu işleminin yerleşik belleği
+  usageCpuHint: Makinenin CPU kapasitesinin sunucu işleminin kullandığı pay
+  usageCpu: CPU {percent}
+  uptime: Çalışma süresi {uptime}
+  usageTitle: Sunucu Kullanımı
+  usageMemory: "{total} belleğin {used} kadarı"
   iconTitle: Sunucu simgesi
   iconHint: Oyun içi sunucu listesinde simge olarak gösterilir. Sonraki başlatmada server-icon.png olarak oluşturulur; boşsa instance simgesi kullanılır.
   iconPick: Görsel seç…
   join: Katıl
   joinWith: Şununla katıl
-  statusTitle: Sunucu durumu
+  statusTitle: Sunucu Durumu
   statusOnline: Çevrimiçi
   statusOffline: Çevrimdışı
   statusUnknown: Henüz kontrol edilmedi

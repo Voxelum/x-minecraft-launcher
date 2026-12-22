@@ -1948,11 +1948,18 @@ server:
   installPack: 'تثبيت الخادم'
   command: 'أمر الخادم'
   sendCommand: 'إرسال'
-  statusOnlineHint: ping حي لقائمة الخادم نحو عنوان الربط
-  statusPlayersHint: اللاعبون المتصلون vs الحد الأقصى للخانات، من ping القائمة
-  statusLatencyHint: زمن ذهاب ping وإياب؛ أخضر تحت 150 ms، كهرماني تحت 300 ms، أحمر فوقها
   statusVersionHint: الإصدار المبلّغ عنه من ping القائمة
   statusUptimeHint: الزمن منذ بدء عملية الخادم
+  statusPlayersHint: اللاعبون المتصلون vs الحد الأقصى للخانات، من ping القائمة
+  statusLatencyHint: زمن ذهاب ping وإياب؛ أخضر تحت 150 ms، كهرماني تحت 300 ms، أحمر فوقها
+  usageDiskHint: مساحة القرص التي تشغلها ملفات الخادم
+  statusOnlineHint: ping حي لقائمة الخادم نحو عنوان الربط
+  usageMemoryHint: الذاكرة المقيمة لعملية الخادم
+  usageCpuHint: حصة سعة CPU للجهاز تستخدمها عملية الخادم
+  usageCpu: المعالج {percent}
+  uptime: مدة التشغيل {uptime}
+  usageTitle: استخدام الخادم
+  usageMemory: "{used} من {total} من الذاكرة"
   iconTitle: أيقونة الخادم
   iconHint: تظهر كأيقونة في قائمة الخادم داخل اللعبة. تُنشأ كـ server-icon.png عند التشغيل التالي؛ وإذا كانت فارغة تُستخدم أيقونة النسخة.
   iconPick: اختر صورة…

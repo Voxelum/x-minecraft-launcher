@@ -1968,17 +1968,24 @@ server:
   installPack: 'Installa server'
   command: 'Comando del server'
   sendCommand: 'Invia'
-  statusOnlineHint: Ping live della lista server verso l'indirizzo di bind
-  statusPlayersHint: Giocatori online vs slot max, dal ping della lista
-  statusLatencyHint: Tempo di andata e ritorno del ping; verde sotto 150 ms, ambra sotto 300 ms, rosso oltre
   statusVersionHint: Versione segnalata dal ping della lista
   statusUptimeHint: Tempo dall'avvio del processo server
+  statusPlayersHint: Giocatori online vs slot max, dal ping della lista
+  statusLatencyHint: Tempo di andata e ritorno del ping; verde sotto 150 ms, ambra sotto 300 ms, rosso oltre
+  usageDiskHint: Spazio su disco occupato dai file del server
+  statusOnlineHint: Ping live della lista server verso l'indirizzo di bind
+  usageMemoryHint: Memoria residente del processo server
+  usageCpuHint: Quota della capacità CPU della macchina usata dal processo server
+  usageCpu: CPU {percent}
+  uptime: Tempo di attività {uptime}
+  usageTitle: Utilizzo Del Server
+  usageMemory: "{used} di {total} di memoria"
   iconTitle: Icona del server
   iconHint: Mostrata come icona nella lista server in gioco. Creata come server-icon.png al prossimo avvio; se vuota, usa l'icona dell'istanza.
   iconPick: Scegli immagine…
   join: Entra
   joinWith: Entra con
-  statusTitle: Stato del server
+  statusTitle: Stato Del Server
   statusOnline: Online
   statusOffline: Offline
   statusUnknown: Non controllato

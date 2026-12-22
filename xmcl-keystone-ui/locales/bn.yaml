@@ -2132,11 +2132,18 @@ server:
   installPack: 'সার্ভার ইনস্টল করুন'
   command: 'সার্ভার কমান্ড'
   sendCommand: 'পাঠান'
-  statusOnlineHint: বাইন্ড ঠিকানায় লাইভ সার্ভার তালিকা পিং
-  statusPlayersHint: অনলাইন প্লেয়ার vs সর্বোচ্চ স্লট, তালিকা পিং থেকে
-  statusLatencyHint: পিং রাউন্ড-ট্রিপ সময়; ১৫ ms এর নিচে সবুজ, ৩০০ ms এর নিচে অ্যাম্বার, তার উপরে লাল
   statusVersionHint: তালিকা পিং যে সংস্করণ জানায়
   statusUptimeHint: সার্ভার প্রসেস শুরু হওয়ার পরের সময়
+  statusPlayersHint: অনলাইন প্লেয়ার vs সর্বোচ্চ স্লট, তালিকা পিং থেকে
+  statusLatencyHint: পিং রাউন্ড-ট্রিপ সময়; ১৫ ms এর নিচে সবুজ, ৩০০ ms এর নিচে অ্যাম্বার, তার উপরে লাল
+  usageDiskHint: সার্ভার ফাইলের দখলে থাকা ডিস্ক জায়গা
+  statusOnlineHint: বাইন্ড ঠিকানায় লাইভ সার্ভার তালিকা পিং
+  usageMemoryHint: সার্ভার প্রসেসের রেসিডেন্ট মেমোরি
+  usageCpuHint: সার্ভার প্রসেস যে মেশিনের CPU ক্ষমতা ব্যবহার করে
+  usageCpu: CPU {percent}
+  uptime: আপটাইম {uptime}
+  usageTitle: সার্ভার ব্যবহার
+  usageMemory: "{total} মেমোরির {used}"
   iconTitle: সার্ভার আইকন
   iconHint: গেমের সার্ভার তালিকায় আইকন হিসেবে দেখায়। পরের লঞ্চের আগে server-icon.png হিসেবে তৈরি হয়; খালি হলে ইনস্ট্যান্স আইকন ব্যবহৃত হয়।
   iconPick: ছবি বেছে নিন…

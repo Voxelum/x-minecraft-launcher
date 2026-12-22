@@ -2064,11 +2064,18 @@ server:
   installPack: '安裝伺服端'
   command: '伺服端指令'
   sendCommand: '傳送'
-  statusOnlineHint: 對綁定位址的即時伺服器列表 ping
-  statusPlayersHint: 線上玩家與最大槽位，來自列表 ping
-  statusLatencyHint: ping 往返時間；150 ms 以下為綠，300 ms 以下為黃，更高為紅
   statusVersionHint: 列表 ping 報告的版本
   statusUptimeHint: 伺服器處理序啟動以來的時間
+  statusPlayersHint: 線上玩家與最大槽位，來自列表 ping
+  statusLatencyHint: ping 往返時間；150 ms 以下為綠，300 ms 以下為黃，更高為紅
+  usageDiskHint: 伺服器檔案佔用的磁碟空間
+  statusOnlineHint: 對綁定位址的即時伺服器列表 ping
+  usageMemoryHint: 伺服器處理序的常駐記憶體
+  usageCpuHint: 伺服器處理序佔用的機器 CPU 容量份額
+  usageCpu: CPU {percent}
+  uptime: 執行時間 {uptime}
+  usageTitle: 伺服器用量
+  usageMemory: 記憶體 {used} / {total}
   iconTitle: 伺服器圖示
   iconHint: 在遊戲內伺服器列表中顯示為圖示。下次啟動時建立為 server-icon.png；為空時使用實例圖示。
   iconPick: 選擇圖片…

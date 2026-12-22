@@ -1929,17 +1929,24 @@ server:
   installPack: 'Серверді орнату'
   command: 'Сервер пәрмені'
   sendCommand: 'Жіберу'
-  statusOnlineHint: Байланысу мекенжайына тірі сервер тізімі пингі
-  statusPlayersHint: Желідегі ойыншылар vs макс. ұяшықтар, тізім пингінен
-  statusLatencyHint: Пинг кері байланыс уақыты; жасыл 150 ms дейін, күлтес 300 ms дейін, одан жоғары қызыл
   statusVersionHint: Тізім пингі хабарлаған нұсқа
   statusUptimeHint: Сервер процесі іске қосылғаннан бергі уақыт
+  statusPlayersHint: Желідегі ойыншылар vs макс. ұяшықтар, тізім пингінен
+  statusLatencyHint: Пинг кері байланыс уақыты; жасыл 150 ms дейін, күлтес 300 ms дейін, одан жоғары қызыл
+  usageDiskHint: Сервер файлдары алатын диск орны
+  statusOnlineHint: Байланысу мекенжайына тірі сервер тізімі пингі
+  usageMemoryHint: Сервер процесінің резидент жады
+  usageCpuHint: Сервер процесі пайдаланатын машина CPU қуатының үлесі
+  usageCpu: ЦП {percent}
+  uptime: Жұмыс уақыты {uptime}
+  usageTitle: Сервер Жүктемесі
+  usageMemory: "{total} жедел жадының {used} бөлігі"
   iconTitle: Сервер белгіші
   iconHint: Ойын ішіндегі сервер тізімінде белгіші ретінде көрсетіледі. Келесі іске қосуда server-icon.png ретінде жасалады; бос болса инстанс белгіші алынады.
   iconPick: Сурет таңдау…
   join: Қосылу
   joinWith: Қосылатын инстанс
-  statusTitle: Сервер күйді
+  statusTitle: Сервер Күйді
   statusOnline: Желіде
   statusOffline: Желіде емес
   statusUnknown: Әзірге тексерілмеген

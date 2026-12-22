@@ -2,20 +2,23 @@ import { supportsForgeZipIndex } from '@xmcl/instance'
 import { recoverRestore } from '~/infra/recoverRestore'
 import { getRestoreGate } from '~/infra/restoreGate'
 import { getDefaultJvmArgs, getResolvedVersionHeader, MinecraftFolder, type LaunchOption as ResolvedLaunchOptions, type ResolvedVersion, type ServerOptions, type ResolvedServerVersion, createMinecraftProcessWatcher, generateArguments, generateArgumentsServer, launch, launchServer } from '@xmcl/core'
-import { AUTHORITY_DEV, createPromiseSignal, type CreateLaunchShortcutOptions, type GameProcess, type LaunchService as ILaunchService, LaunchException, type LaunchOptions, LaunchServiceKey, LockKey, isDemoUserProfile, type ServerWhitelistPlayer } from '@xmcl/runtime-api'
+import { AUTHORITY_DEV, createPromiseSignal, type CreateLaunchShortcutOptions, type GameProcess, type LaunchService as ILaunchService, LaunchException, type LaunchOptions, LaunchServiceKey, LockKey, isDemoUserProfile, type ServerProcessStats, type ServerWhitelistPlayer } from '@xmcl/runtime-api'
 import { offline } from '@xmcl/user'
 import { ChildProcess, execFile, spawn } from 'child_process'
 import { materializeServerIcon } from './serverIcon'
-import { parseProcVmRssKb, parseTasklistMemKb } from './processStats'
+import { parseProcStatCpuAndStart, parseProcUptimeSeconds, parseProcVmRssKb, parsePsElapsedSeconds, parsePsTimeSeconds, parseTasklistMemKb, computeCpuPercent, directorySize } from './processStats'
 import createDesktopShortcut, { type ShortcutOptions } from 'create-desktop-shortcuts'
 import vbTextContent from 'create-desktop-shortcuts/src/windows.vbs'
 import { randomUUID } from 'crypto'
 import { constants, existsSync } from 'fs'
 import { access, readFile, stat, writeFile } from 'fs-extra'
-import { EOL } from 'os'
+import { cpus, EOL } from 'os'
 import { promisify } from 'util'
 
 const execFileAsync = promisify(execFile)
+
+// Server directory footprint is re-walked at most once per minute.
+const DIR_SIZE_TTL_MS = 60_000
 import { basename, dirname, join } from 'path'
 import { Readable } from 'stream'
 import { finished } from 'stream/promises'
@@ -1203,6 +1206,77 @@ export class LaunchService extends AbstractService implements ILaunchService {
       } catch (e) {
         this.warn(e as Error)
       }
+    }
+  }
+
+  #processCpuSamples = new Map<number, { cpuSeconds: number; wall: number }>()
+  #dirSizeCache = new Map<string, { size: number; at: number }>()
+
+  async getServerStats(pid: number | undefined, diskPath: string): Promise<ServerProcessStats> {
+    const stats: ServerProcessStats = {}
+    // Walking the server tree is expensive (world files), so cache it briefly.
+    const cachedSize = this.#dirSizeCache.get(diskPath)
+    if (cachedSize && Date.now() - cachedSize.at <= DIR_SIZE_TTL_MS) {
+      stats.diskUsed = cachedSize.size
+    } else {
+      const size = await directorySize(diskPath).catch(() => undefined)
+      if (size !== undefined) {
+        this.#dirSizeCache.set(diskPath, { size, at: Date.now() })
+        stats.diskUsed = size
+      }
+    }
+    if (!pid) return stats
+    const nowWall = Date.now() / 1000
+    try {
+      if (process.platform === 'win32') {
+        const { stdout } = await execFileAsync('tasklist.exe', ['/FI', `PID eq ${pid}`, '/NH', '/FO', 'CSV'], { windowsHide: true })
+        const kb = parseTasklistMemKb(stdout)
+        if (kb !== undefined) stats.memory = kb * 1000
+        // tasklist exposes neither cumulative CPU time nor a start time, so
+        // CPU and uptime stay undefined on Windows instead of spawning a
+        // heavier tool (PowerShell / wmic) every poll.
+        return stats
+      }
+      if (process.platform === 'darwin') {
+        const { stdout } = await execFileAsync('ps', ['-o', 'rss=,time=,etime=', '-p', String(pid)])
+        const [rss, cpuTime, elapsed] = stdout.trim().split(/\s+/)
+        const rssKb = Number.parseInt(rss ?? '', 10)
+        if (Number.isFinite(rssKb) && rssKb > 0) stats.memory = rssKb * 1000
+        if (cpuTime) {
+          const cpuSeconds = parsePsTimeSeconds(cpuTime)
+          if (cpuSeconds !== undefined) {
+            const percent = computeCpuPercent(this.#processCpuSamples.get(pid), { cpuSeconds, wall: nowWall })
+            this.#processCpuSamples.set(pid, { cpuSeconds, wall: nowWall })
+            if (percent !== undefined) stats.cpuPercent = percent / Math.max(1, cpus().length)
+          }
+        }
+        const uptime = elapsed ? parsePsElapsedSeconds(elapsed) : undefined
+        if (uptime !== undefined) stats.uptimeSeconds = uptime
+        return stats
+      }
+      const [statusText, statText, uptimeText] = await Promise.all([
+        readFile(`/proc/${pid}/status`, 'utf-8').catch(() => ''),
+        readFile(`/proc/${pid}/stat`, 'utf-8').catch(() => ''),
+        readFile('/proc/uptime', 'utf-8').catch(() => ''),
+      ])
+      const rssKb = parseProcVmRssKb(statusText)
+      if (rssKb !== undefined) stats.memory = rssKb * 1000
+      const procStat = parseProcStatCpuAndStart(statText)
+      if (procStat) {
+        const percent = computeCpuPercent(this.#processCpuSamples.get(pid), { cpuSeconds: procStat.cpuSeconds, wall: nowWall })
+        this.#processCpuSamples.set(pid, { cpuSeconds: procStat.cpuSeconds, wall: nowWall })
+        if (percent !== undefined) stats.cpuPercent = percent / Math.max(1, cpus().length)
+      }
+      const bootUptime = parseProcUptimeSeconds(uptimeText)
+      if (bootUptime !== undefined && procStat) {
+        const uptime = bootUptime - procStat.startTimeSeconds
+        if (uptime > 0) stats.uptimeSeconds = uptime
+      }
+      return stats
+    } catch {
+      // The process is gone or unreadable; drop its CPU baseline with it.
+      this.#processCpuSamples.delete(pid)
+      return stats
     }
   }
 

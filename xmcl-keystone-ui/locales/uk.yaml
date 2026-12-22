@@ -2032,17 +2032,24 @@ server:
   installPack: 'Встановити сервер'
   command: 'Команда сервера'
   sendCommand: 'Надіслати'
-  statusOnlineHint: Живий пінг списку серверів до адреси прив'язки
-  statusPlayersHint: Гравці онлайн vs макс. слоти з пінгу списку
-  statusLatencyHint: Час відгуку пінгу; зелений до 150 мс, бурштиновий до 300 мс, червоний вище
   statusVersionHint: Версія, повідомлена пінгом списку
   statusUptimeHint: Час із запуску процесу сервера
+  statusPlayersHint: Гравці онлайн vs макс. слоти з пінгу списку
+  statusLatencyHint: Час відгуку пінгу; зелений до 150 мс, бурштиновий до 300 мс, червоний вище
+  usageDiskHint: Місце на диску, яке займають файли сервера
+  statusOnlineHint: Живий пінг списку серверів до адреси прив'язки
+  usageMemoryHint: Резидентна пам'ять процесу сервера
+  usageCpuHint: Частка CPU-ємності машини, яку використовує процес сервера
+  usageCpu: ЦП {percent}
+  uptime: Час роботи {uptime}
+  usageTitle: Навантаження Сервера
+  usageMemory: "{used} з {total} пам'яті"
   iconTitle: Значок сервера
   iconHint: Відображається як значок у списку серверів у грі. Створюється як server-icon.png під час наступного запуску; якщо порожньо — береться значок інстансу.
   iconPick: Вибрати зображення…
   join: Приєднатися
   joinWith: Приєднатися через
-  statusTitle: Статус сервера
+  statusTitle: Статус Сервера
   statusOnline: Онлайн
   statusOffline: Офлайн
   statusUnknown: Ще не перевірялося

@@ -1974,11 +1974,18 @@ server:
   installPack: 'Szerver telepítése'
   command: 'Szerverparancs'
   sendCommand: 'Küldés'
-  statusOnlineHint: Élő szerverlista-ping a kötési címre
-  statusPlayersHint: Online játékosok vs max. slotok a lista-pingből
-  statusLatencyHint: Ping-köridő; zöld 150 ms alatt, borostyán 300 ms alatt, piros felette
   statusVersionHint: A lista-ping által jelentett verzió
   statusUptimeHint: Az szerverprocess indulása óta eltelt idő
+  statusPlayersHint: Online játékosok vs max. slotok a lista-pingből
+  statusLatencyHint: Ping-köridő; zöld 150 ms alatt, borostyán 300 ms alatt, piros felette
+  usageDiskHint: Lemezterület, amit a szerverfájlok foglalnak
+  statusOnlineHint: Élő szerverlista-ping a kötési címre
+  usageMemoryHint: A szerverprocess foglalt memória
+  usageCpuHint: A gép CPU-kapacitásának a szerverprocess által használt része
+  usageCpu: CPU {percent}
+  uptime: Üzemidő {uptime}
+  usageTitle: Serverhasználat
+  usageMemory: "{used} / {total} memória"
   iconTitle: Szerverikon
   iconHint: A játékban a szerverlista ikonjaként jelenik meg. A következő indításkor server-icon.png néven jön létre; ha üres, az instancia ikonját használja.
   iconPick: Kép kiválasztása…

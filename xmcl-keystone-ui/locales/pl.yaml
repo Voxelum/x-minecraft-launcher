@@ -2058,17 +2058,24 @@ server:
   installPack: 'Zainstaluj serwer'
   command: 'Polecenie serwera'
   sendCommand: 'Wyślij'
-  statusOnlineHint: Żywy ping listy serwerów do adresu wiązania
-  statusPlayersHint: Gracze online vs maks. sloty z pingu listy
-  statusLatencyHint: Czas przejścia pingu; zielony poniżej 150 ms, bursztynowy poniżej 300 ms, czerwony powyżej
   statusVersionHint: Wersja zgłoszona przez ping listy
   statusUptimeHint: Czas od uruchomienia procesu serwera
+  statusPlayersHint: Gracze online vs maks. sloty z pingu listy
+  statusLatencyHint: Czas przejścia pingu; zielony poniżej 150 ms, bursztynowy poniżej 300 ms, czerwony powyżej
+  usageDiskHint: Miejsce na dysku zajmowane przez pliki serwera
+  statusOnlineHint: Żywy ping listy serwerów do adresu wiązania
+  usageMemoryHint: Zajęta pamięć procesu serwera
+  usageCpuHint: Udział w pojemności CPU maszyny wykorzystywany przez proces serwera
+  usageCpu: CPU {percent}
+  uptime: Czas działania {uptime}
+  usageTitle: Użycie Serwera
+  usageMemory: "{used} z {total} pamięci"
   iconTitle: Ikona serwera
   iconHint: Wyświetlana jako ikona na liście serwerów w grze. Tworzona jako server-icon.png przy następnym uruchomieniu; gdy pusta, używana jest ikona instancji.
   iconPick: Wybierz obraz…
   join: Dołącz
   joinWith: Dołącz za pomocą
-  statusTitle: Status serwera
+  statusTitle: Status Serwera
   statusOnline: Online
   statusOffline: Offline
   statusUnknown: Jeszcze nie sprawdzono

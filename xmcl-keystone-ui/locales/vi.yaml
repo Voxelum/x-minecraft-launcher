@@ -2132,17 +2132,24 @@ server:
   installPack: 'Cài đặt máy chủ'
   command: 'Lệnh máy chủ'
   sendCommand: 'Gửi'
-  statusOnlineHint: Ping danh sách server trực tiếp tới địa chỉ bind
-  statusPlayersHint: Người chơi online vs slot tối đa, từ ping danh sách
-  statusLatencyHint: Thời gian khứ hồi ping; xanh dưới 150 ms, hổ phách dưới 300 ms, đỏ vượt mức
   statusVersionHint: Phiên bản do ping danh sách báo cáo
   statusUptimeHint: Thời gian kể từ khi tiến trình máy chủ khởi động
+  statusPlayersHint: Người chơi online vs slot tối đa, từ ping danh sách
+  statusLatencyHint: Thời gian khứ hồi ping; xanh dưới 150 ms, hổ phách dưới 300 ms, đỏ vượt mức
+  usageDiskHint: Dung lượng đĩa mà tệp máy chủ chiếm
+  statusOnlineHint: Ping danh sách server trực tiếp tới địa chỉ bind
+  usageMemoryHint: Bộ nhớ resident của tiến trình máy chủ
+  usageCpuHint: Tỷ lệ năng lực CPU của máy mà tiến trình máy chủ sử dụng
+  usageCpu: CPU {percent}
+  uptime: Thời gian chạy {uptime}
+  usageTitle: Mức Sử Dụng Máy Chủ
+  usageMemory: "{used} trên {total} bộ nhớ"
   iconTitle: Biểu tượng máy chủ
   iconHint: Hiển thị như biểu tượng danh sách server trong game. Được tạo thành server-icon.png ở lần khởi động sau; nếu trống, dùng biểu tượng instance.
   iconPick: Chọn ảnh…
   join: Tham gia
   joinWith: Tham gia bằng
-  statusTitle: Trạng thái máy chủ
+  statusTitle: Trạng Thái Máy Chủ
   statusOnline: Trực tuyến
   statusOffline: Ngoại tuyến
   statusUnknown: Chưa kiểm tra

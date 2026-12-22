@@ -1922,11 +1922,18 @@ server:
   installPack: '서버 설치'
   command: '서버 명령'
   sendCommand: '전송'
-  statusOnlineHint: 바인드 주소에 대한 라이브 서버 목록 ping
-  statusPlayersHint: 온라인 플레이어 vs 최대 슬롯, 목록 ping 기준
-  statusLatencyHint: ping 왕복 시간; 150 ms 미만 초록, 300 ms 미만 호박색, 그 이상 빨강
   statusVersionHint: 목록 ping이 보고한 버전
   statusUptimeHint: 서버 프로세스 시작 이후 경과 시간
+  statusPlayersHint: 온라인 플레이어 vs 최대 슬롯, 목록 ping 기준
+  statusLatencyHint: ping 왕복 시간; 150 ms 미만 초록, 300 ms 미만 호박색, 그 이상 빨강
+  usageDiskHint: 서버 파일이 차지하는 디스크 공간
+  statusOnlineHint: 바인드 주소에 대한 라이브 서버 목록 ping
+  usageMemoryHint: 서버 프로세스의 상주 메모리
+  usageCpuHint: 서버 프로세스가 사용하는 머신의 CPU 용량 비율
+  usageCpu: CPU {percent}
+  uptime: 실행 시간 {uptime}
+  usageTitle: 서버 사용량
+  usageMemory: 메모리 {used} / {total}
   iconTitle: 서버 아이콘
   iconHint: 게임 내 서버 목록에서 아이콘으로 표시됩니다. 다음 시작 시 server-icon.png로 생성되며 비어 있으면 인스턴스 아이콘을 사용합니다.
   iconPick: 이미지 선택…

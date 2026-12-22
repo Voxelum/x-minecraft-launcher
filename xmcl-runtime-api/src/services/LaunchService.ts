@@ -159,6 +159,21 @@ export interface GameProcess {
   options: LaunchOptions
 }
 
+/**
+ * Live stats of a dedicated server process and the drive hosting it. Every
+ * field stays `undefined` when the platform or the moment does not expose it.
+ */
+export interface ServerProcessStats {
+  /** Resident memory of the process in bytes. */
+  memory?: number
+  /** Share of the machine's total CPU capacity in percent (0-100). */
+  cpuPercent?: number
+  /** Seconds the process has been running. */
+  uptimeSeconds?: number
+  /** Bytes the server directory currently occupies; cached for a minute. */
+  diskUsed?: number
+}
+
 export interface CreateLaunchShortcutOptions {
   instancePath: string
   userId: string
@@ -249,6 +264,8 @@ export interface LaunchService extends GenericEventEmitter<LaunchServiceEventMap
    * Get all game processes
    */
   getGameProcesses(): Promise<GameProcess[]>
+  /** Live stats of a dedicated server process and its disk; fields stay undefined when not measurable. */
+  getServerStats(pid: number | undefined, diskPath: string): Promise<ServerProcessStats>
   /**
    * Create a launch shortcut
    */

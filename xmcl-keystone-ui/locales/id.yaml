@@ -2132,17 +2132,24 @@ server:
   installPack: 'Instal server'
   command: 'Perintah server'
   sendCommand: 'Kirim'
-  statusOnlineHint: Ping daftar server langsung ke alamat bind
-  statusPlayersHint: Pemain online vs slot maks., dari ping daftar
-  statusLatencyHint: Waktu bolak-balik ping; hijau di bawah 150 ms, kuning di bawah 300 ms, merah di atasnya
   statusVersionHint: Versi yang dilaporkan ping daftar
   statusUptimeHint: Waktu sejak proses server dimulai
+  statusPlayersHint: Pemain online vs slot maks., dari ping daftar
+  statusLatencyHint: Waktu bolak-balik ping; hijau di bawah 150 ms, kuning di bawah 300 ms, merah di atasnya
+  usageDiskHint: Ruang disk yang ditempati file server
+  statusOnlineHint: Ping daftar server langsung ke alamat bind
+  usageMemoryHint: Memori resident proses server
+  usageCpuHint: Bagian kapasitas CPU mesin yang digunakan proses server
+  usageCpu: CPU {percent}
+  uptime: Waktu aktif {uptime}
+  usageTitle: Penggunaan Server
+  usageMemory: "{used} dari {total} memori"
   iconTitle: Ikon server
   iconHint: Ditampilkan sebagai ikon daftar server di dalam game. Dibuat sebagai server-icon.png pada peluncuran berikutnya; jika kosong, ikon instance digunakan.
   iconPick: Pilih gambar…
   join: Bergabung
   joinWith: Bergabung dengan
-  statusTitle: Status server
+  statusTitle: Status Server
   statusOnline: Online
   statusOffline: Offline
   statusUnknown: Belum diperiksa

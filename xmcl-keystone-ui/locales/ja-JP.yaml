@@ -2014,11 +2014,18 @@ server:
   installPack: 'サーバーをインストール'
   command: 'サーバーコマンド'
   sendCommand: '送信'
-  statusOnlineHint: バインドアドレスへのライブサーバーリスト ping
-  statusPlayersHint: オンラインプレイヤーと最大スロット、リスト ping より
-  statusLatencyHint: ping のラウンドトリップ；150 ms 未満は緑、300 ms 未満は黄、それ以上は赤
   statusVersionHint: リスト ping が報告するバージョン
   statusUptimeHint: サーバープロセスの起動からの時間
+  statusPlayersHint: オンラインプレイヤーと最大スロット、リスト ping より
+  statusLatencyHint: ping のラウンドトリップ；150 ms 未満は緑、300 ms 未満は黄、それ以上は赤
+  usageDiskHint: サーバーファイルが占有するディスク領域
+  statusOnlineHint: バインドアドレスへのライブサーバーリスト ping
+  usageMemoryHint: サーバープロセスの常駐メモリ
+  usageCpuHint: サーバープロセスが使用するマシンの CPU 容量の割合
+  usageCpu: CPU {percent}
+  uptime: 稼働時間 {uptime}
+  usageTitle: サーバー使用量
+  usageMemory: メモリ {used} / {total}
   iconTitle: サーバーアイコン
   iconHint: ゲーム内のサーバーリストのアイコンとして表示されます。次の起動時に server-icon.png として作成され、空の場合はインスタンスのアイコンを使用します。
   iconPick: 画像を選択…

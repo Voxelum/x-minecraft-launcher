@@ -1929,11 +1929,18 @@ server:
   installPack: 'Server installeren'
   command: 'Serveropdracht'
   sendCommand: 'Verzenden'
-  statusOnlineHint: Live serverslijst-ping naar het bind-adres
-  statusPlayersHint: Spelers online vs max. slots, uit de lijst-ping
-  statusLatencyHint: Ping round-trip; groen onder 150 ms, amber onder 300 ms, rood daarboven
   statusVersionHint: Versie gemeld door de lijst-ping
   statusUptimeHint: Tijd sinds het starten van het serverproces
+  statusPlayersHint: Spelers online vs max. slots, uit de lijst-ping
+  statusLatencyHint: Ping round-trip; groen onder 150 ms, amber onder 300 ms, rood daarboven
+  usageDiskHint: Schijfruimte die de serverbestanden innemen
+  statusOnlineHint: Live serverslijst-ping naar het bind-adres
+  usageMemoryHint: Gereserveerd geheugen van het serverproces
+  usageCpuHint: Deel van de CPU-capaciteit van de machine dat het serverproces gebruikt
+  usageCpu: CPU {percent}
+  uptime: Looptijd {uptime}
+  usageTitle: Servergebruik
+  usageMemory: "{used} van {total} geheugen"
   iconTitle: Serverpictogram
   iconHint: Weergegeven als pictogram in de serverslijst in het spel. Gemaakt als server-icon.png bij de volgende start; bij leeg wordt het instance-pictogram gebruikt.
   iconPick: Afbeelding kiezen…

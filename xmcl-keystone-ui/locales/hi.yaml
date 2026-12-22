@@ -2132,11 +2132,18 @@ server:
   installPack: 'सर्वर इंस्टॉल करें'
   command: 'सर्वर कमांड'
   sendCommand: 'भेजें'
-  statusOnlineHint: बाइंड पते के विरुद्ध लाइव सर्वर सूची पिंग
-  statusPlayersHint: ऑनलाइन खिलाड़ी vs अधिकतम स्लॉट, सूची पिंग से
-  statusLatencyHint: पिंग राउंड-ट्रिप समय; 150 ms से कम हरा, 300 ms से कम एम्बर, उससे ऊपर लाल
   statusVersionHint: सूची पिंग द्वारा रिपोर्ट संस्करण
   statusUptimeHint: सर्वर प्रक्रिया शुरू होने से बीता समय
+  statusPlayersHint: ऑनलाइन खिलाड़ी vs अधिकतम स्लॉट, सूची पिंग से
+  statusLatencyHint: पिंग राउंड-ट्रिप समय; 150 ms से कम हरा, 300 ms से कम एम्बर, उससे ऊपर लाल
+  usageDiskHint: डिस्क स्थान जो सर्वर फ़ाइलें घेरती हैं
+  statusOnlineHint: बाइंड पते के विरुद्ध लाइव सर्वर सूची पिंग
+  usageMemoryHint: सर्वर प्रक्रिया का निवासी मेमोरी
+  usageCpuHint: सर्वर प्रक्रिया द्वारा मशीन की CPU क्षमता का भाग
+  usageCpu: CPU {percent}
+  uptime: अपटाइम {uptime}
+  usageTitle: सर्वर उपयोग
+  usageMemory: "{total} मेमोरी में से {used}"
   iconTitle: सर्वर आइकन
   iconHint: गेम में सर्वर सूची में आइकन के रूप में दिखता है। अगली लॉन्च पर server-icon.png के रूप में बनता है; खाली होने पर इंस्टेंस आइकन उपयोग होता है।
   iconPick: छवि चुनें…

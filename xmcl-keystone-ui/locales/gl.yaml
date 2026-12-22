@@ -1931,17 +1931,24 @@ server:
   installPack: 'Instalar servidor'
   command: 'Comando do servidor'
   sendCommand: 'Enviar'
-  statusOnlineHint: Ping vivo á lista de servidores contra o enderezo de enlace
-  statusPlayersHint: Xogadores en liña vs slots máx., do ping da lista
-  statusLatencyHint: Tempo de ida e volta do ping; verde baixo 150 ms, ámbar baixo 300 ms, vermello por riba
   statusVersionHint: Versión informada polo ping da lista
   statusUptimeHint: Tempo desde o inicio do proceso do servidor
+  statusPlayersHint: Xogadores en liña vs slots máx., do ping da lista
+  statusLatencyHint: Tempo de ida e volta do ping; verde baixo 150 ms, ámbar baixo 300 ms, vermello por riba
+  usageDiskHint: Espazo en disco que ocupan os ficheiros do servidor
+  statusOnlineHint: Ping vivo á lista de servidores contra o enderezo de enlace
+  usageMemoryHint: Memoria residente do proceso do servidor
+  usageCpuHint: Parte da capacidade de CPU da máquina que usa o proceso do servidor
+  usageCpu: CPU {percent}
+  uptime: Tempo de activo {uptime}
+  usageTitle: Uso Do Servidor
+  usageMemory: "{used} de {total} de memoria"
   iconTitle: Icona do servidor
   iconHint: Amósase como icona na lista de servidores do xogo. Crea como server-icon.png no próximo inicio; se está baleira, usa a icona da instancia.
   iconPick: Escoller imaxe…
   join: Unirse
   joinWith: Unirse con
-  statusTitle: Estado do servidor
+  statusTitle: Estado Do Servidor
   statusOnline: En liña
   statusOffline: Desconectado
   statusUnknown: Sen comprobar

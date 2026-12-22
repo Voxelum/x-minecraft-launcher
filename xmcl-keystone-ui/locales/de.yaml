@@ -2007,11 +2007,18 @@ server:
   installPack: 'Server installieren'
   command: 'Serverbefehl'
   sendCommand: 'Senden'
-  statusOnlineHint: Live-Serverliste-Ping gegen die Bind-Adresse
-  statusPlayersHint: Spieler online vs. max. Slots, aus dem Serverliste-Ping
-  statusLatencyHint: Ping-Umlaufzeit; grün unter 150 ms, bernstein unter 300 ms, rot darüber
   statusVersionHint: Vom Serverliste-Ping gemeldete Version
   statusUptimeHint: Zeit seit Start des Serverprozesses
+  statusPlayersHint: Spieler online vs. max. Slots, aus dem Serverliste-Ping
+  statusLatencyHint: Ping-Umlaufzeit; grün unter 150 ms, bernstein unter 300 ms, rot darüber
+  usageDiskHint: Festplattenplatz, den die Serverdateien belegen
+  statusOnlineHint: Live-Serverliste-Ping gegen die Bind-Adresse
+  usageMemoryHint: Belegter Speicher des Serverprozesses
+  usageCpuHint: Anteil der Maschinen-CPU-Kapazität, den der Serverprozess nutzt
+  usageCpu: CPU {percent}
+  uptime: Laufzeit {uptime}
+  usageTitle: Serverauslastung
+  usageMemory: "{used} von {total} Speicher"
   iconTitle: Server-Icon
   iconHint: Wird als Icon der Serverliste im Spiel angezeigt. Wird beim nächsten Start als server-icon.png angelegt; ohne Auswahl greift das Instanz-Icon.
   iconPick: Bild auswählen…

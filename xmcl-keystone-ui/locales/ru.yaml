@@ -1517,17 +1517,24 @@ server:
   installPack: 'Установить сервер'
   command: 'Команда сервера'
   sendCommand: 'Отправить'
-  statusOnlineHint: Живой пинг списка серверов к адресу привязки
-  statusPlayersHint: Игроки онлайн vs макс. слоты из пинга списка
-  statusLatencyHint: Время отклика пинга; зелёный до 150 мс, янтарный до 300 мс, красный выше
   statusVersionHint: Версия, сообщённая пингом списка
   statusUptimeHint: Время с запуска процесса сервера
+  statusPlayersHint: Игроки онлайн vs макс. слоты из пинга списка
+  statusLatencyHint: Время отклика пинга; зелёный до 150 мс, янтарный до 300 мс, красный выше
+  usageDiskHint: Место на диске, занимаемое файлами сервера
+  statusOnlineHint: Живой пинг списка серверов к адресу привязки
+  usageMemoryHint: Резидентная память процесса сервера
+  usageCpuHint: Доля CPU-ёмкости машины, используемая процессом сервера
+  usageCpu: ЦП {percent}
+  uptime: Время работы {uptime}
+  usageTitle: Нагрузка Сервера
+  usageMemory: "{used} из {total} памяти"
   iconTitle: Значок сервера
   iconHint: Отображается как значок в списке серверов в игре. Создаётся как server-icon.png при следующем запуске; если пусто — берётся значок инстанса.
   iconPick: Выбрать изображение…
   join: Присоединиться
   joinWith: Присоединиться через
-  statusTitle: Статус сервера
+  statusTitle: Статус Сервера
   statusOnline: В сети
   statusOffline: Не в сети
   statusUnknown: Ещё не проверялось
