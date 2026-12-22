@@ -11,8 +11,8 @@
 
     <!-- This is to fix strange hover color issue... -->
     <router-view v-slot="{ Component }">
-      <transition name="fade-transition" mode="out-in" @after-enter="end" @leave="start">
-        <component :is="Component" />
+      <transition name="view-fade" mode="out-in" @after-enter="end" @leave="start">
+        <component :is="Component" v-if="pageVisible" :key="path" />
       </transition>
     </router-view>
 
@@ -107,6 +107,33 @@ watch(
   { immediate: true, flush: 'post' },
 )
 
+// The page content stays hidden while the instance store has not resolved,
+// and (until the first consistent state) while the route contradicts the
+// selected instance type; otherwise boot paints the client page for a few
+// frames before the sync watcher redirects server instances. After boot the
+// gate releases, so switching instances keeps the pre-gate behavior (the old
+// page stays mounted until the new route's component resolves).
+const bootSettled = ref(false)
+watch(
+  [() => path.value, () => instance.value.path, () => router.currentRoute.value.path, () => instance.value.instanceType],
+  ([selected, resolved, route, instanceType]) => {
+    if (!selected || selected !== resolved) return
+    const mismatch = instanceType === 'serverInstance'
+      ? CLIENT_ONLY_ROUTES.includes(route)
+      : route === '/server-instance'
+    if (!mismatch) bootSettled.value = true
+  },
+  { immediate: true },
+)
+const pageVisible = computed(() => {
+  const selected = path.value
+  if (!selected || instance.value.path !== selected) return false
+  if (bootSettled.value) return true
+  const route = router.currentRoute.value.path
+  if (instance.value.instanceType === 'serverInstance') return !CLIENT_ONLY_ROUTES.includes(route)
+  return route !== '/server-instance'
+})
+
 const { refreshIfStale } = useInstanceServerStatus(instance)
 const containerRef = ref(null as null | HTMLDivElement)
 
@@ -141,6 +168,21 @@ provide('scrollElement', containerRef)
 </script>
 
 <style>
+/* Instance/page switches get their own transition name so their duration can
+   match the perceived weight of the root-level settings fade: that one moves
+   the whole view and remounts the layout, stretching its 300ms phases, while
+   this fade only moves the page body. Same easing as Vuetify's
+   fade-transition, longer phases so both feel alike. */
+.view-fade-enter-active,
+.view-fade-leave-active {
+  transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.view-fade-enter-from,
+.view-fade-leave-to {
+  opacity: 0;
+}
+
 .home-page::-webkit-scrollbar-track {
   margin-top: 4px;
   margin-bottom: 12px;
