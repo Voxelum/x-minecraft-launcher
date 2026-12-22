@@ -564,6 +564,8 @@ instance:
   deleteFailed: 刪除實例失敗
   deleteFailedPermission: 其他程式佔用了該檔案
   deleteFile: 刪除實例檔案
+  deleteRunningHint: 執行例仍在執行。刪除前請先停止。
+  deleteStartingHint: 執行例正在啟動。請等待啟動完成或在刪除前停止。
   deleteHint: 遊戲資料將完全被移除。您確定要繼續此操作嗎？
   descriptionHint: 簡短概述或說明此實例包含的內容
   duplicate: 複製執行個體

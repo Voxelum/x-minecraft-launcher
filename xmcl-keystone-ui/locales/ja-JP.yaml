@@ -619,6 +619,8 @@ instance:
   envVarValuePlaceholder: 値
   fileApiPlaceholder: リソースを同期させたい場合は、ここにリモート同期URLを入力してください
   deleteHintBedrock: Minecraft 統合版とそのすべてのデータがコンピューターから完全に削除されます。よろしいですか？
+  deleteRunningHint: インスタンスは実行中です。削除する前に停止してください。
+  deleteStartingHint: インスタンスを起動中です。起動が完了するのを待つか、削除する前に停止してください。
   nameInvalidChars: '名前に次の文字を含めることはできません: < > : " / \ | ? *'
   namePathTraversal: 名前にパス走査文字列 ("..") を含めることはできません
   nameReservedName: この名前はシステムによって予約されているため使用できません

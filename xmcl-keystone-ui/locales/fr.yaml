@@ -655,6 +655,8 @@ instance:
   monitorNumber: Écran {number}
   monitorPrimary: Principal
   deleteHintBedrock: Minecraft Bedrock Edition et toutes ses données seront définitivement supprimés de votre ordinateur. Êtes-vous sûr ?
+  deleteRunningHint: L'instance est encore en cours d'exécution. Arrêtez-la avant de la supprimer.
+  deleteStartingHint: L'instance est en cours de démarrage. Attendez la fin du démarrage ou arrêtez-la avant de la supprimer.
   nameInvalidChars: 'Le nom ne peut pas contenir les caractères suivants : < > : " / \ | ? *'
   namePathTraversal: Le nom ne peut pas contenir de chemin relatif ("..")
   nameReservedName: Ce nom est réservé par le système et ne peut pas être utilisé

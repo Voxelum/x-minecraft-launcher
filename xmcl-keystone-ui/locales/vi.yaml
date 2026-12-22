@@ -666,6 +666,8 @@ instance:
   deleteFailed: Xóa phiên bản thất bại
   deleteFailedPermission: Chương trình khác đang sử dụng tệp này
   deleteFile: Xóa các tệp phiên bản
+  deleteRunningHint: Instance vẫn đang chạy. Dừng nó trước khi xóa.
+  deleteStartingHint: Instance đang khởi động. Chờ khởi động hoàn tất hoặc dừng nó trước khi xóa.
   deleteHint: Dữ liệu phiên bản sẽ bị xóa vĩnh viễn khỏi đĩa. Bạn có chắc không?
   deleteHintBedrock: Minecraft Bedrock Edition và tất cả dữ liệu của nó sẽ bị xóa hoàn toàn khỏi máy tính của bạn. Bạn có chắc không?
   descriptionHint: Tóm tắt hoặc mô tả ngắn về nội dung của instance này

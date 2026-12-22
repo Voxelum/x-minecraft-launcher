@@ -558,6 +558,8 @@ instance:
   deleteFailed: Instance silinemedi
   deleteFailedPermission: Dosya başka bir program tarafından kullanılıyor
   deleteFile: Örnek dosyalarını sil
+  deleteRunningHint: Örnek hâlâ çalışıyor. Silmeden önce durdurun.
+  deleteStartingHint: Örnek başlatılıyor. Başlatma tamamlanana kadar bekleyin veya silmeden önce durdurun.
   deleteHint: Instance verileri diskten sonsuza kadar silinecek. Emin misiniz?
   descriptionHint: Bu instance'ın neleri içerdiğine dair kısa özet veya açıklama
   duplicate: Instansı Çoğalt

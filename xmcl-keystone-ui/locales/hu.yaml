@@ -630,6 +630,8 @@ instance:
   envVarValuePlaceholder: érték
   fileApiPlaceholder: Add meg itt a távoli szinkronizáció URL-jét, ha meg szeretnéd tartani az erőforrás-szinkronizálást
   deleteHintBedrock: A Minecraft Bedrock Edition és annak minden adata véglegesen törlődik a számítógépről. Biztos vagy benne?
+  deleteRunningHint: A példány még fut. Állítsd le törlés előtt.
+  deleteStartingHint: A példány éppen indul. Várd meg, míg az indulás befejeződik, vagy állítsd le törlés előtt.
   monitor: Teljes képernyős monitor
   monitorDefault: Alapértelmezett (fő monitor)
   monitorNumber: '{number}. monitor'

@@ -668,6 +668,8 @@ instance:
   deleteFile: Hapus Berkas Instansi
   deleteHint: Data instansi akan dihapus dari disk selamanya. Apakah Anda yakin?
   deleteHintBedrock: Minecraft Bedrock Edition dan semua datanya akan sepenuhnya dihapus dari komputer Anda. Apakah Anda yakin?
+  deleteRunningHint: Instans masih berjalan. Hentikan sebelum menghapus.
+  deleteStartingHint: Instans sedang dimulai. Tunggu hingga dimulai selesai atau hentikan sebelum menghapus.
   descriptionHint: Ringkasan atau deskripsi singkat tentang isi instans ini
   duplicate: Duplikat Instance
   duplicatedName: Nama Duplikat

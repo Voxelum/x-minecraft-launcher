@@ -52,6 +52,17 @@
           :permanent="!moveToTrash"
           class="mt-2"
         />
+
+        <v-alert
+          v-if="blocked"
+          :type="blocked === 'starting' ? 'info' : 'warning'"
+          variant="tonal"
+          rounded="lg"
+          density="comfortable"
+          class="mt-2"
+        >
+          {{ blocked === 'starting' ? t('instance.deleteStartingHint') : t('instance.deleteRunningHint') }}
+        </v-alert>
       </v-card-text>
 
       <v-divider class="mx-4 mt-n2" />
@@ -67,6 +78,7 @@
           rounded="pill"
           class="font-semibold px-4"
           :loading="deleting"
+          :disabled="!!blocked"
           @click="doDelete"
         >
           <v-icon start size="18"> delete </v-icon>
@@ -80,6 +92,8 @@
 <script lang="ts" setup>
 import { kInstances } from '@/composables/instances'
 import { kInstance } from '@/composables/instance'
+import { kInstanceLaunchCoordinator } from '@/composables/instanceLaunchCoordinator'
+import { isServerLaunching, useRunningServers } from '@/composables/runningServers'
 import { useSettings } from '@/composables/setting'
 import { InstanceSavesServiceKey } from '@xmcl/runtime-api'
 import { injection } from '@/util/inject'
@@ -109,6 +123,17 @@ const savesChoice = ref<{ needed: boolean; count: number; action: 'moveToShared'
 const { parameter, isShown } = useDialog('delete-instance')
 const { instances, selectedInstance, remove } = injection(kInstances)
 const instanceCtx = inject(kInstance, undefined)
+const coordinator = inject(kInstanceLaunchCoordinator, undefined)
+const { isServerRunning } = useRunningServers()
+// Deleting under a live JVM corrupts worlds (or half-deletes on Linux), so
+// the action stays blocked while the instance is running or mid-launch.
+const blocked = computed<'starting' | 'running' | undefined>(() => {
+  const target = path.value
+  if (!target) return undefined
+  if (coordinator?.isLaunching(target) || isServerLaunching(target)) return 'starting'
+  if (coordinator?.isRunning(target) || isServerRunning(target)) return 'running'
+  return undefined
+})
 const { moveToTrash } = useSettings()
 const { getInstanceSaves } = useService(InstanceSavesServiceKey)
 

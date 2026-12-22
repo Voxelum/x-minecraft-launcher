@@ -617,6 +617,8 @@ instance:
   envVarValuePlaceholder: waarde
   fileApiPlaceholder: Voer hier de externe sync-URL in als je de resources gesynchroniseerd wilt houden
   deleteHintBedrock: Minecraft Bedrock Edition en alle bijbehorende gegevens worden volledig van je computer verwijderd. Weet je het zeker?
+  deleteRunningHint: De instantie is nog actief. Stop deze voordat u verwijdert.
+  deleteStartingHint: De instantie wordt opgestart. Wacht tot het opstarten is voltooid of stop deze voordat u verwijdert.
   monitor: Volledig scherm beeldscherm
   monitorDefault: Standaard (hoofdbeeldscherm)
   monitorNumber: Beeldscherm {number}

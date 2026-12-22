@@ -670,6 +670,8 @@ instance:
   deleteFile: Eliminar archivos de la instancia
   deleteHint: Los datos de la instancia se eliminarán permanentemente del disco. ¿Estás seguro de hacer esto?
   deleteHintBedrock: Minecraft Bedrock Edition y todos sus datos se eliminarán por completo de tu ordenador. ¿Estás seguro?
+  deleteRunningHint: La instancia sigue en ejecución. Deténla antes de eliminarla.
+  deleteStartingHint: La instancia se está iniciando. Espera a que termine de iniciarse o deténla antes de eliminarla.
   descriptionHint: Resumen o descripción breve de lo que incluye esta instancia
   duplicate: Duplicar instancia
   duplicatedName: Nombre Duplicado

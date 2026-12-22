@@ -632,6 +632,8 @@ instance:
   envVarValuePlaceholder: قيمة
   width: عرض
   deleteHintBedrock: سيتم حذف Minecraft Bedrock Edition وجميع بياناته تمامًا من جهازك. هل أنت متأكد؟
+  deleteRunningHint: لا يزال المثال قيد التشغيل. أوقفه قبل الحذف.
+  deleteStartingHint: جارٍ بدء تشغيل المثال. انتظر اكتمال البدء أو أوقفه قبل الحذف.
   monitor: شاشة ملء الشاشة
   monitorDefault: افتراضي (الشاشة الرئيسية)
   monitorNumber: شاشة {number}

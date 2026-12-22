@@ -678,6 +678,8 @@ instance:
   deleteFailed: 删除实例失败
   deleteFailedPermission: 其他程序占用了该文件
   deleteFile: 删除实例文件
+  deleteRunningHint: 实例仍在运行。删除前请先停止。
+  deleteStartingHint: 实例正在启动。请等待启动完成或在删除前停止。
   deleteHint: 游戏数据将完全被移除。您确定继续此操作吗？
   descriptionHint: 简要概述或说明此实例包含的内容
   duplicate: 复制实例

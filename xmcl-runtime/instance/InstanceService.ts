@@ -712,9 +712,29 @@ export class InstanceService extends StatefulService<InstanceState> implements I
    * the deletion, `'delete'` lets them travel with the instance (through
    * the system trash when enabled, permanently deleted otherwise).
    */
+  /**
+   * Refuse to delete an instance whose game or server process is still alive:
+   * unlinking the directory underneath a running JVM corrupts worlds (Linux)
+   * or races the saves rescue. Lives here so every caller is covered, the
+   * agent port included. LaunchService is imported lazily: it resolves
+   * InstanceService the same way back, and the lazy import keeps the two
+   * module graphs from circling each other at load time.
+   */
+  async #assertNotRunning(path: string) {
+    const registry = this.app.registry
+    if (!registry) return
+    const { LaunchService } = await import('~/launch/LaunchService')
+    const launch = await registry.get(LaunchService).catch(() => undefined)
+    const processes = await launch?.getGameProcesses().catch(() => undefined)
+    if (processes?.some((tracked) => tracked.options.gameDirectory === path)) {
+      throw new Error('This instance is still running. Stop it before deleting.')
+    }
+  }
+
   async deleteInstance(path: string, deleteData = true, savesAction: 'moveToShared' | 'delete' = 'moveToShared') {
     await this.initialize()
     requireString(path)
+    await this.#assertNotRunning(path)
 
     const instance = this.state.instances.find(i => i.path === path)
     const isBedrock = instance?.edition === 'bedrock'
@@ -752,6 +772,11 @@ export class InstanceService extends StatefulService<InstanceState> implements I
           // abort) to complete. allSettled so a buggy handler can't
           // block deletion.
           await Promise.allSettled(handlerPromises)
+
+          // A queued launch spawns only once it wins the instance lock: the
+          // re-check makes a process started while the queue waited abort
+          // the deletion instead of racing it.
+          await this.#assertNotRunning(path)
 
           if (isBedrock && process.platform === 'win32') {
             try {

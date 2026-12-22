@@ -668,6 +668,8 @@ instance:
   deleteFile: مسح ملفات النسخة
   deleteHint: بيانات النسخة دي هتتمسح من القرص الصلب نهائياً. هل أنت متأكد؟
   deleteHintBedrock: إصدار Minecraft Bedrock وكل بياناته هيتحذف تماماً من جهازك. هل أنت متأكد؟
+  deleteRunningHint: المثال لسه شغال. وقفه قبل الحذف.
+  deleteStartingHint: المثال بيبدأ يشتغل. استنى ما يكمل البدء أو وقفه قبل الحذف.
   descriptionHint: وصف مختصر للحزمة دي ومحتوياتها
   duplicate: تكرار النسخة
   duplicatedName: الاسم مكرر

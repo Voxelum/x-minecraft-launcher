@@ -22,6 +22,11 @@ vi.mock('fs-extra', async (importOriginal) => {
   const { default: actual } = await importOriginal<{ default: typeof import('fs-extra') }>()
   return { ...actual, default: actual, rm: vi.fn(actual.rm) }
 })
+// The deletion guard resolves LaunchService lazily; stub the module so the
+// test never pulls the whole launch graph (its .vbs asset and user stack do
+// not load under this file's partial ~/app mock). The registry stub below
+// ignores the token, so an empty class is a valid stand-in.
+vi.mock('~/launch/LaunchService', () => ({ LaunchService: class {} }))
 
 const { InstanceService } = await import('./InstanceService')
 
@@ -59,6 +64,28 @@ describe('InstanceService deletion', () => {
     vi.spyOn(service, 'initialize').mockResolvedValue(undefined)
     return { path, state, service, logger, app, root }
   }
+
+  it('refuses to delete an instance whose game process is still running', async () => {
+    const f = await fixture()
+    f.app.registry = {
+      get: async () => ({
+        getGameProcesses: async () => [{ pid: 123, side: 'game', options: { gameDirectory: f.path } }],
+      }),
+    } as any
+    await expect(f.service.deleteInstance(f.path)).rejects.toThrow(/still running/)
+    expect(await pathExists(f.path)).toBe(true)
+  })
+
+  it('deletes when the only running process belongs to another instance', async () => {
+    const f = await fixture()
+    f.app.registry = {
+      get: async () => ({
+        getGameProcesses: async () => [{ pid: 123, side: 'game', options: { gameDirectory: join(f.root, 'other') } }],
+      }),
+    } as any
+    await f.service.deleteInstance(f.path)
+    expect(await pathExists(f.path)).toBe(false)
+  })
 
   it('rescues saves into the shared pool when the deletion goes through trash', async () => {
     const f = await fixture()

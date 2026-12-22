@@ -668,6 +668,8 @@ instance:
   deleteFile: Delete Instance Files
   deleteHint: The instance data will be removed from the disk forever. Are you sure?
   deleteHintBedrock: Minecraft Bedrock Edition and all its data will be completely deleted from your computer. Are you sure?
+  deleteRunningHint: The instance is still running. Stop it before deleting.
+  deleteStartingHint: The instance is starting up. Wait for it to finish starting or stop it before deleting.
   descriptionHint: Short summary or description of what this instance includes
   duplicate: Duplicate Instance
   duplicatedName: Duplicated Name

@@ -633,6 +633,8 @@ instance:
   envVarValuePlaceholder: Wert
   fileApiPlaceholder: Bitte geben Sie hier die Remote-Sync-URL ein, wenn Sie die Ressourcensynchronisation beibehalten möchten
   deleteHintBedrock: Minecraft Bedrock Edition und alle zugehörigen Daten werden vollständig von deinem Computer gelöscht. Bist du sicher?
+  deleteRunningHint: Die Instanz läuft noch. Stoppe sie vor dem Löschen.
+  deleteStartingHint: Die Instanz startet gerade. Warte, bis der Start abgeschlossen ist, oder stoppe sie vor dem Löschen.
   monitor: Vollbild-Monitor
   monitorDefault: Standard (Hauptmonitor)
   monitorNumber: Monitor {number}

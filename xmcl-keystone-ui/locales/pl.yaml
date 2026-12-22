@@ -617,6 +617,8 @@ instance:
   envVarValuePlaceholder: wartość
   fileApiPlaceholder: Wprowadź tutaj zdalny adres synchronizacji, jeśli chcesz zachować synchronizację zasobów
   deleteHintBedrock: Minecraft Bedrock Edition i wszystkie jej dane zostaną całkowicie usunięte z twojego komputera. Czy na pewno chcesz to zrobić?
+  deleteRunningHint: Instancja nadal działa. Zatrzymaj ją przed usunięciem.
+  deleteStartingHint: Instancja uruchamia się. Poczekaj na zakończenie uruchamiania lub zatrzymaj ją przed usunięciem.
   monitor: Monitor pełnoekranowy
   monitorDefault: Domyślny (główny monitor)
   monitorNumber: Monitor {number}
