@@ -403,6 +403,9 @@ errors:
     title: Non se puido escribir no cartafol do iniciador
 eula:
   body: Door het selectievakje aan te vinken, geef je aan akkoord te gaan met Minecraft's {eula}.
+  title: EULA de Minecraft
+  review: Ver a EULA de Minecraft
+  accept: Aceptar
 exception:
   http: HTTP-verzoek naar {url} mislukt. Statuscode {statusCode}. {code}. Probeer het opnieuw of controleer je netwerk. Als deze fout aanhoudt, stuur dan een rapport naar het ontwikkelaarsteam.
 extensions:

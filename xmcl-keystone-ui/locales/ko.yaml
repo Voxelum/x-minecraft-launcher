@@ -398,6 +398,9 @@ errors:
     title: 런처 폴더에 쓸 수 없음
 eula:
   body: 체크박스를 선택하면 마인크래프트 {eula}에 동의하게 됩니다.
+  title: 마인크래프트 EULA
+  review: 마인크래프트 EULA 보기
+  accept: 동의
 exception:
   http: '{url} 로의 HTTP 요청이 실패했습니다. 상태 코드 {statusCode}. {code}. 다시 시도하거나 네트워크를 확인하세요. 오류가 지속되면 개발팀에 보고서를 보내주세요.'
 extensions:

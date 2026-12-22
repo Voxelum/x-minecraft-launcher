@@ -327,6 +327,9 @@ errors:
   SocketError: Ошибка сокета сервера
 eula:
   body: Устанавливая флажок, вы подтверждаете свое согласие с {eula} Minecraft.
+  title: EULA Minecraft
+  review: Просмотреть EULA Minecraft
+  accept: Принять
 exception:
   http: >-
     HTTP-запрос с {url} не выполнен. Код состояния {statusCode}. {code}. Повторите попытку или проверьте свой интернет. Если эта ошибка сохраняется, отправьте отчет команда разработчиков.

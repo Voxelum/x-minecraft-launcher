@@ -403,6 +403,9 @@ errors:
     title: Başlatıcı klasörüne yazılamıyor
 eula:
   body: Onay kutusu düğmesini işaretleyerek, Minecraft'ın {eula} sözleşmesini kabul ettiğinizi belirtiyorsunuz.
+  title: Minecraft EULA
+  review: Minecraft EULA'yı görüntüle
+  accept: Kabul et
 exception:
   http: '{url} adresine HTTP isteği başarısız oldu. Durum kodu {statusCode}. {code}. Lütfen tekrar deneyin veya ağınızı kontrol edin. Bu hata devam ederse, lütfen geliştirici ekibine bir rapor gönderin.'
 extensions:

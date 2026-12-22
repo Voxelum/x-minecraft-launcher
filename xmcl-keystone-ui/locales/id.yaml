@@ -505,6 +505,9 @@ errors:
   SocketError: Kesalahan soket server
 eula:
   body: Dengan mencentang kotak pilihan, Anda menunjukkan persetujuan Anda terhadap {eula} Minecraft.
+  title: EULA Minecraft
+  review: Lihat EULA Minecraft
+  accept: Terima
 exception:
   http: Permintaan HTTP ke {url} gagal. Kode status {statusCode}. {code}. Silakan coba lagi atau periksa jaringan Anda. Jika kesalahan ini berlanjut, silakan kirim laporan ke tim pengembang.
 exportModpack:

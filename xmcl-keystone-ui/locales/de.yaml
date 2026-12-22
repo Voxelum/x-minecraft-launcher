@@ -417,6 +417,9 @@ errors:
     title: Launcher reagiert nicht
 eula:
   body: Indem Sie das Kontrollkästchen aktivieren, erklären Sie sich mit der {eula} von Minecraft einverstanden.
+  title: Minecraft-EULA
+  review: Minecraft-EULA anzeigen
+  accept: Annehmen
 exception:
   http: HTTP-Anfrage von {url} fehlgeschlagen. Statuscode {statusCode}. {code}. Bitte versuchen Sie es erneut oder überprüfen Sie Ihre Internetverbindung. Wenn dieser Fehler weiterhin besteht, senden Sie bitte einen einen Bericht an das Entwicklungsteam.
 extensions:

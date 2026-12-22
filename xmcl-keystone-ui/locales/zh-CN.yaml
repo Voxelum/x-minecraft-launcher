@@ -517,6 +517,9 @@ errors:
     title: 启动器无响应
 eula:
   body: 选中复选框按钮即表示您同意 Minecraft 的 {eula}。
+  title: Minecraft 最终用户许可协议
+  review: 查看 Minecraft 最终用户许可协议
+  accept: 接受
 exception:
   http: '{url} 的 HTTP 请求失败。状态码 {statusCode}。{code}，请重试或检查您的网络。如果此问题持续出现，请联系开发团队。'
 extensions:

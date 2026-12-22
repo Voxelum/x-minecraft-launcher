@@ -36,7 +36,6 @@
           <v-btn
             :color="pid ? 'error' : serverInstallMode ? 'info' : 'primary'"
             rounded="pill"
-            :variant="!pid && !eula && !serverInstallMode ? 'tonal' : undefined"
             size="x-large"
             class="pl-18 pr-8 text-xl"
             data-testid="dedicated-server-launch"
@@ -70,6 +69,19 @@
             }}</v-icon>
           </v-btn>
         </div>
+
+        <v-btn
+          v-if="eulaLoaded && eula"
+          :color="pid ? 'error' : serverInstallMode ? 'info' : 'primary'"
+          icon
+          rounded="pill"
+          variant="tonal"
+          class="ml-2"
+          v-shared-tooltip="() => t('eula.review')"
+          @click="openEulaDialog(true)"
+        >
+          <v-icon>policy</v-icon>
+        </v-btn>
 
         <v-btn
           v-if="pid && forceStopVisible"
@@ -246,32 +258,51 @@
             </div>
           </v-card>
 
-          <v-card
-            class="eula-agreement d-flex align-center"
-            :color="cardColor"
-            :style="{ 'backdrop-filter': `blur(${blurCard}px)` }"
-          >
-            <v-checkbox
-              :model-value="eula"
-              :disabled="!!pid || busy || !eulaLoaded"
-              color="primary"
-              density="compact"
-              hide-details
-              @update:model-value="setEula"
-            >
-              <template #label>
-                <i18n-t keypath="eula.body" tag="span">
-                  <template #eula>
-                    <a href="https://aka.ms/MinecraftEULA" target="_blank" @click.stop>EULA</a>
-                  </template>
-                </i18n-t>
-              </template>
-            </v-checkbox>
-
-            <Transition name="fade">
-              <v-icon v-if="eulaLoaded && !eula" class="ml-auto" color="warning">warning</v-icon>
-            </Transition>
-          </v-card>
+          <v-dialog v-model="eulaDialog" maxWidth="560">
+            <v-card class="pa-6">
+              <h2 class="text-lg font-weight-bold mb-3">{{ t('eula.title') }}</h2>
+              <v-checkbox
+                :model-value="eula"
+                :disabled="!!pid || busy || !eulaLoaded"
+                color="primary"
+                density="compact"
+                hide-details
+                @update:model-value="setEula"
+              >
+                <template #label>
+                  <i18n-t keypath="eula.body" tag="span">
+                    <template #eula>
+                      <a href="https://aka.ms/MinecraftEULA" target="_blank" @click.stop>EULA</a>
+                    </template>
+                  </i18n-t>
+                </template>
+              </v-checkbox>
+              <div class="flex justify-end gap-2 mt-4">
+                <v-btn
+                  v-if="!eulaDialogReview"
+                  variant="text"
+                  @click="eulaDialog = false"
+                >
+                  {{ t('launch.cancel') }}
+                </v-btn>
+                <v-btn
+                  v-else
+                  variant="text"
+                  @click="eulaDialog = false"
+                >
+                  {{ t('shared.close') }}
+                </v-btn>
+                <v-btn
+                  v-if="!eulaDialogReview"
+                  color="primary"
+                  :disabled="!eula || busy || !eulaLoaded"
+                  @click="onEulaAccept"
+                >
+                  {{ t('eula.accept') }}
+                </v-btn>
+              </div>
+            </v-card>
+          </v-dialog>
 
           <v-card
             class="server-instance__panel pa-4 flex-grow-1 flex flex-col"
@@ -405,9 +436,11 @@ const { headerData } = useUpstreamData()
 useGamepadAction('X', {
   label: () => (pid.value ? t('launch.stop') : t('launch.launch')),
   handler: () => {
-    if (!busy.value) void toggleServer()
+    if (busy.value) return
+    if (!pid.value && !eula.value) openEulaDialog(false, true)
+    else void toggleServer()
   },
-  disabled: () => busy.value || (!pid.value && !eula.value),
+  disabled: () => busy.value,
 })
 
 // A process ID only means the JVM was spawned. Do not expose server controls
@@ -418,9 +451,26 @@ const serverReady = ref(false)
 const serverStopping = ref(false)
 const busy = ref(false)
 const eula = ref(false)
-// The warning icon only renders once the EULA state has actually been read,
-// so switching servers (or entering the page) never flashes it mid-flight.
+// The checkbox stays disabled until the EULA state has actually been read,
+// so switching servers (or entering the page) never toggles it mid-flight.
 const eulaLoaded = ref(false)
+// Consent lives in a dialog now: launch asks for it when needed, and the
+// header review button reopens the dialog (accept or undo) once accepted.
+const eulaDialog = ref(false)
+const eulaDialogReview = ref(false)
+const eulaDialogLaunch = ref(false)
+function openEulaDialog(review: boolean, launchAfter = false) {
+  eulaDialogReview.value = review
+  eulaDialogLaunch.value = launchAfter
+  eulaDialog.value = true
+}
+async function onEulaAccept() {
+  eulaDialog.value = false
+  if (eulaDialogLaunch.value) {
+    eulaDialogLaunch.value = false
+    await toggleServer()
+  }
+}
 const output = ref('')
 // Server consoles emit thousands of small chunks while starting. Keep the raw
 // text outside Vue and flush the rendered log at a fixed rate.
@@ -450,7 +500,9 @@ const launchDisabled = computed(() =>
     : // During boot the pill stays an enabled Stop: a normal instance offers
       // Cancel/Stop while starting, and a hung start must not leave the user
       // without an in-app escape hatch. Only a stop in flight disables it.
-      (!pid.value && !eula.value) || (!!pid.value && serverStopping.value),
+      // Consent is no longer a disable gate: an unaccepted EULA opens the
+      // dialog from the click handler instead.
+      !!pid.value && serverStopping.value,
 )
 
 async function onLaunchToggleClick() {
@@ -458,6 +510,10 @@ async function onLaunchToggleClick() {
   if (busy.value) return
   if (serverInstallMode.value) {
     await installServerFiles()
+    return
+  }
+  if (!pid.value && !eula.value) {
+    openEulaDialog(false, true)
     return
   }
   await toggleServer()
@@ -1252,10 +1308,6 @@ watch(output, () =>
   display: grid;
   align-items: start;
   gap: 18px;
-}
-
-.eula-agreement {
-  padding: 16px;
 }
 
 .server-page-alert {

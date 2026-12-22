@@ -409,6 +409,9 @@ errors:
     title: 無法寫入啟動器目錄
 eula:
   body: 勾選此複選框即表示您同意 Minecraft 的 {eula}。
+  title: Minecraft 最終用戶授權協議
+  review: 查看 Minecraft 最終用戶授權協議
+  accept: 接受
 exception:
   http: '{url} 的 HTTP 請求失敗。狀態碼 {statusCode}。{code}。請重試或檢查您的網路。如果此問題持續出現，請回報給開發團隊。'
 extensions:

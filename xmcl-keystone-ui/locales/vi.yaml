@@ -505,6 +505,9 @@ errors:
   SocketError: Lỗi socket máy chủ
 eula:
   body: Bằng cách tích vào hộp kiểm, bạn đồng ý với {eula} của Minecraft.
+  title: EULA của Minecraft
+  review: Xem EULA của Minecraft
+  accept: Chấp nhận
 exception:
   http: Yêu cầu HTTP tới {url} thất bại. Mã trạng thái {statusCode}. {code}. Vui lòng thử lại hoặc kiểm tra mạng của bạn. Nếu lỗi này vẫn tiếp diễn, vui lòng gửi báo cáo cho nhóm phát triển.
 exportModpack:

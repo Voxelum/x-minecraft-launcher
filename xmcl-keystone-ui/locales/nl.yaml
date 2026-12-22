@@ -403,6 +403,9 @@ errors:
     title: Launcher reageert niet
 eula:
   body: Door het selectievakje aan te vinken, geeft u aan dat u akkoord gaat met de {eula} van Minecraft.
+  title: Minecraft-EULA
+  review: Minecraft-EULA weergeven
+  accept: Accepteren
 exception:
   http: HTTP-verzoek naar {url} mislukt. Statuscode {statusCode}. {code}. Probeer het opnieuw of controleer uw netwerk. Als deze fout aanhoudt, stuur dan een rapport naar het ontwikkelaarsteam.
 extensions:

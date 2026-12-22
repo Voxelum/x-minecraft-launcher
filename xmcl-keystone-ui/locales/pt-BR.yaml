@@ -405,6 +405,9 @@ errors:
     title: Não foi possível gravar na pasta do inicializador
 eula:
   body: Ao marcar a caixa de seleção, você está indicando seu consentimento com o {eula} do Minecraft.
+  title: EULA do Minecraft
+  review: Ver a EULA do Minecraft
+  accept: Aceitar
 exception:
   http: A requisição HTTP para {url} falhou. Código de status {statusCode}. {code}. Tente novamente ou verifique sua conexão. Se o erro persistir, envie um relatório para a equipe de desenvolvedores.
 extensions:

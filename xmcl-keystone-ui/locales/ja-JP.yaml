@@ -403,6 +403,9 @@ errors:
     title: ランチャーフォルダーに書き込めません
 eula:
   body: このチェックボックスを押すことで、Minecraftの {eula} に同意したことになります。
+  title: Minecraft EULA
+  review: Minecraft EULA を表示
+  accept: 同意する
 exception:
   http: '{url} へのHTTPリクエストに失敗しました。エラーコードは {code}、ステータスコードは {statusCode} です。再度試すか、ネットワーク接続を確認してください。エラーが続く場合は、レポートを開発者に送ってください。'
 extensions:

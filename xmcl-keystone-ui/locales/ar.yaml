@@ -407,6 +407,9 @@ errors:
     title: المشغّل لا يستجيب
 eula:
   body: من خلال تحديد زر مربع الاختيار، فإنك تشير إلى موافقتك على {eula} الخاصة بـ Minecraft.
+  title: اتفاقية ترخيص Minecraft
+  review: عرض اتفاقية ترخيص Minecraft
+  accept: قبول
 exception:
   http: فشل طلب HTTP إلى {url}. رمز الحالة {statusCode}. {code}. يرجى إعادة المحاولة أو التحقق من شبكتك. إذا استمر هذا الخطأ، يرجى إرسال تقرير إلى فريق التطوير.
 exportModpack:

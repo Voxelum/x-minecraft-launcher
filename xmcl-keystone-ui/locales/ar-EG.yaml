@@ -505,6 +505,9 @@ errors:
   SocketError: خطأ في سوكيت (Socket) السيرفر
 eula:
   body: بتحديد مربع الاختيار، أنت بتأكد موافقتك على اتفاقية ترخيص المستخدم النهائي (EULA) الخاصة بماينكرافت {eula}.
+  title: اتفاقية ترخيص Minecraft
+  review: عرض اتفاقية ترخيص Minecraft
+  accept: قبول
 exception:
   http: فشل طلب الـ HTTP لـ {url}. رمز الحالة {statusCode}. الكود {code}. يرجى إعادة المحاولة أو فحص الشبكة. لو المشكلة استمرت، يرجى إرسال تقرير للمطورين.
 exportModpack:

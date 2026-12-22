@@ -414,6 +414,9 @@ errors:
     title: Az indító nem válaszol
 eula:
   body: A jelölőnégyzet bejelölésével jelzi, hogy beleegyezik a Minecraft {eula}-be.
+  title: Minecraft EULA
+  review: Minecraft EULA megtekintése
+  accept: Elfogad
 exception:
   http: A {url} HTTP-kérés sikertelen. Állapotkód {statusCode}. {code}. Kérlek, próbáld meg újra, vagy ellenőrizd a hálózatodat. Ha ez a hiba továbbra is fennáll, kérlek küldj jelentést a fejlesztői csapatnak.
 extensions:

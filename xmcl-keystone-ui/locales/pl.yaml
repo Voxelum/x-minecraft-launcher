@@ -401,6 +401,9 @@ errors:
     title: Launcher nie odpowiada
 eula:
   body: Zaznaczając przycisk pola wyboru, wyrażasz zgodę na {eula} gry Minecraft.
+  title: EULA Minecraft
+  review: Zobacz EULA Minecraft
+  accept: Zaakceptuj
 exception:
   http: Żądanie HTTP do {url} nie powiodło się. Kod statusu {statusCode}. {code}. Spróbuj ponownie lub sprawdź sieć. Jeśli ten błąd będzie się powtarzał, wyślij raport do zespół deweloperów.
 extensions:

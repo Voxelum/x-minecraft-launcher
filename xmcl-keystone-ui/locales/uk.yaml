@@ -498,6 +498,9 @@ errors:
     title: Немає доступу на запис до папки лаунчера
 eula:
   body: Поставивши прапорець, ви погоджуєтеся з {eula} Minecraft.
+  title: EULA Minecraft
+  review: Переглянути EULA Minecraft
+  accept: Прийняти
 exception:
   http: HTTP-запит до {url} не вдався. Код стану {statusCode}. {code}. Будь ласка, спробуйте ще раз або перевірте ваше мережеве з'єднання. Якщо ця помилка не зникає, будь ласка, надішліть звіт команді розробників.
 extensions:

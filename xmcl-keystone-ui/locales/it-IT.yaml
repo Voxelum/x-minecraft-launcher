@@ -403,6 +403,9 @@ errors:
     title: Impossibile scrivere nella cartella del launcher
 eula:
   body: cliccando la casella di controllo, indichi la tua accettazione  con l'{eula} di Minecraft.
+  title: EULA di Minecraft
+  review: Visualizza l'EULA di Minecraft
+  accept: Accetta
 exception:
   http: |-
     La richiesta HTTP a {url} non è riuscita. Codice di stato {statusCode}. {code}.

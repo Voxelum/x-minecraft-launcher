@@ -505,6 +505,9 @@ errors:
   SocketError: Server socket error
 eula:
   body: By checking the checkbox button, you are indicating your agreement to Minecraft's {eula}.
+  title: Minecraft EULA
+  review: View the Minecraft EULA
+  accept: Accept
 exception:
   http: HTTP request to {url} failed. Status code {statusCode}. {code}. Please retry or check your network. If this error persists, please send a report to developer team.
 exportModpack:

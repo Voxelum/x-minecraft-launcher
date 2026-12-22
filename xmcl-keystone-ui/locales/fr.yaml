@@ -438,6 +438,9 @@ errors:
   BadInstanceType: 'Instance non valide : {type}'
 eula:
   body: En cochant la case, vous indiquez votre accord avec {eula} de Minecraft.
+  title: EULA de Minecraft
+  review: Afficher l'EULA de Minecraft
+  accept: Accepter
 exception:
   http: La requête HTTP à {url} a échoué. Code d'état {statusCode}. {code}. Veuillez réessayer ou vérifier votre réseau. Si cette erreur persiste, veuillez envoyer un rapport à l'équipe de développeurs.
 extensions:

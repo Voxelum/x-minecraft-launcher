@@ -518,6 +518,9 @@ extensions:
   zip: Archivo ZIP
 eula:
   body: Al marcar el botón de la casilla de verificación, estás indicando que estás de acuerdo con la {eula} de Minecraft.
+  title: EULA de Minecraft
+  review: Ver la EULA de Minecraft
+  accept: Aceptar
 fabricVersion:
   disable: Desactivar Fabric
   empty: No hay versión de Fabric para Minecraft {version}

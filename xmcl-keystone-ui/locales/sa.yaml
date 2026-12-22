@@ -505,6 +505,9 @@ errors:
   SocketError: सेवाप्रदाता सॉकेट दोषः
 eula:
   body: मञ्जूषां चिह्नयित्वा भवान् माइनक्राफ्ट् इत्यस्य {eula} प्रति सहमतिं प्रकटयति।
+  title: माइनक्राफ्ट-EULA
+  review: माइनक्राफ्ट-EULA दर्शयतु
+  accept: स्वीकुरु
 exception:
   http: '{url} प्रति HTTP अभ्यर्थना विफला जाता। स्थितिः {statusCode}। {code}।'
 exportModpack:
