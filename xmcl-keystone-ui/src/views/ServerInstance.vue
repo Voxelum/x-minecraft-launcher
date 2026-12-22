@@ -13,6 +13,7 @@
           variant="outlined"
           hide-details
           clearable
+          class="server-instance__join"
           style="max-width: 240px"
         />
 
@@ -22,13 +23,13 @@
           :variant="serverReady ? undefined : 'tonal'"
           rounded="pill"
           size="x-large"
-          class="pl-4 pr-6 text-xl"
-          prepend-icon="login"
+          class="server-instance__join-btn pl-4 pr-8 text-xl"
           data-testid="dedicated-server-join"
           :disabled="!joinTargetExists"
           :loading="joining"
           @click="onJoin"
         >
+          <v-icon class="mr-6">login</v-icon>
           {{ t('server.join') }}
         </v-btn>
 
@@ -69,19 +70,6 @@
             }}</v-icon>
           </v-btn>
         </div>
-
-        <v-btn
-          v-if="eulaLoaded && eula"
-          :color="pid ? 'error' : serverInstallMode ? 'info' : 'primary'"
-          icon
-          rounded="pill"
-          variant="tonal"
-          class="ml-2"
-          v-shared-tooltip="() => t('eula.review')"
-          @click="openEulaDialog(true)"
-        >
-          <v-icon>policy</v-icon>
-        </v-btn>
 
         <v-btn
           v-if="pid && forceStopVisible"
@@ -159,10 +147,21 @@
               </div>
               <div class="flex items-center gap-2">
                 <v-btn
+                  v-if="eulaLoaded && eula"
+                  icon
+                  size="small"
+                  variant="text"
+                  v-shared-tooltip="() => t('eula.review')"
+                  @click="openEulaDialog(true)"
+                >
+                  <v-icon size="18">policy</v-icon>
+                </v-btn>
+                <v-btn
                   icon
                   size="small"
                   variant="text"
                   :aria-label="t('server.statusRefresh')"
+                  v-shared-tooltip="() => t('server.statusRefresh')"
                   :loading="statusPinging"
                   @click="probeStatus"
                 >
@@ -208,6 +207,14 @@
                 <v-icon color="primary" size="small">donut_large</v-icon>
                 <h2>{{ t('server.usageTitle') }}</h2>
               </div>
+              <v-chip
+                size="small"
+                variant="tonal"
+                :color="!pid ? 'error' : serverReady ? 'success' : 'warning'"
+                prepend-icon="circle"
+              >
+                {{ runningChip }}
+              </v-chip>
             </div>
             <div class="flex items-center gap-2 flex-wrap">
               <v-chip
@@ -315,19 +322,12 @@
                 <h2>{{ t('server.log') }}</h2>
               </div>
               <div class="flex items-center gap-2 flex-wrap justify-end">
-                <v-chip
-                  size="small"
-                  variant="tonal"
-                  :color="!pid ? 'error' : serverReady ? 'success' : 'warning'"
-                  prepend-icon="circle"
-                >
-                  {{ runningChip }}
-                </v-chip>
                 <v-btn
                   icon
                   size="small"
                   variant="text"
                   :aria-label="t('server.clearLog')"
+                  v-shared-tooltip="() => t('server.clearLog')"
                   :disabled="!output"
                   @click="clearLog"
                 >
@@ -1341,6 +1341,19 @@ watch(output, () =>
 .server-instance__section-title h2 {
   font-size: 0.95rem;
   font-weight: 600;
+}
+
+/* Blur-only frost for the join-with field, per design preference: the
+   backdrop-filter softens whatever sits behind the (transparent) field;
+   the surface blur token keeps it in sync with the theme setting. */
+.server-instance__join :deep(.v-field) {
+  -webkit-backdrop-filter: blur(var(--surface-blur));
+  backdrop-filter: blur(var(--surface-blur));
+}
+
+.server-instance__join-btn {
+  -webkit-backdrop-filter: blur(var(--surface-blur));
+  backdrop-filter: blur(var(--surface-blur));
 }
 
 .server-console {
