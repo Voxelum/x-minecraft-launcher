@@ -95,7 +95,12 @@
     </div>
 
     <BaseSettingJavaForgeZip
-      v-if="(runtime.forge || runtime.neoForged) && !runtime.fabricLoader && !runtime.quiltLoader"
+      v-if="
+        (runtime.forge || runtime.neoForged) &&
+        !runtime.fabricLoader &&
+        !runtime.quiltLoader &&
+        !isStandaloneServer
+      "
       :key="instance.path"
     />
 
@@ -233,6 +238,9 @@ import SettingJavaMemoryAssign from './SettingJavaMemoryAssign.vue'
 const { t } = useI18n()
 const { all: javas, remove: removeJava } = injection(kJavaContext)
 const { instance } = injection(kInstance)
+// The Forge ZIP index agent is only attached on client launches
+// (LaunchService), so the toggle is meaningless on dedicated servers.
+const isStandaloneServer = computed(() => instance.value.instanceType === 'serverInstance')
 const runtime = computed(() => instance.value.runtime)
 const { java: selectedJava, status: javaStatus } = injection(kInstanceJava)
 const { showItemInDirectory } = useService(BaseServiceKey)
