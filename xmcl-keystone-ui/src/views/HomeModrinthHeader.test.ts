@@ -49,6 +49,9 @@ function setupModrinthHeader(
     '@xmcl/instance': {
       isBedrockInstance: (inst: { edition?: string }) => inst.edition === 'bedrock',
     },
+    '@vueuse/core': {
+      useResizeObserver: () => {},
+    },
     './HomeLaunchButton.vue': {},
     './HomeLaunchButtonStatus.vue': {},
   }

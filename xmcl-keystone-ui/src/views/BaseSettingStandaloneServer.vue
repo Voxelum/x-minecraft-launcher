@@ -246,6 +246,7 @@ import { useService } from '@/composables/service'
 import { kUserContext } from '@/composables/user'
 import { getErrorMessage } from '@/util/error'
 import { injection } from '@/util/inject'
+import { InstanceServerConfigSchema } from '@xmcl/instance'
 import { InstanceServiceKey, LaunchServiceKey, type ServerWhitelistPlayer } from '@xmcl/runtime-api'
 import { vSharedTooltip } from '@/directives/sharedTooltip'
 
@@ -488,7 +489,12 @@ async function persistServerIcon(value: string) {
   try {
     await editInstance({
       instancePath: path.value,
-      serverConfig: { ...instance.value.serverConfig, serverIcon: value || undefined },
+      // The edit schema fills every server config default, so the partial
+      // instance config is normalized here to satisfy the inferred type.
+      serverConfig: InstanceServerConfigSchema.parse({
+        ...instance.value.serverConfig,
+        serverIcon: value || undefined,
+      }),
     })
   } catch (error) {
     notify({ level: 'error', title: t('server.iconTitle'), body: getErrorMessage(error) })
