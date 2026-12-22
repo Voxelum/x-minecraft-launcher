@@ -171,16 +171,6 @@
                 {{ serverStatusData.version.name }}
               </v-chip>
               <v-chip
-                v-if="serverStats?.uptimeSeconds !== undefined"
-                size="small"
-                variant="tonal"
-                color="secondary"
-                prepend-icon="schedule"
-                v-shared-tooltip="() => t('server.statusUptimeHint')"
-              >
-                {{ t('server.uptime', { uptime: formatUptime(serverStats.uptimeSeconds) }) }}
-              </v-chip>
-              <v-chip
                 size="small"
                 color="secondary"
                 variant="tonal"
@@ -208,7 +198,6 @@
             </div>
             <div class="flex items-center gap-2 flex-wrap">
               <v-chip
-                v-if="serverStats?.memory !== undefined"
                 size="small"
                 variant="tonal"
                 color="info"
@@ -216,20 +205,21 @@
                 v-shared-tooltip="() => t('server.usageMemoryHint')"
               >
                 {{
-                  allocatedMemoryBytes !== undefined
-                    ? t('server.usageMemory', { used: formatBytes(serverStats.memory), total: formatBytes(allocatedMemoryBytes) })
-                    : formatBytes(serverStats.memory)
+                  serverStats?.memory === undefined
+                    ? '—'
+                    : allocatedMemoryBytes !== undefined
+                      ? t('server.usageMemory', { used: formatBytes(serverStats.memory), total: formatBytes(allocatedMemoryBytes) })
+                      : formatBytes(serverStats.memory)
                 }}
               </v-chip>
               <v-chip
-                v-if="serverStats?.cpuPercent !== undefined"
                 size="small"
                 variant="tonal"
                 color="primary"
                 prepend-icon="speed"
                 v-shared-tooltip="() => t('server.usageCpuHint')"
               >
-                {{ t('server.usageCpu', { percent: `${Math.round(serverStats.cpuPercent)}%` }) }}
+                {{ serverStats?.cpuPercent !== undefined ? t('server.usageCpu', { percent: `${Math.round(serverStats.cpuPercent)}%` }) : '—' }}
               </v-chip>
               <v-chip
                 v-if="serverStats?.diskUsed !== undefined"
@@ -240,6 +230,17 @@
                 v-shared-tooltip="() => t('server.usageDiskHint')"
               >
                 {{ formatBytes(serverStats.diskUsed) }}
+              </v-chip>
+              <v-chip
+                v-if="serverStats?.uptimeSeconds !== undefined"
+                size="small"
+                variant="tonal"
+                color="secondary"
+                prepend-icon="schedule"
+                class="ml-auto"
+                v-shared-tooltip="() => t('server.statusUptimeHint')"
+              >
+                {{ t('server.uptime', { uptime: formatUptime(serverStats.uptimeSeconds) }) }}
               </v-chip>
             </div>
           </v-card>
@@ -563,8 +564,9 @@ const latencyColor = computed(() => {
   if (ms < 300) return 'warning'
   return 'error'
 })
-// Live usage readout: the disk chip is always available, the process chips
-// (memory, CPU, uptime) only while a server process is attached.
+// Live usage readout: the disk chip is always available; the RAM and CPU
+// chips stay mounted while no server process is attached and show a dash,
+// the uptime chip only appears once a process is attached.
 const serverStats = ref<ServerProcessStats | undefined>(undefined)
 let usageTimer: ReturnType<typeof setInterval> | undefined
 function sampleServerStats() {
