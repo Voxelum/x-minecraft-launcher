@@ -42,6 +42,7 @@ export const SettingSchema = z.object({
   /** The supported unofficial api sets */
   apiSets: z.array(ApiSetSchema).catch([]),
   /** The http proxy address */
+  systemProxyEnabled: z.boolean().optional().catch(false),
   httpProxy: z.string().catch(''),
   /** Is proxy setting enabled */
   httpProxyEnabled: z.boolean().catch(false),

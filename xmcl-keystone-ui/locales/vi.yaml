@@ -2444,6 +2444,8 @@ setting:
   update: Cập nhật
   useBmclAPI: Sử dụng BMCL API
   useBmclAPIDescription: Sử dụng BMCLAPI để tải xuống Minecraft khi bạn ở Trung Quốc Đại Lục. (Điều này không ảnh hưởng đến bạn nếu bạn không ở Trung Quốc Đại Lục)
+  systemProxy: "Dùng proxy hệ thống"
+  systemProxyDescription: "Dùng proxy HTTP hoặc HTTPS của hệ thống để tải xuống, kể cả Java. Không hỗ trợ SOCKS."
   useProxy: Proxy HTTP
   useProxyDescription: Địa chỉ máy chủ proxy cho các yêu cầu http
   viewBackgroundMusic: Xem danh sách nhạc
@@ -3462,6 +3464,8 @@ shareProfile:
   overwriteWithCurrent: 'Cập nhật từ "{name}"'
   listFailed: 'Không thể tải danh sách hồ sơ đã chia sẻ của bạn.'
 dedicatedServer:
+  cancelled: "Đã hủy đăng ký"
+  retainedWorld: "Bạn có thể tải thế giới đã lưu xuống."
   savePending: "Đang lưu thế giới…"
   saveRecovery: "Cần khôi phục"
   saveLocked: "Chưa xác nhận lưu. Không thể khởi động, đặt lại hoặc ghi đè."

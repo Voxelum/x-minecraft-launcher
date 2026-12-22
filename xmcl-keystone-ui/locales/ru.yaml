@@ -1789,6 +1789,8 @@ setting:
   update: Обновить
   useBmclAPI: Использовать BMCL API
   useBmclAPIDescription: Скачайте Minecraft в Китае с помощью BMCL-API
+  systemProxy: "Использовать системный прокси"
+  systemProxyDescription: "Использовать системный HTTP- или HTTPS-прокси для загрузок, в том числе Java. SOCKS не поддерживается."
   useProxy: HTTP-прокси
   useProxyDescription: Адрес прокси-сервера для http-запроса
   viewBackgroundMusic: Просмотр музыки
@@ -2724,6 +2726,8 @@ shareProfile:
   overwriteWithCurrent: 'Обновить из «{name}»'
   listFailed: 'Не удалось загрузить список общих профилей.'
 dedicatedServer:
+  cancelled: "Подписка отменена"
+  retainedWorld: "Вы можете скачать сохранённый мир."
   savePending: "Сохранение мира…"
   saveRecovery: "Требуется восстановление"
   saveLocked: "Сохранение не подтверждено. Запуск, сброс и перезапись заблокированы."

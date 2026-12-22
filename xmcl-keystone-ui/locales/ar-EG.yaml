@@ -2442,6 +2442,8 @@ setting:
   update: التحديث
   useBmclAPI: استخدام BMCL API
   useBmclAPIDescription: استخدم BMCLAPI لتنزيل ماينكرافت لو أنت في الصين. (الخيار ده مش هيؤثر عليك لو برة الصين)
+  systemProxy: "استخدام وكيل النظام"
+  systemProxyDescription: "استخدم وكيل النظام HTTP أو HTTPS للتنزيلات، بما فيها Java. لا يدعم SOCKS."
   useProxy: بروكسي HTTP (Proxy)
   useProxyDescription: عنوان سيرفر البروكسي لطلبات الـ HTTP
   viewBackgroundMusic: عرض الأغاني والموسيقى
@@ -3460,6 +3462,8 @@ shareProfile:
   overwriteWithCurrent: 'تحديث من "{name}"'
   listFailed: 'فشل تحميل ملفاتك المشتركة.'
 dedicatedServer:
+  cancelled: "تم إلغاء الاشتراك"
+  retainedWorld: "يمكنك تنزيل العالم المحفوظ."
   savePending: "جارٍ حفظ العالم…"
   saveRecovery: "يلزم الاسترداد"
   saveLocked: "لم يتم تأكيد الحفظ. لا يمكن التشغيل أو إعادة الضبط أو الكتابة فوق العالم."

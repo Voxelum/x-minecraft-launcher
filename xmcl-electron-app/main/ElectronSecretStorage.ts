@@ -91,6 +91,15 @@ export class ElectronSecretStorage implements SecretStorage {
       // Stored as plaintext (keyring was unhealthy when written).
       return buf.subarray(MARKER_LEN).toString('utf-8')
     }
+    if (process.platform === 'darwin') {
+      // Keychain authorization may wait for user interaction. Never block the UI thread.
+      const payload = marker.equals(MARKER_ENC) ? buf.subarray(MARKER_LEN) : buf
+      try {
+        return (await safeStorage.decryptStringAsync(payload)).result
+      } catch {
+        return undefined
+      }
+    }
     if (marker.equals(MARKER_ENC)) {
       // Stored encrypted. Decrypt only; never fall back to plaintext, as that
       // would surface ciphertext bytes as a bogus token.
@@ -120,6 +129,13 @@ export class ElectronSecretStorage implements SecretStorage {
     }
 
     await ensureDir(this.dir)
+    if (process.platform === 'darwin') {
+      // Skip the synchronous probe and fail closed on cancellation or missing keychain.
+      if (!await safeStorage.isAsyncEncryptionAvailable()) throw new Error('Keychain encryption unavailable')
+      const encrypted = await safeStorage.encryptStringAsync(value)
+      await writeFile(file, Buffer.concat([MARKER_ENC, encrypted]))
+      return
+    }
     let data: Buffer | undefined
     if (this.ensureHealthy()) {
       try {

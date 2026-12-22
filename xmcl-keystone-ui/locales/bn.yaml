@@ -2444,6 +2444,8 @@ setting:
   update: আপডেট
   useBmclAPI: BMCL API ব্যবহার করুন
   useBmclAPIDescription: আপনি যখন চীনের মূল ভূখণ্ডে থাকবেন তখন মাইনক্রাফ্ট ডাউনলোড করতে BMCLAPI ব্যবহার করুন। (আপনি চীনের মূল ভূখণ্ডে না থাকলে এটি আপনাকে প্রভাবিত করবে না)
+  systemProxy: "সিস্টেম প্রক্সি ব্যবহার করুন"
+  systemProxyDescription: "Java সহ ডাউনলোডের জন্য সিস্টেমের HTTP বা HTTPS প্রক্সি ব্যবহার করুন। SOCKS সমর্থিত নয়।"
   useProxy: HTTP প্রক্সি
   useProxyDescription: http অনুরোধের জন্য প্রক্সি সার্ভার ঠিকানা
   viewBackgroundMusic: মিউজিক দেখুন
@@ -3462,6 +3464,8 @@ shareProfile:
   overwriteWithCurrent: '"{name}" থেকে আপডেট করুন'
   listFailed: 'আপনার শেয়ার করা প্রোফাইলগুলো লোড করতে ব্যর্থ হয়েছে।'
 dedicatedServer:
+  cancelled: "সাবস্ক্রিপশন বাতিল হয়েছে"
+  retainedWorld: "সংরক্ষিত বিশ্বটি ডাউনলোড করতে পারেন।"
   savePending: "বিশ্ব সংরক্ষণ হচ্ছে…"
   saveRecovery: "পুনরুদ্ধার প্রয়োজন"
   saveLocked: "সংরক্ষণ নিশ্চিত হয়নি। চালু, রিসেট বা ওভাররাইট করা যাবে না।"

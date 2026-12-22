@@ -2313,6 +2313,8 @@ setting:
   update: UPDAT
   useBmclAPI: USE BMCL API
   useBmclAPIDescription: USE BMCLAPI TO DOWNLOD MINECWAFT WHEN U R IN CHINESE MAINLAND. (THIS WONT AFFECT U IF U R NOT IN CHINESE MAINLAND)
+  systemProxy: "USE SYSTEM PROXY"
+  systemProxyDescription: "USE SYSTEM HTTP OR HTTPS PROXY FOR DOWNLOADZ, EVEN JAVA. NO SOCKS."
   useProxy: HTTP PROXY
   useProxyDescription: TEH PROXY SERVR ADDWESS FUR DA HTTP REQUEST
   viewBackgroundMusic: VUE MUSICS
@@ -3462,6 +3464,8 @@ shareProfile:
   overwriteWithCurrent: 'UPDATE FROM "{name}"'
   listFailed: 'NO CAN LOAD UR SHARED PROFILEZ.'
 dedicatedServer:
+  cancelled: "Subskripshun cancelled"
+  retainedWorld: "U can download ur saved world."
   savePending: "Savin’ world…"
   saveRecovery: "Needz recovery"
   saveLocked: "Save not confirmed. Can’t start, reset or overwrite yet."

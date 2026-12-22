@@ -31,7 +31,7 @@ export const pluginNetworkInterface: LauncherAppPlugin = (app) => {
   let maxConnection = DEFAULT_MAX_HTTP_SOCKETS
   const connectorOptions: buildConnector.BuildOptions = {
     timeout: 25_000,
-    rejectUnauthorized: false,
+    rejectUnauthorized: true,
     requestCert: false,
     autoSelectFamily: true,
     autoSelectFamilyAttemptTimeout: 850,
@@ -53,6 +53,9 @@ export const pluginNetworkInterface: LauncherAppPlugin = (app) => {
           logger.warn('Invalid HTTP proxy address; ignoring the explicit proxy setting')
         }
       }
+      agent.setSystemProxyResolver(!state.httpProxyEnabled && state.systemProxyEnabled
+        ? origin => app.resolveSystemProxy(origin)
+        : undefined)
       if (!url) agent.setProxyEnabled(false)
       void agent.setProxy(url).catch(() => logger.warn('Failed to update the HTTP proxy client'))
       if (url) agent.setProxyEnabled(true)
@@ -77,6 +80,7 @@ export const pluginNetworkInterface: LauncherAppPlugin = (app) => {
     state.subscribe('maxSocketsSet', (val) => {
       maxConnection = val > 0 ? val : DEFAULT_MAX_HTTP_SOCKETS
     })
+    state.subscribe('systemProxyEnabledSet', applyProxy)
     state.subscribe('httpProxySet', applyProxy)
     state.subscribe('httpProxyEnabledSet', applyProxy)
   })

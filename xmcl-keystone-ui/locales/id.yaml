@@ -2444,6 +2444,8 @@ setting:
   update: Perbarui
   useBmclAPI: Gunakan BMCL API
   useBmclAPIDescription: Gunakan BMCLAPI untuk mengunduh Minecraft saat Anda berada di Tiongkok Daratan (Ini tidak akan memengaruhi Anda jika tidak berada di Tiongkok Daratan).
+  systemProxy: "Gunakan proksi sistem"
+  systemProxyDescription: "Gunakan proksi HTTP atau HTTPS sistem untuk unduhan, termasuk Java. SOCKS tidak didukung."
   useProxy: Proksi HTTP
   useProxyDescription: Alamat server proksi untuk permintaan HTTP
   viewBackgroundMusic: Lihat Musik
@@ -3462,6 +3464,8 @@ shareProfile:
   overwriteWithCurrent: 'Perbarui dari "{name}"'
   listFailed: 'Gagal memuat daftar profil bersama Anda.'
 dedicatedServer:
+  cancelled: "Langganan dibatalkan"
+  retainedWorld: "Dunia yang disimpan dapat diunduh."
   savePending: "Menyimpan dunia…"
   saveRecovery: "Perlu pemulihan"
   saveLocked: "Penyimpanan belum dikonfirmasi. Server tidak dapat dimulai, dunia tidak dapat diatur ulang atau ditimpa."

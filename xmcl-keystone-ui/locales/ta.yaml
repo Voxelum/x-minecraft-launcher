@@ -2444,6 +2444,8 @@ setting:
   update: புதுப்பி
   useBmclAPI: BMCL API-ஐப் பயன்படுத்து
   useBmclAPIDescription: நீங்கள் சீனப் பெருநிலப்பரப்பில் இருக்கும்போது மைன்கிராஃப்ட்டை தரவிறக்க BMCLAPI-ஐப் பயன்படுத்தவும். (நீங்கள் சீனப் பெருநிலப்பரப்பில் இல்லையென்றால் இது உங்களைப் பாதிக்காது)
+  systemProxy: "கணினிப் பதிலியைப் பயன்படுத்து"
+  systemProxyDescription: "Java உள்ளிட்ட பதிவிறக்கங்களுக்குக் கணினியின் HTTP அல்லது HTTPS பதிலியைப் பயன்படுத்தவும். SOCKS ஆதரிக்கப்படவில்லை."
   useProxy: HTTP பதிலியாளர்
   useProxyDescription: http கோரிக்கைக்கான ப்ராக்ஸி சர்வர் முகவரி
   viewBackgroundMusic: இசைகளைப் பார்
@@ -3462,6 +3464,8 @@ shareProfile:
   overwriteWithCurrent: '"{name}" இலிருந்து புதுப்பி'
   listFailed: 'உங்கள் பகிர்ந்த சுயவிவரங்களை ஏற்ற முடியவில்லை.'
 dedicatedServer:
+  cancelled: "சந்தா ரத்து செய்யப்பட்டது"
+  retainedWorld: "சேமித்த உலகைப் பதிவிறக்கலாம்."
   savePending: "உலகம் சேமிக்கப்படுகிறது…"
   saveRecovery: "மீட்டெடுக்க வேண்டும்"
   saveLocked: "சேமிப்பு உறுதியாகவில்லை. தொடங்கவோ, மீட்டமைக்கவோ, மேலெழுதவோ முடியாது."

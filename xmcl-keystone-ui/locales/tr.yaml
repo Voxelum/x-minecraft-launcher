@@ -2205,6 +2205,8 @@ setting:
   update: Güncelle
   useBmclAPI: BMCL API Kullan
   useBmclAPIDescription: Çin Anakarasındayken Minecraft indirmek için BMCLAPI kullanın. (Çin Anakarasında değilseniz bu sizi etkilemez)
+  systemProxy: "Sistem vekil sunucusunu kullan"
+  systemProxyDescription: "Java dahil indirmeler için sistemin HTTP veya HTTPS vekil sunucusunu kullan. SOCKS desteklenmez."
   useProxy: HTTP Proxy
   useProxyDescription: Http isteği için proxy sunucu adresi
   viewBackgroundMusic: Müzikleri Görüntüle
@@ -3462,6 +3464,8 @@ shareProfile:
   overwriteWithCurrent: '"{name}" ile güncelle'
   listFailed: 'Paylaşılan profilleriniz yüklenemedi.'
 dedicatedServer:
+  cancelled: "Abonelik iptal edildi"
+  retainedWorld: "Kaydedilen dünyayı indirebilirsiniz."
   savePending: "Dünya kaydediliyor…"
   saveRecovery: "Kurtarma gerekiyor"
   saveLocked: "Kayıt doğrulanmadı. Başlatma, sıfırlama ve üzerine yazma engellendi."

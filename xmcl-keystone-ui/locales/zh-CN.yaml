@@ -2544,6 +2544,8 @@ setting:
   useBmclAPI: 使用 BMCLAPI 镜像
   useBmclAPIDescription: |
     "BMCLAPI是由bangbang93创建的镜像服务。这个服务由bangbang93和OpenBMCLAPI社区共同提供。它通过提供国内下载服务器来改善从Mojang官方S3对象存储下载文件慢的问题。由于MCBBS源已停服，BMCLAPI会在下载高峰期时下载缓慢。有关OpenBMCLAPI服务器的服务状态，请访问OpenBMCLAPI榜单网站bd.bangbang93.com"
+  systemProxy: "使用系统代理"
+  systemProxyDescription: "下载 Java 等文件时使用系统的 HTTP 或 HTTPS 代理。不支持 SOCKS。"
   useProxy: HTTP 代理服务器设置
   useProxyDescription: 使用代理服务器可以某些服务的访问
   viewBackgroundMusic: 查看背景音乐
@@ -3572,6 +3574,8 @@ shareProfile:
   overwriteWithCurrent: '用“{name}”覆盖更新'
   listFailed: '加载我的分享列表失败。'
 dedicatedServer:
+  cancelled: "已退订"
+  retainedWorld: "世界存档已保留，可下载。"
   savePending: "正在保存世界…"
   saveRecovery: "需要恢复"
   saveLocked: "存档尚未确认，暂时无法启动、重置或覆盖世界。"

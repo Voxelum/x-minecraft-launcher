@@ -107,8 +107,14 @@ export async function getJavaPathsLinuxSDK() {
 }
 
 export async function getJavaPathsOSX() {
-  const files = await readdir('/Library/Java/JavaVirtualMachines').catch(() => [])
-  return files.map((f) =>
-    join('/Library/Java/JavaVirtualMachines', f, 'Contents', 'Home', 'bin', 'java'),
-  )
+  const bundles = ['/Library/Java/JavaVirtualMachines', join(homedir(), 'Library/Java/JavaVirtualMachines')]
+  const brew = ['/opt/homebrew/opt', '/usr/local/opt']
+  const candidates = await Promise.all([...bundles, ...brew].map(async root => {
+    const entries = await readdir(root).catch(() => [])
+    if (brew.includes(root)) {
+      return entries.filter(name => /^openjdk(?:@\d+)?$/.test(name)).map(name => join(root, name, 'bin', 'java'))
+    }
+    return entries.map(name => join(root, name, 'Contents', 'Home', 'bin', 'java'))
+  }))
+  return candidates.flat()
 }

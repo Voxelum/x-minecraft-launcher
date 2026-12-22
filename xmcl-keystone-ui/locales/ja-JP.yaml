@@ -2404,6 +2404,8 @@ setting:
   update: アップデート
   useBmclAPI: BMCL APIを使う
   useBmclAPIDescription: 中国本土にいる場合 BMCLAPI を用いてMinecraftをダウンロードします (中国本土に居ない場合機能しません)
+  systemProxy: "システムプロキシを使用"
+  systemProxyDescription: "Java などのダウンロードにシステムの HTTP または HTTPS プロキシを使用します。SOCKS には対応していません。"
   useProxy: HTTPプロキシ
   useProxyDescription: HTTPリクエストのためのプロキシサーバーのアドレス
   viewBackgroundMusic: BGMフォルダを見る
@@ -3510,6 +3512,8 @@ shareProfile:
   overwriteWithCurrent: '「{name}」で上書き更新'
   listFailed: '共有プロファイル一覧の読み込みに失敗しました。'
 dedicatedServer:
+  cancelled: "解約済み"
+  retainedWorld: "保存されたワールドをダウンロードできます。"
   savePending: "ワールドを保存中…"
   saveRecovery: "復旧が必要です"
   saveLocked: "保存を確認できないため、起動・リセット・上書きはできません。"

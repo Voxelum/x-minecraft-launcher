@@ -2210,6 +2210,8 @@ setting:
   update: 업데이트
   useBmclAPI: BMCL API 사용
   useBmclAPIDescription: 중국 본토에 있을 때 BMCLAPI를 사용하여 마인크래프트를 다운로드합니다. (중국 본토에 있지 않다면 영향을 받지 않습니다)
+  systemProxy: "시스템 프록시 사용"
+  systemProxyDescription: "Java 등 파일을 다운로드할 때 시스템의 HTTP 또는 HTTPS 프록시를 사용합니다. SOCKS는 지원하지 않습니다."
   useProxy: HTTP 프록시
   useProxyDescription: HTTP 요청을 위한 프록시 서버 주소
   viewBackgroundMusic: 음악 보기
@@ -3466,6 +3468,8 @@ shareProfile:
   overwriteWithCurrent: '"{name}"으로 덮어쓰기 업데이트'
   listFailed: '공유 프로필 목록을 불러오지 못했습니다.'
 dedicatedServer:
+  cancelled: "구독 해지됨"
+  retainedWorld: "저장된 월드를 다운로드할 수 있습니다."
   savePending: "월드 저장 중…"
   saveRecovery: "복구 필요"
   saveLocked: "저장이 확인되지 않아 시작, 초기화 및 덮어쓰기가 차단되었습니다."

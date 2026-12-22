@@ -143,6 +143,21 @@ function getExpiresAt(headers: Headers, fallback = 600): number {
   return Date.now() + Math.max(0, maxAge - age) * 1000
 }
 
+/** Stop only this installation's wait; the shared request may still serve other callers. */
+async function waitForJavaMetadata<T>(request: Promise<T>, signal: AbortSignal): Promise<T> {
+  let onAbort: () => void
+  const cancelled = new Promise<never>((_, reject) => {
+    onAbort = () => reject(signal.reason)
+    if (signal.aborted) onAbort()
+    else signal.addEventListener('abort', onAbort, { once: true })
+  })
+  try {
+    return await Promise.race([request, cancelled])
+  } finally {
+    signal.removeEventListener('abort', onAbort!)
+  }
+}
+
 /** Fetch Prism metadata, using the cache unless a fresh update check is requested. */
 async function fetchPrismMetadata(
   app: LauncherApp,
@@ -175,7 +190,7 @@ async function fetchPrismMetadata(
 
     const response = await app.fetch(url, {
       headers,
-      signal: force ? AbortSignal.timeout(10_000) : undefined,
+      signal: AbortSignal.timeout(force ? 10_000 : 30_000),
     })
 
     // not modified
@@ -451,7 +466,10 @@ export async function installJavaRuntime(
   if (!expectedVendor) throw new Error(`Unsupported Java vendor: ${vendor}`)
 
   const manifestUrl = `${prismMetatUrl}/${vendor}/${encodeURIComponent(version)}.json`
-  const data = await fetchPrismMetadata(app, getPath, manifestUrl)
+  const { signal } = task.controller
+  signal.throwIfAborted()
+  const data = await waitForJavaMetadata(fetchPrismMetadata(app, getPath, manifestUrl), signal)
+  signal.throwIfAborted()
 
   if (metadataSha256) {
     if (!/^[a-f0-9]{64}$/i.test(metadataSha256)) throw new Error('Invalid Prism metadata checksum')
@@ -506,7 +524,7 @@ export async function installJavaRuntime(
   let replacementIdentity: string | undefined
   let manifest: JavaRuntimeManifest | undefined
   if (runtime.downloadType === 'manifest') {
-    const manifestResponse = await app.fetch(runtime.url, {})
+    const manifestResponse = await app.fetch(runtime.url, { signal })
 
     if (!manifestResponse.ok)
       throw new Error(`Failed to fetch runtime manifest (${manifestResponse.status})`)
@@ -534,6 +552,7 @@ export async function installJavaRuntime(
     withStagedJavaRuntime(
       destination,
       async (staging) => {
+        signal.throwIfAborted()
         const workflow: InstallWorkflow<void> = manifest
           ? createJavaRuntimeManifestInstallWorkflow(manifest, staging)
           : createJavaArchiveInstallWorkflow({
@@ -550,6 +569,7 @@ export async function installJavaRuntime(
           },
           { maxStages: 16 },
         )
+        signal.throwIfAborted()
         let executable = await findJavaExecutable(staging, app.platform)
         if (executable && runtime.downloadType === 'archive') {
           executable = await flattenJavaArchive(staging, executable)
@@ -601,6 +621,7 @@ export async function installJavaRuntime(
             replacementIdentity,
           })
         }
+        signal.throwIfAborted()
       },
       async () => {
         const executable = await findJavaExecutable(destination, app.platform)

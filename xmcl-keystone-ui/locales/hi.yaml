@@ -2444,6 +2444,8 @@ setting:
   update: अपडेट
   useBmclAPI: BMCL API उपयोग करें
   useBmclAPIDescription: जब आप चीनी मुख्य भूमि में हों तो माइनक्राफ्ट डाउनलोड करने के लिए BMCLAPI का उपयोग करें। (यदि आप चीनी मुख्य भूमि में नहीं हैं तो यह आपको प्रभावित नहीं करेगा)
+  systemProxy: "सिस्टम प्रॉक्सी का उपयोग करें"
+  systemProxyDescription: "Java सहित सभी डाउनलोड के लिए सिस्टम की HTTP या HTTPS प्रॉक्सी का उपयोग करें। SOCKS समर्थित नहीं है।"
   useProxy: HTTP प्रॉक्सी
   useProxyDescription: http अनुरोध के लिए प्रॉक्सी सर्वर पता
   viewBackgroundMusic: संगीत देखें
@@ -3462,6 +3464,8 @@ shareProfile:
   overwriteWithCurrent: '"{name}" से अपडेट करें'
   listFailed: 'आपकी साझा प्रोफ़ाइलें लोड करने में विफल।'
 dedicatedServer:
+  cancelled: "सदस्यता रद्द हो गई है"
+  retainedWorld: "आप सहेजी गई दुनिया डाउनलोड कर सकते हैं।"
   savePending: "दुनिया सहेजी जा रही है…"
   saveRecovery: "रिकवरी आवश्यक है"
   saveLocked: "सेव की पुष्टि नहीं हुई। शुरू करना, रीसेट और ओवरराइट करना बंद है।"

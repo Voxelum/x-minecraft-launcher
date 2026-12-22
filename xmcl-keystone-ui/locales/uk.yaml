@@ -2333,6 +2333,8 @@ setting:
   update: Оновлення
   useBmclAPI: Використовувати BMCL API
   useBmclAPIDescription: Використовуйте BMCLAPI для завантаження Minecraft, якщо ви перебуваєте в материковому Китаї. (Це не вплине на вас, якщо ви не в материковому Китаї)
+  systemProxy: "Використовувати системний проксі"
+  systemProxyDescription: "Використовувати системний HTTP- або HTTPS-проксі для завантажень, зокрема Java. SOCKS не підтримується."
   useProxy: HTTP-проксі
   useProxyDescription: Адреса проксі-сервера для HTTP-запитів
   viewBackgroundMusic: Переглянути музику
@@ -3470,6 +3472,8 @@ shareProfile:
   overwriteWithCurrent: 'Оновити з «{name}»'
   listFailed: 'Не вдалося завантажити ваші спільні профілі.'
 dedicatedServer:
+  cancelled: "Підписку скасовано"
+  retainedWorld: "Ви можете завантажити збережений світ."
   savePending: "Збереження світу…"
   saveRecovery: "Потрібне відновлення"
   saveLocked: "Збереження не підтверджено. Запуск, скидання й перезапис заблоковано."

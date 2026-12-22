@@ -2476,6 +2476,8 @@ setting:
   useBmclAPI: 使用 BMCLAPI 映象
   useBmclAPIDescription: |
     "BMCLAPI 是由 bangbang93 建立的映象服務。這個服務由 bangbang93 和 OpenBMCLAPI 社群共同提供。它透過提供國內下載伺服器來改善從 Mojang 官方 S3 物件儲存下載檔案慢的問題。由於 MCBBS 源已停服，BMCLAPI 會在下載高峰期時下載緩慢。有關 OpenBMCLAPI 伺服器的服務狀態，請存取 OpenBMCLAPI 排行榜網站 bd.bangbang93.com"
+  systemProxy: "使用系統代理伺服器"
+  systemProxyDescription: "下載 Java 等檔案時使用系統的 HTTP 或 HTTPS 代理伺服器。不支援 SOCKS。"
   useProxy: HTTP 代理伺服器設定
   useProxyDescription: HTTP 請求的代理伺服器位址
   viewBackgroundMusic: 檢視背景音樂
@@ -3537,6 +3539,8 @@ shareProfile:
   overwriteWithCurrent: '以「{name}」覆寫更新'
   listFailed: '載入我的分享清單失敗。'
 dedicatedServer:
+  cancelled: "已退訂"
+  retainedWorld: "世界存檔已保留，可供下載。"
   savePending: "正在儲存世界…"
   saveRecovery: "需要復原"
   saveLocked: "存檔尚未確認，暫時無法啟動、重設或覆寫世界。"

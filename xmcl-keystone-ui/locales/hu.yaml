@@ -2362,6 +2362,8 @@ setting:
   update: Frissítés
   useBmclAPI: BMCL API használata
   useBmclAPIDescription: Használd a BMCLAPI-t a Minecraft letöltéséhez, ha a kínai kontinensen tartózkodsz. (Ez nem befolyásolja, ha nem a kínai kontinensen tartózkodik.)
+  systemProxy: "Rendszerproxy használata"
+  systemProxyDescription: "A rendszer HTTP- vagy HTTPS-proxyját használja a letöltésekhez, beleértve a Javát is. A SOCKS nem támogatott."
   useProxy: HTTP Proxy
   useProxyDescription: A http-kérés proxy-kiszolgálójának címe
   viewBackgroundMusic: Zenék megtekintése
@@ -3520,6 +3522,8 @@ shareProfile:
   overwriteWithCurrent: 'Frissítés innen: „{name}”'
   listFailed: 'Nem sikerült betölteni a megosztott profiljaidat.'
 dedicatedServer:
+  cancelled: "Előfizetés lemondva"
+  retainedWorld: "A mentett világ letölthető."
   savePending: "Világ mentése…"
   saveRecovery: "Helyreállítás szükséges"
   saveLocked: "A mentés nincs megerősítve. Az indítás, visszaállítás és felülírás letiltva."

@@ -2340,6 +2340,8 @@ setting:
   update: تحديث
   useBmclAPI: استخدم واجهة برمجة تطبيقات BMCL
   useBmclAPIDescription: استخدم BMCLAPI لتنزيل لعبة Minecraft عندما تكون في البر الرئيسي للصين. (لن يؤثر هذا عليك إذا لم تكن في البر الرئيسي الصيني)
+  systemProxy: "استخدام وكيل النظام"
+  systemProxyDescription: "استخدم وكيل النظام HTTP أو HTTPS للتنزيلات، بما فيها Java. لا يدعم SOCKS."
   useProxy: وكيل HTTP
   useProxyDescription: عنوان الخادم الوكيل لطلب http
   viewBackgroundMusic: عرض الموسيقى
@@ -3462,6 +3464,8 @@ shareProfile:
   overwriteWithCurrent: 'تحديث من "{name}"'
   listFailed: 'فشل تحميل ملفاتك المشتركة.'
 dedicatedServer:
+  cancelled: "تم إلغاء الاشتراك"
+  retainedWorld: "يمكنك تنزيل العالم المحفوظ."
   savePending: "جارٍ حفظ العالم…"
   saveRecovery: "يلزم الاسترداد"
   saveLocked: "لم يتم تأكيد الحفظ. لا يمكن التشغيل أو إعادة الضبط أو الكتابة فوق العالم."

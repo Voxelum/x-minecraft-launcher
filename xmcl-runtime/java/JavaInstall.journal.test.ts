@@ -1,4 +1,4 @@
-import { mkdir, mkdtemp, readFile, readdir, rm, symlink, writeFile } from 'node:fs/promises'
+import { mkdir, mkdtemp, readFile, readdir, readlink, rm, symlink, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join, relative, sep } from 'node:path'
 import { beforeEach, expect, it, vi } from 'vitest'
@@ -26,6 +26,7 @@ it.each([
   { layout: 'rooted', collision: false, fresh: false, os: 'linux', expected: 'bin/java' },
   { layout: 'wrapped', collision: false, fresh: false, os: 'linux', expected: 'bin/java' },
   { layout: 'wrapped', collision: false, fresh: true, os: 'linux', expected: 'bin/java' },
+  { layout: 'wrapped', collision: true, fresh: true, os: 'linux', expected: 'bin/java' },
   { layout: 'wrapped', collision: true, fresh: false, os: 'linux', expected: 'bin/java' },
   { layout: 'multiple', collision: false, fresh: false, os: 'linux', expected: 'jdk/bin/java' },
   { layout: 'mac', collision: false, fresh: false, os: 'osx', expected: 'Contents/Home/bin/java' },
@@ -43,7 +44,7 @@ it.each([
   }
   const app = {
     platform: { os, arch: 'x64' },
-    fetch: async () => new Response(JSON.stringify(metadata)),
+    fetch: async (_url: string, _options: RequestInit) => new Response(JSON.stringify(metadata)),
     mutex: { of: () => ({ runExclusive: (action: () => Promise<unknown>) => action() }) },
   }
   const installer = {
@@ -61,9 +62,60 @@ it.each([
     },
   }
   try {
-    await mkdir(old, { recursive: true })
+    const external = join(root, 'external-jdk')
+    if (collision && fresh) {
+      await mkdir(jre, { recursive: true })
+      await mkdir(join(external, 'bin'), { recursive: true })
+      await writeFile(join(external, 'bin', 'java'), 'user-java')
+      await symlink(external, old, 'junction')
+    } else {
+      await mkdir(old, { recursive: true })
+    }
     await writeFile(join(old, 'preserved'), 'old')
     if (os === 'windows') inspectJava.mockResolvedValueOnce({ stdout: '', stderr: '', timedOut: true })
+    if (fresh && !collision) {
+      let release!: () => void
+      let started!: () => void
+      const blocked = new Promise<void>(resolve => { release = resolve })
+      const fetching = new Promise<void>(resolve => { started = resolve })
+      const fetch = vi.spyOn(app, 'fetch').mockImplementationOnce(async () => {
+        started()
+        await blocked
+        return new Response(JSON.stringify(metadata))
+      })
+      const controller = new AbortController()
+      const install = (controller: AbortController) => installJavaRuntime(
+        app as never, ((...parts: string[]) => join(root, ...parts)) as never,
+        installer as never, { controller } as never,
+        'net.adoptium.java', 'java17', 17, vi.fn(), '0'.repeat(64),
+      )
+      const cancelled = install(controller)
+      await fetching
+      const other = install(new AbortController())
+      controller.abort()
+      // Neither the shared fetch nor its other consumer has settled yet.
+      await expect(cancelled).rejects.toMatchObject({ name: 'AbortError' })
+      expect(fetch.mock.calls[0][1]?.signal?.aborted).toBe(false)
+      release()
+      await expect(other).rejects.toThrow('metadata checksum')
+      expect(fetch).toHaveBeenCalledTimes(1)
+      fetch.mockRestore()
+    }
+    if (fresh) {
+      // Simulate a downloader which resolves even after cancellation. The next
+      // attempt below must still be able to use the canonical destination.
+      const controller = new AbortController()
+      await expect(installJavaRuntime(
+        app as never, ((...parts: string[]) => join(root, ...parts)) as never,
+        { install: async (plan: { destination: string }) => {
+          await installer.install(plan)
+          controller.abort()
+        } } as never, { controller } as never,
+        'net.adoptium.java', 'java17', 17, vi.fn(),
+      )).rejects.toMatchObject({ name: 'AbortError' })
+      expect(await readdir(jre)).toEqual([collision ? 'temurin17.0.2+1' : 'old'])
+      expect(await readFile(join(old, 'preserved'), 'utf8')).toBe('old')
+    }
     const result = await installJavaRuntime(
       app as never, ((...parts: string[]) => join(root, ...parts)) as never,
       installer as never, { controller: new AbortController() } as never,
@@ -101,6 +153,11 @@ it.each([
       expect(await readFile(join(result.path, '..', 'runtime-link'), 'utf8')).toBe('library')
     }
     expect(await readFile(join(old, 'preserved'), 'utf8')).toBe('old')
+    if (collision && fresh) {
+      expect(await readlink(old)).toBe(external)
+      expect(await readFile(join(external, 'bin', 'java'), 'utf8')).toBe('user-java')
+      expect((await readdir(external)).sort()).toEqual(['bin', 'preserved'])
+    }
     if (!fresh) expect(result.replacementIdentity).toEqual(expect.any(String))
   } finally {
     await rm(root, { recursive: true, force: true })

@@ -2311,6 +2311,8 @@ setting:
   update: Update
   useBmclAPI: Gebruik BMCL API
   useBmclAPIDescription: Gebruik BMCLAPI om Minecraft te downloaden wanneer u in het vasteland van China bent. (Dit heeft geen invloed op u als u niet in het vasteland van China bent)
+  systemProxy: "Systeemproxy gebruiken"
+  systemProxyDescription: "Gebruik de HTTP- of HTTPS-proxy van het systeem voor downloads, inclusief Java. SOCKS wordt niet ondersteund."
   useProxy: HTTP Proxy
   useProxyDescription: Het adres van de proxyserver voor het http-verzoek
   viewBackgroundMusic: Muziek Bekijken
@@ -3460,6 +3462,8 @@ shareProfile:
   overwriteWithCurrent: 'Bijwerken vanaf "{name}"'
   listFailed: 'Kan je gedeelde profielen niet laden.'
 dedicatedServer:
+  cancelled: "Abonnement opgezegd"
+  retainedWorld: "Je kunt de opgeslagen wereld downloaden."
   savePending: "Wereld opslaan…"
   saveRecovery: "Herstel nodig"
   saveLocked: "Opslag niet bevestigd. Starten, resetten en overschrijven zijn geblokkeerd."

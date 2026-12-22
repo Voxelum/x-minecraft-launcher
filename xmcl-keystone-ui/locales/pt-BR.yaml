@@ -2332,6 +2332,8 @@ setting:
   update: Atualizar
   useBmclAPI: Usar BMCL API
   useBmclAPIDescription: Use o BMCLAPI para baixar o Minecraft quando você estiver na China Continental. (Isso não afetará você se não estiver na China Continental)
+  systemProxy: "Usar proxy do sistema"
+  systemProxyDescription: "Use o proxy HTTP ou HTTPS do sistema para downloads, incluindo o Java. Não há suporte a SOCKS."
   useProxy: Proxy HTTP
   useProxyDescription: Endereço do servidor proxy para a solicitação HTTP
   viewBackgroundMusic: Visualizar Músicas
@@ -3491,6 +3493,8 @@ shareProfile:
   overwriteWithCurrent: 'Atualizar com "{name}"'
   listFailed: 'Falha ao carregar seus perfis compartilhados.'
 dedicatedServer:
+  cancelled: "Assinatura cancelada"
+  retainedWorld: "Você pode baixar o mundo salvo."
   savePending: "Salvando mundo…"
   saveRecovery: "Recuperação necessária"
   saveLocked: "Salvamento não confirmado. Não é possível iniciar, redefinir nem sobrescrever."

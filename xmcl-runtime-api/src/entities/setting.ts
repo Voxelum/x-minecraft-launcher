@@ -78,6 +78,7 @@ export class Settings implements SettingSchema {
   online = false
   replaceNatives: 'all' | 'legacy-only' | false = 'legacy-only'
 
+  systemProxyEnabled = false
   httpProxy = ''
 
   httpProxyEnabled = false
@@ -109,6 +110,7 @@ export class Settings implements SettingSchema {
     this.autoInstallOnAppQuit = config.autoInstallOnAppQuit || false
     this.allowPrerelease = config.allowPrerelease || false
     this.apiSetsPreference = config.apiSetsPreference
+    this.systemProxyEnabled = !config.httpProxyEnabled && config.systemProxyEnabled === true
     this.httpProxy = config.httpProxy
     this.httpProxyEnabled = config.httpProxyEnabled
     this.maxSockets = config.maxSockets ?? DEFAULT_MAX_HTTP_SOCKETS
@@ -212,7 +214,12 @@ export class Settings implements SettingSchema {
   }
 
   httpProxyEnabledSet(enabled: boolean) {
+    this.systemProxyEnabled = false
     this.httpProxyEnabled = enabled
+  }
+
+  systemProxyEnabledSet(enabled: boolean) {
+    this.systemProxyEnabled = enabled && !this.httpProxyEnabled
   }
 
   allowPrereleaseSet(allowPrerelease: boolean) {

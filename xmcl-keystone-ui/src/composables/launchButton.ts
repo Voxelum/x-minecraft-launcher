@@ -177,7 +177,14 @@ export function useLaunchButton() {
   const { issue: javaIssue } = injection(kInstanceJavaDiagnose)
   const { isValidating: isRefreshingVersion } = injection(kInstanceVersion)
   const { launch, launching, gameProcesses, count, abort } = injection(kInstanceLaunch)
-  const { status, cancel } = injection(kLaunchTask)
+  const { status, task: activeTask, cancel: cancelTask } = injection(kLaunchTask)
+  const { show: showTasks } = useDialog('task')
+  function cancel() {
+    const task = activeTask.value
+    if (!task) return
+    if (path.value && 'instancePath' in task && task.instancePath === path.value) cancelTask()
+    else showTasks()
+  }
   const { instanceInstallStatus } = injection(kInstanceFiles)
 
   const fixingInstance = computed(() => isInstanceFixing(path.value))
@@ -364,10 +371,10 @@ export function useLaunchButton() {
       }
       if (hasTaskRunning) {
         launchButtonFacade.value = {
-          icon: 'pause',
-          text: t('task.pause'),
+          icon: 'close',
+          text: t('launch.cancel'),
           color: 'blue',
-          onClick: () => cancel(),
+          onClick: cancel,
         }
       } else if (launching) {
         launchButtonFacade.value = {
@@ -529,6 +536,8 @@ export function useLaunchButton() {
    * Such rejections are intentional and not propagated.
    */
   async function onClick() {
+    // Cancellation must not run asynchronous play checks or retarget a later task.
+    if (launchButtonFacade.value.onClick === cancel) return cancel()
     if ((loading.value || transition.value) && !launching.value) return
     const instancePath = path.value
     if (!instancePath) return
@@ -550,6 +559,7 @@ export function useLaunchButton() {
     if (!await runLaunchButtonPreflight(launching.value && !hasTaskRunning.value, abort, listeners, preflightContext)) return
     if (path.value !== instancePath) return
     const activeFacade = launchButtonFacade.value
+    if (activeFacade.onClick === cancel) return
     if (activeFacade.actionName) {
       await withRendererAction(
         activeFacade.actionName,

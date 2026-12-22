@@ -2311,6 +2311,8 @@ setting:
   update: Жаңарту
   useBmclAPI: BMCL API-ны қолдану
   useBmclAPIDescription: Қытай материгінде болған кезде Minecraft-ты жүктеп алу үшін BMCLAPI-ны қолданыңыз. (Бұл сіз Қытай материгінде болмасаңыз, әсер етпейді)
+  systemProxy: "Жүйелік проксиді пайдалану"
+  systemProxyDescription: "Java және басқа файлдарды жүктеу үшін жүйенің HTTP немесе HTTPS проксиін пайдалану. SOCKS қолдау көрсетілмейді."
   useProxy: HTTP прокси
   useProxyDescription: HTTP сұраныстары үшін прокси сервер мекенжайы
   viewBackgroundMusic: Музыкаларды қарау
@@ -3460,6 +3462,8 @@ shareProfile:
   overwriteWithCurrent: '«{name}» арқылы жаңарту'
   listFailed: 'Ортақ профильдеріңізді жүктеу сәтсіз аяқталды.'
 dedicatedServer:
+  cancelled: "Жазылым тоқтатылды"
+  retainedWorld: "Сақталған әлемді жүктеп алуға болады."
   savePending: "Әлем сақталуда…"
   saveRecovery: "Қалпына келтіру қажет"
   saveLocked: "Сақтау расталмады. Іске қосуға, бастапқы күйге келтіруге және үстінен жазуға болмайды."

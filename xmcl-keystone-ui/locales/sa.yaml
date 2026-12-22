@@ -2442,6 +2442,8 @@ setting:
   update: नवीकरोतु
   useBmclAPI: BMCL API प्रयुङ्क्त
   useBmclAPIDescription: माइनक्राफ्ट् अवतारेतुं BMCLAPI प्रयुङ्क्त।
+  systemProxy: "प्रणाल्याः प्रॉक्सी इत्यस्य उपयोगं कुरुत"
+  systemProxyDescription: "Java सहितानां सञ्चिकानाम् अवतरणाय प्रणाल्याः HTTP अथवा HTTPS प्रॉक्सी इत्यस्य उपयोगं कुरुत। SOCKS समर्थितं नास्ति।"
   useProxy: HTTP प्रॉक्सी
   useProxyDescription: HTTP अनुरोधाय प्रॉक्सीसङ्केतः
   viewBackgroundMusic: ध्वनीन् पश्यतु
@@ -3460,6 +3462,8 @@ shareProfile:
   overwriteWithCurrent: '"{name}" इत्यनेन अद्यतनीकरोतु'
   listFailed: 'भवतः सहभाजित-प्रोफाइलानि आरोपयितुं विफलम्।'
 dedicatedServer:
+  cancelled: "सदस्यता निरस्ता"
+  retainedWorld: "संरक्षितं लोकम् अवारोपयितुं शक्यते।"
   savePending: "लोकः रक्ष्यते…"
   saveRecovery: "पुनःस्थापनम् आवश्यकम्"
   saveLocked: "रक्षणं न पुष्टम्। आरम्भः पुनर्निर्धारणम् अधिलेखनं च निषिद्धानि।"

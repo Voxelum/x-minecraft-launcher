@@ -2454,6 +2454,8 @@ setting:
   update: Aktualizacja
   useBmclAPI: Korzystanie z interfejsu API BMCL
   useBmclAPIDescription: Użyj BMCLAPI, aby pobrać Minecrafta, gdy jesteś w Chinach. (To nie będzie miało wpływu na ciebie, jeśli nie jesteś w Chinach)
+  systemProxy: "Używaj systemowego proxy"
+  systemProxyDescription: "Używaj systemowego proxy HTTP lub HTTPS do pobierania plików, w tym Javy. SOCKS nie jest obsługiwany."
   useProxy: HTTP Proxy
   useProxyDescription: Adres serwera proxy dla żądania http
   viewBackgroundMusic: Wyświetl muzykę
@@ -3506,6 +3508,8 @@ shareProfile:
   overwriteWithCurrent: 'Zaktualizuj z „{name}”'
   listFailed: 'Nie udało się wczytać udostępnionych profili.'
 dedicatedServer:
+  cancelled: "Subskrypcja anulowana"
+  retainedWorld: "Możesz pobrać zapisany świat."
   savePending: "Zapisywanie świata…"
   saveRecovery: "Wymagane odzyskanie danych"
   saveLocked: "Zapis niepotwierdzony. Uruchamianie, resetowanie i nadpisywanie są zablokowane."
