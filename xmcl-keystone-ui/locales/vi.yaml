@@ -3466,6 +3466,8 @@ shareProfile:
 dedicatedServer:
   cancelled: "Đã hủy đăng ký"
   retainedWorld: "Bạn có thể tải thế giới đã lưu xuống."
+  downloadRecovery: "Tải bản sao khôi phục xuống"
+  recoveryCopyWarning: "Không thể xác nhận máy chủ đã tắt đúng cách. Bản sao khôi phục có thể không đầy đủ. Hãy kiểm tra trên thiết bị của bạn trước khi sử dụng."
   savePending: "Đang lưu thế giới…"
   saveRecovery: "Cần khôi phục"
   saveLocked: "Chưa xác nhận lưu. Không thể khởi động, đặt lại hoặc ghi đè."

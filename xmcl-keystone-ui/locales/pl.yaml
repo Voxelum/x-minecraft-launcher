@@ -3510,6 +3510,8 @@ shareProfile:
 dedicatedServer:
   cancelled: "Subskrypcja anulowana"
   retainedWorld: "Możesz pobrać zapisany świat."
+  downloadRecovery: "Pobierz kopię do odzyskiwania danych"
+  recoveryCopyWarning: "Nie udało się potwierdzić prawidłowego zamknięcia serwera. Kopia może być niekompletna. Sprawdź ją lokalnie przed użyciem."
   savePending: "Zapisywanie świata…"
   saveRecovery: "Wymagane odzyskanie danych"
   saveLocked: "Zapis niepotwierdzony. Uruchamianie, resetowanie i nadpisywanie są zablokowane."

@@ -922,9 +922,45 @@ export function canCancelRental(service: DedicatedRentalServiceRecord) {
   return service.status !== 'cancelled' && !service.activeAllocation && !service.activeAllocationId
 }
 
+export function isRentalLive(service: RentalStageInput) {
+  const run = service.activeAllocation
+  return service.status !== 'cancelled' && service.saveStatus !== 'saving' && service.saveStatus !== 'recovery_required'
+    && run?.stage === 'ready' && run.desiredState === 'running' && run.generation === service.generation
+    && (!service.activeAllocationId || service.activeAllocationId === run.allocationId)
+}
+
+export function sameLiveRental(before: DedicatedRentalServiceRecord, after?: DedicatedRentalServiceRecord) {
+  return !!after && isRentalLive(before) && isRentalLive(after) && before.serviceId === after.serviceId
+    && before.generation === after.generation && before.activeAllocation?.allocationId === after.activeAllocation?.allocationId
+    && formatDedicatedServerAddress(before.activeAllocation, before) === formatDedicatedServerAddress(after.activeAllocation, after)
+}
+
+export function rentalAllocationEnded(before: DedicatedRentalServiceRecord[], after: DedicatedRentalServiceRecord[]) {
+  const remaining = new Set(after.map(s => s.activeAllocationId || s.activeAllocation?.allocationId))
+  return before.some((s) => {
+    const id = s.activeAllocationId || s.activeAllocation?.allocationId
+    return !!id && !remaining.has(id)
+  })
+}
+
+export function hasRecoveryCopy(service: DedicatedRentalServiceRecord) {
+  const copy = service.recoverySnapshot
+  return service.saveStatus === 'recovery_required' && !!copy?.revisionId?.trim()
+    && copy.generation === service.generation && !!copy.allocationId?.trim()
+    && (!service.activeAllocationId || service.activeAllocationId === copy.allocationId)
+    && (!service.activeAllocation || service.activeAllocation.allocationId === copy.allocationId)
+}
+
 export function shouldPollRental(service: DedicatedRentalServiceRecord) {
   if (service.status === 'cancelled') return false
-  return service.saveStatus !== 'recovery_required' && (service.saveStatus === 'saving' || isDedicatedServerTransitional(service.activeAllocation?.stage))
+  const run = service.activeAllocation
+  if (service.saveStatus === 'recovery_required') {
+    // Read-only: the sweeper releases a committed rescue. Don't spin on a quarantined JVM
+    // or stop refreshing before the reservation is settled and cancellation becomes available.
+    return (run?.stage === 'saved' || run?.stage === 'releasing') && hasRecoveryCopy(service)
+      && run.savedRevisionId === service.recoverySnapshot?.revisionId
+  }
+  return service.saveStatus === 'saving' || isDedicatedServerTransitional(run?.stage)
 }
 
 export function estimateRentalCost(readyAt: string, stoppedAt: string | undefined, now: number, minimum: number, hourly: number) {
@@ -956,7 +992,8 @@ export function getDedicatedStagePresentation(
       canStop: false,
     }
   }
-  const stage = service.activeAllocation?.stage
+  const run = service.activeAllocation
+  const stage = run?.stage === 'ready' && !isRentalLive(service) ? 'stopping' : run?.stage
   const stageKey = stage ?? 'idle'
   const idle = !stage || stage === 'released'
   const saving = service.saveStatus === 'saving'

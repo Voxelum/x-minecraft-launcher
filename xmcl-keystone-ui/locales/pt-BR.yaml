@@ -3495,6 +3495,8 @@ shareProfile:
 dedicatedServer:
   cancelled: "Assinatura cancelada"
   retainedWorld: "Você pode baixar o mundo salvo."
+  downloadRecovery: "Baixar cópia de recuperação"
+  recoveryCopyWarning: "Não foi possível confirmar se o servidor foi desligado corretamente. A cópia de recuperação pode estar incompleta. Verifique-a no seu dispositivo antes de usá-la."
   savePending: "Salvando mundo…"
   saveRecovery: "Recuperação necessária"
   saveLocked: "Salvamento não confirmado. Não é possível iniciar, redefinir nem sobrescrever."

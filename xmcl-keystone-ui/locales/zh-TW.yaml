@@ -3541,6 +3541,8 @@ shareProfile:
 dedicatedServer:
   cancelled: "已退訂"
   retainedWorld: "世界存檔已保留，可供下載。"
+  downloadRecovery: "下載復原副本"
+  recoveryCopyWarning: "無法確認伺服器是否正常關閉。復原副本可能不完整，請先在本機檢查。"
   savePending: "正在儲存世界…"
   saveRecovery: "需要復原"
   saveLocked: "存檔尚未確認，暫時無法啟動、重設或覆寫世界。"

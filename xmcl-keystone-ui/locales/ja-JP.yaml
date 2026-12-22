@@ -3514,6 +3514,8 @@ shareProfile:
 dedicatedServer:
   cancelled: "解約済み"
   retainedWorld: "保存されたワールドをダウンロードできます。"
+  downloadRecovery: "復旧用コピーをダウンロード"
+  recoveryCopyWarning: "サーバーが正常に停止したことを確認できませんでした。復旧用コピーは不完全な可能性があります。使用前にローカル環境で確認してください。"
   savePending: "ワールドを保存中…"
   saveRecovery: "復旧が必要です"
   saveLocked: "保存を確認できないため、起動・リセット・上書きはできません。"

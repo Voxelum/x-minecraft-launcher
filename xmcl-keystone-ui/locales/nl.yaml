@@ -3464,6 +3464,8 @@ shareProfile:
 dedicatedServer:
   cancelled: "Abonnement opgezegd"
   retainedWorld: "Je kunt de opgeslagen wereld downloaden."
+  downloadRecovery: "Herstelkopie downloaden"
+  recoveryCopyWarning: "Het is niet zeker of de server correct is afgesloten. De herstelkopie is mogelijk onvolledig. Controleer de kopie lokaal voordat je deze gebruikt."
   savePending: "Wereld opslaan…"
   saveRecovery: "Herstel nodig"
   saveLocked: "Opslag niet bevestigd. Starten, resetten en overschrijven zijn geblokkeerd."

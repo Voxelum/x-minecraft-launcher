@@ -3524,6 +3524,8 @@ shareProfile:
 dedicatedServer:
   cancelled: "Előfizetés lemondva"
   retainedWorld: "A mentett világ letölthető."
+  downloadRecovery: "Helyreállítási másolat letöltése"
+  recoveryCopyWarning: "Nem sikerült megerősíteni, hogy a szerver szabályosan állt le. A helyreállítási másolat hiányos lehet. Használat előtt ellenőrizd a saját gépeden."
   savePending: "Világ mentése…"
   saveRecovery: "Helyreállítás szükséges"
   saveLocked: "A mentés nincs megerősítve. Az indítás, visszaállítás és felülírás letiltva."

@@ -3470,6 +3470,8 @@ shareProfile:
 dedicatedServer:
   cancelled: "구독 해지됨"
   retainedWorld: "저장된 월드를 다운로드할 수 있습니다."
+  downloadRecovery: "복구용 사본 다운로드"
+  recoveryCopyWarning: "서버가 정상적으로 종료되었는지 확인할 수 없습니다. 복구용 사본이 불완전할 수 있습니다. 사용하기 전에 로컬 환경에서 확인하세요."
   savePending: "월드 저장 중…"
   saveRecovery: "복구 필요"
   saveLocked: "저장이 확인되지 않아 시작, 초기화 및 덮어쓰기가 차단되었습니다."

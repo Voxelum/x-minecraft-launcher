@@ -1,4 +1,4 @@
-import { useLocalStorage } from '@vueuse/core'
+import { useDocumentVisibility, useLocalStorage } from '@vueuse/core'
 import { XMCL_API_ENVIRONMENT_FLIGHT, resolveXmclApiEnvironment } from '@xmcl/runtime-api'
 import { computed, inject, ref, watch, type Ref } from 'vue'
 import { kFlights } from './flights'
@@ -16,6 +16,24 @@ export function useDedicatedPollingSuspended(bigPicturePanel: boolean, hasTransi
     }, { immediate: true })
   }
   return computed(() => !bigPicturePanel && bigPicturePollers.value > 0)
+}
+
+// Ready servers can stop remotely. Refresh visible panels more slowly, without taking
+// over reconciliation from the desktop just because Big Picture has a ready server.
+export function useDedicatedPolling(bigPicturePanel: boolean, hasTransitions: Ref<boolean>, hasReady: Ref<boolean>, tick: () => void) {
+  const suspended = useDedicatedPollingSuspended(bigPicturePanel, hasTransitions)
+  const visibility = useDocumentVisibility()
+  const interval = computed(() => suspended.value ? 0 : hasTransitions.value ? 6000
+    : hasReady.value && visibility.value === 'visible' ? 30000 : 0)
+  watch(interval, (ms, _, onCleanup) => {
+    if (!ms) return
+    const timer = setInterval(tick, ms)
+    onCleanup(() => clearInterval(timer))
+  }, { immediate: true })
+  watch(visibility, (state) => {
+    if (state === 'visible' && hasReady.value && !suspended.value) tick()
+  })
+  return suspended
 }
 
 export type DedicatedServerBindingMap = Record<string, string>

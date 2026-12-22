@@ -7,6 +7,12 @@
         {{ t('dedicatedServer.downloadWorld') }}
       </v-btn>
     </template>
+    <v-alert v-if="hasRecoveryCopy(cancelledService)" type="warning" variant="tonal" density="compact">
+      <div class="mb-2">{{ t('dedicatedServer.recoveryCopyWarning') }}</div>
+      <v-btn size="small" prepend-icon="download" :loading="downloading" @click="downloadWorld(cancelledService, 'recovery')">
+        {{ t('dedicatedServer.downloadRecovery') }}
+      </v-btn>
+    </v-alert>
   </SettingCard>
   <!-- Loading state -->
   <SettingCard
@@ -293,7 +299,7 @@
             </div>
             <div class="flex items-center gap-1">
               <v-btn
-                v-if="activeService.activeAllocation?.ip && activeService.hostname"
+                v-if="isReady && activeService.activeAllocation?.ip && activeService.hostname"
                 size="x-small"
                 variant="text"
                 @click="showBackupIp = !showBackupIp"
@@ -360,7 +366,7 @@
                 {{ t('dedicatedServer.addressPendingHint') }}
               </span>
               <div
-                v-if="activeService.activeAllocation?.ip && (!activeService.hostname || showBackupIp)"
+                v-if="isReady && activeService.activeAllocation?.ip && (!activeService.hostname || showBackupIp)"
                 class="flex items-center gap-1.5 text-xs opacity-75"
               >
                 <span class="opacity-70">{{ t('dedicatedServer.directIpShort') }}</span>
@@ -777,10 +783,16 @@
               rounded
             />
           </template>
-          <div v-else class="opacity-70">
+          <div v-else-if="!hasRecoveryCopy(activeService)" class="opacity-70">
             {{ t('dedicatedServer.noSnapshotYet') }}
           </div>
         </div>
+        <v-alert v-if="hasRecoveryCopy(activeService)" type="warning" variant="tonal" density="compact">
+          <div class="mb-2">{{ t('dedicatedServer.recoveryCopyWarning') }}</div>
+          <v-btn size="small" prepend-icon="download" :loading="downloading" @click="downloadWorld(activeService, 'recovery')">
+            {{ t('dedicatedServer.downloadRecovery') }}
+          </v-btn>
+        </v-alert>
       </div>
     </SettingCard>
 
@@ -1151,7 +1163,7 @@ import {
   getUnassignedDedicatedServices,
   resolveInstanceBoundService,
   useDedicatedServerBindings,
-  useDedicatedPollingSuspended,
+  useDedicatedPolling,
 } from '@/composables/dedicatedServerBindings'
 import { kInstance } from '@/composables/instance'
 import { kInstanceLaunch } from '@/composables/instanceLaunch'
@@ -1172,6 +1184,10 @@ import {
   estimateRentalCost,
   getDedicatedStagePresentation,
   hasConfirmedRentalWorld,
+  hasRecoveryCopy,
+  isRentalLive,
+  rentalAllocationEnded,
+  sameLiveRental,
   shouldPollRental,
   isDedicatedOfferHourly,
   isDedicatedServerTransitional,
@@ -1436,7 +1452,7 @@ watch(unassignedServices, (list) => {
 
 // Stage helpers
 const currentStage = computed(() => activeService.value?.activeAllocation?.stage)
-const isReady = computed(() => currentStage.value === 'ready')
+const isReady = computed(() => !!activeService.value && isRentalLive(activeService.value))
 const isStoppingPhase = computed(() => {
   const s = currentStage.value
   return s === 'stopping' || s === 'saved' || s === 'releasing'
@@ -1445,7 +1461,7 @@ const isStoppingPhase = computed(() => {
 const stageTone = computed<'ready' | 'transitional' | 'error' | 'idle'>(() => {
   const s = currentStage.value
   if (activeService.value?.saveStatus === 'recovery_required') return 'error'
-  if (s === 'ready') return 'ready'
+  if (isReady.value) return 'ready'
   if (s === 'failed') return 'error'
   if (isDedicatedServerTransitional(s)) return 'transitional'
   return 'idle'
@@ -1524,11 +1540,12 @@ const elapsedPhaseLabel = computed(() => {
 })
 
 // Live metrics
-const onlineCount = computed(() => activeService.value?.activeAllocation?.onlinePlayers ?? 0)
-const onlinePlayerNames = computed(() => activeService.value?.activeAllocation?.onlinePlayerNames ?? [])
+const onlineCount = computed(() => isReady.value ? activeService.value?.activeAllocation?.onlinePlayers ?? 0 : 0)
+const onlinePlayerNames = computed(() => isReady.value ? activeService.value?.activeAllocation?.onlinePlayerNames ?? [] : [])
 const configuredMaxPlayers = computed(() => activeService.value?.modpack?.maxPlayers ?? 10)
 
 const sessionUptimeLabel = computed(() => {
+  if (!isReady.value) return ''
   const alloc = activeService.value?.activeAllocation
   if (!alloc?.readyAt) return ''
   const start = Date.parse(alloc.readyAt)
@@ -1557,7 +1574,7 @@ const configuredIdleMinutes = computed(() => activeService.value?.idleAutoStopMi
 const idleCountdownText = computed(() => {
   const alloc = activeService.value?.activeAllocation
   const mins = configuredIdleMinutes.value
-  if (!alloc || alloc.stage !== 'ready' || mins <= 0 || onlineCount.value > 0) return ''
+  if (!alloc || !isReady.value || mins <= 0 || onlineCount.value > 0) return ''
   const idleAnchor = alloc.idleSince || alloc.readyAt
   if (!idleAnchor) return ''
   const idleStart = Date.parse(idleAnchor)
@@ -1637,37 +1654,42 @@ const isAddressInServersDat = computed(() => {
   return datServers.value.some((s) => s.ip.trim().toLowerCase() === addr)
 })
 
-async function addToServersList() {
+function addToServersList() {
+  return useCurrentAddress(false)
+}
+
+function playAndJoinServer() {
+  return useCurrentAddress(true)
+}
+
+async function useCurrentAddress(join: boolean) {
   const svc = activeService.value
   const addr = activePrimaryAddress.value
-  if (!svc || !addr || isAddressInServersDat.value) return
-  const [host, rawPort] = addr.split(':')
-  const parsedPort = rawPort ? Number.parseInt(rawPort, 10) : 25565
+  const instancePath = path.value
+  if (!svc || !addr || addingToServerList.value || (!join && isAddressInServersDat.value)) return
   addingToServerList.value = true
   try {
-    await addServer({
-      instancePath: path.value,
-      name: svc.name,
-      host,
-      port: Number.isFinite(parsedPort) ? parsedPort : 25565,
-    })
+    // A remote stop between refreshes may have already returned this IP to the provider.
+    const { service, activeAllocation } = await dedicatedService.getDedicatedRentalService(svc.serviceId)
+    if (disposed || path.value !== instancePath || !sameLiveRental(svc, activeService.value)) return
+    if (!sameLiveRental(svc, { ...service, activeAllocation })) {
+      await refresh()
+      return
+    }
+    const [host, rawPort] = addr.split(':')
+    const parsedPort = rawPort ? Number.parseInt(rawPort, 10) : 25565
+    const server = { host, port: Number.isFinite(parsedPort) ? parsedPort : 25565 }
+    if (!isAddressInServersDat.value) {
+      const added = addServer({ instancePath, name: svc.name, ...server })
+      if (!join) await added
+      else void added.catch((err) => { errorMessage.value = getErrorMessage(err) })
+    }
+    if (join) void launch('client', { server })
   } catch (err) {
     errorMessage.value = getErrorMessage(err)
   } finally {
     addingToServerList.value = false
   }
-}
-
-function playAndJoinServer() {
-  const svc = activeService.value
-  const addr = activePrimaryAddress.value
-  if (!svc || !addr) return
-  const [host, rawPort] = addr.split(':')
-  const port = rawPort ? Number.parseInt(rawPort, 10) : 25565
-  if (!isAddressInServersDat.value) {
-    void addToServersList()
-  }
-  void launch('client', { server: { host, port: Number.isFinite(port) ? port : 25565 } })
 }
 
 // Inline server settings form
@@ -1808,21 +1830,10 @@ const hasTransitional = computed(() =>
   services.value.some(shouldPollRental),
 )
 
-const { pause, resume } = useIntervalFn(
-  () => {
-    void pollTick()
-  },
-  6000,
-  { immediate: false },
-)
-
-const suspended = useDedicatedPollingSuspended(false, hasTransitional)
+const hasReady = computed(() => activeService.value?.activeAllocation?.stage === 'ready')
+const suspended = useDedicatedPolling(false, hasTransitional, hasReady, pollTick)
 watch(suspended, (hidden) => {
   if (!hidden) void refresh()
-})
-watch([hasTransitional, suspended], ([active, hidden]) => {
-  if (active && !hidden) resume()
-  else pause()
 })
 
 // Single unified primary CTA in the page header (BaseSettingExtension.vue) — no duplicate start/stop buttons!
@@ -1868,7 +1879,6 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   disposed = true
-  pause()
   pauseClock()
   serverLaunch.active.value = false
   serverLaunch.primaryLabel.value = undefined
@@ -2029,8 +2039,18 @@ async function pollTick() {
         // Retry on next poll tick.
       }
     }
-    if (disposed || suspended.value) return
-    services.value = await dedicatedService.listDedicatedRentalServices()
+    if (disposed || suspended.value || loading.value) return
+    const before = services.value
+    const next = await dedicatedService.listDedicatedRentalServices()
+    if (disposed || suspended.value || loading.value || services.value !== before) return
+    services.value = next
+    if (rentalAllocationEnded(before, next)) {
+      const current = services.value
+      const overview = await accountService.getTogetherOverview()
+      if (!disposed && services.value === current) availableBalanceMinor.value = overview.balance.available.amountMinor
+    }
+  } catch (err) {
+    errorMessage.value = getErrorMessage(err)
   } finally {
     polling = false
   }
@@ -2131,11 +2151,14 @@ function unbindActiveServer() {
   skippedClientModsNotice.value = ''
 }
 
-async function downloadWorld(service: DedicatedRentalServiceRecord) {
+async function downloadWorld(service: DedicatedRentalServiceRecord, source: 'canonical' | 'recovery' = 'canonical') {
+  if (source === 'recovery' && !hasRecoveryCopy(service)) return
   downloading.value = true
   errorMessage.value = undefined
   try {
-    const res = await dedicatedService.getDedicatedRentalWorldDownload(service.serviceId)
+    const res = source === 'recovery'
+      ? await dedicatedService.getDedicatedRentalWorldDownload(service.serviceId, { source, revisionId: service.recoverySnapshot!.revisionId })
+      : await dedicatedService.getDedicatedRentalWorldDownload(service.serviceId)
     window.open(res.url, '_blank', 'noopener,noreferrer')
   } catch (err) {
     errorMessage.value = formatDedicatedError(err, 'dedicatedServer.downloadWorldError')
@@ -2229,7 +2252,7 @@ function canStop(service: DedicatedRentalServiceRecord) {
 }
 
 function isTransitional(service: DedicatedRentalServiceRecord) {
-  return shouldPollRental(service)
+  return service.saveStatus !== 'recovery_required' && shouldPollRental(service)
 }
 
 function startEditSubdomain(service: DedicatedRentalServiceRecord) {
@@ -2284,6 +2307,7 @@ function formatDuration(totalSec: number) {
 }
 
 function primaryAddress(service: DedicatedRentalServiceRecord) {
+  if (!isRentalLive(service)) return ''
   const byHostname = formatDedicatedServerAddress(service.activeAllocation, service)
   if (byHostname) return byHostname
   if (service.hostname) return service.hostname

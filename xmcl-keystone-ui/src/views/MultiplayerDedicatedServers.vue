@@ -126,7 +126,7 @@
             >
               <span>{{ t('dedicatedServer.console') }}</span>
               <v-chip
-                v-if="service.activeAllocation?.onlinePlayers !== undefined"
+                v-if="isRentalLive(service) && service.activeAllocation?.onlinePlayers !== undefined"
                 size="x-small"
                 color="success"
                 variant="flat"
@@ -197,6 +197,21 @@
           {{ stageHint(service) }}
         </div>
 
+        <v-alert v-if="hasRecoveryCopy(service)" type="warning" variant="tonal" density="compact" class="mt-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs">{{ t('dedicatedServer.recoveryCopyWarning') }}</span>
+            <v-btn
+              size="small"
+              variant="tonal"
+              prepend-icon="download"
+              :loading="downloadingServiceId === service.serviceId"
+              @click="downloadWorld(service, 'recovery')"
+            >
+              {{ t('dedicatedServer.downloadRecovery') }}
+            </v-btn>
+          </div>
+        </v-alert>
+
         <!-- Row 2: Compact Connection Address Bar -->
         <div
           v-if="service.status !== 'cancelled' || hasConfirmedRentalWorld(service)"
@@ -240,7 +255,7 @@
           </div>
 
           <div v-else class="flex flex-wrap items-center justify-between gap-2">
-            <div v-if="service.status !== 'cancelled'" class="flex flex-wrap items-center gap-2 min-w-0">
+            <div v-if="service.status !== 'cancelled' && service.saveStatus !== 'recovery_required'" class="flex flex-wrap items-center gap-2 min-w-0">
               <v-icon size="15" color="primary" class="opacity-80">public</v-icon>
               <AppCopyChip
                 v-if="primaryAddress(service)"
@@ -253,7 +268,7 @@
               </span>
 
               <div
-                v-if="service.activeAllocation?.ip && service.hostname"
+                v-if="isRentalLive(service) && service.activeAllocation?.ip && service.hostname"
                 class="flex items-center gap-1 text-xs opacity-70"
               >
                 <span>{{ t('dedicatedServer.directIpShort') }}</span>
@@ -527,7 +542,7 @@
 import { useBigPicture } from '@/composables/bigPicture'
 import AppCopyChip from '@/components/AppCopyChip.vue'
 import { useService } from '@/composables'
-import { useDedicatedPollingSuspended, useDedicatedServerBindings } from '@/composables/dedicatedServerBindings'
+import { useDedicatedPolling, useDedicatedServerBindings } from '@/composables/dedicatedServerBindings'
 import { kInstances } from '@/composables/instances'
 import { kSurfaceTokens } from '@/composables/surfaceTokens'
 import { kUserContext } from '@/composables/user'
@@ -542,6 +557,9 @@ import {
   canCancelRental,
   getDedicatedStagePresentation,
   hasConfirmedRentalWorld,
+  hasRecoveryCopy,
+  isRentalLive,
+  rentalAllocationEnded,
   shouldPollRental,
   getDedicatedTierPresentation,
   isDedicatedOfferHourly,
@@ -753,21 +771,10 @@ const hasTransitional = computed(() =>
   services.value.some(shouldPollRental),
 )
 
-const { pause, resume } = useIntervalFn(
-  () => {
-    void pollTick()
-  },
-  6000,
-  { immediate: false },
-)
-
-const suspended = useDedicatedPollingSuspended(!!props.bigPicturePanel, hasTransitional)
+const hasReady = computed(() => services.value.some(s => s.activeAllocation?.stage === 'ready'))
+const suspended = useDedicatedPolling(!!props.bigPicturePanel, hasTransitional, hasReady, pollTick)
 watch(suspended, (hidden) => {
   if (!hidden) void refresh()
-})
-watch([hasTransitional, suspended], ([active, hidden]) => {
-  if (active && !hidden) resume()
-  else pause()
 })
 
 onMounted(() => {
@@ -776,7 +783,6 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   disposed = true
-  pause()
 })
 
 function createIdempotencyKey(prefix: string) {
@@ -797,8 +803,10 @@ async function refresh() {
     if (catalog.dnsBaseDomain) {
       dnsBaseDomain.value = catalog.dnsBaseDomain
     }
+    const settled = rentalAllocationEnded(services.value, nextServices)
     services.value = nextServices
     emit('services-updated', nextServices)
+    if (settled) emit('balance-changed')
   } catch (err) {
     const msg = getErrorMessage(err)
     if (msg.includes('xmcl_account_session_missing') || msg.includes('Sign in')) {
@@ -831,14 +839,17 @@ async function pollTick() {
         // Fresh VMs may still be warming up sshd; retry on next poll tick.
       }
     }
-    if (disposed || suspended.value) return
-    const prevStages = services.value.map((s) => s.activeAllocation?.stage).join(',')
+    if (disposed || suspended.value || loading.value) return
+    const before = services.value
     const nextServices = await dedicatedService.listDedicatedRentalServices()
+    if (disposed || suspended.value || loading.value || services.value !== before) return
     services.value = nextServices
     emit('services-updated', nextServices)
-    if (nextServices.map((s) => s.activeAllocation?.stage).join(',') !== prevStages) {
+    if (rentalAllocationEnded(before, nextServices) || nextServices.some((s, i) => s.activeAllocation?.stage !== before[i]?.activeAllocation?.stage)) {
       emit('balance-changed')
     }
+  } catch (err) {
+    errorMessage.value = getErrorMessage(err)
   } finally {
     polling = false
   }
@@ -981,11 +992,14 @@ function onSettingsSaved(updated: DedicatedRentalServiceRecord) {
   }
 }
 
-async function downloadWorld(service: DedicatedRentalServiceRecord) {
+async function downloadWorld(service: DedicatedRentalServiceRecord, source: 'canonical' | 'recovery' = 'canonical') {
+  if (source === 'recovery' && !hasRecoveryCopy(service)) return
   downloadingServiceId.value = service.serviceId
   errorMessage.value = undefined
   try {
-    const res = await dedicatedService.getDedicatedRentalWorldDownload(service.serviceId)
+    const res = source === 'recovery'
+      ? await dedicatedService.getDedicatedRentalWorldDownload(service.serviceId, { source, revisionId: service.recoverySnapshot!.revisionId })
+      : await dedicatedService.getDedicatedRentalWorldDownload(service.serviceId)
     window.open(res.url, '_blank', 'noopener,noreferrer')
   } catch (err) {
     errorMessage.value = formatDedicatedRentalError(err, t, 'dedicatedServer.downloadWorldError')
@@ -1039,14 +1053,11 @@ async function executeConfirmAction() {
 }
 
 function isTransitional(service: DedicatedRentalServiceRecord) {
-  return shouldPollRental(service)
+  return service.saveStatus !== 'recovery_required' && shouldPollRental(service)
 }
 
 function primaryAddress(service: DedicatedRentalServiceRecord) {
-  const byHostname = formatDedicatedServerAddress(service.activeAllocation, service)
-  if (byHostname) return byHostname
-  if (service.hostname) return service.hostname
-  return formatDedicatedServerAddress(service.activeAllocation)
+  return formatDedicatedServerAddress(isRentalLive(service) ? service.activeAllocation : undefined, service)
 }
 
 function rawIpAddress(service: DedicatedRentalServiceRecord) {

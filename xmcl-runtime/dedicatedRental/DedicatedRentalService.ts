@@ -17,6 +17,7 @@ import {
   type DedicatedRentalServiceDetail,
   type DedicatedRentalServiceRecord,
   type DedicatedRentalUpdateInput,
+  type DedicatedRentalRecoveryDownload,
   type DedicatedRentalWorldDownloadResult,
   type DedicatedRentalWorldUploadResult,
 } from '@xmcl/runtime-api'
@@ -273,11 +274,20 @@ export class DedicatedRentalService extends AbstractService implements IDedicate
     )
   }
 
-  async getDedicatedRentalWorldDownload(serviceId: string): Promise<DedicatedRentalWorldDownloadResult> {
-    return await this.request<DedicatedRentalWorldDownloadResult>(
-      `/v1/dedicated-rental/services/${encodeURIComponent(serviceId)}/world/download`,
+  async getDedicatedRentalWorldDownload(serviceId: string, recovery?: DedicatedRentalRecoveryDownload): Promise<DedicatedRentalWorldDownloadResult> {
+    if (recovery !== undefined && (recovery?.source !== 'recovery' || !recovery.revisionId?.trim())) {
+      throw new DedicatedRentalApiError(400, 'invalid_snapshot_source')
+    }
+    const result = await this.request<DedicatedRentalWorldDownloadResult>(
+      `/v1/dedicated-rental/services/${encodeURIComponent(serviceId)}/world/download${recovery ? '?source=recovery' : ''}`,
       { method: 'GET' },
     )
+    // Older APIs may ignore the source query. Never label a different revision as the rescue.
+    if (recovery ? result.source !== 'recovery' || result.revisionId !== recovery.revisionId
+      : result.source !== undefined && result.source !== 'canonical') {
+      throw new DedicatedRentalApiError(409, 'snapshot_source_changed')
+    }
+    return result
   }
 
   private async requireIdleWorld(serviceId: string) {

@@ -3489,6 +3489,8 @@ shareProfile:
 dedicatedServer:
   cancelled: "Subscription cancelled"
   retainedWorld: "You can download the saved world."
+  downloadRecovery: "Download recovery copy"
+  recoveryCopyWarning: "A clean shutdown could not be confirmed. The recovery copy may be incomplete. Check it locally before use."
   savePending: "Saving world…"
   saveRecovery: "Recovery needed"
   saveLocked: "Save unconfirmed. Start, reset and overwrite are blocked."

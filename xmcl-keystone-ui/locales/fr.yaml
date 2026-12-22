@@ -3623,6 +3623,8 @@ shareProfile:
 dedicatedServer:
   cancelled: "Abonnement résilié"
   retainedWorld: "Vous pouvez télécharger le monde sauvegardé."
+  downloadRecovery: "Télécharger la copie de récupération"
+  recoveryCopyWarning: "Impossible de confirmer que le serveur s’est arrêté correctement. La copie de récupération est peut-être incomplète. Vérifiez-la sur votre appareil avant de l’utiliser."
   savePending: "Sauvegarde en cours…"
   saveRecovery: "Restauration nécessaire"
   saveLocked: "Sauvegarde non confirmée. Démarrage, réinitialisation et écrasement bloqués."

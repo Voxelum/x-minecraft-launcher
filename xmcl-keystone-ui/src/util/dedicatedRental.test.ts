@@ -22,6 +22,10 @@ import {
   getDedicatedPlayerCountOptions,
   getDedicatedRegionMapCoord,
   canCancelRental,
+  hasRecoveryCopy,
+  isRentalLive,
+  rentalAllocationEnded,
+  sameLiveRental,
   shouldPollRental,
   estimateRentalCost,
   getDedicatedStagePresentation,
@@ -703,6 +707,50 @@ it('freezes estimated cost at stop with a billing floor', () => {
   const now = Date.parse(start) + 86400000
   expect(estimateRentalCost(start, '2026-01-01T00:05:00Z', now, 3600, 100)).toBe(100)
   expect(estimateRentalCost(start, '2026-01-01T02:00:00Z', now, 3600, 100)).toBe(200)
+})
+
+it('polls a committed rescue through provider cleanup without initiating release or marking it canonical', async () => {
+  const service = makeRecord('saved')
+  const run = service.activeAllocation!
+  service.activeAllocationId = run.allocationId
+  service.saveStatus = 'recovery_required'
+  service.recoverySnapshot = { generation: 1, allocationId: run.allocationId, revisionId: 'rescue' } as NonNullable<typeof service.recoverySnapshot>
+  const api = { reconcileDedicatedRentalService: vi.fn(), bootstrapDedicatedRentalService: vi.fn(), releaseDedicatedRentalService: vi.fn() }
+  expect(shouldPollRental(service)).toBe(false)
+  run.savedRevisionId = 'rescue'
+  for (const stage of ['saved', 'releasing'] as const) {
+    run.stage = stage
+    expect(shouldPollRental(service)).toBe(true)
+    expect(isRentalLive(service)).toBe(false)
+    await advanceDedicatedServerStep(api, service)
+  }
+  expect(api.releaseDedicatedRentalService).not.toHaveBeenCalled()
+  expect(api.reconcileDedicatedRentalService).not.toHaveBeenCalled()
+  expect(getDedicatedStagePresentation(service, key => key).canStart).toBe(false)
+  service.activeAllocationId = null
+  service.activeAllocation = undefined
+  expect(shouldPollRental(service)).toBe(false)
+  expect(canCancelRental(service)).toBe(true)
+  service.status = 'cancelled'
+  expect(hasRecoveryCopy(service)).toBe(true)
+  expect(getDedicatedStagePresentation(service, key => key).hint).toBe('')
+  service.generation++
+  expect(hasRecoveryCopy(service)).toBe(false)
+})
+
+it('does not advertise stale player counts and IPs after stop or a generation change', () => {
+  const service = makeRecord('ready', '192.0.2.1')
+  expect(isRentalLive(service)).toBe(true)
+  expect(sameLiveRental(service, makeRecord('ready', '192.0.2.1'))).toBe(true)
+  expect(sameLiveRental(service, makeRecord('ready', '192.0.2.2'))).toBe(false)
+  expect(sameLiveRental(service, makeRecord('stopping', '192.0.2.1'))).toBe(false)
+  expect(sameLiveRental(service, { ...service, activeAllocationId: 'another' })).toBe(false)
+  expect(rentalAllocationEnded([service], [makeRecord('releasing')])).toBe(false)
+  expect(rentalAllocationEnded([service], [{ ...service, activeAllocation: undefined }])).toBe(true)
+  expect(isRentalLive({ ...service, generation: 2 })).toBe(false)
+  expect(isRentalLive({ ...service, saveStatus: 'recovery_required' })).toBe(false)
+  service.activeAllocation!.desiredState = 'stop'
+  expect(isRentalLive(service)).toBe(false)
 })
 
 it('does not poll a stuck recovery or prevent cancellation once the allocation is gone', () => {

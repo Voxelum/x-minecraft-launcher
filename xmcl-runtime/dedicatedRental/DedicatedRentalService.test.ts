@@ -256,6 +256,24 @@ describe('DedicatedRentalService', () => {
     expect(calls[1].init?.body).toBe(JSON.stringify({ subdomain: 'my-smp' }))
   })
 
+  it('only accepts a recovery download for the explicitly requested revision and never promotes it', async () => {
+    const fetch = vi.fn(async (_input: string | URL, _init?: RequestInit) => Response.json({ source: 'recovery', revisionId: 'r2' }))
+    const app = { fetch, registry: { get: vi.fn().mockResolvedValue({ [XMCL_API_ENVIRONMENT_FLIGHT]: 'staging' }) } }
+    const account = { [kXmclSessionAuthorization]: vi.fn().mockResolvedValue({ accessToken: 'test', accountId: 'acct_1', tokenType: 'Bearer' }) }
+    const svc = new DedicatedRentalService(app as any, account as any)
+    const request = () => svc.getDedicatedRentalWorldDownload('s1', { source: 'recovery', revisionId: 'r2' })
+    await expect(request()).resolves.toMatchObject({ revisionId: 'r2' })
+    for (const response of [{ source: 'canonical', revisionId: 'r2' }, { revisionId: 'r2' }, { source: 'recovery', revisionId: 'r1' }]) {
+      fetch.mockResolvedValueOnce(Response.json(response))
+      await expect(request()).rejects.toMatchObject({ status: 409 })
+    }
+    expect(fetch).toHaveBeenCalledTimes(4)
+    for (const [url, init] of fetch.mock.calls) {
+      expect(String(url)).toBe('https://api-staging.xmcl.app/v1/dedicated-rental/services/s1/world/download?source=recovery')
+      expect(init?.method).toBe('GET')
+    }
+  })
+
   it('supports P1 endpoints: update, cancel, console read/command, world download/reset', async () => {
     const calls: Array<{ url: string; method?: string; body?: string }> = []
     const app = {

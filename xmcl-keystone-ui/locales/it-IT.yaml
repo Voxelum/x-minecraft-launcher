@@ -3519,6 +3519,8 @@ shareProfile:
 dedicatedServer:
   cancelled: "Abbonamento annullato"
   retainedWorld: "Puoi scaricare il mondo salvato."
+  downloadRecovery: "Scarica copia di ripristino"
+  recoveryCopyWarning: "Non è stato possibile confermare che il server si sia arrestato correttamente. La copia di ripristino potrebbe essere incompleta. Verificala in locale prima di usarla."
   savePending: "Salvataggio del mondo…"
   saveRecovery: "Ripristino necessario"
   saveLocked: "Salvataggio non confermato. Avvio, reimpostazione e sovrascrittura bloccati."

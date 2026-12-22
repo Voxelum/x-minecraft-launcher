@@ -3466,6 +3466,8 @@ shareProfile:
 dedicatedServer:
   cancelled: "Subskripshun cancelled"
   retainedWorld: "U can download ur saved world."
+  downloadRecovery: "Download recovery copy"
+  recoveryCopyWarning: "Can’t tell if da server shut down rite. Ur recovery copy might be missing stuff. Check it on ur computer before u use it."
   savePending: "Savin’ world…"
   saveRecovery: "Needz recovery"
   saveLocked: "Save not confirmed. Can’t start, reset or overwrite yet."

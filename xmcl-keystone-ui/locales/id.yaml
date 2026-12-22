@@ -3466,6 +3466,8 @@ shareProfile:
 dedicatedServer:
   cancelled: "Langganan dibatalkan"
   retainedWorld: "Dunia yang disimpan dapat diunduh."
+  downloadRecovery: "Unduh salinan pemulihan"
+  recoveryCopyWarning: "Tidak dapat dipastikan apakah server dimatikan dengan benar. Salinan pemulihan mungkin tidak lengkap. Periksa di perangkat Anda sebelum digunakan."
   savePending: "Menyimpan dunia…"
   saveRecovery: "Perlu pemulihan"
   saveLocked: "Penyimpanan belum dikonfirmasi. Server tidak dapat dimulai, dunia tidak dapat diatur ulang atau ditimpa."

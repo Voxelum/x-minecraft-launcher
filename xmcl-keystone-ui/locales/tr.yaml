@@ -3466,6 +3466,8 @@ shareProfile:
 dedicatedServer:
   cancelled: "Abonelik iptal edildi"
   retainedWorld: "Kaydedilen dünyayı indirebilirsiniz."
+  downloadRecovery: "Kurtarma kopyasını indir"
+  recoveryCopyWarning: "Sunucunun düzgün şekilde kapatıldığı doğrulanamadı. Kurtarma kopyası eksik olabilir. Kullanmadan önce kendi cihazınızda kontrol edin."
   savePending: "Dünya kaydediliyor…"
   saveRecovery: "Kurtarma gerekiyor"
   saveLocked: "Kayıt doğrulanmadı. Başlatma, sıfırlama ve üzerine yazma engellendi."

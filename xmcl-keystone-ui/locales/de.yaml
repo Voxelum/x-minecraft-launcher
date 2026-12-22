@@ -3601,6 +3601,8 @@ shareProfile:
 dedicatedServer:
   cancelled: "Abo gekündigt"
   retainedWorld: "Du kannst die gespeicherte Welt herunterladen."
+  downloadRecovery: "Wiederherstellungskopie herunterladen"
+  recoveryCopyWarning: "Es ist unklar, ob der Server korrekt heruntergefahren wurde. Die Wiederherstellungskopie ist möglicherweise unvollständig. Prüfe sie vor der Verwendung lokal."
   savePending: "Welt wird gespeichert…"
   saveRecovery: "Wiederherstellung nötig"
   saveLocked: "Speicherung unbestätigt. Starten, Zurücksetzen und Überschreiben sind gesperrt."

@@ -3523,6 +3523,8 @@ shareProfile:
 dedicatedServer:
   cancelled: "Suscripción cancelada"
   retainedWorld: "Puedes descargar el mundo guardado."
+  downloadRecovery: "Descargar copia de recuperación"
+  recoveryCopyWarning: "No se pudo confirmar que el servidor se apagara correctamente. La copia de recuperación podría estar incompleta. Revísala en tu equipo antes de usarla."
   savePending: "Guardando mundo…"
   saveRecovery: "Se requiere recuperación"
   saveLocked: "Guardado sin confirmar. No se puede iniciar, restablecer ni sobrescribir."
