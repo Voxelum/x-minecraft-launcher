@@ -2139,7 +2139,6 @@ server:
   usageMemoryHint: الذاكرة المقيمة لعملية الخادم
   usageCpuHint: حصة سعة CPU للجهاز تستخدمها عملية الخادم
   usageCpu: المعالج {percent}
-  usageDisk: قرص الخادم {used}
   uptime: مدة التشغيل {uptime}
   usageTitle: استخدام الخادم
   usageMemory: "{used} من {total} من الذاكرة"

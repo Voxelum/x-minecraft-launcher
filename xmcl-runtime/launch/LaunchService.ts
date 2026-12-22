@@ -12,7 +12,7 @@ import vbTextContent from 'create-desktop-shortcuts/src/windows.vbs'
 import { randomUUID } from 'crypto'
 import { constants, existsSync } from 'fs'
 import { access, readFile, stat, writeFile } from 'fs-extra'
-import { EOL } from 'os'
+import { cpus, EOL } from 'os'
 import { promisify } from 'util'
 
 const execFileAsync = promisify(execFile)
@@ -1247,7 +1247,7 @@ export class LaunchService extends AbstractService implements ILaunchService {
           if (cpuSeconds !== undefined) {
             const percent = computeCpuPercent(this.#processCpuSamples.get(pid), { cpuSeconds, wall: nowWall })
             this.#processCpuSamples.set(pid, { cpuSeconds, wall: nowWall })
-            if (percent !== undefined) stats.cpuPercent = percent
+            if (percent !== undefined) stats.cpuPercent = percent / Math.max(1, cpus().length)
           }
         }
         const uptime = elapsed ? parsePsElapsedSeconds(elapsed) : undefined
@@ -1265,7 +1265,7 @@ export class LaunchService extends AbstractService implements ILaunchService {
       if (procStat) {
         const percent = computeCpuPercent(this.#processCpuSamples.get(pid), { cpuSeconds: procStat.cpuSeconds, wall: nowWall })
         this.#processCpuSamples.set(pid, { cpuSeconds: procStat.cpuSeconds, wall: nowWall })
-        if (percent !== undefined) stats.cpuPercent = percent
+        if (percent !== undefined) stats.cpuPercent = percent / Math.max(1, cpus().length)
       }
       const bootUptime = parseProcUptimeSeconds(uptimeText)
       if (bootUptime !== undefined && procStat) {

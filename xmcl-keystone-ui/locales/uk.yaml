@@ -2041,7 +2041,6 @@ server:
   usageMemoryHint: Резидентна пам'ять процесу сервера
   usageCpuHint: Частка CPU-ємності машини, яку використовує процес сервера
   usageCpu: ЦП {percent}
-  usageDisk: Диск сервера {used}
   uptime: Час роботи {uptime}
   usageTitle: Навантаження Сервера
   usageMemory: "{used} з {total} пам'яті"

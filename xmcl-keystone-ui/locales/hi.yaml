@@ -2141,7 +2141,6 @@ server:
   usageMemoryHint: सर्वर प्रक्रिया का निवासी मेमोरी
   usageCpuHint: सर्वर प्रक्रिया द्वारा मशीन की CPU क्षमता का भाग
   usageCpu: CPU {percent}
-  usageDisk: सर्वर डिस्क {used}
   uptime: अपटाइम {uptime}
   usageTitle: सर्वर उपयोग
   usageMemory: "{total} मेमोरी में से {used}"

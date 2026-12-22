@@ -2141,7 +2141,6 @@ server:
   usageMemoryHint: Memori resident proses server
   usageCpuHint: Bagian kapasitas CPU mesin yang digunakan proses server
   usageCpu: CPU {percent}
-  usageDisk: Disk server {used}
   uptime: Waktu aktif {uptime}
   usageTitle: Penggunaan Server
   usageMemory: "{used} dari {total} memori"

@@ -2207,7 +2207,6 @@ server:
   usageMemoryHint: 服务器进程的常驻内存
   usageCpuHint: 服务器进程占用的机器 CPU 容量份额
   usageCpu: CPU {percent}
-  usageDisk: 服务器磁盘 {used}
   uptime: 运行时间 {uptime}
   usageTitle: 服务器占用
   usageMemory: 内存 {used} / {total}

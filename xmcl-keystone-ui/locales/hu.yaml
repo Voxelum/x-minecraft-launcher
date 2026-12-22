@@ -1983,7 +1983,6 @@ server:
   usageMemoryHint: A szerverprocess foglalt memória
   usageCpuHint: A gép CPU-kapacitásának a szerverprocess által használt része
   usageCpu: CPU {percent}
-  usageDisk: Szerverlemez {used}
   uptime: Üzemidő {uptime}
   usageTitle: Serverhasználat
   usageMemory: "{used} / {total} memória"

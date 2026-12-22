@@ -2211,7 +2211,6 @@ server:
   usageMemoryHint: Resident memory of the server process
   usageCpuHint: Share of the machine's CPU capacity used by the server process
   usageCpu: CPU {percent}
-  usageDisk: Server disk {used}
   uptime: Uptime {uptime}
   usageTitle: Server Usage
   usageMemory: "{used} of {total} memory"

@@ -2139,7 +2139,6 @@ server:
   usageMemoryHint: सर्वर-प्रक्रियायाः निवासी-स्मृतिः
   usageCpuHint: सर्वर-प्रक्रियायाः यन्त्रस्य CPU-शक्तेः भागः
   usageCpu: संसाधकः {percent}
-  usageDisk: सर्वर-डिस्कः {used}
   uptime: सञ्चालन-कालः {uptime}
   usageTitle: सर्वर-व्यवहारः
   usageMemory: "{total} स्मृतेः {used}"

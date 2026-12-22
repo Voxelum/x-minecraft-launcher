@@ -2141,7 +2141,6 @@ server:
   usageMemoryHint: সার্ভার প্রসেসের রেসিডেন্ট মেমোরি
   usageCpuHint: সার্ভার প্রসেস যে মেশিনের CPU ক্ষমতা ব্যবহার করে
   usageCpu: CPU {percent}
-  usageDisk: সার্ভার ডিস্ক {used}
   uptime: আপটাইম {uptime}
   usageTitle: সার্ভার ব্যবহার
   usageMemory: "{total} মেমোরির {used}"

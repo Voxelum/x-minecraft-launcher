@@ -215,7 +215,11 @@
                 prepend-icon="memory"
                 v-shared-tooltip="() => t('server.usageMemoryHint')"
               >
-                {{ t('server.usageMemory', { used: formatBytes(serverStats.memory), total: allocatedMemoryBytes !== undefined ? formatBytes(allocatedMemoryBytes) : t('server.unknown') }) }}
+                {{
+                  allocatedMemoryBytes !== undefined
+                    ? t('server.usageMemory', { used: formatBytes(serverStats.memory), total: formatBytes(allocatedMemoryBytes) })
+                    : formatBytes(serverStats.memory)
+                }}
               </v-chip>
               <v-chip
                 v-if="serverStats?.cpuPercent !== undefined"
@@ -235,7 +239,7 @@
                 prepend-icon="storage"
                 v-shared-tooltip="() => t('server.usageDiskHint')"
               >
-                {{ t('server.usageDisk', { used: formatBytes(serverStats.diskUsed) }) }}
+                {{ formatBytes(serverStats.diskUsed) }}
               </v-chip>
             </div>
           </v-card>
@@ -899,7 +903,6 @@ function markStartupFailed() {
   if (startupFailed.value) return
   startupFailed.value = true
   readyProbe.stop()
-  notify({ level: 'error', title: t('server.failedToStart') })
 }
 
 function scheduleForceStop() {

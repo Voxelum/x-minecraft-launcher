@@ -1931,7 +1931,6 @@ server:
   usageMemoryHint: 서버 프로세스의 상주 메모리
   usageCpuHint: 서버 프로세스가 사용하는 머신의 CPU 용량 비율
   usageCpu: CPU {percent}
-  usageDisk: 서버 디스크 {used}
   uptime: 실행 시간 {uptime}
   usageTitle: 서버 사용량
   usageMemory: 메모리 {used} / {total}
