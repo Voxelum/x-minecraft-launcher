@@ -3458,6 +3458,10 @@ shareProfile:
   overwriteWithCurrent: '"{name}" இலிருந்து புதுப்பி'
   listFailed: 'உங்கள் பகிர்ந்த சுயவிவரங்களை ஏற்ற முடியவில்லை.'
 dedicatedServer:
+  savePending: "உலகம் சேமிக்கப்படுகிறது…"
+  saveRecovery: "மீட்டெடுக்க வேண்டும்"
+  saveLocked: "சேமிப்பு உறுதியாகவில்லை. தொடங்கவோ, மீட்டமைக்கவோ, மேலெழுதவோ முடியாது."
+  restorePoint: "கடைசியாகச் சேமித்த நேரம்: {time}"
   remoteModsCount: "{count} CDN மோட்கள்"
   bundleSize: "எளிய தொகுப்பு {size}"
   syncModpack: "மோட்பேக் பயன்படுத்து"
@@ -3501,7 +3505,7 @@ dedicatedServer:
   generation: "தலைமுறை {count}"
   address: "சேவையக முகவரி"
   lastSaved: "கடைசி உலக நகல்: {size} · {time}"
-  noSnapshotYet: "முதல் தொடக்கத்தில் புதிய உலகம் உருவாக்கப்படும்."
+  noSnapshotYet: "உறுதிப்படுத்தப்பட்ட சேமிப்பு இன்னும் இல்லை."
   signInRequired: "பிரத்யேக சேவையகங்களை நிர்வகிக்க XMCL கணக்கில் உள்நுழையவும்."
   unavailable: "இந்த API சூழலில் பிரத்யேக சேவையகங்கள் இயக்கப்படவில்லை."
   loadError: "பிரத்யேக சேவையகங்களை ஏற்ற முடியவில்லை."

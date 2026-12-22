@@ -993,10 +993,7 @@ export const dedicatedServerAdvanceSchema = toolObject('dedicated_server_advance
   action: z
     .enum(['reconcile', 'bootstrap', 'release'])
     .describe('Lifecycle step to advance: reconcile (check VM status), bootstrap (install & start MC), or release (free stopped VM).'),
-  forceEmergency: z
-    .boolean()
-    .optional()
-    .describe('Only for action="release": force emergency release if stuck.'),
+  forceEmergency: z.literal(false).optional(),
 })
 
 export const dedicatedServerStopSchema = toolObject('dedicated_server_stop', {

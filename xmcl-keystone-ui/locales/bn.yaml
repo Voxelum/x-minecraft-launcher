@@ -3458,6 +3458,10 @@ shareProfile:
   overwriteWithCurrent: '"{name}" থেকে আপডেট করুন'
   listFailed: 'আপনার শেয়ার করা প্রোফাইলগুলো লোড করতে ব্যর্থ হয়েছে।'
 dedicatedServer:
+  savePending: "বিশ্ব সংরক্ষণ হচ্ছে…"
+  saveRecovery: "পুনরুদ্ধার প্রয়োজন"
+  saveLocked: "সংরক্ষণ নিশ্চিত হয়নি। চালু, রিসেট বা ওভাররাইট করা যাবে না।"
+  restorePoint: "শেষ সংরক্ষণ: {time}"
   remoteModsCount: "{count}টি CDN মড"
   bundleSize: "হালকা বান্ডেল {size}"
   syncModpack: "মডপ্যাক ডিপ্লয় করুন"
@@ -3501,7 +3505,7 @@ dedicatedServer:
   generation: "প্রজন্ম {count}"
   address: "সার্ভারের ঠিকানা"
   lastSaved: "সর্বশেষ ওয়ার্ল্ড স্ন্যাপশট: {size} · {time}"
-  noSnapshotYet: "প্রথমবার চালু করলে নতুন ওয়ার্ল্ড তৈরি হবে।"
+  noSnapshotYet: "এখনও কোনো সংরক্ষিত সংস্করণ নিশ্চিত হয়নি।"
   signInRequired: "ডেডিকেটেড সার্ভার পরিচালনা করতে আপনার XMCL অ্যাকাউন্টে সাইন ইন করুন।"
   unavailable: "এই API পরিবেশে ডেডিকেটেড সার্ভার সক্রিয় নয়।"
   loadError: "ডেডিকেটেড সার্ভার লোড করা যায়নি।"

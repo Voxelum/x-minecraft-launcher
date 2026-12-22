@@ -285,6 +285,7 @@ export interface DedicatedRentalServiceRecord {
   status: 'active' | 'cancelled' | 'past_due'
   generation: number
   idleAutoStopMinutes?: number
+  saveStatus?: 'saving' | 'recovery_required' | 'saved'
   activeAllocationId?: string | null
   canonical?: DedicatedRentalCanonicalSnapshot
   modpack?: DedicatedRentalModpackConfig

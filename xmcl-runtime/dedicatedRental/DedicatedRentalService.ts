@@ -280,7 +280,17 @@ export class DedicatedRentalService extends AbstractService implements IDedicate
     )
   }
 
+  private async requireIdleWorld(serviceId: string) {
+    const { service, activeAllocation } = await this.getDedicatedRentalService(serviceId)
+    if (service.status !== 'active' || service.activeAllocationId || activeAllocation || service.activeAllocation
+      || service.saveStatus === 'saving' || service.saveStatus === 'recovery_required'
+      || (service.saveStatus === 'saved' && service.canonical?.generation !== service.generation)) {
+      throw new DedicatedRentalApiError(409, 'world_save_pending')
+    }
+  }
+
   async resetDedicatedRentalWorld(serviceId: string): Promise<DedicatedRentalServiceRecord> {
+    await this.requireIdleWorld(serviceId)
     return await this.request<DedicatedRentalServiceRecord>(
       `/v1/dedicated-rental/services/${encodeURIComponent(serviceId)}/world/reset`,
       { method: 'POST' },
@@ -331,11 +341,11 @@ export class DedicatedRentalService extends AbstractService implements IDedicate
     serviceId: string,
     forceEmergency = false,
   ): Promise<DedicatedRentalReleaseResult> {
+    if (forceEmergency) throw new DedicatedRentalApiError(409, 'emergency_release_disabled')
     return await this.request<DedicatedRentalReleaseResult>(
       `/v1/dedicated-rental/services/${encodeURIComponent(serviceId)}/release`,
       {
         method: 'POST',
-        ...(forceEmergency ? { body: { forceEmergency: true } } : {}),
       },
     )
   }
@@ -583,6 +593,7 @@ export class DedicatedRentalService extends AbstractService implements IDedicate
     serviceId: string
     sourcePath: string
   }): Promise<DedicatedRentalWorldUploadResult> {
+    await this.requireIdleWorld(input.serviceId)
     const sourceStat = await stat(input.sourcePath).catch(() => undefined)
     if (!sourceStat?.isDirectory()) {
       throw new DedicatedRentalApiError(422, 'world_source_not_found', 'Local world directory not found.')
@@ -680,6 +691,7 @@ export class DedicatedRentalService extends AbstractService implements IDedicate
     maxPlayers?: number
     selectedModPaths?: string[]
   }): Promise<DedicatedRentalDeployInstanceResult> {
+    await this.requireIdleWorld(input.serviceId)
     const manifestService = await this.app.registry.getOrCreate(InstanceManifestService)
     const manifest = await manifestService.getInstanceManifest({
       path: input.instancePath,

@@ -3458,6 +3458,10 @@ shareProfile:
   overwriteWithCurrent: '"{name}" से अपडेट करें'
   listFailed: 'आपकी साझा प्रोफ़ाइलें लोड करने में विफल।'
 dedicatedServer:
+  savePending: "दुनिया सहेजी जा रही है…"
+  saveRecovery: "रिकवरी आवश्यक है"
+  saveLocked: "सेव की पुष्टि नहीं हुई। शुरू करना, रीसेट और ओवरराइट करना बंद है।"
+  restorePoint: "पिछला सेव: {time}"
   remoteModsCount: "{count} CDN मॉड"
   bundleSize: "हल्का बंडल {size}"
   syncModpack: "मॉडपैक तैनात करें"
@@ -3501,7 +3505,7 @@ dedicatedServer:
   generation: "पीढ़ी {count}"
   address: "सर्वर पता"
   lastSaved: "अंतिम वर्ल्ड स्नैपशॉट: {size} · {time}"
-  noSnapshotYet: "पहली बार शुरू करने पर नया वर्ल्ड बनाया जाएगा।"
+  noSnapshotYet: "अभी तक किसी सेव की पुष्टि नहीं हुई है।"
   signInRequired: "डेडिकेटेड सर्वर प्रबंधित करने के लिए अपने XMCL खाते से साइन इन करें।"
   unavailable: "इस API वातावरण में डेडिकेटेड सर्वर सक्षम नहीं हैं।"
   loadError: "डेडिकेटेड सर्वर लोड करने में विफल।"

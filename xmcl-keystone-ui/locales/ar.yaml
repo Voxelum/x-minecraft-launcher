@@ -3458,6 +3458,10 @@ shareProfile:
   overwriteWithCurrent: 'تحديث من "{name}"'
   listFailed: 'فشل تحميل ملفاتك المشتركة.'
 dedicatedServer:
+  savePending: "جارٍ حفظ العالم…"
+  saveRecovery: "يلزم الاسترداد"
+  saveLocked: "لم يتم تأكيد الحفظ. لا يمكن التشغيل أو إعادة الضبط أو الكتابة فوق العالم."
+  restorePoint: "آخر نسخة محفوظة: {time}"
   remoteModsCount: "{count} مود عبر CDN"
   bundleSize: "حزمة خفيفة {size}"
   syncModpack: "نشر حزمة المودات"
@@ -3501,7 +3505,7 @@ dedicatedServer:
   generation: "الجيل {count}"
   address: "عنوان الخادم"
   lastSaved: "آخر نسخة للعالم: {size} · {time}"
-  noSnapshotYet: "سيتم إنشاء عالم جديد عند أول تشغيل."
+  noSnapshotYet: "لا توجد نسخة محفوظة مؤكدة بعد."
   signInRequired: "سجّل الدخول بحساب XMCL لإدارة الخوادم المخصصة."
   unavailable: "الخوادم المخصصة غير مفعّلة في بيئة API هذه."
   loadError: "تعذر تحميل الخوادم المخصصة."

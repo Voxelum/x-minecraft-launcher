@@ -3481,6 +3481,10 @@ shareProfile:
   overwriteWithCurrent: 'Update from "{name}"'
   listFailed: 'Failed to load your shared profiles.'
 dedicatedServer:
+  savePending: "Saving world…"
+  saveRecovery: "Recovery needed"
+  saveLocked: "Save unconfirmed. Start, reset and overwrite are blocked."
+  restorePoint: "Last snapshot: {time}"
   remoteModsCount: "{count} CDN mods"
   bundleSize: "Lean bundle {size}"
   syncModpack: "Deploy Modpack"
@@ -3558,7 +3562,7 @@ dedicatedServer:
   generation: "Gen {count}"
   address: "Server address"
   lastSaved: "Last world snapshot: {size} · {time}"
-  noSnapshotYet: "Fresh world will be created on first start."
+  noSnapshotYet: "No confirmed snapshot yet."
   signInTitle: "Sign in to XMCL Together"
   signInRequired: "Sign in with your XMCL account to manage cloud servers."
   goToTogether: "Go to Together"

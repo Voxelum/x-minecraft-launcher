@@ -3506,6 +3506,10 @@ shareProfile:
   overwriteWithCurrent: '「{name}」で上書き更新'
   listFailed: '共有プロファイル一覧の読み込みに失敗しました。'
 dedicatedServer:
+  savePending: "ワールドを保存中…"
+  saveRecovery: "復旧が必要です"
+  saveLocked: "保存を確認できないため、起動・リセット・上書きはできません。"
+  restorePoint: "前回の保存日時: {time}"
   remoteModsCount: "CDN Mod {count} 件"
   bundleSize: "軽量バンドル {size}"
   syncModpack: "Modpackをデプロイ"
@@ -3549,7 +3553,7 @@ dedicatedServer:
   generation: "第{count}世代"
   address: "サーバーアドレス"
   lastSaved: "最新スナップショット: {size} · {time}"
-  noSnapshotYet: "初回起動時に新しいワールドが作成されます。"
+  noSnapshotYet: "確認済みのセーブデータはまだありません。"
   signInRequired: "専用サーバーを管理するには XMCL アカウントでサインインしてください。"
   unavailable: "この API 環境では専用サーバー機能は有効になっていません。"
   loadError: "専用サーバーの読み込みに失敗しました。"

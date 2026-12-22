@@ -3516,6 +3516,10 @@ shareProfile:
   overwriteWithCurrent: 'Frissítés innen: „{name}”'
   listFailed: 'Nem sikerült betölteni a megosztott profiljaidat.'
 dedicatedServer:
+  savePending: "Világ mentése…"
+  saveRecovery: "Helyreállítás szükséges"
+  saveLocked: "A mentés nincs megerősítve. Az indítás, visszaállítás és felülírás letiltva."
+  restorePoint: "Utolsó mentés: {time}"
   remoteModsCount: "{count} CDN mod"
   bundleSize: "Könnyű csomag {size}"
   syncModpack: "Modcsomag telepítése"
@@ -3559,7 +3563,7 @@ dedicatedServer:
   generation: "{count}. gen."
   address: "Szerver címe"
   lastSaved: "Utolsó világmentés: {size} · {time}"
-  noSnapshotYet: "Az első indításkor új világ jön létre."
+  noSnapshotYet: "Még nincs megerősített mentés."
   signInRequired: "Jelentkezz be XMCL-fiókoddal a dedikált szerverek kezeléséhez."
   unavailable: "A dedikált szerverek nincsenek engedélyezve ezen az API-környezeten."
   loadError: "Nem sikerült betölteni a dedikált szervereket."

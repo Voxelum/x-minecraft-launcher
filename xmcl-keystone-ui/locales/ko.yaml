@@ -3462,6 +3462,10 @@ shareProfile:
   overwriteWithCurrent: '"{name}"으로 덮어쓰기 업데이트'
   listFailed: '공유 프로필 목록을 불러오지 못했습니다.'
 dedicatedServer:
+  savePending: "월드 저장 중…"
+  saveRecovery: "복구 필요"
+  saveLocked: "저장이 확인되지 않아 시작, 초기화 및 덮어쓰기가 차단되었습니다."
+  restorePoint: "마지막 저장 시간: {time}"
   remoteModsCount: "CDN 모드 {count}개"
   bundleSize: "경량 번들 {size}"
   syncModpack: "모드팩 배포"
@@ -3505,7 +3509,7 @@ dedicatedServer:
   generation: "{count}세대"
   address: "서버 주소"
   lastSaved: "최근 월드 스냅샷: {size} · {time}"
-  noSnapshotYet: "첫 시작 시 새 월드가 생성됩니다."
+  noSnapshotYet: "확인된 저장본이 아직 없습니다."
   signInRequired: "전용 서버를 관리하려면 XMCL 계정으로 로그인하세요."
   unavailable: "이 API 환경에서는 전용 서버가 활성화되지 않았습니다."
   loadError: "전용 서버 목록을 불러오지 못했습니다."

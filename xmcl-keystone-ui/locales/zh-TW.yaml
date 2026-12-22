@@ -3533,6 +3533,10 @@ shareProfile:
   overwriteWithCurrent: '以「{name}」覆寫更新'
   listFailed: '載入我的分享清單失敗。'
 dedicatedServer:
+  savePending: "正在儲存世界…"
+  saveRecovery: "需要復原"
+  saveLocked: "存檔尚未確認，暫時無法啟動、重設或覆寫世界。"
+  restorePoint: "上次存檔時間: {time}"
   remoteModsCount: "{count} 個官方來源 Mod"
   bundleSize: "精簡包 {size}"
   syncModpack: "部署整合包"
@@ -3610,7 +3614,7 @@ dedicatedServer:
   generation: "第 {count} 代"
   address: "伺服器位址"
   lastSaved: "最新存檔：{size} · {time}"
-  noSnapshotYet: "首次啟動將自動建立新世界。"
+  noSnapshotYet: "尚無已確認的存檔。"
   signInTitle: "登入 XMCL Together"
   signInRequired: "請登入 XMCL 帳號以管理雲端伺服器。"
   goToTogether: "前往 Together"

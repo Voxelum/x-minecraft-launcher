@@ -1160,7 +1160,9 @@ import {
   formatDedicatedServerAddress,
   formatEstimatedHours,
   formatGraceCountdown,
+  estimateRentalCost,
   getDedicatedStagePresentation,
+  shouldPollRental,
   isDedicatedOfferHourly,
   isDedicatedServerTransitional,
   resolveDedicatedOfferTierMeta,
@@ -1428,6 +1430,7 @@ const isStoppingPhase = computed(() => {
 
 const stageTone = computed<'ready' | 'transitional' | 'error' | 'idle'>(() => {
   const s = currentStage.value
+  if (activeService.value?.saveStatus === 'recovery_required') return 'error'
   if (s === 'ready') return 'ready'
   if (s === 'failed') return 'error'
   if (isDedicatedServerTransitional(s)) return 'transitional'
@@ -1460,7 +1463,7 @@ interface ProgressStep {
 
 const progressSteps = computed<ProgressStep[]>(() => {
   const stage = currentStage.value
-  if (!isDedicatedServerTransitional(stage)) return []
+  if (activeService.value?.saveStatus === 'recovery_required' || !isDedicatedServerTransitional(stage)) return []
 
   if (stage === 'stopping' || stage === 'saved' || stage === 'releasing') {
     const order = ['stopping', 'saved', 'releasing', 'done']
@@ -1529,10 +1532,7 @@ const sessionCostHint = computed(() => {
   if (!alloc?.readyAt) {
     return t('dedicatedServer.metricPausedBilling')
   }
-  const start = Date.parse(alloc.readyAt)
-  const sec = Math.max(0, Math.floor((nowMs.value - start) / 1000))
-  const billedSeconds = Math.max(sec, svc.offer.minimumSeconds || 3600)
-  const estMinor = Math.round((svc.offer.hourlyMinor * billedSeconds) / 3600)
+  const estMinor = estimateRentalCost(alloc.readyAt, alloc.stoppedAt, nowMs.value, svc.offer.minimumSeconds ?? 3600, svc.offer.hourlyMinor)
   return t('dedicatedServer.metricEstimatedCost', {
     amount: formatMoney(svc.offer.currency, estMinor),
   })
@@ -1765,7 +1765,7 @@ async function saveInlineSettings() {
 
 async function confirmResetWorld() {
   const service = activeService.value
-  if (!service) return
+  if (!service || !canStart(service)) return
   resettingWorld.value = true
   errorMessage.value = undefined
   try {
@@ -1776,7 +1776,7 @@ async function confirmResetWorld() {
     }
     resetWorldDialogOpen.value = false
   } catch (err) {
-    errorMessage.value = getErrorMessage(err) || t('dedicatedServer.resetWorldError')
+    errorMessage.value = formatDedicatedError(err, 'dedicatedServer.resetWorldError')
   } finally {
     resettingWorld.value = false
   }
@@ -1791,7 +1791,7 @@ function formatSubdomainError(err: unknown, fallbackKey: string): string {
 }
 
 const hasTransitional = computed(() =>
-  services.value.some((s) => isDedicatedServerTransitional(s.activeAllocation?.stage)),
+  services.value.some(shouldPollRental),
 )
 
 const { pause, resume } = useIntervalFn(
@@ -2085,7 +2085,7 @@ function openUploadWorldDialog() {
 async function confirmUploadWorld() {
   const service = activeService.value
   const sourcePath = selectedUploadWorldPath.value
-  if (!service || !sourcePath || uploadingWorld.value) return
+  if (!service || !canStart(service) || !sourcePath || uploadingWorld.value) return
   uploadingWorld.value = true
   uploadWorldError.value = undefined
   errorMessage.value = undefined
@@ -2132,7 +2132,7 @@ async function downloadWorld(service: DedicatedRentalServiceRecord) {
 
 async function deployCurrentInstance() {
   const service = activeService.value
-  if (!service) return
+  if (!service || !canStart(service)) return
   deploying.value = true
   errorMessage.value = undefined
   deploySummary.value = ''
@@ -2202,16 +2202,16 @@ async function stopActiveServer() {
 }
 
 function canStart(service: DedicatedRentalServiceRecord) {
-  return service.status === 'active' && !service.activeAllocation
+  return service.status === 'active' && getDedicatedStagePresentation(service, t).canStart
 }
 
 function canStop(service: DedicatedRentalServiceRecord) {
   const stage = service.activeAllocation?.stage
-  return stage === 'ready' || stage === 'enrolled'
+  return getDedicatedStagePresentation(service, t).canStop && (stage === 'ready' || stage === 'enrolled')
 }
 
 function isTransitional(service: DedicatedRentalServiceRecord) {
-  return isDedicatedServerTransitional(service.activeAllocation?.stage)
+  return shouldPollRental(service)
 }
 
 function startEditSubdomain(service: DedicatedRentalServiceRecord) {
@@ -2289,7 +2289,10 @@ function stageLabel(service: DedicatedRentalServiceRecord) {
 }
 
 function stageHint(service: DedicatedRentalServiceRecord) {
-  return getDedicatedStagePresentation(service, t).hint
+  const { hint } = getDedicatedStagePresentation(service, t)
+  const time = service.canonical?.committedAt
+  const snapshot = time ? t('dedicatedServer.restorePoint', { time: formatDateTime(time) }) : t('dedicatedServer.noSnapshotYet')
+  return `${hint} · ${snapshot}`
 }
 
 function formatMoney(currency: string, amountMinor: number) {

@@ -192,8 +192,8 @@
           </div>
         </div>
 
-        <!-- Transitional progress hint (only when actively booting/stopping) -->
-        <div v-if="isTransitional(service)" class="mt-2.5 text-xs opacity-75">
+        <!-- Allocation and save state are independent. -->
+        <div class="mt-2.5 text-xs opacity-75">
           {{ stageHint(service) }}
         </div>
 
@@ -316,7 +316,7 @@
                 {{ t('dedicatedServer.resetWorld') }}
               </v-btn>
               <v-btn
-                v-if="canCancelService(service)"
+                v-if="canCancelRental(service)"
                 size="x-small"
                 variant="text"
                 color="error"
@@ -536,7 +536,9 @@ import {
   formatDedicatedServerAddress,
   formatEstimatedHours,
   formatGraceCountdown,
+  canCancelRental,
   getDedicatedStagePresentation,
+  shouldPollRental,
   getDedicatedTierPresentation,
   isDedicatedOfferHourly,
   isDedicatedServerTransitional,
@@ -744,7 +746,7 @@ function openInstanceServerSettings(instancePath?: string) {
 }
 
 const hasTransitional = computed(() =>
-  services.value.some((s) => isDedicatedServerTransitional(s.activeAllocation?.stage)),
+  services.value.some(shouldPollRental),
 )
 
 const { pause, resume } = useIntervalFn(
@@ -898,6 +900,7 @@ async function saveSubdomain(service: DedicatedRentalServiceRecord) {
 }
 
 async function start(service: DedicatedRentalServiceRecord) {
+  if (!canStart(service)) return
   busyServiceId.value = service.serviceId
   clearError()
   try {
@@ -932,12 +935,12 @@ async function stop(service: DedicatedRentalServiceRecord) {
 }
 
 function canStart(service: DedicatedRentalServiceRecord) {
-  return service.status === 'active' && !service.activeAllocation
+  return service.status === 'active' && getDedicatedStagePresentation(service, t).canStart
 }
 
 function canStop(service: DedicatedRentalServiceRecord) {
   const stage = service.activeAllocation?.stage
-  return stage === 'ready' || stage === 'enrolled'
+  return getDedicatedStagePresentation(service, t).canStop && (stage === 'ready' || stage === 'enrolled')
 }
 
 function hasConsole(service: DedicatedRentalServiceRecord) {
@@ -945,17 +948,8 @@ function hasConsole(service: DedicatedRentalServiceRecord) {
   return !!stage && stage !== 'released'
 }
 
-function isStopped(service: DedicatedRentalServiceRecord) {
-  const stage = service.activeAllocation?.stage
-  return !stage || stage === 'released' || stage === 'failed'
-}
-
 function canResetWorld(service: DedicatedRentalServiceRecord) {
-  return service.status === 'active' && isStopped(service) && !!service.canonical
-}
-
-function canCancelService(service: DedicatedRentalServiceRecord) {
-  return service.status === 'active' && isStopped(service)
+  return canStart(service) && !!service.canonical
 }
 
 function openConsole(service: DedicatedRentalServiceRecord) {
@@ -1004,6 +998,12 @@ function promptCancelService(service: DedicatedRentalServiceRecord) {
 async function executeConfirmAction() {
   const action = confirmAction.value
   if (!action) return
+  const current = services.value.find(s => s.serviceId === action.service.serviceId)
+  if (!current || !(action.type === 'reset-world' ? canResetWorld(current) : canCancelRental(current))) {
+    confirmDialogOpen.value = false
+    errorMessage.value = t('dedicatedServer.saveLocked')
+    return
+  }
   confirmingAction.value = true
   busyServiceId.value = action.service.serviceId
   errorMessage.value = undefined
@@ -1030,7 +1030,7 @@ async function executeConfirmAction() {
 }
 
 function isTransitional(service: DedicatedRentalServiceRecord) {
-  return isDedicatedServerTransitional(service.activeAllocation?.stage)
+  return shouldPollRental(service)
 }
 
 function primaryAddress(service: DedicatedRentalServiceRecord) {
@@ -1057,7 +1057,10 @@ function stageLabel(service: DedicatedRentalServiceRecord) {
 }
 
 function stageHint(service: DedicatedRentalServiceRecord) {
-  return getDedicatedStagePresentation(service, t).hint
+  const { hint } = getDedicatedStagePresentation(service, t)
+  const time = service.canonical?.committedAt
+  const snapshot = time ? t('dedicatedServer.restorePoint', { time: formatDateTime(time) }) : t('dedicatedServer.noSnapshotYet')
+  return `${hint} · ${snapshot}`
 }
 
 function formatMoney(currency: string, amountMinor: number) {

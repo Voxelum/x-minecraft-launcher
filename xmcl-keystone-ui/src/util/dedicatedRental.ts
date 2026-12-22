@@ -685,7 +685,7 @@ async function runRentalStep(
   bootstrappedAllocationIds: Set<string>,
 ): Promise<void> {
   const alloc = record.activeAllocation
-  if (!alloc) return
+  if (!alloc || record.saveStatus === 'recovery_required' || record.saveStatus === 'saving') return
   if (alloc.stage === 'creating') {
     await serviceApi.reconcileDedicatedRentalService(record.serviceId)
     return
@@ -759,6 +759,9 @@ export function formatDedicatedRentalError(
   const msg = getErrorMessage(error)
   const code = extractDedicatedErrorCode(error) ?? ''
   const combined = `${code} ${msg}`.toLowerCase()
+  if (combined.includes('world_save_pending') || combined.includes('recovery_required')) {
+    return t('dedicatedServer.saveLocked')
+  }
   if (combined.includes('dedicated_start_rate_limited')) {
     return t('dedicatedServer.startRateLimited')
   }
@@ -915,12 +918,40 @@ export interface DedicatedStagePresentation {
   canStop: boolean
 }
 
+export function canCancelRental(service: DedicatedRentalServiceRecord) {
+  return service.status !== 'cancelled' && !service.activeAllocation && !service.activeAllocationId
+}
+
+export function shouldPollRental(service: DedicatedRentalServiceRecord) {
+  return service.saveStatus !== 'recovery_required' && (service.saveStatus === 'saving' || isDedicatedServerTransitional(service.activeAllocation?.stage))
+}
+
+export function estimateRentalCost(readyAt: string, stoppedAt: string | undefined, now: number, minimum: number, hourly: number) {
+  const end = stoppedAt ? Date.parse(stoppedAt) : now
+  const seconds = Math.max(minimum, Math.floor((end - Date.parse(readyAt)) / 1000), 0)
+  return Math.round(hourly * seconds / 3600)
+}
+
 export function getDedicatedStagePresentation(
-  service: Pick<DedicatedRentalServiceRecord, 'activeAllocation'>,
+  service: Pick<DedicatedRentalServiceRecord, 'activeAllocation' | 'saveStatus' | 'canonical' | 'activeAllocationId'> & { generation?: number },
   t: (key: string, params?: Record<string, unknown>) => string,
 ): DedicatedStagePresentation {
   const stage = service.activeAllocation?.stage
   const stageKey = stage ?? 'idle'
+  const idle = !stage || stage === 'released'
+  const saving = service.saveStatus === 'saving'
+  const unconfirmed = service.saveStatus === 'recovery_required'
+    || (service.saveStatus === 'saved' && (!service.canonical || service.canonical.generation !== service.generation))
+  if (saving || unconfirmed) {
+    return {
+      color: saving ? 'warning' : 'error',
+      icon: saving ? 'pause_circle' : 'error',
+      label: t(saving ? 'dedicatedServer.savePending' : 'dedicatedServer.saveRecovery'),
+      hint: t('dedicatedServer.saveLocked'),
+      canStart: false,
+      canStop: false,
+    }
+  }
   const color: DedicatedStagePresentation['color'] = !stage || stage === 'released'
     ? 'default'
     : stage === 'ready'
@@ -937,8 +968,8 @@ export function getDedicatedStagePresentation(
     color,
     icon,
     label: t(`dedicatedServer.stage.${stageKey}`),
-    hint: t(`dedicatedServer.stageHint.${stageKey}`),
-    canStart: !stage || stage === 'released' || stage === 'failed',
+    hint: idle || stage === 'saved' || stage === 'enrolled' ? t(`dedicatedServer.stage.${stageKey}`) : t(`dedicatedServer.stageHint.${stageKey}`),
+    canStart: !service.activeAllocationId && !service.activeAllocation,
     canStop: stage === 'ready' || stage === 'enrolled' || stage === 'bootstrapping' || stage === 'creating',
   }
 }

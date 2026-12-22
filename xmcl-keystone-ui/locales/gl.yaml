@@ -3458,6 +3458,10 @@ shareProfile:
   overwriteWithCurrent: 'Actualizar desde «{name}»'
   listFailed: 'Non se puideron cargar os teus perfís compartidos.'
 dedicatedServer:
+  savePending: "Gardando o mundo…"
+  saveRecovery: "Cómpre recuperar o mundo"
+  saveLocked: "Gardado sen confirmar. Non se pode iniciar, restablecer nin sobrescribir."
+  restorePoint: "Última copia gardada: {time}"
   remoteModsCount: "{count} mods CDN"
   bundleSize: "Paquete lixeiro {size}"
   syncModpack: "Despregar modpack"
@@ -3501,7 +3505,7 @@ dedicatedServer:
   generation: "Xer. {count}"
   address: "Enderezo do servidor"
   lastSaved: "Última copia do mundo: {size} · {time}"
-  noSnapshotYet: "Crearase un mundo novo no primeiro inicio."
+  noSnapshotYet: "Aínda non hai ningunha copia confirmada."
   signInRequired: "Inicia sesión coa túa conta XMCL para xestionar servidores dedicados."
   unavailable: "Os servidores dedicados non están activados neste contorno de API."
   loadError: "Non se puideron cargar os servidores dedicados."

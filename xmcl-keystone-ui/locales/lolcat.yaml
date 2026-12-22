@@ -3458,6 +3458,10 @@ shareProfile:
   overwriteWithCurrent: 'UPDATE FROM "{name}"'
   listFailed: 'NO CAN LOAD UR SHARED PROFILEZ.'
 dedicatedServer:
+  savePending: "Savin’ world…"
+  saveRecovery: "Needz recovery"
+  saveLocked: "Save not confirmed. Can’t start, reset or overwrite yet."
+  restorePoint: "Last wurld save: {time}"
   remoteModsCount: "{count} CDN modz"
   bundleSize: "Tiny bundul {size}"
   syncModpack: "Deploy Modpak"
@@ -3501,7 +3505,7 @@ dedicatedServer:
   generation: "Gen {count}"
   address: "Survur addrezz"
   lastSaved: "Last wurld snap: {size} · {time}"
-  noSnapshotYet: "Brand new wurld maed on furst start."
+  noSnapshotYet: "No confirmed save yet."
   signInRequired: "Sign in wif ur XMCL akkownt to run dedikated survurs."
   unavailable: "Dedikated survurs r not turnd on in dis API place."
   loadError: "Cud not load dedikated survurs."

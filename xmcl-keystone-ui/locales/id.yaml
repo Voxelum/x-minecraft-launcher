@@ -3458,6 +3458,10 @@ shareProfile:
   overwriteWithCurrent: 'Perbarui dari "{name}"'
   listFailed: 'Gagal memuat daftar profil bersama Anda.'
 dedicatedServer:
+  savePending: "Menyimpan dunia…"
+  saveRecovery: "Perlu pemulihan"
+  saveLocked: "Penyimpanan belum dikonfirmasi. Server tidak dapat dimulai, dunia tidak dapat diatur ulang atau ditimpa."
+  restorePoint: "Penyimpanan terakhir: {time}"
   remoteModsCount: "{count} mod CDN"
   bundleSize: "Paket ringkas {size}"
   syncModpack: "Pasang Modpack"
@@ -3501,7 +3505,7 @@ dedicatedServer:
   generation: "Gen {count}"
   address: "Alamat server"
   lastSaved: "Snapshot dunia terakhir: {size} · {time}"
-  noSnapshotYet: "Dunia baru akan dibuat saat pertama kali dijalankan."
+  noSnapshotYet: "Belum ada simpanan yang dikonfirmasi."
   signInRequired: "Masuk dengan akun XMCL untuk mengelola server khusus."
   unavailable: "Server khusus belum diaktifkan di lingkungan API ini."
   loadError: "Gagal memuat server khusus."

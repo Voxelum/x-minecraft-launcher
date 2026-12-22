@@ -2721,6 +2721,10 @@ shareProfile:
   overwriteWithCurrent: 'Обновить из «{name}»'
   listFailed: 'Не удалось загрузить список общих профилей.'
 dedicatedServer:
+  savePending: "Сохранение мира…"
+  saveRecovery: "Требуется восстановление"
+  saveLocked: "Сохранение не подтверждено. Запуск, сброс и перезапись заблокированы."
+  restorePoint: "Последнее сохранение: {time}"
   remoteModsCount: "{count} CDN-модов"
   bundleSize: "Лёгкий пакет {size}"
   syncModpack: "Развернуть сборку"
@@ -2764,7 +2768,7 @@ dedicatedServer:
   generation: "Поколение {count}"
   address: "Адрес сервера"
   lastSaved: "Последний снимок мира: {size} · {time}"
-  noSnapshotYet: "Новый мир будет создан при первом запуске."
+  noSnapshotYet: "Подтверждённых сохранений пока нет."
   signInRequired: "Войдите в аккаунт XMCL для управления выделенными серверами."
   unavailable: "Выделенные серверы отключены в этой среде API."
   loadError: "Не удалось загрузить список выделенных серверов."

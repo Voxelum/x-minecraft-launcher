@@ -3593,6 +3593,10 @@ shareProfile:
   overwriteWithCurrent: 'Mit „{name}“ aktualisieren'
   listFailed: 'Deine geteilten Profile konnten nicht geladen werden.'
 dedicatedServer:
+  savePending: "Welt wird gespeichert…"
+  saveRecovery: "Wiederherstellung nötig"
+  saveLocked: "Speicherung unbestätigt. Starten, Zurücksetzen und Überschreiben sind gesperrt."
+  restorePoint: "Letzter Speicherstand: {time}"
   remoteModsCount: "{count} CDN-Mods"
   bundleSize: "Schlankes Paket {size}"
   syncModpack: "Modpack bereitstellen"
@@ -3636,7 +3640,7 @@ dedicatedServer:
   generation: "Gen. {count}"
   address: "Serveradresse"
   lastSaved: "Letzter Welt-Snapshot: {size} · {time}"
-  noSnapshotYet: "Beim ersten Start wird eine neue Welt erstellt."
+  noSnapshotYet: "Noch kein bestätigter Speicherstand."
   signInRequired: "Melde dich mit deinem XMCL-Konto an, um dedizierte Server zu verwalten."
   unavailable: "Dedizierte Server sind in dieser API-Umgebung nicht aktiviert."
   loadError: "Dedizierte Server konnten nicht geladen werden."

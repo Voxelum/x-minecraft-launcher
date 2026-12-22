@@ -3456,6 +3456,10 @@ shareProfile:
   overwriteWithCurrent: 'تحديث من "{name}"'
   listFailed: 'فشل تحميل ملفاتك المشتركة.'
 dedicatedServer:
+  savePending: "جارٍ حفظ العالم…"
+  saveRecovery: "يلزم الاسترداد"
+  saveLocked: "لم يتم تأكيد الحفظ. لا يمكن التشغيل أو إعادة الضبط أو الكتابة فوق العالم."
+  restorePoint: "آخر نسخة محفوظة: {time}"
   remoteModsCount: "{count} مود من CDN"
   bundleSize: "حزمة خفيفة {size}"
   syncModpack: "نشر المودباك"
@@ -3499,7 +3503,7 @@ dedicatedServer:
   generation: "الجيل {count}"
   address: "عنوان السيرفر"
   lastSaved: "آخر نسخة للعالم: {size} · {time}"
-  noSnapshotYet: "هيتم إنشاء عالم جديد في أول تشغيل."
+  noSnapshotYet: "لا توجد نسخة محفوظة مؤكدة بعد."
   signInRequired: "سجّل دخولك بحساب XMCL لإدارة السيرفرات المخصصة."
   unavailable: "السيرفرات المخصصة مش مفعّلة في بيئة الـ API دي."
   loadError: "فشل تحميل السيرفرات المخصصة."

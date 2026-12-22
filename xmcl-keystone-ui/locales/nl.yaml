@@ -3456,6 +3456,10 @@ shareProfile:
   overwriteWithCurrent: 'Bijwerken vanaf "{name}"'
   listFailed: 'Kan je gedeelde profielen niet laden.'
 dedicatedServer:
+  savePending: "Wereld opslaan…"
+  saveRecovery: "Herstel nodig"
+  saveLocked: "Opslag niet bevestigd. Starten, resetten en overschrijven zijn geblokkeerd."
+  restorePoint: "Laatst opgeslagen: {time}"
   remoteModsCount: "{count} CDN-mods"
   bundleSize: "Compact pakket {size}"
   syncModpack: "Modpack implementeren"
@@ -3499,7 +3503,7 @@ dedicatedServer:
   generation: "Gen {count}"
   address: "Serveradres"
   lastSaved: "Laatste wereldsave: {size} · {time}"
-  noSnapshotYet: "Bij de eerste start wordt een nieuwe wereld aangemaakt."
+  noSnapshotYet: "Er is nog geen bevestigde opslagkopie."
   signInRequired: "Meld je aan met je XMCL-account om dedicated servers te beheren."
   unavailable: "Dedicated servers zijn niet ingeschakeld in deze API-omgeving."
   loadError: "Kan dedicated servers niet laden."

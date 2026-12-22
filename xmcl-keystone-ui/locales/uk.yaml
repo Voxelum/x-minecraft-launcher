@@ -3466,6 +3466,10 @@ shareProfile:
   overwriteWithCurrent: 'Оновити з «{name}»'
   listFailed: 'Не вдалося завантажити ваші спільні профілі.'
 dedicatedServer:
+  savePending: "Збереження світу…"
+  saveRecovery: "Потрібне відновлення"
+  saveLocked: "Збереження не підтверджено. Запуск, скидання й перезапис заблоковано."
+  restorePoint: "Останнє збереження: {time}"
   remoteModsCount: "{count} CDN-модів"
   bundleSize: "Легкий пакет {size}"
   syncModpack: "Розгорнути збірку"
@@ -3509,7 +3513,7 @@ dedicatedServer:
   generation: "Покоління {count}"
   address: "Адреса сервера"
   lastSaved: "Останній знімок світу: {size} · {time}"
-  noSnapshotYet: "Новий світ буде створено під час першого запуску."
+  noSnapshotYet: "Підтверджених збережень поки немає."
   signInRequired: "Увійдіть в обліковий запис XMCL, щоб керувати виділеними серверами."
   unavailable: "Виділені сервери вимкнені в цьому середовищі API."
   loadError: "Не вдалося завантажити виділені сервери."

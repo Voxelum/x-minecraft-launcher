@@ -3458,6 +3458,10 @@ shareProfile:
   overwriteWithCurrent: 'Update from "{name}"'
   listFailed: 'Failed to load your shared profiles.'
 dedicatedServer:
+  savePending: "Saving world…"
+  saveRecovery: "Recovery needed"
+  saveLocked: "Save unconfirmed. Start, reset and overwrite are blocked."
+  restorePoint: "Last snapshot: {time}"
   remoteModsCount: "{count} CDN mods"
   bundleSize: "Lean bundle {size}"
   syncModpack: "Deploy Modpack"
@@ -3501,7 +3505,7 @@ dedicatedServer:
   generation: "Gen {count}"
   address: "Server address"
   lastSaved: "Last world snapshot: {size} · {time}"
-  noSnapshotYet: "A fresh world will be created on first start."
+  noSnapshotYet: "No confirmed snapshot yet."
   signInRequired: "Sign in with your XMCL account to manage dedicated servers."
   unavailable: "Dedicated servers are not enabled on this API environment."
   loadError: "Failed to load dedicated servers."

@@ -3456,6 +3456,10 @@ shareProfile:
   overwriteWithCurrent: '«{name}» арқылы жаңарту'
   listFailed: 'Ортақ профильдеріңізді жүктеу сәтсіз аяқталды.'
 dedicatedServer:
+  savePending: "Әлем сақталуда…"
+  saveRecovery: "Қалпына келтіру қажет"
+  saveLocked: "Сақтау расталмады. Іске қосуға, бастапқы күйге келтіруге және үстінен жазуға болмайды."
+  restorePoint: "Соңғы сақталған уақыт: {time}"
   remoteModsCount: "{count} CDN мод"
   bundleSize: "Жеңіл бума {size}"
   syncModpack: "Модпакті орнату"
@@ -3499,7 +3503,7 @@ dedicatedServer:
   generation: "{count}-буын"
   address: "Сервер мекенжайы"
   lastSaved: "Соңғы әлем көшірмесі: {size} · {time}"
-  noSnapshotYet: "Алғашқы іске қосуда жаңа әлем жасалады."
+  noSnapshotYet: "Расталған көшірме әлі жоқ."
   signInRequired: "Арнайы серверлерді басқару үшін XMCL аккаунтына кіріңіз."
   unavailable: "Бұл API ортасында арнайы серверлер қосылмаған."
   loadError: "Арнайы серверлерді жүктеу сәтсіз аяқталды."

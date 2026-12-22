@@ -31,6 +31,16 @@ const { kXmclSessionAuthorization } = await import('~/xmclAccount')
 const { DedicatedRentalService } = await import('./DedicatedRentalService')
 
 describe('DedicatedRentalService', () => {
+  it.each(['saving', 'recovery_required'])('blocks destructive requests during %s', async (saveStatus) => {
+    const fetch = vi.fn()
+    const svc = new DedicatedRentalService({ fetch } as any, {} as any)
+    vi.spyOn(svc, 'getDedicatedRentalService').mockResolvedValue({ service: { status: 'active', saveStatus } } as any)
+    await expect(svc.resetDedicatedRentalWorld('id')).rejects.toMatchObject({ status: 409 })
+    await expect(svc.uploadDedicatedRentalWorld({ serviceId: 'id', sourcePath: '' })).rejects.toMatchObject({ status: 409 })
+    await expect(svc.releaseDedicatedRentalService('id', true)).rejects.toMatchObject({ status: 409 })
+    expect(fetch).not.toHaveBeenCalled()
+  })
+
   it('routes requests to staging origin with DPoP proof and Idempotency-Key', async () => {
     const calls: Array<{ url: string; init?: RequestInit }> = []
     const app = {
@@ -89,6 +99,9 @@ describe('DedicatedRentalService', () => {
     expect(calls[1].url).toBe('https://api-staging.xmcl.app/v1/dedicated-rental/services/dsvc_1/start')
     const startHeaders = calls[1].init?.headers as Record<string, string> | undefined
     expect(startHeaders?.['Idempotency-Key']).toBe('idem-start-1')
+    await svc.startDedicatedRentalService('dsvc_1', 'idem-start-1')
+    expect(calls[2].url).toBe(calls[1].url)
+    expect(calls[2].init?.headers).toMatchObject({ 'Idempotency-Key': 'idem-start-1' })
   })
 
   it('rejects unauthenticated calls cleanly', async () => {
@@ -139,6 +152,7 @@ describe('DedicatedRentalService', () => {
     }
 
     const svc = new DedicatedRentalService(app as any, account as any)
+    vi.spyOn(svc, 'getDedicatedRentalService').mockResolvedValue({ service: { status: 'active' } } as any)
     const res = await svc.deployInstanceToDedicatedRental({
       serviceId: 'dsvc_1',
       instancePath: '/tmp/inst',
@@ -276,11 +290,14 @@ describe('DedicatedRentalService', () => {
     expect(dl.revisionId).toBe('rev_1')
     expect(calls[3].method).toBe('GET')
 
+    vi.spyOn(svc, 'getDedicatedRentalService').mockResolvedValue({ service: { status: 'active' } } as any)
     await svc.resetDedicatedRentalWorld('dsvc_1')
     expect(calls[4].url).toBe('https://api-staging.xmcl.app/v1/dedicated-rental/services/dsvc_1/world/reset')
     expect(calls[4].method).toBe('POST')
 
+    vi.mocked(svc.getDedicatedRentalService).mockResolvedValue({ service: { status: 'past_due', saveStatus: 'recovery_required' } } as any)
     await svc.cancelDedicatedRentalService('dsvc_1')
+    expect(svc.getDedicatedRentalService).toHaveBeenCalledTimes(1)
     expect(calls[5].url).toBe('https://api-staging.xmcl.app/v1/dedicated-rental/services/dsvc_1/cancel')
     expect(calls[5].method).toBe('POST')
   })

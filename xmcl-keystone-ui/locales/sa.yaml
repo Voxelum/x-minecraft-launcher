@@ -3456,6 +3456,10 @@ shareProfile:
   overwriteWithCurrent: '"{name}" इत्यनेन अद्यतनीकरोतु'
   listFailed: 'भवतः सहभाजित-प्रोफाइलानि आरोपयितुं विफलम्।'
 dedicatedServer:
+  savePending: "लोकः रक्ष्यते…"
+  saveRecovery: "पुनःस्थापनम् आवश्यकम्"
+  saveLocked: "रक्षणं न पुष्टम्। आरम्भः पुनर्निर्धारणम् अधिलेखनं च निषिद्धानि।"
+  restorePoint: "अन्तिमरक्षणकालः: {time}"
   remoteModsCount: "{count} CDN रूपाणि"
   bundleSize: "लघुसंग्रहः {size}"
   syncModpack: "मोडसंग्रहं स्थापय"
@@ -3499,7 +3503,7 @@ dedicatedServer:
   generation: "वंशः {count}"
   address: "सर्वरसंकेतः"
   lastSaved: "अन्तिमलोकसंरक्षणम्: {size} · {time}"
-  noSnapshotYet: "प्रथमप्रारम्भे नूतनलोकः निर्मीयते।"
+  noSnapshotYet: "अद्यापि पुष्टं रक्षितसंस्करणं नास्ति।"
   signInRequired: "समर्पितसर्वरप्रबन्धनाय XMCL खाते प्रविश।"
   unavailable: "अस्मिन् API परिवेशे समर्पितसर्वरसुविधा न सक्षमा।"
   loadError: "समर्पितसर्वराणि आरोपयितुं न शक्तम्।"

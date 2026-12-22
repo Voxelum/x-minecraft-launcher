@@ -3458,6 +3458,10 @@ shareProfile:
   overwriteWithCurrent: 'Cập nhật từ "{name}"'
   listFailed: 'Không thể tải danh sách hồ sơ đã chia sẻ của bạn.'
 dedicatedServer:
+  savePending: "Đang lưu thế giới…"
+  saveRecovery: "Cần khôi phục"
+  saveLocked: "Chưa xác nhận lưu. Không thể khởi động, đặt lại hoặc ghi đè."
+  restorePoint: "Lần lưu gần nhất: {time}"
   remoteModsCount: "{count} mod CDN"
   bundleSize: "Gói gọn {size}"
   syncModpack: "Triển khai Modpack"
@@ -3501,7 +3505,7 @@ dedicatedServer:
   generation: "Thế hệ {count}"
   address: "Địa chỉ máy chủ"
   lastSaved: "Bản lưu gần nhất: {size} · {time}"
-  noSnapshotYet: "Thế giới mới sẽ được tạo ở lần khởi động đầu tiên."
+  noSnapshotYet: "Chưa có bản lưu nào được xác nhận."
   signInRequired: "Đăng nhập tài khoản XMCL để quản lý máy chủ riêng."
   unavailable: "Máy chủ riêng chưa được bật trên môi trường API này."
   loadError: "Không thể tải danh sách máy chủ riêng."

@@ -3618,6 +3618,10 @@ shareProfile:
   overwriteWithCurrent: 'Mettre à jour depuis « {name} »'
   listFailed: 'Échec du chargement de vos profils partagés.'
 dedicatedServer:
+  savePending: "Sauvegarde en cours…"
+  saveRecovery: "Restauration nécessaire"
+  saveLocked: "Sauvegarde non confirmée. Démarrage, réinitialisation et écrasement bloqués."
+  restorePoint: "Dernière sauvegarde: {time}"
   remoteModsCount: "{count} mods CDN"
   bundleSize: "Pack allégé {size}"
   syncModpack: "Déployer le modpack"
@@ -3661,7 +3665,7 @@ dedicatedServer:
   generation: "Gén. {count}"
   address: "Adresse du serveur"
   lastSaved: "Dernière sauvegarde : {size} · {time}"
-  noSnapshotYet: "Un nouveau monde sera créé au premier démarrage."
+  noSnapshotYet: "Aucune sauvegarde confirmée pour le moment."
   signInRequired: "Connectez-vous avec votre compte XMCL pour gérer vos serveurs dédiés."
   unavailable: "Les serveurs dédiés ne sont pas activés sur cet environnement API."
   loadError: "Impossible de charger les serveurs dédiés."

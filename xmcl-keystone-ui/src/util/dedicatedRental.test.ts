@@ -21,6 +21,9 @@ import {
   formatGraceCountdown,
   getDedicatedPlayerCountOptions,
   getDedicatedRegionMapCoord,
+  canCancelRental,
+  shouldPollRental,
+  estimateRentalCost,
   getDedicatedStagePresentation,
   getDedicatedTierPresentation,
   groupDedicatedOffersByRegion,
@@ -523,7 +526,7 @@ describe('dedicatedRental UI helpers', () => {
       color: 'default',
       icon: 'pause_circle',
       label: 'dedicatedServer.stage.idle',
-      hint: 'dedicatedServer.stageHint.idle',
+      hint: 'dedicatedServer.stage.idle',
       canStart: true,
       canStop: false,
     })
@@ -672,4 +675,49 @@ describe('dedicatedRental UI helpers', () => {
     expect(resolveDedicatedOfferForPlayerTier(campOnlyOffers, 'lodge')?.offerId).toBe('together-camp-us-sv')
     expect(resolveDedicatedOfferForPlayerTier([], 'lodge')).toBeUndefined()
   })
+})
+
+it('locks world mutations during saving and recovery even with no allocation', () => {
+  for (const saveStatus of ['saving', 'recovery_required'] as const) {
+    const state = getDedicatedStagePresentation({ saveStatus }, key => key)
+    expect(state.canStart).toBe(false)
+    expect(state.hint).toBe('dedicatedServer.saveLocked')
+  }
+  expect(getDedicatedStagePresentation({ saveStatus: 'saved', generation: 2 }, key => key).canStart).toBe(false)
+})
+
+it('keeps recovery distinct from stopping and rejects stale saved generations', () => {
+  const service = makeRecord('stopping')
+  const recovery = getDedicatedStagePresentation({ ...service, saveStatus: 'recovery_required' }, key => key)
+  expect(recovery.label).toBe('dedicatedServer.saveRecovery')
+  const canonical = { generation: 1, revisionId: 'old', committedAt: '2026-01-01T00:00:00Z' } as DedicatedRentalServiceRecord['canonical']
+  const stale = getDedicatedStagePresentation({ generation: 2, saveStatus: 'saved', canonical }, key => key)
+  expect(stale.canStart).toBe(false)
+  expect(stale.hint).toBe('dedicatedServer.saveLocked')
+  const saved = getDedicatedStagePresentation({ generation: 1, saveStatus: 'saved', canonical }, key => key)
+  expect(saved.canStart).toBe(true)
+})
+
+it('freezes estimated cost at stop with a billing floor', () => {
+  const start = '2026-01-01T00:00:00Z'
+  const now = Date.parse(start) + 86400000
+  expect(estimateRentalCost(start, '2026-01-01T00:05:00Z', now, 3600, 100)).toBe(100)
+  expect(estimateRentalCost(start, '2026-01-01T02:00:00Z', now, 3600, 100)).toBe(200)
+})
+
+it('does not poll a stuck recovery or prevent cancellation once the allocation is gone', () => {
+  const service = makeRecord('stopping')
+  expect(shouldPollRental(service)).toBe(true)
+  service.saveStatus = 'recovery_required'
+  expect(shouldPollRental(service)).toBe(false)
+  expect(canCancelRental(service)).toBe(false)
+  service.activeAllocation = undefined
+  service.activeAllocationId = null
+  expect(canCancelRental(service)).toBe(true)
+  service.status = 'past_due'
+  expect(canCancelRental(service)).toBe(true)
+  service.saveStatus = 'saving'
+  expect(shouldPollRental(service)).toBe(true)
+  service.status = 'cancelled'
+  expect(canCancelRental(service)).toBe(false)
 })
