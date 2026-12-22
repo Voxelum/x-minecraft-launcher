@@ -860,7 +860,11 @@ loginError:
   loginXboxAgeRestricted: |-
     年齢の問題が原因でXboxのログインに失敗します。
     Microsoftアカウントの年齢が設定されており、年齢が18を超えていることを確認してください。
-  loginXboxFailed: MicrosoftトークンでのXboxへのログインに失敗しました。Microsoftアカウントへ接続された孤立していないXboxアカウントか確認してください。再度試してください。
+  loginXboxFailed: Xbox へのサインイン中に不明なエラーが発生しました。しばらくしてからもう一度お試しください。
+  loginXboxServiceUnavailable: Xbox のサインインサービスは一時的に利用できません（HTTP {status}）。しばらくしてからもう一度お試しください。
+  loginXboxTimeout: Xbox へのサインイン要求がタイムアウトしました。ネットワーク接続を確認してから、もう一度お試しください。
+  loginXboxConnectionFailed: Xbox のサインインサービスに接続できません。ネットワーク接続とプロキシ設定を確認してください。
+  loginXboxHttpError: Xbox へのサインインに失敗しました（HTTP {status}）。しばらくしてからもう一度お試しください。
   noProfileForNewUser: |-
     ゲームプロファイルは見つかりません！
     新しいMinecraftユーザーの場合は、Minecraftの公式ランチャーで少なくとも1回ログインしてください。

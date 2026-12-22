@@ -996,7 +996,11 @@ loginError:
   loginXboxBadXsts: Microsoft 傳回咗一個唔包含預期使用者宣告嘅 XSTS 回應。這通常是暫時性的 —— 請在幾分鐘後重試。
   loginXboxBanned: 此 Microsoft / Xbox 帳戶已被微軟停用或封鎖，無法登入 Minecraft。請聯絡 Microsoft / Xbox 支援。
   loginXboxChildAccount: 你嘅 Microsoft 帳戶係兒童帳戶，必須先加入 Microsoft 家庭群組先可以登入 Xbox / Minecraft。請喺瀏覽器中開啟 {url} 嚟解決此問題，然後重試。
-  loginXboxFailed: 請求 Xbox Token失敗，請確保你嘅微軟帳戶已經綁定咗一個 Xbox 帳戶！
+  loginXboxFailed: 登入 Xbox 時發生未知錯誤。請稍後再試。
+  loginXboxServiceUnavailable: Xbox 登入服務暫時無法使用（HTTP {status}）。請稍後再試。
+  loginXboxTimeout: Xbox 登入要求逾時。請檢查網絡連線後再試。
+  loginXboxConnectionFailed: 無法連接至 Xbox 登入服務。請檢查網絡連線同代理伺服器設定。
+  loginXboxHttpError: 登入 Xbox 失敗（HTTP {status}）。請稍後再試。
   loginXboxFailedWithCode: 無法透過 Microsoft 憑證登入 Xbox（XErr {code}）。請搜尋該代碼以尋求協助，或者稍後重試。
   loginXboxNoXboxProfile: 此 Microsoft 帳戶尚未建立 Xbox 個人檔案。請喺瀏覽器中開啟 {url} 嚟建立一個，然後重試。
   loginXboxRegionLocked: Xbox Live 喺你帳戶所在嘅地區無法使用。請喺 Microsoft 帳戶設定中變更你帳戶嘅國家/地區，然後重試。

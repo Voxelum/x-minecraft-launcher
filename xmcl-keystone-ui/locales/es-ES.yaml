@@ -983,7 +983,11 @@ loginError:
   loginXboxBadXsts: Microsoft devolvió una respuesta XSTS sin los reclamos de usuario esperados. Esto suele ser temporal. Vuelve a intentarlo en unos minutos.
   loginXboxBanned: Esta cuenta de Microsoft/Xbox ha sido suspendida o bloqueada por Microsoft y no puede iniciar sesión en Minecraft. Contacta al soporte de Microsoft/Xbox.
   loginXboxChildAccount: Tu cuenta de Microsoft es una cuenta infantil y debe añadirse a una Familia Microsoft antes de poder iniciar sesión en Xbox/Minecraft. Abre {url} en tu navegador para solucionarlo y luego vuelve a intentarlo.
-  loginXboxFailed: Error al iniciar sesión en Xbox con el token de Microsoft. Asegúrate de tener una cuenta de Xbox independiente en tu cuenta de Microsoft. Vuelve a intentarlo.
+  loginXboxFailed: Se produjo un error desconocido al iniciar sesión en Xbox. Vuelve a intentarlo más tarde.
+  loginXboxServiceUnavailable: El servicio de inicio de sesión de Xbox no está disponible temporalmente (HTTP {status}). Vuelve a intentarlo más tarde.
+  loginXboxTimeout: Se agotó el tiempo de espera de la solicitud de inicio de sesión en Xbox. Comprueba tu conexión de red y vuelve a intentarlo.
+  loginXboxConnectionFailed: No se pudo conectar con el servicio de inicio de sesión de Xbox. Comprueba tu conexión de red y la configuración del proxy.
+  loginXboxHttpError: No se pudo iniciar sesión en Xbox (HTTP {status}). Vuelve a intentarlo más tarde.
   loginXboxFailedWithCode: Error al iniciar sesión en Xbox con el token de Microsoft (XErr {code}). Busca el código para obtener ayuda o vuelve a intentarlo más tarde.
   loginXboxNoXboxProfile: Esta cuenta de Microsoft no tiene un perfil de Xbox aún. Abre {url} en tu navegador para crear uno y luego vuelve a intentarlo.
   loginXboxRegionLocked: Xbox Live no está disponible en la región de tu cuenta. Cambia el país/región de tu cuenta de Microsoft en la configuración y vuelve a intentarlo.

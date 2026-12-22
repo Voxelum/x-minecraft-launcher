@@ -962,7 +962,11 @@ loginError:
   loginXboxBadXsts: माइक्रोसॉफ्ट XSTS प्रतिक्रियायां प्रयोक्तृदावाः न प्राप्ताः।
   loginXboxBanned: एषा माइक्रोसॉफ्ट / Xbox लेखा माइक्रोसॉफ्ट द्वारा प्रतिबन्धिता अस्ति।
   loginXboxChildAccount: भवतः लेखा बाललेखा अस्ति। एतस्य निवारणाय जालगवाक्षे {url} उद्घाटयतु।
-  loginXboxFailed: माइक्रोसॉफ्ट प्रतीकेन Xbox प्रवेशः विफलः।
+  loginXboxFailed: Xbox मध्ये प्रवेशकाले अज्ञाता त्रुटिरभवत्। किञ्चित्कालानन्तरं पुनः प्रयतताम्।
+  loginXboxServiceUnavailable: Xbox प्रवेशसेवा साम्प्रतं नोपलभ्यते (HTTP {status})। किञ्चित्कालानन्तरं पुनः प्रयतताम्।
+  loginXboxTimeout: Xbox प्रवेशानुरोधस्य समयसीमा समाप्ता। जालसम्पर्कं परीक्ष्य पुनः प्रयतताम्।
+  loginXboxConnectionFailed: Xbox प्रवेशसेवया सह सम्पर्कः न साधितः। जालसम्पर्कं प्रॉक्सी-विन्यासं च परीक्षताम्।
+  loginXboxHttpError: Xbox प्रवेशः विफलः (HTTP {status})। किञ्चित्कालानन्तरं पुनः प्रयतताम्।
   loginXboxFailedWithCode: माइक्रोसॉफ्ट प्रतीकेन Xbox प्रवेशः विफलः (XErr {code})।
   loginXboxNoXboxProfile: अस्याः माइक्रोसॉफ्ट लेखायाः कृते अद्यापि कोऽपि Xbox प्रोफाइल नास्ति। निर्माणाय जालगवाक्षे {url} उद्घाटयतु।
   loginXboxRegionLocked: भवतः क्षेत्रे Xbox Live सेवा न उपलभ्यते।

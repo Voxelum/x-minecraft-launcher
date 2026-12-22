@@ -872,7 +872,11 @@ loginError:
   loginXboxAgeRestricted: |-
     Non riesce a accedere a Xbox a causa del problema dell'età.
     Assicurati che l'età sia impostata per il tuo account Microsoft e l'età è superiore a 18 anni.
-  loginXboxFailed: Impossibile accedere a Xbox con il token Microsoft. Assicurarsi di disporre di un account Xbox indipendente dall'account Microsoft. Riprovare.
+  loginXboxFailed: Si è verificato un errore sconosciuto durante l’accesso a Xbox. Riprovare più tardi.
+  loginXboxServiceUnavailable: Il servizio di accesso a Xbox è temporaneamente non disponibile (HTTP {status}). Riprovare più tardi.
+  loginXboxTimeout: Tempo scaduto per la richiesta di accesso a Xbox. Verificare la connessione di rete e riprovare.
+  loginXboxConnectionFailed: Impossibile connettersi al servizio di accesso a Xbox. Verificare la connessione di rete e le impostazioni del proxy.
+  loginXboxHttpError: Accesso a Xbox non riuscito (HTTP {status}). Riprovare più tardi.
   noProfileForNewUser: |-
     Nessun profilo di gioco trovato!
     Se sei un nuovo utente di Minecraft, accedi ad almeno una volta nel lanciatore ufficiale di Minecraft.

@@ -885,7 +885,11 @@ loginError:
   loginXboxAgeRestricted: |-
     Mach nicht die Xbox aufgrund des Altersproblems anzumelden.
     Bitte stellen Sie sicher, dass das Alter für Ihr Microsoft -Konto festgelegt ist und das Alter über 18 liegt.
-  loginXboxFailed: Ich konnte mich nicht mit meinem Microsoft-Token bei der Xbox anmelden. Stellen Sie sicher, dass Ihr Sie ein Xbox-Konto haben, das mit Ihrem Microsoft-Konto verknüpft ist. Versuchen Sie es erneut.
+  loginXboxFailed: Bei der Xbox-Anmeldung ist ein unbekannter Fehler aufgetreten. Versuchen Sie es später erneut.
+  loginXboxServiceUnavailable: Der Xbox-Anmeldedienst ist vorübergehend nicht verfügbar (HTTP {status}). Versuchen Sie es später erneut.
+  loginXboxTimeout: Die Zeit für die Xbox-Anmeldeanfrage ist abgelaufen. Prüfen Sie Ihre Netzwerkverbindung und versuchen Sie es erneut.
+  loginXboxConnectionFailed: Keine Verbindung zum Xbox-Anmeldedienst möglich. Prüfen Sie Ihre Netzwerkverbindung und Ihre Proxyeinstellungen.
+  loginXboxHttpError: Die Xbox-Anmeldung ist fehlgeschlagen (HTTP {status}). Versuchen Sie es später erneut.
   noProfileForNewUser: |-
     Kein Spielprofil gefunden!
     Wenn Sie ein neuer Minecraft -Benutzer sind, melden Sie sich bitte mindestens einmal im offiziellen Launcher Minecraft an.

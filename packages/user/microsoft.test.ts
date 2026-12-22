@@ -178,6 +178,29 @@ describe('MicrosoftAuthenticator', () => {
     })
   })
 
+  it.each([
+    ['user', 502], ['device', 503], ['xsts', 504], ['xsts', 401], ['xsts', 400],
+  ] as const)('keeps only safe %s diagnostics on HTTP %i', async (stage, status) => {
+    const client = new MicrosoftAuthenticator({
+      fetch: async () => Response.json({
+        XErr: '2148916233', Message: 'private-body', Redirect: 'https://private.invalid/',
+        status: 200, message: 'private-message', stack: 'private-stack',
+      }, { status }),
+    })
+    const request = stage === 'user' ? client.authenticateXboxLive('test')
+      : stage === 'device' ? client.authenticateXboxDevice() : client.authorizeXboxLive('test')
+    const error = await request.catch(e => e)
+    expect(error).toMatchObject({ name: 'XboxAuthenticationError', stage, status })
+    expect(error.XErr).toBe(status < 500 ? 2148916233 : undefined)
+    expect(JSON.stringify(error) + error.stack).not.toContain('private-')
+  })
+
+  it('preserves the failed device stage when there is no HTTP response', async () => {
+    const cause = Object.assign(new Error('timeout'), { code: 'ETIMEDOUT' })
+    const client = new MicrosoftAuthenticator({ fetch: async () => { throw cause } })
+    await expect(client.authenticateXboxDevice()).rejects.toMatchObject({ stage: 'device', cause })
+  })
+
   describe('#loginMinecraftWithXBox', () => {
     it('throws MicrosoftMinecraftXboxLoginError with status + body for a non-200 response', async () => {
       const pool = agent.get('https://api.minecraftservices.com')

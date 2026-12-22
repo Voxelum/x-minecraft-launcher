@@ -1005,7 +1005,11 @@ loginError:
   loginXboxRegionLocked: Xbox Live 在您账号所在的国家/地区不可用。请到微软账号设置中修改账号的国家/地区后重试。
   loginXboxBanned: 该微软 / Xbox 账号已被微软封禁或暂停使用，无法登录 Minecraft。请联系微软 / Xbox 客服。
   loginXboxBadXsts: 微软返回的 XSTS 响应缺少用户身份信息。这通常是临时问题，请稍后几分钟再试。
-  loginXboxFailed: 请求 Xbox 通证失败，请确保您的微软账号已经绑定了一个 Xbox 账号！
+  loginXboxFailed: 登录 Xbox 时发生未知错误。请稍后重试。
+  loginXboxServiceUnavailable: Xbox 登录服务暂时不可用（HTTP {status}）。请稍后重试。
+  loginXboxTimeout: Xbox 登录请求超时。请检查网络连接后重试。
+  loginXboxConnectionFailed: 无法连接到 Xbox 登录服务。请检查网络连接和代理设置。
+  loginXboxHttpError: Xbox 登录失败（HTTP {status}）。请稍后重试。
   loginXboxFailedWithCode: 请求 Xbox 通证失败（XErr {code}），请根据该错误码搜索解决方案，或稍后重试。
   noProfileForNewUser: |-
     找不到游戏资料！

@@ -876,7 +876,11 @@ loginError:
   loginXboxAgeRestricted: |-
     Nem jelentkezik be az Xbox -ba az életkorkibocsátás miatt.
     Kérjük, ellenőrizze, hogy a Microsoft -fiókhoz be van -e állítva, és az életkor 18 felett van.
-  loginXboxFailed: Nem sikerül bejelentkezni az Xboxra Microsoft tokennel. Kérlek, győződj meg róla, hogy az xbox-fiókodat összekapcsoltad a Microsoft-fiókoddal. Kérlek, próbáld meg újra.
+  loginXboxFailed: Ismeretlen hiba történt az Xboxba való bejelentkezéskor. Próbáld újra később.
+  loginXboxServiceUnavailable: Az Xbox bejelentkezési szolgáltatása átmenetileg nem érhető el (HTTP {status}). Próbáld újra később.
+  loginXboxTimeout: Az Xbox bejelentkezési kérésének időkorlátja lejárt. Ellenőrizd a hálózati kapcsolatot, majd próbáld újra.
+  loginXboxConnectionFailed: Nem sikerült csatlakozni az Xbox bejelentkezési szolgáltatásához. Ellenőrizd a hálózati kapcsolatot és a proxybeállításokat.
+  loginXboxHttpError: Nem sikerült bejelentkezni az Xboxba (HTTP {status}). Próbáld újra később.
   noProfileForNewUser: |-
     Nincs játékprofil!
     Ha Ön új Minecraft felhasználó, kérjük, jelentkezzen be legalább egyszer a Minecraft hivatalos indítójába.

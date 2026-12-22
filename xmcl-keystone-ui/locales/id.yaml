@@ -962,7 +962,11 @@ loginError:
   loginXboxBadXsts: Microsoft mengembalikan respons XSTS tanpa klaim pengguna yang diharapkan. Ini biasanya bersifat sementara -- silakan coba lagi dalam beberapa menit.
   loginXboxBanned: Akun Microsoft / Xbox ini telah ditangguhkan atau diblokir oleh Microsoft dan tidak dapat masuk ke Minecraft. Silakan hubungi dukungan Microsoft / Xbox.
   loginXboxChildAccount: Akun Microsoft Anda adalah akun anak-anak dan harus ditambahkan ke Microsoft Family sebelum dapat masuk ke Xbox / Minecraft. Buka {url} di browser Anda untuk memperbaikinya, lalu coba lagi.
-  loginXboxFailed: Gagal masuk ke Xbox dengan token Microsoft. Pastikan Anda memiliki akun Xbox yang terpisah untuk akun Microsoft Anda. Silakan coba lagi.
+  loginXboxFailed: Terjadi kesalahan yang tidak diketahui saat masuk ke Xbox. Silakan coba lagi nanti.
+  loginXboxServiceUnavailable: Layanan masuk Xbox untuk sementara tidak tersedia (HTTP {status}). Silakan coba lagi nanti.
+  loginXboxTimeout: Waktu tunggu permintaan masuk ke Xbox habis. Periksa koneksi jaringan Anda dan coba lagi.
+  loginXboxConnectionFailed: Tidak dapat terhubung ke layanan masuk Xbox. Periksa koneksi jaringan dan pengaturan proksi Anda.
+  loginXboxHttpError: Gagal masuk ke Xbox (HTTP {status}). Silakan coba lagi nanti.
   loginXboxFailedWithCode: Gagal masuk ke Xbox dengan token Microsoft (XErr {code}). Silakan cari kode untuk bantuan, atau coba lagi nanti.
   loginXboxNoXboxProfile: Akun Microsoft ini belum memiliki profil Xbox. Buka {url} di browser Anda untuk membuatnya, lalu coba lagi.
   loginXboxRegionLocked: Xbox Live tidak tersedia di wilayah akun Anda. Silakan ubah negara/wilayah akun Microsoft Anda di pengaturan akun Microsoft dan coba lagi.

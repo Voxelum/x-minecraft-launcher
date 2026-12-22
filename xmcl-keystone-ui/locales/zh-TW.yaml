@@ -875,7 +875,11 @@ loginError:
   invalidCredentials: 無法驗證。使用者名稱或密碼錯誤。
   loginMinecraftByXboxFailed: 在透過 Xbox 令牌交換 Minecraft 令牌的過程中發生錯誤，請確認您的 Xbox 帳號擁有 Minecraft。您可以嘗試重試登入
   loginXboxAgeRestricted: 由於年齡問題，無法登錄Xbox。請確保為您的Microsoft帳戶設定年齡，並且年齡高於18歲。
-  loginXboxFailed: 請求 Xbox 令牌失敗，請確保您的微軟帳號已經綁定了一個 Xbox 帳號！
+  loginXboxFailed: 登入 Xbox 時發生未知錯誤。請稍後再試。
+  loginXboxServiceUnavailable: Xbox 登入服務暫時無法使用（HTTP {status}）。請稍後再試。
+  loginXboxTimeout: Xbox 登入要求逾時。請檢查網路連線後再試一次。
+  loginXboxConnectionFailed: 無法連線至 Xbox 登入服務。請檢查網路連線和 Proxy 設定。
+  loginXboxHttpError: 登入 Xbox 失敗（HTTP {status}）。請稍後再試。
   noProfileForNewUser: |-
     找不到遊戲資料！
     如果您是新的 Minecraft 使用者，請先在 Minecraft 官方啟動器中登入一次。

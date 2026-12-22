@@ -850,7 +850,11 @@ loginError:
   invalidCredentials: Ongeldige inloggegevens. Ongeldige gebruikersnaam of wachtwoord.
   loginMinecraftByXboxFailed: Wisselen van Minecraft token van Xbox token mislukt. Zorg ervoor dat u Minecraft in Xbox heeft, of probeer het opnieuw.
   loginXboxAgeRestricted: Inloggen op Xbox mislukt vanwege een leeftijdsprobleem. Zorg ervoor dat de leeftijd is ingesteld voor uw Microsoft-account en dat deze boven de 18 is.
-  loginXboxFailed: Inloggen op Xbox met Microsoft token mislukt. Zorg ervoor dat u een onafhankelijk Xbox-account heeft voor uw Microsoft-account. Probeer het opnieuw.
+  loginXboxFailed: Er is een onbekende fout opgetreden bij het aanmelden bij Xbox. Probeer het later opnieuw.
+  loginXboxServiceUnavailable: De aanmeldservice van Xbox is tijdelijk niet beschikbaar (HTTP {status}). Probeer het later opnieuw.
+  loginXboxTimeout: De time-out voor het aanmeldverzoek bij Xbox is verstreken. Controleer uw netwerkverbinding en probeer het opnieuw.
+  loginXboxConnectionFailed: Kan geen verbinding maken met de aanmeldservice van Xbox. Controleer uw netwerkverbinding en proxyinstellingen.
+  loginXboxHttpError: Aanmelden bij Xbox is mislukt (HTTP {status}). Probeer het later opnieuw.
   noProfileForNewUser: Geen spelprofiel gevonden! Als u een nieuwe Minecraft-gebruiker bent, log dan minstens één keer in met de officiële Minecraft launcher.
   requestFailed: Inloggen mislukt, wij weten de exacte reden niet. Probeer het opnieuw.
   requireEmail: E-mail is verplicht

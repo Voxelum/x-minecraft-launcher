@@ -8,7 +8,7 @@ import { XBoxResponse, normalizeSkinData } from '../user'
 import { UserTokenStorage } from '../userTokenStore'
 import { UserAccountSystem } from './AccountSystem'
 import { getNormalizeException } from '~/infra/errors/error_normalize'
-import { isAccountSuspendedError, toMicrosoftTokenException } from './MicrosoftAuthErrors'
+import { classifyXboxFailure, isAccountSuspendedError, toMicrosoftTokenException } from './MicrosoftAuthErrors'
 import {
   MICROSOFT_GRAPH_USER_READ_SCOPE,
   MicrosoftOAuthClient,
@@ -196,25 +196,6 @@ export class MicrosoftAccountSystem implements UserAccountSystem {
   }
 
   protected async loginMicrosoft(microsoftEmailAddress: string, oauthCode: string | undefined, useDeviceCode: boolean, directRedirectToLauncher: boolean, signal: AbortSignal, slientOnly = false) {
-    // XErr codes from XSTS /authorize that are "user state, not a bug" --
-    // child account, missing Xbox profile, age/region issues, banned, etc.
-    // See issue #1445. We still throw a UserException so the UI can deep-link
-    // the user to the fix (xErrRedirect), but we don't surface these as
-    // telemetry exceptions (they are not actionable for us as developers).
-    //
-    // XErr code -> classified reason for the UI. Mapped from
-    // https://learn.microsoft.com/en-us/gaming/gdk/_content/gc/reference/system/xstsruntimes/enums/xsts_token_error_code
-    // and observed App Insights samples.
-    const xErrReasonMap: Record<number, NonNullable<Extract<UserException['exception'], { type: 'userExchangeXboxTokenFailed' }>['reason']>> = {
-      2148916227: 'BANNED',                       // Account is banned
-      2148916233: 'NO_XBOX_PROFILE',              // No Xbox profile -- must create one (redirect: CreateAccount)
-      2148916235: 'REGION_LOCKED',                // Xbox Live not available in the user's region
-      2148916236: 'ADULT_VERIFICATION_REQUIRED',  // Adult verification required (KR)
-      2148916237: 'ADULT_VERIFICATION_REQUIRED',  // Adult verification required (KR)
-      2148916238: 'CHILD_ACCOUNT',                // Child account -- must be added to Microsoft Family (redirect: AddChildToFamily)
-    }
-    const knownXErrCodes = new Set(Object.keys(xErrReasonMap).map(Number))
-    const isKnownXErr = (e: any) => typeof e?.XErr !== 'undefined' && knownXErrCodes.has(Number(e.XErr))
     const isExpectedAuthFailure = (e: any) => {
       if (!e) return false
       if (e.name === 'AbortError') return true
@@ -222,7 +203,6 @@ export class MicrosoftAccountSystem implements UserAccountSystem {
       // Minecraft" -- expected, see issue #1442.
       if (e.name === 'ProfileNotFoundError') return true
       if (e.name === 'MicrosoftOAuthSlientFailed') return true
-      if (isKnownXErr(e)) return true
       // 429/408 from login_with_xbox is transient. When the authenticator
       // uses its built-in undici fetch + RetryAgent, undici retries it
       // before we ever see it. When the caller injected its own fetch (e.g.
@@ -266,38 +246,24 @@ export class MicrosoftAccountSystem implements UserAccountSystem {
       throw toMicrosoftTokenException(e)
     })
 
-    const isBadXstsResponse = (xstsResponse: XBoxResponse) => !xstsResponse.DisplayClaims || !xstsResponse.DisplayClaims.xui
+    const isBadXstsResponse = (response: XBoxResponse) => !response?.Token || !response.DisplayClaims?.xui?.[0]?.uhs
 
     this.logger.log('Successfully get Microsoft access token')
     const oauthAccessToken = result.accessToken
     const { liveXstsResponse, minecraftXstsResponse } = await this.authenticator.acquireXBoxToken(oauthAccessToken, signal).catch((e) => {
-      logError(e)
-      const xErr = Number(e.XErr)
-      const reason = xErrReasonMap[xErr]
-      // Preserve the legacy `NO_ACCOUNT` / `BAD_AGE` reasons so older UI
-      // builds still pick the right friendly message while the new
-      // granular reasons drive the new code paths.
-      const legacyReason: 'NO_ACCOUNT' | 'BAD_AGE' | undefined =
-        reason === 'NO_XBOX_PROFILE'
-          ? 'NO_ACCOUNT'
-          : (reason === 'CHILD_ACCOUNT' || reason === 'ADULT_VERIFICATION_REQUIRED' || reason === 'BANNED')
-              ? 'BAD_AGE'
-              : undefined
+      const failure = classifyXboxFailure(e)
+      this.logger.warn('Xbox token exchange failed', failure)
       this.app.emit('microsoft-auth-telemetry', {
         name: 'microsoft-auth-xbox-failed',
         properties: {
           ...(attemptId ? { authAttemptId: attemptId } : {}),
-          reason: reason ?? legacyReason ?? 'unknown',
-          xErrKnown: Boolean(reason),
+          reason: failure.reason ?? (failure.status ? 'http_error' : 'unknown'),
+          xErrKnown: Boolean(failure.xErr && failure.reason),
+          ...(failure.stage ? { stage: failure.stage } : {}),
+          ...(failure.status ? { status: failure.status } : {}),
         },
       })
-      throw new UserException({
-        type: 'userExchangeXboxTokenFailed',
-        reason: reason ?? legacyReason,
-        xErr: Number.isFinite(xErr) ? xErr : undefined,
-        xErrMessage: typeof e?.Message === 'string' ? e.Message : undefined,
-        xErrRedirect: typeof e?.Redirect === 'string' ? e.Redirect : undefined,
-      }, 'Failed to exchange Xbox token', { cause: e })
+      throw new UserException(failure, 'Failed to exchange Xbox token')
     })
 
     const aquireAccessToken = async (xstsResponse: XBoxResponse) => {
@@ -309,7 +275,7 @@ export class MicrosoftAccountSystem implements UserAccountSystem {
             reason: 'BAD_XSTS',
           },
         })
-        throw new UserException({ type: 'userExchangeXboxTokenFailed', reason: 'BAD_XSTS' }, 'Invalid XSTS response ' + JSON.stringify(xstsResponse))
+        throw new UserException({ type: 'userExchangeXboxTokenFailed', stage: 'xsts', reason: 'BAD_XSTS' }, 'Invalid XSTS response')
       }
 
       this.logger.log('Successfully login Xbox')
@@ -434,7 +400,7 @@ export class MicrosoftAccountSystem implements UserAccountSystem {
 
     const acquireXboxAvatar = async (xstsResponse: XBoxResponse) => {
       if (isBadXstsResponse(xstsResponse)) {
-        throw new Error('Invalid XSTS response ' + JSON.stringify(xstsResponse))
+        throw new Error('Invalid XSTS response')
       }
       const xboxGameProfile = await this.authenticator.getXboxGameProfile(xstsResponse.DisplayClaims.xui[0].xid, xstsResponse.DisplayClaims.xui[0].uhs, xstsResponse.Token, signal)
       return xboxGameProfile.profileUsers[0].settings.find(v => v.id === 'PublicGamerpic')?.value

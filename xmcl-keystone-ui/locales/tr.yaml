@@ -850,7 +850,11 @@ loginError:
   invalidCredentials: Geçersiz kimlik bilgileri. Geçersiz kullanıcı adı veya şifre.
   loginMinecraftByXboxFailed: Xbox belirteci ile Minecraft belirteci takas edilemedi. Lütfen Xbox'ta Minecraft'a sahip olduğunuzdan emin olun veya tekrar deneyin.
   loginXboxAgeRestricted: Yaş sorunu nedeniyle Xbox'a giriş yapılamadı. Lütfen Microsoft hesabınızda yaşın ayarlandığından ve 18 yaşın üzerinde olduğundan emin olun.
-  loginXboxFailed: Microsoft belirteci ile Xbox'a giriş yapılamadı. Lütfen Microsoft hesabınıza bağımsız bir Xbox hesabınız olduğundan emin olun. Lütfen tekrar deneyin.
+  loginXboxFailed: Xbox’ta oturum açılırken bilinmeyen bir hata oluştu. Daha sonra tekrar deneyin.
+  loginXboxServiceUnavailable: Xbox oturum açma hizmeti geçici olarak kullanılamıyor (HTTP {status}). Daha sonra tekrar deneyin.
+  loginXboxTimeout: Xbox oturum açma isteği zaman aşımına uğradı. Ağ bağlantınızı kontrol edip tekrar deneyin.
+  loginXboxConnectionFailed: Xbox oturum açma hizmetine bağlanılamadı. Ağ bağlantınızı ve proxy ayarlarınızı kontrol edin.
+  loginXboxHttpError: Xbox’ta oturum açılamadı (HTTP {status}). Daha sonra tekrar deneyin.
   noProfileForNewUser: Oyun profili bulunamadı! Yeni bir Minecraft kullanıcısıysanız, lütfen Minecraft resmi başlatıcısında en az bir kez giriş yapın.
   requestFailed: Giriş başarısız, kesin nedenini bilmiyoruz. Lütfen tekrar deneyin.
   requireEmail: E-posta gereklidir

@@ -841,7 +841,11 @@ loginError:
   invalidCredentials: 잘못된 자격 증명입니다. 잘못된 사용자 이름 또는 비밀번호입니다.
   loginMinecraftByXboxFailed: Xbox 토큰으로 마인크래프트 토큰 교환에 실패했습니다. Xbox에 마인크래프트가 있는지 확인하거나 다시 시도하세요.
   loginXboxAgeRestricted: 나이 문제로 인해 Xbox 로그인에 실패했습니다. Microsoft 계정에 나이가 설정되어 있고 18세 이상인지 확인하세요.
-  loginXboxFailed: Microsoft 토큰으로 Xbox 로그인에 실패했습니다. Microsoft 계정과 독립적인 Xbox 계정이 있는지 확인하세요. 다시 시도하세요.
+  loginXboxFailed: Xbox 로그인 중 알 수 없는 오류가 발생했습니다. 잠시 후 다시 시도하세요.
+  loginXboxServiceUnavailable: Xbox 로그인 서비스를 일시적으로 사용할 수 없습니다 (HTTP {status}). 잠시 후 다시 시도하세요.
+  loginXboxTimeout: Xbox 로그인 요청 시간이 초과되었습니다. 네트워크 연결을 확인한 후 다시 시도하세요.
+  loginXboxConnectionFailed: Xbox 로그인 서비스에 연결할 수 없습니다. 네트워크 연결과 프록시 설정을 확인하세요.
+  loginXboxHttpError: Xbox 로그인에 실패했습니다 (HTTP {status}). 잠시 후 다시 시도하세요.
   noProfileForNewUser: 게임 프로필을 찾을 수 없습니다! 새로운 마인크래프트 사용자라면, 마인크래프트 공식 런처에서 최소 한 번은 로그인하세요.
   requestFailed: 로그인에 실패했습니다. 정확한 이유를 알 수 없습니다. 다시 시도하세요.
   requireEmail: 이메일이 필요합니다
