@@ -947,6 +947,9 @@ loginError:
   noProfileForNewUser: Профіль гри не знайдено! Якщо ви новий користувач Minecraft, будь ласка, увійдіть принаймні один раз в офіційному лаунчері Minecraft.
   requestFailed: Помилка входу, точна причина невідома. Будь ласка, спробуйте ще раз.
   xboxErrorGuideHint: Виникла проблема із входом? Подивіться як це виправити.
+  readGuideFirstBanner: СПОЧАТКУ ПРОЧИТАЙТЕ ЦЕЙ ГАЙД ПЕРЕД ТИМ, ЯК ПИСАТИ В ПІДТРИМКУ!
+  microsoftLoginHelpCard: Не вдається увійти в Microsoft або Minecraft запускається в Демо-режимі? Спочатку прочитайте покроковий гайд.
+  demoReadGuideBanner: ДЕМО-РЕЖИМ — СПОЧАТКУ ПРОЧИТАЙТЕ ГАЙД ПЕРЕД ТИМ, ЯК ПИСАТИ!
   openLoginGuide: Як це виправити (Гайд)
   openDiscordSupport: Не допомогло? Наш Discord
   requireEmail: Електронна пошта обов'язкова

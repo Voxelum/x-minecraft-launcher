@@ -995,6 +995,9 @@ loginError:
   timeout: Tiempo de espera de inicio de sesión. Vuelve a intentarlo o revisa tu red.
   loginCanceled: Se canceló el inicio de sesión de Microsoft.
   xboxErrorGuideHint: ¿Tienes problemas para iniciar sesión? Aprende cómo solucionar problemas de inicio de sesión de Microsoft y Xbox.
+  readGuideFirstBanner: "¡LEE ESTA GUÍA PRIMERO ANTES DE PEDIR AYUDA!"
+  microsoftLoginHelpCard: "¿No puedes iniciar sesión en Microsoft o te sale el modo Demo? Lee la guía paso a paso antes de pedir soporte."
+  demoReadGuideBanner: "MODO DEMO — ¡LEE LA GUÍA PRIMERO ANTES DE PREGUNTAR!"
   openLoginGuide: Cómo solucionar este problema
   openDiscordSupport: ¿Aún necesitas ayuda? Únete a nuestro Discord
 logsCrashes:

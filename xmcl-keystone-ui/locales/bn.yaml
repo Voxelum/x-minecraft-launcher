@@ -974,6 +974,9 @@ loginError:
   timeout: লগইনের সময়সীমা পার হয়ে গেছে। অনুগ্রহ করে আবার চেষ্টা করুন বা আপনার নেটওয়ার্ক পরীক্ষা করুন।
   loginCanceled: Microsoft সাইন-ইন বাতিল করা হয়েছে।
   xboxErrorGuideHint: সাইন ইন করতে সমস্যা হচ্ছে? Microsoft এবং Xbox লগইন সমস্যা সমাধানের উপায় জানুন।
+  readGuideFirstBanner: "সাহায্য চাওয়ার আগে প্রথমে এই গাইডটি পড়ুন!"
+  microsoftLoginHelpCard: "Microsoft-এ সাইন ইন করতে পারছেন না বা ডেমো মোডে আটকে আছেন? সাপোর্টে লেখার আগে ধাপে ধাপে গাইডটি পড়ুন।"
+  demoReadGuideBanner: "ডেমো মোড — জিজ্ঞাসা করার আগে প্রথমে গাইডটি পড়ুন!"
   openLoginGuide: কীভাবে এই সমস্যার সমাধান করবেন
   openDiscordSupport: এখনও সাহায্য প্রয়োজন? আমাদের Discord-এ যোগ দিন
 logsCrashes:

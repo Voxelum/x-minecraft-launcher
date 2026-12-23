@@ -868,6 +868,9 @@ loginError:
   timeout: Tempo de login expirado. Tente novamente ou verifique sua rede.
   loginCanceled: O login da Microsoft foi cancelado.
   xboxErrorGuideHint: Está com problemas para entrar? Saiba como corrigir problemas de login da Microsoft e do Xbox.
+  readGuideFirstBanner: "LEIA ESTE GUIA PRIMEIRO ANTES DE PEDIR AJUDA!"
+  microsoftLoginHelpCard: "Não consegue entrar na conta Microsoft ou está preso no modo Demo? Leia o guia passo a passo antes de pedir suporte."
+  demoReadGuideBanner: "MODO DEMO — LEIA O GUIA PRIMEIRO ANTES DE PERGUNTAR!"
   openLoginGuide: Como corrigir este problema
   openDiscordSupport: Ainda precisa de ajuda? Entre no nosso Discord
   cyrillicNotAllowed: Caracteres cirílicos não são permitidos

@@ -7,15 +7,14 @@
   />
   <div
     v-else
-    class="login-form-container overflow-auto mx-auto w-full h-full max-w-md px-6 py-8 flex flex-col"
+    class="login-form-container overflow-auto mx-auto w-full h-full max-w-md px-6 py-5 flex flex-col"
   >
-    <!-- Header / Branding Area -->
-    <div class="login-form-branding flex flex-col items-center mb-2">
+    <div class="login-form-branding flex flex-col items-center mb-1">
       <div
-        class="w-16 h-16 rounded-2xl flex items-center justify-center mb-4 flex-shrink-0"
+        class="w-14 h-14 rounded-2xl flex items-center justify-center mb-2 flex-shrink-0"
         style="background-color: rgba(var(--v-theme-primary), 0.12)"
       >
-        <v-icon size="32" color="primary">person</v-icon>
+        <v-icon size="28" color="primary">person</v-icon>
       </div>
     </div>
 
@@ -110,7 +109,42 @@
       rounded="lg"
       class="text-left text-sm min-h-[min-content]"
     >
-      {{ errorMessage }}
+      <div>{{ errorMessage }}</div>
+      <div
+        v-if="isMicrosoftAuthError"
+        class="mt-2 pt-2 border-t flex flex-col gap-1.5"
+        style="border-color: rgba(var(--v-theme-error), 0.35)"
+        data-testid="microsoft-error-help"
+      >
+        <div class="flex items-start gap-1.5 text-sm font-black uppercase tracking-wide leading-snug">
+          <v-icon size="18" color="error" class="shrink-0 mt-0.5">warning</v-icon>
+          <span>{{ t('loginError.readGuideFirstBanner') }}</span>
+        </div>
+        <div class="text-xs opacity-90 leading-snug">
+          {{ t('loginError.xboxErrorGuideHint') }}
+        </div>
+        <div class="flex flex-wrap items-center gap-2 pt-0.5">
+          <v-btn
+            color="warning"
+            variant="flat"
+            size="small"
+            class="font-bold rounded-lg flex-grow"
+            :href="microsoftLoginGuideUrl"
+            target="browser"
+          >
+            <v-icon start size="16">menu_book</v-icon>
+            {{ t('loginError.openLoginGuide') }}
+          </v-btn>
+          <a
+            target="browser"
+            href="https://discord.gg/r7Sz9cAUSu"
+            class="flex items-center justify-center gap-1 text-xs opacity-80 hover:opacity-100 hover:underline font-medium px-1"
+          >
+            <v-icon size="14">xmcl:discord</v-icon>
+            {{ t('loginError.openDiscordSupport') }}
+          </a>
+        </div>
+      </div>
     </v-alert>
 
     <v-checkbox
@@ -170,37 +204,38 @@
       </a>
     </v-alert>
 
-    <div class="mt-4 flex flex-col gap-3 items-center text-sm font-medium">
+    <div class="mt-2 flex flex-col gap-2 items-center text-sm font-medium">
       <div
-        v-if="errorMessage && isMicrosoftAuthError"
-        class="flex flex-col gap-2 rounded-xl p-3 text-sm text-left border w-full backdrop-blur-sm"
+        v-if="authority === AUTHORITY_MICROSOFT && !isMicrosoftAuthError"
+        class="flex flex-col gap-1.5 rounded-xl p-3 text-left border-2 w-full backdrop-blur-sm"
         style="
-          background: rgba(var(--v-theme-error), 0.08);
-          border-color: rgba(var(--v-theme-error), 0.2);
+          background: rgba(var(--v-theme-warning), 0.12);
+          border-color: rgba(var(--v-theme-warning), 0.55);
         "
-        data-testid="microsoft-error-help"
+        data-testid="microsoft-login-guide-card"
       >
-        <div class="text-xs opacity-90 font-medium">
-          {{ t('loginError.xboxErrorGuideHint') }}
+        <div
+          class="flex items-start gap-1.5 text-sm font-black uppercase tracking-wide leading-snug"
+          style="color: rgb(var(--v-theme-warning))"
+        >
+          <v-icon size="18" color="warning" class="shrink-0 mt-0.5">menu_book</v-icon>
+          <span>{{ t('loginError.readGuideFirstBanner') }}</span>
         </div>
-        <div class="flex flex-col gap-1.5 pt-1">
-          <a
-            target="browser"
-            href="https://xmcl.app/en/guide/microsoft-login-issues"
-            class="flex items-center gap-1.5 text-xs text-amber-500 hover:underline font-medium"
-          >
-            <v-icon size="14">help_outline</v-icon>
-            {{ t('loginError.openLoginGuide') }}
-          </a>
-          <a
-            target="browser"
-            href="https://discord.gg/r7Sz9cAUSu"
-            class="flex items-center gap-1.5 text-xs text-primary hover:underline font-medium"
-          >
-            <v-icon size="14">xmcl:discord</v-icon>
-            {{ t('loginError.openDiscordSupport') }}
-          </a>
+        <div class="text-xs opacity-85 leading-snug">
+          {{ t('loginError.microsoftLoginHelpCard') }}
         </div>
+        <v-btn
+          color="warning"
+          variant="flat"
+          size="small"
+          block
+          class="font-bold rounded-lg"
+          :href="microsoftLoginGuideUrl"
+          target="browser"
+        >
+          <v-icon start size="15">open_in_new</v-icon>
+          {{ t('loginError.openLoginGuide') }}
+        </v-btn>
       </div>
       <a
         v-if="authority === AUTHORITY_MICROSOFT"
@@ -552,12 +587,27 @@ const { refresh: onLogin, error } = useRefreshable(async () => {
   select(profile.id)
   if (isDemoUserProfile(profile)) {
     notify({
-      level: 'info',
-      title: t('user.demoLoginTitle'),
+      level: 'warning',
+      title: `${t('user.demoLoginTitle')} — ${t('loginError.readGuideFirstBanner')}`,
       body: t('user.demoLoginBody'),
+      operations: [
+        {
+          text: t('loginError.openLoginGuide'),
+          icon: 'menu_book',
+          handler() {
+            window.open(microsoftLoginGuideUrl.value, 'browser')
+          },
+        },
+      ],
     })
   }
   emit('login', profile)
+})
+
+const { locale } = useI18n()
+const microsoftLoginGuideUrl = computed(() => {
+  const lang = locale.value.toLowerCase().startsWith('uk') ? 'uk' : 'en'
+  return `https://xmcl.app/${lang}/guide/microsoft-login-issues`
 })
 
 const isMicrosoftAuthError = computed(
@@ -571,14 +621,14 @@ watch(error, (err) => {
     notify({
       level: 'error',
       title: errorMessage.value || t('loginError.requestFailed'),
-      body: t('loginError.xboxErrorGuideHint'),
+      body: `${t('loginError.readGuideFirstBanner')} ${t('loginError.xboxErrorGuideHint')}`,
       key: 'microsoft-login-error-help',
       operations: [
         {
           text: t('loginError.openLoginGuide'),
-          icon: 'help_outline',
+          icon: 'menu_book',
           handler() {
-            window.open('https://xmcl.app/en/guide/microsoft-login-issues', 'browser')
+            window.open(microsoftLoginGuideUrl.value, 'browser')
           },
         },
         {
@@ -636,7 +686,7 @@ watch(
 .login-form-container {
   container-type: size;
   container-name: login-form;
-  gap: 1.2rem;
+  gap: 0.9rem;
 }
 
 @container login-form (max-height: 480px) {

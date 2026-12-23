@@ -884,6 +884,9 @@ loginError:
   loginXboxRegionLocked: お使いのアカウントの地域ではXbox Liveをご利用いただけません。Microsoftアカウント設定で国/地域を変更して、もう一度お試しください。
   loginCanceled: Microsoftサインインがキャンセルされました。
   xboxErrorGuideHint: サインインでお困りですか？MicrosoftおよびXboxのログイン問題の解決方法をご確認ください。
+  readGuideFirstBanner: "質問する前に、まずこのガイドをお読みください！"
+  microsoftLoginHelpCard: "Microsoft にサインインできない、またはデモモードになる場合は、サポートに質問する前に手順ガイドをご確認ください。"
+  demoReadGuideBanner: "デモモード — 質問する前にまずガイドをお読みください！"
   openLoginGuide: この問題の解決方法
   openDiscordSupport: サポートが必要ですか？Discordに参加する
 logsCrashes:

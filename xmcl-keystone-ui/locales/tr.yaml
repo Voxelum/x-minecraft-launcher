@@ -872,6 +872,9 @@ loginError:
   loginXboxRegionLocked: Xbox Live, hesabınızın bölgesinde kullanılamıyor. Lütfen Microsoft hesap ayarlarından Microsoft hesabınızın ülkesini/bölgesini değiştirin ve tekrar deneyin.
   loginCanceled: Microsoft girişi iptal edildi.
   xboxErrorGuideHint: Giriş yapmakta sorun mu yaşıyorsunuz? Microsoft ve Xbox giriş sorunlarını nasıl çözeceğinizi öğrenin.
+  readGuideFirstBanner: "YARDIM İSTEMEDEN ÖNCE LÜTFEN BU REHBERİ OKUYUN!"
+  microsoftLoginHelpCard: "Microsoft hesabına giriş yapamıyor musunuz veya Demo modunda mı kalıyorsunuz? Destek istemeden önce adım adım rehberi okuyun."
+  demoReadGuideBanner: "DEMO MODU — SORMADAN ÖNCE ÖNCE REHBERİ OKUYUN!"
   openLoginGuide: Bu sorun nasıl çözülür
   openDiscordSupport: Hâlâ yardıma mı ihtiyacınız var? Discord'umuza katılın
 logsCrashes:

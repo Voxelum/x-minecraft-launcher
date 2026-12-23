@@ -9,6 +9,39 @@
         show-inline-delete
       />
 
+      <div
+        v-if="isCurrentUserDemo"
+        class="mx-3 mb-2 p-3 rounded-xl border-2 flex flex-col gap-2 flex-shrink-0"
+        style="
+          background: rgba(var(--v-theme-warning), 0.14);
+          border-color: rgba(var(--v-theme-warning), 0.6);
+        "
+        data-testid="me-demo-guide-banner"
+      >
+        <div
+          class="flex items-start gap-1.5 text-sm font-black uppercase tracking-wide leading-snug"
+          style="color: rgb(var(--v-theme-warning))"
+        >
+          <v-icon size="18" color="warning" class="shrink-0 mt-0.5">warning</v-icon>
+          <span>{{ t('loginError.demoReadGuideBanner') }}</span>
+        </div>
+        <div class="text-[11px] opacity-90 leading-snug">
+          {{ t('user.demoLoginBody') }}
+        </div>
+        <v-btn
+          color="warning"
+          variant="flat"
+          size="small"
+          block
+          class="font-bold rounded-lg text-xs"
+          :href="microsoftLoginGuideUrl"
+          target="browser"
+        >
+          <v-icon start size="15">menu_book</v-icon>
+          {{ t('loginError.openLoginGuide') }}
+        </v-btn>
+      </div>
+
       <!-- Skin & Cape Card -->
       <div class="skin-cape-card surface-panel mx-3 mt-1 mb-2 flex-shrink-0 overflow-hidden">
         <!-- 3D Model with edit controls -->
@@ -339,13 +372,18 @@ import { UserSkinModel, useUserSkin } from '@/composables/userSkin'
 import { vRovingTabindex } from '@/directives/rovingTabindex'
 import { vSharedTooltip } from '@/directives/sharedTooltip'
 import { injection } from '@/util/inject'
-import { MinecraftFriendsServiceKey } from '@xmcl/runtime-api'
+import { MinecraftFriendsServiceKey, isDemoUserProfile } from '@xmcl/runtime-api'
 import type { MinecraftFriend } from '@xmcl/runtime-api'
 import { useId } from 'vue'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 
 const { userProfile, gameProfile } = injection(kUserContext)
+const isCurrentUserDemo = computed(() => isDemoUserProfile(userProfile.value))
+const microsoftLoginGuideUrl = computed(() => {
+  const lang = locale.value.toLowerCase().startsWith('uk') ? 'uk' : 'en'
+  return `https://xmcl.app/${lang}/guide/microsoft-login-issues`
+})
 const {
   data: friendsData,
   loading: friendsLoading,

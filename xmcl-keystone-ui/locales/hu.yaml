@@ -900,6 +900,9 @@ loginError:
   loginXboxNoXboxProfile: Ehhez a Microsoft-fiókhoz még nem tartozik Xbox profil. Nyisd meg a(z) {url} oldalt egy profil létrehozásához, majd próbáld újra.
   loginXboxRegionLocked: Az Xbox Live nem érhető el a Microsoft-fiókod régiójában. Módosítsd az országot/régiót a fiókbeállításokban, majd próbáld újra.
   xboxErrorGuideHint: Gondod akadt a bejelentkezéssel? Nézd meg, hogyan javíthatók a Microsoft és Xbox bejelentkezési problémák.
+  readGuideFirstBanner: "ELŐSZÖR OLVASD EL EZT AZ ÚTMUTATÓT, MIELŐTT SEGÍTSÉGET KÉRSZ!"
+  microsoftLoginHelpCard: "Nem tudsz bejelentkezni a Microsoft-fiókodba, vagy Demó módban indul a játék? Először olvasd el a lépésről lépésre útmutatót."
+  demoReadGuideBanner: "DEMÓ MÓD — ELŐSZÖR OLVASD EL AZ ÚTMUTATÓT, MIELŐTT KÉRDEZEL!"
   openLoginGuide: A probléma megoldása
   openDiscordSupport: Még mindig segítségre van szükséged? Csatlakozz a Discordunkhoz
 logsCrashes:
