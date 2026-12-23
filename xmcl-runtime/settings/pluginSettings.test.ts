@@ -6,11 +6,17 @@ import { writeFile as writeFileAtomically } from 'atomically'
 
 vi.mock('atomically', () => ({ writeFile: vi.fn() }))
 
+function savedSettings() {
+  const [path, content] = vi.mocked(writeFileAtomically).mock.calls.at(-1)!
+  expect(path).toBe(join('/mock/app/data', 'setting.json'))
+  return JSON.parse(String(content))
+}
+
 vi.mock('~/infra/recoverRestore', () => ({ recoverRestore: vi.fn().mockResolvedValue(undefined) }))
 
 vi.mock('fs-extra', () => ({
   readJson: vi.fn(),
-  writeJson: vi.fn(),
+  access: vi.fn(),
 }))
 
 vi.mock('~/service', () => ({
@@ -77,12 +83,12 @@ describe('pluginSettings', () => {
   })
 
   test('preserves globalVmOptions and globalPrependCommand in setting.json without mutating java.json', async () => {
-    vi.mocked(fsExtra.readJson).mockResolvedValueOnce({
+    vi.mocked(fsExtra.readJson).mockResolvedValue({
       globalJava: '/java/21',
       globalVmOptions: ['-Dexample=a b'],
       globalPrependCommand: 'gamemoderun mangohud',
     })
-    vi.mocked(fsExtra.writeJson).mockResolvedValue(undefined)
+    vi.mocked(writeFileAtomically).mockResolvedValue(undefined)
 
     const { pluginSettings } = await import('./pluginSettings')
     await pluginSettings(mockApp, mockManifest)
@@ -92,7 +98,7 @@ describe('pluginSettings', () => {
     expect(mockState.globalPrependCommand).toBe('gamemoderun mangohud')
     subscribeCallback!()
     await registeredDisposer!()
-    expect(vi.mocked(fsExtra.writeJson).mock.calls[0][1]).toMatchObject({
+    expect(savedSettings()).toMatchObject({
       globalVmOptions: ['-Dexample=a b'],
       globalPrependCommand: 'gamemoderun mangohud',
     })
@@ -101,7 +107,7 @@ describe('pluginSettings', () => {
   test('maintenance rejects direct persistent config and retains saver errors for explicit drain', async () => {
     vi.useFakeTimers()
     vi.mocked(fsExtra.readJson).mockResolvedValue({})
-    vi.mocked(fsExtra.writeJson).mockRejectedValue(new Error('disk busy'))
+    vi.mocked(writeFileAtomically).mockRejectedValue(new Error('disk busy'))
     const { pluginSettings } = await import('./pluginSettings')
     const { getRestoreGate } = await import('~/infra/restoreGate')
     await pluginSettings(mockApp, mockManifest)
@@ -109,46 +115,42 @@ describe('pluginSettings', () => {
     await vi.advanceTimersByTimeAsync(1000)
     const gate = getRestoreGate(mockApp)
     await expect(gate.enter(() => {})).rejects.toThrow('disk busy')
-    vi.mocked(fsExtra.writeJson).mockResolvedValue(undefined)
+    vi.mocked(writeFileAtomically).mockResolvedValue(undefined)
     subscribeCallback!()
     await gate.enter(() => {})
     expect(() => mockState.localeSet('de')).toThrow('maintenance')
     expect(() => mockState.onlineSet(true)).not.toThrow()
     expect(mockState.online).toBe(true)
-    const before = vi.mocked(fsExtra.writeJson).mock.calls.length
+    const before = vi.mocked(writeFileAtomically).mock.calls.length
     gate.publish(() => mockState.config(SettingSchema.parse({ locale: 'zh-CN' })))
     await registeredDisposer!()
-    expect(fsExtra.writeJson).toHaveBeenCalledTimes(before)
+    expect(writeFileAtomically).toHaveBeenCalledTimes(before)
     gate.release(true)
     expect(() => mockState.localeSet('de')).toThrow('maintenance')
   })
 
   test('Java update flush persists global settings and propagates save errors', async () => {
     vi.mocked(fsExtra.readJson).mockResolvedValue({})
-    vi.mocked(fsExtra.writeJson).mockRejectedValue(new Error('settings save failed'))
+    vi.mocked(writeFileAtomically).mockRejectedValue(new Error('settings save failed'))
     const { pluginSettings } = await import('./pluginSettings')
     const { getRestoreGate } = await import('~/infra/restoreGate')
     await pluginSettings(mockApp, mockManifest)
     subscribeCallback!()
     await expect(getRestoreGate(mockApp).flushWriters('java-update')).rejects.toThrow('settings save failed')
-    expect(fsExtra.writeJson).toHaveBeenCalledOnce()
+    expect(writeFileAtomically).toHaveBeenCalledOnce()
   })
 
   test('loads and persists explicit AppImage ownership through the settings saver', async () => {
     vi.useFakeTimers()
     vi.mocked(fsExtra.readJson).mockResolvedValue({ appImageUpdateMode: 'self-managed' })
-    vi.mocked(fsExtra.writeJson).mockResolvedValue(undefined)
+    vi.mocked(writeFileAtomically).mockResolvedValue(undefined)
     const { pluginSettings } = await import('./pluginSettings')
     await pluginSettings(mockApp, mockManifest)
     expect(mockState.appImageUpdateMode).toBe('self-managed')
     mockState.appImageUpdateModeSet('external')
     subscribeCallback!()
     await vi.advanceTimersByTimeAsync(1100)
-    expect(fsExtra.writeJson).toHaveBeenLastCalledWith(
-      join('/mock/app/data', 'setting.json'),
-      expect.objectContaining({ appImageUpdateMode: 'external' }),
-      { spaces: 2 },
-    )
+    expect(savedSettings()).toMatchObject({ appImageUpdateMode: 'external' })
   })
 
   test('should load settings from setting.json', async () => {
@@ -221,10 +223,36 @@ describe('pluginSettings', () => {
     expect(mockState.enableDedicatedGPUOptimization).toBe(true)
   })
 
+  test('re-reads preferences after a transient startup error before saving local changes', async () => {
+    vi.mocked(fsExtra.readJson)
+      .mockRejectedValueOnce(Object.assign(new Error('unreadable'), { code: 'EACCES' }))
+      .mockResolvedValue({ locale: 'zh-CN', maxSockets: 57 })
+    vi.mocked(writeFileAtomically).mockResolvedValue(undefined)
+    const { pluginSettings } = await import('./pluginSettings')
+    await pluginSettings(mockApp, mockManifest)
+    expect(mockState.locale).toBe('en')
+    expect(mockLogger.warn).toHaveBeenCalledWith(expect.stringContaining('EACCES'))
+    mockState.themeSet('light')
+    subscribeCallback!()
+    await registeredDisposer!()
+    expect(savedSettings()).toMatchObject({ locale: 'zh-CN', maxSockets: 57, theme: 'light' })
+  })
+
+  test('does not replace a read-only settings file via atomic rename', async () => {
+    vi.mocked(fsExtra.readJson).mockResolvedValue({ locale: 'zh-CN' })
+    vi.mocked(fsExtra.access).mockRejectedValueOnce(Object.assign(new Error('read-only'), { code: 'EACCES' }))
+    const { pluginSettings } = await import('./pluginSettings')
+    await pluginSettings(mockApp, mockManifest)
+    mockState.localeSet('de')
+    subscribeCallback!()
+    await expect(registeredDisposer!()).rejects.toMatchObject({ code: 'EACCES' })
+    expect(writeFileAtomically).not.toHaveBeenCalled()
+  })
+
   test('should save settings when state changes', async () => {
     vi.useFakeTimers()
     vi.mocked(fsExtra.readJson).mockResolvedValue({})
-    vi.mocked(fsExtra.writeJson).mockResolvedValue(undefined)
+    vi.mocked(writeFileAtomically).mockResolvedValue(undefined)
 
     const { pluginSettings } = await import('./pluginSettings')
     await pluginSettings(mockApp, mockManifest)
@@ -239,17 +267,13 @@ describe('pluginSettings', () => {
     // Fast-forward past the debounce time (1000ms)
     await vi.advanceTimersByTimeAsync(1100)
 
-    expect(fsExtra.writeJson).toHaveBeenCalledWith(
-      join('/mock/app/data', 'setting.json'),
-      expect.any(Object),
-      { spaces: 2 },
-    )
+    expect(savedSettings()).toEqual(expect.any(Object))
   })
 
   test('should flush pending saves on dispose', async () => {
     vi.useFakeTimers()
     vi.mocked(fsExtra.readJson).mockResolvedValue({})
-    vi.mocked(fsExtra.writeJson).mockResolvedValue(undefined)
+    vi.mocked(writeFileAtomically).mockResolvedValue(undefined)
 
     const { pluginSettings } = await import('./pluginSettings')
     await pluginSettings(mockApp, mockManifest)
@@ -266,10 +290,10 @@ describe('pluginSettings', () => {
     await registeredDisposer!()
 
     // Should have flushed the save
-    expect(fsExtra.writeJson).toHaveBeenCalled()
+    expect(writeFileAtomically).toHaveBeenCalled()
   })
 
-  test('should not propagate writeJson failure as unhandled rejection', async () => {
+  test('should not propagate atomic write failure as unhandled rejection', async () => {
     // Regression: 0.56.7 telemetry showed `Error: EPERM ... open setting.json`
     // hitting 153 users (1.48%→2.44%). The saver previously let writeJson
     // errors bubble up as unhandled rejections that landed in trackException.
@@ -278,7 +302,7 @@ describe('pluginSettings', () => {
     vi.mocked(fsExtra.readJson).mockResolvedValue({})
     const epermErr: any = new Error("EPERM: operation not permitted, open 'setting.json'")
     epermErr.code = 'EPERM'
-    vi.mocked(fsExtra.writeJson).mockRejectedValue(epermErr)
+    vi.mocked(writeFileAtomically).mockRejectedValue(epermErr)
 
     const unhandled = vi.fn()
     process.on('unhandledRejection', unhandled)
@@ -292,7 +316,7 @@ describe('pluginSettings', () => {
       subscribeCallback!()
       await vi.advanceTimersByTimeAsync(1100)
 
-      expect(fsExtra.writeJson).toHaveBeenCalled()
+      expect(writeFileAtomically).toHaveBeenCalled()
       expect(mockLogger.warn).toHaveBeenCalled()
       expect(unhandled).not.toHaveBeenCalled()
     } finally {
@@ -391,7 +415,7 @@ describe('pluginSettings', () => {
   test('should save correct content when developerMode changes from false to true', async () => {
     vi.useFakeTimers()
     vi.mocked(fsExtra.readJson).mockResolvedValue({ developerMode: false })
-    vi.mocked(fsExtra.writeJson).mockResolvedValue(undefined)
+    vi.mocked(writeFileAtomically).mockResolvedValue(undefined)
 
     const { pluginSettings } = await import('./pluginSettings')
     await pluginSettings(mockApp, mockManifest)
@@ -409,8 +433,7 @@ describe('pluginSettings', () => {
     // Fast-forward past the debounce time (1000ms)
     await vi.advanceTimersByTimeAsync(1100)
 
-    expect(fsExtra.writeJson).toHaveBeenCalledWith(
-      join('/mock/app/data', 'setting.json'),
+    expect(savedSettings()).toEqual(
       {
         locale: 'en',
         appImageUpdateMode: 'external',
@@ -459,14 +482,13 @@ describe('pluginSettings', () => {
         agentControlEnabled: true,
         agentControlPort: 0,
       },
-      { spaces: 2 },
     )
   })
 
   test('should persist default value instead of malformed value when saving', async () => {
     vi.useFakeTimers()
     vi.mocked(fsExtra.readJson).mockResolvedValue({})
-    vi.mocked(fsExtra.writeJson).mockResolvedValue(undefined)
+    vi.mocked(writeFileAtomically).mockResolvedValue(undefined)
 
     const { pluginSettings } = await import('./pluginSettings')
     await pluginSettings(mockApp, mockManifest)
@@ -488,8 +510,7 @@ describe('pluginSettings', () => {
 
     // The saved data should have default values for malformed fields
     // and preserve valid values for other fields
-    expect(fsExtra.writeJson).toHaveBeenCalledWith(
-      join('/mock/app/data', 'setting.json'),
+    expect(savedSettings()).toEqual(
       {
         locale: 'en',
         appImageUpdateMode: 'external',
@@ -538,7 +559,6 @@ describe('pluginSettings', () => {
         agentControlEnabled: true,
         agentControlPort: 0,
       },
-      { spaces: 2 },
     )
   })
 })

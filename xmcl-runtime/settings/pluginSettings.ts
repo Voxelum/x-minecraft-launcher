@@ -1,5 +1,9 @@
 import { SettingSchema, Settings } from '@xmcl/runtime-api'
-import { readJson, writeJson } from 'fs-extra'
+import { writeFile } from 'atomically'
+import { access, readJson } from 'fs-extra'
+import { constants } from 'node:fs'
+import { isDeepStrictEqual } from 'node:util'
+import locales from '../../assets/locales.json'
 import { join } from 'path'
 import { LauncherAppPlugin } from '~/app'
 import { ServiceStateManager } from '~/service'
@@ -8,6 +12,19 @@ import { getRestoreGate } from '~/infra/restoreGate'
 import { recoverRestore } from '~/infra/recoverRestore'
 import { getJavaReferenceGate } from '~/java/javaReferenceGate'
 
+async function readSettings(path: string): Promise<object | undefined> {
+  try {
+    const raw: unknown = await readJson(path)
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new Error('Invalid setting.json')
+    return raw
+  } catch (e) {
+    if ((e as NodeJS.ErrnoException).code === 'ENOENT') return undefined
+    // JSON syntax errors can include excerpts of private settings in their message.
+    if (e instanceof SyntaxError) throw new Error('Invalid setting.json')
+    throw e
+  }
+}
+
 export const pluginSettings: LauncherAppPlugin = async (app) => {
   const stateManager = await app.registry.get(ServiceStateManager)
   const state = stateManager.registerStatic(new Settings(), 'settings')
@@ -15,9 +32,26 @@ export const pluginSettings: LauncherAppPlugin = async (app) => {
   const settingJsonPath = join(app.appDataPath, 'setting.json')
 
   const gate = getRestoreGate(app)
+  let previous: SettingSchema
   const saver = gate.writer(async () => {
     try {
-      await writeJson(settingJsonPath, SettingSchema.parse(state), { spaces: 2 })
+      const snapshot = SettingSchema.parse(state)
+      const output = { ...snapshot }
+      // A stale session (including one that started on fallback defaults) must
+      // not undo preferences written since it loaded. Only merge at field level.
+      const raw = await readSettings(settingJsonPath)
+      if (raw !== undefined) {
+        // Atomic rename requires directory access but can otherwise bypass a read-only file.
+        await access(settingJsonPath, constants.W_OK)
+        const disk = SettingSchema.parse(raw)
+        for (const key of Object.keys(disk) as (keyof SettingSchema)[]) {
+          if (Object.hasOwn(raw, key) && isDeepStrictEqual(snapshot[key], previous[key])) {
+            Object.assign(output, { [key]: disk[key] })
+          }
+        }
+      }
+      await writeFile(settingJsonPath, JSON.stringify(output, null, 2) + '\n')
+      previous = snapshot
     } catch (e) {
       logger.warn(`Fail to save ${settingJsonPath}`)
       logger.warn(e as Error)
@@ -36,29 +70,26 @@ export const pluginSettings: LauncherAppPlugin = async (app) => {
 
   const normalizeLocale = (locale: string) => {
     locale = locale || app.host.getLocale()
-    if (locale.startsWith('en')) {
+    if (locale.startsWith('en') && !Object.hasOwn(locales, locale)) {
       locale = 'en'
     }
     return locale
   }
 
   await recoverRestore(app)
-  await readJson(settingJsonPath).catch(() => ({})).then(async (rawData) => {
-    // SettingSchema uses .catch() for each field, so invalid fields fallback to defaults automatically
-    const data = SettingSchema.parse(rawData)
-    data.locale = normalizeLocale(data.locale)
-    state.config(data)
-  }).catch((e) => {
-    logger.error(e)
-    // Still normalize locale with defaults when everything fails
-    const data = SettingSchema.parse({})
-    data.locale = normalizeLocale(data.locale)
-    state.config(data)
-  }).finally(async () => {
-    app.registry.register(kSettings, state)
-    state.subscribeAll((mutation: string) => {
-      if (runtimeMutations.includes(mutation)) return
-      saver.schedule()
-    })
+  let data: SettingSchema
+  try {
+    data = SettingSchema.parse((await readSettings(settingJsonPath)) ?? {})
+  } catch (e) {
+    logger.warn(`Fail to load ${settingJsonPath}: ${(e as NodeJS.ErrnoException).code ?? 'invalid settings'}`)
+    data = SettingSchema.parse({})
+  }
+  data.locale = normalizeLocale(data.locale)
+  state.config(data)
+  previous = SettingSchema.parse(state)
+  app.registry.register(kSettings, state)
+  state.subscribeAll((mutation: string) => {
+    if (runtimeMutations.includes(mutation)) return
+    saver.schedule()
   })
 }
