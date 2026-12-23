@@ -125,6 +125,8 @@ test('changing the proxy route does not reuse an existing direct or tunneled soc
     bypass = false
     expect(await response()).toBe('proxy')
     expect(connects).toBe(3)
+    agent.setSystemProxyResolver(async () => { throw new Error('System proxy unavailable') })
+    await expect(response()).rejects.toThrow('System proxy unavailable')
     agent.setSystemProxyResolver(undefined)
     expect(await response()).toBe('direct')
   } finally {

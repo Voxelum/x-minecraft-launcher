@@ -80,6 +80,7 @@ export const pluginNetworkInterface: LauncherAppPlugin = (app) => {
     state.subscribe('maxSocketsSet', (val) => {
       maxConnection = val > 0 ? val : DEFAULT_MAX_HTTP_SOCKETS
     })
+    state.subscribe('config', applyProxy)
     state.subscribe('systemProxyEnabledSet', applyProxy)
     state.subscribe('httpProxySet', applyProxy)
     state.subscribe('httpProxyEnabledSet', applyProxy)
