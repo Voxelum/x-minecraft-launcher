@@ -1950,6 +1950,11 @@ server:
   clearLog: Wyczyść dziennik
   log: Dziennik serwera
   logWaiting: Dane wyjściowe serwera pojawią się tutaj po uruchomieniu.
+  logSearchPlaceholder: Szukaj w logu...
+  logMatches: 'Liczba wyników: {count}'
+  logNoMatches: Brak wyników
+  logMatchesTruncated: Wyświetlanie najnowszych {shown} z {total} wyników
+  logWindowHint: Wyświetlanie najnowszych {shown} z {total} wierszy
   remoteActionSuccess: Done.
   remoteAdmin: Zdalna administracja serwerem
   remoteAuthMethod: Uwierzytelnianie

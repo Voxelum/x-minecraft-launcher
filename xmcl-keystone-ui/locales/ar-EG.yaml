@@ -2022,6 +2022,11 @@ server:
   clearLog: مسح السجل
   log: سجل السيرفر
   logWaiting: مستني مخرجات السيرفر...
+  logSearchPlaceholder: البحث في السجل...
+  logMatches: '{count} نتائج'
+  logNoMatches: لا توجد نتائج
+  logMatchesTruncated: عرض أحدث {shown} من أصل {total} نتيجة
+  logWindowHint: عرض أحدث {shown} من أصل {total} سطر
   remoteActionSuccess: Done.
   remoteAdmin: إدارة سيرفر عن بُعد
   remoteAuthMethod: طريقة الدخول

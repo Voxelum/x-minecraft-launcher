@@ -1917,6 +1917,11 @@ server:
   clearLog: Effacer le journal
   log: Journal du serveur
   logWaiting: La sortie du serveur apparaîtra ici après le lancement.
+  logSearchPlaceholder: Rechercher dans le journal...
+  logMatches: '{count} résultats'
+  logNoMatches: Aucun résultat
+  logMatchesTruncated: Affichage des {shown} résultats les plus récents sur {total}
+  logWindowHint: Affichage des {shown} lignes les plus récentes sur {total}
   remoteActionSuccess: Done.
   remoteAdmin: Administration serveur distant
   remoteAuthMethod: Authentification

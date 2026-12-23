@@ -1477,6 +1477,11 @@ server:
   log: 'Журнал сервера'
   clearLog: 'Очистить журнал'
   logWaiting: 'Вывод сервера появится здесь после запуска.'
+  logSearchPlaceholder: Поиск по журналу...
+  logMatches: 'Найдено совпадений: {count}'
+  logNoMatches: Совпадений не найдено
+  logMatchesTruncated: Показаны последние {shown} из {total} совпадений
+  logWindowHint: Показаны последние {shown} из {total} строк
   acceptingMinecraftVersion: Принятие версии Minecraft
   creationHint: Пожалуйста, заполните адрес сервера и протестируйте сервер.
   expectedVersions: Поддерживаемые версии

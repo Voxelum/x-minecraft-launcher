@@ -1814,6 +1814,11 @@ server:
   clearLog: 로그 지우기
   log: 서버 로그
   logWaiting: 서버 출력은 시작 후 여기에 표시됩니다.
+  logSearchPlaceholder: 로그 검색...
+  logMatches: '{count}개 일치'
+  logNoMatches: 일치 항목 없음
+  logMatchesTruncated: 전체 {total}개 중 최신 {shown}개 일치 표시
+  logWindowHint: 전체 {total}줄 중 최신 {shown}줄 표시
   remoteActionSuccess: Done.
   remoteAdmin: 원격 서버 관리
   remoteAuthMethod: 인증 방식

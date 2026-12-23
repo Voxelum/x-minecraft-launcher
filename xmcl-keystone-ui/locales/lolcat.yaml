@@ -1823,6 +1823,11 @@ server:
   clearLog: CLEAR LOG
   log: SERVR LOG
   logWaiting: SERVR OUTPUT APPEARS HER AFTUR LAUNCH.
+  logSearchPlaceholder: SEARCHIN LOG...
+  logMatches: '{count} MATCHES!'
+  logNoMatches: CANNOT FIND ANY MATCHES!
+  logMatchesTruncated: SHOWIN LATEST {shown} OF {total} MATCHES
+  logWindowHint: SHOWIN LATEST {shown} OF {total} LINES
   remoteActionSuccess: DONE.
   remoteAdmin: REMOTE SERVR BOSS
   remoteAuthMethod: LOGIN WAY

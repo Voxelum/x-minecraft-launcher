@@ -2024,6 +2024,11 @@ server:
   clearLog: लॉग साफ़ करें
   log: सर्वर लॉग
   logWaiting: सर्वर आउटपुट की प्रतीक्षा है...
+  logSearchPlaceholder: लॉग में खोजें...
+  logMatches: '{count} परिणाम'
+  logNoMatches: कोई परिणाम नहीं
+  logMatchesTruncated: कुल {total} परिणामों में से नवीनतम {shown} दिखाए जा रहे हैं
+  logWindowHint: कुल {total} पंक्तियों में से नवीनतम {shown} दिखाई जा रही हैं
   remoteActionSuccess: Done.
   remoteAdmin: रिमोट सर्वर व्यवस्थापक
   remoteAuthMethod: प्रमाणीकरण

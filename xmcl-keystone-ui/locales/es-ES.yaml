@@ -1970,6 +1970,11 @@ server:
   clearLog: Borrar registro
   log: Registro del servidor
   logWaiting: La salida del servidor aparecerá aquí tras el inicio.
+  logSearchPlaceholder: Buscar en el registro...
+  logMatches: '{count} coincidencias'
+  logNoMatches: Sin coincidencias
+  logMatchesTruncated: Mostrando las {shown} coincidencias más recientes de {total}
+  logWindowHint: Mostrando las {shown} líneas más recientes de {total}
   remoteActionSuccess: Done.
   remoteAdmin: Administración de servidor remoto
   remoteAuthMethod: Autenticación

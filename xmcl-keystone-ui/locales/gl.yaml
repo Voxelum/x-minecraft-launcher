@@ -1823,6 +1823,11 @@ server:
   clearLog: Limpar rexistro
   log: Rexistro do servidor
   logWaiting: Agardando pola saída do servidor...
+  logSearchPlaceholder: Buscar no rexistro...
+  logMatches: '{count} coincidencias'
+  logNoMatches: Sen coincidencias
+  logMatchesTruncated: Amosando as {shown} coincidencias máis recentes de {total}
+  logWindowHint: Amosando as {shown} liñas máis recentes de {total}
   remoteActionSuccess: Done.
   remoteAdmin: Administración de servidor remoto
   remoteAuthMethod: Autenticación

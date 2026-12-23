@@ -1866,6 +1866,11 @@ server:
   clearLog: Napló törlése
   log: Szervernapló
   logWaiting: A szerver kimenete az indítás után itt jelenik meg.
+  logSearchPlaceholder: Napló keresése...
+  logMatches: '{count} találat'
+  logNoMatches: Nincs találat
+  logMatchesTruncated: A legfrissebb {shown} találat megjelenítése a {total} találatból
+  logWindowHint: A legfrissebb {shown} sor megjelenítése a {total} sorból
   remoteActionSuccess: Done.
   remoteAdmin: Távoli szerver adminisztráció
   remoteAuthMethod: Hitelesítés

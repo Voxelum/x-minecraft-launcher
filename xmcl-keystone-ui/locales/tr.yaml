@@ -1823,6 +1823,11 @@ server:
   clearLog: Günlüğü temizle
   log: Sunucu Günlüğü
   logWaiting: Sunucu çıktısı başlatıldıktan sonra burada görünecektir.
+  logSearchPlaceholder: Günlükte ara...
+  logMatches: '{count} eşleşme'
+  logNoMatches: Eşleşme yok
+  logMatchesTruncated: Toplam {total} eşleşmenin en yeni {shown} tanesi gösteriliyor
+  logWindowHint: Toplam {total} satırın en yeni {shown} tanesi gösteriliyor
   remoteActionSuccess: Done.
   remoteAdmin: Uzak Sunucu Yönetimi
   remoteAuthMethod: Kimlik Doğrulama

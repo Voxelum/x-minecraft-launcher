@@ -2024,6 +2024,11 @@ server:
   clearLog: Bersihkan log
   log: Log server
   logWaiting: Keluaran server akan muncul di sini setelah peluncuran.
+  logSearchPlaceholder: Cari log...
+  logMatches: '{count} hasil'
+  logNoMatches: Tidak ada hasil
+  logMatchesTruncated: Menampilkan {shown} hasil terbaru dari {total}
+  logWindowHint: Menampilkan {shown} baris terbaru dari {total}
   remoteActionSuccess: Done.
   remoteAdmin: Admin Server Jarak Jauh
   remoteAuthMethod: Autentikasi

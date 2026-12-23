@@ -1956,6 +1956,11 @@ server:
   clearLog: 清空日志
   log: 伺服端日志
   logWaiting: 啟動伺服端后，输出将显示在这里。
+  logSearchPlaceholder: 搜尋日誌...
+  logMatches: '{count} 個符合'
+  logNoMatches: 沒有符合項目
+  logMatchesTruncated: 顯示最新 {shown} / {total} 個符合項目
+  logWindowHint: 顯示最新 {shown} / {total} 行
   remoteActionSuccess: 操作完成。
   remoteAdmin: SSH 伺服端
   remoteAuthMethod: 身份驗證

@@ -323,13 +323,41 @@
                 <h2>{{ t('server.log') }}</h2>
               </div>
               <div class="flex items-center gap-2 flex-wrap justify-end">
+                <v-text-field
+                  v-model="logSearchQuery"
+                  :label="t('server.logSearchPlaceholder')"
+                  density="compact"
+                  variant="outlined"
+                  hide-details
+                  clearable
+                  class="server-log-search"
+                  data-testid="server-log-search"
+                  @keydown.esc="logSearchQuery = ''"
+                >
+                  <template #prepend-inner>
+                    <v-icon size="18" aria-hidden="true">search</v-icon>
+                  </template>
+                </v-text-field>
+                <v-chip
+                  v-if="logSearchResults"
+                  size="small"
+                  variant="tonal"
+                  :color="logSearchResults.total ? 'primary' : 'warning'"
+                  data-testid="server-log-match-count"
+                >
+                  {{
+                    logSearchResults.total
+                      ? t('server.logMatches', { count: logSearchResults.total })
+                      : t('server.logNoMatches')
+                  }}
+                </v-chip>
                 <v-btn
                   icon
                   size="small"
                   variant="text"
                   :aria-label="t('server.clearLog')"
                   v-shared-tooltip="() => t('server.clearLog')"
-                  :disabled="!output"
+                  :disabled="logLineCount === 0"
                   @click="clearLog"
                 >
                   <v-icon size="18">delete_sweep</v-icon>
@@ -365,9 +393,52 @@
             </form>
 
             <div class="relative min-h-[28rem] flex-1">
-              <pre ref="logElement" class="visible-scroll server-console" @scroll="onLogScroll">{{
-                displayOutput || t('server.logWaiting')
-              }}</pre>
+              <!-- Live session log: bounded newest-first window of the line
+                   store; level colors come from the per-line classification. -->
+              <div
+                v-if="!logSearchResults"
+                ref="logElement"
+                class="visible-scroll server-console"
+                data-testid="server-console"
+                @scroll="onLogScroll"
+              >
+                <div
+                  v-for="line in renderLines"
+                  :key="line.id"
+                  class="server-console-line"
+                  :class="consoleLineClass(line)"
+                >
+                  {{ line.text }}
+                </div>
+                <div v-if="!renderLines.length" class="server-console-line">
+                  {{ t('server.logWaiting') }}
+                </div>
+                <div v-else-if="logWindowHint" class="server-console-line server-console__hint">
+                  {{ logWindowHint }}
+                </div>
+              </div>
+              <!-- Search results: newest matches over the whole retained
+                   session, each with its store line number. -->
+              <div
+                v-else
+                ref="logElement"
+                class="visible-scroll server-console"
+                data-testid="server-console-search-results"
+                @scroll="onLogScroll"
+              >
+                <div v-if="logSearchTruncatedHint" class="server-console-line server-console__hint">
+                  {{ logSearchTruncatedHint }}
+                </div>
+                <div
+                  v-for="match in logSearchResults.matches"
+                  :key="match.line.id"
+                  class="server-console-line server-console-line--match"
+                  :class="consoleLineClass(match.line)"
+                >
+                  <span class="server-console-line__number">{{ match.lineNumber }}</span>
+                  <span>{{ match.line.text }}</span>
+                </div>
+              </div>
             </div>
           </v-card>
         </div>
@@ -397,6 +468,7 @@ import { useNotifier } from '@/composables/notifier'
 import { vSharedTooltip } from '@/directives/sharedTooltip'
 import { useServerSetupLog } from '@/composables/serverSetupLog'
 import { isServerLaunching, markServerLaunching, unmarkServerLaunching } from '@/composables/runningServers'
+import { createServerLogStore, type ServerLogLine, type ServerLogLineKind, type ServerLogLineLevel } from '@/composables/serverLogStore'
 import { useService } from '@/composables/service'
 import { useMinecraftProtocol } from '@/composables/protocol'
 import { isServerOffline, useServerStatus } from '@/composables/serverStatus'
@@ -497,11 +569,13 @@ async function onEulaAccept() {
     await toggleServer()
   }
 }
-const output = ref('')
-// Server consoles emit thousands of small chunks while starting. Keep the raw
-// text outside Vue and flush the rendered log at a fixed rate.
-const MAX_OUTPUT = 256 * 1024
-let rawOutput = ''
+// Server consoles emit thousands of small chunks while starting. The full
+// session log lives outside Vue in a capped line store (searchable, level
+// classified once at creation); the pane renders only a bounded newest
+// window, flushed at a fixed rate.
+const logStore = createServerLogStore()
+const logVersion = ref(0)
+const logLineCount = ref(0)
 let flushTimer: ReturnType<typeof setTimeout> | undefined
 // Server pack setup state, surfaced as a pre-launch warning banner.
 const setupState = ref<'ready' | 'bundled' | 'missingLoader' | 'missingFiles' | 'incomplete'>()
@@ -881,32 +955,46 @@ const readyProbe = useServerReadyProbe({
 
 function flushOutput() {
   flushTimer = undefined
-  output.value = rawOutput
+  logVersion.value++
+  logLineCount.value = logStore.lineCount
   // Safety net: the ready line can be missed (component unmounted during
   // startup, superseded probe, stale hot-reload state) — re-arm the
-  // readiness probe on the next flush whenever the log shows the server
-  // finished booting but readiness was never confirmed.
+  // readiness probe on the next flush whenever the recent log shows the
+  // server finished booting but readiness was never confirmed.
   if (
     pid.value &&
     !serverReady.value &&
     !startupFailed.value &&
     !readyProbe.isProbing() &&
-    isServerReady(rawOutput)
+    isServerReady(logStore.getTailText())
   ) {
     readyProbe.start()
   }
 }
 
 function setOutput(value: string) {
-  rawOutput = value.slice(-MAX_OUTPUT)
+  logStore.setContent(value)
   if (flushTimer) clearTimeout(flushTimer)
   flushOutput()
+  // The seeded console history can contain the ready line far outside the
+  // recent tail (e.g. opening the page on a long-running server), where the
+  // per-flush check cannot see it: scan the seeded lines once and arm the
+  // readiness probe the same way a fresh flush would.
+  if (
+    pid.value &&
+    !serverReady.value &&
+    !startupFailed.value &&
+    !readyProbe.isProbing() &&
+    logStore.findLastLineIndexMatching((line) => isServerReady(line.text)) >= 0
+  ) {
+    readyProbe.start()
+  }
 }
 
-function appendOutput(chunk: string) {
-  // A marker can be split across chunks, so inspect the previous tail too.
-  const recent = rawOutput.slice(-256) + chunk
-  rawOutput = (rawOutput + chunk).slice(-MAX_OUTPUT)
+function appendOutput(chunk: string, kind?: ServerLogLineKind) {
+  logStore.appendChunk(chunk, kind)
+  // A marker can be split across chunks, so inspect the recent tail too.
+  const recent = logStore.getTailText()
   // Log-derived transitions only apply while a process is attached: after
   // the exit event detached it, a short shutdown's trailing "Stopping the
   // server" line inside the lookback window must not re-mark the server as
@@ -926,13 +1014,73 @@ function appendOutput(chunk: string) {
 }
 
 // Newest-on-top: render the most recent lines first so fresh output stays
-// visible without scrolling the console.
-const displayOutput = computed(() => {
-  if (!output.value) return ''
-  const lines = output.value.split('\n')
-  if (lines.at(-1) === '') lines.pop()
-  return lines.reverse().join('\n')
+// visible without scrolling the console. Only a bounded window of the
+// session renders; the store keeps everything for search.
+const RENDER_LINE_WINDOW = 4000
+const renderLines = computed(() => {
+  void logVersion.value
+  return logStore.getRenderWindow(RENDER_LINE_WINDOW)
 })
+// Honest hint when the retained session outgrows the render window.
+const logWindowHint = computed(() => {
+  void logVersion.value
+  const retained = logStore.lineCount
+  const total = retained + logStore.droppedLineCount
+  if (total <= RENDER_LINE_WINDOW) return ''
+  return t('server.logWindowHint', {
+    shown: Math.min(RENDER_LINE_WINDOW, retained),
+    total,
+  })
+})
+
+// Search (match-list view): the query scans the whole retained session and
+// the pane swaps the live log for the newest matches. Results snapshot on
+// query change so a streaming server cannot reshuffle the list mid-read.
+const LOG_SEARCH_DEBOUNCE_MS = 150
+const MAX_SEARCH_RESULTS = 2000
+// Vuetify's clearable icon resets the model to `null` (not `''`), so the
+// query is nullable and every read guards it.
+const logSearchQuery = ref<string | null>('')
+const logSearchResults = ref<ReturnType<typeof logStore.search> | null>(null)
+let logSearchDebounceTimer: ReturnType<typeof setTimeout> | undefined
+watch(logSearchQuery, (value) => {
+  if (logSearchDebounceTimer) clearTimeout(logSearchDebounceTimer)
+  logSearchDebounceTimer = setTimeout(() => {
+    const query = (value ?? '').trim()
+    if (!query) {
+      logSearchResults.value = null
+      return
+    }
+    logSearchResults.value = logStore.search(query, MAX_SEARCH_RESULTS)
+    nextTick(() => {
+      if (logElement.value) logElement.value.scrollTop = 0
+    })
+  }, LOG_SEARCH_DEBOUNCE_MS)
+})
+const logSearchTruncatedHint = computed(() => {
+  const results = logSearchResults.value
+  if (!results || results.total <= results.matches.length) return ''
+  return t('server.logMatchesTruncated', { shown: results.matches.length, total: results.total })
+})
+
+// Level colors come from the theme (error/warning CSS variables); command
+// echoes and launcher system lines get their own subtle accents.
+const LEVEL_CLASS: Record<ServerLogLineLevel, string | undefined> = {
+  error: 'server-console-line--error',
+  warn: 'server-console-line--warn',
+  debug: 'server-console-line--debug',
+  info: undefined,
+  plain: undefined,
+}
+function consoleLineClass(line: ServerLogLine) {
+  const kindClass =
+    line.kind === 'command'
+      ? 'server-console-line--command'
+      : line.kind === 'system'
+        ? 'server-console-line--system'
+        : undefined
+  return [kindClass ?? LEVEL_CLASS[line.level], { 'server-console-line--dim': line.dim }]
+}
 const command = ref('')
 const logElement = ref<HTMLElement>()
 
@@ -1117,7 +1265,7 @@ async function load() {
     // server's console is appended after them so the pane keeps one timeline.
     const buffered = getSetupOutput(current)
     setOutput(buffered ? (consoleOutput ? buffered + consoleOutput : buffered) : consoleOutput)
-    serverStopping.value = !!running && isServerStopping(rawOutput)
+    serverStopping.value = !!running && isServerStopping(logStore.getTailText())
     // Populate the status card on page open and on instance switch, but never
     // against a still-booting server: Forge/FML answers every status
     // handshake with a "Server is still starting!" disconnect and floods the
@@ -1208,8 +1356,14 @@ async function toggleServer() {
 }
 
 function clearLog() {
-  setOutput('')
+  logStore.clear()
   clearSetupOutput(path.value)
+  // Keep an active search snapshot honest: the cleared store has nothing
+  // left to match.
+  const query = logSearchQuery.value?.trim() ?? ''
+  logSearchResults.value = query ? logStore.search(query, MAX_SEARCH_RESULTS) : null
+  if (flushTimer) clearTimeout(flushTimer)
+  flushOutput()
 }
 
 async function sendCommand() {
@@ -1234,7 +1388,7 @@ async function sendCommand() {
 // would: the pane is the only session history, and without the input line
 // the reader cannot tell which response belongs to which command.
 function echoConsoleCommand(value: string) {
-  appendOutput(`> ${value}\n`)
+  appendOutput(`> ${value}\n`, 'command')
 }
 
 function onStart(event: { pid: number; gameDirectory: string; side?: string }) {
@@ -1290,6 +1444,7 @@ service.on('minecraft-stderr', onOutput)
 service.on('minecraft-exit', onExit)
 onBeforeUnmount(() => {
   if (flushTimer) clearTimeout(flushTimer)
+  if (logSearchDebounceTimer) clearTimeout(logSearchDebounceTimer)
   if (forceStopTimer) clearTimeout(forceStopTimer)
   readyProbe.stop()
   service.removeListener('server-setup-output', onSetupOutput)
@@ -1308,10 +1463,12 @@ function onLogScroll() {
   stickToTop = el.scrollTop < 48
 }
 
-watch(output, () =>
+watch(logVersion, () =>
   nextTick(() => {
     const el = logElement.value
-    if (el && stickToTop) el.scrollTop = 0
+    // Auto-follow only for the live log; the search snapshot has its own
+    // scroll position the reader controls.
+    if (el && stickToTop && !logSearchResults.value) el.scrollTop = 0
   }),
 )
 </script>
@@ -1419,7 +1576,7 @@ watch(output, () =>
 .server-console {
   /* Absolutely fills the relative wrapper: the raw log (which can be
      megabytes) must not dictate the row height — the row floor (lg:min-h)
-     sizes the card — so the pre scrolls internally instead. */
+     sizes the card — so the pane scrolls internally instead. */
   position: absolute;
   inset: 0;
   overflow: auto;
@@ -1439,6 +1596,60 @@ watch(output, () =>
   user-select: text;
   -webkit-user-select: text;
   cursor: text;
+}
+
+/* Per-line level colors follow the theme settings (error/warning CSS
+   variables); stack-trace continuations dim, command echoes and launcher
+   system lines get their own subtle accents. */
+.server-console-line--error {
+  color: var(--color-error);
+}
+
+.server-console-line--warn {
+  color: var(--color-warning);
+}
+
+.server-console-line--debug {
+  color: var(--color-secondary-text);
+}
+
+.server-console-line--command {
+  color: rgb(var(--v-theme-primary), 0.95);
+}
+
+.server-console-line--system {
+  color: var(--color-info);
+}
+
+.server-console-line--dim {
+  opacity: 0.72;
+}
+
+/* Match rows carry the store line number as a non-selectable gutter so
+   copying a match does not drag the number along. */
+.server-console-line--match {
+  display: flex;
+  gap: 0.6rem;
+  align-items: baseline;
+}
+
+.server-console-line__number {
+  flex-shrink: 0;
+  min-width: 3.5rem;
+  text-align: right;
+  color: var(--color-secondary-text);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.server-console__hint {
+  color: var(--color-secondary-text);
+  font-style: italic;
+}
+
+.server-log-search {
+  max-width: 260px;
+  min-width: 180px;
 }
 
 /* The app hides scrollbars by default; opt this log in (visible-scroll) and

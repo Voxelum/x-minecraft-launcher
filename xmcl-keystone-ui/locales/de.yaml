@@ -1899,6 +1899,11 @@ server:
   clearLog: Protokoll löschen
   log: Serverprotokoll
   logWaiting: Die Serverausgabe wird hier nach dem Start angezeigt.
+  logSearchPlaceholder: Protokoll durchsuchen...
+  logMatches: '{count} Treffer'
+  logNoMatches: Keine Treffer
+  logMatchesTruncated: Die neuesten {shown} von {total} Treffern werden angezeigt
+  logWindowHint: Die neuesten {shown} von {total} Zeilen werden angezeigt
   remoteActionSuccess: Done.
   remoteAdmin: Remote-Server-Verwaltung
   remoteAuthMethod: Authentifizierung
