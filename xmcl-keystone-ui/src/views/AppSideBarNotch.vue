@@ -281,40 +281,56 @@ function onItemContextMenu(item: SidebarItemMeta, event: MouseEvent) {
 const { borderRadiusEnabled } = injection(kTheme)
 const { instances, selectedInstance } = injection(kInstances)
 const instanceListEl = ref<HTMLElement | null>(null)
-function scrollSelectedIntoView() {
-  if (!selectedInstance.value || !instanceListEl.value) return
+// Scroll the selected instance into view only when the selection actually
+// changed (or when the selected row has not been rendered yet, e.g. inside a
+// collapsed group). Plain list mutations — drag reordering, folder expand or
+// collapse — must never yank the scroll back to the selected instance; that
+// fought the browser's native drag auto-scroll and made folders jump.
+let pendingScroll = false
+function scrollSelectedIntoView(): boolean {
+  if (!selectedInstance.value || !instanceListEl.value) return false
   const selector = selectedInstance.value.replace(/\\/g, '\\\\').replace(/"/g, '\\"')
   const el = instanceListEl.value.querySelector<HTMLElement>(`[data-instance-path="${selector}"]`)
-  if (!el) return
+  if (!el) return false
   let scroller: HTMLElement | null = el.parentElement
   while (scroller && scroller !== document.body) {
     const oy = getComputedStyle(scroller).overflowY
     if ((oy === 'auto' || oy === 'scroll' || oy === 'hidden') && scroller.scrollHeight > scroller.clientHeight) break
     scroller = scroller.parentElement
   }
-  if (!scroller) return
+  if (!scroller) return true
   const sr = scroller.getBoundingClientRect()
   const er = el.getBoundingClientRect()
   if (er.top < sr.top || er.bottom > sr.bottom) {
     el.scrollIntoView({ block: 'nearest', inline: 'nearest' })
   }
+  return true
 }
-watch([selectedInstance, instances], async () => {
+function tryScrollSelected(): boolean {
+  if (!pendingScroll) return false
+  if (scrollSelectedIntoView()) {
+    pendingScroll = false
+    return true
+  }
+  return false
+}
+watch(selectedInstance, async () => {
   await nextTick()
-  scrollSelectedIntoView()
+  pendingScroll = true
+  tryScrollSelected()
 }, { immediate: true })
 // The selected item may not be rendered yet when the watch fires (async list
 // updates, collapsed groups), so re-check whenever the list mutates.
 let scrollRaf = 0
 const listObserver = new MutationObserver(() => {
   cancelAnimationFrame(scrollRaf)
-  scrollRaf = requestAnimationFrame(() => scrollSelectedIntoView())
+  scrollRaf = requestAnimationFrame(() => tryScrollSelected())
 })
 watch(instanceListEl, (el) => {
   listObserver.disconnect()
   if (el) {
     listObserver.observe(el, { childList: true, subtree: true })
-    scrollSelectedIntoView()
+    tryScrollSelected()
   }
 }, { immediate: true })
 onBeforeUnmount(() => {
