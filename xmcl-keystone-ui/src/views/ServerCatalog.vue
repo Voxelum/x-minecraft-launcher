@@ -99,7 +99,27 @@
         </div>
       </div>
 
-      <!-- Row 3: Tag Filter Pills -->
+      <!-- Row 3: Online Filter across entire catalog -->
+      <div class="sc-filters-bar">
+        <div class="sc-filter-group">
+          <span class="sc-filter-label">
+            <v-icon size="14">people</v-icon>
+            {{ tr('serverCatalog.filterOnlineLabel', 'Онлайн:', 'Online:') }}
+          </span>
+          <button
+            v-for="opt in onlineFilterOptions"
+            :key="opt.value"
+            type="button"
+            class="sc-filter-pill"
+            :class="{ 'is-active': onlineFilter === opt.value }"
+            @click="onlineFilter = opt.value"
+          >
+            {{ opt.label }}
+          </button>
+        </div>
+      </div>
+
+      <!-- Row 4: Tag Filter Pills -->
       <div class="sc-tags-row">
         <button
           type="button"
@@ -108,7 +128,7 @@
           @click="selectedTag = ''"
         >
           <span>{{ tr('serverCatalog.allTags', 'Усі', 'All') }}</span>
-          <span class="sc-pill-count">{{ modeFilteredServers.length }}</span>
+          <span class="sc-pill-count">{{ filteredServers.length }}</span>
         </button>
         <button
           v-for="tag in popularTags"
@@ -195,7 +215,7 @@
                   </div>
                   <div class="min-w-0">
                     <div class="flex items-center gap-1.5">
-                      <h2 class="text-base font-bold truncate m-0" :title="server.name">{{ server.name }}</h2>
+                      <h2 class="text-base font-bold truncate m-0" :title="cleanServerName(server.name)">{{ cleanServerName(server.name) }}</h2>
                       <span v-if="server.verified" class="sc-verified-dot" title="Verified">✓</span>
                     </div>
                     <button
@@ -211,7 +231,7 @@
                   </div>
                 </div>
 
-                <!-- Live Online Counter (click to re-ping) -->
+                <!-- Live Online Status (clean, no ping ms clutter) -->
                 <div class="flex flex-col items-end flex-shrink-0">
                   <span
                     v-if="liveMap[server.slug]?.loading"
@@ -222,33 +242,42 @@
                   <span
                     v-else-if="liveMap[server.slug]?.online"
                     class="sc-live-pill is-online cursor-pointer"
-                    :title="`${liveMap[server.slug].playersOnline} / ${liveMap[server.slug].playersMax} · ${liveMap[server.slug].ping}ms`"
+                    :title="`${liveMap[server.slug].playersOnline} / ${liveMap[server.slug].playersMax}`"
                     @click.stop="pingOne(server, true, true)"
                   >
                     <span class="sc-dot" />
                     {{ liveMap[server.slug].playersOnline.toLocaleString() }}
-                    <span class="opacity-70 ml-1">{{ liveMap[server.slug].ping }}ms</span>
                   </span>
                   <span
-                    v-else-if="liveMap[server.slug]?.updatedAt"
+                    v-else-if="liveMap[server.slug]?.updatedAt && !liveMap[server.slug]?.online"
                     class="sc-live-pill is-offline cursor-pointer"
+                    :title="tr('serverCatalog.retryPingHint', 'Натисни, щоб перевірити знову', 'Click to re-ping')"
                     @click.stop="pingOne(server, true, true)"
                   >
                     {{ tr('serverCatalog.offline', 'Офлайн', 'Offline') }}
+                  </span>
+                  <span
+                    v-else-if="typeof server.onlineHint === 'number' && server.onlineHint > 0"
+                    class="sc-live-pill is-online cursor-pointer opacity-85"
+                    :title="tr('serverCatalog.cachedOnlineHint', 'Останній відомий онлайн · натисни для перевірки', 'Last known online · click to check')"
+                    @click.stop="pingOne(server, true, true)"
+                  >
+                    <span class="sc-dot" />
+                    ~{{ server.onlineHint.toLocaleString() }}
                   </span>
                   <span
                     v-else
                     class="sc-live-pill is-loading cursor-pointer"
                     @click.stop="pingOne(server, true, true)"
                   >
-                    ping...
+                    ...
                   </span>
                 </div>
               </div>
 
               <!-- Short Description -->
               <p class="sc-desc text-xs opacity-80 mt-3 mb-3">
-                {{ server.tagline || server.description }}
+                {{ cleanServerDescription(server) }}
               </p>
 
               <!-- Meta Chips: Supported Versions + Rating + Country -->
@@ -279,127 +308,283 @@
               </div>
             </div>
 
-            <!-- Footer Action: O(1) lookup for existing instance OR Create Instance -->
+            <!-- Native XMCL Footer Actions: Play / Connect to Instance / Create Instance -->
             <div class="pt-3 sc-card-foot flex items-center justify-between gap-2">
               <template v-if="getMatchedInstance(server)">
                 <span class="text-xs text-green-400 flex items-center gap-1.5 truncate">
-                  <span class="sc-ready-dot" />
-                  {{ tr('serverCatalog.instanceReady', 'Екземпляр готовий', 'Instance ready') }}
+                  <v-icon size="14" color="success">check_circle</v-icon>
+                  <span class="truncate">{{ getMatchedInstance(server)!.name || tr('serverCatalog.instanceReady', 'Екземпляр готовий', 'Instance ready') }}</span>
                 </span>
-                <button
-                  type="button"
-                  class="sc-card-btn sc-card-btn--play"
-                  @click="openExistingInstance(getMatchedInstance(server)!)"
-                >
-                  <span>▶</span>
-                  <span>{{ tr('serverCatalog.playBtn', 'Грати', 'Play') }}</span>
-                </button>
+                <div class="flex items-center gap-1.5 flex-shrink-0">
+                  <v-btn
+                    x-small
+                    icon
+                    :title="tr('serverCatalog.attachToInstance', 'Додати в інший екземпляр', 'Add to another instance')"
+                    @click="openServerDialog(server, 'attach')"
+                  >
+                    <v-icon size="16">playlist_add</v-icon>
+                  </v-btn>
+                  <v-btn
+                    small
+                    depressed
+                    color="primary"
+                    class="sc-native-btn px-3"
+                    @click="openExistingInstance(getMatchedInstance(server)!)"
+                  >
+                    <v-icon size="16" class="mr-1.5">play_arrow</v-icon>
+                    <span>{{ tr('serverCatalog.playBtn', 'Грати', 'Play') }}</span>
+                  </v-btn>
+                </div>
               </template>
               <template v-else>
-                <span class="text-xs opacity-65 truncate">
-                  {{ tr('serverCatalog.noInstance', 'Немає екземпляра', 'No instance yet') }}
-                </span>
-                <button
-                  type="button"
-                  class="sc-card-btn sc-card-btn--create"
-                  @click="openCreateDialog(server)"
+                <v-btn
+                  small
+                  text
+                  class="sc-native-btn px-3"
+                  :disabled="instances.length === 0"
+                  @click="openServerDialog(server, 'attach')"
                 >
-                  <span>+</span>
-                  <span>{{ tr('serverCatalog.createBtn', 'Створити', 'Create Instance') }}</span>
-                </button>
+                  <v-icon size="16" class="mr-1.5">link</v-icon>
+                  <span>{{ tr('serverCatalog.attachBtn', 'До екземпляра', 'Add to Instance') }}</span>
+                </v-btn>
+                <v-btn
+                  small
+                  depressed
+                  color="primary"
+                  class="sc-native-btn px-3"
+                  @click="openServerDialog(server, 'create')"
+                >
+                  <v-icon size="16" class="mr-1.5">add</v-icon>
+                  <span>{{ tr('serverCatalog.createBtn', 'Створити', 'Create') }}</span>
+                </v-btn>
               </template>
             </div>
           </article>
         </div>
 
-        <!-- Infinite Scroll Sentinel + Load More Fallback -->
+        <!-- Numbered Pagination Bar (10 servers per page, 1..N) -->
         <div
-          v-if="hasMoreServers"
-          ref="sentinelRef"
-          class="flex items-center justify-center py-6"
+          v-if="totalPages > 1"
+          class="sc-pagination"
+          role="navigation"
+          :aria-label="tr('serverCatalog.paginationLabel', 'Сторінки каталогу', 'Catalog pagination')"
         >
-          <button
-            type="button"
-            class="sc-action-btn"
-            @click="loadMoreServers"
-          >
-            {{ tr('serverCatalog.loadMore', 'Показати ще', 'Load more') }} ({{ filteredServers.length - renderedServers.length }})
-          </button>
+          <div class="sc-pagination-info text-xs opacity-70">
+            {{ pageRangeStart }}–{{ pageRangeEnd }} / {{ filteredServers.length }}
+          </div>
+
+          <div class="sc-pagination-controls">
+            <button
+              type="button"
+              class="sc-page-btn"
+              :disabled="currentPage <= 1"
+              :title="tr('serverCatalog.firstPage', 'Перша сторінка', 'First page')"
+              @click="goToPage(1)"
+            >
+              «
+            </button>
+            <button
+              type="button"
+              class="sc-page-btn"
+              :disabled="currentPage <= 1"
+              :title="tr('serverCatalog.prevPage', 'Попередня', 'Previous')"
+              @click="goToPage(currentPage - 1)"
+            >
+              ‹
+            </button>
+
+            <template v-for="(item, idx) in paginationItems" :key="`p-${idx}-${item}`">
+              <span v-if="item === '...'" class="sc-page-ellipsis">…</span>
+              <button
+                v-else
+                type="button"
+                class="sc-page-btn"
+                :class="{ 'is-active': currentPage === item }"
+                @click="goToPage(item)"
+              >
+                {{ item }}
+              </button>
+            </template>
+
+            <button
+              type="button"
+              class="sc-page-btn"
+              :disabled="currentPage >= totalPages"
+              :title="tr('serverCatalog.nextPage', 'Наступна', 'Next')"
+              @click="goToPage(currentPage + 1)"
+            >
+              ›
+            </button>
+            <button
+              type="button"
+              class="sc-page-btn"
+              :disabled="currentPage >= totalPages"
+              :title="tr('serverCatalog.lastPage', 'Остання сторінка', 'Last page')"
+              @click="goToPage(totalPages)"
+            >
+              »
+            </button>
+          </div>
+
+          <form class="sc-page-jump" @submit.prevent="submitPageJump">
+            <input
+              v-model="pageJumpInput"
+              type="number"
+              min="1"
+              :max="totalPages"
+              class="sc-page-input"
+              :placeholder="`${currentPage}/${totalPages}`"
+            />
+            <button type="submit" class="sc-page-btn sc-page-go">
+              {{ tr('serverCatalog.goPage', 'Перейти', 'Go') }}
+            </button>
+          </form>
         </div>
       </template>
     </div>
 
-    <!-- Create Instance for Server Dialog -->
-    <v-dialog v-model="createDialogOpen" max-width="480">
+    <!-- Native XMCL Server Action Dialog: Create New Instance OR Connect to Existing Instance -->
+    <v-dialog v-model="createDialogOpen" max-width="520">
       <v-card v-if="pendingServer" class="rounded-xl pa-2">
         <v-card-title class="flex items-center gap-3 pb-2">
           <div class="sc-icon-wrap rounded-lg overflow-hidden flex-shrink-0">
             <img
               :src="liveMap[pendingServer.slug]?.favicon || pendingServer.icon"
-              :alt="pendingServer.name"
+              :alt="cleanServerName(pendingServer.name)"
               class="w-full h-full object-cover"
             />
           </div>
           <div class="min-w-0">
             <div class="text-base font-bold truncate">
-              {{ tr('serverCatalog.createDialogTitle', 'Створити екземпляр для сервера', 'Create Instance for Server') }}
+              {{ cleanServerName(pendingServer.name) }}
             </div>
             <div class="text-xs opacity-70 font-mono truncate">{{ pendingServer.ip }}</div>
           </div>
         </v-card-title>
 
-        <v-card-text class="pt-2 flex flex-col gap-3">
-          <p class="text-xs opacity-80 m-0">
-            {{
-              tr(
-                'serverCatalog.createDialogHint',
-                'У тебе ще немає екземпляра для цього сервера. XMCL створить новий екземпляр, одразу прив’яже його до адреси сервера та відкриє його для запуску.',
-                'You do not have an instance for this server yet. XMCL will create a new instance pre-configured for this server address and open it so you can play immediately.',
-              )
-            }}
-          </p>
+        <v-tabs v-model="dialogTab" grow class="px-3 sc-dialog-tabs">
+          <v-tab class="sc-dialog-tab">
+            <v-icon size="17" class="mr-2">add_box</v-icon>
+            <span>{{ tr('serverCatalog.tabCreate', 'Створити екземпляр', 'Create Instance') }}</span>
+          </v-tab>
+          <v-tab class="sc-dialog-tab" :disabled="instances.length === 0">
+            <v-icon size="17" class="mr-2">link</v-icon>
+            <span>{{ tr('serverCatalog.tabAttach', 'Підключити до екземпляра', 'Add to Instance') }} ({{ instances.length }})</span>
+          </v-tab>
+        </v-tabs>
 
-          <v-text-field
-            v-model="createName"
-            dense
-            outlined
-            hide-details
-            :label="tr('serverCatalog.instanceNameLabel', 'Назва екземпляра', 'Instance Name')"
-          />
+        <v-divider class="mx-3" />
 
-          <v-select
-            v-model="createMcVersion"
-            :items="mcVersionOptions"
-            dense
-            outlined
-            hide-details
-            :label="tr('serverCatalog.mcVersionLabel', 'Версія Minecraft', 'Minecraft Version')"
-          />
+        <v-card-text class="pt-4 flex flex-col gap-3">
+          <template v-if="dialogTab === 0">
+            <p class="text-xs opacity-80 m-0">
+              {{
+                tr(
+                  'serverCatalog.createDialogHint',
+                  'XMCL створить новий екземпляр, одразу прив’яже його до адреси сервера та відкриє для запуску.',
+                  'XMCL will create a new instance pre-configured for this server address and open it so you can play immediately.',
+                )
+              }}
+            </p>
 
-          <div class="text-xs opacity-70">
-            {{ tr('serverCatalog.supportedLabel', 'Підтримувані версії сервера:', 'Server supported versions:') }}
-            <strong>{{ formatSupportedVersions(pendingServer, liveMap[pendingServer.slug]?.versionName) }}</strong>
-          </div>
+            <v-text-field
+              v-model="createName"
+              dense
+              outlined
+              hide-details
+              :label="tr('serverCatalog.instanceNameLabel', 'Назва екземпляра', 'Instance Name')"
+            />
+
+            <v-select
+              v-model="createMcVersion"
+              :items="mcVersionOptions"
+              dense
+              outlined
+              hide-details
+              :label="tr('serverCatalog.mcVersionLabel', 'Версія Minecraft', 'Minecraft Version')"
+            />
+
+            <div class="text-xs opacity-70">
+              {{ tr('serverCatalog.supportedLabel', 'Підтримувані версії сервера:', 'Server supported versions:') }}
+              <strong>{{ formatSupportedVersions(pendingServer, liveMap[pendingServer.slug]?.versionName) }}</strong>
+            </div>
+          </template>
+
+          <template v-else>
+            <p class="text-xs opacity-80 m-0">
+              {{
+                tr(
+                  'serverCatalog.attachDialogHint',
+                  'Обери існуючий екземпляр — XMCL додасть цей сервер прямо у його список серверів (servers.dat) і відкриє екземпляр.',
+                  'Pick an existing instance — XMCL will add this server directly into its multiplayer server list (servers.dat) and open it.',
+                )
+              }}
+            </p>
+
+            <div class="sc-instance-list">
+              <button
+                v-for="inst in instances"
+                :key="inst.path"
+                type="button"
+                class="sc-instance-row"
+                :class="{ 'is-selected': selectedAttachPath === inst.path }"
+                @click="selectedAttachPath = inst.path"
+              >
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <v-icon size="20" :color="selectedAttachPath === inst.path ? 'primary' : undefined">
+                    {{ selectedAttachPath === inst.path ? 'radio_button_checked' : 'radio_button_unchecked' }}
+                  </v-icon>
+                  <div class="min-w-0 text-left">
+                    <div class="text-sm font-semibold truncate">{{ inst.name || inst.path }}</div>
+                    <div class="text-xs opacity-65 truncate">
+                      MC {{ inst.runtime?.minecraft || '?' }}
+                      <template v-if="inst.runtime?.fabricLoader"> · Fabric</template>
+                      <template v-else-if="inst.runtime?.forge"> · Forge</template>
+                      <template v-else-if="inst.runtime?.neoForged"> · NeoForge</template>
+                      <template v-else-if="inst.runtime?.quiltLoader"> · Quilt</template>
+                    </div>
+                  </div>
+                </div>
+              </button>
+            </div>
+          </template>
 
           <v-alert v-if="createError" type="error" dense text class="m-0 text-xs">
             {{ createError }}
           </v-alert>
+          <v-alert v-if="attachSuccess" type="success" dense text class="m-0 text-xs">
+            {{ attachSuccess }}
+          </v-alert>
         </v-card-text>
 
-        <v-card-actions class="px-4 pb-3 pt-1">
+        <v-card-actions class="px-4 pb-3 pt-2 gap-2">
           <v-spacer />
-          <v-btn text :disabled="creating" @click="createDialogOpen = false">
+          <v-btn text class="sc-native-btn px-3" :disabled="creating" @click="createDialogOpen = false">
             {{ tr('serverCatalog.cancel', 'Скасувати', 'Cancel') }}
           </v-btn>
           <v-btn
+            v-if="dialogTab === 0"
             color="primary"
             depressed
+            class="sc-native-btn px-4"
             :loading="creating"
             :disabled="!createName.trim() || !createMcVersion"
             @click="confirmCreateInstance"
           >
-            <v-icon left small>add</v-icon>
-            {{ tr('serverCatalog.confirmCreate', 'Створити і відкрити', 'Create & Open') }}
+            <v-icon size="16" class="mr-1.5">add</v-icon>
+            <span>{{ tr('serverCatalog.confirmCreate', 'Створити і відкрити', 'Create & Open') }}</span>
+          </v-btn>
+          <v-btn
+            v-else
+            color="primary"
+            depressed
+            class="sc-native-btn px-4"
+            :loading="creating"
+            :disabled="!selectedAttachPath"
+            @click="confirmAttachToInstance"
+          >
+            <v-icon size="16" class="mr-1.5">link</v-icon>
+            <span>{{ tr('serverCatalog.confirmAttach', 'Підключити і відкрити', 'Add & Open') }}</span>
           </v-btn>
         </v-card-actions>
       </v-card>
@@ -516,8 +701,8 @@
                 {{
                   tr(
                     'serverCatalog.infoStep1',
-                    'XMCL отримує компактний JSON-список через відкритий REST API (без ключів і авторизації) та кешує його локально на 10 хвилин для миттєвого відкриття.',
-                    'XMCL fetches a compact JSON list from the public REST API (no API keys or auth) and caches it locally for 10 minutes for instant loading.',
+                    'XMCL отримує компактний JSON-список (1 235+ серверів) через відкритий REST API (без ключів і авторизації) та кешує його локально на 10 хвилин для миттєвого відкриття.',
+                    'XMCL fetches a compact JSON list (1,235+ servers) from the public REST API (no API keys or auth) and caches it locally for 10 minutes for instant loading.',
                   )
                 }}
               </li>
@@ -534,8 +719,8 @@
                 {{
                   tr(
                     'serverCatalog.infoStep3',
-                    'Онлайн гравців і пінг перевіряються напряму з твого ПК через вбудований протокол XMCL (до 5 паралельних пінгів, кеш 3 хв). Клік по статусу оновлює конкретний сервер.',
-                    'Live player counts and ping are queried directly from your PC via XMCL’s built-in status protocol (up to 5 concurrent pings, 3-min cache). Click any status pill to re-ping.',
+                    'Каталог відображається сторінками по 10 серверів без лагів: пошук, теги та фільтр онлайну працюють по всій базі, а живий онлайн перевіряється легким міні-пінгом лише для поточної сторінки.',
+                    'The catalog is paginated at 10 servers per page for lag-free browsing: search, tags, and online filters cover the entire database, while live status checks run only for the current page.',
                   )
                 }}
               </li>
@@ -543,8 +728,8 @@
                 {{
                   tr(
                     'serverCatalog.infoStep4',
-                    'Якщо у тебе вже є екземпляр під вибраний сервер — натисни «Грати». Якщо немає — XMCL запропонує створити готовий екземпляр із потрібною версією в один клік.',
-                    'If you already have an instance for a server, click Play. Otherwise, XMCL offers to create a pre-configured instance with a compatible version in one click.',
+                    'Ти можеш або створити новий екземпляр під сервер, або підключити сервер прямо до вже існуючого екземпляра (додається у servers.dat) в один клік.',
+                    'You can either create a new pre-configured instance for a server or add the server directly into any existing instance’s multiplayer list (servers.dat) in one click.',
                   )
                 }}
               </li>
@@ -568,6 +753,8 @@ import { useService } from '@/composables'
 import { kInstances } from '@/composables/instances'
 import {
   CatalogServer,
+  cleanServerDescription,
+  cleanServerName,
   formatSupportedVersions,
   getServerAccessMode,
   pickRecommendedMinecraftVersion,
@@ -577,7 +764,7 @@ import { kUserContext } from '@/composables/user'
 import { kLatestMinecraftVersion } from '@/composables/version'
 import { injection } from '@/util/inject'
 import type { Instance } from '@xmcl/instance'
-import { AUTHORITY_MICROSOFT, InstanceServiceKey } from '@xmcl/runtime-api'
+import { AUTHORITY_MICROSOFT, InstanceServerInfoServiceKey, InstanceServiceKey } from '@xmcl/runtime-api'
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 
@@ -587,6 +774,7 @@ const { userProfile } = injection(kUserContext)
 const { instances, selectedInstance } = injection(kInstances)
 const { release: latestRelease } = injection(kLatestMinecraftVersion)
 const { createInstance } = useService(InstanceServiceKey)
+const { addServer } = useService(InstanceServerInfoServiceKey)
 
 const isUk = computed(() => String(locale.value || '').toLowerCase().startsWith('uk'))
 const tr = (key: string, ukFallback: string, enFallback: string) =>
@@ -594,18 +782,29 @@ const tr = (key: string, ukFallback: string, enFallback: string) =>
 
 const isLicensed = computed(() => userProfile.value?.authority === AUTHORITY_MICROSOFT)
 
-const { servers, loading, error, liveMap, apiInfo, refresh, pingOne, pingVisible, cancelPings } = useServerCatalog(locale)
+const {
+  servers,
+  loading,
+  error,
+  liveMap,
+  apiInfo,
+  refresh,
+  pingOne,
+  pingVisible,
+  cancelPings,
+} = useServerCatalog(locale)
 
-const PAGE_SIZE = 24
+const PAGE_SIZE = 10
 const scrollContainerRef = ref<HTMLElement | null>(null)
-const sentinelRef = ref<HTMLElement | null>(null)
-const visibleCount = ref(PAGE_SIZE)
+const currentPage = ref(1)
+const pageJumpInput = ref('')
 
 const infoDialogOpen = ref(false)
 const searchQuery = ref('')
 const debouncedQuery = ref('')
 const selectedTag = ref('')
-const sortBy = ref<'online' | 'ping' | 'rating' | 'name'>('online')
+const sortBy = ref<'online' | 'rating' | 'name'>('online')
+const onlineFilter = ref<'all' | 'online' | '10' | '100' | '1000'>('all')
 const copiedIp = ref('')
 
 let searchTimer: ReturnType<typeof setTimeout> | null = null
@@ -613,8 +812,8 @@ watch(searchQuery, (val) => {
   if (searchTimer) clearTimeout(searchTimer)
   searchTimer = setTimeout(() => {
     debouncedQuery.value = (val || '').trim().toLowerCase()
-    visibleCount.value = PAGE_SIZE
-  }, 120)
+    currentPage.value = 1
+  }, 150)
 })
 
 const apiStatusColor = computed(() => {
@@ -643,9 +842,16 @@ const formattedLastCheck = computed(() => {
 
 const sortOptions = computed(() => [
   { value: 'online' as const, icon: 'people', label: tr('serverCatalog.sortOnline', 'Онлайн', 'Online') },
-  { value: 'ping' as const, icon: 'speed', label: tr('serverCatalog.sortPing', 'Пінг', 'Ping') },
   { value: 'rating' as const, icon: 'star', label: tr('serverCatalog.sortRating', 'Рейтинг', 'Rating') },
   { value: 'name' as const, icon: 'sort_by_alpha', label: tr('serverCatalog.sortName', 'Назва', 'Name') },
+])
+
+const onlineFilterOptions = computed(() => [
+  { value: 'all' as const, label: tr('serverCatalog.filterAll', 'Усі', 'All') },
+  { value: 'online' as const, label: tr('serverCatalog.filterOnlineOnly', 'Онлайн', 'Online') },
+  { value: '10' as const, label: '10+' },
+  { value: '100' as const, label: '100+' },
+  { value: '1000' as const, label: '1,000+' },
 ])
 
 // Strict account-mode filter:
@@ -689,38 +895,90 @@ const popularTags = computed(() => {
     .map(([tg]) => tg)
 })
 
+function getEffectiveOnline(server: CatalogServer, pings: Record<string, { online: boolean; playersOnline: number; updatedAt?: number }>): number {
+  const live = pings[server.slug]
+  if (live?.online && live.playersOnline >= 0) return live.playersOnline
+  if (live?.updatedAt && !live.online) return -2
+  if (typeof server.playersOnline === 'number' && server.playersOnline > 0) return server.playersOnline
+  if (typeof server.onlineHint === 'number' && server.onlineHint > 0) return server.onlineHint
+  return -1
+}
+
 const filteredServers = computed(() => {
   const q = debouncedQuery.value
   const tg = selectedTag.value.toLowerCase()
+  const oFilter = onlineFilter.value
+  const minPlayers = oFilter === 'all' ? -1 : oFilter === 'online' ? 1 : Number(oFilter)
   const { searchMap, lowerTagsMap } = serverIndex.value
+  const pings = liveMap.value
+
   const list = modeFilteredServers.value.filter((s) => {
     if (tg && !lowerTagsMap.get(s.slug)?.has(tg)) return false
-    if (!q) return true
-    return (searchMap.get(s.slug) || '').includes(q)
+    if (q && !(searchMap.get(s.slug) || '').includes(q)) return false
+    if (minPlayers >= 0) {
+      const players = getEffectiveOnline(s, pings)
+      if (players < minPlayers) return false
+    }
+    return true
   })
-  const pings = liveMap.value
+
   return [...list].sort((a, b) => {
     if (sortBy.value === 'name') return a.name.localeCompare(b.name)
     if (sortBy.value === 'rating') {
       return (b.rating?.average ?? -1) - (a.rating?.average ?? -1) || a.name.localeCompare(b.name)
     }
-    if (sortBy.value === 'ping') {
-      const pa = pings[a.slug]?.online ? pings[a.slug].ping : 999999
-      const pb = pings[b.slug]?.online ? pings[b.slug].ping : 999999
-      return pa - pb || a.name.localeCompare(b.name)
-    }
-    const oa = pings[a.slug]?.online ? pings[a.slug].playersOnline : -1
-    const ob = pings[b.slug]?.online ? pings[b.slug].playersOnline : -1
-    return ob - oa || a.name.localeCompare(b.name)
+    const oa = getEffectiveOnline(a, pings)
+    const ob = getEffectiveOnline(b, pings)
+    if (ob !== oa) return ob - oa
+    const fa = a.featured ? 1 : 0
+    const fb = b.featured ? 1 : 0
+    return fb - fa || a.name.localeCompare(b.name)
   })
 })
 
-const renderedServers = computed(() => filteredServers.value.slice(0, visibleCount.value))
-const hasMoreServers = computed(() => visibleCount.value < filteredServers.value.length)
+const totalPages = computed(() => Math.max(1, Math.ceil(filteredServers.value.length / PAGE_SIZE)))
 
-function loadMoreServers() {
-  if (hasMoreServers.value) {
-    visibleCount.value = Math.min(filteredServers.value.length, visibleCount.value + PAGE_SIZE)
+const safePage = computed(() => Math.min(Math.max(1, currentPage.value), totalPages.value))
+
+const renderedServers = computed(() => {
+  const start = (safePage.value - 1) * PAGE_SIZE
+  return filteredServers.value.slice(start, start + PAGE_SIZE)
+})
+
+const pageRangeStart = computed(() =>
+  filteredServers.value.length === 0 ? 0 : (safePage.value - 1) * PAGE_SIZE + 1,
+)
+const pageRangeEnd = computed(() =>
+  Math.min(filteredServers.value.length, safePage.value * PAGE_SIZE),
+)
+
+const paginationItems = computed<Array<number | '...'>>(() => {
+  const total = totalPages.value
+  const cur = safePage.value
+  if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1)
+  const items: Array<number | '...'> = [1]
+  const start = Math.max(2, cur - 1)
+  const end = Math.min(total - 1, cur + 1)
+  if (start > 2) items.push('...')
+  for (let p = start; p <= end; p++) items.push(p)
+  if (end < total - 1) items.push('...')
+  items.push(total)
+  return items
+})
+
+function goToPage(page: number) {
+  const next = Math.min(Math.max(1, Math.floor(page)), totalPages.value)
+  if (next === currentPage.value) return
+  cancelPings()
+  currentPage.value = next
+  pageJumpInput.value = ''
+  if (scrollContainerRef.value) scrollContainerRef.value.scrollTop = 0
+}
+
+function submitPageJump() {
+  const parsed = Number(pageJumpInput.value)
+  if (Number.isFinite(parsed) && parsed >= 1) {
+    goToPage(parsed)
   }
 }
 
@@ -763,13 +1021,16 @@ async function onManualRefresh() {
   void pingVisible(renderedServers.value, true)
 }
 
-// Create Instance Dialog
+// Create / Attach Instance Dialog
 const createDialogOpen = ref(false)
+const dialogTab = ref(0)
 const pendingServer = ref<CatalogServer | null>(null)
 const createName = ref('')
 const createMcVersion = ref('1.21.4')
+const selectedAttachPath = ref('')
 const creating = ref(false)
 const createError = ref('')
+const attachSuccess = ref('')
 
 const mcVersionOptions = computed(() => {
   const base = ['1.21.5', '1.21.4', '1.21.1', '1.20.6', '1.20.4', '1.20.1', '1.19.4', '1.18.2', '1.16.5', '1.12.2', '1.8.9']
@@ -779,16 +1040,46 @@ const mcVersionOptions = computed(() => {
   return Array.from(set)
 })
 
-function openCreateDialog(server: CatalogServer) {
+function openServerDialog(server: CatalogServer, mode: 'create' | 'attach' = 'create') {
   pendingServer.value = server
-  createName.value = server.name
+  dialogTab.value = mode === 'attach' && instances.value.length > 0 ? 1 : 0
+  createName.value = cleanServerName(server.name)
   createMcVersion.value = pickRecommendedMinecraftVersion(
     server,
     latestRelease.value?.id || '1.21.4',
     liveMap.value[server.slug]?.versionName,
   )
+  selectedAttachPath.value = selectedInstance.value || instances.value[0]?.path || ''
   createError.value = ''
+  attachSuccess.value = ''
   createDialogOpen.value = true
+}
+
+async function confirmAttachToInstance() {
+  if (!pendingServer.value || !selectedAttachPath.value) return
+  creating.value = true
+  createError.value = ''
+  attachSuccess.value = ''
+  try {
+    const srv = pendingServer.value
+    const rawFavicon = liveMap.value[srv.slug]?.favicon || ''
+    const base64Icon = rawFavicon.startsWith('data:') ? rawFavicon.split(',')[1] : undefined
+    await addServer({
+      instancePath: selectedAttachPath.value,
+      name: cleanServerName(srv.name),
+      host: srv.host,
+      port: srv.port && srv.port !== 25565 ? srv.port : undefined,
+      icon: base64Icon,
+      acceptTextures: 1,
+    })
+    selectedInstance.value = selectedAttachPath.value
+    createDialogOpen.value = false
+    router.push('/')
+  } catch (e) {
+    createError.value = e instanceof Error ? e.message : String(e)
+  } finally {
+    creating.value = false
+  }
 }
 
 async function confirmCreateInstance() {
@@ -818,14 +1109,22 @@ async function confirmCreateInstance() {
   }
 }
 
-// Only ping currently rendered servers (viewport-driven lazy pinging)
-watch(renderedServers, (list) => {
-  if (list.length > 0) void pingVisible(list, false)
+// Only ping the 10 servers on the current page (zero lag, cancels old page pings)
+const renderedSlugsKey = computed(() => renderedServers.value.map((s) => s.slug).join(','))
+watch(renderedSlugsKey, () => {
+  if (renderedServers.value.length > 0) {
+    void pingVisible(renderedServers.value, false)
+  }
 }, { immediate: true })
 
-watch([selectedTag, sortBy], () => {
-  visibleCount.value = PAGE_SIZE
+watch([selectedTag, sortBy, onlineFilter], () => {
+  cancelPings()
+  currentPage.value = 1
   if (scrollContainerRef.value) scrollContainerRef.value.scrollTop = 0
+})
+
+watch(totalPages, (maxPage) => {
+  if (currentPage.value > maxPage) currentPage.value = maxPage
 })
 
 watch(locale, async () => {
@@ -836,25 +1135,8 @@ watch(locale, async () => {
 watch(isLicensed, () => {
   cancelPings()
   selectedTag.value = ''
-  visibleCount.value = PAGE_SIZE
-})
-
-let observer: IntersectionObserver | null = null
-watch(sentinelRef, (el) => {
-  if (observer) {
-    observer.disconnect()
-    observer = null
-  }
-  if (!el || typeof IntersectionObserver === 'undefined') return
-  observer = new IntersectionObserver(
-    (entries) => {
-      if (entries.some((e) => e.isIntersecting)) {
-        loadMoreServers()
-      }
-    },
-    { root: scrollContainerRef.value, rootMargin: '240px' },
-  )
-  observer.observe(el)
+  onlineFilter.value = 'all'
+  currentPage.value = 1
 })
 
 onMounted(async () => {
@@ -865,7 +1147,6 @@ onMounted(async () => {
 onBeforeUnmount(() => {
   cancelPings()
   if (searchTimer) clearTimeout(searchTimer)
-  if (observer) observer.disconnect()
 })
 </script>
 
@@ -1057,6 +1338,137 @@ onBeforeUnmount(() => {
   box-shadow: inset 0 0 0 1px rgba(74, 222, 128, 0.32);
 }
 
+.sc-filters-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+}
+
+.sc-filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+
+.sc-filter-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  opacity: 0.72;
+  margin-right: 2px;
+}
+
+.sc-scan-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #93c5fd;
+  background: rgba(59, 130, 246, 0.14);
+  border: 1px solid rgba(59, 130, 246, 0.34);
+}
+
+.sc-scan-stop {
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font-size: 11px;
+  padding: 0 2px;
+  opacity: 0.75;
+}
+
+.sc-scan-stop:hover {
+  opacity: 1;
+}
+
+.sc-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 20px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.sc-pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.sc-page-btn {
+  min-width: 32px;
+  height: 30px;
+  padding: 0 9px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: rgba(255, 255, 255, 0.05);
+  color: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.sc-page-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.sc-page-btn.is-active {
+  background: rgba(74, 222, 128, 0.2);
+  color: #4ade80;
+  border-color: rgba(74, 222, 128, 0.45);
+}
+
+.sc-page-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.sc-page-ellipsis {
+  padding: 0 4px;
+  opacity: 0.55;
+  font-size: 12px;
+}
+
+.sc-page-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sc-page-input {
+  width: 68px;
+  height: 30px;
+  padding: 0 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+  color: inherit;
+  font-size: 12px;
+  text-align: center;
+  outline: none;
+}
+
+.sc-page-input:focus {
+  border-color: rgba(74, 222, 128, 0.5);
+}
+
 .sc-tags-row {
   display: flex;
   align-items: center;
@@ -1101,23 +1513,78 @@ onBeforeUnmount(() => {
 
 .sc-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
   gap: 14px;
 }
 
 .sc-card {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.025) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: var(--color-sidebar-bg, rgba(255, 255, 255, 0.04));
+  border: 1px solid rgba(255, 255, 255, 0.08);
   contain: layout style paint;
   content-visibility: auto;
   contain-intrinsic-size: 238px;
-  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
 }
 
 .sc-card:hover {
   transform: translateY(-2px);
-  border-color: rgba(74, 222, 128, 0.35);
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+  border-color: var(--color-primary, rgba(74, 222, 128, 0.45));
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+
+.sc-native-btn {
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  font-weight: 600 !important;
+  border-radius: 8px !important;
+  padding: 0 12px !important;
+}
+
+.sc-native-btn :deep(.v-btn__content) {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.sc-dialog-tab {
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  font-weight: 600 !important;
+  padding: 0 16px !important;
+  gap: 8px;
+}
+
+.sc-instance-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 240px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.sc-instance-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.035);
+  color: inherit;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+
+.sc-instance-row:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.sc-instance-row.is-selected {
+  background: rgba(74, 222, 128, 0.12);
+  border-color: rgba(74, 222, 128, 0.45);
 }
 
 .sc-verified-dot {
@@ -1246,7 +1713,10 @@ onBeforeUnmount(() => {
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  min-height: 2.3rem;
+  line-height: 1.45;
+  height: 2.9em;
+  max-height: 2.9em;
+  word-break: break-word;
 }
 
 .sc-live-pill {
