@@ -161,7 +161,18 @@ describe('installLocalServerPack', () => {
     await Promise.all(roots.splice(0).map(path => rm(path, { recursive: true, force: true })))
   })
 
-  async function fixture(wrapper: boolean, loader: boolean, archiveName = 'My Pack.zip') {
+  // A minimal real 1x1 PNG: file-type walks the PNG chunk structure for the
+  // icon.* candidates, so a bare signature would not be detected.
+  const PNG_ICON = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64')
+  // RIFF/WEBP is all file-type's 12-byte webp signature check needs.
+  const WEBP_ICON = Buffer.from('RIFF\u0000\u0000\u0000\u0000WEBP', 'latin1')
+
+  async function fixture(
+    wrapper: boolean,
+    loader: boolean,
+    archiveName = 'My Pack.zip',
+    icon?: { pack?: 'png' | 'webp' | 'junk'; server?: 'png' | 'junk' },
+  ) {
     const root = await mkdtemp(join(tmpdir(), 'xmcl-local-server-'))
     roots.push(root)
     const archive = join(root, archiveName)
@@ -170,6 +181,14 @@ describe('installLocalServerPack', () => {
     zip.addBuffer(Buffer.from('server mod'), `${prefix}mods/example.jar`)
     if (loader) zip.addBuffer(Buffer.from('x'), `${prefix}forge-1.20.1-47.2.0-installer.jar`)
     if (wrapper) zip.addBuffer(Buffer.from('#!/usr/bin/env bash'), `${prefix}start.sh`)
+    if (icon?.pack) {
+      const pack = icon.pack
+      zip.addBuffer(
+        pack === 'png' ? PNG_ICON : pack === 'webp' ? WEBP_ICON : Buffer.from('definitely not an image'),
+        `${prefix}icon.${pack === 'webp' ? 'webp' : 'png'}`,
+      )
+    }
+    if (icon?.server) zip.addBuffer(icon.server === 'png' ? PNG_ICON : Buffer.from('definitely not a png'), `${prefix}server-icon.png`)
     const writing = pipeline(zip.outputStream, createWriteStream(archive))
     zip.end()
     await writing
@@ -204,5 +223,41 @@ describe('installLocalServerPack', () => {
       instanceType: 'serverInstance',
     }))
     expect(payload).not.toHaveProperty('runtime')
+  })
+
+  it('adopts a bundled server-icon.png as the instance icon', async () => {
+    // With the wrapper directory stripped, the icon must be adopted from the
+    // extracted instance folder root as a portable relative reference.
+    const { service, createInstance, archive } = await fixture(true, false, 'My Pack.zip', { server: 'png' })
+    const path = await service.installLocalServerPack(archive)
+    expect(createInstance).toHaveBeenCalledWith(expect.objectContaining({
+      path,
+      icon: 'server-icon.png',
+    }))
+    expect(await readFile(join(path, 'server-icon.png'))).toEqual(PNG_ICON)
+  })
+
+  it('prefers a bundled icon.png over server-icon.png', async () => {
+    const { service, createInstance, archive } = await fixture(false, false, 'both.zip', { pack: 'png', server: 'png' })
+    await service.installLocalServerPack(archive)
+    expect(createInstance).toHaveBeenCalledWith(expect.objectContaining({ icon: 'icon.png' }))
+  })
+
+  it('adopts webp icons like the normal-instance store does', async () => {
+    const { service, createInstance, archive } = await fixture(false, false, 'webp.zip', { pack: 'webp' })
+    await service.installLocalServerPack(archive)
+    expect(createInstance).toHaveBeenCalledWith(expect.objectContaining({ icon: 'icon.webp' }))
+  })
+
+  it('falls back to server-icon.png when the bundled icon is not an image', async () => {
+    const { service, createInstance, archive } = await fixture(false, false, 'junk-icon.zip', { pack: 'junk', server: 'png' })
+    await service.installLocalServerPack(archive)
+    expect(createInstance).toHaveBeenCalledWith(expect.objectContaining({ icon: 'server-icon.png' }))
+  })
+
+  it('omits the icon when no bundled image is usable', async () => {
+    const { service, createInstance, archive } = await fixture(false, false, 'junk.zip', { pack: 'junk', server: 'junk' })
+    await service.installLocalServerPack(archive)
+    expect(createInstance.mock.calls[0][0]).not.toHaveProperty('icon')
   })
 })

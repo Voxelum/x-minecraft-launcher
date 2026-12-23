@@ -54,6 +54,7 @@ import {
 } from '@xmcl/runtime-api'
 import { readEntry } from '@xmcl/unzip'
 import { AnyError, isSystemError } from '@xmcl/utils'
+import { fileTypeFromBuffer } from 'file-type'
 import filenamify from 'filenamify'
 import { ensureDir, readFile, readJson, stat, unlink } from 'fs-extra'
 import { mkdir, rm } from 'node:fs/promises'
@@ -89,7 +90,7 @@ import { detectServerPackRuntime } from './detectServerPackRuntime'
 import { extractModrinthServerPack } from './extractModrinthServerPack'
 import { getArchiveFiles } from './utils/archiveFiles'
 import { deduplicateInstanceFiles } from '~/util/deduplicateInstanceFiles'
-import { seedServerIconFromInstanceIcon } from '../launch/serverIcon'
+import { isPngBytes, seedServerIconFromInstanceIcon } from '../launch/serverIcon'
 import {
   addExportFileAsOverride,
   getModrinthProfileFiles,
@@ -210,6 +211,40 @@ async function createServerFolder(root: string, name: string, fallback: string) 
       path = join(root, `${base}${suffix}`)
     }
   }
+}
+
+/**
+ * Root-level instance icon files a server pack may bundle, in adoption
+ * priority. Beyond the normal-instance picker's suggestions
+ * (AppChangeInstanceIconCard: png/jpg/jpeg/bmp/gif/svg), webp and avif
+ * qualify too: the icon store gates on `file-type` content rather than
+ * extension, and the UI renders both formats.
+ */
+const BUNDLED_INSTANCE_ICONS = ['icon.png', 'icon.jpg', 'icon.jpeg', 'icon.bmp', 'icon.gif', 'icon.webp', 'icon.avif', 'icon.svg']
+
+/** Whether the bytes decode as an image the instance-icon UI can display. */
+async function isDisplayableImage(bytes: Buffer): Promise<boolean> {
+  const type = await fileTypeFromBuffer(bytes).catch(() => undefined)
+  if (type?.mime.startsWith('image/')) return true
+  // SVG is markup rather than a binary signature, and file-type does not
+  // detect it; sniff it the same way the instance-icon store does.
+  return bytes.subarray(0, 512).toString().includes('<svg')
+}
+
+/**
+ * Resolve the instance icon for a freshly extracted server pack: the first
+ * valid root-level `icon.*` image wins, otherwise the bundled
+ * `server-icon.png` doubles as the icon (vanilla only decodes PNGs there),
+ * otherwise nothing is adopted and the instance keeps the generic glyph.
+ */
+async function findBundledInstanceIcon(instancePath: string): Promise<string | undefined> {
+  for (const name of BUNDLED_INSTANCE_ICONS) {
+    const bytes = await readFile(join(instancePath, name)).catch(() => undefined)
+    if (bytes && (await isDisplayableImage(bytes))) return name
+  }
+  const serverIcon = await readFile(join(instancePath, 'server-icon.png')).catch(() => undefined)
+  if (serverIcon && isPngBytes(serverIcon)) return 'server-icon.png'
+  return undefined
 }
 
 /**
@@ -340,7 +375,10 @@ export class ModpackService extends AbstractService implements IModpackService {
   /**
    * Import a local server pack archive (e.g. a CurseForge or manually shared
    * server zip) as a standalone server instance. The runtime is detected from
-   * the extracted files, like the CurseForge server pack flow does.
+   * the extracted files, like the CurseForge server pack flow does. Local
+   * packs ship no market metadata to source an icon from, so the instance
+   * icon is adopted from the pack's own root-level images (see
+   * findBundledInstanceIcon).
    */
   async installLocalServerPack(archive: string, options?: { name?: string }): Promise<string> {
     const name = options?.name?.trim() || basename(archive, extname(archive)) || 'Server'
@@ -348,10 +386,15 @@ export class ModpackService extends AbstractService implements IModpackService {
     try {
       await extractServerPack(archive, path)
       const runtime = await detectServerPackRuntime(path)
+      // Adopt the pack's best bundled image as the instance icon; the
+      // reference stays a portable relative path in `instance.json`, and a
+      // bundled `server-icon.png` keeps doubling as the server list icon.
+      const icon = await findBundledInstanceIcon(path)
       await this.instanceService.createInstance({
         path,
         name,
         instanceType: 'serverInstance',
+        ...(icon ? { icon } : {}),
         ...(runtime ? { runtime } : {}),
       })
       return path
