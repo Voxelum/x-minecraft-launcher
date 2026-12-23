@@ -2,11 +2,20 @@ import { InjectionKey, Ref } from 'vue'
 
 export const kCompact: InjectionKey<Ref<boolean>> = Symbol('Compact')
 
-export function useCompactScroll(compact: Ref<boolean>) {
+export function useCompactScroll(compact: Ref<boolean>, transitioning?: Ref<boolean>) {
   const onScroll = (e: Event) => {
     const elem = (e.currentTarget as HTMLElement)
+    // Avoid flipping the compact state while a transition is running,
+    // which can leave the header stuck in an intermediate position.
+    if (transitioning?.value) return
     const value = elem.scrollTop
-    compact.value = value > 150
+    // Hysteresis: keep the current state inside the band so a couple of
+    // wheel ticks cannot bounce the header between expanded and compact.
+    if (value > 150) {
+      compact.value = true
+    } else if (value < 100) {
+      compact.value = false
+    }
   }
   return onScroll
 }

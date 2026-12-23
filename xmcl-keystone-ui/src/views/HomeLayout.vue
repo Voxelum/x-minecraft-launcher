@@ -98,7 +98,9 @@ usePresence(
 )
 
 const compact = injection(kCompact)
-const onScroll = useCompactScroll(compact)
+const transitioning = ref(false)
+provide('transitioning', transitioning)
+const onScroll = useCompactScroll(compact, transitioning)
 
 const { start, end } = useBlockSharedTooltip()
 
