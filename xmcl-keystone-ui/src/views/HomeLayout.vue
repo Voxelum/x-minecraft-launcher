@@ -111,6 +111,9 @@ usePresence(
 )
 
 const compact = injection(kCompact)
+// Start expanded before the first render so the header does not animate into
+// place when entering an instance.
+compact.value = false
 const transitioning = ref(false)
 provide('transitioning', transitioning)
 const onScroll = useCompactScroll(compact, transitioning)
