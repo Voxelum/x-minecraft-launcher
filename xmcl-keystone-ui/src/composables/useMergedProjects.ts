@@ -1,6 +1,6 @@
 import { ProjectEntry } from '@/util/search'
 import { getDiceCoefficient } from '@/util/sort'
-import { Ref } from 'vue'
+import { computed, Ref } from 'vue'
 
 function assignProject(a: ProjectEntry, b: ProjectEntry) {
   a.icon = b.icon || a.icon
