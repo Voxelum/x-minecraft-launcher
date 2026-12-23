@@ -173,17 +173,14 @@ export function createServerLogStore(options: { maxLines?: number } = {}) {
     },
 
     /**
-     * Newest-first render window: the last `count` committed lines, with the
-     * partial line (if any) prepended as the newest entry so in-progress
-     * output stays visible while it streams.
+     * Chronological render window: the last `count` committed lines in order
+     * (oldest first, newest last), with the partial line (if any) appended as
+     * the newest entry so in-progress output stays visible while it streams.
      */
     getRenderWindow(count: number): ServerLogLine[] {
-      const window: ServerLogLine[] = []
-      for (let i = lines.length - 1; i >= 0 && window.length < count; i--) {
-        window.push(lines[i])
-      }
+      const window = lines.slice(Math.max(0, lines.length - count))
       if (pending) {
-        window.unshift({ id: 0, text: pending, kind: 'log', ...classify(pending, lines.at(-1)) })
+        window.push({ id: 0, text: pending, kind: 'log', ...classify(pending, lines.at(-1)) })
       }
       return window
     },

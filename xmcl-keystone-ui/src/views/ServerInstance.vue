@@ -365,36 +365,10 @@
               </div>
             </div>
 
-            <form
-              class="flex items-center gap-2"
-              @submit.prevent="sendCommand"
-              @keydown="onCommandKeydown"
-            >
-              <v-text-field
-                v-model="command"
-                :label="t('server.command')"
-                :disabled="!pid || !serverReady || serverStopping || busy"
-                variant="outlined"
-                density="compact"
-                hide-details
-              />
-              <v-btn
-                type="submit"
-                color="primary"
-                :variant="
-                  !pid || !serverReady || serverStopping || !command.trim() || busy
-                    ? 'tonal'
-                    : undefined
-                "
-                :disabled="!pid || !serverReady || serverStopping || !command.trim() || busy"
-              >
-                {{ t('server.sendCommand') }}
-              </v-btn>
-            </form>
-
-            <div class="relative min-h-[28rem] flex-1 mt-3">
-              <!-- Live session log: bounded newest-first window of the line
-                   store; level colors come from the per-line classification. -->
+            <div class="relative min-h-[28rem] flex-1">
+              <!-- Live session log: bounded chronological window of the line
+                   store (oldest first, newest appended last); level colors
+                   come from the per-line classification. -->
               <div
                 v-if="!logSearchResults"
                 ref="logElement"
@@ -402,6 +376,9 @@
                 data-testid="server-console"
                 @scroll="onLogScroll"
               >
+                <div v-if="logWindowHint" class="server-console-line server-console__hint">
+                  {{ logWindowHint }}
+                </div>
                 <div
                   v-for="line in renderLines"
                   :key="line.id"
@@ -412,9 +389,6 @@
                 </div>
                 <div v-if="!renderLines.length" class="server-console-line">
                   {{ t('server.logWaiting') }}
-                </div>
-                <div v-else-if="logWindowHint" class="server-console-line server-console__hint">
-                  {{ logWindowHint }}
                 </div>
               </div>
               <!-- Search results: newest matches over the whole retained
@@ -440,6 +414,33 @@
                 </div>
               </div>
             </div>
+
+            <form
+              class="flex items-center gap-2 mt-3"
+              @submit.prevent="sendCommand"
+              @keydown="onCommandKeydown"
+            >
+              <v-text-field
+                v-model="command"
+                :label="t('server.command')"
+                :disabled="!pid || !serverReady || serverStopping || busy"
+                variant="outlined"
+                density="compact"
+                hide-details
+              />
+              <v-btn
+                type="submit"
+                color="primary"
+                :variant="
+                  !pid || !serverReady || serverStopping || !command.trim() || busy
+                    ? 'tonal'
+                    : undefined
+                "
+                :disabled="!pid || !serverReady || serverStopping || !command.trim() || busy"
+              >
+                {{ t('server.sendCommand') }}
+              </v-btn>
+            </form>
           </v-card>
         </div>
 
@@ -934,10 +935,10 @@ async function onJoin() {
 // High-confidence crash markers. Checked only during startup, before the
 // ready line; a crash after readiness surfaces through the exit code.
 const FATAL_STARTUP_PATTERN = /Exception in server tick loop|Failed to start/i
-// Log auto-follow: with newest-on-top output, follow while the reader stays
-// near the top; scrolling down to read earlier output must not be fought by
-// the next flush.
-let stickToTop = true
+// Log auto-follow: with chronological (newest-at-bottom) output, follow the
+// tail while the reader stays near the bottom; scrolling up to read earlier
+// output must not be fought by the next flush.
+let stickToBottom = true
 
 // Readiness confirmation: the "Done" log line alone is not trustworthy on
 // modded servers (Forge/NeoForge can emit it mid-load), so it only triggers
@@ -1018,9 +1019,10 @@ function appendOutput(chunk: string, kind?: ServerLogLineKind) {
   flushTimer ??= setTimeout(flushOutput, 80)
 }
 
-// Newest-on-top: render the most recent lines first so fresh output stays
-// visible without scrolling the console. Only a bounded window of the
-// session renders; the store keeps everything for search.
+// Chronological (terminal-style): the newest lines append at the bottom so
+// fresh output streams in below and the pane follows the tail. Only a
+// bounded window of the session renders; the store keeps everything for
+// search.
 const RENDER_LINE_WINDOW = 4000
 const renderLines = computed(() => {
   void logVersion.value
@@ -1228,7 +1230,7 @@ function resetServerState() {
   command.value = ''
   cancelForceStop()
   readyProbe.stop()
-  stickToTop = true
+  stickToBottom = true
 }
 
 async function load() {
@@ -1323,7 +1325,7 @@ async function toggleServer() {
       }
     } else {
       setOutput('')
-      stickToTop = true
+      stickToBottom = true
       // Mark the pre-spawn phase (pack setup, downloads) so a quit
       // confirmation covers the whole launch, not just the spawned process.
       markServerLaunching(launchingPath)
@@ -1404,7 +1406,7 @@ function onStart(event: { pid: number; gameDirectory: string; side?: string }) {
   startupFailed.value = false
   cancelForceStop()
   readyProbe.stop()
-  stickToTop = true
+  stickToBottom = true
 }
 function onSetupOutput(event: { gameDirectory: string; content: string }) {
   if (event.gameDirectory !== path.value) return
@@ -1459,13 +1461,13 @@ onBeforeUnmount(() => {
   service.removeListener('minecraft-exit', onExit)
 })
 watch(path, load, { immediate: true })
-// Only follow the log while the reader is near the top (newest lines render
-// first); scrolling down to read earlier output must not be fought by the
-// next flush.
+// Only follow the log while the reader is near the bottom (newest lines
+// append last); scrolling up to read earlier output must not be fought by
+// the next flush.
 function onLogScroll() {
   const el = logElement.value
   if (!el) return
-  stickToTop = el.scrollTop < 48
+  stickToBottom = el.scrollHeight - el.scrollTop - el.clientHeight < 48
 }
 
 watch(logVersion, () =>
@@ -1473,7 +1475,7 @@ watch(logVersion, () =>
     const el = logElement.value
     // Auto-follow only for the live log; the search snapshot has its own
     // scroll position the reader controls.
-    if (el && stickToTop && !logSearchResults.value) el.scrollTop = 0
+    if (el && stickToBottom && !logSearchResults.value) el.scrollTop = el.scrollHeight
   }),
 )
 </script>

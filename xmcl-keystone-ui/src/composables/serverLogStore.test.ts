@@ -10,17 +10,17 @@ describe('createServerLogStore', () => {
     expect(store.lineCount).toBe(2)
     // ...but still renders as the newest (transient) line.
     const window = store.getRenderWindow(10)
-    expect(window.map((l) => l.text)).toEqual(['par', 'second', 'first'])
+    expect(window.map((l) => l.text)).toEqual(['first', 'second', 'par'])
 
     store.appendChunk('tial\n')
     expect(store.lineCount).toBe(3)
-    expect(store.getRenderWindow(10).map((l) => l.text)).toEqual(['partial', 'second', 'first'])
+    expect(store.getRenderWindow(10).map((l) => l.text)).toEqual(['first', 'second', 'partial'])
   })
 
   it('strips trailing carriage returns (CRLF consoles)', () => {
     const store = createServerLogStore()
     store.appendChunk('a\r\nb\r\n')
-    expect(store.getRenderWindow(10).map((l) => l.text)).toEqual(['b', 'a'])
+    expect(store.getRenderWindow(10).map((l) => l.text)).toEqual(['a', 'b'])
   })
 
   it('classifies log4j levels once per line', () => {
@@ -59,7 +59,7 @@ describe('createServerLogStore', () => {
         'Caused by: java.io.IOException: nope',
       ].join('\n') + '\n',
     )
-    const lines = store.getRenderWindow(10).slice().reverse()
+    const lines = store.getRenderWindow(10)
     expect(lines[1].level).toBe('error') // unformatted exception header
     expect(lines[2]).toMatchObject({ level: 'error', dim: true }) // stack frame
     expect(lines[3]).toMatchObject({ level: 'error', dim: true }) // "... N more"
@@ -71,8 +71,8 @@ describe('createServerLogStore', () => {
     store.appendChunk('[XMCL] Server exited with code 0\n')
     store.appendChunk('> stop\n', 'command')
     const lines = store.getRenderWindow(10)
-    expect(lines[0]).toMatchObject({ kind: 'command', text: '> stop' })
-    expect(lines[1]).toMatchObject({ kind: 'system', text: '[XMCL] Server exited with code 0' })
+    expect(lines[0]).toMatchObject({ kind: 'system', text: '[XMCL] Server exited with code 0' })
+    expect(lines[1]).toMatchObject({ kind: 'command', text: '> stop' })
   })
 
   it('caps the store, drops oldest lines first and counts them', () => {
@@ -80,7 +80,7 @@ describe('createServerLogStore', () => {
     store.appendChunk('1\n2\n3\n4\n5\n6\n7\n8\n')
     expect(store.lineCount).toBe(5)
     expect(store.droppedLineCount).toBe(3)
-    expect(store.getRenderWindow(10).map((l) => l.text)).toEqual(['8', '7', '6', '5', '4'])
+    expect(store.getRenderWindow(10).map((l) => l.text)).toEqual(['4', '5', '6', '7', '8'])
   })
 
   it('setContent replaces everything and clear resets the counters', () => {
