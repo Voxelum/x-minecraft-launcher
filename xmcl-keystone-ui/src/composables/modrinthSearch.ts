@@ -62,6 +62,7 @@ export function useModrinthSearch<T extends ProjectEntry<any>>(
   function effect() {
     watch(keyword, onSearch)
     watch(categories, onSearch, { deep: true })
+    watch(modLoaders, onSearch, { deep: true })
     watch(sort, onSearch)
     watch(gameVersion, onSearch)
     watch(disabled, onSearch)

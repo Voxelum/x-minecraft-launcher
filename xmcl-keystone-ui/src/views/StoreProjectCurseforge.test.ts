@@ -24,6 +24,7 @@ function setup(thumbnailUrl: string | undefined, url: string | undefined) {
     project: ref({ iconUrl: url ?? '' }),
     _installing: ref(false),
     installModpack: vi.fn<(options: InstallModpackOptions) => Promise<void>>().mockResolvedValue(),
+    notify: vi.fn(),
   }
   const onInstall = new Function(...Object.keys(context), `${code}; return onInstall`)(...Object.values(context)) as
     (version: { id: string }) => void

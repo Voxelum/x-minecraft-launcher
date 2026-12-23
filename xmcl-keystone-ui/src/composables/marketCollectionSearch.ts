@@ -111,7 +111,7 @@ export function useMarketCollectionSearch<T extends ProjectEntry<any>>(projectTy
     ]
   }
 
-  async function getProjects(id: string | undefined, follows: Project[] | undefined, collections: Collection[] | undefined) {
+  async function getProjects(id: string | undefined, follows: Project[] | undefined, collections: Collection[] | undefined, seq: number) {
     isValidating.value = true
     try {
       const localId = parseLocalSelectionId(id)
@@ -129,31 +129,41 @@ export function useMarketCollectionSearch<T extends ProjectEntry<any>>(projectTy
         if (coll.projects.length === 0) {
           return []
         }
-        // Include sorted project IDs in cache key to invalidate cache when collection content changes
         const projectsKey = [...coll.projects].sort().join(',')
         const result = await getSWRV({
           key: `/collections/${coll.id}?projects=${projectsKey}`,
           fetcher: () => clientModrinthV2.getProjects(coll.projects),
-        }, config)
+        }, config).catch(() => [])
         return result.filter(filter).map(mapProject)
       }
 
       return []
     } finally {
-      isValidating.value = false
+      if (seq === requestSeq) {
+        isValidating.value = false
+      }
     }
   }
 
+  let requestSeq = 0
   const items = ref([] as T[])
 
   function effect() {
     const localState = computed(() => localCollectionsCtx?.state.value)
-    watch([source, selectedCollection, follows, collections, localState], async ([source, id, follows, collections]) => {
-      if (source !== 'favorite') {
-        return
-      }
-      items.value = await getProjects(id, follows, collections)
-    }, { immediate: true, deep: true })
+    watch(
+      [source, selectedCollection, follows, collections, localState, keyword],
+      async ([src, id, followsVal, collectionsVal]) => {
+        if (src !== 'favorite') {
+          return
+        }
+        const seq = ++requestSeq
+        const next = await getProjects(id, followsVal, collectionsVal, seq)
+        if (seq === requestSeq) {
+          items.value = next
+        }
+      },
+      { immediate: true, deep: true },
+    )
   }
 
   return {

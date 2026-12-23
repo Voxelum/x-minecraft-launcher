@@ -23,11 +23,11 @@ export function useRecentMinecraftItems(
   const { lookupBatch } = useService(ProjectMappingServiceKey)
   const { gameVersions } = injection(kModrinthTags)
 
-  // Latest minecraft
-  const latestModrinth = computed(() => gameVersions.value.filter((v) => v.major)[0].version)
+  const latestModrinth = computed(() => gameVersions.value.find((v) => v.major)?.version ?? '')
   const { data: modrinthRecentMinecraft } = useSWRV(
-    '/modrinth/recent_version',
+    computed(() => (latestModrinth.value ? `/modrinth/recent_version/${latestModrinth.value}` : '')),
     async () => {
+      if (!latestModrinth.value) return []
       const result = await clientModrinthV2.searchProjects({
         index: 'newest',
         limit: 30,
