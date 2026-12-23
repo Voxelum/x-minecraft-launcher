@@ -5,28 +5,38 @@ import { describe, expect, it } from 'vitest'
 import { useCompactScroll } from './scrollTop'
 
 describe('instance header scrolling', () => {
-  it('updates the compact state on scroll events at the threshold', () => {
+  it('collapses past the upper threshold and expands below the lower threshold', () => {
     class ScrollContainer extends EventTarget {
       scrollTop = 0
     }
 
     const container = new ScrollContainer()
     const compact = ref(false)
-    container.addEventListener('scroll', useCompactScroll(compact))
+    const transitioning = ref(false)
+    container.addEventListener('scroll', useCompactScroll(compact, transitioning))
 
     container.scrollTop = 151
     container.dispatchEvent(new Event('scroll'))
     expect(compact.value).toBe(true)
 
-    container.scrollTop = 150
+    // Inside the hysteresis band the current state is preserved.
+    container.scrollTop = 120
+    container.dispatchEvent(new Event('scroll'))
+    expect(compact.value).toBe(true)
+
+    container.scrollTop = 99
     container.dispatchEvent(new Event('scroll'))
     expect(compact.value).toBe(false)
 
+    // Scroll changes are ignored while a transition is running.
+    transitioning.value = true
     container.scrollTop = 400
     container.dispatchEvent(new Event('scroll'))
-    container.scrollTop = 0
-    container.dispatchEvent(new Event('scroll'))
     expect(compact.value).toBe(false)
+
+    transitioning.value = false
+    container.dispatchEvent(new Event('scroll'))
+    expect(compact.value).toBe(true)
   })
 
   it('listens for scroll changes on the instance page', () => {
