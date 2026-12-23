@@ -201,4 +201,11 @@ const overcount = ref(0)
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .header,
+  .home-title {
+    transition: none !important;
+  }
+}
+
 </style>
