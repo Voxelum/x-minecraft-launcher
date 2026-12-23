@@ -170,24 +170,27 @@
       </a>
     </v-alert>
 
-    <div class="mt-4 flex flex-col gap-3 items-center text-sm font-medium">
+    <div class="mt-3 flex flex-col gap-2 items-center text-sm font-medium">
       <div
         v-if="errorMessage && isMicrosoftAuthError"
-        class="flex flex-col gap-2.5 rounded-xl p-4 text-sm text-left border-2 w-full backdrop-blur-sm"
+        class="flex flex-col gap-2 rounded-xl p-3 text-sm text-left border-2 w-full backdrop-blur-sm"
         style="
           background: rgba(var(--v-theme-warning), 0.14);
-          border-color: rgba(var(--v-theme-warning), 0.65);
+          border-color: rgba(var(--v-theme-warning), 0.7);
         "
         data-testid="microsoft-error-help"
       >
-        <div class="flex items-start gap-2 text-sm font-black uppercase tracking-wide text-amber-400 leading-snug">
-          <v-icon size="20" color="warning" class="shrink-0 mt-0.5">warning</v-icon>
+        <div
+          class="flex items-start gap-2 text-xs font-black uppercase tracking-wide leading-snug"
+          style="color: rgb(var(--v-theme-warning))"
+        >
+          <v-icon size="18" color="warning" class="shrink-0 mt-0.5">warning</v-icon>
           <span>{{ t('loginError.readGuideFirstBanner') }}</span>
         </div>
-        <div class="text-xs opacity-90 leading-relaxed">
+        <div class="text-xs opacity-90 leading-snug">
           {{ t('loginError.xboxErrorGuideHint') }}
         </div>
-        <div class="flex flex-col gap-2 pt-1">
+        <div class="flex flex-col gap-1.5 pt-0.5">
           <v-btn
             color="warning"
             variant="flat"
@@ -197,7 +200,7 @@
             :href="microsoftLoginGuideUrl"
             target="browser"
           >
-            <v-icon start size="18">menu_book</v-icon>
+            <v-icon start size="16">menu_book</v-icon>
             {{ t('loginError.openLoginGuide') }}
           </v-btn>
           <a
@@ -213,18 +216,21 @@
 
       <div
         v-else-if="authority === AUTHORITY_MICROSOFT"
-        class="flex flex-col gap-2 rounded-xl p-3.5 text-left border w-full backdrop-blur-sm"
+        class="flex flex-col gap-1.5 rounded-xl p-2.5 text-left border w-full backdrop-blur-sm"
         style="
-          background: rgba(var(--v-theme-warning), 0.08);
-          border-color: rgba(var(--v-theme-warning), 0.35);
+          background: rgba(var(--v-theme-warning), 0.1);
+          border-color: rgba(var(--v-theme-warning), 0.45);
         "
         data-testid="microsoft-login-guide-card"
       >
-        <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wide text-amber-400">
+        <div
+          class="flex items-center gap-1.5 text-xs font-black uppercase tracking-wide"
+          style="color: rgb(var(--v-theme-warning))"
+        >
           <v-icon size="16" color="warning">menu_book</v-icon>
           <span>{{ t('loginError.readGuideFirstBanner') }}</span>
         </div>
-        <div class="text-xs opacity-85 leading-relaxed">
+        <div class="text-xs opacity-85 leading-snug">
           {{ t('loginError.microsoftLoginHelpCard') }}
         </div>
         <v-btn
@@ -232,11 +238,11 @@
           variant="tonal"
           size="small"
           block
-          class="font-bold rounded-lg mt-0.5"
+          class="font-bold rounded-lg"
           :href="microsoftLoginGuideUrl"
           target="browser"
         >
-          <v-icon start size="16">open_in_new</v-icon>
+          <v-icon start size="15">open_in_new</v-icon>
           {{ t('loginError.openLoginGuide') }}
         </v-btn>
       </div>
