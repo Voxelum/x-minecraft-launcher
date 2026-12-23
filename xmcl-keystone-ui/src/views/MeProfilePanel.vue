@@ -19,10 +19,10 @@
         data-testid="me-demo-guide-banner"
       >
         <div
-          class="flex items-start gap-1.5 text-xs font-black uppercase tracking-wide leading-snug"
+          class="flex items-start gap-1.5 text-sm font-black uppercase tracking-wide leading-snug"
           style="color: rgb(var(--v-theme-warning))"
         >
-          <v-icon size="16" color="warning" class="shrink-0 mt-0.5">warning</v-icon>
+          <v-icon size="18" color="warning" class="shrink-0 mt-0.5">warning</v-icon>
           <span>{{ t('loginError.demoReadGuideBanner') }}</span>
         </div>
         <div class="text-[11px] opacity-90 leading-snug">
