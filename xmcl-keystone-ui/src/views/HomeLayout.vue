@@ -68,6 +68,9 @@ const removeAfterEach = router.afterEach((r) => {
   if (containerRef.value) {
     containerRef.value.scrollTop = 0
   }
+  // Reset the header to its expanded state on every navigation so it never
+  // stays collapsed when entering a new page or instance.
+  compact.value = false
 })
 
 onUnmounted(() => {
