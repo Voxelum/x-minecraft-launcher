@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import {
   READY_PROBE_FALLBACK_MS,
   READY_PROBE_INTERVAL_MS,
+  READY_PROBE_MAX_INTERVAL_MS,
   useServerReadyProbe,
 } from './serverReadyProbe'
 
@@ -36,13 +37,14 @@ describe('useServerReadyProbe', () => {
     expect(isOnline).toHaveBeenCalledTimes(1)
   })
 
-  it('keeps polling at the interval until the server answers', async () => {
+  it('backs off between attempts until the server answers', async () => {
     const onReady = vi.fn()
     let online = false
     const isOnline = vi.fn().mockImplementation(async () => online)
     const probe = useServerReadyProbe({ isOnline, isActive: () => true, onReady })
 
     probe.start()
+    // The first attempt is immediate; the first retry keeps the base interval.
     await vi.advanceTimersByTimeAsync(READY_PROBE_INTERVAL_MS - 1)
     expect(onReady).not.toHaveBeenCalled()
     expect(isOnline).toHaveBeenCalledTimes(1)
@@ -50,14 +52,65 @@ describe('useServerReadyProbe', () => {
     await vi.advanceTimersByTimeAsync(1)
     expect(isOnline).toHaveBeenCalledTimes(2)
 
+    // The second retry doubles the gap.
     online = true
+    await vi.advanceTimersByTimeAsync(READY_PROBE_INTERVAL_MS)
+    expect(isOnline).toHaveBeenCalledTimes(2)
     await vi.advanceTimersByTimeAsync(READY_PROBE_INTERVAL_MS)
     expect(isOnline).toHaveBeenCalledTimes(3)
     expect(onReady).toHaveBeenCalledTimes(1)
 
     // Ready means the probe stopped scheduling itself.
-    await vi.advanceTimersByTimeAsync(READY_PROBE_INTERVAL_MS * 3)
+    await vi.advanceTimersByTimeAsync(READY_PROBE_MAX_INTERVAL_MS * 3)
     expect(isOnline).toHaveBeenCalledTimes(3)
+  })
+
+  it('caps the backoff at the maximum interval', async () => {
+    const onReady = vi.fn()
+    const isOnline = vi.fn().mockResolvedValue(false)
+    const probe = useServerReadyProbe({
+      isOnline,
+      isActive: () => true,
+      onReady,
+      intervalMs: 1_000,
+      maxIntervalMs: 2_500,
+      fallbackMs: 60_000,
+    })
+
+    probe.start()
+    // Gaps: 1s (base), 2s (double), then the 2.5s cap.
+    await vi.advanceTimersByTimeAsync(1_000)
+    expect(isOnline).toHaveBeenCalledTimes(2)
+    await vi.advanceTimersByTimeAsync(2_000)
+    expect(isOnline).toHaveBeenCalledTimes(3)
+    await vi.advanceTimersByTimeAsync(2_500)
+    expect(isOnline).toHaveBeenCalledTimes(4)
+    await vi.advanceTimersByTimeAsync(2_500)
+    expect(isOnline).toHaveBeenCalledTimes(5)
+  })
+
+  it('resets the backoff when the probe restarts', async () => {
+    const onReady = vi.fn()
+    const isOnline = vi.fn().mockResolvedValue(false)
+    const probe = useServerReadyProbe({
+      isOnline,
+      isActive: () => true,
+      onReady,
+      intervalMs: 1_000,
+      fallbackMs: 60_000,
+    })
+
+    probe.start()
+    // t=0 first attempt fails; t=1s second attempt fails; the next retry
+    // would be backed off to t=3s, but a restart supersedes it.
+    await vi.advanceTimersByTimeAsync(1_000)
+    expect(isOnline).toHaveBeenCalledTimes(2)
+    probe.stop()
+    probe.start()
+    // The fresh run probes immediately and its first retry keeps the base gap.
+    expect(isOnline).toHaveBeenCalledTimes(3)
+    await vi.advanceTimersByTimeAsync(1_000)
+    expect(isOnline).toHaveBeenCalledTimes(4)
   })
 
   it('honors a custom interval', async () => {
@@ -89,15 +142,15 @@ describe('useServerReadyProbe', () => {
     })
 
     probe.start()
-    // Attempts at t=0..4s fail silently; the attempt landing on the 5s
-    // deadline flips readiness via the fallback.
-    await vi.advanceTimersByTimeAsync(5_000)
-    expect(isOnline).toHaveBeenCalledTimes(6)
+    // Attempts at t=0s, 1s and 3s fail (the gap backs off 1s -> 2s -> 4s);
+    // the attempt landing past the 5s deadline (t=7s) flips readiness.
+    await vi.advanceTimersByTimeAsync(7_000)
+    expect(isOnline).toHaveBeenCalledTimes(4)
     expect(onReady).toHaveBeenCalledTimes(1)
 
     // Fallback ended the probe.
     await vi.advanceTimersByTimeAsync(10_000)
-    expect(isOnline).toHaveBeenCalledTimes(6)
+    expect(isOnline).toHaveBeenCalledTimes(4)
   })
 
   it('uses the default fallback window', async () => {
@@ -106,8 +159,10 @@ describe('useServerReadyProbe', () => {
     const probe = useServerReadyProbe({ isOnline, isActive: () => true, onReady })
 
     probe.start()
-    // The attempt landing on the 30s deadline triggers the fallback.
-    await vi.advanceTimersByTimeAsync(READY_PROBE_FALLBACK_MS)
+    // With the backoff (1.5s, 3s, 6s, then the 10s cap) the attempts land at
+    // t=0, 1.5, 4.5, 10.5, 20.5 and the first one past the 30s deadline is
+    // at t=30.5s, which triggers the fallback.
+    await vi.advanceTimersByTimeAsync(READY_PROBE_FALLBACK_MS + 1_000)
     expect(onReady).toHaveBeenCalledTimes(1)
   })
 

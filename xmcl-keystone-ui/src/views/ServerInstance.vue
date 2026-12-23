@@ -708,6 +708,12 @@ async function probeStatus() {
   }
 }
 function pollServerStatus() {
+  // Never ping a server that is still booting: Forge/FML answers every
+  // status handshake with a "Server is still starting!" disconnect, which
+  // floods the server console. The first ping of a booting server is
+  // deferred to the ready-probe (see readyProbe); the `serverReady` watcher
+  // refreshes this card as soon as the server confirms ready.
+  if (pid.value && !serverReady.value) return
   refreshServerStatusIfStale(30_000).catch(() => {})
 }
 let statusPollTimer: ReturnType<typeof setInterval> | undefined
@@ -907,7 +913,12 @@ function appendOutput(chunk: string) {
   // stopping (wedging the launch button in its loading state) nor start a
   // readiness probe against a dead process.
   if (pid.value) {
-    if (!serverReady.value && isServerReady(recent)) readyProbe.start()
+    // The isProbing guard arms the ready-probe once per probe lifecycle:
+    // Forge startup emits log chunks in bursts around the ready line, and
+    // re-arming on every chunk would spawn parallel probes — each pinging
+    // the still-booting server and logging a "Server is still starting!"
+    // disconnect. The running probe keeps polling on its own.
+    if (!serverReady.value && !readyProbe.isProbing() && isServerReady(recent)) readyProbe.start()
     if (!serverStopping.value && isServerStopping(recent)) serverStopping.value = true
     if (!serverReady.value && FATAL_STARTUP_PATTERN.test(recent)) markStartupFailed()
   }
@@ -1096,14 +1107,6 @@ async function load() {
       : DEFAULT_SERVER_PORT
     const rawIp = (properties['server-ip'] ?? '').trim()
     serverIp.value = rawIp || 'localhost'
-    // Probe as soon as the bind address is known: the status card must be
-    // populated on page open and on instance switch without waiting for the
-    // first poll tick. It deliberately runs before the console read below —
-    // a failing console attach must not skip the ping. (Probing from
-    // onMounted would ping the defaults before load() resolved, and
-    // resetServerState would immediately clear the result whenever the
-    // address did not change.)
-    probeStatus()
     const running = processes.find(
       (p) => p.side === 'server' && p.options.gameDirectory === current,
     )
@@ -1115,6 +1118,16 @@ async function load() {
     const buffered = getSetupOutput(current)
     setOutput(buffered ? (consoleOutput ? buffered + consoleOutput : buffered) : consoleOutput)
     serverStopping.value = !!running && isServerStopping(rawOutput)
+    // Populate the status card on page open and on instance switch, but never
+    // against a still-booting server: Forge/FML answers every status
+    // handshake with a "Server is still starting!" disconnect and floods the
+    // console. While a process is attached, the first ping is deferred to the
+    // ready-probe — armed right here by the log captured above (flushOutput
+    // safety net) or by the next log flush when the ready line arrives — and
+    // the `serverReady` watcher refreshes this card once the server answers.
+    // A stopped server has nothing to spam, so probing it immediately keeps
+    // the offline chip honest without waiting for the first poll tick.
+    if (!pid.value) probeStatus()
   } catch (error) {
     if (!eulaResolved) {
       // Conservative fallback for the current path: surface the warning icon.

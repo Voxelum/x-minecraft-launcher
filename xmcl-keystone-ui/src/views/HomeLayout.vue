@@ -33,6 +33,8 @@ import { useBlockSharedTooltip } from '@/composables/sharedTooltip'
 import { injection } from '@/util/inject'
 import { useScroll } from '@vueuse/core'
 import { useInstanceServerStatus } from '../composables/serverStatus'
+import { useService } from '@/composables/service'
+import { LaunchServiceKey } from '@xmcl/runtime-api'
 import HomeHeader from './HomeHeader.vue'
 import HomeModrinthHeader from './HomeModrinthHeader.vue'
 import { useActiveModrinthInstanceLayout } from '@/composables/uiLayout'
@@ -136,11 +138,21 @@ const pageVisible = computed(() => {
 
 const { refreshIfStale } = useInstanceServerStatus(instance)
 const containerRef = ref(null as null | HTMLDivElement)
+const service = useService(LaunchServiceKey)
 
-onMounted(() => {
-  if (isServer.value) {
-    refreshIfStale()
-  }
+onMounted(async () => {
+  if (!isServer.value) return
+  // Never ping a server that already has a process attached: while it is
+  // still booting, every status handshake is answered with a "Server is
+  // still starting!" disconnect and floods its console. The server page's
+  // ready-probe and status polling own the pings once a process is up;
+  // this mount ping only keeps the cache fresh for a stopped server.
+  const current = path.value
+  const processes = await service.getGameProcesses().catch(() => [])
+  if (!current || path.value !== current) return
+  const running = processes.some((p) => p.side === 'server' && p.options.gameDirectory === current)
+  if (running) return
+  refreshIfStale()
 })
 
 const { t } = useI18n()

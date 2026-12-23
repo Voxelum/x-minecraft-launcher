@@ -5,9 +5,12 @@
  * servers — Forge/NeoForge can emit it while mods are still finishing async
  * work — so the probe confirms readiness with a Server List Ping instead: the
  * status handshake only completes once the server is actually serving. It
- * polls every `intervalMs` until the server answers, then falls back to
- * treating the log line as sufficient after `fallbackMs`, so the UI never
- * deadlocks when the port is unreachable (firewall, unusual bind address).
+ * polls until the server answers, backing off between failed attempts so a
+ * server that announced readiness early but is still loading is not pinged
+ * in a tight loop (every handshake in that window is disconnected with a
+ * "Server is still starting!" log line), then falls back to treating the
+ * log line as sufficient after `fallbackMs`, so the UI never deadlocks when
+ * the port is unreachable (firewall, unusual bind address).
  */
 export interface ServerReadyProbeOptions {
   /** Resolves `true` once the server answers a Server List Ping. */
@@ -17,6 +20,8 @@ export interface ServerReadyProbeOptions {
   /** Invoked when the server is confirmed ready, or the fallback expired. */
   onReady: () => void
   intervalMs?: number
+  /** Upper bound for the backoff between failed attempts; defaults to 10s. */
+  maxIntervalMs?: number
   fallbackMs?: number
   /**
    * Upper bound for a single attempt. An `isOnline` that never settles (a
@@ -28,11 +33,20 @@ export interface ServerReadyProbeOptions {
 }
 
 export const READY_PROBE_INTERVAL_MS = 1_500
+/**
+ * Upper bound for the backoff between failed attempts. A modded server can
+ * emit the ready line while FML is still loading, and every handshake in
+ * that window is disconnected with a "Server is still starting!" log line;
+ * growing the gap keeps the server console quiet while the probe still
+ * confirms readiness as soon as the server serves.
+ */
+export const READY_PROBE_MAX_INTERVAL_MS = 10_000
 export const READY_PROBE_FALLBACK_MS = 30_000
 export const READY_PROBE_ATTEMPT_TIMEOUT_MS = 10_000
 
 export function useServerReadyProbe(options: ServerReadyProbeOptions) {
   const intervalMs = options.intervalMs ?? READY_PROBE_INTERVAL_MS
+  const maxIntervalMs = options.maxIntervalMs ?? READY_PROBE_MAX_INTERVAL_MS
   const fallbackMs = options.fallbackMs ?? READY_PROBE_FALLBACK_MS
   const attemptTimeoutMs = options.attemptTimeoutMs ?? READY_PROBE_ATTEMPT_TIMEOUT_MS
   let timer: ReturnType<typeof setTimeout> | undefined
@@ -42,6 +56,9 @@ export function useServerReadyProbe(options: ServerReadyProbeOptions) {
   // Bumped on every start/stop so an in-flight probe from a superseded run
   // (or a stopped one) can never flip readiness for a stale process.
   let generation = 0
+  // Consecutive failed attempts of the current run; drives the backoff
+  // between retries.
+  let failedAttempts = 0
 
   function stop() {
     generation += 1
@@ -53,6 +70,7 @@ export function useServerReadyProbe(options: ServerReadyProbeOptions) {
   function start() {
     if (timer) return
     const current = ++generation
+    failedAttempts = 0
     const deadline = Date.now() + fallbackMs
     const probe = async () => {
       timer = undefined
@@ -84,7 +102,14 @@ export function useServerReadyProbe(options: ServerReadyProbeOptions) {
         options.onReady()
         return
       }
-      timer = setTimeout(() => void probe(), intervalMs)
+      // Back off between attempts: a server that announced the ready line
+      // early but is still loading answers every handshake with a
+      // "Server is still starting!" disconnect, so hammering it at the base
+      // cadence floods its console. The gap doubles per failed attempt,
+      // capped, while the fallback deadline still bounds the whole probe.
+      failedAttempts += 1
+      const delay = Math.min(intervalMs * 2 ** (failedAttempts - 1), maxIntervalMs)
+      timer = setTimeout(() => void probe(), delay)
     }
     void probe()
   }
