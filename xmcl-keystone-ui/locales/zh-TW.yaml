@@ -1340,6 +1340,7 @@ modrinth:
     required: 必裝
     unsupported: 不支援
     all: 全部
+    curseforgeHint: "僅影響 Modrinth 結果：CurseForge 不提供用戶端/伺服器端資訊。"
   externalResources: 第三方連結
   featuredVersions: 推薦版本
   followedProjects: 追蹤的專案

@@ -1291,6 +1291,7 @@ modrinth:
   downloads: Downloads
   environments:
     all: Alle
+    curseforgeHint: "Heeft alleen effect op Modrinth-resultaten: CurseForge biedt geen client/server-info."
     default: Standaard
     name: Omgeving
     optional: Optioneel

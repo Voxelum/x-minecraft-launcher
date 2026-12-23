@@ -1390,6 +1390,7 @@ modrinth:
     required: Obligatoire
     unsupported: Non pris en charge
     all: Tous
+    curseforgeHint: "Ne concerne que les résultats Modrinth : CurseForge ne fournit aucune information client/serveur."
   externalResources: Ressources externes
   featuredVersions: Versions récentes
   followedProjects: Projets suivis

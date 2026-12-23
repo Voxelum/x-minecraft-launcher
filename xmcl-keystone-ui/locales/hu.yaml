@@ -1331,6 +1331,7 @@ modrinth:
   downloads: Letöltések
   environments:
     all: Mind
+    curseforgeHint: "Csak a Modrinth találatokra vonatkozik: a CurseForge nem ad client/server információt."
     default: Alapértelmezett
     name: Környezet
     optional: Opcionális

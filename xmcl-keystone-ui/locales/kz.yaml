@@ -1292,6 +1292,7 @@ modrinth:
   downloads: Жүктеп алулар
   environments:
     all: Барлығы
+    curseforgeHint: "Тек Modrinth нәтижелеріне әсер етеді: CurseForge client/server ақпаратын ұсынымайды."
     default: Әдепкі
     name: Орта
     optional: Міндетті емес

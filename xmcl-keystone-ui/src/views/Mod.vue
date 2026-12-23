@@ -308,7 +308,7 @@
           ModLoaderFilter.fabric,
           ModLoaderFilter.quilt,
         ]"
-        :modrinth-environment="modrinthEnvironment"
+        :modrinth-environment="modrinthEnvironmentEffective"
         @update:curseforge-category="curseforgeCategory = $event"
         @update:modrinth-categories="modrinthCategories = $event"
         @update:local-sort="sortBy = $event"
@@ -318,7 +318,7 @@
         @update:mode="source = $event"
         @update:game-version="gameVersion = $event"
         @update:modloader="modLoader = $event"
-        @update:modrinth-environment="modrinthEnvironment = $event"
+        @update:modrinth-environment="modrinthEnvironment = $event === '' ? 'all' : $event"
       >
         <template #local>
           <!-- Quick Filter & Loaders Card -->
@@ -747,20 +747,8 @@ const {
   sort,
   selectedCollection,
   modrinthEnvironment,
+  modrinthEnvironmentEffective,
 } = searchModel
-
-// Dedicated servers cannot run client-only mods: default the Modrinth market
-// environment filter to server-side mods when the selected instance is a
-// dedicated server (the user can still override it in the filter panel).
-// CurseForge exposes no client/server side info in its API, so its results
-// are unaffected by this default either way.
-watch(
-  () => instance.value.instanceType,
-  (instanceType) => {
-    modrinthEnvironment.value = instanceType === 'serverInstance' ? 'server' : ''
-  },
-  { immediate: true },
-)
 
 const {
   mods,

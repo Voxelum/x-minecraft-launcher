@@ -1398,6 +1398,7 @@ modrinth:
     required: Обов'язково
     unsupported: Не підтримується
     all: Всі
+    curseforgeHint: "Працює лише для результатів Modrinth: CurseForge не надає інформації про client/server."
   externalResources: Зовнішні ресурси
   featuredVersions: Рекомендовані версії
   followedProjects: Відстежувані проєкти

@@ -1292,6 +1292,7 @@ modrinth:
   downloads: İndirmeler
   environments:
     all: Hepsi
+    curseforgeHint: "Yalnızca Modrinth sonuçlarını etkiler: CurseForge client/sunucu bilgisi sunmaz."
     default: Varsayılan
     name: Ortam
     optional: İsteğe Bağlı

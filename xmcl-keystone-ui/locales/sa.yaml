@@ -1427,6 +1427,7 @@ modrinth:
   downloads: अवतरणानि
   environments:
     all: सर्वे
+    curseforgeHint: "केवलम् Modrinth फलैषु एव प्रचलति: CurseForge client/server सूचनां न देति।"
     default: पूर्वनिर्धारितम्
     name: पर्यावरणम्
     optional: वैकल्पिकम्

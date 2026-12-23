@@ -1344,6 +1344,7 @@ modrinth:
     required: Erforderlich.
     unsupported: Nicht unterstützte
     all: Alle
+    curseforgeHint: "Betrifft nur Modrinth-Ergebnisse: CurseForge stellt keine Client-/Server-Seiteninformationen bereit."
   externalResources: Externe Ressourcen
   featuredVersions: Beliebte Versionen
   followedProjects: Folgte Projekte

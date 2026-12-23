@@ -220,6 +220,9 @@
                     <v-icon size="small"> dns </v-icon>
                   </v-btn>
                 </v-btn-toggle>
+                <div class="text-xs text-medium-emphasis mt-1.5">
+                  {{ t('modrinth.environments.curseforgeHint') }}
+                </div>
               </div>
             </div>
           </template>

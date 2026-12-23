@@ -1427,6 +1427,7 @@ modrinth:
   downloads: Unduhan
   environments:
     all: Semua
+    curseforgeHint: "Hanya memengaruhi hasil Modrinth: CurseForge tidak menampilkan informasi client/server."
     default: Bawaan
     name: Lingkungan
     optional: Opsional

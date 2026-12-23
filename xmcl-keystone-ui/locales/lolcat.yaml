@@ -1292,6 +1292,7 @@ modrinth:
   downloads: DOWNLODS
   environments:
     all: EVERYTIN
+    curseforgeHint: "r0x0r 3ff3c7z M0dr1nth r35ult5: Cur53f0rg3 d035 n07 3xp053 cl13nt/53rv3r 5ide 1nf0!"
     default: DEFAULT
     name: ENVIRONMENT
     optional: OPSHUNAL

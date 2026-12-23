@@ -1287,6 +1287,7 @@ modrinth:
     required: 필수
     unsupported: 미지원
     all: 전체
+    curseforgeHint: "Modrinth 결과에만 적용됩니다. CurseForge는 client/server 정보를 제공하지 않습니다."
   externalResources: 외부 리소스
   featuredVersions: 추천 버전
   followedProjects: 팔로우한 프로젝트

@@ -1303,6 +1303,7 @@ modrinth:
   downloads: التنزيلات
   environments:
     all: الجميع
+    curseforgeHint: "يؤثر على نتائج Modrinth فقط: لا يوفر CurseForge معلومات client/server."
     default: تقصير
     name: بيئة
     optional: خياري

@@ -1427,6 +1427,7 @@ modrinth:
   downloads: Lượt tải xuống
   environments:
     all: Tất cả
+    curseforgeHint: "Chỉ ảnh hưởng đến kết quả Modrinth: CurseForge không cung cấp thông tin client/server."
     default: Mặc định
     name: Môi trường
     optional: Tùy chọn

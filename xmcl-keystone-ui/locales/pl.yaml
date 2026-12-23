@@ -1380,6 +1380,7 @@ modrinth:
     required: Wymagane
     unsupported: Nieobsługiwane
     all: Wszystkie
+    curseforgeHint: "Dotyczy tylko wyników Modrinth: CurseForge nie udostępnia informacji client/serwer."
   externalResources: Zasoby zewnętrzne
   featuredVersions: Polecane wersje
   followedProjects: Następujące projekty

@@ -1463,6 +1463,7 @@ modrinth:
   downloads: Downloads
   environments:
     all: All
+    curseforgeHint: "Only affects Modrinth results: CurseForge does not expose client/server side information."
     default: Default
     name: Environment
     optional: Optional

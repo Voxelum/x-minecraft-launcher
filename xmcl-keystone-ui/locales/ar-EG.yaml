@@ -1427,6 +1427,7 @@ modrinth:
   downloads: التنزيلات
   environments:
     all: الكل
+    curseforgeHint: "بيأثر على نتائج Modrinth بس: CurseForge مش بيوفر معلومات client/server."
     default: الافتراضي
     name: البيئة
     optional: اختياري

@@ -1317,6 +1317,7 @@ modrinth:
     required: 必須
     unsupported: 未サポート
     all: すべて
+    curseforgeHint: "Modrinth の検索結果にのみ適用されます。CurseForge は client/server 情報を公開していません。"
   externalResources: 外部リンク
   featuredVersions: 推奨バージョン
   followedProjects: プロジェクトに従った

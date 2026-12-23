@@ -1427,6 +1427,7 @@ modrinth:
   downloads: डाउनलोड
   environments:
     all: सभी
+    curseforgeHint: "केवल Modrinth परिणामों पर लागू होता है: CurseForge client/server जानकारी प्रदान नहीं करता।"
     default: डिफ़ॉल्ट
     name: वातावरण (Environment)
     optional: वैकल्पिक

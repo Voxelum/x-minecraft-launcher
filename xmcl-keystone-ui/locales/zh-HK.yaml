@@ -1480,6 +1480,7 @@ modrinth:
   downloads: 下載量
   environments:
     all: 全部
+    curseforgeHint: "僅影響 Modrinth 結果：CurseForge 不提供用戶端／伺服器端資訊。"
     default: 預設
     name: 執行環境
     optional: 可選

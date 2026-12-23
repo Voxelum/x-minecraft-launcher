@@ -1459,6 +1459,7 @@ modrinth:
   downloads: 下载量
   environments:
     all: 全部
+    curseforgeHint: "仅影响 Modrinth 结果：CurseForge 不提供客户端/服务端信息。"
     default: 默认
     name: 运行环境
     optional: 可选
