@@ -113,6 +113,7 @@ export const pluginMultiplayer: LauncherAppPlugin = (rawApp) => {
   })
 
   app.registryDisposer(async () => {
+    ;(app.controller as ElectronController).browserRtc.dispose()
     while (pending.size > 0) {
       await Promise.allSettled(Array.from(pending))
     }

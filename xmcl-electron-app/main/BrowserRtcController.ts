@@ -13,6 +13,7 @@ export class BrowserRtcController {
   private readonly waiters = new Set<{
     resolve(provider: BrowserPeerConnectionProvider): void
     reject(error: Error): void
+    timer: ReturnType<typeof setTimeout>
   }>()
   private session: BrowserRtcSession | undefined
 
@@ -32,7 +33,10 @@ export class BrowserRtcController {
         createElectronRtcMessageChannel,
       )
       this.session = session
-      for (const waiter of this.waiters) waiter.resolve(session.provider)
+      for (const waiter of this.waiters) {
+        clearTimeout(waiter.timer)
+        waiter.resolve(session.provider)
+      }
       this.waiters.clear()
     })
   }
@@ -44,16 +48,35 @@ export class BrowserRtcController {
 
   detach(webContentsId: number) {
     if (this.ownerId !== webContentsId) return
+    this.dispose()
+  }
+
+  dispose() {
     this.ownerId = undefined
     this.session?.close()
-    for (const waiter of this.waiters) waiter.reject(new Error('multiplayer_rtc_provider_closed'))
+    this.session = undefined
+    for (const waiter of this.waiters) {
+      clearTimeout(waiter.timer)
+      waiter.reject(new Error('multiplayer_rtc_provider_closed'))
+    }
     this.waiters.clear()
   }
 
-  getProvider() {
+  getProvider(timeoutMs = 15_000) {
     if (this.session) return Promise.resolve(this.session.provider)
+    if (this.ownerId === undefined) {
+      return Promise.reject(new Error('multiplayer_rtc_provider_unavailable'))
+    }
     return new Promise<BrowserPeerConnectionProvider>((resolve, reject) => {
-      this.waiters.add({ resolve, reject })
+      const waiter = {
+        resolve,
+        reject,
+        timer: setTimeout(() => {
+          this.waiters.delete(waiter)
+          reject(new Error('multiplayer_rtc_provider_timeout'))
+        }, timeoutMs),
+      }
+      this.waiters.add(waiter)
     })
   }
 }

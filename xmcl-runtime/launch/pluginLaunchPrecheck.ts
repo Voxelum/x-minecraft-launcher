@@ -277,12 +277,12 @@ export const pluginLaunchPrecheck: LauncherAppPlugin = async (app) => {
         const resourceFolder = new MinecraftFolder(getPath())
         await LaunchPrecheck.linkAssets(resourceFolder, version, options)
 
-        if (!version.inheritances[version.inheritances.length - 1].startsWith('1.4.')) {
-          return
-        }
-        const forgeVersion = resolveForgeVersion(version as any)
-        if (forgeVersion) {
-          await ensureLinkFolderFromRoot(input.gameDirectory, 'libraries')
+        const isLegacy14 = version.inheritances[version.inheritances.length - 1]?.startsWith('1.4.')
+        if (isLegacy14) {
+          const forgeVersion = resolveForgeVersion(version as any)
+          if (forgeVersion) {
+            await ensureLinkFolderFromRoot(input.gameDirectory, 'libraries')
+          }
         }
 
         const fabricVersion = resolveFabricLoaderVersion(version as any)

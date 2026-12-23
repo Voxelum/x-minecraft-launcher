@@ -42,6 +42,16 @@ const kPatched = Symbol('Patched')
  * If the this update is not a full update but an incremental update,
  * you can call this to download asar update
  */
+function getAsarPlatformFlag(pl: string = platform(), arch: string = process.arch): string {
+  let platformFlag = pl === 'win32' || pl === 'windows' ? 'win' : pl === 'darwin' || pl === 'osx' ? 'mac' : 'linux'
+  if (arch === 'arm64') {
+    platformFlag += '-arm64'
+  } else if (arch === 'ia32') {
+    platformFlag += '-ia32'
+  }
+  return platformFlag
+}
+
 async function downloadAsarUpdate(
   app: ElectronLauncherApp,
   destination: string,
@@ -52,13 +62,7 @@ async function downloadAsarUpdate(
   } & DownloadBaseOptions,
 ): Promise<void> {
   version = version.startsWith('v') ? version.substring(1) : version
-  const pl = platform()
-  let platformFlag = pl === 'win32' ? 'win' : pl === 'darwin' ? 'mac' : 'linux'
-  if (process.arch === 'arm64') {
-    platformFlag += '-arm64'
-  } else if (process.arch === 'ia32') {
-    platformFlag += '-ia32'
-  }
+  const platformFlag = getAsarPlatformFlag()
   const file = `app-${version}-${platformFlag}.asar`
   const github = `https://github.com/Voxelum/x-minecraft-launcher/releases/download/v${version}/${file}`
 
@@ -131,32 +135,29 @@ async function downloadAsarFromTarball(
     signal: options?.abortSignal,
     ...getDownloadBaseOptions(options),
   })
+  const tempExtracted = destination + '.extracted'
   try {
-    await new Promise<void>((resolve, reject) => {
-      const tar = extractTar()
-      let found = false
-      tar.on('entry', (header, stream, next) => {
-        if (!found && (header.name === 'package/app.asar' || header.name.endsWith('/app.asar'))) {
-          found = true
-          const out = createWriteStream(destination)
-          out.on('error', reject)
-          out.on('finish', next)
-          stream.pipe(out)
-        } else {
-          stream.on('end', next)
-          stream.on('error', reject)
-          stream.resume()
-        }
-      })
-      tar.on('error', reject)
-      tar.on('finish', () => {
-        if (found) resolve()
-        else reject(new AnyError('UpdateAsarError', `No app.asar found in tarball ${url}`))
-      })
-      createReadStream(tempTgz).pipe(createGunzip()).pipe(tar)
+    const tar = extractTar()
+    let found = false
+    tar.on('entry', (header, stream, next) => {
+      if (!found && (header.name === 'package/app.asar' || header.name.endsWith('/app.asar'))) {
+        found = true
+        const out = createWriteStream(tempExtracted)
+        pipeline(stream, out).then(() => next(), (err) => next(err))
+      } else {
+        stream.on('end', next)
+        stream.on('error', next)
+        stream.resume()
+      }
     })
+    await pipeline(createReadStream(tempTgz), createGunzip(), tar)
+    if (!found) {
+      throw new AnyError('UpdateAsarError', `No app.asar found in tarball ${url}`)
+    }
+    await renameAsync(tempExtracted, destination)
   } finally {
     await unlinkAsync(tempTgz).catch(() => {})
+    await unlinkAsync(tempExtracted).catch(() => {})
   }
 }
 
@@ -180,19 +181,25 @@ async function downloadGzAsar(
   const downloadUrl = gzResponse?.ok ? gzUrl : url
 
   const tempFile = destination + '.tmp'
-  await download({
-    url: downloadUrl,
-    destination: tempFile,
-    tracker: onDownloadSingle(options?.tracker, 'download-update.asar', { url: downloadUrl }),
-    signal: options?.abortSignal,
-    ...getDownloadBaseOptions(options),
-  })
+  const tempExtracted = destination + '.extracted'
+  try {
+    await download({
+      url: downloadUrl,
+      destination: tempFile,
+      tracker: onDownloadSingle(options?.tracker, 'download-update.asar', { url: downloadUrl }),
+      signal: options?.abortSignal,
+      ...getDownloadBaseOptions(options),
+    })
 
-  if (downloadUrl === gzUrl) {
-    await pipeline(createReadStream(tempFile), createGunzip(), createWriteStream(destination))
-    await unlinkAsync(tempFile)
-  } else {
-    await renameAsync(tempFile, destination)
+    if (downloadUrl === gzUrl) {
+      await pipeline(createReadStream(tempFile), createGunzip(), createWriteStream(tempExtracted))
+      await renameAsync(tempExtracted, destination)
+    } else {
+      await renameAsync(tempFile, destination)
+    }
+  } finally {
+    await unlinkAsync(tempFile).catch(() => {})
+    await unlinkAsync(tempExtracted).catch(() => {})
   }
 }
 
@@ -352,8 +359,7 @@ export class ElectronUpdater implements LauncherAppUpdater {
       url: a.browser_download_url,
       name: a.name,
     })) as Array<{ url: string; name: string }>
-    const platformString =
-      app.platform.os === 'windows' ? 'win' : app.platform.os === 'osx' ? 'mac' : 'linux'
+    const platformString = getAsarPlatformFlag(app.platform.os, process.arch)
     const version = result.tag_name.substring(1)
     const updateInfo: ReleaseInfo = {
       name: result.tag_name,
