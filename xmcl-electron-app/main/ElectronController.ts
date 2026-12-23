@@ -63,20 +63,27 @@ export class ElectronController implements LauncherAppController {
   maximized: boolean | undefined
 
   private windowOpenHandler: Parameters<WebContents['setWindowOpenHandler']>[0] = (detail: HandlerDetails) => {
-    const url = new URL(detail.url)
+    let url: URL
+    try {
+      url = new URL(detail.url)
+    } catch {
+      return { action: 'deny' }
+    }
     const features = detail.features.split(',')
     const width = parseInt(features.find(f => f.startsWith('width'))?.split('=')[1] ?? '1024', 10)
     const height = parseInt(features.find(f => f.startsWith('height'))?.split('=')[1] ?? '768', 10)
     const minWidth = parseInt(features.find(f => f.startsWith('min-width'))?.split('=')[1] ?? '600', 10)
     const minHeight = parseInt(features.find(f => f.startsWith('min-height'))?.split('=')[1] ?? '600', 10)
     const man = this.activatedManifest!
-    // Determine if translucency should be enabled (from user settings or app manifest)
     const enableTranslucency = this.settings?.windowTranslucent || man.vibrancy
-    if (url.host === 'app' || detail.frameName === 'app' || (url.host.startsWith('localhost') && HAS_DEV_SERVER)) {
+    const isInternalOrigin =
+      (url.protocol === 'http:' || url.protocol === 'https:') &&
+      (url.host === 'app' || url.host === HOST || (url.host.startsWith('localhost') && HAS_DEV_SERVER))
+    if (isInternalOrigin) {
       return {
         action: 'allow',
         overrideBrowserWindowOptions: {
-          vibrancy: enableTranslucency && this.app.platform.os === 'osx' ? 'sidebar' : undefined, // macOS vibrancy
+          vibrancy: enableTranslucency && this.app.platform.os === 'osx' ? 'sidebar' : undefined,
           icon: nativeTheme.shouldUseDarkColors ? man.iconSets.darkIcon : man.iconSets.icon,
           titleBarStyle: this.getTitlebarStyle(),
           trafficLightPosition: this.app.platform.os === 'osx' ? { x: 14, y: 10 } : undefined,
@@ -90,6 +97,9 @@ export class ElectronController implements LauncherAppController {
           webPreferences: {
             preload: indexPreload,
             devTools: IS_DEV,
+            contextIsolation: true,
+            sandbox: true,
+            nodeIntegration: false,
           },
         },
       }

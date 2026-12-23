@@ -223,7 +223,7 @@ export class LaunchService extends AbstractService implements ILaunchService {
         cwd: minecraftFolder.root,
         env: { ...process.env, ...options.env },
       },
-      extraJVMArgs: options.vmOptions?.filter(v => !!v),
+      extraJVMArgs: options.vmOptions?.filter(v => !!v) ?? [],
       extraMCArgs: options.mcOptions?.filter(v => !!v),
       launcherBrand: options?.launcherBrand ?? launcherName,
       launcherName: options?.launcherName ?? launcherName,
@@ -657,7 +657,10 @@ export class LaunchService extends AbstractService implements ILaunchService {
         process.stdout?.on('data', trackLog(processLog))
 
         watcher.on('error', (err) => {
-          this.emit('error', err)
+          this.error(err as Error)
+          if (this.listenerCount('error') > 0) {
+            this.emit('error', err)
+          }
         }).on('minecraft-exit', ({ code, signal, crashReport, crashReportLocation }) => {
           const endTime = Date.now()
           const playTime = endTime - startTime
@@ -677,7 +680,7 @@ export class LaunchService extends AbstractService implements ILaunchService {
             const stdLog = stdLogs.join('')
             for (const plugin of this.middlewares) {
               try {
-                plugin.onAfterLaunch?.({ code, signal, crashReport, crashReportLocation, errorLog }, options, { version, options: launchOptions, side } as any, context)
+                await plugin.onAfterLaunch?.({ code, signal, crashReport, crashReportLocation, errorLog }, options, { version, options: launchOptions, side } as any, context)
               } catch (e) {
                 this.warn('Fail to run plugin')
                 this.error(e as any)
