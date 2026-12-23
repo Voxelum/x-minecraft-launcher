@@ -152,6 +152,7 @@ const overcount = ref(0)
   position: absolute;
   inset: 0;
   bottom: -70px;
+  transition: bottom 0.3s ease;
   z-index: -1;
   pointer-events: none;
   background-image: linear-gradient(var(--app-bar-color, transparent), transparent);
