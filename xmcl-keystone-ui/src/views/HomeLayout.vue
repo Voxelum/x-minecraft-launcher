@@ -79,6 +79,16 @@ onUnmounted(() => {
 
 const { isServer, instance } = injection(kInstance)
 
+// Reset the header and scroll position when the active instance changes, so the
+// header never stays collapsed from the previous instance.
+watch(instance, () => {
+  if (containerRef.value) {
+    containerRef.value.scrollTop = 0
+  }
+  compact.value = false
+  transitioning.value = false
+})
+
 const { refreshIfStale } = useInstanceServerStatus(instance)
 const containerRef = ref(null as null | HTMLDivElement)
 
