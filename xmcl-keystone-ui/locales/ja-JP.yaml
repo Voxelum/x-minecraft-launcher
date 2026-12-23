@@ -1906,7 +1906,6 @@ server:
   clearLog: ログをクリア
   log: サーバーログ
   logWaiting: サーバー出力は起動後にここに表示されます。
-  logSearchPlaceholder: ログを検索...
   logMatches: '{count} 件の一致'
   logNoMatches: 一致なし
   logMatchesTruncated: 最新 {shown} / {total} 件の一致を表示中

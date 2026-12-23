@@ -1836,7 +1836,6 @@ server:
   clearLog: Limpar log
   log: Log do servidor
   logWaiting: A saída do servidor aparecerá aqui após o lançamento.
-  logSearchPlaceholder: Pesquisar no log...
   logMatches: '{count} correspondências'
   logNoMatches: Sem correspondências
   logMatchesTruncated: Mostrando as {shown} correspondências mais recentes de {total}

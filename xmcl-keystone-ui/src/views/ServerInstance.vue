@@ -325,7 +325,7 @@
               <div class="flex items-center gap-2 flex-wrap justify-end">
                 <v-text-field
                   v-model="logSearchQuery"
-                  :label="t('server.logSearchPlaceholder')"
+                  :label="t('shared.search')"
                   density="compact"
                   variant="outlined"
                   hide-details
@@ -375,7 +375,7 @@
                 :label="t('server.command')"
                 :disabled="!pid || !serverReady || serverStopping || busy"
                 variant="outlined"
-                density="comfortable"
+                density="compact"
                 hide-details
               />
               <v-btn
@@ -392,7 +392,7 @@
               </v-btn>
             </form>
 
-            <div class="relative min-h-[28rem] flex-1">
+            <div class="relative min-h-[28rem] flex-1 mt-3">
               <!-- Live session log: bounded newest-first window of the line
                    store; level colors come from the per-line classification. -->
               <div
@@ -951,6 +951,11 @@ const readyProbe = useServerReadyProbe({
   onReady: () => {
     serverReady.value = true
   },
+  // Forge/NeoForge can emit the ready line while still loading; pinging the
+  // instant it appears lands inside the "still starting" window and logs a
+  // disconnect. A short grace lets quick-loading servers answer the first
+  // ping cleanly instead.
+  initialDelayMs: 2_000,
 })
 
 function flushOutput() {

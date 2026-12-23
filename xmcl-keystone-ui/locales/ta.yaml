@@ -2024,7 +2024,6 @@ server:
   clearLog: பதிவை அழி
   log: சேவையக பதிவு
   logWaiting: வெளியீட்டிற்காக காத்திருக்கிறது...
-  logSearchPlaceholder: பதிவில் தேடு...
   logMatches: '{count} பொருத்தங்கள்'
   logNoMatches: பொருத்தங்கள் இல்லை
   logMatchesTruncated: மொத்த {total} இல் சமீபத்திய {shown} பொருத்தங்கள் காட்டப்படுகின்றன

@@ -2024,7 +2024,6 @@ server:
   clearLog: লগ সাফ করুন
   log: সার্ভার লগ
   logWaiting: সার্ভার আউটপুটের জন্য অপেক্ষা করা হচ্ছে...
-  logSearchPlaceholder: লগে অনুসন্ধান করুন...
   logMatches: '{count}টি মিল'
   logNoMatches: কোনো মিল নেই
   logMatchesTruncated: মোট {total}টির মধ্যে সর্বশেষ {shown}টি মিল দেখানো হচ্ছে

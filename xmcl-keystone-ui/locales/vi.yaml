@@ -2024,7 +2024,6 @@ server:
   clearLog: Xóa nhật ký
   log: Nhật ký máy chủ
   logWaiting: Đầu ra máy chủ sẽ xuất hiện ở đây sau khi khởi chạy.
-  logSearchPlaceholder: Tìm trong nhật ký...
   logMatches: '{count} kết quả'
   logNoMatches: Không có kết quả
   logMatchesTruncated: Đang hiển thị {shown} kết quả mới nhất trong {total}

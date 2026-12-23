@@ -2024,7 +2024,6 @@ server:
   clearLog: लॉग साफ़ करें
   log: सर्वर लॉग
   logWaiting: सर्वर आउटपुट की प्रतीक्षा है...
-  logSearchPlaceholder: लॉग में खोजें...
   logMatches: '{count} परिणाम'
   logNoMatches: कोई परिणाम नहीं
   logMatchesTruncated: कुल {total} परिणामों में से नवीनतम {shown} दिखाए जा रहे हैं

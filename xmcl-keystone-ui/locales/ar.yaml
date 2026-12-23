@@ -1840,7 +1840,6 @@ server:
   clearLog: مسح السجل
   log: سجل الخادم
   logWaiting: في انتظار مخرجات الخادم...
-  logSearchPlaceholder: البحث في السجل...
   logMatches: '{count} نتائج'
   logNoMatches: لا توجد نتائج
   logMatchesTruncated: عرض أحدث {shown} من أصل {total} نتيجة

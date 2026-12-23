@@ -1821,7 +1821,6 @@ server:
   clearLog: Журналды тазалау
   log: Сервер журналы
   logWaiting: Сервер деректері күтілуде...
-  logSearchPlaceholder: Журналдан іздеу...
   logMatches: '{count} сәйкестік'
   logNoMatches: Сәйкестік жоқ
   logMatchesTruncated: '{total} сәйкестіктің соңғы {shown} көрсетілуде'

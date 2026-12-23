@@ -1924,7 +1924,6 @@ server:
   clearLog: Очистити журнал
   log: Журнал сервера
   logWaiting: Вивід сервера з'явиться тут після запуску.
-  logSearchPlaceholder: Пошук у журналі...
   logMatches: 'Знайдено збігів: {count}'
   logNoMatches: Збігів не знайдено
   logMatchesTruncated: Показано останні {shown} із {total} збігів

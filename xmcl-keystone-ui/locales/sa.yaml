@@ -2022,7 +2022,6 @@ server:
   clearLog: विवरणं मार्जयतु
   log: वितरकविवरणम्
   logWaiting: वितरकनिर्गमस्य प्रतीक्षा अस्ति...
-  logSearchPlaceholder: पत्रिकायां अन्वेषणम्...
   logMatches: '{count} मिलानानि'
   logNoMatches: मिलानानि नासन्ति
   logMatchesTruncated: '{total} मिलानानां मध्ये अन्तिमान् {shown} मिलानानि दर्शयन्तु'

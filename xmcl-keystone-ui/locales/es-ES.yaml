@@ -1970,7 +1970,6 @@ server:
   clearLog: Borrar registro
   log: Registro del servidor
   logWaiting: La salida del servidor aparecerá aquí tras el inicio.
-  logSearchPlaceholder: Buscar en el registro...
   logMatches: '{count} coincidencias'
   logNoMatches: Sin coincidencias
   logMatchesTruncated: Mostrando las {shown} coincidencias más recientes de {total}

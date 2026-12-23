@@ -1860,7 +1860,6 @@ server:
   clearLog: Cancella registro
   log: Registro del server
   logWaiting: L'output del server apparirà qui dopo l'avvio.
-  logSearchPlaceholder: Cerca nel log...
   logMatches: '{count} risultati'
   logNoMatches: Nessun risultato
   logMatchesTruncated: Visualizzazione degli {shown} risultati più recenti su {total}

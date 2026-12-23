@@ -2024,7 +2024,6 @@ server:
   clearLog: Bersihkan log
   log: Log server
   logWaiting: Keluaran server akan muncul di sini setelah peluncuran.
-  logSearchPlaceholder: Cari log...
   logMatches: '{count} hasil'
   logNoMatches: Tidak ada hasil
   logMatchesTruncated: Menampilkan {shown} hasil terbaru dari {total}

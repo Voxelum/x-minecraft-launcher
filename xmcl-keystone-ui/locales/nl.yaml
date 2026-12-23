@@ -1821,7 +1821,6 @@ server:
   clearLog: Logboek wissen
   log: Serverlogboek
   logWaiting: Serveruitvoer verschijnt hier na het starten.
-  logSearchPlaceholder: Log doorzoeken...
   logMatches: '{count} treffers'
   logNoMatches: Geen treffers
   logMatchesTruncated: De meest recente {shown} van {total} treffers worden weergegeven

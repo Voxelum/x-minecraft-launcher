@@ -2022,7 +2022,6 @@ server:
   clearLog: مسح السجل
   log: سجل السيرفر
   logWaiting: مستني مخرجات السيرفر...
-  logSearchPlaceholder: البحث في السجل...
   logMatches: '{count} نتائج'
   logNoMatches: لا توجد نتائج
   logMatchesTruncated: عرض أحدث {shown} من أصل {total} نتيجة

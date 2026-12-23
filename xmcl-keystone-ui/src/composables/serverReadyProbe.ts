@@ -22,6 +22,14 @@ export interface ServerReadyProbeOptions {
   intervalMs?: number
   /** Upper bound for the backoff between failed attempts; defaults to 10s. */
   maxIntervalMs?: number
+  /**
+   * Grace before the first attempt of a run. A modded server can emit the
+   * ready line while FML is still loading, and pinging at that instant only
+   * earns a "Server is still starting!" disconnect; waiting a short grace
+   * lets quick-loading servers answer the first ping cleanly. Defaults to 0
+   * (ping immediately); the dedicated-server page opts into a grace.
+   */
+  initialDelayMs?: number
   fallbackMs?: number
   /**
    * Upper bound for a single attempt. An `isOnline` that never settles (a
@@ -47,6 +55,7 @@ export const READY_PROBE_ATTEMPT_TIMEOUT_MS = 10_000
 export function useServerReadyProbe(options: ServerReadyProbeOptions) {
   const intervalMs = options.intervalMs ?? READY_PROBE_INTERVAL_MS
   const maxIntervalMs = options.maxIntervalMs ?? READY_PROBE_MAX_INTERVAL_MS
+  const initialDelayMs = options.initialDelayMs ?? 0
   const fallbackMs = options.fallbackMs ?? READY_PROBE_FALLBACK_MS
   const attemptTimeoutMs = options.attemptTimeoutMs ?? READY_PROBE_ATTEMPT_TIMEOUT_MS
   let timer: ReturnType<typeof setTimeout> | undefined
@@ -79,6 +88,17 @@ export function useServerReadyProbe(options: ServerReadyProbeOptions) {
       let online = false
       let attemptTimer: ReturnType<typeof setTimeout> | undefined
       try {
+        // Grace before the first attempt of a run: pinging a server that has
+        // only just announced the ready line can land inside the "still
+        // starting" window and log a disconnect. A short grace lets
+        // quick-loading servers answer the first ping cleanly. Skipped when
+        // initialDelayMs is 0 (the default), so attempts stay immediate.
+        if (failedAttempts === 0 && initialDelayMs > 0) {
+          await new Promise<void>((resolve) => {
+            attemptTimer = setTimeout(resolve, initialDelayMs)
+          })
+          if (current !== generation) return
+        }
         // Cap a single attempt: a never-settling isOnline must not freeze the
         // probe (the in-flight state also blocks re-arming elsewhere), so the
         // cap counts as "not online" and the loop keeps polling.

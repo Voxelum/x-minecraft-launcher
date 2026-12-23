@@ -113,6 +113,68 @@ describe('useServerReadyProbe', () => {
     expect(isOnline).toHaveBeenCalledTimes(4)
   })
 
+  it('waits the initial grace before the first attempt', async () => {
+    const onReady = vi.fn()
+    const isOnline = vi.fn().mockResolvedValue(true)
+    const probe = useServerReadyProbe({
+      isOnline,
+      isActive: () => true,
+      onReady,
+      initialDelayMs: 2_000,
+    })
+
+    probe.start()
+    // No ping leaves before the grace elapses.
+    await vi.advanceTimersByTimeAsync(1_999)
+    expect(isOnline).toHaveBeenCalledTimes(0)
+    await vi.advanceTimersByTimeAsync(1)
+    expect(isOnline).toHaveBeenCalledTimes(1)
+    expect(onReady).toHaveBeenCalledTimes(1)
+  })
+
+  it('applies the initial grace only to the first attempt', async () => {
+    const onReady = vi.fn()
+    let online = false
+    const isOnline = vi.fn().mockImplementation(async () => online)
+    const probe = useServerReadyProbe({
+      isOnline,
+      isActive: () => true,
+      onReady,
+      initialDelayMs: 1_000,
+      intervalMs: 1_000,
+    })
+
+    probe.start()
+    // t=1s: the first (grace-delayed) attempt fails.
+    await vi.advanceTimersByTimeAsync(1_000)
+    expect(isOnline).toHaveBeenCalledTimes(1)
+    // The retry uses the normal backoff (base interval), not another grace.
+    online = true
+    await vi.advanceTimersByTimeAsync(1_000)
+    expect(isOnline).toHaveBeenCalledTimes(2)
+    expect(onReady).toHaveBeenCalledTimes(1)
+  })
+
+  it('stop() during the initial grace prevents the first ping', async () => {
+    const onReady = vi.fn()
+    const isOnline = vi.fn().mockResolvedValue(true)
+    const probe = useServerReadyProbe({
+      isOnline,
+      isActive: () => true,
+      onReady,
+      initialDelayMs: 2_000,
+    })
+
+    probe.start()
+    await vi.advanceTimersByTimeAsync(1_000)
+    probe.stop()
+    // The grace timer still fires, but the superseded generation bails before
+    // pinging.
+    await vi.advanceTimersByTimeAsync(5_000)
+    expect(isOnline).toHaveBeenCalledTimes(0)
+    expect(onReady).not.toHaveBeenCalled()
+  })
+
   it('honors a custom interval', async () => {
     const onReady = vi.fn()
     const isOnline = vi.fn().mockResolvedValue(false)

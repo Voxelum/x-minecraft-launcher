@@ -1823,7 +1823,6 @@ server:
   clearLog: Günlüğü temizle
   log: Sunucu Günlüğü
   logWaiting: Sunucu çıktısı başlatıldıktan sonra burada görünecektir.
-  logSearchPlaceholder: Günlükte ara...
   logMatches: '{count} eşleşme'
   logNoMatches: Eşleşme yok
   logMatchesTruncated: Toplam {total} eşleşmenin en yeni {shown} tanesi gösteriliyor

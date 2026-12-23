@@ -2094,7 +2094,6 @@ server:
   clearLog: Clear log
   log: Server Log
   logWaiting: Server output will appear here after launch.
-  logSearchPlaceholder: Search log...
   logMatches: '{count} matches'
   logNoMatches: No matches
   logMatchesTruncated: Showing the latest {shown} of {total} matches
