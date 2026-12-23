@@ -863,6 +863,9 @@ loginError:
   loginXboxRegionLocked: 귀하의 계정 지역에서는 Xbox Live를 사용할 수 없습니다. Microsoft 계정 설정에서 국가/지역을 변경한 후 다시 시도해 주세요.
   loginCanceled: Microsoft 로그인이 취소되었습니다.
   xboxErrorGuideHint: 로그인하는 데 문제가 있나요? Microsoft 및 Xbox 로그인 문제를 해결하는 방법을 알아보세요.
+  readGuideFirstBanner: "도움을 요청하기 전에 이 가이드를 먼저 읽어주세요!"
+  microsoftLoginHelpCard: "Microsoft 로그인이 안 되거나 데모 모드로 실행되나요? 문의하기 전에 단계별 가이드를 먼저 확인하세요."
+  demoReadGuideBanner: "데모 모드 — 질문하기 전에 가이드를 먼저 읽어주세요!"
   openLoginGuide: 이 문제를 해결하는 방법
   openDiscordSupport: 도움이 더 필요하신가요? Discord에 참여하세요
 logsCrashes:

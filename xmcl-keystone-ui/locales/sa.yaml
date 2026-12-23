@@ -974,6 +974,9 @@ loginError:
   timeout: प्रवेश-कालसमाप्तिः। कृपया पुनः प्रयतताम् अथवा जालं परीक्षताम्।
   loginCanceled: Microsoft प्रवेशः निरस्तः।
   xboxErrorGuideHint: प्रवेशे क्लेशः भवति किम्? Microsoft तथा Xbox प्रवेशसमस्यानां समाधानं ज्ञातुम् अत्र पश्यतु।
+  readGuideFirstBanner: "सहायतां याचितुं पूर्वं एतत् मार्गदर्शकं पठतु!"
+  microsoftLoginHelpCard: "Microsoft-प्रवेशे समस्या अस्ति वा Demo-स्थितौ अस्ति वा? कृपया पूर्वं मार्गदर्शकं पठतु।"
+  demoReadGuideBanner: "DEMO-स्थितिः — प्रष्टुं पूर्वं मार्गदर्शकं पठतु!"
   openLoginGuide: अस्याः समस्यायाः समाधानं कथम्
   openDiscordSupport: अद्यापि साहाय्यम् आवश्यकम्? अस्माकं Discord मध्ये आगच्छतु
 logsCrashes:

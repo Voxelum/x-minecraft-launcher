@@ -1012,6 +1012,9 @@ loginError:
     如果您是新的Minecraft用户，请在Minecraft官方启动器中至少登录一次。
   requestFailed: 由于未知原因登录失败，请重试
   xboxErrorGuideHint: 登录遇到问题？查看如何修复 Microsoft 和 Xbox 登录问题。
+  readGuideFirstBanner: "提问前请先阅读此指南！"
+  microsoftLoginHelpCard: "无法登录 Microsoft 账号或一直显示试玩模式（Demo）？在寻求帮助前，请先阅读分步解决指南。"
+  demoReadGuideBanner: "试玩模式（DEMO）— 提问前请先阅读指南！"
   openLoginGuide: 如何修复此问题
   openDiscordSupport: 仍需要帮助？加入 Discord
   requireEmail: 必须使用邮箱登录

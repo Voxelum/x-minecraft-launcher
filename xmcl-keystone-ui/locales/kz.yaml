@@ -872,6 +872,9 @@ loginError:
   loginXboxRegionLocked: Сіздің тіркелгіңіздің аймағында Xbox Live қолжетімсіз. Microsoft тіркелгісінің баптауларында елді/аймақты өзгертіп, қайталап көріңіз.
   loginCanceled: Microsoft арқылы кіру тоқтатылды.
   xboxErrorGuideHint: Кіруде қиындықтар туындады ма? Microsoft және Xbox кіру мәселелерін шешу жолын біліңіз.
+  readGuideFirstBanner: "КӨМЕК СҰРАМАС БҰРЫН ОСЫ НҰСҚАУЛЫҚТЫ ОҚЫҢЫЗ!"
+  microsoftLoginHelpCard: "Microsoft аккаунтына кіре алмай жатырсыз ба немесе ойын Демо режимінде ашыла ма? Алдымен қадамдық нұсқаулықты оқыңыз."
+  demoReadGuideBanner: "ДЕМО РЕЖИМ — СҰРАМАС БҰРЫН НҰСҚАУЛЫҚТЫ ОҚЫҢЫЗ!"
   openLoginGuide: Бұл мәселені қалай шешуге болады
   openDiscordSupport: Әлі де көмек қажет пе? Discord серверімізге қосылыңыз
 logsCrashes:

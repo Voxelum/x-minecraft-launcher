@@ -882,6 +882,9 @@ loginError:
   timeout: مهلة تسجيل الدخول. يرجى إعادة المحاولة أو التحقق من شبكتك.
   loginCanceled: تم إلغاء تسجيل الدخول بحساب Microsoft.
   xboxErrorGuideHint: هل تواجه مشكلة في تسجيل الدخول؟ تعرّف على كيفية حل مشكلات تسجيل الدخول إلى Microsoft و Xbox.
+  readGuideFirstBanner: "اقرأ هذا الدليل أولاً قبل طلب المساعدة!"
+  microsoftLoginHelpCard: "تواجه مشكلة في تسجيل الدخول بحساب Microsoft أو عالق في الوضع التجريبي؟ اقرأ الدليل خطوة بخطوة قبل طلب الدعم."
+  demoReadGuideBanner: "الوضع التجريبي — اقرأ الدليل أولاً قبل السؤال!"
   openLoginGuide: كيفية حل هذه المشكلة
   openDiscordSupport: ما زلت بحاجة للمساعدة؟ انضم إلى خادم Discord الخاص بنا
 logsCrashes:

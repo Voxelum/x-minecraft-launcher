@@ -970,6 +970,9 @@ loginError:
   noProfileForNewUser: No game profile found! If you are a new Minecraft user, please login at least one time in Minecraft official launcher.
   requestFailed: Login failed, we do not know the exact reason. Please retry.
   xboxErrorGuideHint: Having trouble signing in? Learn how to fix Microsoft & Xbox login issues.
+  readGuideFirstBanner: READ THIS GUIDE FIRST BEFORE ASKING FOR HELP!
+  microsoftLoginHelpCard: Can't sign in to Microsoft or stuck in Demo mode? Read the step-by-step guide before asking for support.
+  demoReadGuideBanner: DEMO MODE — READ THE GUIDE FIRST BEFORE ASKING!
   openLoginGuide: How to fix this issue
   openDiscordSupport: Still need help? Join our Discord
   requireEmail: E-mail is required

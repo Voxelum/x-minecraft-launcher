@@ -942,6 +942,9 @@ loginError:
     Veuillez réessayer ou vérifier votre réseau.
   loginCanceled: La connexion Microsoft a été annulée.
   xboxErrorGuideHint: Des difficultés pour vous connecter ? Découvrez comment résoudre les problèmes de connexion Microsoft et Xbox.
+  readGuideFirstBanner: "LISEZ CE GUIDE D'ABORD AVANT DE DEMANDER DE L'AIDE !"
+  microsoftLoginHelpCard: "Impossible de vous connecter à Microsoft ou bloqué en mode Démo ? Lisez le guide étape par étape avant de contacter le support."
+  demoReadGuideBanner: "MODE DÉMO — LISEZ LE GUIDE D'ABORD AVANT DE DEMANDER !"
   openLoginGuide: Comment résoudre ce problème
   openDiscordSupport: Toujours besoin d'aide ? Rejoignez notre Discord
   cyrillicNotAllowed: Les caractères cyrilliques ne sont pas autorisés

@@ -859,6 +859,9 @@ loginError:
   timeout: Inlog time-out. Probeer opnieuw of controleer je netwerk.
   loginCanceled: Cancelouse o inicio de sesión de Microsoft.
   xboxErrorGuideHint: Tes problemas para iniciar sesión? Aprende a solucionar problemas de inicio de sesión de Microsoft e Xbox.
+  readGuideFirstBanner: "LE ESTA GUÍA PRIMEIRO ANTES DE PEDIR AXUDA!"
+  microsoftLoginHelpCard: "Non podes iniciar sesión en Microsoft ou estás no modo Demo? Le a guía paso a paso antes de pedir soporte."
+  demoReadGuideBanner: "MODO DEMO — LE A GUÍA PRIMEIRO ANTES DE PREGUNTAR!"
   openLoginGuide: Como solucionar este problema
   openDiscordSupport: Aínda precisas axuda? Únete ao noso Discord
   cyrillicNotAllowed: Non se permiten caracteres cirílicos
