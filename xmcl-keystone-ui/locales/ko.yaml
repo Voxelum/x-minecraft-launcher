@@ -3319,6 +3319,9 @@ xmclAccount:
   mergePreview: 확인하기 전에 이동할 리소스를 검토하세요.
   mergeNeedsSession: 병합을 검토하기 전에 유지하려는 XMCL 계정에 로그인하세요.
   mergeQueued: 계정 병합이 진행 중입니다.
+  storageUnavailable: "시스템 보안 저장소를 사용할 수 없습니다. 시스템 키체인 또는 자격 증명 관리자를 확인하고 잠금을 해제한 후 로그인하세요."
+  microsoftCacheFailed: "Microsoft 로그인 캐시를 안전하게 읽거나 쓸 수 없습니다. 시스템 키체인 또는 자격 증명 관리자를 확인한 후 다시 시도하세요."
+  sessionStorageFailed: "XMCL 세션 정보를 안전하게 읽거나 쓸 수 없습니다. 시스템 보안 저장소와 로컬 파일 권한을 확인한 후 다시 시도하세요."
   requestFailed: XMCL 계정 서비스에서 이 요청을 완료할 수 없습니다. 게임 계정은 변경되지 않았습니다.
   reviewMerge: 병합 검토
   session: 세션

@@ -3431,6 +3431,9 @@ xmclAccount:
   mergePreview: 確認前请檢查将要迁移的資源。
   mergeNeedsSession: 请先登入你希望保留的 XMCL Account，再檢查合併。
   mergeQueued: 帳號合併正在進行。
+  storageUnavailable: "系統安全儲存空間無法使用。請先檢查並解鎖系統鑰匙圈或認證管理員，再登入。"
+  microsoftCacheFailed: "無法安全讀寫 Microsoft 登入快取。請檢查系統鑰匙圈或認證管理員後再試。"
+  sessionStorageFailed: "無法安全讀寫 XMCL 工作階段。請檢查系統安全儲存空間及本機檔案權限後再試。"
   requestFailed: XMCL Account 服务無法完成请求。你的遊戲帳號未受影响。
   reviewMerge: 檢查合併
   session: 会話

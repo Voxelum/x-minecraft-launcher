@@ -3408,6 +3408,9 @@ xmclAccount:
   mergePreview: Überprüfe vor der Bestätigung die Ressourcen, die übertragen werden.
   mergeNeedsSession: Melde dich bei dem XMCL-Konto an, das du behalten möchtest, bevor du die Zusammenführung überprüfst.
   mergeQueued: Kontozusammenführung läuft.
+  storageUnavailable: "Der sichere Systemspeicher ist nicht verfügbar. Prüfe und entsperre vor der Anmeldung den Schlüsselbund oder die Anmeldeinformationsverwaltung deines Systems."
+  microsoftCacheFailed: "Der Microsoft-Anmeldecache konnte nicht sicher gelesen oder beschrieben werden. Prüfe den Schlüsselbund oder die Anmeldeinformationsverwaltung deines Systems und versuche es erneut."
+  sessionStorageFailed: "Die XMCL-Sitzungsdaten konnten nicht sicher gelesen oder geschrieben werden. Prüfe den sicheren Systemspeicher und die lokalen Dateiberechtigungen und versuche es erneut."
   requestFailed: Der XMCL-Kontodienst konnte diese Anfrage nicht abschließen. Dein Spielkonto wurde nicht geändert.
   reviewMerge: Zusammenführung überprüfen
   session: Sitzung

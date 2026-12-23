@@ -921,6 +921,9 @@ xmclAccount:
   mergePreview: Przed potwierdzeniem sprawdź zasoby, które zostaną przeniesione.
   mergeNeedsSession: Zaloguj się na konto XMCL, które chcesz zachować przed sprawdzeniem scalania.
   mergeQueued: Trwa scalanie kont.
+  storageUnavailable: "Bezpieczny magazyn systemowy jest niedostępny. Przed zalogowaniem sprawdź i odblokuj systemowy pęk kluczy lub menedżera poświadczeń."
+  microsoftCacheFailed: "Nie udało się bezpiecznie odczytać ani zapisać danych w pamięci podręcznej logowania Microsoft. Sprawdź systemowy pęk kluczy lub menedżera poświadczeń i spróbuj ponownie."
+  sessionStorageFailed: "Nie udało się bezpiecznie odczytać ani zapisać danych sesji XMCL. Sprawdź bezpieczny magazyn systemowy i uprawnienia do plików lokalnych, a następnie spróbuj ponownie."
   requestFailed: Usługa konta XMCL nie mogła zrealizować tego żądania. Twoje konto gry pozostaje niezmienione.
   reviewMerge: Sprawdź scalanie
   session: Sesja

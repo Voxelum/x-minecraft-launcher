@@ -3420,6 +3420,9 @@ xmclAccount:
   mergePreview: Vérifiez les ressources qui seront déplacées avant de confirmer.
   mergeNeedsSession: Connectez-vous au compte XMCL que vous souhaitez conserver avant de vérifier la fusion.
   mergeQueued: La fusion des comptes est en cours.
+  storageUnavailable: "Le stockage sécurisé du système est indisponible. Vérifiez et déverrouillez le trousseau ou le gestionnaire d’identifiants du système avant de vous connecter."
+  microsoftCacheFailed: "Impossible de lire ou d’écrire dans le cache de connexion Microsoft en toute sécurité. Vérifiez le trousseau ou le gestionnaire d’identifiants du système, puis réessayez."
+  sessionStorageFailed: "Impossible de lire ou d’enregistrer les données de session XMCL en toute sécurité. Vérifiez le stockage sécurisé du système et les autorisations des fichiers locaux, puis réessayez."
   requestFailed: Le service de compte XMCL n'a pas pu traiter cette demande. Votre compte de jeu reste inchangé.
   reviewMerge: Vérifier la fusion
   session: Session

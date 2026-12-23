@@ -3315,6 +3315,9 @@ xmclAccount:
   mergePreview: Onaylamadan önce taşınacak kaynakları gözden geçirin.
   mergeNeedsSession: Birleştirmeyi incelemeden önce saklamak istediğiniz XMCL Hesabında oturum açın.
   mergeQueued: Hesap birleştirme işlemi devam ediyor.
+  storageUnavailable: "Sistemin güvenli depolama alanı kullanılamıyor. Oturum açmadan önce sistemin anahtar zincirini veya kimlik bilgisi yöneticisini kontrol edip kilidini açın."
+  microsoftCacheFailed: "Microsoft oturum açma önbelleğinde güvenli okuma veya yazma işlemi yapılamadı. Sistemin anahtar zincirini veya kimlik bilgisi yöneticisini kontrol edip tekrar deneyin."
+  sessionStorageFailed: "XMCL oturum verileri güvenli bir şekilde okunamadı veya yazılamadı. Sistemin güvenli depolama alanını ve yerel dosya izinlerini kontrol edip tekrar deneyin."
   requestFailed: XMCL Hesap hizmeti bu isteği tamamlayamadı. Oyun hesabınız değişmedi.
   reviewMerge: Birleştirmeyi incele
   session: Oturum

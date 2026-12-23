@@ -69,7 +69,7 @@
     </v-alert>
 
     <v-alert v-if="error" type="error" variant="tonal" class="mt-4">
-      {{ t('xmclAccount.requestFailed') }}
+      {{ t(error) }}
     </v-alert>
 
     <template v-if="account">
@@ -287,8 +287,7 @@ function openMicrosoftLogin() {
 }
 
 async function openModrinthLogin() {
-  await authenticateModrinth()
-  await authorizeModrinth()
+  await authorizeModrinth(authenticateModrinth)
 }
 </script>
 

@@ -3331,6 +3331,9 @@ xmclAccount:
   mergePreview: A megerősítés előtt tekintsd át az átvitelre kerülő elemeket.
   mergeNeedsSession: Jelentkezz be abba az XMCL fiókba, amelyet meg szeretnél tartani az egyesítés előtt.
   mergeQueued: A fiókok egyesítése folyamatban van.
+  storageUnavailable: "A rendszer biztonságos tárolója nem érhető el. Bejelentkezés előtt ellenőrizd és oldd fel a rendszer kulcskarikáját vagy hitelesítőadat-kezelőjét."
+  microsoftCacheFailed: "Nem sikerült biztonságosan olvasni vagy írni a Microsoft bejelentkezési gyorsítótárát. Ellenőrizd a rendszer kulcskarikáját vagy hitelesítőadat-kezelőjét, majd próbáld újra."
+  sessionStorageFailed: "Nem sikerült biztonságosan olvasni vagy írni az XMCL-munkamenet adatait. Ellenőrizd a rendszer biztonságos tárolóját és a helyi fájlok jogosultságait, majd próbáld újra."
   requestFailed: Az XMCL fiókszolgáltatás nem tudta teljesíteni a kérést. A játékfiókod változatlan maradt.
   reviewMerge: Egyesítés áttekintése
   session: Munkamenet

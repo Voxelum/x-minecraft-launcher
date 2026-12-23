@@ -3315,6 +3315,9 @@ xmclAccount:
   mergePreview: Xem lại các tài nguyên sẽ được chuyển trước khi xác nhận.
   mergeNeedsSession: Đăng nhập vào Tài khoản XMCL bạn muốn giữ lại trước khi xem lại việc hợp nhất.
   mergeQueued: Đang tiến hành hợp nhất tài khoản.
+  storageUnavailable: "Không thể sử dụng kho lưu trữ bảo mật của hệ thống. Hãy kiểm tra và mở khóa chuỗi khóa hoặc trình quản lý thông tin xác thực của hệ thống trước khi đăng nhập."
+  microsoftCacheFailed: "Không thể đọc hoặc ghi dữ liệu vào bộ nhớ đệm đăng nhập Microsoft một cách an toàn. Hãy kiểm tra chuỗi khóa hoặc trình quản lý thông tin xác thực của hệ thống rồi thử lại."
+  sessionStorageFailed: "Không thể đọc hoặc ghi dữ liệu phiên XMCL một cách an toàn. Hãy kiểm tra kho lưu trữ bảo mật của hệ thống và quyền truy cập tệp cục bộ rồi thử lại."
   requestFailed: Dịch vụ Tài khoản XMCL không thể hoàn tất yêu cầu này. Tài khoản trò chơi của bạn không bị thay đổi.
   reviewMerge: Xem lại việc hợp nhất
   session: Phiên

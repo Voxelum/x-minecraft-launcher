@@ -4,6 +4,7 @@ import {
   type XmclOAuthProvider,
 } from '@xmcl/runtime-api'
 import type { InjectionKey } from 'vue'
+import { accountErrorKey } from '@/util/xmclAccountError'
 import { useService } from './service'
 import { useState } from './syncableState'
 
@@ -11,12 +12,17 @@ export const kXmclAccount: InjectionKey<ReturnType<typeof useXmclAccount>> = Sym
 
 export function useXmclAccount() {
   const service = useService(XmclAccountServiceKey)
+  const subscriptionAttempt = shallowRef(0)
   const {
     state,
     isValidating,
     error: stateError,
   } = useState(
-    service.getXmclAccountState,
+    () => {
+      // Let useState's watchEffect own cleanup on an explicit reconnect.
+      void subscriptionAttempt.value
+      return service.getXmclAccountState()
+    },
     class extends XmclAccountState {
       override snapshot(snapshot: Parameters<XmclAccountState['snapshot']>[0]) {
         super.snapshot(snapshot)
@@ -50,12 +56,26 @@ export function useXmclAccount() {
   const actionError = shallowRef<Error>()
   const busy = shallowRef(false)
 
+  const loginPending = shallowRef(false)
+  const error = computed(() => accountErrorKey(actionError.value, state.value?.error, stateError.value))
+
+  async function login(action: () => Promise<void>) {
+    if (busy.value) return
+    loginPending.value = true
+    try {
+      await run(action)
+    } finally {
+      loginPending.value = false
+    }
+  }
+
   async function run(action: () => Promise<void>) {
     if (busy.value) return
     busy.value = true
     actionError.value = undefined
     try {
       await action()
+      if (!state.value) subscriptionAttempt.value++
     } catch (error) {
       actionError.value = error as Error
     } finally {
@@ -84,11 +104,17 @@ export function useXmclAccount() {
     sessionExpired,
     busy,
     isValidating,
-    error: computed(() => actionError.value ?? state.value?.error ?? stateError.value),
-    authorizeMicrosoft: () => run(service.authorizeMicrosoft),
-    authorizeModrinth: () => run(service.authorizeModrinth),
+    error,
+    loginPending,
+    storageFailed: computed(() => !!error.value && error.value !== 'xmclAccount.requestFailed'),
+    authorizeMicrosoft: () => login(service.authorizeMicrosoft),
+    authorizeModrinth: (authenticate: () => Promise<void>) => login(async () => {
+      await service.checkXmclAccountStorage()
+      await authenticate()
+      await service.authorizeModrinth()
+    }),
     authorizeProvider: (provider: Extract<XmclOAuthProvider, 'google' | 'discord'>) =>
-      run(() => service.authorizeProvider(provider)),
+      login(() => service.authorizeProvider(provider)),
     prepareMerge: () => run(service.prepareMerge),
     confirmMerge: () => run(service.confirmMerge),
     refreshAccount: () => run(service.refreshAccount),

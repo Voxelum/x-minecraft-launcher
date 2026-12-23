@@ -2,7 +2,39 @@ import { nextTick, ref } from 'vue'
 import { describe, expect, it, vi } from 'vitest'
 import { createMultiplayerEntryController } from './multiplayerEntry'
 
+import { accountErrorKey } from '../util/xmclAccountError'
+
 describe('multiplayer entry', () => {
+  it.each([
+    ['xmcl_secure_storage_unavailable', 'storageUnavailable'],
+    ['xmcl_msal_storage_failed', 'microsoftCacheFailed'],
+    ['xmcl_session_storage_failed', 'sessionStorageFailed'],
+  ])('recognizes only allowlisted %s from IPC or state', (code, suffix) => {
+    const key = `xmclAccount.${suffix}`
+    expect(accountErrorKey({ exception: { code } })).toBe(key)
+    expect(accountErrorKey(new Error(code))).toBe(key)
+    expect(accountErrorKey(new Error('ipc'), { code })).toBe(key)
+    expect(accountErrorKey({ message: `${code}: private`, cause: { code } })).toBe('xmclAccount.requestFailed')
+  })
+
+  it('keeps the prompt open when account publication precedes storage failure', async () => {
+    const account = ref<string>()
+    const blocked = ref(true)
+    const shown = ref(false)
+    const open = vi.fn()
+    const controller = createMultiplayerEntryController(account, shown, () => { shown.value = true }, () => { shown.value = false }, open, () => blocked.value)
+    controller.request()
+    account.value = 'fake'
+    await nextTick()
+    controller.request()
+    expect(shown.value).toBe(true)
+    expect(open).not.toHaveBeenCalled()
+    blocked.value = false
+    await nextTick()
+    expect(open).toHaveBeenCalledOnce()
+    controller.dispose()
+  })
+
   it('opens the multiplayer window immediately for an XMCL account', () => {
     const account = ref({ accountId: 'account' })
     const shown = ref(false)

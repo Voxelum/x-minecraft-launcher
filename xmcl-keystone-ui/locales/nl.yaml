@@ -3270,6 +3270,9 @@ xmclAccount:
   mergePreview: Controleer de bronnen die worden overgezet voordat je bevestigt.
   mergeNeedsSession: Meld je aan bij het XMCL-account dat je wilt behouden voordat je het samenvoegen bekijkt.
   mergeQueued: Samenvoegen van accounts is bezig.
+  storageUnavailable: "De beveiligde systeemopslag is niet beschikbaar. Controleer en ontgrendel de sleutelhanger of het referentiebeheer van je systeem voordat je inlogt."
+  microsoftCacheFailed: "De aanmeldcache van Microsoft kon niet veilig worden gelezen of bijgewerkt. Controleer de sleutelhanger of het referentiebeheer van je systeem en probeer het opnieuw."
+  sessionStorageFailed: "De XMCL-sessiegegevens konden niet veilig worden gelezen of opgeslagen. Controleer de beveiligde systeemopslag en de lokale bestandsrechten en probeer het opnieuw."
   requestFailed: De XMCL-accountservice kon dit verzoek niet voltooien. Je spelaccount is niet gewijzigd.
   reviewMerge: Samenvoeging bekijken
   session: Sessie

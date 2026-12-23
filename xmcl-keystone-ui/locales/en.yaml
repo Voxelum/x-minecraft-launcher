@@ -1010,6 +1010,9 @@ xmclAccount:
   mergePreview: Review the resources that will move before confirming.
   mergeNeedsSession: Sign in to the XMCL Account you want to keep before reviewing the merge.
   mergeQueued: Account merge is in progress.
+  storageUnavailable: "System secure storage is unavailable. Check and unlock your system keychain or credential manager before signing in."
+  microsoftCacheFailed: "Could not securely read or write the Microsoft sign-in cache. Check your system keychain or credential manager and try again."
+  sessionStorageFailed: "Could not securely read or write the XMCL session. Check system secure storage and local file permissions and try again."
   requestFailed: The XMCL Account service could not complete this request. Your game account is unchanged.
   reviewMerge: Review merge
   session: Session

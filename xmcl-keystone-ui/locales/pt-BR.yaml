@@ -3306,6 +3306,9 @@ xmclAccount:
   mergePreview: Revise os recursos que serão transferidos antes de confirmar.
   mergeNeedsSession: Faça login na Conta XMCL que deseja manter antes de revisar a mesclagem.
   mergeQueued: A mesclagem de contas está em andamento.
+  storageUnavailable: "O armazenamento seguro do sistema está indisponível. Verifique e desbloqueie o conjunto de chaves ou o gerenciador de credenciais do sistema antes de entrar."
+  microsoftCacheFailed: "Não foi possível ler ou gravar dados com segurança no cache de login da Microsoft. Verifique o conjunto de chaves ou o gerenciador de credenciais do sistema e tente novamente."
+  sessionStorageFailed: "Não foi possível ler ou gravar os dados da sessão do XMCL com segurança. Verifique o armazenamento seguro do sistema e as permissões dos arquivos locais e tente novamente."
   requestFailed: O serviço de Contas XMCL não pôde concluir esta solicitação. Sua conta de jogo permanece inalterada.
   reviewMerge: Revisar mesclagem
   session: Sessão

@@ -53,7 +53,7 @@
           class="mb-4 rounded-xl"
           density="comfortable"
         >
-          {{ t('xmclAccount.requestFailed') }}
+          {{ t(error) }}
         </v-alert>
 
         <!-- Provider Buttons Grid -->
@@ -187,8 +187,7 @@ async function openMicrosoftLogin() {
 async function openModrinthLogin() {
   activeProvider.value = 'modrinth'
   try {
-    await authenticateModrinth()
-    await authorizeModrinth()
+    await authorizeModrinth(authenticateModrinth)
   } finally {
     activeProvider.value = null
   }

@@ -3315,6 +3315,9 @@ xmclAccount:
   mergePreview: Tinjau sumber daya yang akan dipindahkan sebelum mengonfirmasi.
   mergeNeedsSession: Masuk ke Akun XMCL yang ingin Anda pertahankan sebelum meninjau penggabungan.
   mergeQueued: Penggabungan akun sedang berlangsung.
+  storageUnavailable: "Penyimpanan aman sistem tidak tersedia. Periksa dan buka kunci rantai kunci atau pengelola kredensial sistem sebelum masuk."
+  microsoftCacheFailed: "Tidak dapat membaca atau menulis data cache masuk Microsoft dengan aman. Periksa rantai kunci atau pengelola kredensial sistem, lalu coba lagi."
+  sessionStorageFailed: "Tidak dapat membaca atau menulis data sesi XMCL dengan aman. Periksa penyimpanan aman sistem dan izin file lokal, lalu coba lagi."
   requestFailed: Layanan Akun XMCL tidak dapat menyelesaikan permintaan ini. Akun game Anda tidak berubah.
   reviewMerge: Tinjau penggabungan
   session: Sesi

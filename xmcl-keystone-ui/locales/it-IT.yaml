@@ -3330,6 +3330,9 @@ xmclAccount:
   mergePreview: Verifica le risorse che verranno spostate prima di confermare.
   mergeNeedsSession: Accedi all'account XMCL che desideri mantenere prima di verificare l'unione.
   mergeQueued: L'unione degli account è in corso.
+  storageUnavailable: "L’archivio sicuro del sistema non è disponibile. Controlla e sblocca il portachiavi o il gestore delle credenziali di sistema prima di accedere."
+  microsoftCacheFailed: "Impossibile leggere o scrivere in sicurezza nella cache di accesso a Microsoft. Controlla il portachiavi o il gestore delle credenziali di sistema e riprova."
+  sessionStorageFailed: "Impossibile leggere o salvare in sicurezza i dati della sessione XMCL. Controlla l’archivio sicuro del sistema e le autorizzazioni dei file locali e riprova."
   requestFailed: Il servizio account XMCL non ha potuto completare la richiesta. Il tuo account di gioco è invariato.
   reviewMerge: Controlla unione
   session: Sessione

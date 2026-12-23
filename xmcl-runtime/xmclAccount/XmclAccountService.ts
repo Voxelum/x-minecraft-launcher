@@ -115,6 +115,52 @@ export class XmclAccountService
   private snapshotGeneration = 0
   private sessionMutationQueue: Promise<void> = Promise.resolve()
 
+  // AbstractService permanently caches initializer rejection. Retry transient reads here.
+  private restoration?: Promise<void>
+
+  override async initialize(): Promise<void> {
+    await super.initialize()
+    this.restoration ??= this.restore().catch(() => {
+      this.restoration = undefined
+      throw new XmclAccountException('xmcl_session_storage_failed')
+    })
+    await this.restoration
+  }
+
+  async checkXmclAccountStorage(): Promise<void> {
+    try {
+      await this.app.secretStorage.checkAvailability?.()
+    } catch {
+      throw new XmclAccountException('xmcl_secure_storage_unavailable')
+    }
+    await this.initialize()
+  }
+
+  private readonly sessionStorage = this.protectedStorage(() => {
+    throw new XmclAccountException('xmcl_session_storage_failed')
+  })
+
+  private protectedStorage(fail: () => never, failed = () => false) {
+    return {
+      get: async (service: string, account: string) => {
+        if (failed()) return fail()
+        try {
+          return await this.app.secretStorage.get(service, account)
+        } catch {
+          return fail()
+        }
+      },
+      put: async (service: string, account: string, value: string) => {
+        if (failed()) return fail()
+        try {
+          await this.app.secretStorage.put(service, account, value, { requireEncryption: true })
+        } catch {
+          fail()
+        }
+      },
+    }
+  }
+
   constructor(
     @Inject(LauncherAppKey) app: LauncherApp,
     @Inject(ServiceStateManager) store: ServiceStateManager,
@@ -122,7 +168,6 @@ export class XmclAccountService
     super(
       app,
       () => store.registerStatic(new XmclAccountState(), XmclAccountServiceKey),
-      () => this.restore(),
     )
     this.api = new XmclAccountApi(
       (input, init) => app.fetch(input, init),
@@ -227,7 +272,13 @@ export class XmclAccountService
 
   @Singleton()
   async authorizeMicrosoft(): Promise<void> {
-    await this.initialize()
+    await this.checkXmclAccountStorage()
+    let cacheFailed = false
+    const onCacheFailure = (): never => {
+      cacheFailed = true
+      throw new XmclAccountException('xmcl_msal_storage_failed')
+    }
+    const storage = { ...this.protectedStorage(onCacheFailure, () => cacheFailed), onCacheFailure }
     const oauthClient = new MicrosoftOAuthClient(
       (...args) => this.app.fetch(...args),
       this.app.getLogger('XmclMicrosoftIdentity'),
@@ -244,24 +295,26 @@ export class XmclAccountService
         return `http://localhost:${port}/auth`
       },
       () => {},
-      this.app.secretStorage,
+      storage,
       () => this.app.controller.getNativeWindowHandle?.(),
       (event) => this.app.emit('microsoft-auth-telemetry', event),
     )
     const { result } = await oauthClient.authenticate('', [MICROSOFT_GRAPH_USER_READ_SCOPE], {
       useNativeBroker: process.platform === 'win32',
     }).catch((error: unknown) => {
+      if (cacheFailed) onCacheFailure()
       if (!(error instanceof Error) || !isExpectedMicrosoftOAuthError(error)) throw error
       const errorCode = 'errorCode' in error && typeof error.errorCode === 'string'
         ? error.errorCode : error.message
       throw new XmclAccountException(errorCode, error.message, { cause: error })
     })
+    if (cacheFailed) onCacheFailure()
     await this.bootstrapCredential('microsoft', result.accessToken)
   }
 
   @Singleton()
   async authorizeModrinth(): Promise<void> {
-    await this.initialize()
+    await this.checkXmclAccountStorage()
     const credential = await (await this.getExternalCredentials()).getValidAccessToken('modrinth')
     if (credential.status !== 'valid') return
     await this.bootstrapCredential('modrinth', credential.accessToken)
@@ -271,7 +324,7 @@ export class XmclAccountService
   async authorizeProvider(
     provider: Extract<XmclOAuthProvider, 'google' | 'discord'>,
   ): Promise<void> {
-    await this.initialize()
+    await this.checkXmclAccountStorage()
     const verifier = toBase64Url(randomBytes(32))
     const state = toBase64Url(randomBytes(32))
     const codeChallenge = toBase64Url(createHash('sha256').update(verifier).digest())
@@ -603,7 +656,7 @@ export class XmclAccountService
         this.credential.accessToken !== credential.accessToken ||
         this.credential.refreshToken !== credential.refreshToken
       try {
-        await this.app.secretStorage.put(
+        await this.sessionStorage.put(
           SESSION_SERVICE,
           await this.getSessionStorageAccount(),
           JSON.stringify(stored),
@@ -635,9 +688,9 @@ export class XmclAccountService
   }
 
   private async getActiveApiEnvironment(): Promise<XmclApiEnvironment> {
-    const flights = await Promise.resolve(this.app.registry.get(kFlights)).catch(
-      (): Record<string, any> => ({}),
-    )
+    // A transient registry failure must never redirect a staging session into a production slot.
+    if (process.env.XMCL_API_ENV === 'staging') return 'staging'
+    const flights = await this.app.registry.get(kFlights)
     return resolveXmclApiEnvironment(flights?.[XMCL_API_ENVIRONMENT_FLIGHT])
   }
 
@@ -650,7 +703,7 @@ export class XmclAccountService
   }
 
   private async restore() {
-    const raw = await this.app.secretStorage.get(
+    const raw = await this.sessionStorage.get(
       SESSION_SERVICE,
       await this.getSessionStorageAccount(),
     )
@@ -673,7 +726,8 @@ export class XmclAccountService
         this.sessionGeneration += 1
         this.snapshotGeneration += 1
       })
-    } catch {
+    } catch (error) {
+      if (error instanceof XmclAccountException) throw error
       await this.clearSession()
     }
   }
@@ -690,7 +744,7 @@ export class XmclAccountService
       this.dpopKey = storedKey
       return storedKey
     }
-    const raw = await this.app.secretStorage.get(
+    const raw = await this.sessionStorage.get(
       SESSION_SERVICE,
       await this.getSessionStorageAccount(),
     )
@@ -701,17 +755,19 @@ export class XmclAccountService
           ? restoreXmclDpopKey(stored.dpopPrivateJwk)
           : undefined
         if (embeddedKey) {
-          this.dpopKey = embeddedKey
           await this.persistDpopKey(embeddedKey)
           await this.removeEmbeddedDpopKey(stored)
+          this.dpopKey = embeddedKey
           return embeddedKey
         }
-      } catch {
+      } catch (error) {
+        if (error instanceof XmclAccountException) throw error
         // Generate a new key when secure storage contains a legacy session.
       }
     }
-    this.dpopKey = generateXmclDpopKey()
-    await this.persistDpopKey(this.dpopKey)
+    const key = generateXmclDpopKey()
+    await this.persistDpopKey(key)
+    this.dpopKey = key
     return this.dpopKey
   }
 
@@ -725,18 +781,14 @@ export class XmclAccountService
       ? restoreXmclDpopKey(stored.dpopPrivateJwk)
       : undefined
     if (embeddedKey) {
-      try {
-        await this.persistDpopKey(embeddedKey)
-        await this.removeEmbeddedDpopKey(stored)
-      } catch {
-        this.warn('XMCL DPoP key migration could not create the dedicated copy.')
-      }
+      await this.persistDpopKey(embeddedKey)
+      await this.removeEmbeddedDpopKey(stored)
     }
     return embeddedKey
   }
 
   private async readDpopKey(): Promise<XmclDpopKey | undefined> {
-    const raw = await this.app.secretStorage.get(
+    const raw = await this.sessionStorage.get(
       DPOP_KEY_SERVICE,
       await this.getDpopKeyStorageAccount(),
     )
@@ -753,7 +805,7 @@ export class XmclAccountService
 
   private async persistDpopKey(key: XmclDpopKey) {
     const stored: StoredXmclDpopKey = { privateJwk: serializeXmclDpopKey(key) }
-    return this.app.secretStorage.put(
+    return this.sessionStorage.put(
       DPOP_KEY_SERVICE,
       await this.getDpopKeyStorageAccount(),
       JSON.stringify(stored),
@@ -763,15 +815,11 @@ export class XmclAccountService
   private async removeEmbeddedDpopKey(stored: StoredXmclSession) {
     if (!stored.dpopPrivateJwk) return
     const { dpopPrivateJwk: _, ...withoutDpopPrivateJwk } = stored
-    return this.app.secretStorage
-      .put(
-        SESSION_SERVICE,
-        await this.getSessionStorageAccount(),
-        JSON.stringify(withoutDpopPrivateJwk),
-      )
-      .catch(() => {
-        this.warn('XMCL DPoP key migration retained the legacy embedded copy.')
-      })
+    await this.sessionStorage.put(
+      SESSION_SERVICE,
+      await this.getSessionStorageAccount(),
+      JSON.stringify(withoutDpopPrivateJwk),
+    )
   }
 
   private async requireValidCredential() {

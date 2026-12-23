@@ -1,7 +1,8 @@
-import { SecretStorage } from '@xmcl/runtime/app'
+import { randomBytes } from 'crypto'
+import type { SecretStorage } from '@xmcl/runtime/app'
 import { safeStorage } from 'electron'
 import filenamify from 'filenamify'
-import { ensureDir, readFile, unlink, writeFile } from 'fs-extra'
+import { ensureDir, readFile, rename, unlink, writeFile } from 'fs-extra'
 import { join } from 'path'
 
 // 4-byte format markers prefixed to every stored blob so a read knows how the
@@ -45,6 +46,10 @@ function probeHealthy(): boolean {
   }
 }
 
+function failure(code: 'secure_storage_unavailable' | 'secure_storage_read_failed' | 'secure_storage_write_failed') {
+  return Object.assign(new Error(code), { code })
+}
+
 export class ElectronSecretStorage implements SecretStorage {
   /** Cached result of the health probe. Recomputed lazily on first use. */
   private healthy?: boolean
@@ -81,61 +86,100 @@ export class ElectronSecretStorage implements SecretStorage {
     return this.healthy
   }
 
+  private probing?: Promise<void>
+
+  checkAvailability(): Promise<void> {
+    return this.probing ??= this.probe().finally(() => { this.probing = undefined })
+  }
+
+  private async probe() {
+    try {
+      const sample = randomBytes(32).toString('hex')
+      const encrypted = await this.encryptRequired(sample)
+      // Non-Mac required encryption already verifies the ciphertext.
+      if (process.platform !== 'darwin' || (await safeStorage.decryptStringAsync(encrypted)).result === sample) return
+    } catch {
+      // Never expose native error details.
+    }
+    throw failure('secure_storage_unavailable')
+  }
+
+  private async encryptRequired(value: string): Promise<Buffer> {
+    try {
+      if (process.platform === 'darwin') {
+        if (await safeStorage.isAsyncEncryptionAvailable()) {
+          const encrypted = await safeStorage.encryptStringAsync(value)
+          if (Buffer.isBuffer(encrypted) && encrypted.length) return encrypted
+        }
+      } else if (!this.isEncryptionDisabled?.() && safeStorage.isEncryptionAvailable()) {
+        const secure = () => process.platform !== 'linux' || ['gnome_libsecret', 'kwallet', 'kwallet5', 'kwallet6'].includes(getBackend())
+        if (secure()) {
+          const encrypted = safeStorage.encryptString(value)
+          if (secure() && Buffer.isBuffer(encrypted) && encrypted.length && safeStorage.decryptString(encrypted) === value) return encrypted
+        }
+      }
+    } catch {
+      // Never fall back to RAW1 for required encryption.
+    }
+    throw failure('secure_storage_unavailable')
+  }
+
   async get(service: string, account: string): Promise<string | undefined> {
     const key = filenamify(service + '@' + account)
-    const buf = await readFile(join(this.dir, key)).catch(() => undefined)
-    if (!buf) return undefined
+    let buf: Buffer
+    try {
+      buf = await readFile(join(this.dir, key))
+    } catch (e) {
+      if ((e as NodeJS.ErrnoException)?.code === 'ENOENT') return undefined
+      throw failure('secure_storage_read_failed')
+    }
 
     const marker = buf.subarray(0, MARKER_LEN)
     if (marker.equals(MARKER_RAW)) {
       // Stored as plaintext (keyring was unhealthy when written).
       return buf.subarray(MARKER_LEN).toString('utf-8')
     }
-    if (process.platform === 'darwin') {
-      // Keychain authorization may wait for user interaction. Never block the UI thread.
-      const payload = marker.equals(MARKER_ENC) ? buf.subarray(MARKER_LEN) : buf
-      try {
-        return (await safeStorage.decryptStringAsync(payload)).result
-      } catch {
-        return undefined
-      }
-    }
-    if (marker.equals(MARKER_ENC)) {
-      // Stored encrypted. Decrypt only; never fall back to plaintext, as that
-      // would surface ciphertext bytes as a bogus token.
-      try {
-        return safeStorage.decryptString(buf.subarray(MARKER_LEN))
-      } catch {
-        return undefined
-      }
-    }
-    // Legacy blob with no marker: written by an older build as a raw
-    // safeStorage buffer. Try to decrypt for backward compatibility.
+    const payload = marker.equals(MARKER_ENC) ? buf.subarray(MARKER_LEN) : buf
     try {
-      return safeStorage.decryptString(buf)
+      const result = process.platform === 'darwin'
+        ? (await safeStorage.decryptStringAsync(payload)).result
+        : safeStorage.decryptString(payload)
+      if (typeof result === 'string' && result.length) return result
     } catch {
-      return undefined
+      // A locked keyring is not a missing credential.
+    }
+    throw failure('secure_storage_unavailable')
+  }
+
+  async put(service: string, account: string, value: string, options?: { requireEncryption?: boolean }): Promise<void> {
+    const file = join(this.dir, filenamify(service + '@' + account))
+    if (!value) {
+      try {
+        await unlink(file)
+      } catch (e) {
+        if ((e as NodeJS.ErrnoException)?.code !== 'ENOENT') throw failure('secure_storage_write_failed')
+      }
+      return
+    }
+
+    const data = process.platform === 'darwin' || options?.requireEncryption
+      ? Buffer.concat([MARKER_ENC, await this.encryptRequired(value)])
+      : this.encodeLegacy(value)
+    let temp: string | undefined
+    try {
+      await ensureDir(this.dir)
+      temp = join(this.dir, `.${randomBytes(16).toString('hex')}.tmp`)
+      await writeFile(temp, data, { flag: 'wx', mode: 0o600 })
+      await rename(temp, file)
+    } catch (e) {
+      if (temp && (e as NodeJS.ErrnoException)?.code !== 'EEXIST') {
+        await unlink(temp).catch(() => {})
+      }
+      throw failure('secure_storage_write_failed')
     }
   }
 
-  async put(service: string, account: string, value: string): Promise<void> {
-    const key = filenamify(service + '@' + account)
-    const file = join(this.dir, key)
-    if (!value) {
-      await unlink(file).catch((error: NodeJS.ErrnoException) => {
-        if (error.code !== 'ENOENT') throw error
-      })
-      return
-    }
-
-    await ensureDir(this.dir)
-    if (process.platform === 'darwin') {
-      // Skip the synchronous probe and fail closed on cancellation or missing keychain.
-      if (!await safeStorage.isAsyncEncryptionAvailable()) throw new Error('Keychain encryption unavailable')
-      const encrypted = await safeStorage.encryptStringAsync(value)
-      await writeFile(file, Buffer.concat([MARKER_ENC, encrypted]))
-      return
-    }
+  private encodeLegacy(value: string) {
     let data: Buffer | undefined
     if (this.ensureHealthy()) {
       try {
@@ -150,6 +194,6 @@ export class ElectronSecretStorage implements SecretStorage {
     if (!data) {
       data = Buffer.concat([MARKER_RAW, Buffer.from(value, 'utf-8')])
     }
-    await writeFile(file, data)
+    return data
   }
 }
