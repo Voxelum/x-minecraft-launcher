@@ -59,11 +59,16 @@ export function useXmclAccount() {
   const loginPending = shallowRef(false)
   const error = computed(() => accountErrorKey(actionError.value, state.value?.error, stateError.value))
 
-  async function login(action: () => Promise<void>) {
+  async function login(action: () => Promise<void>, bindAccountId?: string) {
     if (busy.value) return
     loginPending.value = true
     try {
-      await run(action)
+      await run(async () => {
+        // A retry may restore a session the guest UI never saw. Only the
+        // account panel can explicitly request linking to a visible account.
+        if (await service.checkXmclAccountStorage() !== bindAccountId) return
+        await action()
+      })
     } finally {
       loginPending.value = false
     }
@@ -107,14 +112,13 @@ export function useXmclAccount() {
     error,
     loginPending,
     storageFailed: computed(() => !!error.value && error.value !== 'xmclAccount.requestFailed'),
-    authorizeMicrosoft: () => login(service.authorizeMicrosoft),
-    authorizeModrinth: (authenticate: () => Promise<void>) => login(async () => {
-      await service.checkXmclAccountStorage()
+    authorizeMicrosoft: (bindAccountId?: string) => login(service.authorizeMicrosoft, bindAccountId),
+    authorizeModrinth: (authenticate: () => Promise<void>, bindAccountId?: string) => login(async () => {
       await authenticate()
       await service.authorizeModrinth()
-    }),
-    authorizeProvider: (provider: Extract<XmclOAuthProvider, 'google' | 'discord'>) =>
-      login(() => service.authorizeProvider(provider)),
+    }, bindAccountId),
+    authorizeProvider: (provider: Extract<XmclOAuthProvider, 'google' | 'discord'>, bindAccountId?: string) =>
+      login(() => service.authorizeProvider(provider), bindAccountId),
     prepareMerge: () => run(service.prepareMerge),
     confirmMerge: () => run(service.confirmMerge),
     refreshAccount: () => run(service.refreshAccount),

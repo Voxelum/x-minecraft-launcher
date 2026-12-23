@@ -178,7 +178,7 @@
           class="provider-btn provider-btn--google"
           :class="{ 'provider-btn--linked': isProviderLinked('google') }"
           :disabled="busy || isProviderLinked('google')"
-          @click="authorizeProvider('google')"
+          @click="authorizeProvider('google', account?.accountId)"
         >
           <v-progress-circular
             v-if="busy && !isProviderLinked('google')"
@@ -201,7 +201,7 @@
           class="provider-btn provider-btn--discord"
           :class="{ 'provider-btn--linked': isProviderLinked('discord') }"
           :disabled="busy || isProviderLinked('discord')"
-          @click="authorizeProvider('discord')"
+          @click="authorizeProvider('discord', account?.accountId)"
         >
           <v-progress-circular
             v-if="busy && !isProviderLinked('discord')"
@@ -283,11 +283,11 @@ function formatDate(value: string) {
 }
 
 function openMicrosoftLogin() {
-  authorizeMicrosoft()
+  authorizeMicrosoft(account.value?.accountId)
 }
 
 async function openModrinthLogin() {
-  await authorizeModrinth(authenticateModrinth)
+  await authorizeModrinth(authenticateModrinth, account.value?.accountId)
 }
 </script>
 

@@ -658,6 +658,23 @@ describe('XmclAccountService automatic session refresh', () => {
     )
   })
 
+  it('restores a readable session but blocks rotation without secure writes', async () => {
+    const { app, service } = createXmclService()
+    const auth = createAuthResult('modrinth', 'account-1')
+    const credential = { ...auth.session, refreshToken: 'old', expiresAt: new Date(0).toISOString() }
+    app.secretStorage.get.mockRejectedValueOnce(new Error('read')).mockResolvedValueOnce(
+      JSON.stringify({ credential, snapshot: { ...auth, session: credential } }),
+    )
+    await expect(service.getXmclAccountState()).rejects.toMatchObject({ code: 'xmcl_session_storage_failed' })
+    await expect(service.checkXmclAccountStorage()).resolves.toBe('account-1')
+    Object.assign(app.secretStorage, { checkAvailability: vi.fn().mockRejectedValue(new Error('unavailable')) })
+    const refresh = vi.spyOn((service as any).api, 'refreshSession').mockRejectedValue(new Error('unexpected'))
+    await expect(service.refreshSession()).rejects.toMatchObject({ code: 'xmcl_secure_storage_unavailable' })
+    await expect((service as any)[kXmclSessionAuthorization]()).rejects.toMatchObject({ code: 'xmcl_secure_storage_unavailable' })
+    expect(refresh).not.toHaveBeenCalled()
+    expect((service as any).credential.refreshToken).toBe('old')
+  })
+
   it('retains a rotated credential in memory when secure persistence fails', async () => {
     const { app, service } = createXmclService()
     const previous = {

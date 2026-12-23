@@ -127,13 +127,18 @@ export class XmclAccountService
     await this.restoration
   }
 
-  async checkXmclAccountStorage(): Promise<void> {
+  async checkXmclAccountStorage(): Promise<string | undefined> {
+    await this.checkSecureWrite()
+    await this.initialize()
+    return this.state.account?.accountId
+  }
+
+  private async checkSecureWrite() {
     try {
       await this.app.secretStorage.checkAvailability?.()
     } catch {
       throw new XmclAccountException('xmcl_secure_storage_unavailable')
     }
-    await this.initialize()
   }
 
   private readonly sessionStorage = this.protectedStorage(() => {
@@ -581,6 +586,7 @@ export class XmclAccountService
         )
         return fallback
       }
+      if (error instanceof XmclAccountException && error.code === 'xmcl_secure_storage_unavailable') throw error
       this.warn('XMCL session refresh failed and the current access token is expired.')
       return undefined
     }
@@ -597,6 +603,9 @@ export class XmclAccountService
       let next: XmclSessionCredential
       try {
         if (!current.refreshToken) throw new XmclAccountException('xmcl_account_refresh_token_missing')
+        // A readable legacy session does not imply encrypted writes are available.
+        await this.checkSecureWrite()
+        if (current !== this.credential) throw new XmclAccountException('xmcl_account_session_changed')
         next = await this.api.refreshSession(current)
       } catch (error) {
         if (

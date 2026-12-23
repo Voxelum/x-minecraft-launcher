@@ -55,12 +55,9 @@ export class ElectronSecretStorage implements SecretStorage {
   private healthy?: boolean
 
   /**
-   * Live predicate that returns `true` when encryption should be
-   * force-disabled (every value written as plaintext `RAW1`, bypassing
-   * `safeStorage`). Driven by the `safeStorageEncryption` flight: turning that
-   * flight off lets a user (or us, remotely) opt a broken-keyring machine out
-   * of encryption without a rebuild. It is a live getter because the flight
-   * store is populated asynchronously after this storage is constructed.
+   * The safeStorageEncryption flight can opt legacy non-Mac writes out of
+   * encryption. Required writes fail closed instead; macOS always uses the
+   * asynchronous keychain backend. The flight store loads asynchronously.
    * Reads still honor the per-blob marker, so existing `ENC1` data is still
    * decrypted when possible.
    */
