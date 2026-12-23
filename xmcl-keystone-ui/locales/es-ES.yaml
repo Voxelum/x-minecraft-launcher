@@ -983,7 +983,11 @@ loginError:
   loginXboxBadXsts: Microsoft devolvió una respuesta XSTS sin los reclamos de usuario esperados. Esto suele ser temporal. Vuelve a intentarlo en unos minutos.
   loginXboxBanned: Esta cuenta de Microsoft/Xbox ha sido suspendida o bloqueada por Microsoft y no puede iniciar sesión en Minecraft. Contacta al soporte de Microsoft/Xbox.
   loginXboxChildAccount: Tu cuenta de Microsoft es una cuenta infantil y debe añadirse a una Familia Microsoft antes de poder iniciar sesión en Xbox/Minecraft. Abre {url} en tu navegador para solucionarlo y luego vuelve a intentarlo.
-  loginXboxFailed: Error al iniciar sesión en Xbox con el token de Microsoft. Asegúrate de tener una cuenta de Xbox independiente en tu cuenta de Microsoft. Vuelve a intentarlo.
+  loginXboxFailed: Se produjo un error desconocido al iniciar sesión en Xbox. Vuelve a intentarlo más tarde.
+  loginXboxServiceUnavailable: El servicio de inicio de sesión de Xbox no está disponible temporalmente (HTTP {status}). Vuelve a intentarlo más tarde.
+  loginXboxTimeout: Se agotó el tiempo de espera de la solicitud de inicio de sesión en Xbox. Comprueba tu conexión de red y vuelve a intentarlo.
+  loginXboxConnectionFailed: No se pudo conectar con el servicio de inicio de sesión de Xbox. Comprueba tu conexión de red y la configuración del proxy.
+  loginXboxHttpError: No se pudo iniciar sesión en Xbox (HTTP {status}). Vuelve a intentarlo más tarde.
   loginXboxFailedWithCode: Error al iniciar sesión en Xbox con el token de Microsoft (XErr {code}). Busca el código para obtener ayuda o vuelve a intentarlo más tarde.
   loginXboxNoXboxProfile: Esta cuenta de Microsoft no tiene un perfil de Xbox aún. Abre {url} en tu navegador para crear uno y luego vuelve a intentarlo.
   loginXboxRegionLocked: Xbox Live no está disponible en la región de tu cuenta. Cambia el país/región de tu cuenta de Microsoft en la configuración y vuelve a intentarlo.
@@ -2385,6 +2389,8 @@ setting:
   update: Actualizar
   useBmclAPI: Usar API de BMCL
   useBmclAPIDescription: Usar BMCLAPI para descargar Minecraft cuando te encuentres en la China continental. (Esto no afectará si no estás en la China continental)
+  systemProxy: "Usar el proxy del sistema"
+  systemProxyDescription: "Usa el proxy HTTP o HTTPS del sistema para las descargas, incluida Java. No admite SOCKS."
   useProxy: Proxy HTTP
   useProxyDescription: La dirección del servidor proxy para las solicitudes HTTP
   viewBackgroundMusic: Ver músicas
@@ -3374,6 +3380,9 @@ xmclAccount:
   mergePreview: Revisa los recursos que se trasladarán antes de confirmar.
   mergeNeedsSession: Inicia sesión en la cuenta de XMCL que deseas conservar antes de revisar la fusión.
   mergeQueued: La fusión de cuentas está en curso.
+  storageUnavailable: "El almacenamiento seguro del sistema no está disponible. Comprueba y desbloquea el llavero o el administrador de credenciales del sistema antes de iniciar sesión."
+  microsoftCacheFailed: "No se pudo leer ni escribir de forma segura en la caché de inicio de sesión de Microsoft. Comprueba el llavero o el administrador de credenciales del sistema y vuelve a intentarlo."
+  sessionStorageFailed: "No se pudieron leer ni guardar de forma segura los datos de la sesión de XMCL. Comprueba el almacenamiento seguro del sistema y los permisos de los archivos locales y vuelve a intentarlo."
   requestFailed: El servicio de cuentas de XMCL no pudo completar esta solicitud. Tu cuenta de juego no ha cambiado.
   reviewMerge: Revisar fusión
   session: Sesión
@@ -3515,6 +3524,14 @@ shareProfile:
   overwriteWithCurrent: 'Actualizar desde «{name}»'
   listFailed: 'Error al cargar tus perfiles compartidos.'
 dedicatedServer:
+  cancelled: "Suscripción cancelada"
+  retainedWorld: "Puedes descargar el mundo guardado."
+  downloadRecovery: "Descargar copia de recuperación"
+  recoveryCopyWarning: "No se pudo confirmar que el servidor se apagara correctamente. La copia de recuperación podría estar incompleta. Revísala en tu equipo antes de usarla."
+  savePending: "Guardando mundo…"
+  saveRecovery: "Se requiere recuperación"
+  saveLocked: "Guardado sin confirmar. No se puede iniciar, restablecer ni sobrescribir."
+  restorePoint: "Última copia guardada: {time}"
   remoteModsCount: "{count} mods CDN"
   bundleSize: "Paquete ligero {size}"
   syncModpack: "Desplegar modpack"
@@ -3558,7 +3575,7 @@ dedicatedServer:
   generation: "Gen. {count}"
   address: "Dirección del servidor"
   lastSaved: "Última copia del mundo: {size} · {time}"
-  noSnapshotYet: "Se creará un mundo nuevo en el primer inicio."
+  noSnapshotYet: "Aún no hay ninguna copia confirmada."
   signInRequired: "Inicia sesión con tu cuenta de XMCL para gestionar servidores dedicados."
   unavailable: "Los servidores dedicados no están habilitados en este entorno de API."
   loadError: "No se pudieron cargar los servidores dedicados."

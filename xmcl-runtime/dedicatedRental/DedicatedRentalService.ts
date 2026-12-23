@@ -17,6 +17,7 @@ import {
   type DedicatedRentalServiceDetail,
   type DedicatedRentalServiceRecord,
   type DedicatedRentalUpdateInput,
+  type DedicatedRentalRecoveryDownload,
   type DedicatedRentalWorldDownloadResult,
   type DedicatedRentalWorldUploadResult,
 } from '@xmcl/runtime-api'
@@ -273,14 +274,33 @@ export class DedicatedRentalService extends AbstractService implements IDedicate
     )
   }
 
-  async getDedicatedRentalWorldDownload(serviceId: string): Promise<DedicatedRentalWorldDownloadResult> {
-    return await this.request<DedicatedRentalWorldDownloadResult>(
-      `/v1/dedicated-rental/services/${encodeURIComponent(serviceId)}/world/download`,
+  async getDedicatedRentalWorldDownload(serviceId: string, recovery?: DedicatedRentalRecoveryDownload): Promise<DedicatedRentalWorldDownloadResult> {
+    if (recovery !== undefined && (recovery?.source !== 'recovery' || !recovery.revisionId?.trim())) {
+      throw new DedicatedRentalApiError(400, 'invalid_snapshot_source')
+    }
+    const result = await this.request<DedicatedRentalWorldDownloadResult>(
+      `/v1/dedicated-rental/services/${encodeURIComponent(serviceId)}/world/download${recovery ? '?source=recovery' : ''}`,
       { method: 'GET' },
     )
+    // Older APIs may ignore the source query. Never label a different revision as the rescue.
+    if (recovery ? result.source !== 'recovery' || result.revisionId !== recovery.revisionId
+      : result.source !== undefined && result.source !== 'canonical') {
+      throw new DedicatedRentalApiError(409, 'snapshot_source_changed')
+    }
+    return result
+  }
+
+  private async requireIdleWorld(serviceId: string) {
+    const { service, activeAllocation } = await this.getDedicatedRentalService(serviceId)
+    if (service.status !== 'active' || service.activeAllocationId || activeAllocation || service.activeAllocation
+      || service.saveStatus === 'saving' || service.saveStatus === 'recovery_required'
+      || (service.saveStatus === 'saved' && service.canonical?.generation !== service.generation)) {
+      throw new DedicatedRentalApiError(409, 'world_save_pending')
+    }
   }
 
   async resetDedicatedRentalWorld(serviceId: string): Promise<DedicatedRentalServiceRecord> {
+    await this.requireIdleWorld(serviceId)
     return await this.request<DedicatedRentalServiceRecord>(
       `/v1/dedicated-rental/services/${encodeURIComponent(serviceId)}/world/reset`,
       { method: 'POST' },
@@ -317,25 +337,43 @@ export class DedicatedRentalService extends AbstractService implements IDedicate
   async stopDedicatedRentalService(
     serviceId: string,
     idempotencyKey: string,
+    generation?: number,
   ): Promise<DedicatedRentalAllocation> {
-    return await this.request<DedicatedRentalAllocation>(
-      `/v1/dedicated-rental/services/${encodeURIComponent(serviceId)}/stop`,
-      {
-        method: 'POST',
-        idempotencyKey,
-      },
-    )
+    if (generation !== undefined && (!Number.isSafeInteger(generation) || generation < 1)) {
+      throw new DedicatedRentalApiError(400, 'invalid_generation')
+    }
+    const query = generation === undefined ? '' : `?generation=${generation}`
+    try {
+      return await this.request<DedicatedRentalAllocation>(
+        `/v1/dedicated-rental/services/${encodeURIComponent(serviceId)}/stop${query}`,
+        { method: 'POST', idempotencyKey },
+      )
+    } catch (error) {
+      if (generation === undefined || (error instanceof DedicatedRentalApiError && error.status < 500)) {
+        throw error
+      }
+      // A dropped response is not proof of failure. Never replay a mutation against a
+      // potentially newer run. Only accept a confirmed stop of the requested generation.
+      const detail = await this.getDedicatedRentalService(serviceId).catch(() => undefined)
+      const run = detail?.activeAllocation
+      if (detail?.service?.serviceId === serviceId && detail.service.generation === generation
+        && run?.serviceId === serviceId && run.generation === generation
+        && run.desiredState === 'stop' && ['stopping', 'saved', 'releasing'].includes(run.stage)) {
+        return run
+      }
+      throw error
+    }
   }
 
   async releaseDedicatedRentalService(
     serviceId: string,
     forceEmergency = false,
   ): Promise<DedicatedRentalReleaseResult> {
+    if (forceEmergency) throw new DedicatedRentalApiError(409, 'emergency_release_disabled')
     return await this.request<DedicatedRentalReleaseResult>(
       `/v1/dedicated-rental/services/${encodeURIComponent(serviceId)}/release`,
       {
         method: 'POST',
-        ...(forceEmergency ? { body: { forceEmergency: true } } : {}),
       },
     )
   }
@@ -583,6 +621,7 @@ export class DedicatedRentalService extends AbstractService implements IDedicate
     serviceId: string
     sourcePath: string
   }): Promise<DedicatedRentalWorldUploadResult> {
+    await this.requireIdleWorld(input.serviceId)
     const sourceStat = await stat(input.sourcePath).catch(() => undefined)
     if (!sourceStat?.isDirectory()) {
       throw new DedicatedRentalApiError(422, 'world_source_not_found', 'Local world directory not found.')
@@ -680,6 +719,7 @@ export class DedicatedRentalService extends AbstractService implements IDedicate
     maxPlayers?: number
     selectedModPaths?: string[]
   }): Promise<DedicatedRentalDeployInstanceResult> {
+    await this.requireIdleWorld(input.serviceId)
     const manifestService = await this.app.registry.getOrCreate(InstanceManifestService)
     const manifest = await manifestService.getInstanceManifest({
       path: input.instancePath,

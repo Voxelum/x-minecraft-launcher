@@ -857,7 +857,11 @@ loginError:
   loginXboxAgeRestricted: |-
     Falha ao login Xbox devido ao problema da idade.
     Verifique se a idade está definida para sua conta da Microsoft e a idade está acima dos 18 anos.
-  loginXboxFailed: Falha ao fazer login no Xbox com o token da Microsoft. Certifique-se de que você tenha uma conta independente do Xbox para sua conta da Microsoft. Tente novamente.
+  loginXboxFailed: Ocorreu um erro desconhecido ao entrar no Xbox. Tente novamente mais tarde.
+  loginXboxServiceUnavailable: O serviço de login do Xbox está temporariamente indisponível (HTTP {status}). Tente novamente mais tarde.
+  loginXboxTimeout: O tempo de espera da solicitação de login no Xbox se esgotou. Verifique sua conexão de rede e tente novamente.
+  loginXboxConnectionFailed: Não foi possível se conectar ao serviço de login do Xbox. Verifique sua conexão de rede e as configurações de proxy.
+  loginXboxHttpError: Falha ao fazer login no Xbox (HTTP {status}). Tente novamente mais tarde.
   noProfileForNewUser: |-
     Nenhum perfil de jogo encontrado!
     Se você é um novo usuário do Minecraft, faça o login pelo menos uma vez no Minecraft Official Launcher.
@@ -2328,6 +2332,8 @@ setting:
   update: Atualizar
   useBmclAPI: Usar BMCL API
   useBmclAPIDescription: Use o BMCLAPI para baixar o Minecraft quando você estiver na China Continental. (Isso não afetará você se não estiver na China Continental)
+  systemProxy: "Usar proxy do sistema"
+  systemProxyDescription: "Use o proxy HTTP ou HTTPS do sistema para downloads, incluindo o Java. Não há suporte a SOCKS."
   useProxy: Proxy HTTP
   useProxyDescription: Endereço do servidor proxy para a solicitação HTTP
   viewBackgroundMusic: Visualizar Músicas
@@ -3300,6 +3306,9 @@ xmclAccount:
   mergePreview: Revise os recursos que serão transferidos antes de confirmar.
   mergeNeedsSession: Faça login na Conta XMCL que deseja manter antes de revisar a mesclagem.
   mergeQueued: A mesclagem de contas está em andamento.
+  storageUnavailable: "O armazenamento seguro do sistema está indisponível. Verifique e desbloqueie o conjunto de chaves ou o gerenciador de credenciais do sistema antes de entrar."
+  microsoftCacheFailed: "Não foi possível ler ou gravar dados com segurança no cache de login da Microsoft. Verifique o conjunto de chaves ou o gerenciador de credenciais do sistema e tente novamente."
+  sessionStorageFailed: "Não foi possível ler ou gravar os dados da sessão do XMCL com segurança. Verifique o armazenamento seguro do sistema e as permissões dos arquivos locais e tente novamente."
   requestFailed: O serviço de Contas XMCL não pôde concluir esta solicitação. Sua conta de jogo permanece inalterada.
   reviewMerge: Revisar mesclagem
   session: Sessão
@@ -3487,6 +3496,14 @@ shareProfile:
   overwriteWithCurrent: 'Atualizar com "{name}"'
   listFailed: 'Falha ao carregar seus perfis compartilhados.'
 dedicatedServer:
+  cancelled: "Assinatura cancelada"
+  retainedWorld: "Você pode baixar o mundo salvo."
+  downloadRecovery: "Baixar cópia de recuperação"
+  recoveryCopyWarning: "Não foi possível confirmar se o servidor foi desligado corretamente. A cópia de recuperação pode estar incompleta. Verifique-a no seu dispositivo antes de usá-la."
+  savePending: "Salvando mundo…"
+  saveRecovery: "Recuperação necessária"
+  saveLocked: "Salvamento não confirmado. Não é possível iniciar, redefinir nem sobrescrever."
+  restorePoint: "Último salvamento: {time}"
   remoteModsCount: "{count} mods CDN"
   bundleSize: "Pacote leve {size}"
   syncModpack: "Implantar modpack"
@@ -3530,7 +3547,7 @@ dedicatedServer:
   generation: "Ger. {count}"
   address: "Endereço do servidor"
   lastSaved: "Último snapshot do mundo: {size} · {time}"
-  noSnapshotYet: "Um novo mundo será criado na primeira inicialização."
+  noSnapshotYet: "Ainda não há nenhum salvamento confirmado."
   signInRequired: "Entre com sua conta XMCL para gerenciar servidores dedicados."
   unavailable: "Os servidores dedicados não estão ativados neste ambiente de API."
   loadError: "Falha ao carregar os servidores dedicados."

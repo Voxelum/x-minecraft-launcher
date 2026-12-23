@@ -685,7 +685,7 @@ async function runRentalStep(
   bootstrappedAllocationIds: Set<string>,
 ): Promise<void> {
   const alloc = record.activeAllocation
-  if (!alloc) return
+  if (!alloc || record.saveStatus === 'recovery_required' || record.saveStatus === 'saving') return
   if (alloc.stage === 'creating') {
     await serviceApi.reconcileDedicatedRentalService(record.serviceId)
     return
@@ -759,6 +759,9 @@ export function formatDedicatedRentalError(
   const msg = getErrorMessage(error)
   const code = extractDedicatedErrorCode(error) ?? ''
   const combined = `${code} ${msg}`.toLowerCase()
+  if (combined.includes('world_save_pending') || combined.includes('recovery_required')) {
+    return t('dedicatedServer.saveLocked')
+  }
   if (combined.includes('dedicated_start_rate_limited')) {
     return t('dedicatedServer.startRateLimited')
   }
@@ -908,19 +911,110 @@ export function getDedicatedTierPresentation(
 
 export interface DedicatedStagePresentation {
   color: 'default' | 'success' | 'error' | 'warning'
-  icon: 'check_circle' | 'error' | 'pause_circle'
+  icon: 'check_circle' | 'error' | 'pause_circle' | 'cancel'
   label: string
   hint: string
   canStart: boolean
   canStop: boolean
 }
 
+export function canCancelRental(service: DedicatedRentalServiceRecord) {
+  return service.status !== 'cancelled' && !service.activeAllocation && !service.activeAllocationId
+}
+
+export function isRentalLive(service: RentalStageInput) {
+  const run = service.activeAllocation
+  return service.status !== 'cancelled' && service.saveStatus !== 'saving' && service.saveStatus !== 'recovery_required'
+    && run?.stage === 'ready' && run.desiredState === 'running' && run.generation === service.generation
+    && (!service.activeAllocationId || service.activeAllocationId === run.allocationId)
+}
+
+export function sameLiveRental(before: DedicatedRentalServiceRecord, after?: DedicatedRentalServiceRecord) {
+  return !!after && isRentalLive(before) && isRentalLive(after) && before.serviceId === after.serviceId
+    && before.generation === after.generation && before.activeAllocation?.allocationId === after.activeAllocation?.allocationId
+    && formatDedicatedServerAddress(before.activeAllocation, before) === formatDedicatedServerAddress(after.activeAllocation, after)
+}
+
+export function rentalAllocationEnded(before: DedicatedRentalServiceRecord[], after: DedicatedRentalServiceRecord[]) {
+  const remaining = new Set(after.map(s => s.activeAllocationId || s.activeAllocation?.allocationId))
+  return before.some((s) => {
+    const id = s.activeAllocationId || s.activeAllocation?.allocationId
+    return !!id && !remaining.has(id)
+  })
+}
+
+export function hasRecoveryCopy(service: DedicatedRentalServiceRecord) {
+  const copy = service.recoverySnapshot
+  return service.saveStatus === 'recovery_required' && !!copy?.revisionId?.trim()
+    && copy.generation === service.generation && !!copy.allocationId?.trim()
+    && (!service.activeAllocationId || service.activeAllocationId === copy.allocationId)
+    && (!service.activeAllocation || service.activeAllocation.allocationId === copy.allocationId)
+}
+
+export function shouldPollRental(service: DedicatedRentalServiceRecord) {
+  if (service.status === 'cancelled') return false
+  const run = service.activeAllocation
+  if (service.saveStatus === 'recovery_required') {
+    // Read-only: the sweeper releases a committed rescue. Don't spin on a quarantined JVM
+    // or stop refreshing before the reservation is settled and cancellation becomes available.
+    return (run?.stage === 'saved' || run?.stage === 'releasing') && hasRecoveryCopy(service)
+      && run.savedRevisionId === service.recoverySnapshot?.revisionId
+  }
+  return service.saveStatus === 'saving' || isDedicatedServerTransitional(run?.stage)
+}
+
+export function estimateRentalCost(readyAt: string, stoppedAt: string | undefined, now: number, minimum: number, hourly: number) {
+  const end = stoppedAt ? Date.parse(stoppedAt) : now
+  const seconds = Math.max(minimum, Math.floor((end - Date.parse(readyAt)) / 1000), 0)
+  return Math.round(hourly * seconds / 3600)
+}
+
+type RentalStageInput = Pick<DedicatedRentalServiceRecord, 'activeAllocation' | 'saveStatus' | 'canonical' | 'activeAllocationId'>
+  & Partial<Pick<DedicatedRentalServiceRecord, 'generation' | 'status'>>
+
+// A retained canonical can predate a failed start or coexist with a rescue.
+// Its availability does not prove that the latest run was saved.
+export function hasDownloadableRentalWorld(service: RentalStageInput) {
+  return !!service.canonical?.revisionId?.trim()
+}
+
+export function hasConfirmedRentalWorld(service: RentalStageInput) {
+  return hasDownloadableRentalWorld(service)
+    && service.canonical?.generation === service.generation
+    && service.saveStatus !== 'saving' && service.saveStatus !== 'recovery_required'
+}
+
 export function getDedicatedStagePresentation(
-  service: Pick<DedicatedRentalServiceRecord, 'activeAllocation'>,
+  service: RentalStageInput,
   t: (key: string, params?: Record<string, unknown>) => string,
 ): DedicatedStagePresentation {
-  const stage = service.activeAllocation?.stage
+  if (service.status === 'cancelled') {
+    return {
+      color: 'default',
+      icon: 'cancel',
+      label: t('dedicatedServer.cancelled'),
+      hint: hasConfirmedRentalWorld(service) ? t('dedicatedServer.retainedWorld') : '',
+      canStart: false,
+      canStop: false,
+    }
+  }
+  const run = service.activeAllocation
+  const stage = run?.stage === 'ready' && !isRentalLive(service) ? 'stopping' : run?.stage
   const stageKey = stage ?? 'idle'
+  const idle = !stage || stage === 'released'
+  const saving = service.saveStatus === 'saving'
+  const unconfirmed = service.saveStatus === 'recovery_required'
+    || (service.saveStatus === 'saved' && (!service.canonical || service.canonical.generation !== service.generation))
+  if (saving || unconfirmed) {
+    return {
+      color: saving ? 'warning' : 'error',
+      icon: saving ? 'pause_circle' : 'error',
+      label: t(saving ? 'dedicatedServer.savePending' : 'dedicatedServer.saveRecovery'),
+      hint: t('dedicatedServer.saveLocked'),
+      canStart: false,
+      canStop: false,
+    }
+  }
   const color: DedicatedStagePresentation['color'] = !stage || stage === 'released'
     ? 'default'
     : stage === 'ready'
@@ -937,8 +1031,8 @@ export function getDedicatedStagePresentation(
     color,
     icon,
     label: t(`dedicatedServer.stage.${stageKey}`),
-    hint: t(`dedicatedServer.stageHint.${stageKey}`),
-    canStart: !stage || stage === 'released' || stage === 'failed',
+    hint: idle || stage === 'saved' || stage === 'enrolled' ? t(`dedicatedServer.stage.${stageKey}`) : t(`dedicatedServer.stageHint.${stageKey}`),
+    canStart: !service.activeAllocationId && !service.activeAllocation,
     canStop: stage === 'ready' || stage === 'enrolled' || stage === 'bootstrapping' || stage === 'creating',
   }
 }

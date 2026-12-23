@@ -698,7 +698,7 @@ export interface LauncherPort {
   }): Promise<DedicatedRentalReconcileResult | DedicatedRentalBootstrapResult | DedicatedRentalReleaseResult>
   stopDedicatedRentalService?(input: {
     serviceId: string
-    idempotencyKey?: string
+    generation: number
   }): Promise<DedicatedRentalAllocation>
   getDedicatedRentalConsole?(serviceId: string): Promise<DedicatedRentalConsoleSnapshot>
   getDedicatedRentalDiagnostics?(serviceId: string): Promise<DedicatedRentalDiagnosticsSnapshot>

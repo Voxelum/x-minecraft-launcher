@@ -133,7 +133,8 @@
             {{ indeterminate ? '' : `${Math.round(percentage)}%` }}
           </span>
           <v-btn
-            v-if="hovered"
+            v-if="hovered || item.type === 'installJre'"
+            :aria-label="t('launch.cancel')"
             icon
             variant="text"
             size="x-small"

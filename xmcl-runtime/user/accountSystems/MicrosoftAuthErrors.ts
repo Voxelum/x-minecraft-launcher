@@ -1,5 +1,49 @@
-import { UserException } from '@xmcl/runtime-api'
+import { UserException, xboxAccountReason, type XboxTokenFailure } from '@xmcl/runtime-api'
 import { MicrosoftMinecraftXboxLoginError } from '@xmcl/user'
+
+const timeoutCodes = new Set([
+  'ETIMEDOUT', 'ESOCKETTIMEDOUT', 'UND_ERR_CONNECT_TIMEOUT', 'UND_ERR_HEADERS_TIMEOUT', 'UND_ERR_BODY_TIMEOUT',
+  'ERR_CONNECTION_TIMED_OUT', 'ERR_TIMED_OUT', 'CONNECTION_TIMED_OUT', 'TIMED_OUT',
+])
+const connectionCodes = new Set([
+  'ECONNREFUSED', 'ECONNRESET', 'ECONNABORTED', 'EHOSTUNREACH', 'ENETUNREACH', 'ENOTFOUND', 'EAI_AGAIN', 'EPIPE',
+  'UND_ERR_SOCKET', 'ERR_CONNECTION_REFUSED', 'ERR_CONNECTION_RESET', 'ERR_CONNECTION_ABORTED', 'ERR_CONNECTION_CLOSED',
+  'ERR_NAME_NOT_RESOLVED', 'ERR_INTERNET_DISCONNECTED', 'ERR_NETWORK_CHANGED', 'ERR_PROXY_CONNECTION_FAILED',
+  'ERR_TUNNEL_CONNECTION_FAILED', 'ERR_ADDRESS_UNREACHABLE', 'ERR_FAILED', 'CONNECTION_RESET', 'CONNECTION_CLOSED',
+  'NAME_NOT_RESOLVED', 'INTERNET_DISCONNECTED', 'PROXY_CONNECTION_FAILED', 'NETWORK_CHANGED', 'SOCKET_NOT_CONNECTED',
+])
+
+/** Flatten only allowlisted diagnostics. Neither raw causes nor response bodies belong in IPC. */
+export function classifyXboxFailure(error: unknown): XboxTokenFailure {
+  const result: XboxTokenFailure = { type: 'userExchangeXboxTokenFailed' }
+  // Undici wraps network errors in TypeError('fetch failed'); Electron uses net::ERR_*.
+  for (let depth = 0; depth < 5 && error && typeof error === 'object'; depth++) {
+    const e = error as Record<string, unknown>
+    const message = typeof e.message === 'string' ? e.message : ''
+    // Older @xmcl/user versions only expose the status in a fixed message prefix.
+    const legacy = /^Failed to (authenticate Xbox device|authenticate with xbox live|authorize with xbox live), status code: (\d{3})\b/i.exec(message)
+    const stage = e.stage ?? legacy?.[1].toLowerCase()
+    if (stage === 'user' || stage === 'authenticate with xbox live') result.stage = 'user'
+    if (stage === 'device' || stage === 'authenticate xbox device') result.stage = 'device'
+    if (stage === 'xsts' || stage === 'authorize with xbox live') result.stage = 'xsts'
+    const status = e.status ?? e.statusCode ?? Number(legacy?.[2])
+    if (typeof status === 'number' && Number.isInteger(status) && status >= 100 && status <= 599) result.status = status
+    const xErr = typeof e.XErr === 'string' && /^\d{1,10}$/.test(e.XErr) ? Number(e.XErr) : e.XErr
+    if (typeof xErr === 'number' && Number.isInteger(xErr) && xErr > 0 && xErr <= 0xffffffff && !(result.status && result.status >= 500)) {
+      result.xErr = xErr
+      result.reason = xboxAccountReason(xErr)
+    }
+    if (result.status || result.xErr) return result
+    const code = /^(?:net::)?(ERR_[A-Z_]+)\b/.exec(message)?.[1] ?? (typeof e.code === 'string' ? e.code : '')
+    if (timeoutCodes.has(code) || e.name === 'TimeoutError') {
+      return { ...result, reason: 'TIMEOUT', networkCode: timeoutCodes.has(code) ? code : 'TIMED_OUT' }
+    }
+    if (connectionCodes.has(code)) return { ...result, reason: 'NETWORK_ERROR', networkCode: code }
+    if (message === 'fetch failed') result.reason = 'NETWORK_ERROR'
+    error = e.cause
+  }
+  return result
+}
 
 export function isAccountSuspendedError(error: unknown): error is MicrosoftMinecraftXboxLoginError {
   if (!(error instanceof MicrosoftMinecraftXboxLoginError) || error.status !== 403) return false

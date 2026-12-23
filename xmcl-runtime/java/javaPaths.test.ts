@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { readdir } from 'fs-extra'
 import { join } from 'path'
 import { readdirIfPresent } from '../util/fs'
-import { getAdoptiumJavaPaths, getJavaPathsLinux, getMojangJavaPaths, isFlatpakSandbox } from './javaPaths'
+import { getJavaPathsOSX, getAdoptiumJavaPaths, getJavaPathsLinux, getMojangJavaPaths, isFlatpakSandbox } from './javaPaths'
 
 vi.mock('../util/fs', () => ({ readdirIfPresent: vi.fn() }))
 vi.mock('fs-extra', () => ({ readdir: vi.fn() }))
@@ -12,6 +12,11 @@ const mockedReaddir = vi.mocked(readdir)
 function mockDirs(map: Record<string, string[]>) {
   mockedReaddir.mockImplementation((async (root: string) => map[root] ?? []) as any)
 }
+
+it('discovers only Homebrew OpenJDK formulas on macOS', async () => {
+  mockDirs({ '/opt/homebrew/opt': ['openjdk@17', 'other'], '/usr/local/opt': ['openjdk'] })
+  expect(await getJavaPathsOSX()).toEqual([join('/opt/homebrew/opt/openjdk@17/bin/java'), join('/usr/local/opt/openjdk/bin/java')])
+})
 
 describe('getMojangJavaPaths', () => {
   it('finds flat Mojang runtimes in roaming AppData alongside nested candidates', async () => {

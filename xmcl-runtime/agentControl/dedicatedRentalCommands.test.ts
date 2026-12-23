@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { commandByName, type ControlDeps } from './registry'
 import type { LauncherPort } from './port'
+import { createServiceLauncherPort, type XmclControlServices } from './servicePort'
 import { TaskBook } from './tasks'
 
 function makeDeps(portOverrides: Partial<LauncherPort> = {}): ControlDeps {
@@ -21,6 +22,31 @@ function makeDeps(portOverrides: Partial<LauncherPort> = {}): ControlDeps {
 }
 
 describe('agentControl dedicated_server_* commands', () => {
+  it('stops only the specified generation with the UI retry key', async () => {
+    const stop = vi.fn().mockResolvedValue({ stage: 'stopping' })
+    const port = createServiceLauncherPort({
+      instances: {},
+      logs: {},
+      dedicatedRental: { stopDedicatedRentalService: stop },
+    } as unknown as XmclControlServices)
+    const deps = makeDeps(port)
+    const cmd = commandByName('dedicated_server_stop')!
+    const serviceId = 'dsvc_1'
+    for (const generation of [undefined, null, 0, -1, 1.5, '3', Number.MAX_SAFE_INTEGER + 1]) {
+      expect((await cmd.run({ serviceId, generation }, deps)).ok).toBe(false)
+    }
+    await expect(port.stopDedicatedRentalService!({ serviceId, generation: 0 })).rejects.toThrow('invalid_generation')
+    expect(stop).not.toHaveBeenCalled()
+    for (const generation of [3, 3, 4]) {
+      expect((await cmd.run({ serviceId, generation, idempotencyKey: 'legacy' }, deps)).ok).toBe(true)
+    }
+    expect(stop.mock.calls).toEqual([
+      [serviceId, 'stop-dsvc_1-g3', 3],
+      [serviceId, 'stop-dsvc_1-g3', 3],
+      [serviceId, 'stop-dsvc_1-g4', 4],
+    ])
+  })
+
   it('registers all 14 dedicated_server_* commands and executes them against LauncherPort', async () => {
     const mockCatalog = {
       offers: [{ offerId: 'camp-tpe', version: 1, displayName: 'Camp' }],
@@ -94,7 +120,7 @@ describe('agentControl dedicated_server_* commands', () => {
       ['dedicated_server_deploy_instance', { serviceId: 'dsvc_1', onlineMode: true }],
       ['dedicated_server_start', { serviceId: 'dsvc_1' }],
       ['dedicated_server_advance', { serviceId: 'dsvc_1', action: 'reconcile' }],
-      ['dedicated_server_stop', { serviceId: 'dsvc_1' }],
+      ['dedicated_server_stop', { serviceId: 'dsvc_1', generation: 3 }],
       ['dedicated_server_console_command', { serviceId: 'dsvc_1', command: 'op Steve' }],
       ['dedicated_server_world_reset', { serviceId: 'dsvc_1' }],
       ['dedicated_server_cancel', { serviceId: 'dsvc_1' }],

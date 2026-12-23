@@ -22,7 +22,7 @@ vi.mock('electron', () => ({
     on() {}
   },
   nativeTheme: { shouldUseDarkColors: false },
-  nativeImage: {},
+  nativeImage: { createFromPath: () => ({ resize: vi.fn() }) },
   shell: {},
 }))
 
@@ -32,7 +32,7 @@ class Contents extends EventEmitter {
   loading = false
   isLoadingMainFrame() { return this.loading }
   send = vi.fn()
-  executeJavaScript = vi.fn().mockResolvedValue(undefined)
+  executeJavaScript = vi.fn().mockResolvedValue(true)
 }
 
 function setupTray(loading: boolean, existing: boolean) {
@@ -83,15 +83,18 @@ describe('Big Picture tray action', () => {
     expect(contents.send).not.toHaveBeenCalled()
     contents.emit('did-finish-load')
     await vi.waitFor(() => expect(contents.send).toHaveBeenCalledWith('enter-big-picture'))
-    expect(contents.executeJavaScript).toHaveBeenCalledWith(expect.stringContaining('requestFullscreen'), true)
+    expect(contents.executeJavaScript).toHaveBeenCalledWith(expect.stringContaining('xmcl-tray-big-picture'), true)
     expect(window.show).toHaveBeenCalledOnce()
   })
 
   it('uses an already loaded launcher without recreating it', async () => {
     const { contents, controller } = setupTray(false, true)
+    controller.app.platform.os = 'osx'
+    contents.executeJavaScript.mockResolvedValue(false)
     await clickBigPicture()
-    await vi.waitFor(() => expect(contents.send).toHaveBeenCalledWith('enter-big-picture'))
+    await vi.waitFor(() => expect(contents.executeJavaScript).toHaveBeenCalledWith(expect.stringContaining('xmcl-tray-big-picture'), true))
     expect(controller.activate).not.toHaveBeenCalled()
+    expect(contents.send).not.toHaveBeenCalled()
   })
 
   it('reports a main-frame load failure instead of sending the event', async () => {

@@ -876,7 +876,11 @@ loginError:
   loginXboxAgeRestricted: |-
     Nem jelentkezik be az Xbox -ba az életkorkibocsátás miatt.
     Kérjük, ellenőrizze, hogy a Microsoft -fiókhoz be van -e állítva, és az életkor 18 felett van.
-  loginXboxFailed: Nem sikerül bejelentkezni az Xboxra Microsoft tokennel. Kérlek, győződj meg róla, hogy az xbox-fiókodat összekapcsoltad a Microsoft-fiókoddal. Kérlek, próbáld meg újra.
+  loginXboxFailed: Ismeretlen hiba történt az Xboxba való bejelentkezéskor. Próbáld újra később.
+  loginXboxServiceUnavailable: Az Xbox bejelentkezési szolgáltatása átmenetileg nem érhető el (HTTP {status}). Próbáld újra később.
+  loginXboxTimeout: Az Xbox bejelentkezési kérésének időkorlátja lejárt. Ellenőrizd a hálózati kapcsolatot, majd próbáld újra.
+  loginXboxConnectionFailed: Nem sikerült csatlakozni az Xbox bejelentkezési szolgáltatásához. Ellenőrizd a hálózati kapcsolatot és a proxybeállításokat.
+  loginXboxHttpError: Nem sikerült bejelentkezni az Xboxba (HTTP {status}). Próbáld újra később.
   noProfileForNewUser: |-
     Nincs játékprofil!
     Ha Ön új Minecraft felhasználó, kérjük, jelentkezzen be legalább egyszer a Minecraft hivatalos indítójába.
@@ -2358,6 +2362,8 @@ setting:
   update: Frissítés
   useBmclAPI: BMCL API használata
   useBmclAPIDescription: Használd a BMCLAPI-t a Minecraft letöltéséhez, ha a kínai kontinensen tartózkodsz. (Ez nem befolyásolja, ha nem a kínai kontinensen tartózkodik.)
+  systemProxy: "Rendszerproxy használata"
+  systemProxyDescription: "A rendszer HTTP- vagy HTTPS-proxyját használja a letöltésekhez, beleértve a Javát is. A SOCKS nem támogatott."
   useProxy: HTTP Proxy
   useProxyDescription: A http-kérés proxy-kiszolgálójának címe
   viewBackgroundMusic: Zenék megtekintése
@@ -3325,6 +3331,9 @@ xmclAccount:
   mergePreview: A megerősítés előtt tekintsd át az átvitelre kerülő elemeket.
   mergeNeedsSession: Jelentkezz be abba az XMCL fiókba, amelyet meg szeretnél tartani az egyesítés előtt.
   mergeQueued: A fiókok egyesítése folyamatban van.
+  storageUnavailable: "A rendszer biztonságos tárolója nem érhető el. Bejelentkezés előtt ellenőrizd és oldd fel a rendszer kulcskarikáját vagy hitelesítőadat-kezelőjét."
+  microsoftCacheFailed: "Nem sikerült biztonságosan olvasni vagy írni a Microsoft bejelentkezési gyorsítótárát. Ellenőrizd a rendszer kulcskarikáját vagy hitelesítőadat-kezelőjét, majd próbáld újra."
+  sessionStorageFailed: "Nem sikerült biztonságosan olvasni vagy írni az XMCL-munkamenet adatait. Ellenőrizd a rendszer biztonságos tárolóját és a helyi fájlok jogosultságait, majd próbáld újra."
   requestFailed: Az XMCL fiókszolgáltatás nem tudta teljesíteni a kérést. A játékfiókod változatlan maradt.
   reviewMerge: Egyesítés áttekintése
   session: Munkamenet
@@ -3516,6 +3525,14 @@ shareProfile:
   overwriteWithCurrent: 'Frissítés innen: „{name}”'
   listFailed: 'Nem sikerült betölteni a megosztott profiljaidat.'
 dedicatedServer:
+  cancelled: "Előfizetés lemondva"
+  retainedWorld: "A mentett világ letölthető."
+  downloadRecovery: "Helyreállítási másolat letöltése"
+  recoveryCopyWarning: "Nem sikerült megerősíteni, hogy a szerver szabályosan állt le. A helyreállítási másolat hiányos lehet. Használat előtt ellenőrizd a saját gépeden."
+  savePending: "Világ mentése…"
+  saveRecovery: "Helyreállítás szükséges"
+  saveLocked: "A mentés nincs megerősítve. Az indítás, visszaállítás és felülírás letiltva."
+  restorePoint: "Utolsó mentés: {time}"
   remoteModsCount: "{count} CDN mod"
   bundleSize: "Könnyű csomag {size}"
   syncModpack: "Modcsomag telepítése"
@@ -3559,7 +3576,7 @@ dedicatedServer:
   generation: "{count}. gen."
   address: "Szerver címe"
   lastSaved: "Utolsó világmentés: {size} · {time}"
-  noSnapshotYet: "Az első indításkor új világ jön létre."
+  noSnapshotYet: "Még nincs megerősített mentés."
   signInRequired: "Jelentkezz be XMCL-fiókoddal a dedikált szerverek kezeléséhez."
   unavailable: "A dedikált szerverek nincsenek engedélyezve ezen az API-környezeten."
   loadError: "Nem sikerült betölteni a dedikált szervereket."

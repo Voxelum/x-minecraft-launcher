@@ -21,6 +21,15 @@ import {
   formatGraceCountdown,
   getDedicatedPlayerCountOptions,
   getDedicatedRegionMapCoord,
+  canCancelRental,
+  hasDownloadableRentalWorld,
+  hasConfirmedRentalWorld,
+  hasRecoveryCopy,
+  isRentalLive,
+  rentalAllocationEnded,
+  sameLiveRental,
+  shouldPollRental,
+  estimateRentalCost,
   getDedicatedStagePresentation,
   getDedicatedTierPresentation,
   groupDedicatedOffersByRegion,
@@ -523,7 +532,7 @@ describe('dedicatedRental UI helpers', () => {
       color: 'default',
       icon: 'pause_circle',
       label: 'dedicatedServer.stage.idle',
-      hint: 'dedicatedServer.stageHint.idle',
+      hint: 'dedicatedServer.stage.idle',
       canStart: true,
       canStop: false,
     })
@@ -672,4 +681,129 @@ describe('dedicatedRental UI helpers', () => {
     expect(resolveDedicatedOfferForPlayerTier(campOnlyOffers, 'lodge')?.offerId).toBe('together-camp-us-sv')
     expect(resolveDedicatedOfferForPlayerTier([], 'lodge')).toBeUndefined()
   })
+})
+
+it('locks world mutations during saving and recovery even with no allocation', () => {
+  for (const saveStatus of ['saving', 'recovery_required'] as const) {
+    const state = getDedicatedStagePresentation({ saveStatus }, key => key)
+    expect(state.canStart).toBe(false)
+    expect(state.hint).toBe('dedicatedServer.saveLocked')
+  }
+  expect(getDedicatedStagePresentation({ saveStatus: 'saved', generation: 2 }, key => key).canStart).toBe(false)
+})
+
+it('keeps recovery distinct from stopping and rejects stale saved generations', () => {
+  const service = makeRecord('stopping')
+  const recovery = getDedicatedStagePresentation({ ...service, saveStatus: 'recovery_required' }, key => key)
+  expect(recovery.label).toBe('dedicatedServer.saveRecovery')
+  const canonical = { generation: 1, revisionId: 'old', committedAt: '2026-01-01T00:00:00Z' } as DedicatedRentalServiceRecord['canonical']
+  const stale = getDedicatedStagePresentation({ generation: 2, saveStatus: 'saved', canonical }, key => key)
+  expect(stale.canStart).toBe(false)
+  expect(stale.hint).toBe('dedicatedServer.saveLocked')
+  const saved = getDedicatedStagePresentation({ generation: 1, saveStatus: 'saved', canonical }, key => key)
+  expect(saved.canStart).toBe(true)
+})
+
+it('freezes estimated cost at stop with a billing floor', () => {
+  const start = '2026-01-01T00:00:00Z'
+  const now = Date.parse(start) + 86400000
+  expect(estimateRentalCost(start, '2026-01-01T00:05:00Z', now, 3600, 100)).toBe(100)
+  expect(estimateRentalCost(start, '2026-01-01T02:00:00Z', now, 3600, 100)).toBe(200)
+})
+
+it('polls a committed rescue through provider cleanup without initiating release or marking it canonical', async () => {
+  const service = makeRecord('saved')
+  const run = service.activeAllocation!
+  service.activeAllocationId = run.allocationId
+  service.saveStatus = 'recovery_required'
+  service.recoverySnapshot = { generation: 1, allocationId: run.allocationId, revisionId: 'rescue' } as NonNullable<typeof service.recoverySnapshot>
+  const api = { reconcileDedicatedRentalService: vi.fn(), bootstrapDedicatedRentalService: vi.fn(), releaseDedicatedRentalService: vi.fn() }
+  expect(shouldPollRental(service)).toBe(false)
+  run.savedRevisionId = 'rescue'
+  for (const stage of ['saved', 'releasing'] as const) {
+    run.stage = stage
+    expect(shouldPollRental(service)).toBe(true)
+    expect(isRentalLive(service)).toBe(false)
+    await advanceDedicatedServerStep(api, service)
+  }
+  expect(api.releaseDedicatedRentalService).not.toHaveBeenCalled()
+  expect(api.reconcileDedicatedRentalService).not.toHaveBeenCalled()
+  expect(getDedicatedStagePresentation(service, key => key).canStart).toBe(false)
+  service.activeAllocationId = null
+  service.activeAllocation = undefined
+  expect(shouldPollRental(service)).toBe(false)
+  expect(canCancelRental(service)).toBe(true)
+  service.status = 'cancelled'
+  expect(hasRecoveryCopy(service)).toBe(true)
+  expect(getDedicatedStagePresentation(service, key => key).hint).toBe('')
+  service.generation++
+  expect(hasRecoveryCopy(service)).toBe(false)
+})
+
+it('does not advertise stale player counts and IPs after stop or a generation change', () => {
+  const service = makeRecord('ready', '192.0.2.1')
+  expect(isRentalLive(service)).toBe(true)
+  expect(sameLiveRental(service, makeRecord('ready', '192.0.2.1'))).toBe(true)
+  expect(sameLiveRental(service, makeRecord('ready', '192.0.2.2'))).toBe(false)
+  expect(sameLiveRental(service, makeRecord('stopping', '192.0.2.1'))).toBe(false)
+  expect(sameLiveRental(service, { ...service, activeAllocationId: 'another' })).toBe(false)
+  expect(rentalAllocationEnded([service], [makeRecord('releasing')])).toBe(false)
+  expect(rentalAllocationEnded([service], [{ ...service, activeAllocation: undefined }])).toBe(true)
+  expect(isRentalLive({ ...service, generation: 2 })).toBe(false)
+  expect(isRentalLive({ ...service, saveStatus: 'recovery_required' })).toBe(false)
+  service.activeAllocation!.desiredState = 'stop'
+  expect(isRentalLive(service)).toBe(false)
+})
+
+it('does not poll a stuck recovery or prevent cancellation once the allocation is gone', () => {
+  const service = makeRecord('stopping')
+  expect(shouldPollRental(service)).toBe(true)
+  service.saveStatus = 'recovery_required'
+  expect(shouldPollRental(service)).toBe(false)
+  expect(canCancelRental(service)).toBe(false)
+  service.activeAllocation = undefined
+  service.activeAllocationId = null
+  expect(canCancelRental(service)).toBe(true)
+  service.status = 'past_due'
+  expect(canCancelRental(service)).toBe(true)
+  service.saveStatus = 'saving'
+  expect(shouldPollRental(service)).toBe(true)
+  service.status = 'cancelled'
+  expect(canCancelRental(service)).toBe(false)
+})
+
+it('prioritizes cancellation over stale allocation state and only advertises confirmed saves', () => {
+  const service = makeRecord('ready')
+  service.status = 'cancelled'
+  service.generation = 2
+  const stage = () => getDedicatedStagePresentation(service, key => key)
+  expect(stage()).toMatchObject({ label: 'dedicatedServer.cancelled', hint: '', canStart: false, canStop: false })
+  service.canonical = { generation: 2, revisionId: 'retained' } as NonNullable<DedicatedRentalServiceRecord['canonical']>
+  expect(stage().hint).toBe('dedicatedServer.retainedWorld')
+  service.saveStatus = 'saving'
+  expect(shouldPollRental(service)).toBe(false)
+  expect(stage().hint).toBe('')
+  service.saveStatus = 'recovery_required'
+  expect(stage().hint).toBe('')
+  service.saveStatus = 'saved'
+  service.generation++
+  expect(stage().hint).toBe('')
+})
+
+it('keeps an older canonical downloadable without claiming the last run was saved', () => {
+  const service = makeRecord('ready')
+  service.status = 'cancelled'
+  service.activeAllocation = undefined
+  service.activeAllocationId = null
+  service.generation = 2
+  expect(hasDownloadableRentalWorld(service)).toBe(false)
+  // Failed startup or explicit selection of an earlier restore point.
+  service.canonical = { generation: 1, revisionId: 'previous' } as NonNullable<typeof service.canonical>
+  expect(hasDownloadableRentalWorld(service)).toBe(true)
+  expect(hasConfirmedRentalWorld(service)).toBe(false)
+  service.saveStatus = 'recovery_required'
+  service.recoverySnapshot = { generation: 2, allocationId: 'g2', revisionId: 'rescue' } as NonNullable<typeof service.recoverySnapshot>
+  expect(hasDownloadableRentalWorld(service)).toBe(true)
+  expect(hasRecoveryCopy(service)).toBe(true)
+  expect(getDedicatedStagePresentation(service, key => key)).toMatchObject({ hint: '', canStart: false, canStop: false })
 })

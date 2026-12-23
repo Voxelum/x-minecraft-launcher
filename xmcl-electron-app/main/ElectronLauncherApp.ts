@@ -9,11 +9,12 @@ import { join } from 'path'
 import { fetch as ufetch, FormData as UndiciFormData } from 'undici'
 import { ElectronController } from './ElectronController'
 import { ElectronSecretStorage } from './ElectronSecretStorage'
+import { StagingStorage } from './stagingStorage'
 import { ElectronSession } from './ElectronSession'
 import { IS_DEV } from './constant'
 import defaultApp from './defaultApp'
 import { definedPlugins } from './definedPlugins'
-import { isReplayableFetchBody, splitFetchBody } from './fetchBody'
+import { requiresExplicitRetry, isReplayableFetchBody, splitFetchBody } from './fetchBody'
 import { getOzonePlatform } from './ozonePlatform'
 import { ElectronUpdater } from './utils/updater'
 import { getWindowsUtils } from './utils/windowsUtils'
@@ -166,9 +167,20 @@ export default class ElectronLauncherApp extends LauncherApp {
         // Electron may reject if app is already ready; fall back silently.
       }
     }
+    const qa = IS_DEV && process.env.XMCL_QA_SECURE_STORAGE_PREFLIGHT === '1'
+    const data = app.getPath('appData')
+    if (qa && (process.platform !== 'darwin' || process.env.XMCL_API_ENV !== 'staging'
+      || data !== process.env.XMCL_E2E_APP_DATA || app.getPath('userData') !== join(data, LAUNCHER_NAME))) {
+      throw new Error('Invalid macOS staging configuration')
+    }
+    if (qa && !app.requestSingleInstanceLock()) {
+      app.exit(1)
+      throw new Error('Staging QA profile already in use')
+    }
+    const secrets = join(data, LAUNCHER_NAME, IS_DEV ? 'secret-dev' : 'secret')
     super(app as any,
       new ElectronShell(),
-      new ElectronSecretStorage(join(app.getPath('appData'), LAUNCHER_NAME, IS_DEV ? 'secret-dev' : 'secret')),
+      qa ? new StagingStorage(secrets, app.whenReady()) : new ElectronSecretStorage(secrets),
       (app) => new ElectronController(app as ElectronLauncherApp),
       (app) => new ElectronUpdater(app as ElectronLauncherApp),
       defaultApp,
@@ -203,14 +215,30 @@ export default class ElectronLauncherApp extends LauncherApp {
     }
   }
 
+  override async start() {
+    if (this.secretStorage instanceof StagingStorage) {
+      process.stdout.write('XMCL_QA_STORAGE_CHECKING\n')
+      try {
+        await this.secretStorage.ready
+      } catch {
+        process.stdout.write('XMCL_QA_STORAGE_FAILED\n')
+        app.exit(1)
+        return
+      }
+      process.stdout.write('XMCL_QA_STORAGE_OK\n')
+    }
+    await super.start()
+  }
+
   get systemLocale(): string {
     return app.getSystemLocale()
   }
 
   fetch: typeof fetch = async (...args: any[]) => {
+    const allowFallback = !requiresExplicitRetry(args[0], args[1])
     const bodies = splitFetchBody(
       await adaptFormDataForElectron(args[1]?.body),
-      isReplayableFetchBody(args[1]?.headers),
+      allowFallback && isReplayableFetchBody(args[1]?.headers),
     )
     const init = {
       ...args[1],
@@ -284,7 +312,7 @@ export default class ElectronLauncherApp extends LauncherApp {
         assertError(e)
         return await handlError(
           e,
-          bodies.retryable
+          allowFallback && bodies.retryable
             ? () => {
                 retryCount++
                 span?.setAttribute('http.request.resend_count', retryCount)
@@ -340,6 +368,10 @@ export default class ElectronLauncherApp extends LauncherApp {
     })
 
     await super.setup()
+  }
+
+  resolveSystemProxy(origin: string) {
+    return this.session.resolveSystemProxy(origin)
   }
 
   setProxy(url: string): void {

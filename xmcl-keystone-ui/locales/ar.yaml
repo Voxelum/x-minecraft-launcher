@@ -870,7 +870,11 @@ loginError:
   loginXboxRegionLocked: Xbox Live غير متوفر في منطقة حسابك. يرجى تغيير البلد/المنطقة الخاصة بحساب Microsoft الخاص بك في إعدادات حساب Microsoft والمحاولة مرة أخرى.
   loginXboxBanned: تم تعليق حساب Microsoft / Xbox هذا أو حظره بواسطة Microsoft ولا يمكن تسجيل الدخول إلى Minecraft. يرجى الاتصال بدعم Microsoft / Xbox.
   loginXboxBadXsts: أعادت Microsoft استجابة XSTS دون مطالبات المستخدم المتوقعة. عادةً ما يكون هذا مؤقتًا، يرجى المحاولة مرة أخرى خلال بضع دقائق.
-  loginXboxFailed: فشل في تسجيل الدخول إلى Xbox بواسطة رمز Microsoft. الرجاء التأكد من أن لديك حساب Xbox مستقلاً لحساب Microsoft الخاص بك. يرجى المحاولة مرة أخرى.
+  loginXboxFailed: حدث خطأ غير معروف أثناء تسجيل الدخول إلى Xbox. حاول مرة أخرى لاحقًا.
+  loginXboxServiceUnavailable: خدمة تسجيل الدخول إلى Xbox غير متاحة مؤقتًا (HTTP {status}). حاول مرة أخرى لاحقًا.
+  loginXboxTimeout: انتهت مهلة طلب تسجيل الدخول إلى Xbox. تحقق من اتصالك بالشبكة ثم حاول مجددًا.
+  loginXboxConnectionFailed: تعذر الاتصال بخدمة تسجيل الدخول إلى Xbox. تحقق من اتصالك بالشبكة وإعدادات الخادم الوكيل.
+  loginXboxHttpError: فشل تسجيل الدخول إلى Xbox (HTTP {status}). حاول مرة أخرى لاحقًا.
   loginXboxFailedWithCode: فشل في تسجيل الدخول إلى Xbox بواسطة رمز Microsoft المميز (XErr {code}). يرجى البحث عن الرمز للحصول على المساعدة، أو حاول مرة أخرى لاحقًا.
   noProfileForNewUser: لم يتم العثور على ملف تعريف اللعبة! إذا كنت مستخدمًا جديدًا للعبة Minecraft، فيرجى تسجيل الدخول مرة واحدة على الأقل في مشغل Minecraft الرسمي.
   requestFailed: فشل تسجيل الدخول، ولا نعرف السبب الدقيق. يرجى إعادة المحاولة.
@@ -2336,6 +2340,8 @@ setting:
   update: تحديث
   useBmclAPI: استخدم واجهة برمجة تطبيقات BMCL
   useBmclAPIDescription: استخدم BMCLAPI لتنزيل لعبة Minecraft عندما تكون في البر الرئيسي للصين. (لن يؤثر هذا عليك إذا لم تكن في البر الرئيسي الصيني)
+  systemProxy: "استخدام وكيل النظام"
+  systemProxyDescription: "استخدم وكيل النظام HTTP أو HTTPS للتنزيلات، بما فيها Java. لا يدعم SOCKS."
   useProxy: وكيل HTTP
   useProxyDescription: عنوان الخادم الوكيل لطلب http
   viewBackgroundMusic: عرض الموسيقى
@@ -3309,6 +3315,9 @@ xmclAccount:
   mergePreview: راجع الموارد التي سيتم نقلها قبل التأكيد.
   mergeNeedsSession: سجل الدخول إلى حساب XMCL الذي ترغب بالاحتفاظ به قبل مراجعة الدمج.
   mergeQueued: عملية دمج الحسابات جارية.
+  storageUnavailable: "التخزين الآمن للنظام غير متاح. تحقّق من سلسلة مفاتيح النظام أو مدير بيانات الاعتماد وافتح القفل قبل تسجيل الدخول."
+  microsoftCacheFailed: "تعذّرت قراءة ذاكرة التخزين المؤقت لتسجيل الدخول إلى Microsoft أو الكتابة فيها بأمان. تحقّق من سلسلة مفاتيح النظام أو مدير بيانات الاعتماد ثم أعد المحاولة."
+  sessionStorageFailed: "تعذّرت قراءة بيانات جلسة XMCL أو كتابتها بأمان. تحقّق من التخزين الآمن للنظام وأذونات الملفات المحلية ثم أعد المحاولة."
   requestFailed: تعذر على خدمة حسابات XMCL إكمال هذا الطلب. حساب اللعبة الخاص بك لم يتغير.
   reviewMerge: مراجعة الدمج
   session: الجلسة
@@ -3458,6 +3467,14 @@ shareProfile:
   overwriteWithCurrent: 'تحديث من "{name}"'
   listFailed: 'فشل تحميل ملفاتك المشتركة.'
 dedicatedServer:
+  cancelled: "تم إلغاء الاشتراك"
+  retainedWorld: "يمكنك تنزيل العالم المحفوظ."
+  downloadRecovery: "تنزيل نسخة الاسترداد"
+  recoveryCopyWarning: "تعذّر التأكد من إيقاف الخادم بشكل سليم. قد تكون نسخة الاسترداد غير مكتملة. تحقّق منها على جهازك قبل استخدامها."
+  savePending: "جارٍ حفظ العالم…"
+  saveRecovery: "يلزم الاسترداد"
+  saveLocked: "لم يتم تأكيد الحفظ. لا يمكن التشغيل أو إعادة الضبط أو الكتابة فوق العالم."
+  restorePoint: "آخر نسخة محفوظة: {time}"
   remoteModsCount: "{count} مود عبر CDN"
   bundleSize: "حزمة خفيفة {size}"
   syncModpack: "نشر حزمة المودات"
@@ -3501,7 +3518,7 @@ dedicatedServer:
   generation: "الجيل {count}"
   address: "عنوان الخادم"
   lastSaved: "آخر نسخة للعالم: {size} · {time}"
-  noSnapshotYet: "سيتم إنشاء عالم جديد عند أول تشغيل."
+  noSnapshotYet: "لا توجد نسخة محفوظة مؤكدة بعد."
   signInRequired: "سجّل الدخول بحساب XMCL لإدارة الخوادم المخصصة."
   unavailable: "الخوادم المخصصة غير مفعّلة في بيئة API هذه."
   loadError: "تعذر تحميل الخوادم المخصصة."

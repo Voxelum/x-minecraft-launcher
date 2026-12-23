@@ -434,6 +434,8 @@ describe('dynamicTools', () => {
       expect(describeDynamicToolConfirmation(name, { serviceId: 'dsvc_1' }, 'desc').risk).toBe('medium')
     }
 
+    expect(describeDynamicToolConfirmation('dedicated_server_stop', { serviceId: 'dsvc_1', generation: 3 }, 'desc').details)
+      .toEqual(['Server: dsvc_1', 'Generation: 3'])
     const highRiskMutatingTools = [
       'dedicated_server_create',
       'dedicated_server_stop',

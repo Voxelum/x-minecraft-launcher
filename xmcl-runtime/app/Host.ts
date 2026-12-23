@@ -66,6 +66,7 @@ export interface Host {
    * An example of activating the window of primary instance when a second instance
    * starts:
    */
+  hasSingleInstanceLock?(): boolean
   requestSingleInstanceLock(): boolean
 
   getVersion(): string

@@ -543,7 +543,9 @@ export class JavaService extends StatefulService<JavaState> implements IJavaServ
             vmOptions: existing.vmOptions,
             vmOptionsMergeMode: existing.vmOptionsMergeMode,
             valid: true,
-            arch: existing.arch ?? (await getJavaArch(this, result.path)),
+            arch: this.app.platform.os === 'osx' && existing.arch === 'x64'
+              ? (await getJavaArch(this, result.path)) ?? 'x64'
+              : existing.arch ?? (await getJavaArch(this, result.path)),
             isInternal: !!managed && !!existing.installVendor && existing.isInternal !== false,
             installVendor: existing.installVendor,
             replacesJava: existing.replacesJava,
@@ -614,7 +616,9 @@ export class JavaService extends StatefulService<JavaState> implements IJavaServ
           vmOptions: existing?.vmOptions,
           vmOptionsMergeMode: existing?.vmOptionsMergeMode,
           valid: true,
-          arch: existing?.arch ?? (await getJavaArch(this, j.path)),
+          arch: this.app.platform.os === 'osx' && existing?.arch === 'x64'
+              ? (await getJavaArch(this, j.path)) ?? 'x64'
+              : existing?.arch ?? (await getJavaArch(this, j.path)),
         }
       }),
     )

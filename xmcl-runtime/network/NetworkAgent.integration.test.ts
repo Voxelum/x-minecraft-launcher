@@ -2,7 +2,14 @@ import { createServer } from 'node:http'
 import { once } from 'node:events'
 import { Agent, Pool, interceptors, request } from 'undici'
 import { expect, test } from 'vitest'
-import { NetworkAgent } from './NetworkAgent'
+import { NetworkAgent, parseSystemProxy } from './NetworkAgent'
+
+test('system routes honor bypass and never downgrade unsupported proxies', () => {
+  expect(parseSystemProxy('DIRECT; PROXY example.org:80')).toBeUndefined()
+  expect(parseSystemProxy('HTTPS [::1]:7890; DIRECT')?.origin).toBe('https://[::1]:7890')
+  expect(() => parseSystemProxy('SOCKS5 localhost:7890; DIRECT')).toThrow()
+  expect(() => parseSystemProxy('PROXY user@example.org:80')).toThrow()
+})
 
 test('real custom pools preserve requests, redirects, retries, ranges, cancellation and client cleanup', async () => {
   let retries = 0
@@ -96,6 +103,7 @@ test('changing the proxy route does not reuse an existing direct or tunneled soc
   const response = async () => (await request(origin, { dispatcher: agent })).body.text()
   try {
     expect(await response()).toBe('direct')
+    agent.setSystemProxyResolver(async () => 'DIRECT')
     await agent.setProxy(new URL(proxyUrl))
     agent.setProxyEnabled(true)
     expect(await response()).toBe('proxy')
@@ -103,6 +111,24 @@ test('changing the proxy route does not reuse an existing direct or tunneled soc
     await agent.setProxy(undefined)
     expect(await response()).toBe('direct')
     expect(connects).toBe(1)
+    agent.setProxyEnabled(false)
+    let bypass = false
+    agent.setSystemProxyResolver(async url => {
+      expect(url).toBe(origin)
+      return bypass ? 'DIRECT' : `PROXY ${new URL(proxyUrl).host}; DIRECT`
+    })
+    expect(await (await request(`${origin}/private?q=test`, { dispatcher: agent })).body.text()).toBe('proxy')
+    expect(connects).toBe(2)
+    // Same resolver and origin; only the simulated OS policy changes.
+    bypass = true
+    expect(await response()).toBe('direct')
+    bypass = false
+    expect(await response()).toBe('proxy')
+    expect(connects).toBe(3)
+    agent.setSystemProxyResolver(async () => { throw new Error('System proxy unavailable') })
+    await expect(response()).rejects.toThrow('System proxy unavailable')
+    agent.setSystemProxyResolver(undefined)
+    expect(await response()).toBe('direct')
   } finally {
     for (const socket of tunnels) socket.destroy()
     await agent.close()

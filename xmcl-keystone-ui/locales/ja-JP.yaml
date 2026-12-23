@@ -860,7 +860,11 @@ loginError:
   loginXboxAgeRestricted: |-
     年齢の問題が原因でXboxのログインに失敗します。
     Microsoftアカウントの年齢が設定されており、年齢が18を超えていることを確認してください。
-  loginXboxFailed: MicrosoftトークンでのXboxへのログインに失敗しました。Microsoftアカウントへ接続された孤立していないXboxアカウントか確認してください。再度試してください。
+  loginXboxFailed: Xbox へのサインイン中に不明なエラーが発生しました。しばらくしてからもう一度お試しください。
+  loginXboxServiceUnavailable: Xbox のサインインサービスは一時的に利用できません（HTTP {status}）。しばらくしてからもう一度お試しください。
+  loginXboxTimeout: Xbox へのサインイン要求がタイムアウトしました。ネットワーク接続を確認してから、もう一度お試しください。
+  loginXboxConnectionFailed: Xbox のサインインサービスに接続できません。ネットワーク接続とプロキシ設定を確認してください。
+  loginXboxHttpError: Xbox へのサインインに失敗しました（HTTP {status}）。しばらくしてからもう一度お試しください。
   noProfileForNewUser: |-
     ゲームプロファイルは見つかりません！
     新しいMinecraftユーザーの場合は、Minecraftの公式ランチャーで少なくとも1回ログインしてください。
@@ -2400,6 +2404,8 @@ setting:
   update: アップデート
   useBmclAPI: BMCL APIを使う
   useBmclAPIDescription: 中国本土にいる場合 BMCLAPI を用いてMinecraftをダウンロードします (中国本土に居ない場合機能しません)
+  systemProxy: "システムプロキシを使用"
+  systemProxyDescription: "Java などのダウンロードにシステムの HTTP または HTTPS プロキシを使用します。SOCKS には対応していません。"
   useProxy: HTTPプロキシ
   useProxyDescription: HTTPリクエストのためのプロキシサーバーのアドレス
   viewBackgroundMusic: BGMフォルダを見る
@@ -3357,6 +3363,9 @@ xmclAccount:
   mergePreview: 確認する前に、移行されるリソースを確認してください。
   mergeNeedsSession: 統合を確認する前に、保持したいXMCLアカウントにサインインしてください。
   mergeQueued: アカウントの統合を処理中です。
+  storageUnavailable: "システムのセキュアストレージを利用できません。システムのキーチェーンまたは資格情報マネージャーを確認し、ロックを解除してからログインしてください。"
+  microsoftCacheFailed: "Microsoft のサインインキャッシュを安全に読み書きできません。システムのキーチェーンまたは資格情報マネージャーを確認してから、もう一度お試しください。"
+  sessionStorageFailed: "XMCL のセッション情報を安全に読み書きできません。システムのセキュアストレージとローカルファイルのアクセス権を確認してから、もう一度お試しください。"
   requestFailed: XMCLアカウントサービスでリクエストを完了できませんでした。ゲームアカウントは変更されていません。
   reviewMerge: 統合を確認
   session: セッション
@@ -3506,6 +3515,14 @@ shareProfile:
   overwriteWithCurrent: '「{name}」で上書き更新'
   listFailed: '共有プロファイル一覧の読み込みに失敗しました。'
 dedicatedServer:
+  cancelled: "解約済み"
+  retainedWorld: "保存されたワールドをダウンロードできます。"
+  downloadRecovery: "復旧用コピーをダウンロード"
+  recoveryCopyWarning: "サーバーが正常に停止したことを確認できませんでした。復旧用コピーは不完全な可能性があります。使用前にローカル環境で確認してください。"
+  savePending: "ワールドを保存中…"
+  saveRecovery: "復旧が必要です"
+  saveLocked: "保存を確認できないため、起動・リセット・上書きはできません。"
+  restorePoint: "前回の保存日時: {time}"
   remoteModsCount: "CDN Mod {count} 件"
   bundleSize: "軽量バンドル {size}"
   syncModpack: "Modpackをデプロイ"
@@ -3549,7 +3566,7 @@ dedicatedServer:
   generation: "第{count}世代"
   address: "サーバーアドレス"
   lastSaved: "最新スナップショット: {size} · {time}"
-  noSnapshotYet: "初回起動時に新しいワールドが作成されます。"
+  noSnapshotYet: "確認済みのセーブデータはまだありません。"
   signInRequired: "専用サーバーを管理するには XMCL アカウントでサインインしてください。"
   unavailable: "この API 環境では専用サーバー機能は有効になっていません。"
   loadError: "専用サーバーの読み込みに失敗しました。"

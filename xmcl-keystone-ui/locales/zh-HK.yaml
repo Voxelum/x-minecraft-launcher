@@ -996,7 +996,11 @@ loginError:
   loginXboxBadXsts: Microsoft 傳回咗一個唔包含預期使用者宣告嘅 XSTS 回應。這通常是暫時性的 —— 請在幾分鐘後重試。
   loginXboxBanned: 此 Microsoft / Xbox 帳戶已被微軟停用或封鎖，無法登入 Minecraft。請聯絡 Microsoft / Xbox 支援。
   loginXboxChildAccount: 你嘅 Microsoft 帳戶係兒童帳戶，必須先加入 Microsoft 家庭群組先可以登入 Xbox / Minecraft。請喺瀏覽器中開啟 {url} 嚟解決此問題，然後重試。
-  loginXboxFailed: 請求 Xbox Token失敗，請確保你嘅微軟帳戶已經綁定咗一個 Xbox 帳戶！
+  loginXboxFailed: 登入 Xbox 時發生未知錯誤。請稍後再試。
+  loginXboxServiceUnavailable: Xbox 登入服務暫時無法使用（HTTP {status}）。請稍後再試。
+  loginXboxTimeout: Xbox 登入要求逾時。請檢查網絡連線後再試。
+  loginXboxConnectionFailed: 無法連接至 Xbox 登入服務。請檢查網絡連線同代理伺服器設定。
+  loginXboxHttpError: 登入 Xbox 失敗（HTTP {status}）。請稍後再試。
   loginXboxFailedWithCode: 無法透過 Microsoft 憑證登入 Xbox（XErr {code}）。請搜尋該代碼以尋求協助，或者稍後重試。
   loginXboxNoXboxProfile: 此 Microsoft 帳戶尚未建立 Xbox 個人檔案。請喺瀏覽器中開啟 {url} 嚟建立一個，然後重試。
   loginXboxRegionLocked: Xbox Live 喺你帳戶所在嘅地區無法使用。請喺 Microsoft 帳戶設定中變更你帳戶嘅國家/地區，然後重試。
@@ -2509,6 +2513,8 @@ setting:
   useBmclAPI: 使用 BMCLAPI 映象
   useBmclAPIDescription: |
     "BMCLAPI 是由 bangbang93 建立嘅映象服務。呢個服務由 bangbang93 和 OpenBMCLAPI 社群共同提供。佢透過提供國內下載伺服器嚟改善從 Mojang 官方 S3 物件儲存下載檔案慢嘅問題。由於 MCBBS 源已停服，BMCLAPI 會喺下載高峰期時下載緩慢。有關 OpenBMCLAPI 伺服器嘅服務狀態，請存取 OpenBMCLAPI 排行榜網站 bd.bangbang93.com"
+  systemProxy: "使用系統代理伺服器"
+  systemProxyDescription: "下載 Java 等檔案時使用系統的 HTTP 或 HTTPS 代理伺服器。不支援 SOCKS。"
   useProxy: HTTP 代理伺服器設定
   useProxyDescription: HTTP 請求嘅代理伺服器位址
   viewBackgroundMusic: 檢視背景音樂
@@ -3392,6 +3398,9 @@ xmclAccount:
   mergePreview: 確認前请檢查将要迁移的資源。
   mergeNeedsSession: 请先登入你希望保留的 XMCL Account，再檢查合併。
   mergeQueued: 帳號合併正在進行。
+  storageUnavailable: "系統安全儲存空間無法使用。請先檢查並解鎖系統鑰匙圈或認證管理員，再登入。"
+  microsoftCacheFailed: "無法安全讀寫 Microsoft 登入快取。請檢查系統鑰匙圈或認證管理員後再試。"
+  sessionStorageFailed: "無法安全讀寫 XMCL 工作階段。請檢查系統安全儲存空間及本機檔案權限後再試。"
   requestFailed: XMCL Account 服务無法完成请求。你的遊戲帳號未受影响。
   reviewMerge: 檢查合併
   session: 会話
@@ -3533,6 +3542,14 @@ shareProfile:
   overwriteWithCurrent: '用「{name}」覆寫更新'
   listFailed: '載入我的分享清單失敗。'
 dedicatedServer:
+  cancelled: "已取消訂閱"
+  retainedWorld: "世界存檔已保留，可供下載。"
+  downloadRecovery: "下載復原副本"
+  recoveryCopyWarning: "未能確認伺服器是否正常關閉。復原副本可能不完整，請先在本機檢查。"
+  savePending: "正在儲存世界…"
+  saveRecovery: "需要復原"
+  saveLocked: "存檔尚未確認，暫時無法啟動、重設或覆寫世界。"
+  restorePoint: "上次存檔時間: {time}"
   remoteModsCount: "{count} 個官方來源 Mod"
   bundleSize: "精簡包 {size}"
   syncModpack: "部署整合包"
@@ -3610,7 +3627,7 @@ dedicatedServer:
   generation: "第 {count} 代"
   address: "伺服器位址"
   lastSaved: "最新存檔：{size} · {time}"
-  noSnapshotYet: "首次啟動將自動建立新世界。"
+  noSnapshotYet: "尚無已確認的存檔。"
   signInRequired: "請登入 XMCL 帳戶以管理獨享伺服器。"
   unavailable: "目前 API 環境未啟用獨享伺服器功能。"
   loadError: "載入獨享伺服器列表失敗。"

@@ -348,7 +348,7 @@ export class LauncherApp extends EventEmitter {
     })
 
     // singleton lock
-    if (!this.host.requestSingleInstanceLock()) {
+    if (!this.host.hasSingleInstanceLock?.() && !this.host.requestSingleInstanceLock()) {
       this.host.quit()
       return
     }
@@ -356,7 +356,7 @@ export class LauncherApp extends EventEmitter {
     this.logger.log(`Boot from ${this.appDataPath}`)
 
     // register xmcl protocol
-    if (!this.host.isDefaultProtocolClient('xmcl')) {
+    if (process.env.XMCL_QA_SECURE_STORAGE_PREFLIGHT !== '1' && !this.host.isDefaultProtocolClient('xmcl')) {
       const result = this.host.setAsDefaultProtocolClient('xmcl')
       if (result) {
         this.logger.log('Successfully register the xmcl protocol')
@@ -496,6 +496,8 @@ export class LauncherApp extends EventEmitter {
   }
 
   fetch = fetch
+
+  async resolveSystemProxy(origin: string): Promise<string> { throw new Error('System proxy unavailable') }
 
   setProxy(url: string) {}
 }

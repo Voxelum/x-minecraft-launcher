@@ -1005,7 +1005,11 @@ loginError:
   loginXboxRegionLocked: Xbox Live 在您账号所在的国家/地区不可用。请到微软账号设置中修改账号的国家/地区后重试。
   loginXboxBanned: 该微软 / Xbox 账号已被微软封禁或暂停使用，无法登录 Minecraft。请联系微软 / Xbox 客服。
   loginXboxBadXsts: 微软返回的 XSTS 响应缺少用户身份信息。这通常是临时问题，请稍后几分钟再试。
-  loginXboxFailed: 请求 Xbox 通证失败，请确保您的微软账号已经绑定了一个 Xbox 账号！
+  loginXboxFailed: 登录 Xbox 时发生未知错误。请稍后重试。
+  loginXboxServiceUnavailable: Xbox 登录服务暂时不可用（HTTP {status}）。请稍后重试。
+  loginXboxTimeout: Xbox 登录请求超时。请检查网络连接后重试。
+  loginXboxConnectionFailed: 无法连接到 Xbox 登录服务。请检查网络连接和代理设置。
+  loginXboxHttpError: Xbox 登录失败（HTTP {status}）。请稍后重试。
   loginXboxFailedWithCode: 请求 Xbox 通证失败（XErr {code}），请根据该错误码搜索解决方案，或稍后重试。
   noProfileForNewUser: |-
     找不到游戏资料！
@@ -2540,6 +2544,8 @@ setting:
   useBmclAPI: 使用 BMCLAPI 镜像
   useBmclAPIDescription: |
     "BMCLAPI是由bangbang93创建的镜像服务。这个服务由bangbang93和OpenBMCLAPI社区共同提供。它通过提供国内下载服务器来改善从Mojang官方S3对象存储下载文件慢的问题。由于MCBBS源已停服，BMCLAPI会在下载高峰期时下载缓慢。有关OpenBMCLAPI服务器的服务状态，请访问OpenBMCLAPI榜单网站bd.bangbang93.com"
+  systemProxy: "使用系统代理"
+  systemProxyDescription: "下载 Java 等文件时使用系统的 HTTP 或 HTTPS 代理。不支持 SOCKS。"
   useProxy: HTTP 代理服务器设置
   useProxyDescription: 使用代理服务器可以某些服务的访问
   viewBackgroundMusic: 查看背景音乐
@@ -3143,6 +3149,9 @@ xmclAccount:
   mergePreview: 确认前请检查将要迁移的资源。
   mergeNeedsSession: 请先登录你希望保留的 XMCL Account，再检查合并。
   mergeQueued: 账户合并正在进行。
+  storageUnavailable: "系统安全存储不可用。请先检查并解锁系统钥匙串或凭据管理器，再登录。"
+  microsoftCacheFailed: "无法安全读写 Microsoft 登录缓存。请检查系统钥匙串或凭据管理器后再试。"
+  sessionStorageFailed: "无法安全读写 XMCL 会话。请检查系统安全存储和本地文件权限后再试。"
   requestFailed: XMCL Account 服务无法完成请求。你的游戏账户未受影响。
   reviewMerge: 检查合并
   session: 会话
@@ -3568,6 +3577,14 @@ shareProfile:
   overwriteWithCurrent: '用“{name}”覆盖更新'
   listFailed: '加载我的分享列表失败。'
 dedicatedServer:
+  cancelled: "已退订"
+  retainedWorld: "世界存档已保留，可下载。"
+  downloadRecovery: "下载恢复副本"
+  recoveryCopyWarning: "未能确认正常停服。恢复副本可能不完整，请先在本地检查。"
+  savePending: "正在保存世界…"
+  saveRecovery: "需要恢复"
+  saveLocked: "存档尚未确认，暂时无法启动、重置或覆盖世界。"
+  restorePoint: "上次存档时间: {time}"
   remoteModsCount: "{count} 个官方源 Mod"
   bundleSize: "瘦身包 {size}"
   syncModpack: "部署整合包"
@@ -3645,7 +3662,7 @@ dedicatedServer:
   generation: "第 {count} 代"
   address: "服务器地址"
   lastSaved: "最新存档：{size} · {time}"
-  noSnapshotYet: "首次启动将自动创建新世界。"
+  noSnapshotYet: "暂无已确认的存档。"
   signInTitle: "登录 XMCL Together"
   signInRequired: "请登录 XMCL 账号以管理云端服务器。"
   goToTogether: "前往 Together"

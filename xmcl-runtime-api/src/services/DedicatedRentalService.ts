@@ -243,7 +243,13 @@ export interface DedicatedRentalConsoleCommandResult {
   commandId: string
 }
 
+export interface DedicatedRentalRecoveryDownload {
+  source: 'recovery'
+  revisionId: string
+}
+
 export interface DedicatedRentalWorldDownloadResult {
+  source?: 'canonical' | 'recovery' | 'previous'
   url: string
   revisionId: string
   sizeBytes: number
@@ -285,8 +291,10 @@ export interface DedicatedRentalServiceRecord {
   status: 'active' | 'cancelled' | 'past_due'
   generation: number
   idleAutoStopMinutes?: number
+  saveStatus?: 'saving' | 'recovery_required' | 'saved'
   activeAllocationId?: string | null
   canonical?: DedicatedRentalCanonicalSnapshot
+  recoverySnapshot?: DedicatedRentalCanonicalSnapshot
   modpack?: DedicatedRentalModpackConfig
   funding?: DedicatedRentalFundingSummary
   currentPeriodStartedAt: string
@@ -355,7 +363,7 @@ export interface DedicatedRentalService {
     serviceId: string,
     command: string,
   ): Promise<DedicatedRentalConsoleCommandResult>
-  getDedicatedRentalWorldDownload(serviceId: string): Promise<DedicatedRentalWorldDownloadResult>
+  getDedicatedRentalWorldDownload(serviceId: string, recovery?: DedicatedRentalRecoveryDownload): Promise<DedicatedRentalWorldDownloadResult>
   resetDedicatedRentalWorld(serviceId: string): Promise<DedicatedRentalServiceRecord>
   startDedicatedRentalService(
     serviceId: string,
@@ -366,6 +374,8 @@ export interface DedicatedRentalService {
   stopDedicatedRentalService(
     serviceId: string,
     idempotencyKey: string,
+    /** Pin the request to the run shown to the user. Omitted by legacy callers. */
+    generation?: number,
   ): Promise<DedicatedRentalAllocation>
   releaseDedicatedRentalService(
     serviceId: string,

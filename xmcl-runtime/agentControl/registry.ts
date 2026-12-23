@@ -2245,7 +2245,8 @@ export const agentCommands: readonly AgentCommand[] = [
       const input = parseInput('dedicated_server_stop', dedicatedServerStopSchema, raw)
       if (!input.ok) return input.result
       const fn = deps.port.stopDedicatedRentalService
-      return runDedicatedPortCall(fn ? () => fn(input.data) : undefined)
+      const { serviceId, generation } = input.data
+      return runDedicatedPortCall(fn ? () => fn({ serviceId, generation }) : undefined)
     },
   },
   {

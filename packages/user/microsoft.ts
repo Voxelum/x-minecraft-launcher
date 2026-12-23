@@ -163,6 +163,34 @@ export class MicrosoftMinecraftXboxLoginError extends Error {
   }
 }
 
+/** Only machine-readable fields may leave the Xbox authentication boundary. */
+export class XboxAuthenticationError extends Error {
+  name = 'XboxAuthenticationError'
+  constructor(
+    readonly stage: 'user' | 'device' | 'xsts',
+    readonly status: number,
+    readonly XErr?: number,
+  ) {
+    super(`Failed to authenticate Xbox ${stage}, status code: ${status}`)
+  }
+}
+
+async function xboxFailure(stage: XboxAuthenticationError['stage'], response: Response) {
+  // Never copy arbitrary response properties (including message, stack or Redirect)
+  // onto an Error. Only XSTS account errors have actionable XErr codes.
+  if (stage === 'xsts' && response.status >= 400 && response.status < 500) {
+    const body = await response.json().catch(() => undefined)
+    const code = body?.XErr
+    if ((typeof code === 'number' || (typeof code === 'string' && /^\d{1,10}$/.test(code))) &&
+        Number.isInteger(Number(code)) && Number(code) > 0 && Number(code) <= 0xffffffff) {
+      return new XboxAuthenticationError(stage, response.status, Number(code))
+    }
+  } else {
+    await response.body?.cancel().catch(() => undefined)
+  }
+  return new XboxAuthenticationError(stage, response.status)
+}
+
 /**
  * The microsoft authenticator for Minecraft (Xbox) account.
  */
@@ -178,12 +206,25 @@ export class MicrosoftAuthenticator {
     this.xboxDeviceTokenStorage = options?.xboxDeviceTokenStorage
   }
 
+  private async fetchXbox(stage: XboxAuthenticationError['stage'], url: string, init: RequestInit) {
+    let response: Response
+    try {
+      response = await this.fetch(url, init)
+    } catch (cause) {
+      if (init.signal?.aborted) throw cause
+      // Retain the transport cause locally for classification, not in service IPC.
+      throw Object.assign(new Error(`Xbox ${stage} request failed`, { cause }), { stage })
+    }
+    if (response.status !== 200) throw await xboxFailure(stage, response)
+    return response
+  }
+
   /**
    * Authenticate with xbox live by ms oauth access token
    * @param oauthAccessToken The oauth access token
    */
   async authenticateXboxLive(oauthAccessToken: string, signal?: AbortSignal) {
-    const xblResponse = await this.fetch('https://user.auth.xboxlive.com/user/authenticate', {
+    const xblResponse = await this.fetchXbox('user', 'https://user.auth.xboxlive.com/user/authenticate', {
       method: 'POST',
       body: JSON.stringify({
         Properties: {
@@ -200,12 +241,6 @@ export class MicrosoftAuthenticator {
       },
       signal,
     })
-
-    if (xblResponse.status !== 200) {
-      throw new Error(
-        `Failed to authenticate with xbox live, status code: ${xblResponse.status}: ${await xblResponse.text()}}`,
-      )
-    }
 
     const result = (await xblResponse.json()) as XBoxResponse
 
@@ -259,7 +294,7 @@ export class MicrosoftAuthenticator {
       TokenType: 'JWT',
     })
     const windowsTimestamp = BigInt(Date.now() + 11_644_473_600_000) * 10_000n
-    const response = await this.fetch('https://device.auth.xboxlive.com/device/authenticate', {
+    const response = await this.fetchXbox('device', 'https://device.auth.xboxlive.com/device/authenticate', {
       method: 'POST',
       body,
       headers: {
@@ -269,12 +304,6 @@ export class MicrosoftAuthenticator {
       },
       signal,
     })
-
-    if (response.status !== 200) {
-      throw new Error(
-        `Failed to authenticate Xbox device, status code: ${response.status}: ${await response.text()}}`,
-      )
-    }
 
     const token = (await response.json()) as Pick<XBoxResponse, 'Token' | 'NotAfter'>
     state.token = token
@@ -317,7 +346,7 @@ export class MicrosoftAuthenticator {
     signal?: AbortSignal,
     deviceToken?: string,
   ) {
-    const xstsResponse = await this.fetch('https://xsts.auth.xboxlive.com/xsts/authorize', {
+    const xstsResponse = await this.fetchXbox('xsts', 'https://xsts.auth.xboxlive.com/xsts/authorize', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -333,20 +362,6 @@ export class MicrosoftAuthenticator {
       }),
       signal,
     })
-
-    if (xstsResponse.status !== 200) {
-      const errText = await xstsResponse.text()
-      let errObj = {} as any
-      try {
-        errObj = JSON.parse(errText)
-      } catch (e) {}
-      throw Object.assign(
-        new Error(
-          `Failed to authorize with xbox live, status code: ${xstsResponse.status}: ${errText}}`,
-        ),
-        errObj,
-      )
-    }
 
     const result = (await xstsResponse.json()) as XBoxResponse
 

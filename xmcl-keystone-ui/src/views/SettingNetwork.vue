@@ -25,6 +25,12 @@
 
     <!-- Proxy Settings -->
     <SettingItemCheckbox
+      v-if="!httpProxyEnabled && (supportsSystemProxy || systemProxyEnabled)"
+      v-model="systemProxyEnabled"
+      :title="t('setting.systemProxy')"
+      :description="t('setting.systemProxyDescription')"
+    />
+    <SettingItemCheckbox
       :title="t('setting.useProxy')"
       :description="t('setting.useProxyDescription')"
       v-model="httpProxyEnabled"
@@ -88,7 +94,9 @@ import SettingCard from '@/components/SettingCard.vue'
 import SettingItem from '@/components/SettingItem.vue'
 import SettingItemCheckbox from '@/components/SettingItemCheckbox.vue'
 
-const { proxy, httpProxyEnabled, apiSets, apiSetsPreference, maxSockets } = useSettings()
+// DeskGap has no system resolver. Keep inherited settings visible until switched off.
+const supportsSystemProxy = !('deskgap' in window)
+const { proxy, systemProxyEnabled, httpProxyEnabled, apiSets, apiSetsPreference, maxSockets } = useSettings()
 const { t } = useI18n()
 const apiSetItems = computed(() =>
   [
