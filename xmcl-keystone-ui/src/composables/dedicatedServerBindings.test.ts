@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { effectScope, nextTick, ref } from 'vue'
 import {
+  watchDedicatedSettingsTarget,
   useDedicatedPolling,
   useDedicatedPollingSuspended,
   findServiceIdForInstance,
@@ -12,6 +13,29 @@ import {
 } from './dedicatedServerBindings'
 
 describe('dedicatedServerBindings', () => {
+  it('preserves the settings draft across polls but resets it on reopen or a different service', async () => {
+    const props = ref({ modelValue: true, service: { serviceId: 'a', name: 'initial' } })
+    let draft = ''
+    const stop = watchDedicatedSettingsTarget(props.value, service => { draft = service.name })
+    try {
+      expect(draft).toBe('initial')
+      draft = 'editing'
+      props.value.service = { serviceId: 'a', name: 'refreshed' }
+      await nextTick()
+      expect(draft).toBe('editing')
+      props.value.modelValue = false
+      await nextTick()
+      props.value.modelValue = true
+      await nextTick()
+      expect(draft).toBe('refreshed')
+      props.value.service = { serviceId: 'b', name: 'different' }
+      await nextTick()
+      expect(draft).toBe('different')
+    } finally {
+      stop()
+    }
+  })
+
   it('refreshes ready snapshots more slowly and stops after release or unmount', async () => {
     vi.useFakeTimers()
     const scope = effectScope()

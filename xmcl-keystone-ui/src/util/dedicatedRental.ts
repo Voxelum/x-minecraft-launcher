@@ -972,9 +972,15 @@ export function estimateRentalCost(readyAt: string, stoppedAt: string | undefine
 type RentalStageInput = Pick<DedicatedRentalServiceRecord, 'activeAllocation' | 'saveStatus' | 'canonical' | 'activeAllocationId'>
   & Partial<Pick<DedicatedRentalServiceRecord, 'generation' | 'status'>>
 
-export function hasConfirmedRentalWorld(service: RentalStageInput) {
+// A retained canonical can predate a failed start or coexist with a rescue.
+// Its availability does not prove that the latest run was saved.
+export function hasDownloadableRentalWorld(service: RentalStageInput) {
   return !!service.canonical?.revisionId?.trim()
-    && service.canonical.generation === service.generation
+}
+
+export function hasConfirmedRentalWorld(service: RentalStageInput) {
+  return hasDownloadableRentalWorld(service)
+    && service.canonical?.generation === service.generation
     && service.saveStatus !== 'saving' && service.saveStatus !== 'recovery_required'
 }
 

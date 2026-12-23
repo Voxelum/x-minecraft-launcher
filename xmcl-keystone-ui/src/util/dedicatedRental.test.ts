@@ -22,6 +22,8 @@ import {
   getDedicatedPlayerCountOptions,
   getDedicatedRegionMapCoord,
   canCancelRental,
+  hasDownloadableRentalWorld,
+  hasConfirmedRentalWorld,
   hasRecoveryCopy,
   isRentalLive,
   rentalAllocationEnded,
@@ -786,4 +788,22 @@ it('prioritizes cancellation over stale allocation state and only advertises con
   service.saveStatus = 'saved'
   service.generation++
   expect(stage().hint).toBe('')
+})
+
+it('keeps an older canonical downloadable without claiming the last run was saved', () => {
+  const service = makeRecord('ready')
+  service.status = 'cancelled'
+  service.activeAllocation = undefined
+  service.activeAllocationId = null
+  service.generation = 2
+  expect(hasDownloadableRentalWorld(service)).toBe(false)
+  // Failed startup or explicit selection of an earlier restore point.
+  service.canonical = { generation: 1, revisionId: 'previous' } as NonNullable<typeof service.canonical>
+  expect(hasDownloadableRentalWorld(service)).toBe(true)
+  expect(hasConfirmedRentalWorld(service)).toBe(false)
+  service.saveStatus = 'recovery_required'
+  service.recoverySnapshot = { generation: 2, allocationId: 'g2', revisionId: 'rescue' } as NonNullable<typeof service.recoverySnapshot>
+  expect(hasDownloadableRentalWorld(service)).toBe(true)
+  expect(hasRecoveryCopy(service)).toBe(true)
+  expect(getDedicatedStagePresentation(service, key => key)).toMatchObject({ hint: '', canStart: false, canStop: false })
 })

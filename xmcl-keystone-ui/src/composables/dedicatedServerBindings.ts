@@ -36,6 +36,17 @@ export function useDedicatedPolling(bigPicturePanel: boolean, hasTransitions: Re
   return suspended
 }
 
+// Polling replaces the record, not the editing session. Only initialize the
+// draft when opening the dialog or switching to another service.
+export function watchDedicatedSettingsTarget<T extends { serviceId: string }>(
+  props: { readonly modelValue: boolean, readonly service?: T },
+  initialize: (service: T) => void,
+) {
+  return watch([() => props.modelValue, () => props.service?.serviceId], ([open]) => {
+    if (open && props.service) initialize(props.service)
+  }, { immediate: true })
+}
+
 export type DedicatedServerBindingMap = Record<string, string>
 
 export const DEDICATED_SERVER_BINDINGS_STORAGE_KEY = 'dedicatedServerInstanceBindings'

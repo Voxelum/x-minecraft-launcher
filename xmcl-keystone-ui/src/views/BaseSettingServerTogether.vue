@@ -1,8 +1,8 @@
 <template>
   <SettingCard v-if="cancelledService && !requiresSignIn" class="base-setting-card--wide">
     <div>{{ cancelledService.name }} · {{ stageLabel(cancelledService) }}</div>
-    <template v-if="hasConfirmedRentalWorld(cancelledService)">
-      <span class="text-sm mr-2">{{ t('dedicatedServer.retainedWorld') }}</span>
+    <template v-if="cancelledService.canonical && hasDownloadableRentalWorld(cancelledService)">
+      <span class="text-sm mr-2">{{ t('dedicatedServer.restorePoint', { time: formatDateTime(cancelledService.canonical.committedAt) }) }}</span>
       <v-btn size="small" prepend-icon="download" :loading="downloading" @click="downloadWorld(cancelledService)">
         {{ t('dedicatedServer.downloadWorld') }}
       </v-btn>
@@ -1183,7 +1183,7 @@ import {
   formatGraceCountdown,
   estimateRentalCost,
   getDedicatedStagePresentation,
-  hasConfirmedRentalWorld,
+  hasDownloadableRentalWorld,
   hasRecoveryCopy,
   isRentalLive,
   rentalAllocationEnded,
@@ -1806,10 +1806,9 @@ async function confirmResetWorld() {
   errorMessage.value = undefined
   try {
     const updated = await dedicatedService.resetDedicatedRentalWorld(service.serviceId)
+    // Reset removes canonical and saveStatus; spreading the old record would retain them.
     const idx = services.value.findIndex((s) => s.serviceId === updated.serviceId)
-    if (idx >= 0) {
-      services.value[idx] = { ...services.value[idx], ...updated }
-    }
+    if (idx >= 0) services.value[idx] = updated
     resetWorldDialogOpen.value = false
   } catch (err) {
     errorMessage.value = formatDedicatedError(err, 'dedicatedServer.resetWorldError')

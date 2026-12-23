@@ -214,7 +214,7 @@
 
         <!-- Row 2: Compact Connection Address Bar -->
         <div
-          v-if="service.status !== 'cancelled' || hasConfirmedRentalWorld(service)"
+          v-if="service.status !== 'cancelled' || hasDownloadableRentalWorld(service)"
           class="address-panel mt-3 rounded-lg px-3 py-2"
           data-testid="dedicated-server-address-panel"
         >
@@ -556,7 +556,7 @@ import {
   formatGraceCountdown,
   canCancelRental,
   getDedicatedStagePresentation,
-  hasConfirmedRentalWorld,
+  hasDownloadableRentalWorld,
   hasRecoveryCopy,
   isRentalLive,
   rentalAllocationEnded,
