@@ -158,7 +158,10 @@ export function useModUpgrade(
     return false
   })
 
+  let checkGeneration = 0
+
   watch([path, runtime], () => {
+    checkGeneration += 1
     checked.value = false
     plans.value = {}
     loaderUpgradePlan.value = undefined
@@ -281,20 +284,17 @@ export function useModUpgrade(
   }
 
   const { refresh, refreshing, error } = useRefreshable<{ skipVersion: boolean; releaseOnly?: boolean; policy: 'curseforge' | 'modrinth' | 'curseforgeOnly' | 'modrinthOnly' }>(async ({ skipVersion, releaseOnly: releaseOnlyOpt, policy }) => {
-    // Refresh the mod platform metadata (modrinth/curseforge ids) first so that
-    // mods which haven't been resolved yet can be matched against the providers.
-    // Without this, a click on "check update" finds nothing and returns instantly.
+    const gen = ++checkGeneration
+    const _path = path.value
     await updateMetadata()
+    if (gen !== checkGeneration || path.value !== _path) return
 
     const onlyRelease = releaseOnlyOpt ?? releaseOnly.value
     const result: Record<string, UpgradePlan> = {}
 
-    // Skip manually disabled mods (.disabled) and version-locked mods, but include
-    // incompatible mods (.incompatible) so they can be re-enabled if an update becomes available
     const currentLockedKeys = lockedKeys.value
     const mods = new Set(instanceMods.value.filter(m => !m.path.endsWith('.disabled') && !isModFileLocked(m, currentLockedKeys)))
     const runtimes = runtime.value
-    const _path = path.value
 
     const loaderPromise = (destinationPrefix === 'mods' && updateModLoader.value && versionMetadataService)
       ? checkLoaderUpgrade(runtimes, customVersion?.value, onlyRelease, versionMetadataService)
@@ -322,7 +322,9 @@ export function useModUpgrade(
       await doCheckModrinthUpgrade()
     }
 
-    loaderUpgradePlan.value = await loaderPromise
+    const nextLoaderPlan = await loaderPromise
+    if (gen !== checkGeneration || path.value !== _path) return
+    loaderUpgradePlan.value = nextLoaderPlan
     plans.value = result
     checked.value = true
     operation.begin(_path)

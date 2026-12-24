@@ -24,6 +24,7 @@ import { TaskState, ProjectMapping, ProjectMappingServiceKey } from '@xmcl/runti
 import { useI18nSearchFlights } from '@/composables/flights'
 import { useAutoI18nCommunityContent } from '@/composables/i18n'
 import { useService } from '@/composables/service'
+import { useNotifier } from '@/composables/notifier'
 import { watchCommunityTranslation } from '@/composables/watchCommunityTranslation'
 
 const props = defineProps<{ id: number }>()
@@ -179,18 +180,22 @@ const members = computed(() => {
 })
 
 const _installing = ref(false)
-const onInstall = (v: StoreProjectVersion) => {
+const { notify } = useNotifier()
+const onInstall = async (v: StoreProjectVersion) => {
   if (!proj.value) return
   _installing.value = true
-  installModpack({
-    modId: proj.value.id,
-    fileId: Number(v.id),
-    // Animated originals can exceed the instance icon download limit.
-    icon: proj.value.logo?.thumbnailUrl || project.value?.iconUrl,
-    market: 1,
-  }).finally(() => {
+  try {
+    await installModpack({
+      modId: proj.value.id,
+      fileId: Number(v.id),
+      icon: proj.value.logo?.thumbnailUrl || project.value?.iconUrl,
+      market: 1,
+    })
+  } catch (e: any) {
+    notify({ level: 'error', title: e?.message || String(e) })
+  } finally {
     _installing.value = false
-  })
+  }
 }
 
 const { instances, selectedInstance } = injection(kInstances)
@@ -240,7 +245,7 @@ async function getVersionDetail(version: StoreProjectVersion) {
   const dependencies = detail.map((d) => ({
     title: d.name,
     description: d.summary,
-    icon: d.logo.url,
+    icon: d.logo?.url ?? '',
     href: d?.links.websiteUrl ?? '',
     dependencyType: lookup[d.id],
   }))

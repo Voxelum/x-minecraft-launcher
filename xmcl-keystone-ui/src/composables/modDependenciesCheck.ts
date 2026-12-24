@@ -101,12 +101,22 @@ export function useModDependenciesCheck(path: Ref<string>, runtime: Ref<RuntimeV
     }
   }
 
+  let checkGeneration = 0
+  watch([path, runtime], () => {
+    checkGeneration += 1
+    checked.value = false
+    installation.value = []
+    operation.reset()
+  })
+
   const { refresh, refreshing, error } = useRefreshable(async () => {
+    const gen = ++checkGeneration
+    const _path = path.value
     await updateMetadata()
+    if (gen !== checkGeneration || path.value !== _path) return
 
     const result: [InstanceFile, ModFile][] = []
     const mods = instanceMods.value.filter(mod => mod.enabled)
-    const _path = path.value
     const runtimes = runtime.value
 
     await Promise.allSettled([
@@ -114,33 +124,7 @@ export function useModDependenciesCheck(path: Ref<string>, runtime: Ref<RuntimeV
       checkCurseforgeDependencies(mods, runtimes, result),
     ])
 
-    // const similarAppend: InstanceFileUpdate[] = []
-    // for (const f of result) {
-    //   similarAppend.push(f)
-    //   if (f.path.startsWith('/mods')) {
-    //     const fileName = f.path.substring(6)
-    //     const filtered = fuzzy(fileName, mods, {
-    //       extract: (m) => m.path.substring(6),
-    //     })
-    //     const bestMatched = filtered[0]
-    //     if (bestMatched) {
-    //       similarAppend.push({
-    //         operation: 'remove',
-    //         file: {
-    //           path: bestMatched.original.path,
-    //           hashes: {
-    //             sha1: bestMatched.original.hash,
-    //           },
-    //         },
-    //       })
-    //     }
-    //   }
-    // }
-
-    // A dependency can be reported by more than one installed mod (and the
-    // Modrinth / CurseForge checks run in parallel). Keep one file per
-    // dependency project so an install plan can never contain two versions
-    // of the same mod.
+    if (gen !== checkGeneration || path.value !== _path) return
     installation.value = deduplicateModDependencyInstallations(result, mods)
     checked.value = true
     operation.begin(_path)

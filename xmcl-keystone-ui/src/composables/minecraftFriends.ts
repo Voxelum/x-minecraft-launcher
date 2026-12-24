@@ -39,26 +39,38 @@ export function useMinecraftFriendsImpl(userContext?: { userProfile: Ref<UserPro
   const fetchedAt = computed(() => data.value?.fetchedAt ?? 0)
 
   let lastFetchedUserId: string | undefined
+  let refreshSeq = 0
+  let prefsSeq = 0
 
   async function refresh(force = false) {
-    if (!isMicrosoftUser.value || !userProfile.value?.id) {
+    const reqUser = userProfile.value
+    if (!isMicrosoftUser.value || !reqUser?.id) {
       data.value = undefined
       return
     }
+    const reqUserId = reqUser.id
+    const seq = ++refreshSeq
     loading.value = true
     error.value = undefined
     try {
-      data.value = await friendsService.getFriends(userProfile.value, force)
-      lastFetchedUserId = userProfile.value.id
+      const next = await friendsService.getFriends(reqUser, force)
+      if (seq !== refreshSeq || userProfile.value?.id !== reqUserId) return
+      data.value = next
+      lastFetchedUserId = reqUserId
     } catch (e) {
-      error.value = e
+      if (seq === refreshSeq && userProfile.value?.id === reqUserId) {
+        error.value = e
+      }
     } finally {
-      loading.value = false
+      if (seq === refreshSeq) {
+        loading.value = false
+      }
     }
   }
 
-  // Reset / refresh when the active user changes.
   watch(() => userProfile.value?.id, (id) => {
+    refreshSeq += 1
+    prefsSeq += 1
     if (id !== lastFetchedUserId) data.value = undefined
     if (isMicrosoftUser.value) {
       refresh(false)
@@ -69,29 +81,46 @@ export function useMinecraftFriendsImpl(userContext?: { userProfile: Ref<UserPro
   })
 
   async function refreshPreferences() {
-    if (!isMicrosoftUser.value || !userProfile.value?.id) {
+    const reqUser = userProfile.value
+    if (!isMicrosoftUser.value || !reqUser?.id) {
       preferences.value = undefined
       return
     }
+    const reqUserId = reqUser.id
+    const seq = ++prefsSeq
     preferencesLoading.value = true
     try {
-      preferences.value = await friendsService.getFriendsPreferences(userProfile.value)
+      const next = await friendsService.getFriendsPreferences(reqUser)
+      if (seq === prefsSeq && userProfile.value?.id === reqUserId) {
+        preferences.value = next
+      }
     } catch {
-      // non-critical – ignore silently
     } finally {
-      preferencesLoading.value = false
+      if (seq === prefsSeq) {
+        preferencesLoading.value = false
+      }
     }
   }
 
   async function setPreferences(prefs: Partial<MinecraftFriendsPreferences>) {
-    if (!isMicrosoftUser.value || !userProfile.value?.id) return
+    const reqUser = userProfile.value
+    if (!isMicrosoftUser.value || !reqUser?.id) return
+    const reqUserId = reqUser.id
+    const seq = ++prefsSeq
     preferencesLoading.value = true
     try {
-      preferences.value = await friendsService.setFriendsPreferences(userProfile.value, prefs)
+      const next = await friendsService.setFriendsPreferences(reqUser, prefs)
+      if (seq === prefsSeq && userProfile.value?.id === reqUserId) {
+        preferences.value = next
+      }
     } catch (e) {
-      error.value = e
+      if (seq === prefsSeq && userProfile.value?.id === reqUserId) {
+        error.value = e
+      }
     } finally {
-      preferencesLoading.value = false
+      if (seq === prefsSeq) {
+        preferencesLoading.value = false
+      }
     }
   }
 

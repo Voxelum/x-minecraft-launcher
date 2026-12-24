@@ -117,7 +117,9 @@ export function useState<T extends object>(fetcher: (abortSignal: AbortSignal) =
       state.value = undefined
       if (import.meta.env.DEV) console.error(e)
     } finally {
-      isValidating.value = false
+      if (controller === abortController) {
+        isValidating.value = false
+      }
     }
   }
   watchEffect(mutate)
