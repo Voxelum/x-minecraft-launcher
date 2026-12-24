@@ -55,6 +55,8 @@ import { parseManifestJson } from '~/modpack/utils/parseManifestJson'
 
 const INSTANCES_FOLDER = 'instances'
 const SERVER_INSTANCES_FOLDER = 'server_instances'
+/** Version-like tail found in legacy artifact names. */
+const LEGACY_NAME_TAIL = /^\d+(?:\.\d+)*(?:[-+.][\w.]+)?$/
 // A broken sidebar layout must not invalidate the registry of external instances.
 const startupSchema = InstancesSchema.extend({ groups: InstancesSchema.shape.groups.catch([]) })
 
@@ -457,7 +459,40 @@ export class InstanceService extends StatefulService<InstanceState> implements I
 
   async #recoverInstanceModpackVersion(instancePath: string, currentName: string) {
     const metadata = await this.getInstanceModpackMetadata(instancePath)
-    if (metadata?.modpackVersion && metadata.modpackVersion !== '0.0.1') return
+    if (metadata?.modpackVersion && metadata.modpackVersion !== '0.0.1') {
+      // An earlier run may have recorded the version while the rename was
+      // blocked (the bare name is often occupied by a duplicate), so
+      // re-derive the cleanup from the recorded version instead of giving
+      // up after the first attempt.
+      const suffix = '-' + metadata.modpackVersion
+      if (currentName.endsWith(suffix) && currentName.length > suffix.length) {
+        this.#queueLegacyNameFix(instancePath, currentName, currentName.slice(0, -suffix.length))
+        return
+      }
+      // The name may embed an older version than the recorded one (the pack
+      // was updated in place after the import). Only a version-like tail
+      // after a dash triggers the source lookup, and the manifest name must
+      // prefix the remainder exactly, so ordinary names never pay for the
+      // archives and user-styled names stay untouched.
+      // A version tail may itself contain dashes (semver prereleases such as
+      // 15.0.0-beta.6), so scan every dash and keep the earliest remainder
+      // that is version-like.
+      let dash = -1
+      for (let i = currentName.indexOf('-'); i >= 0; i = currentName.indexOf('-', i + 1)) {
+        if (LEGACY_NAME_TAIL.test(currentName.slice(i + 1))) {
+          dash = i
+          break
+        }
+      }
+      if (dash > 0) {
+        const info = (await this.#packInfoFromLockZip(instancePath))
+          ?? (await this.#packInfoFromManifestFiles(instancePath))
+        if (info?.name && currentName.startsWith(info.name + '-')) {
+          this.#queueLegacyNameFix(instancePath, currentName, info.name)
+        }
+      }
+      return
+    }
     // Client imports reference their cached source zip in instance-lock.json;
     // server packs are extracted in place, so their manifest stays on disk.
     const info = (await this.#packInfoFromLockZip(instancePath))
@@ -471,7 +506,7 @@ export class InstanceService extends StatefulService<InstanceState> implements I
     // The old resolver appended -version to imported names. Clean it up
     // only on an exact artifact match; user-styled names stay untouched.
     if (info.name && currentName === info.name + '-' + info.version) {
-      this.#pendingModpackNameFixes.push({ path: instancePath, name: info.name, matched: currentName })
+      this.#queueLegacyNameFix(instancePath, currentName, info.name)
     }
   }
 
@@ -530,6 +565,22 @@ export class InstanceService extends StatefulService<InstanceState> implements I
       this.log('Inherited modpack version ' + version + ' for ' + instancePath + ' from ' + other.path)
       return
     }
+  }
+
+  /**
+   * Queue the legacy-name cleanup for an instance whose current name is the
+   * old resolver's `<name>-<version>` artifact. The rename itself stays
+   * guarded inside editInstance; a blocked cleanup logs once per startup
+   * instead of failing silently, so it lands as soon as the name frees up.
+   */
+  #queueLegacyNameFix(instancePath: string, currentName: string, name: string) {
+    if (this.#pendingModpackNameFixes.some((fix) => fix.path === instancePath)) return
+    const candidate = join(dirname(instancePath), filenamify(name, { replacement: '_' }))
+    if (existsSync(candidate)) {
+      this.warn('Legacy modpack name cleanup for ' + instancePath + ' is blocked: ' + candidate + ' already exists')
+      return
+    }
+    this.#pendingModpackNameFixes.push({ path: instancePath, name, matched: currentName })
   }
 
   /**

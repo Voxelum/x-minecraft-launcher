@@ -68,7 +68,9 @@ describe('InstanceService icon storage', () => {
 
 
   afterEach(async () => {
-    await rm(appDataPath, { recursive: true, force: true })
+    // The debounced instance.json writer can land between rmdir attempts;
+    // retrying through the race keeps teardown deterministic.
+    await rm(appDataPath, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 })
   })
 
   function createService(state: InstanceState, fetch = vi.fn()) {
@@ -297,5 +299,36 @@ describe('InstanceService icon storage', () => {
     // The stale URL points at a folder that no longer exists; the icon file
     // inside the current folder is picked up instead of staying broken.
     expect(state.all[instancePath].icon).toBe(`http://launcher/media?path=${join(instancePath, 'icon.png')}`)
+  })
+
+  test('renames an instance with a persisted relative icon without losing it', async () => {
+    const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=', 'base64')
+    await writeFile(join(instancePath, 'icon.png'), png)
+    await writeJson(join(instancePath, 'instance.json'), {
+      ...createInstance(instancePath),
+      // Match the folder name so the load-time folder migration stays inert.
+      name: 'test',
+      icon: 'icon.png',
+    })
+    const state = new InstanceState() as InstanceState & { subscribe: ReturnType<typeof vi.fn> }
+    state.subscribe = vi.fn()
+    const service = createService(state)
+
+    expect(await service.loadInstance(instancePath)).toBe(true)
+    // Loading resolves the persisted relative reference into a media URL.
+    expect(state.all[instancePath].icon).toBe(`http://launcher/media?path=${join(instancePath, 'icon.png')}`)
+
+    const newPath = join(dirname(instancePath), filenamify('Renamed Pack', { replacement: '_' }))
+    await service.editInstance({
+      instancePath,
+      name: 'Renamed Pack',
+    })
+
+    // The rename moves the folder without touching the icon file, re-anchors
+    // the in-memory URL, and keeps the portable relative form on disk.
+    expect(await pathExists(join(newPath, 'icon.png'))).toBe(true)
+    expect(state.all[newPath].icon).toBe(`http://launcher/media?path=${join(newPath, 'icon.png')}`)
+    expect(await pathExists(instancePath)).toBe(false)
+    expect((await readJson(join(newPath, 'instance.json'))).icon).toBe('icon.png')
   })
 })

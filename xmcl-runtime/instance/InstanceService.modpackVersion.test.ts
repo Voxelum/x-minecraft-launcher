@@ -66,7 +66,9 @@ describe('InstanceService modpack version inheritance', () => {
   })
 
   afterEach(async () => {
-    await rm(appDataPath, { recursive: true, force: true })
+    // The debounced instance.json writer can land between rmdir attempts;
+    // retrying through the race keeps teardown deterministic.
+    await rm(appDataPath, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 })
   })
 
   function createService(state: InstanceState) {
@@ -143,5 +145,93 @@ describe('InstanceService modpack version inheritance', () => {
 
     const metadata = await readJson(join(serverPath, 'modpack-metadata.json'))
     expect(metadata.modpackVersion).toBe('9.9')
+  })
+
+  test('renames a recorded legacy-named instance once the bare name is free', async () => {
+    const legacyPath = join(appDataPath, 'instances', 'Pack-1.0')
+    await ensureDir(legacyPath)
+    await writeInstance(legacyPath, 'Pack-1.0', undefined)
+    await writeJson(join(legacyPath, 'modpack-metadata.json'), { version: 0, modpackVersion: '1.0' })
+
+    const state = new InstanceState() as InstanceState & { subscribe: ReturnType<typeof vi.fn> }
+    state.subscribe = vi.fn()
+    const { service } = createService(state)
+
+    await service.getSharedInstancesState()
+
+    await vi.waitUntil(() => state.all[join(appDataPath, 'instances', 'Pack')]?.name === 'Pack')
+    expect(await pathExists(legacyPath)).toBe(false)
+  })
+
+  test('keeps the legacy name while the bare name is occupied', async () => {
+    const packPath = join(appDataPath, 'instances', 'Pack')
+    await ensureDir(packPath)
+    await writeInstance(packPath, 'Pack', undefined)
+    const legacyPath = join(appDataPath, 'instances', 'Pack-1.0')
+    await ensureDir(legacyPath)
+    await writeInstance(legacyPath, 'Pack-1.0', undefined)
+    await writeJson(join(legacyPath, 'modpack-metadata.json'), { version: 0, modpackVersion: '1.0' })
+
+    const state = new InstanceState() as InstanceState & { subscribe: ReturnType<typeof vi.fn> }
+    state.subscribe = vi.fn()
+    const { service, logger } = createService(state)
+
+    await service.getSharedInstancesState()
+
+    expect(logger.warn).toHaveBeenCalledWith(expect.stringContaining('blocked'))
+    const stillLegacy = await readJson(join(legacyPath, 'instance.json'))
+    expect(stillLegacy.name).toBe('Pack-1.0')
+  })
+
+  test('renames a legacy name whose embedded version no longer matches the recorded one', async () => {
+    const legacyPath = join(appDataPath, 'instances', 'Pack-1.0')
+    await ensureDir(legacyPath)
+    await writeInstance(legacyPath, 'Pack-1.0', undefined)
+    await writeJson(join(legacyPath, 'modpack-metadata.json'), { version: 0, modpackVersion: '2.0' })
+    await writeJson(join(legacyPath, 'manifest.json'), { name: 'Pack', version: '2.0' })
+
+    const state = new InstanceState() as InstanceState & { subscribe: ReturnType<typeof vi.fn> }
+    state.subscribe = vi.fn()
+    const { service } = createService(state)
+
+    await service.getSharedInstancesState()
+
+    await vi.waitUntil(() => state.all[join(appDataPath, 'instances', 'Pack')]?.name === 'Pack')
+    expect(await pathExists(legacyPath)).toBe(false)
+  })
+
+  test('leaves the name alone when the manifest name does not prefix it', async () => {
+    const legacyPath = join(appDataPath, 'instances', 'Pack-1.0')
+    await ensureDir(legacyPath)
+    await writeInstance(legacyPath, 'Pack-1.0', undefined)
+    await writeJson(join(legacyPath, 'modpack-metadata.json'), { version: 0, modpackVersion: '2.0' })
+    await writeJson(join(legacyPath, 'manifest.json'), { name: 'Other Pack', version: '2.0' })
+
+    const state = new InstanceState() as InstanceState & { subscribe: ReturnType<typeof vi.fn> }
+    state.subscribe = vi.fn()
+    const { service } = createService(state)
+
+    await service.getSharedInstancesState()
+
+    expect(await pathExists(legacyPath)).toBe(true)
+    const still = await readJson(join(legacyPath, 'instance.json'))
+    expect(still.name).toBe('Pack-1.0')
+  })
+
+  test('normalizes a prerelease version embedded in the legacy name', async () => {
+    const legacyPath = join(appDataPath, 'instances', 'Fabulously Optimized-15.0.0-beta.6')
+    await ensureDir(legacyPath)
+    await writeInstance(legacyPath, 'Fabulously Optimized-15.0.0-beta.6', undefined)
+    await writeJson(join(legacyPath, 'modpack-metadata.json'), { version: 0, modpackVersion: '15.0.0' })
+    await writeJson(join(legacyPath, 'modrinth.index.json'), { name: 'Fabulously Optimized', versionId: '15.0.0' })
+
+    const state = new InstanceState() as InstanceState & { subscribe: ReturnType<typeof vi.fn> }
+    state.subscribe = vi.fn()
+    const { service } = createService(state)
+
+    await service.getSharedInstancesState()
+
+    await vi.waitUntil(() => state.all[join(appDataPath, 'instances', 'Fabulously Optimized')]?.name === 'Fabulously Optimized')
+    expect(await pathExists(legacyPath)).toBe(false)
   })
 })
