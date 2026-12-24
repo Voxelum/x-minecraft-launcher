@@ -6,6 +6,7 @@ import { kInstanceVersionInstall } from './instanceVersionInstall'
 import { kInstances } from './instances'
 import { kJavaContext } from './java'
 import { useService } from './service'
+import { instanceModpackVersionBus } from './modpackVersionSuffix'
 import { runRendererAction, withRendererAction, type RendererActionScope } from '@/rendererAction'
 import {
   bindInstanceFunnelFlow,
@@ -181,6 +182,12 @@ export function useModpackFinishInstall() {
             durationMs: Date.now() - importStartedAt,
             extra: { isUpdate },
           })
+          // The runtime records the pack version during import (fresh import
+          // and in-place update alike); nudge the suffix cache so the
+          // " - version" label refreshes immediately -- the sidebar's
+          // instance watch only fires on object replacement, which an
+          // in-place edit does not perform.
+          instanceModpackVersionBus.emit(resultPath)
         } catch (error) {
           const retainedPath = instancePath || getRetainedInstance(error)
           if (retainedPath) {

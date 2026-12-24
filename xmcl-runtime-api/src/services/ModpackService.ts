@@ -226,6 +226,13 @@ export class ModpackState {
   modpackPath: string = ''
   config!: ModpackInstallProfile['instance']
 
+  /**
+   * The pack version carried by the source manifest, when the manifest
+   * provides one. Callers that install the pack files directly (the upgrade
+   * dialog) record it into the instance metadata after installing.
+   */
+  manifestVersion: string | undefined = undefined
+
   files: InstanceFile[] = []
   ready = false
   error = undefined as any

@@ -338,6 +338,7 @@ import { kInstance } from '@/composables/instance'
 import { InstanceFileNode, provideFileNodes } from '@/composables/instanceFileNodeData'
 import { InstanceInstallDialog, InstanceInstallOptions } from '@/composables/instanceUpdate'
 import { mergeRuntimePatch } from '@/composables/modLoaderUpgrade'
+import { instanceModpackVersionBus } from '@/composables/modpackVersionSuffix'
 import { kInstanceVersionInstall } from '@/composables/instanceVersionInstall'
 import { kInstances } from '@/composables/instances'
 import { kJavaContext } from '@/composables/java'
@@ -351,6 +352,7 @@ import {
   InstallInstanceOptions,
   InstanceFileUpdate,
   InstanceInstallServiceKey,
+  InstanceModpackMetadataSchema,
   InstanceServiceKey,
   ModpackServiceKey,
   waitModpackFiles,
@@ -550,6 +552,9 @@ watch(
 provideFileNodes(fileNodes)
 
 const { runtime: currentRuntime, path: instancePath } = injection(kInstance)
+// Pack version carried by the manifest of the file installed over an
+// instance; recorded into the instance metadata after a successful upgrade.
+const packManifestVersion = ref<string | undefined>(undefined)
 const targetInstancePath = computed(() => upgrade.value?.installation.path || instancePath.value)
 const oldRuntime = computed(() => {
   const target = instances.value.find((i) => i.path === targetInstancePath.value)
@@ -561,6 +566,7 @@ const { all: javas } = injection(kJavaContext)
 async function getUpgradeValueFromParam(
   param: InstanceInstallOptions,
 ): Promise<Omit<UpgradeValueType, 'delta'>> {
+  packManifestVersion.value = undefined
   if (param.type === 'ftb') {
     const oldManifest = param.oldManifest
     const newManifest = param.newManifest
@@ -589,6 +595,7 @@ async function getUpgradeValueFromParam(
     // instance file for removal. Wait until the files are ready.
     const files = await waitModpackFiles(state)
     const config = state.config
+    packManifestVersion.value = state.manifestVersion
 
     return markRaw({
       edit: config,
@@ -605,6 +612,7 @@ async function getUpgradeValueFromParam(
     const state = await openModpack(param.modpack)
     const files = await waitModpackFiles(state)
     const config = state.config
+    packManifestVersion.value = state.manifestVersion
     const existingTarget = instances.value.find((i) => i.path === targetPath)
     const resolvedUpstream: InstanceUpstream =
       param.upstream ??
@@ -709,6 +717,24 @@ const confirm = async () => {
       instanceInstallErrorId: installation.id,
     })
     throw e
+  }
+  // This dialog installs the new pack files directly, bypassing
+  // importModpack's version recording; refresh the recorded pack version
+  // from the source manifest so the " - version" suffix follows updates.
+  const manifestVersion = packManifestVersion.value
+  if (manifestVersion) {
+    try {
+      const metadata = await getInstanceModpackMetadata(path)
+      if (metadata?.modpackVersion !== manifestVersion) {
+        await setInstanceModpackMetadata(path, {
+          ...(metadata ?? InstanceModpackMetadataSchema.parse({ version: 0 })),
+          modpackVersion: manifestVersion,
+        })
+        instanceModpackVersionBus.emit(path)
+      }
+    } catch {
+      // Non-critical — the suffix catches up on the next refresh.
+    }
   }
   // Update emittedFiles in modpack-metadata.json to reflect file changes
   try {

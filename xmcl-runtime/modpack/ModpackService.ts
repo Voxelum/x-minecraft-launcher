@@ -1950,6 +1950,10 @@ export class ModpackService extends AbstractService implements IModpackService {
 
       this.log(`Parse modpack profile ${modpackFile} with handler ${handler.constructor.name}`)
       const instance = handler.resolveInstanceOptions(manifest)
+      // Carry the manifest's pack version for callers that install the files
+      // directly (the upgrade dialog records it into the instance metadata
+      // after installing, since importModpack's recording is bypassed).
+      state.manifestVersion = getModpackSourceVersion(manifest)
 
       let mmcVersionId: string | undefined
       if (isMMCModpackManifest(manifest)) {
