@@ -2,10 +2,9 @@ import { injection } from '@/util/inject'
 import { get } from '@vueuse/core'
 import { InstanceGroupData, InstanceGroupDataOrString } from '@xmcl/runtime-api'
 import type { MaybeRef } from 'vue'
-import { onMounted, ref, watch } from 'vue'
+import { ref, watch } from 'vue'
 import { kInstances } from './instances'
 import { kTheme } from './theme'
-import { autoGroupConfig, reconcileInstanceGroups } from './instanceAutoGroup'
 
 export enum OverState {
   TopQuad, // top 1/4
@@ -402,29 +401,5 @@ export function useInstanceGroupOps() {
   }
 }
 
-export function useInstanceGroup() {
-  const { instances, allInstances, ready, persistedGroups, minecraftReleaseTimes, groupsSet } = injection(kInstances)
-  const ops = useInstanceGroupOps()
-
-  onMounted(() => {
-    try {
-      const v: InstanceOrGroupData[] = JSON.parse(localStorage.getItem('instanceGroup')!)
-      if (Array.isArray(v)) {
-        groupsSet(v)
-        localStorage.removeItem('instanceGroup')
-      }
-    } catch {
-
-    }
-  })
-
-  watch([allInstances ?? instances, minecraftReleaseTimes, ready], ([instances, times, isReady], [, previousTimes, wasReady]) => {
-    if (!isReady) { return }
-    // Reconcile the saved layout, not the sidebar view that can hide Bedrock paths.
-    const refreshVersionOrder = !!times && (!wasReady || times !== previousTimes)
-    groupsSet(reconcileInstanceGroups(persistedGroups.value, instances, autoGroupConfig.value, times, refreshVersionOrder))
-  }, { immediate: true })
-
-  return ops
-}
+export { useInstanceGroupOps as useInstanceGroup }
 
