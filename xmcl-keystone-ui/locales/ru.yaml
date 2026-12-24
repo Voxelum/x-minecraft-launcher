@@ -1828,7 +1828,7 @@ setting:
   sidebarShowInstances: Показывать список сборок
   sidebarShowInstancesHint: Отображать сборки и папки прямо на боковой панели.
   sidebarModpackVersion: Показывать версию модпака
-  sidebarModpackVersionDescription: Показывать записанную версию модпака после названия инстанса в боковой панели. Инстансы без записанной версии сохраняют обычное название.
+  sidebarModpackVersionDescription: Показывать записанную версию модпака после названия инстанса. Инстансы без записанной версии сохраняют обычное название.
   sidebarShowAddInstance: Показывать кнопку добавления сборки
   sidebarShowAddInstanceHint: Отображать кнопку быстрого создания сборки (+) на боковой панели.
   sidebarNotchStyle: Стиль панели Notch

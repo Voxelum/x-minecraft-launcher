@@ -2219,7 +2219,7 @@ setting:
   sidebarShowInstances: 인스턴스 목록 표시
   sidebarShowInstancesHint: 인스턴스와 폴더를 사이드바 안에 직접 표시합니다.
   sidebarModpackVersion: 모드팩 버전 표시
-  sidebarModpackVersionDescription: 사이드바에서 인스턴스 이름 뒤에 기록된 모드팩 버전을 표시합니다. 기록된 버전이 없는 인스턴스는 일반 이름을 유지합니다.
+  sidebarModpackVersionDescription: 인스턴스 이름 뒤에 기록된 모드팩 버전을 표시합니다. 기록된 버전이 없는 인스턴스는 일반 이름을 유지합니다.
   sidebarShowAddInstance: 인스턴스 추가 버튼 표시
   sidebarShowAddInstanceHint: 사이드바에 빠른 인스턴스 생성 (+) 버튼을 표시합니다.
   sidebarNotchStyle: 노치 도킹 스타일

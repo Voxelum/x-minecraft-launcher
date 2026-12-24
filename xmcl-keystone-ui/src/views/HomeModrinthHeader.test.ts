@@ -32,6 +32,9 @@ function setupModrinthHeader(
     },
     '@/composables/instance': { kInstance: Symbol('instance') },
     '@/composables/instanceVersion': { kInstanceVersion: Symbol('instanceVersion') },
+    '@/composables/modpackVersionSuffix': {
+      useModpackVersionSuffix: () => ({ versions: new Map([['/test-instance', '1.2.3']]) }),
+    },
     '@/composables/serverStatus': {
       useInstanceServerStatus: () => ({ status: Vue.ref(undefined) }),
     },
@@ -41,7 +44,7 @@ function setupModrinthHeader(
     '@/util/inject': {
       injection: (key: symbol) => {
         if (key.description === 'instance') {
-          return { instance, name: Vue.ref('Test Instance'), runtime: Vue.ref({ minecraft: '1.21.4' }) }
+          return { instance, name: Vue.ref('Test Instance'), path: Vue.ref('/test-instance'), runtime: Vue.ref({ minecraft: '1.21.4' }) }
         }
         return { versionHeader: Vue.ref(undefined) }
       },
@@ -122,6 +125,12 @@ describe('HomeModrinthHeader contextual primary action', () => {
 
     route.path = '/base-setting'
     expect(state.showClientLaunchButton.value).toBe(false)
+  })
+
+  it('appends the recorded modpack version to the instance page title', () => {
+    const { state } = setupModrinthHeader({ path: '/', query: {} })
+    expect(state.modpackVersionSuffix.value).toBe(' - 1.2.3')
+    expect(state.displayName.value).toBe('Test Instance - 1.2.3')
   })
 
   it('teleports BaseSettingExtension contextual actions into the Modrinth primary action slot', () => {

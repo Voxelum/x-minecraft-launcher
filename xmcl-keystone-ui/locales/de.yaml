@@ -2412,7 +2412,7 @@ setting:
   sidebarShowInstances: Instanzliste anzeigen
   sidebarShowInstancesHint: Instanzen und Ordner direkt in der Seitenleiste anzeigen.
   sidebarModpackVersion: Modpack-Version anzeigen
-  sidebarModpackVersionDescription: Die aufgezeichnete Modpack-Version nach dem Instanznamen in der Seitenleiste anzeigen. Instanzen ohne aufgezeichnete Version behalten ihren einfachen Namen.
+  sidebarModpackVersionDescription: Die aufgezeichnete Modpack-Version nach dem Instanznamen anzeigen. Instanzen ohne aufgezeichnete Version behalten ihren einfachen Namen.
   sidebarShowAddInstance: Schaltfläche „Instanz hinzufügen“ anzeigen
   sidebarShowAddInstanceHint: Schnellschaltfläche zum Erstellen einer Instanz (+) in der Seitenleiste anzeigen.
   sidebarNotchStyle: Notch-Dock-Stil

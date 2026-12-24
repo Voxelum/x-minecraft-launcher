@@ -2413,7 +2413,7 @@ setting:
   sidebarShowInstances: インスタンス一覧を表示
   sidebarShowInstancesHint: インスタンスとフォルダをサイドバー内に直接表示します。
   sidebarModpackVersion: Modpack バージョンを表示
-  sidebarModpackVersionDescription: サイドバーのインスタンス名に、記録済みの Modpack バージョンを追加表示します。バージョンが記録されていないインスタンスは通常の名前のままです。
+  sidebarModpackVersionDescription: インスタンス名に、記録済みの Modpack バージョンを追加表示します。バージョンが記録されていないインスタンスは通常の名前のままです。
   sidebarShowAddInstance: インスタンス追加ボタンを表示
   sidebarShowAddInstanceHint: サイドバーにクイックインスタンス作成 (+) ボタンを表示します。
   sidebarNotchStyle: ノッチのドックスタイル

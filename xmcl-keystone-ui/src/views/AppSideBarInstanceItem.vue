@@ -82,7 +82,7 @@ import { useInstanceServerStatus } from '../composables/serverStatus'
 import { vContextMenu } from '../directives/contextMenu'
 import { BuiltinImages } from '../constant'
 import { kInstances } from '@/composables/instances'
-import { useSidebarModpackVersion } from '@/composables/sidebarModpackVersion'
+import { useModpackVersionSuffix } from '@/composables/modpackVersionSuffix'
 import AppSideBarGroupItemIndicator from './AppSideBarGroupItemIndicator.vue'
 import { isDraggingInstance, useGroupDragDropState } from '@/composables/instanceGroup'
 import { vSharedTooltip } from '@/directives/sharedTooltip'
@@ -101,7 +101,7 @@ const { isLaunching, isRunning, launch } = injection(kInstanceLaunchCoordinator)
 const { isServerRunning } = useRunningServers()
 const { onClick: onLaunchClick } = injection(kLaunchButton)
 const instance = computed(() => instances.value.find((i) => i.path === props.path))
-const { versions: modpackVersions } = useSidebarModpackVersion(computed(() => props.path), instance)
+const { versions: modpackVersions } = useModpackVersionSuffix(computed(() => props.path), instance)
 const name = computed(() => {
   if (!instance.value) return ''
   const base = instance.value.name || (instance.value.runtime.minecraft ? `Minecraft ${instance.value.runtime.minecraft}` : '')

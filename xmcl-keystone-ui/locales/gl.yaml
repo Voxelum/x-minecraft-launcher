@@ -2322,7 +2322,7 @@ setting:
   sidebarShowInstances: Amosar lista de instancias
   sidebarShowInstancesHint: Amosar as túas instancias e cartafoles directamente dentro da barra lateral.
   sidebarModpackVersion: Amosar a versión do modpack
-  sidebarModpackVersionDescription: Amosar a versión rexistrada do modpack após o nome da instancia na barra lateral. As instancias sen versión rexistrada manteñen o seu nome simple.
+  sidebarModpackVersionDescription: Amosar a versión rexistrada do modpack após o nome da instancia. As instancias sen versión rexistrada manteñen o seu nome simple.
   sidebarShowAddInstance: Amosar botón de engadir instancia
   sidebarShowAddInstanceHint: Amosar o botón rápido para crear instancia (+) na barra lateral.
   sidebarNotchStyle: Estilo de ancoraxe do Notch

@@ -2485,7 +2485,7 @@ setting:
   sidebarShowInstances: 顯示實例清單
   sidebarShowInstancesHint: 直接在側邊欄中顯示您的實例與資料夾。
   sidebarModpackVersion: 顯示模組包版本
-  sidebarModpackVersionDescription: 在側邊欄的執行個體名稱後顯示已記錄的模組包版本。未記錄版本的執行個體將保持原有名稱。
+  sidebarModpackVersionDescription: 執行個體名稱後顯示已記錄的模組包版本。未記錄版本的執行個體將保持原有名稱。
   sidebarShowAddInstance: 顯示新增實例按鈕
   sidebarShowAddInstanceHint: 在側邊欄中顯示快速建立實例 (+) 按鈕。
   sidebarNotchStyle: 缺口停靠樣式

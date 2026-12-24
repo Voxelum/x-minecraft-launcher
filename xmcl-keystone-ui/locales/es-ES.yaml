@@ -2401,7 +2401,7 @@ setting:
   sidebarShowInstances: Mostrar lista de instancias
   sidebarShowInstancesHint: Muestra tus instancias y carpetas directamente en la barra lateral.
   sidebarModpackVersion: Mostrar versión del modpack
-  sidebarModpackVersionDescription: Mostrar la versión registrada del modpack después del nombre de la instancia en la barra lateral. Las instancias sin versión registrada conservan su nombre simple.
+  sidebarModpackVersionDescription: Mostrar la versión registrada del modpack después del nombre de la instancia. Las instancias sin versión registrada conservan su nombre simple.
   sidebarShowAddInstance: Mostrar botón de añadir instancia
   sidebarShowAddInstanceHint: Muestra el botón rápido de crear instancia (+) en la barra lateral.
   sidebarNotchStyle: Estilo de anclaje de la muesca

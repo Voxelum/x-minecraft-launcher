@@ -2371,7 +2371,7 @@ setting:
   sidebarShowInstances: Példánylista megjelenítése
   sidebarShowInstancesHint: A példányok és mappák megjelenítése közvetlenül az oldalsávon.
   sidebarModpackVersion: Modpack verzió megjelenítése
-  sidebarModpackVersionDescription: A modpack rögzített verziójának megjelenítése az instance neve után az oldalsávban. A rögzített verzió nélküli instancek megőrzik az egyszerű nevüket.
+  sidebarModpackVersionDescription: A modpack rögzített verziójának megjelenítése az instance neve után. A rögzített verzió nélküli instancek megőrzik az egyszerű nevüket.
   sidebarShowAddInstance: Példány hozzáadása gomb megjelenítése
   sidebarShowAddInstanceHint: A gyors példánylétrehozó (+) gomb megjelenítése az oldalsávon.
   sidebarNotchStyle: Bevágás dokkolási stílusa

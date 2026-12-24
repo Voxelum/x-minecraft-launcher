@@ -2444,7 +2444,7 @@ setting:
   sidebarShowInstances: इंस्टेंस सूची दिखाएँ
   sidebarShowInstancesHint: अपने इंस्टेंस और फ़ोल्डर सीधे साइडबार के अंदर दिखाएँ।
   sidebarModpackVersion: मॉडपैक संस्करण दिखाएँ
-  sidebarModpackVersionDescription: साइडबार में इंस्टेंस नाम के बाद दर्ज मॉडपैक संस्करण दिखाएँ। जिन इंस्टेंस का कोई दर्ज संस्करण नहीं है, उनका साधारण नाम बना रहता है।
+  sidebarModpackVersionDescription: इंस्टेंस नाम के बाद दर्ज मॉडपैक संस्करण दिखाएँ। जिन इंस्टेंस का कोई दर्ज संस्करण नहीं है, उनका साधारण नाम बना रहता है।
   sidebarShowAddInstance: इंस्टेंस जोड़ें बटन दिखाएँ
   sidebarShowAddInstanceHint: साइडबार में त्वरित इंस्टेंस निर्माण (+) बटन दिखाएँ।
   sidebarNotchStyle: नॉच डॉक स्टाइल

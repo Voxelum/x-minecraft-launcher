@@ -3,7 +3,7 @@ import { useDebounceFn } from '@vueuse/core';
 import { InstanceModpackMetadataSchema, InstanceServiceKey } from '@xmcl/runtime-api';
 import { kInstance } from './instance';
 import { useService } from './service';
-import { instanceModpackVersionBus } from './sidebarModpackVersion';
+import { instanceModpackVersionBus } from './modpackVersionSuffix';
 
 export function useInstanceModpackMetadata() {
   const { path } = injection(kInstance)

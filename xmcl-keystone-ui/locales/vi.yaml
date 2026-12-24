@@ -2444,7 +2444,7 @@ setting:
   sidebarShowInstances: Hiển thị danh sách phiên bản
   sidebarShowInstancesHint: Hiển thị trực tiếp các phiên bản và thư mục của bạn bên trong thanh bên.
   sidebarModpackVersion: Hiện phiên bản modpack
-  sidebarModpackVersionDescription: Hiện phiên bản modpack đã ghi sau tên instance trong thanh bên. Instance chưa ghi phiên bản sẽ giữ tên thường.
+  sidebarModpackVersionDescription: Hiện phiên bản modpack đã ghi sau tên instance. Instance chưa ghi phiên bản sẽ giữ tên thường.
   sidebarShowAddInstance: Hiển thị nút Thêm phiên bản
   sidebarShowAddInstanceHint: Hiển thị nút tạo nhanh phiên bản (+) trên thanh bên.
   sidebarNotchStyle: Kiểu neo tai thỏ (Notch)

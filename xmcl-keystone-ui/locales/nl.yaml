@@ -2320,7 +2320,7 @@ setting:
   sidebarShowInstances: Instantielijst tonen
   sidebarShowInstancesHint: Instanties en mappen rechtstreeks in de zijbalk weergeven.
   sidebarModpackVersion: Modpackversie weergeven
-  sidebarModpackVersionDescription: De vastgelegde modpackversie na de instantienaam in de zijbalk weergeven. Instanties zonder vastgelegde versie houden hun eenvoudige naam.
+  sidebarModpackVersionDescription: De vastgelegde modpackversie na de instantienaam weergeven. Instanties zonder vastgelegde versie houden hun eenvoudige naam.
   sidebarShowAddInstance: Knop voor instantie toevoegen tonen
   sidebarShowAddInstanceHint: De snelle knop (+) voor het maken van een instantie in de zijbalk weergeven.
   sidebarNotchStyle: Inkeping-dockstijl

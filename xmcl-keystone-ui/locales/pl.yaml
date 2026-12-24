@@ -2463,7 +2463,7 @@ setting:
   sidebarShowInstances: Pokaż listę instancji
   sidebarShowInstancesHint: Wyświetlaj swoje instancje i foldery bezpośrednio na pasku bocznym.
   sidebarModpackVersion: Pokaż wersję modpacka
-  sidebarModpackVersionDescription: Pokazuje zapisaną wersję modpacka po nazwie instancji na pasku bocznym. Instancje bez zapisanej wersji zachowują zwykłą nazwę.
+  sidebarModpackVersionDescription: Pokazuje zapisaną wersję modpacka po nazwie instancji. Instancje bez zapisanej wersji zachowują zwykłą nazwę.
   sidebarShowAddInstance: Pokaż przycisk dodawania instancji
   sidebarShowAddInstanceHint: Wyświetlaj przycisk szybkiego tworzenia instancji (+) na pasku bocznym.
   sidebarNotchStyle: Styl dokowania wycięcia

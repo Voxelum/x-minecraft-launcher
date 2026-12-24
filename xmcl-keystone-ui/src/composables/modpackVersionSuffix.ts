@@ -7,7 +7,7 @@ import { useService } from './service'
 
 /**
  * Emitted with an instance path after its modpack metadata (including the
- * recorded pack version) is saved, so the sidebar version cache refreshes
+ * recorded pack version) is saved, so the version cache refreshes
  * immediately instead of waiting for the next instance mutation.
  */
 export const instanceModpackVersionBus = useEventBus<string>('instance-modpack-version')
@@ -19,14 +19,15 @@ const DEFAULT_MODEPACK_VERSION = '0.0.1'
 const modpackVersions = shallowReactive(new Map<string, string>())
 
 /**
- * Sidebar pack-version suffix state for one instance. While the global
- * toggle is enabled the recorded version is fetched lazily and cached; the
- * cache refreshes when the toggle turns on, when the instance object is
- * replaced by an edit (a new identity means instance.json changed), and when
- * the settings page saves new metadata. Turning the toggle off clears the
- * cached entry so the suffix disappears immediately.
+ * Pack-version suffix state for one instance (sidebar items and the
+ * instance page header). While the global toggle is enabled the recorded
+ * version is fetched lazily and cached; the cache refreshes when the toggle
+ * turns on, when the instance object is replaced by an edit (a new identity
+ * means instance.json changed), and when the settings page saves new
+ * metadata. Turning the toggle off clears the cached entry so the suffix
+ * disappears immediately.
  */
-export function useSidebarModpackVersion(path: Ref<string>, instance: Ref<{ path: string } | undefined>) {
+export function useModpackVersionSuffix(path: Ref<string>, instance: Ref<{ path: string } | undefined>) {
   const { getInstanceModpackMetadata } = useService(InstanceServiceKey)
   const { state: settingsState } = injection(kSettingsState)
   const enabled = computed(() => settingsState.value?.sidebarModpackVersion ?? false)
