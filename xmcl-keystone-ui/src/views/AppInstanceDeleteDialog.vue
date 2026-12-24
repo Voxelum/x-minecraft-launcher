@@ -68,22 +68,39 @@
       <v-divider class="mx-4 mt-n2" />
 
       <v-card-actions class="px-5 py-3">
-        <v-btn variant="text" rounded="pill" @click="isShown = false">
-          {{ t('delete.no') }}
-        </v-btn>
-        <v-spacer />
-        <v-btn
-          color="error"
-          variant="flat"
-          rounded="pill"
-          class="font-semibold px-4"
-          :loading="deleting"
-          :disabled="!!blocked"
-          @click="doDelete"
-        >
-          <v-icon start size="18"> delete </v-icon>
-          {{ t('delete.yes') }}
-        </v-btn>
+        <!-- While the instance is running or launching, deletion is blocked:
+             offer only an acknowledgement instead of dead No/Delete buttons.
+             `blocked` is reactive, so the pair returns if the instance exits
+             while the dialog is open. -->
+        <template v-if="blocked">
+          <v-spacer />
+          <v-btn
+            color="primary"
+            variant="flat"
+            rounded="pill"
+            class="font-semibold px-4"
+            @click="isShown = false"
+          >
+            {{ t('shared.ok') }}
+          </v-btn>
+        </template>
+        <template v-else>
+          <v-btn variant="text" rounded="pill" @click="isShown = false">
+            {{ t('delete.no') }}
+          </v-btn>
+          <v-spacer />
+          <v-btn
+            color="error"
+            variant="flat"
+            rounded="pill"
+            class="font-semibold px-4"
+            :loading="deleting"
+            @click="doDelete"
+          >
+            <v-icon start size="18"> delete </v-icon>
+            {{ t('delete.yes') }}
+          </v-btn>
+        </template>
       </v-card-actions>
     </v-card>
   </v-dialog>

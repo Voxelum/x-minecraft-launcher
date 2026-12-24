@@ -182,6 +182,22 @@
               <v-chip v-if="statusVersionVisible" size="small" color="secondary" variant="tonal" prepend-icon="tag" v-shared-tooltip="() => t('server.statusVersionHint')">
                 {{ serverStatusData.version.name }}
               </v-chip>
+              <!-- Effective launch Java. Deliberately *not* ping-gated like the
+                   version chip: Java assignment is a user decision and the
+                   Minecraft version is a poor proxy for it (1.7.10 packs may
+                   demand a modern Java), so it stays visible while stopped. -->
+              <v-chip
+                v-if="serverJavaRecord"
+                size="small"
+                color="secondary"
+                variant="tonal"
+                prepend-icon="coffee"
+                class="cursor-pointer"
+                v-shared-tooltip="serverJavaRecord.path"
+                @click="router.push('/base-setting')"
+              >
+                Java {{ serverJavaRecord.majorVersion }}
+              </v-chip>
               <v-chip
                 size="small"
                 color="secondary"
@@ -903,6 +919,24 @@ const targetJava = useInstanceJava(
   javaContext.all,
   computed(() => settingsState.state.value?.globalJava),
 )
+// The server instance's own effective Java (manual pick, else auto-detected),
+// surfaced as the "Java 17" chip on the status card. Mirrors the join-target
+// resolution above but pinned to this instance with no resolved client
+// version — the resolver keys off the server's detected runtime instead.
+const serverJava = useInstanceJava(
+  instance,
+  computed(() => undefined),
+  javaContext.all,
+  computed(() => settingsState.state.value?.globalJava),
+)
+// Only chip out a real, resolvable Java: the resolver yields `undefined` when
+// nothing fully matches (auto mode) and `majorVersion: -1` for a pinned path
+// that no longer resolves. Both cases stay silent here; Base Settings shows
+// the proper error states.
+const serverJavaRecord = computed(() => {
+  const rec = serverJava.status.value?.java
+  return rec && rec.majorVersion > 0 ? rec : undefined
+})
 const targetMods = useInstanceMods(
   computed(() => launchTarget.value.path),
   computed(() => launchTarget.value.runtime),
