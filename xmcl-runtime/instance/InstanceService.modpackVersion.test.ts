@@ -1,0 +1,147 @@
+import { Instance } from '@xmcl/instance'
+import { InstanceState } from '@xmcl/runtime-api'
+import { ensureDir, mkdtemp, pathExists, readJson, realpath, rm, writeJson } from 'fs-extra'
+import { tmpdir } from 'os'
+import { join } from 'path'
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
+
+vi.mock('~/app', () => ({
+  Inject: () => () => { },
+  LauncherAppKey: Symbol('LauncherAppKey'),
+  PathResolver: class { },
+  kGameDataPath: Symbol('kGameDataPath'),
+}))
+
+vi.mock('~/infra', () => ({
+  ImageStorage: class { },
+  Tasks: class { },
+  kTasks: Symbol('kTasks'),
+}))
+
+vi.mock('~/install', () => ({
+  VersionMetadataService: class { },
+}))
+
+const { InstanceService } = await import('./InstanceService')
+
+function createInstance(path: string, name: string, upstream?: unknown): Instance {
+  return {
+    name,
+    author: '',
+    description: '',
+    version: '',
+    edition: 'java',
+    runtime: {
+      minecraft: '1.20.1',
+      forge: '',
+      fabricLoader: '',
+      optifine: '',
+      quiltLoader: '',
+      neoForged: '',
+      labyMod: '',
+    },
+    icon: '',
+    url: '',
+    fileApi: '',
+    playtime: 0,
+    lastPlayedDate: 0,
+    creationDate: Date.now(),
+    lastAccessDate: Date.now(),
+    path,
+    ...(upstream ? { upstream: upstream as Instance['upstream'] } : {}),
+  }
+}
+
+describe('InstanceService modpack version inheritance', () => {
+  let appDataPath: string
+  let clientPath: string
+  let serverPath: string
+
+  beforeEach(async () => {
+    appDataPath = await realpath(await mkdtemp(join(tmpdir(), 'xmcl-instance-modpack-')))
+    clientPath = join(appDataPath, 'instances', 'client')
+    serverPath = join(appDataPath, 'server_instances', 'server')
+    await ensureDir(clientPath)
+    await ensureDir(serverPath)
+  })
+
+  afterEach(async () => {
+    await rm(appDataPath, { recursive: true, force: true })
+  })
+
+  function createService(state: InstanceState) {
+    const logger = { log: vi.fn(), warn: vi.fn(), error: vi.fn() }
+    const app = {
+      appDataPath,
+      registryDisposer: vi.fn(),
+      minecraftDataPath: appDataPath,
+      getLogger: () => logger,
+      controller: { broadcast: vi.fn() },
+      mutex: { of: vi.fn() },
+      fetch: vi.fn(),
+    }
+    const store = { registerStatic: () => state }
+    const service = new InstanceService(
+      app as any,
+      store as any,
+      {} as any,
+      (...paths: string[]) => join(appDataPath, ...paths),
+      {} as any,
+      {} as any,
+    )
+    return { service, logger }
+  }
+
+  async function writeInstance(path: string, name: string, upstream: unknown, instanceType?: Instance['instanceType']) {
+    await writeJson(join(path, 'instance.json'), {
+      ...createInstance(path, name, upstream),
+      ...(instanceType ? { instanceType } : {}),
+    })
+  }
+
+  test('inherits the recorded version from a same-origin client instance', async () => {
+    const clientUpstream = { type: 'curseforge-modpack', modId: 309939, fileId: 2949164 }
+    await writeInstance(clientPath, 'client', clientUpstream)
+    await writeInstance(serverPath, 'server', { type: 'curseforge-modpack', modId: 309939, fileId: 111 }, 'serverInstance')
+    await writeJson(join(clientPath, 'modpack-metadata.json'), { version: 0, modpackVersion: '2.21' })
+
+    const state = new InstanceState() as InstanceState & { subscribe: ReturnType<typeof vi.fn> }
+    state.subscribe = vi.fn()
+    const { service, logger } = createService(state)
+
+    await service.getSharedInstancesState()
+
+    const metadata = await readJson(join(serverPath, 'modpack-metadata.json'))
+    expect(metadata.modpackVersion).toBe('2.21')
+    expect(logger.log).toHaveBeenCalledWith(expect.stringContaining('Inherited modpack version 2.21'))
+  })
+
+  test('leaves instances without a recorded same-origin version untouched', async () => {
+    await writeInstance(clientPath, 'client', { type: 'curseforge-modpack', modId: 1, fileId: 2 })
+    await writeInstance(serverPath, 'server', { type: 'curseforge-modpack', modId: 999, fileId: 3 }, 'serverInstance')
+
+    const state = new InstanceState() as InstanceState & { subscribe: ReturnType<typeof vi.fn> }
+    state.subscribe = vi.fn()
+    const { service } = createService(state)
+
+    await service.getSharedInstancesState()
+
+    expect(await pathExists(join(serverPath, 'modpack-metadata.json'))).toBe(false)
+  })
+
+  test('never overwrites an already recorded version', async () => {
+    await writeInstance(clientPath, 'client', { type: 'curseforge-modpack', modId: 42, fileId: 2 })
+    await writeInstance(serverPath, 'server', { type: 'curseforge-modpack', modId: 42, fileId: 3 }, 'serverInstance')
+    await writeJson(join(clientPath, 'modpack-metadata.json'), { version: 0, modpackVersion: '2.21' })
+    await writeJson(join(serverPath, 'modpack-metadata.json'), { version: 0, modpackVersion: '9.9' })
+
+    const state = new InstanceState() as InstanceState & { subscribe: ReturnType<typeof vi.fn> }
+    state.subscribe = vi.fn()
+    const { service } = createService(state)
+
+    await service.getSharedInstancesState()
+
+    const metadata = await readJson(join(serverPath, 'modpack-metadata.json'))
+    expect(metadata.modpackVersion).toBe('9.9')
+  })
+})

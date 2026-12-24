@@ -19,6 +19,7 @@ import {
   InstanceServiceKey,
   InstanceState,
   InstancesSchema,
+  isUpstreamIsSameOrigin,
   type LinkedDirectory,
   type LinkedDirectoryConflict,
   type LinkedDirectoryConflictCandidate,
@@ -277,11 +278,12 @@ export class InstanceService extends StatefulService<InstanceState> implements I
           await Promise.all([...instanceWriters.values()].map(w => w.flush()))
         })
 
-        // Recover the modpack version of installed packs from the cached
-        // source archive their lock still references, and queue the legacy
-        // name cleanup. The version write is awaited so the renderer never
-        // sees an unrecorded pack; the rename goes through editInstance,
-        // which awaits this initializer, so it runs after initialization.
+        // Recover the modpack version of installed packs (from the cached
+        // source archive their lock references, an on-disk manifest, or a
+        // same-origin instance) and queue the legacy name cleanup. The
+        // version write is awaited so the renderer never sees an
+        // unrecorded pack; the rename goes through editInstance, which
+        // awaits this initializer, so it runs after initialization.
         await this.#recoverInstalledModpackVersions().catch((e) => this.warn(e))
         if (this.#pendingModpackNameFixes.length) {
           void this.#applyModpackNameFixes()
@@ -430,8 +432,11 @@ export class InstanceService extends StatefulService<InstanceState> implements I
    * Record the modpack version of installed packs. Client packs are read
    * from the cached source archive their instance-lock.json still
    * references; server packs are extracted in place, so their manifest
-   * stays on disk. Idempotent: packs with a recorded (non-default) version
-   * are skipped, so later startups only pay one metadata read per instance.
+   * stays on disk. Instances whose packs ship no version metadata anywhere
+   * (server packs often carry no manifest) then inherit the recorded
+   * version of a same-origin instance. Idempotent: packs with a recorded
+   * (non-default) version are skipped, so later startups only pay one
+   * metadata read per instance.
    */
   async #recoverInstalledModpackVersions() {
     for (const instance of this.state.instances) {
@@ -439,6 +444,13 @@ export class InstanceService extends StatefulService<InstanceState> implements I
         await this.#recoverInstanceModpackVersion(instance.path, instance.name)
       } catch (e) {
         this.warn('Failed to recover modpack version for ' + instance.path + ': ' + e)
+      }
+    }
+    for (const instance of this.state.instances) {
+      try {
+        await this.#inheritModpackVersion(instance.path)
+      } catch (e) {
+        this.warn('Failed to inherit modpack version for ' + instance.path + ': ' + e)
       }
     }
   }
@@ -488,6 +500,36 @@ export class InstanceService extends StatefulService<InstanceState> implements I
       }
     }
     return undefined
+  }
+
+  /**
+   * Server packs often ship no manifest, and CurseForge/Modrinth upstreams
+   * carry no version string either. When an instance has no recorded
+   * version, inherit the one recorded for a same-origin instance instead:
+   * a server pack matches its client modpack through the shared upstream
+   * identity (see isUpstreamIsSameOrigin). The first recorded same-origin
+   * instance in state order wins; recorded versions are never overwritten
+   * and no legacy-name cleanup is derived from inheritance.
+   */
+  async #inheritModpackVersion(instancePath: string) {
+    const metadata = await this.getInstanceModpackMetadata(instancePath)
+    if (metadata?.modpackVersion && metadata.modpackVersion !== '0.0.1') return
+    const upstream = this.state.all[instancePath]?.upstream
+    if (!upstream) return
+    for (const other of this.state.instances) {
+      if (other.path === instancePath) continue
+      const otherUpstream = this.state.all[other.path]?.upstream
+      if (!otherUpstream || !isUpstreamIsSameOrigin(upstream, otherUpstream)) continue
+      const otherMetadata = await this.getInstanceModpackMetadata(other.path)
+      const version = otherMetadata?.modpackVersion
+      if (!version || version === '0.0.1') continue
+      await this.setInstanceModpackMetadata(instancePath, {
+        ...(metadata ?? InstanceModpackMetadataSchema.parse({ version: 0 })),
+        modpackVersion: version,
+      })
+      this.log('Inherited modpack version ' + version + ' for ' + instancePath + ' from ' + other.path)
+      return
+    }
   }
 
   /**
