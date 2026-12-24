@@ -2348,6 +2348,8 @@ setting:
   sidebarShowDividersHint: عرض خطوط فاصلة بين أقسام الشريط الجانبي.
   sidebarShowInstances: إظهار قائمة المثيلات
   sidebarShowInstancesHint: عرض المثيلات والمجلدات الخاصة بك مباشرة داخل الشريط الجانبي.
+  sidebarModpackVersion: إظهار إصدار الحزمة
+  sidebarModpackVersionDescription: إظهار إصدار الحزمة المسجَّل بعد اسم المثيل في الشريط الجانبي. تحافظ المثيلات التي ليس لها إصدار مسجَّل على اسمها المعتاد.
   sidebarShowAddInstance: إظهار زر إضافة مثيل
   sidebarShowAddInstanceHint: عرض زر الإنشاء السريع لمثيل (+) في الشريط الجانبي.
   sidebarNotchStyle: نمط إرساء الشق

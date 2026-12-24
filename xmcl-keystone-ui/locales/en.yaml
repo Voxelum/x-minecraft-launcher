@@ -2542,6 +2542,8 @@ setting:
   sidebarShowDividersHint: Display separator lines between sidebar sections.
   sidebarShowInstances: Show Instances List
   sidebarShowInstancesHint: Display your instances and folders directly inside the sidebar.
+  sidebarModpackVersion: Show Modpack Version
+  sidebarModpackVersionDescription: Show the recorded modpack version after the instance name in the sidebar. Instances without a recorded version keep their plain name.
   sidebarShowAddInstance: Show Add Instance Button
   sidebarShowAddInstanceHint: Display the quick create instance (+) button in the sidebar.
   sidebarNotchStyle: Notch Dock Style

@@ -6,7 +6,7 @@ This file is the contract between the launcher UI in `xmcl-keystone-ui/` and the
 
 If the anchor you need is not here, add a `data-testid="…"` attribute to the corresponding Vue component, then re-run `pnpm gen:testids`.
 
-**Total anchors:** 529 (in 380 Vue files)
+**Total anchors:** 530 (in 380 Vue files)
 
 | Test ID | Defined in |
 |---|---|
@@ -433,6 +433,7 @@ If the anchor you need is not here, add a `data-testid="…"` attribute to the c
 | `server-upstream-update-row` | [`xmcl-keystone-ui/src/views/HomeFooterCard.vue#L92`](../xmcl-keystone-ui/src/views/HomeFooterCard.vue#L92) |
 | `server-worlds` | [`xmcl-keystone-ui/src/views/BaseSettingServerRun.vue#L111`](../xmcl-keystone-ui/src/views/BaseSettingServerRun.vue#L111) |
 | `setting-modrinth-layout` | [`xmcl-keystone-ui/src/views/SettingGlobalUI.vue#L14`](../xmcl-keystone-ui/src/views/SettingGlobalUI.vue#L14) |
+| `setting-sidebar-modpack-version` | [`xmcl-keystone-ui/src/views/SettingGlobalUI.vue#L21`](../xmcl-keystone-ui/src/views/SettingGlobalUI.vue#L21) |
 | `settings-check-update` | [`xmcl-keystone-ui/src/views/SettingUpdate.vue#L28`](../xmcl-keystone-ui/src/views/SettingUpdate.vue#L28) |
 | `settings-page` | [`xmcl-keystone-ui/src/views/Setting.vue#L2`](../xmcl-keystone-ui/src/views/Setting.vue#L2) |
 | `settings-proxy-host` | [`xmcl-keystone-ui/src/views/SettingNetwork.vue#L37`](../xmcl-keystone-ui/src/views/SettingNetwork.vue#L37) |

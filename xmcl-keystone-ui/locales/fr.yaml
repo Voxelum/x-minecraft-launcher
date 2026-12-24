@@ -2425,6 +2425,8 @@ setting:
   sidebarShowDividersHint: Afficher des lignes de séparation entre les sections de la barre latérale.
   sidebarShowInstances: Afficher la liste des instances
   sidebarShowInstancesHint: Afficher vos instances et dossiers directement dans la barre latérale.
+  sidebarModpackVersion: Afficher la version du modpack
+  sidebarModpackVersionDescription: Afficher la version enregistrée du modpack après le nom de l’instance dans la barre latérale. Les instances sans version enregistrée conservent leur nom simple.
   sidebarShowAddInstance: Afficher le bouton d'ajout d'instance
   sidebarShowAddInstanceHint: Afficher le bouton rapide de création d'instance (+) dans la barre latérale.
   sidebarNotchStyle: Style d'ancrage de l'encoche

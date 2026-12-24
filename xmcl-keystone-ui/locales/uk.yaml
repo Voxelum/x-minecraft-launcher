@@ -2344,6 +2344,8 @@ setting:
   sidebarShowDividersHint: Відображати розділювальні лінії між секціями панелі.
   sidebarShowInstances: Показувати список збірок
   sidebarShowInstancesHint: Відображати екземпляри та папки безпосередньо на бічній панелі.
+  sidebarModpackVersion: Показувати версію модпака
+  sidebarModpackVersionDescription: Показувати записану версію модпака після назви інстанса в бічній панелі. Інстанси без записаної версії зберігають звичайну назву.
   sidebarShowAddInstance: Кнопка додавання збірки
   sidebarShowAddInstanceHint: Показувати кнопку швидкого створення екземпляра (+) на панелі.
   sidebarNotchStyle: Тип панелі Notch

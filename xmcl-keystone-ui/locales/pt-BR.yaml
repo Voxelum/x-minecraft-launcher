@@ -2340,6 +2340,8 @@ setting:
   sidebarShowDividersHint: Exibir linhas separadoras entre as seções da barra lateral.
   sidebarShowInstances: Mostrar lista de instâncias
   sidebarShowInstancesHint: Exibir suas instâncias e pastas diretamente na barra lateral.
+  sidebarModpackVersion: Mostrar versão do modpack
+  sidebarModpackVersionDescription: Mostra a versão registrada do modpack após o nome da instância na barra lateral. Instâncias sem versão registrada mantêm o nome simples.
   sidebarShowAddInstance: Mostrar botão de adicionar instância
   sidebarShowAddInstanceHint: Exibir o botão rápido de criar instância (+) na barra lateral.
   sidebarNotchStyle: Estilo de encaixe do entalhe

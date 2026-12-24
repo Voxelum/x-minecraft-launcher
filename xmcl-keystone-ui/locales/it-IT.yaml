@@ -2364,6 +2364,8 @@ setting:
   sidebarShowDividersHint: Mostra linee di separazione tra le sezioni della barra laterale.
   sidebarShowInstances: Mostra elenco istanze
   sidebarShowInstancesHint: Mostra le tue istanze e cartelle direttamente nella barra laterale.
+  sidebarModpackVersion: Mostra versione del modpack
+  sidebarModpackVersionDescription: Mostra la versione registrata del modpack dopo il nome dell’istanza nella barra laterale. Le istanze senza versione registrata mantengono il nome semplice.
   sidebarShowAddInstance: Mostra pulsante aggiungi istanza
   sidebarShowAddInstanceHint: Mostra il pulsante rapido per creare un'istanza (+) nella barra laterale.
   sidebarNotchStyle: Stile di ancoraggio tacca

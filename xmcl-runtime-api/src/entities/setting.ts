@@ -38,6 +38,7 @@ export class Settings implements SettingSchema {
   agentModel = DEFAULT_AGENT_MODEL
   agentApi: AgentProviderApi = DEFAULT_AGENT_API
   linuxTitlebar = false
+  sidebarModpackVersion = false
   windowTranslucent = false
   quickActionShortcut = ''
   agentControlEnabled = true
@@ -140,6 +141,7 @@ export class Settings implements SettingSchema {
     this.agentModel = config.agentModel
     this.agentApi = config.agentApi
     this.linuxTitlebar = config.linuxTitlebar
+    this.sidebarModpackVersion = config.sidebarModpackVersion
     this.windowTranslucent = config.windowTranslucent
     this.enableDedicatedGPUOptimization = config.enableDedicatedGPUOptimization
     this.enableSandbox = config.enableSandbox
@@ -287,6 +289,10 @@ export class Settings implements SettingSchema {
 
   linuxTitlebarSet(enabled: boolean) {
     this.linuxTitlebar = enabled
+  }
+
+  sidebarModpackVersionSet(enabled: boolean) {
+    this.sidebarModpackVersion = enabled
   }
 
   windowTranslucentSet(enabled: boolean) {

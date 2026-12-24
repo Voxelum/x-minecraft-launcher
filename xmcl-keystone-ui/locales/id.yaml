@@ -2443,6 +2443,8 @@ setting:
   sidebarShowDividersHint: Tampilkan garis pemisah antar bagian bilah samping.
   sidebarShowInstances: Tampilkan Daftar Instansi
   sidebarShowInstancesHint: Tampilkan instansi dan folder Anda langsung di dalam bilah samping.
+  sidebarModpackVersion: Tampilkan versi modpack
+  sidebarModpackVersionDescription: Tampilkan versi modpack yang tercatat setelah nama instance di bilah samping. Instance tanpa versi tercatat tetap menggunakan nama biasa.
   sidebarShowAddInstance: Tampilkan Tombol Tambah Instansi
   sidebarShowAddInstanceHint: Tampilkan tombol buat instansi cepat (+) di bilah samping.
   sidebarNotchStyle: Gaya Dock Notch

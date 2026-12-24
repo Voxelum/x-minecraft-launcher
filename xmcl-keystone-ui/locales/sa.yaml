@@ -2441,6 +2441,8 @@ setting:
   sidebarShowDividersHint: पार्श्वपट्टिकाविभागानां मध्ये विभाजकरेखाः दर्शयतु।
   sidebarShowInstances: क्षणसूचीं दर्शयतु
   sidebarShowInstancesHint: स्वकीयान् क्षणान् पुटानि च साक्षात् पार्श्वपट्टिकायां दर्शयतु।
+  sidebarModpackVersion: पाकप्याकेजसंस्करणं दर्शयतु
+  sidebarModpackVersionDescription: पाश्वपट्टिकयोः अनुप्रयोगनामनंतरं दर्शितं पाकप्याकेजसंस्करणं दर्शयतु। येषामनुप्रयोगानां संस्करणं न दर्शितं तेषां साधारणनामैव भवति।
   sidebarShowAddInstance: क्षणयोजनपिञ्जं दर्शयतु
   sidebarShowAddInstanceHint: पार्श्वपट्टिकायां शीघ्रक्षणनिर्माणपिञ्जं (+) दर्शयतु।
   sidebarNotchStyle: नॉच-संयोजनशैली

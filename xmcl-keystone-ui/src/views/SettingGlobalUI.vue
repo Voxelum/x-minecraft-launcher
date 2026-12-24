@@ -16,6 +16,13 @@
         :description="t('setting.modrinthLayoutDescription')"
         icon="view_agenda"
       />
+      <SettingItemSwitcher
+        v-model="sidebarModpackVersion"
+        data-testid="setting-sidebar-modpack-version"
+        :title="t('setting.sidebarModpackVersion')"
+        :description="t('setting.sidebarModpackVersionDescription')"
+        icon="history"
+      />
     </SettingCard>
 
     <SettingCard class="mb-4" :title="t('setting.themeSettings')" icon="style">
@@ -261,6 +268,10 @@ const { state } = injection(kSettingsState)
 const linuxTitlebar = computed({
   get: () => state.value?.linuxTitlebar ?? false,
   set: (v) => state.value?.linuxTitlebarSet(v),
+})
+const sidebarModpackVersion = computed({
+  get: () => state.value?.sidebarModpackVersion ?? false,
+  set: (v) => state.value?.sidebarModpackVersionSet(v),
 })
 
 function onSave() {

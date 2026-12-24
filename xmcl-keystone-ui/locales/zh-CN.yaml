@@ -2555,6 +2555,8 @@ setting:
   sidebarShowDividersHint: 在侧边栏各区域之间显示分隔线。
   sidebarShowInstances: 显示实例列表
   sidebarShowInstancesHint: 直接在侧边栏中显示你的实例和文件夹。
+  sidebarModpackVersion: 显示整合包版本
+  sidebarModpackVersionDescription: 在侧边栏的实例名称后显示已记录的整合包版本。未记录版本的实例将保持原有名称。
   sidebarShowAddInstance: 显示新建实例按钮
   sidebarShowAddInstanceHint: 在侧边栏中显示快速创建实例 (+) 按钮。
   sidebarNotchStyle: 凹槽停靠样式

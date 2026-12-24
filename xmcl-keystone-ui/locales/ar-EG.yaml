@@ -2441,6 +2441,8 @@ setting:
   sidebarShowDividersHint: عرض خطوط فاصلة بين أقسام الشريط الجانبي.
   sidebarShowInstances: إظهار قائمة النسخ
   sidebarShowInstancesHint: عرض النسخ والمجلدات بتاعتك مباشرة جوه الشريط الجانبي.
+  sidebarModpackVersion: إظهار إصدار الحزمة
+  sidebarModpackVersionDescription: إظهار إصدار الحزمة المسجل بعد اسم النسخة في الشريط الجانبي. النسخ اللي مفيهاش إصدار مسجل تفضل بالاسم العادي.
   sidebarShowAddInstance: إظهار زرار إضافة نسخة
   sidebarShowAddInstanceHint: عرض زرار إنشاء نسخة بسرعة (+) في الشريط الجانبي.
   sidebarNotchStyle: نمط تثبيت النوتش

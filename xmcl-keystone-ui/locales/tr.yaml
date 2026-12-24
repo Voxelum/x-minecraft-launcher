@@ -2213,6 +2213,8 @@ setting:
   sidebarShowDividersHint: Kenar çubuğu bölümleri arasında ayırıcı çizgiler göster.
   sidebarShowInstances: Örnek Listesini Göster
   sidebarShowInstancesHint: Örneklerinizi ve klasörlerinizi doğrudan kenar çubuğunda göster.
+  sidebarModpackVersion: Modpack sürümünü göster
+  sidebarModpackVersionDescription: Yan çubukta örnek adından sonra kayıtlı modpack sürümünü gösterir. Kayıtlı sürümü olmayan örnekler sade adlarını korur.
   sidebarShowAddInstance: Örnek Ekle Düğmesini Göster
   sidebarShowAddInstanceHint: Kenar çubuğunda hızlı örnek oluşturma (+) düğmesini göster.
   sidebarNotchStyle: Çentik Yerleştirme Stili

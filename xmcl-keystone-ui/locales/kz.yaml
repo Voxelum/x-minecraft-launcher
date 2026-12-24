@@ -2319,6 +2319,8 @@ setting:
   sidebarShowDividersHint: Бүйір тақта бөлімдерінің арасында бөлгіш сызықтарды көрсету.
   sidebarShowInstances: Инстанстар тізімін көрсету
   sidebarShowInstancesHint: Инстанстар мен қалталарды тікелей бүйір тақтада көрсету.
+  sidebarModpackVersion: Модпак нұсқасын көрсету
+  sidebarModpackVersionDescription: Бүйір панелінде инстанс атынан кейін тіркелген модпак нұсқасын көрсетеді. Тіркелген нұсқасы жоқ инстанстар әдеттегі атауын сақтайды.
   sidebarShowAddInstance: Инстанс қосу батырмасын көрсету
   sidebarShowAddInstanceHint: Бүйір тақтада жылдам инстанс жасау (+) батырмасын көрсету.
   sidebarNotchStyle: Ойық бекіту стилі

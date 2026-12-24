@@ -2443,6 +2443,8 @@ setting:
   sidebarShowDividersHint: সাইডবারের অংশগুলোর মধ্যে বিভাজক রেখা প্রদর্শন করুন।
   sidebarShowInstances: ইনস্ট্যান্স তালিকা দেখান
   sidebarShowInstancesHint: আপনার ইনস্ট্যান্স এবং ফোল্ডারগুলো সরাসরি সাইডবারের ভেতরে প্রদর্শন করুন।
+  sidebarModpackVersion: মডপ্যাক সংস্করণ দেখান
+  sidebarModpackVersionDescription: সাইডবারে ইনস্ট্যান্সের নামের পরে রেকর্ড করা মডপ্যাক সংস্করণ দেখান। যেসব ইনস্ট্যান্সের রেকর্ড করা সংস্করণ নেই, তারা সাধারণ নামেই থাকে।
   sidebarShowAddInstance: ইনস্ট্যান্স যোগ বাটন দেখান
   sidebarShowAddInstanceHint: সাইডবারে দ্রুত ইনস্ট্যান্স তৈরির (+) বাটন প্রদর্শন করুন।
   sidebarNotchStyle: নচ ডক স্টাইল
