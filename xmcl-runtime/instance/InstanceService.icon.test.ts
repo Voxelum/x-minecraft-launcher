@@ -1,8 +1,9 @@
 import { Instance } from '@xmcl/instance'
 import { InstanceState } from '@xmcl/runtime-api'
-import { ensureDir, mkdtemp, pathExists, readFile, readJson, realpath, rm, writeFile } from 'fs-extra'
+import { ensureDir, mkdtemp, pathExists, readFile, readJson, realpath, rm, writeFile, writeJson } from 'fs-extra'
+import filenamify from 'filenamify'
 import { tmpdir } from 'os'
-import { join } from 'path'
+import { dirname, join } from 'path'
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 
 vi.mock('~/app', () => ({
@@ -210,5 +211,91 @@ describe('InstanceService icon storage', () => {
     expect(state.all[path].icon).toBe(`http://launcher/media?path=${join(path, 'icon.gif')}`)
     expect((await readJson(join(path, 'instance.json'))).icon).toBe('icon.gif')
     expect(await readFile(join(path, 'icon.gif'))).toEqual(animatedGif)
+  })
+
+  test('re-anchors the icon media URL when an instance is renamed', async () => {
+    const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=', 'base64')
+    await writeFile(join(instancePath, 'icon.png'), png)
+    const state = new InstanceState() as InstanceState & { subscribe: ReturnType<typeof vi.fn> }
+    state.subscribe = vi.fn()
+    state.instanceAdd(createInstance(instancePath))
+    state.all[instancePath].icon = `http://launcher/media?path=${join(instancePath, 'icon.png')}`
+    const service = createService(state)
+    const editSpy = vi.spyOn(state, 'instanceEdit')
+
+    const newPath = join(dirname(instancePath), filenamify('Renamed Pack', { replacement: '_' }))
+    await service.editInstance({
+      instancePath,
+      name: 'Renamed Pack',
+    })
+
+    expect(await pathExists(newPath)).toBe(true)
+    expect(state.all[instancePath]).toBeUndefined()
+    // The in-memory media URL follows the moved folder...
+    expect(state.all[newPath].icon).toBe(`http://launcher/media?path=${join(newPath, 'icon.png')}`)
+    // ...and the edit broadcast carries it so renderers drop the stale URL.
+    expect(editSpy).toHaveBeenCalledWith(expect.objectContaining({
+      path: newPath,
+      icon: `http://launcher/media?path=${join(newPath, 'icon.png')}`,
+    }))
+  })
+
+  test('re-anchors an in-memory serverIcon media URL when an instance is renamed', async () => {
+    const state = new InstanceState() as InstanceState & { subscribe: ReturnType<typeof vi.fn> }
+    state.subscribe = vi.fn()
+    state.instanceAdd(createInstance(instancePath))
+    // `createInstance` leaves the picker value as an absolute media URL in
+    // memory until the next edit or restart.
+    state.all[instancePath].serverConfig = {
+      serverIcon: `http://launcher/media?path=${join(instancePath, 'server-icon.png')}`,
+    } as any
+    const service = createService(state)
+    const editSpy = vi.spyOn(state, 'instanceEdit')
+
+    const newPath = join(dirname(instancePath), filenamify('Renamed Server', { replacement: '_' }))
+    await service.editInstance({ instancePath, name: 'Renamed Server' })
+
+    expect(state.all[newPath].serverConfig?.serverIcon).toBe(`http://launcher/media?path=${join(newPath, 'server-icon.png')}`)
+    expect(editSpy).toHaveBeenCalledWith(expect.objectContaining({
+      path: newPath,
+      serverConfig: expect.objectContaining({
+        serverIcon: `http://launcher/media?path=${join(newPath, 'server-icon.png')}`,
+      }),
+    }))
+  })
+
+  test('keeps a relative serverIcon untouched when an instance is renamed', async () => {
+    const state = new InstanceState() as InstanceState & { subscribe: ReturnType<typeof vi.fn> }
+    state.subscribe = vi.fn()
+    state.instanceAdd(createInstance(instancePath))
+    state.all[instancePath].serverConfig = { serverIcon: 'server-icon.png' } as any
+    const service = createService(state)
+
+    const newPath = join(dirname(instancePath), filenamify('Renamed Server', { replacement: '_' }))
+    await service.editInstance({ instancePath, name: 'Renamed Server' })
+
+    // Relative values are rename-safe and must keep their on-disk format.
+    expect(state.all[newPath].serverConfig?.serverIcon).toBe('server-icon.png')
+  })
+
+  test('self-heals an icon URL poisoned by a former rename on load', async () => {
+    const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=', 'base64')
+    await writeFile(join(instancePath, 'icon.png'), png)
+    const staleUrl = `http://launcher/media?path=${join(appDataPath, 'instances', 'Renamed Away', 'icon.png')}`
+    await writeJson(join(instancePath, 'instance.json'), {
+      ...createInstance(instancePath),
+      // Match the folder name so the load-time folder migration stays inert.
+      name: 'test',
+      icon: staleUrl,
+    })
+    const state = new InstanceState() as InstanceState & { subscribe: ReturnType<typeof vi.fn> }
+    state.subscribe = vi.fn()
+    const service = createService(state)
+
+    expect(await service.loadInstance(instancePath)).toBe(true)
+
+    // The stale URL points at a folder that no longer exists; the icon file
+    // inside the current folder is picked up instead of staying broken.
+    expect(state.all[instancePath].icon).toBe(`http://launcher/media?path=${join(instancePath, 'icon.png')}`)
   })
 })

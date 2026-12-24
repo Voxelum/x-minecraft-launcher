@@ -450,6 +450,18 @@ export class InstanceService extends StatefulService<InstanceState> implements I
     // path so the renderer can display them.
     instance.icon = resolveInstanceIcon(instance.icon, instance.path)
 
+    // Self-heal an icon poisoned by a rename on a build that did not re-anchor
+    // the media URL: the persisted value can be an absolute media URL pointing
+    // at the pre-rename folder. When that file is gone but the same file name
+    // exists inside the current folder, re-anchor to it.
+    const staleMediaPath = getMediaIconPath(instance.icon)
+    if (staleMediaPath && !existsSync(staleMediaPath)) {
+      const candidate = join(instance.path, basename(staleMediaPath))
+      if (existsSync(candidate)) {
+        instance.icon = toMediaIconUrl(candidate)
+      }
+    }
+
     this.state.instanceAdd(instance)
 
     this.log(`Loaded instance ${instance.path}`)
@@ -871,6 +883,10 @@ export class InstanceService extends StatefulService<InstanceState> implements I
       }
     }
 
+    // Set when the rename block moved the folder, so the edit broadcast can
+    // carry the re-anchored icon even if no other field changed.
+    let renamedFrom: string | undefined
+    let serverIconReanchored = false
     if (options.name) {
       if (this.isUnderManaged(instancePath)) {
         const newPath = join(dirname(instancePath), filenamify(options.name, { replacement: '_' }))
@@ -890,6 +906,33 @@ export class InstanceService extends StatefulService<InstanceState> implements I
               this.log(`Migrate instance ${instancePath} -> ${newPath}`)
               await rename(instancePath, newPath)
               this.state.instanceMove({ from: instancePath, to: newPath })
+              // The in-memory icon is an absolute media URL resolved against
+              // the folder at load time. Re-anchor it to the moved folder --
+              // otherwise the renderer keeps requesting the pre-rename path,
+              // and the metadata write serializes the stale URL back into
+              // `instance.json` verbatim (it points outside the new folder,
+              // so `serializeInstanceIcon` keeps it as-is).
+              const moved = this.state.all[newPath]
+              if (moved?.icon) {
+                moved.icon = resolveInstanceIcon(serializeInstanceIcon(moved.icon, instancePath), newPath)
+              }
+              // `serverIcon` is stored relative on disk, but `createInstance`
+              // leaves the absolute media URL in memory until the next edit or
+              // restart. Re-anchor it only when it points inside the moved
+              // folder; relative and external values are rename-safe and keep
+              // their format.
+              if (moved?.serverConfig) {
+                const rawServerIcon = moved.serverConfig.serverIcon
+                const serverIconPath = rawServerIcon ? getMediaIconPath(rawServerIcon) : undefined
+                if (serverIconPath && serverIconPath.startsWith(instancePath + sep)) {
+                  moved.serverConfig = {
+                    ...moved.serverConfig,
+                    serverIcon: toMediaIconUrl(join(newPath, relative(instancePath, serverIconPath))),
+                  }
+                  serverIconReanchored = true
+                }
+              }
+              renamedFrom = instancePath
               this.#onRenamedInstancePath?.(instancePath, newPath)
               if (this.selectedInstance === instancePath) {
                 this.selectedInstance = newPath
@@ -926,7 +969,7 @@ export class InstanceService extends StatefulService<InstanceState> implements I
       }
     }
 
-    if (Object.keys(result).length > 0) {
+    if (Object.keys(result).length > 0 || renamedFrom) {
       this.log(
         `Modify instance ${instancePath} (${options.name}) ${JSON.stringify(result, null, 4)}.`,
       )
@@ -940,6 +983,17 @@ export class InstanceService extends StatefulService<InstanceState> implements I
       for (const key of Object.keys(result)) {
         const value = (result as any)[key]
         payload[key] = value === undefined ? null : value
+      }
+      if (renamedFrom) {
+        const movedInst = this.state.all[instancePath]
+        if (movedInst?.icon) {
+          // Broadcast the re-anchored icon so renderers drop the pre-rename URL.
+          payload.icon = movedInst.icon
+        }
+        if (serverIconReanchored && movedInst?.serverConfig) {
+          // Same for the in-game server-list icon reference.
+          payload.serverConfig = { ...movedInst.serverConfig }
+        }
       }
       this.state.instanceEdit(payload as any)
     }
