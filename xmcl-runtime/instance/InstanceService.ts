@@ -37,7 +37,7 @@ import { constants, existsSync } from 'fs'
 import { access, ensureDir, readdir, readlink, readJson, rename, rm, stat, writeFile, writeJson } from 'fs-extra'
 import { basename, dirname, extname, isAbsolute, join, relative, resolve, sep } from 'path'
 import { Inject, LauncherAppKey, kGameDataPath, type PathResolver } from '~/app'
-import { ImageStorage, kTasks, Tasks } from '~/infra'
+import { ImageStorage, kTasks, Tasks, ZipManager } from '~/infra'
 import { VersionMetadataService } from '~/install/VersionMetadataService'
 import { ExposeServiceKey, ServiceStateManager, Singleton, StatefulService } from '~/service'
 import { validateDirectory } from '~/util/validate'
@@ -47,6 +47,10 @@ import { getMediaIconPath, resolveInstanceIcon, serializeInstanceIcon, toMediaIc
 import { requireObject, requireString } from '../util/object'
 import { getTracker } from '~/util/taskHelper'
 import { getJavaReferenceGate } from '~/java/javaReferenceGate'
+import { readEntry } from '@xmcl/unzip'
+import { findPackManifestEntry, getLockZipPath, getPackManifestName } from '~/modpack/utils/lockPackSource'
+import { getModpackSourceVersion } from '~/modpack/utils/getModpackSourceVersion'
+import { parseManifestJson } from '~/modpack/utils/parseManifestJson'
 
 const INSTANCES_FOLDER = 'instances'
 const SERVER_INSTANCES_FOLDER = 'server_instances'
@@ -79,6 +83,9 @@ export class InstanceService extends StatefulService<InstanceState> implements I
   #metadataWriter?: RestoreWriter
   private selectedInstance = ''
   #onRenamedInstancePath?: (oldPath: string, newPath: string) => void
+  // Legacy name-with-version display names collected during initialization,
+  // applied once the initializer settles (editInstance awaits it).
+  #pendingModpackNameFixes: Array<{ path: string; name: string; matched: string }> = []
 
   constructor(
     @Inject(LauncherAppKey) app: LauncherApp,
@@ -269,6 +276,16 @@ export class InstanceService extends StatefulService<InstanceState> implements I
           await metadataWriter.flush()
           await Promise.all([...instanceWriters.values()].map(w => w.flush()))
         })
+
+        // Recover the modpack version of installed packs from the cached
+        // source archive their lock still references, and queue the legacy
+        // name cleanup. The version write is awaited so the renderer never
+        // sees an unrecorded pack; the rename goes through editInstance,
+        // which awaits this initializer, so it runs after initialization.
+        await this.#recoverInstalledModpackVersions().catch((e) => this.warn(e))
+        if (this.#pendingModpackNameFixes.length) {
+          void this.#applyModpackNameFixes()
+        }
       },
     )
     const gate = getRestoreGate(app)
@@ -406,6 +423,67 @@ export class InstanceService extends StatefulService<InstanceState> implements I
       return writeJson(metadataPath, InstanceModpackMetadataSchema.parse(metadata))
     } else {
       return rm(metadataPath, { force: true }).catch(() => undefined)
+    }
+  }
+
+  /**
+   * Record the modpack version of installed packs from the cached source
+   * archive their instance-lock.json still references. Idempotent: packs
+   * with a recorded (non-default) version are skipped, so later startups
+   * only pay one metadata read per instance.
+   */
+  async #recoverInstalledModpackVersions() {
+    for (const instance of this.state.instances) {
+      try {
+        await this.#recoverInstanceModpackVersion(instance.path, instance.name)
+      } catch (e) {
+        this.warn('Failed to recover modpack version for ' + instance.path + ': ' + e)
+      }
+    }
+  }
+
+  async #recoverInstanceModpackVersion(instancePath: string, currentName: string) {
+    const metadata = await this.getInstanceModpackMetadata(instancePath)
+    if (metadata?.modpackVersion && metadata.modpackVersion !== '0.0.1') return
+    const lock = await readJson(join(instancePath, 'instance-lock.json')).catch(() => undefined)
+    const zipPath = getLockZipPath(lock)
+    if (!zipPath || !existsSync(zipPath)) return
+    const zipManager = await this.app.registry.getOrCreate(ZipManager)
+    const zip = await zipManager.open(zipPath)
+    const entryName = findPackManifestEntry(Object.keys(zip.entries))
+    if (!entryName) return
+    const manifest = parseManifestJson(await readEntry(zip.file, zip.entries[entryName]))
+    const version = getModpackSourceVersion(manifest)
+    if (!version) return
+    await this.setInstanceModpackMetadata(instancePath, {
+      ...(metadata ?? InstanceModpackMetadataSchema.parse({ version: 0 })),
+      modpackVersion: version,
+    })
+    this.log('Recorded modpack version ' + version + ' for ' + instancePath)
+    // The old resolver appended -version to imported names. Clean it up
+    // only on an exact artifact match; user-styled names stay untouched.
+    const name = getPackManifestName(manifest)
+    if (name && currentName === name + '-' + version) {
+      this.#pendingModpackNameFixes.push({ path: instancePath, name, matched: currentName })
+    }
+  }
+
+  /**
+   * Apply the deferred legacy-name cleanup collected during initialization.
+   * A fix is skipped when the instance disappeared or was renamed while the
+   * launcher was starting.
+   */
+  async #applyModpackNameFixes() {
+    const fixes = this.#pendingModpackNameFixes.splice(0)
+    for (const fix of fixes) {
+      try {
+        const instance = this.state.all[fix.path]
+        if (!instance || instance.name !== fix.matched) continue
+        this.log('Normalize legacy modpack name ' + fix.path + ' -> ' + fix.name)
+        await this.editInstance({ instancePath: fix.path, name: fix.name })
+      } catch (e) {
+        this.warn('Failed to normalize modpack name for ' + fix.path + ': ' + e)
+      }
     }
   }
 
