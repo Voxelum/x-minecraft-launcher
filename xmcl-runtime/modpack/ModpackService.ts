@@ -78,6 +78,7 @@ import { persistMmcStandaloneVersion } from '../util/mmcStandaloneVersion'
 import { ZipTrackerEvents, writeZipFile } from '../util/zip'
 import { createCurseforgeHandler } from './utils/curseforgeHandler'
 import { exportOfflineModpack } from './utils/exportOffline'
+import { getModpackSourceVersion } from './utils/getModpackSourceVersion'
 import { createMcbbsHandler } from './utils/mcbbsHandler'
 import { createMmcHandler } from './utils/mmcHandler'
 import { createModrinthHandler } from './utils/modrinthHandler'
@@ -575,11 +576,34 @@ export class ModpackService extends AbstractService implements IModpackService {
       throw installError
     }
 
+    // Record the source pack version for the sidebar suffix and the modpack
+    // settings page; in-place updates refresh it from the new manifest.
+    await this.#recordModpackSourceVersion(path, manifest).catch((e) => {
+      this.warn(e)
+    })
+
     return {
       instancePath: path,
       version: options.version,
       runtime: instance.runtime!,
     }
+  }
+
+  /**
+   * Persist the pack version carried by the source manifest into the
+   * instance's modpack metadata. Fresh imports and in-place updates both
+   * funnel through here; manifests without a usable version (MultiMC,
+   * Technic) leave the recorded value untouched.
+   */
+  async #recordModpackSourceVersion(instancePath: string, manifest: unknown) {
+    const version = getModpackSourceVersion(manifest)
+    if (!version) return
+    const previous = await this.instanceService.getInstanceModpackMetadata(instancePath)
+    if (previous?.modpackVersion === version) return
+    await this.instanceService.setInstanceModpackMetadata(instancePath, {
+      ...(previous ?? createDefaultModpackMetadata()),
+      modpackVersion: version,
+    })
   }
 
   private async getInstanceLockLookup(instancePath: string): Promise<Record<string, InstanceFile>> {
