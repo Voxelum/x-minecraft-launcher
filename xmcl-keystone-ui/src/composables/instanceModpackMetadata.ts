@@ -3,6 +3,7 @@ import { useDebounceFn } from '@vueuse/core';
 import { InstanceModpackMetadataSchema, InstanceServiceKey } from '@xmcl/runtime-api';
 import { kInstance } from './instance';
 import { useService } from './service';
+import { instanceModpackVersionBus } from './sidebarModpackVersion';
 
 export function useInstanceModpackMetadata() {
   const { path } = injection(kInstance)
@@ -41,6 +42,7 @@ export function useInstanceModpackMetadata() {
     if (!instancePath || !ready.value) return
     dirty = false
     await setInstanceModpackMetadata(instancePath, JSON.parse(JSON.stringify(modpackMetadata)))
+    instanceModpackVersionBus.emit(instancePath)
   }
 
   watch(path, (instancePath) => {

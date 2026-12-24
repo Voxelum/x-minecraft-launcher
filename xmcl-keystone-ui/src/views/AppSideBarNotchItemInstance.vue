@@ -6,6 +6,7 @@ import { kInstances } from '@/composables/instances'
 import { kLaunchButton } from '@/composables/launchButton'
 import { useRunningServers } from '@/composables/runningServers'
 import { useInjectSidebarSettings } from '@/composables/sidebarSettings'
+import { useSidebarModpackVersion } from '@/composables/sidebarModpackVersion'
 import { getInstanceIcon } from '@/util/favicon'
 import { injection } from '@/util/inject'
 import { useInstanceServerStatus } from '../composables/serverStatus'
@@ -25,12 +26,15 @@ const { onClick: onLaunchClick } = injection(kLaunchButton)
 const { isInstancePinned } = useInjectSidebarSettings()
 
 const instance = computed(() => instances.value.find((i) => i.path === props.path))
+const { versions: modpackVersions } = useSidebarModpackVersion(computed(() => props.path), instance)
 const isPinned = computed(() => isInstancePinned(props.path))
 const name = computed(() => {
   if (!instance.value) return ''
   const base = instance.value.name || (instance.value.runtime.minecraft ? `Minecraft ${instance.value.runtime.minecraft}` : '')
+  const version = modpackVersions.get(props.path)
+  const withVersion = version ? base + ' - ' + version : base
   const folder = getInstanceDuplicateFolder(instance.value)
-  return folder ? `${base} (${folder})` : base
+  return folder ? withVersion + ' (' + folder + ')' : withVersion
 })
 const runtimes = computed(() => {
   const inst = instance.value
