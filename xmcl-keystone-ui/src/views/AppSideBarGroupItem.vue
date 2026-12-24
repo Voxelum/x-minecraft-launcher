@@ -110,7 +110,7 @@
 </template>
 
 <script lang="ts" setup>
-import { isDraggingInstance, useGroupDragDropState } from '@/composables/instanceGroup'
+import { isDraggingInstance, useGroupDragDropState, useSidebarGroupExpansion } from '@/composables/instanceGroup'
 import { kInstances } from '@/composables/instances'
 import {
   useClassicSidebarTooltipDirection,
@@ -120,7 +120,7 @@ import { getInstanceIcon } from '@/util/favicon'
 import AppSideBarInstanceItem from './AppSideBarInstanceItem.vue'
 import { injection } from '@/util/inject'
 import AppSideBarGroupItemIndicator from './AppSideBarGroupItemIndicator.vue'
-import { notNullish, useLocalStorage } from '@vueuse/core'
+import { notNullish } from '@vueuse/core'
 import { vContextMenu } from '@/directives/contextMenu'
 import { ContextMenuItem } from '@/composables/contextMenu'
 import { useDialog } from '@/composables/dialog'
@@ -140,17 +140,11 @@ const instances = computed(() => {
     .filter(notNullish)
   return result
 })
-const expandedGroups = useLocalStorage<Record<string, boolean>>('sidebar:expandedGroups', {}, { writeDefaults: false })
-const expanded = computed(() => expandedGroups.value[props.group.id] === true)
+const { isGroupExpanded, toggleGroupExpanded } = useSidebarGroupExpansion()
+const expanded = computed(() => isGroupExpanded(props.group.id))
 
 const onClick = () => {
-  const groups = { ...expandedGroups.value }
-  if (expanded.value) {
-    delete groups[props.group.id]
-  } else {
-    groups[props.group.id] = true
-  }
-  expandedGroups.value = groups
+  toggleGroupExpanded(props.group.id)
 }
 
 const onDragStart = (e: DragEvent) => {

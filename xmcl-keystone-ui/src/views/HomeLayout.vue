@@ -12,7 +12,7 @@
     <!-- This is to fix strange hover color issue... -->
     <router-view v-slot="{ Component }">
       <transition name="view-fade" mode="out-in" @after-enter="end" @leave="start">
-        <component :is="Component" v-if="pageVisible" :key="path" />
+        <component :is="Component" v-if="pageVisible" :key="viewKey" />
       </transition>
     </router-view>
 
@@ -27,6 +27,7 @@
 
 <script lang="ts" setup>
 import { kInstance } from '@/composables/instance'
+import { instanceSelectionMoveBus } from '@/composables/instances'
 import { usePresence } from '@/composables/presence'
 import { kCompact, useCompactScroll } from '@/composables/scrollTop'
 import { useBlockSharedTooltip } from '@/composables/sharedTooltip'
@@ -77,6 +78,27 @@ onUnmounted(() => {
 })
 
 const { isServer, instance, path } = injection(kInstance)
+
+// The mounted page is keyed on the selection path so switching instances
+// remounts it (with the view fade). A folder move — e.g. a rename — remaps
+// the path to the very same instance; hold the key steady so the page is
+// neither remounted nor faded for it.
+const viewKey = ref(path.value)
+let pendingSelectionMove: { from: string; to: string } | null = null
+const stopSelectionMove = instanceSelectionMoveBus.on((e) => {
+  pendingSelectionMove = e
+})
+onUnmounted(() => {
+  stopSelectionMove()
+})
+watch(path, (newPath, oldPath) => {
+  if (pendingSelectionMove && pendingSelectionMove.from === oldPath && pendingSelectionMove.to === newPath) {
+    pendingSelectionMove = null
+    return
+  }
+  pendingSelectionMove = null
+  viewKey.value = newPath
+})
 
 // Routes that only exist for client instances; a server instance parked on
 // any of them is a transient mismatch until the sync below corrects it.

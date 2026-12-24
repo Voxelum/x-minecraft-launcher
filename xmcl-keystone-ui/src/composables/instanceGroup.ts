@@ -2,7 +2,7 @@ import { injection } from '@/util/inject'
 import { get } from '@vueuse/core'
 import { InstanceGroupData, InstanceGroupDataOrString } from '@xmcl/runtime-api'
 import type { MaybeRef } from 'vue'
-import { onMounted, ref } from 'vue'
+import { onMounted, ref, watch } from 'vue'
 import { kInstances } from './instances'
 import { kTheme } from './theme'
 import { autoGroupConfig, reconcileInstanceGroups } from './instanceAutoGroup'
@@ -16,12 +16,95 @@ export enum OverState {
 export type InstanceOrGroupData = InstanceGroupDataOrString
 
 /**
+ * Replace an instance path in the saved sidebar layout, keeping its exact
+ * position (top-level entry index or membership index inside its folder).
+ * A managed-root rename emits `instanceMove`, and the migrated
+ * `instanceGroupsSet` arrives as a separate sync message — without this,
+ * the reconcile pass (which watches `instances`) can run in between, treat
+ * the old path as a deletion and refile the instance somewhere else.
+ * Returns `undefined` when the path is not found, so callers can skip the
+ * assignment.
+ */
+export function migrateInstanceGroupLayout(
+  groups: InstanceOrGroupData[],
+  from: string,
+  to: string,
+): InstanceOrGroupData[] | undefined {
+  let touched = false
+  const next = groups.map((item): InstanceOrGroupData => {
+    if (typeof item === 'string') {
+      if (item === from) {
+        touched = true
+        return to
+      }
+      return item
+    }
+    const idx = item.instances.indexOf(from)
+    if (idx === -1) return item
+    touched = true
+    const instances = [...item.instances]
+    instances[idx] = to
+    return { ...item, instances }
+  })
+  return touched ? next : undefined
+}
+
+/**
  * Global flag indicating whether an instance (or instance-group) is currently
  * being dragged. Used by the sidebar scroll container to enable mouse-wheel
  * scrolling while a drag is in progress (native HTML5 drag-and-drop does not
  * scroll containers automatically). See gh #1396.
  */
 export const isDraggingInstance = ref(false)
+
+const EXPANDED_GROUPS_STORAGE_KEY = 'sidebar:expandedGroups'
+
+function readExpandedGroups(): Record<string, boolean> {
+  try {
+    const raw = localStorage.getItem(EXPANDED_GROUPS_STORAGE_KEY)
+    const parsed = raw ? JSON.parse(raw) : null
+    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? (parsed as Record<string, boolean>) : {}
+  } catch {
+    return {}
+  }
+}
+
+/**
+ * Shared map of expanded sidebar folder ids (group id -> true). A module-level
+ * ref, like `isDraggingInstance`, so the folder items and the scroll-to-selected
+ * logic read and write the same reactive state: programmatically expanding a
+ * folder (e.g. to reveal a newly grouped instance) must reach the rendered
+ * folder, which per-component `useLocalStorage` refs cannot do.
+ */
+export const expandedSidebarGroups = ref<Record<string, boolean>>(readExpandedGroups())
+
+watch(expandedSidebarGroups, (value) => {
+  try {
+    localStorage.setItem(EXPANDED_GROUPS_STORAGE_KEY, JSON.stringify(value))
+  } catch {
+  }
+}, { deep: true, flush: 'sync' })
+
+export function useSidebarGroupExpansion() {
+  const isGroupExpanded = (id: string) => expandedSidebarGroups.value[id] === true
+
+  const setGroupExpanded = (id: string, expanded: boolean) => {
+    if (isGroupExpanded(id) === expanded) return
+    const next = { ...expandedSidebarGroups.value }
+    if (expanded) {
+      next[id] = true
+    } else {
+      delete next[id]
+    }
+    expandedSidebarGroups.value = next
+  }
+
+  const toggleGroupExpanded = (id: string) => {
+    setGroupExpanded(id, !isGroupExpanded(id))
+  }
+
+  return { isGroupExpanded, setGroupExpanded, toggleGroupExpanded }
+}
 
 export function useGroupDragDropState(emit: (event: 'arrange' | 'group' | 'drop-save', data: any) => void, inside?: MaybeRef<boolean | undefined>) {
   const dragging = ref(false)

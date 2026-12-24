@@ -216,7 +216,7 @@
 import { useDialog } from '@/composables/dialog'
 import { useInstanceGroup, useInstanceGroupDefaultColor } from '@/composables/instanceGroup'
 import { AddInstanceDialogKey } from '@/composables/instanceTemplates'
-import { kInstances } from '@/composables/instances'
+import { instanceSelectionMoveBus, kInstances } from '@/composables/instances'
 import {
   useSidebarContextMenu,
   useSidebarItemCatalog,
@@ -314,8 +314,20 @@ function tryScrollSelected(): boolean {
   }
   return false
 }
+// A rename remap keeps the same instance selected and its row in place —
+// re-arming the scroll would make the sidebar jump for a selection that
+// never changed. The store emits the bus synchronously inside its
+// `instanceMove` replay, before the watcher below is flushed.
+let skipMoveScroll = false
+const stopSelectionMove = instanceSelectionMoveBus.on(() => {
+  skipMoveScroll = true
+})
 watch(selectedInstance, async () => {
   await nextTick()
+  if (skipMoveScroll) {
+    skipMoveScroll = false
+    return
+  }
   pendingScroll = true
   tryScrollSelected()
 }, { immediate: true })
@@ -334,6 +346,7 @@ watch(instanceListEl, (el) => {
   }
 }, { immediate: true })
 onBeforeUnmount(() => {
+  stopSelectionMove()
   listObserver.disconnect()
   cancelAnimationFrame(scrollRaf)
 })
