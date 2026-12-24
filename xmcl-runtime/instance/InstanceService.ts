@@ -919,6 +919,12 @@ export class InstanceService extends StatefulService<InstanceState> implements I
     if (!ext) ext = 'png'
     const iconPath = join(instancePath, `icon.${ext}`)
     if (resolve(source) !== resolve(iconPath)) {
+      // Fail before touching the existing icon when the source is gone: a
+      // copy that cannot run must not delete the icon it replaces (e.g. a
+      // stale pre-rename media URL whose folder has already moved).
+      if (!existsSync(source)) {
+        throw new Error(`Instance icon source does not exist: ${source}`)
+      }
       await ensureDir(instancePath)
       await rm(iconPath, { force: true }).catch(() => undefined)
       await linkOrCopyFile(source, iconPath)
@@ -1234,10 +1240,37 @@ export class InstanceService extends StatefulService<InstanceState> implements I
       }
     }
 
+    // A rename can race an open edit form: the submitted payload may still
+    // carry the pre-rename icon URL (the move broadcast updates the store,
+    // but an already-built payload keeps the stale value). It references the
+    // same file inside the moved folder, so re-anchor it before the diff --
+    // otherwise the stale URL looks like a changed icon, the store callback
+    // deletes the moved file first, and the copy from the vanished old path
+    // fails and wipes the icon entirely.
+    if (renamedFrom) {
+      const from = renamedFrom
+      const reanchoredIcon = (icon: string | undefined) => {
+        if (!icon) return icon
+        const mediaPath = getMediaIconPath(icon)
+        if (!mediaPath?.startsWith(from + sep)) return icon
+        return resolveInstanceIcon(serializeInstanceIcon(icon, from), instancePath)
+      }
+      if (options.icon !== undefined) {
+        options.icon = reanchoredIcon(options.icon)
+      }
+      if (options.serverConfig?.serverIcon !== undefined) {
+        options.serverConfig = {
+          ...options.serverConfig,
+          serverIcon: reanchoredIcon(options.serverConfig.serverIcon),
+        }
+      }
+    }
+
     const result = await computeInstanceEditChanges(state, options, async (path: string) =>
       this.#storeInstanceIcon(instancePath, path).catch((e) => {
         this.error(e)
-        return ''
+        // Keep the current icon instead of wiping it when storing fails.
+        return state.icon ?? ''
       }),
     )
     if (result.icon) {

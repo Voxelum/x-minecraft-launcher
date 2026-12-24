@@ -331,4 +331,83 @@ describe('InstanceService icon storage', () => {
     expect(await pathExists(instancePath)).toBe(false)
     expect((await readJson(join(newPath, 'instance.json'))).icon).toBe('icon.png')
   })
+
+  test('keeps the icon when a rename payload carries the stale pre-rename icon URL', async () => {
+    const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=', 'base64')
+    await writeFile(join(instancePath, 'icon.png'), png)
+    await writeJson(join(instancePath, 'instance.json'), {
+      ...createInstance(instancePath),
+      // Match the folder name so the load-time folder migration stays inert.
+      name: 'test',
+      icon: 'icon.png',
+    })
+    const state = new InstanceState() as InstanceState & { subscribe: ReturnType<typeof vi.fn> }
+    state.subscribe = vi.fn()
+    const service = createService(state)
+
+    expect(await service.loadInstance(instancePath)).toBe(true)
+    // The form the renderer submits can still hold the pre-rename media URL.
+    const staleIcon = `http://launcher/media?path=${join(instancePath, 'icon.png')}`
+
+    const newPath = join(dirname(instancePath), filenamify('Renamed Pack', { replacement: '_' }))
+    await service.editInstance({
+      instancePath,
+      name: 'Renamed Pack',
+      icon: staleIcon,
+    })
+
+    // The stale URL must not be treated as an outside icon to copy in: the
+    // moved file survives and the reference stays anchored to the folder.
+    expect(await pathExists(join(newPath, 'icon.png'))).toBe(true)
+    expect(state.all[newPath].icon).toBe(`http://launcher/media?path=${join(newPath, 'icon.png')}`)
+    expect(await pathExists(instancePath)).toBe(false)
+    expect((await readJson(join(newPath, 'instance.json'))).icon).toBe('icon.png')
+  })
+
+  test('re-anchors a stale serverIcon URL carried by a rename payload', async () => {
+    const state = new InstanceState() as InstanceState & { subscribe: ReturnType<typeof vi.fn> }
+    state.subscribe = vi.fn()
+    state.instanceAdd(createInstance(instancePath))
+    const staleServerIcon = `http://launcher/media?path=${join(instancePath, 'server-icon.png')}`
+    state.all[instancePath].serverConfig = { serverIcon: staleServerIcon } as any
+    const service = createService(state)
+
+    const newPath = join(dirname(instancePath), filenamify('Renamed Server', { replacement: '_' }))
+    await service.editInstance({
+      instancePath,
+      name: 'Renamed Server',
+      serverConfig: { serverIcon: staleServerIcon } as any,
+    })
+
+    // The payload value is re-anchored with the moved folder instead of
+    // persisting a poisoned absolute URL pointing at the old path.
+    expect(state.all[newPath].serverConfig?.serverIcon).toBe(`http://launcher/media?path=${join(newPath, 'server-icon.png')}`)
+  })
+
+  test('keeps the current icon when the incoming icon source is gone', async () => {
+    const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=', 'base64')
+    await writeFile(join(instancePath, 'icon.png'), png)
+    await writeJson(join(instancePath, 'instance.json'), {
+      ...createInstance(instancePath),
+      name: 'test',
+      icon: 'icon.png',
+    })
+    const state = new InstanceState() as InstanceState & { subscribe: ReturnType<typeof vi.fn> }
+    state.subscribe = vi.fn()
+    const service = createService(state)
+
+    expect(await service.loadInstance(instancePath)).toBe(true)
+    const iconUrl = `http://launcher/media?path=${join(instancePath, 'icon.png')}`
+    const goneIcon = `http://launcher/media?path=${join(appDataPath, 'instances', 'Gone', 'icon.png')}`
+
+    await service.editInstance({
+      instancePath,
+      icon: goneIcon,
+    })
+
+    // The failed store must not delete the existing icon, and the reference
+    // must stay on the current icon instead of being wiped.
+    expect(await pathExists(join(instancePath, 'icon.png'))).toBe(true)
+    expect(state.all[instancePath].icon).toBe(iconUrl)
+  })
 })
