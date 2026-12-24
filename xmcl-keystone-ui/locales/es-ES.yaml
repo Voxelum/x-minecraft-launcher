@@ -2095,7 +2095,7 @@ server:
   usageTitle: Uso Del Servidor
   usageMemory: "{used} de {total} de memoria"
   iconTitle: Icono del servidor
-  iconHint: Se muestra como icono en la lista de servidores dentro del juego. Se crea como server-icon.png en el próximo inicio; si está vacía, se usa el icono de la instancia.
+  iconHint: Se muestra como icono en la lista de servidores dentro del juego. Se crea como server-icon.png en el próximo inicio. Si está vacía, se usa el icono de la instancia.
   iconPick: Elegir imagen…
   join: Unirse
   joinWith: Unirse con

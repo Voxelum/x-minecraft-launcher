@@ -1985,7 +1985,7 @@ server:
   usageTitle: Utilizzo Del Server
   usageMemory: "{used} di {total} di memoria"
   iconTitle: Icona del server
-  iconHint: Mostrata come icona nella lista server in gioco. Creata come server-icon.png al prossimo avvio; se vuota, usa l'icona dell'istanza.
+  iconHint: Mostrata come icona nella lista server in gioco. Creata come server-icon.png al prossimo avvio. Se vuota, usa l'icona dell'istanza.
   iconPick: Scegli immagine…
   join: Entra
   joinWith: Entra con

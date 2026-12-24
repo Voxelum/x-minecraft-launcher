@@ -2149,7 +2149,7 @@ server:
   usageTitle: Penggunaan Server
   usageMemory: "{used} dari {total} memori"
   iconTitle: Ikon server
-  iconHint: Ditampilkan sebagai ikon daftar server di dalam game. Dibuat sebagai server-icon.png pada peluncuran berikutnya; jika kosong, ikon instance digunakan.
+  iconHint: Ditampilkan sebagai ikon daftar server di dalam game. Dibuat sebagai server-icon.png pada peluncuran berikutnya. Jika kosong, ikon instance digunakan.
   iconPick: Pilih gambar…
   join: Bergabung
   joinWith: Bergabung dengan

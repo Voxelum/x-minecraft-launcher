@@ -2024,7 +2024,7 @@ server:
   usageTitle: Serverauslastung
   usageMemory: "{used} von {total} Speicher"
   iconTitle: Server-Icon
-  iconHint: Wird als Icon der Serverliste im Spiel angezeigt. Wird beim nächsten Start als server-icon.png angelegt; ohne Auswahl greift das Instanz-Icon.
+  iconHint: Wird als Icon der Serverliste im Spiel angezeigt. Wird beim nächsten Start als server-icon.png angelegt. Ohne Auswahl greift das Instanz-Icon.
   iconPick: Bild auswählen…
   join: Beitreten
   joinWith: Beitreten mit

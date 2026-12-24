@@ -1,40 +1,13 @@
 <template>
-  <SettingCard :title="t('version.name', 2)" icon="layers">
-    <template v-if="setup === 'missingLoader' || setup === 'missingFiles'">
-      <div class="text-caption opacity-70">
-        {{ setup === 'missingLoader' ? t('server.packLoaderHint') : t('server.packBundledHint') }}
-      </div>
-      <ModloaderSelector :data="data" :versions="[]" :show-local="false" server-only />
-    </template>
-    <template v-else-if="setup">
-      <div class="d-flex flex-column gap-1">
-        <div class="d-flex flex-row items-center gap-2">
-          <v-icon size="small">xmcl:minecraft</v-icon>
-          <span>Minecraft {{ instance.runtime.minecraft }}</span>
-        </div>
-        <div v-if="instance.runtime.forge" class="d-flex flex-row items-center gap-2">
-          <v-icon size="small">xmcl:forge</v-icon>
-          <span>Forge {{ instance.runtime.forge }}</span>
-        </div>
-        <div v-if="instance.runtime.neoForged" class="d-flex flex-row items-center gap-2">
-          <v-icon size="small">xmcl:neoForged</v-icon>
-          <span>NeoForge {{ instance.runtime.neoForged }}</span>
-        </div>
-        <div v-if="instance.runtime.fabricLoader" class="d-flex flex-row items-center gap-2">
-          <v-icon size="small">xmcl:fabric</v-icon>
-          <span>Fabric {{ instance.runtime.fabricLoader }}</span>
-        </div>
-        <div v-if="instance.runtime.quiltLoader" class="d-flex flex-row items-center gap-2">
-          <v-icon size="small">xmcl:quilt</v-icon>
-          <span>Quilt {{ instance.runtime.quiltLoader }}</span>
-        </div>
-      </div>
-      <div class="text-caption opacity-70 mt-4">
-        {{ setupHint }}
-      </div>
-    </template>
-  </SettingCard>
+  <div class="base-setting-col-left">
+  <AppChangeServerIconCard
+    :icon="serverIconDisplay"
+    :fallback-icon="bundledServerIconUrl"
+    @update:icon="persistServerIcon"
+  />
+  </div>
 
+  <div class="base-setting-col-left">
   <SettingCard
     :title="t('server.propertiesTitle')"
     :subtitle="t('dedicatedServer.settingsNextStartHint')"
@@ -198,6 +171,7 @@
       </div>
     </div>
   </SettingCard>
+  </div>
 
   <SettingCard :title="t('setting.minecraftOptions')" icon="tune">
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -261,9 +235,9 @@
 
 <script setup lang="ts">
 import SettingCard from '@/components/SettingCard.vue'
+import AppChangeServerIconCard from '@/components/AppChangeServerIconCard.vue'
 import BaseSettingGlobalLabel from '@/components/BaseSettingGlobalLabel.vue'
 import LaunchArgumentsPreviewDialog from '@/components/LaunchArgumentsPreviewDialog.vue'
-import ModloaderSelector from '@/components/ModloaderSelector.vue'
 import { kInstance } from '@/composables/instance'
 import { InstanceEditInjectionKey } from '@/composables/instanceEdit'
 import { kInstanceLaunch } from '@/composables/instanceLaunch'
@@ -272,12 +246,12 @@ import { useService } from '@/composables/service'
 import { kUserContext } from '@/composables/user'
 import { getErrorMessage } from '@/util/error'
 import { injection } from '@/util/inject'
-import { LaunchServiceKey, type ServerWhitelistPlayer } from '@xmcl/runtime-api'
+import { InstanceServiceKey, LaunchServiceKey, type ServerWhitelistPlayer } from '@xmcl/runtime-api'
 import { vSharedTooltip } from '@/directives/sharedTooltip'
 
 const { t } = useI18n()
 const { instance, path } = injection(kInstance)
-const { data, mcOptions, vmOptions, javaPath, isGlobalMcOptions, isGlobalVmOptions, preExecuteCommand, isGlobalPreExecuteCommand, resetPreExecuteCommand, resetMcOptions } =
+const {mcOptions, vmOptions, javaPath, isGlobalMcOptions, isGlobalVmOptions, preExecuteCommand, isGlobalPreExecuteCommand, resetPreExecuteCommand, resetMcOptions } =
   injection(InstanceEditInjectionKey)
 const { push } = useRouter()
 const gotoSetting = () => {
@@ -287,7 +261,6 @@ const { userProfile } = injection(kUserContext)
 const { generateLaunchOptions } = injection(kInstanceLaunch)
 const {
   generateServerPackArguments,
-  getServerPackSetup,
   getServerProperties,
   setServerProperty,
   getServerWhitelist,
@@ -295,20 +268,9 @@ const {
   removeServerWhitelistPlayer,
 } = useService(LaunchServiceKey)
 const { notify } = useNotifier()
+const { editInstance } = useService(InstanceServiceKey)
 const preview = ref<string[]>([])
 const isPreviewShown = ref(false)
-const setup = ref<'ready' | 'bundled' | 'missingLoader' | 'missingFiles' | 'incomplete'>()
-// 'ready' means the launcher already exists in the server folder; 'bundled'
-// means the pack only ships the installer (or ServerStarterJar) which is
-// provisioned on first start. Keep the hint accurate for both states.
-const setupHint = computed(() => {
-  switch (setup.value) {
-    case 'incomplete': return t('server.packLoaderIncomplete')
-    case 'bundled': return t('server.packBundledHint')
-    default: return t('server.packVersionsHint')
-  }
-})
-
 // Full editor for `server.properties`: the common keys stay on top with
 // dedicated widgets and every other key the file defines is listed
 // alphabetically below. Only changed keys are written, so untouched
@@ -468,25 +430,6 @@ async function removeWhitelistPlayer(player: ServerWhitelistPlayer) {
   }
 }
 
-watch(
-  path,
-  async (value, _old, onCleanup) => {
-    let active = true
-    onCleanup(() => {
-      active = false
-    })
-    setup.value = undefined
-    try {
-      const result = await getServerPackSetup(value)
-      if (active) setup.value = result
-    } catch (error) {
-      if (active)
-        notify({ level: 'error', title: t('version.name', 2), body: getErrorMessage(error) })
-    }
-  },
-  { immediate: true },
-)
-
 async function showPreview() {
   try {
     const options = await generateLaunchOptions(
@@ -518,6 +461,37 @@ async function showPreview() {
 async function openPreview() {
   if (await showPreview()) {
     isPreviewShown.value = true
+  }
+}
+
+// Server-list icon: display resolves the persisted reference (relative path or
+// URL) against the instance folder; picking writes the raw value and the
+// runtime copies it into the instance folder and re-serializes it. The renderer
+// is sandboxed, so the join is done by hand instead of importing node's path.
+const serverIconDisplay = computed(() => {
+  const raw = instance.value.serverConfig?.serverIcon
+  if (!raw) return ''
+  if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(raw)) return raw
+  const base = instance.value.path
+  const sep = base.endsWith('/') || base.endsWith('\\') ? '' : base.includes('\\') ? '\\' : '/'
+  return `http://launcher/media?path=${base}${sep}${raw}`
+})
+// Packs bundle server-icon.png in the instance folder; the pre-launch seed
+// preserves it, so the preview offers it until something else is picked.
+const bundledServerIconUrl = computed(() => {
+  const base = instance.value.path
+  const sep = base.endsWith('/') || base.endsWith('\\') ? '' : base.includes('\\') ? '\\' : '/'
+  return `http://launcher/media?path=${base}${sep}server-icon.png`
+})
+
+async function persistServerIcon(value: string) {
+  try {
+    await editInstance({
+      instancePath: path.value,
+      serverConfig: { ...instance.value.serverConfig, serverIcon: value || undefined },
+    })
+  } catch (error) {
+    notify({ level: 'error', title: t('server.iconTitle'), body: getErrorMessage(error) })
   }
 }
 </script>

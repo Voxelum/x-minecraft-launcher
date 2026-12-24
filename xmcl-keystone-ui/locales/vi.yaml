@@ -2149,7 +2149,7 @@ server:
   usageTitle: Mức Sử Dụng Máy Chủ
   usageMemory: "{used} trên {total} bộ nhớ"
   iconTitle: Biểu tượng máy chủ
-  iconHint: Hiển thị như biểu tượng danh sách server trong game. Được tạo thành server-icon.png ở lần khởi động sau; nếu trống, dùng biểu tượng instance.
+  iconHint: Hiển thị như biểu tượng danh sách server trong game. Được tạo thành server-icon.png ở lần khởi động sau. Nếu trống, dùng biểu tượng instance.
   iconPick: Chọn ảnh…
   join: Tham gia
   joinWith: Tham gia bằng

@@ -1991,7 +1991,7 @@ server:
   usageTitle: Serverhasználat
   usageMemory: "{used} / {total} memória"
   iconTitle: Szerverikon
-  iconHint: A játékban a szerverlista ikonjaként jelenik meg. A következő indításkor server-icon.png néven jön létre; ha üres, az instancia ikonját használja.
+  iconHint: A játékban a szerverlista ikonjaként jelenik meg. A következő indításkor server-icon.png néven jön létre. Ha üres, az instancia ikonját használja.
   iconPick: Kép kiválasztása…
   join: Csatlakozás
   joinWith: "Csatlakozás ezzel:"

@@ -2042,7 +2042,7 @@ server:
   usageTitle: Utilisation Du Serveur
   usageMemory: "{used} de {total} de mémoire"
   iconTitle: Icône du serveur
-  iconHint: Affichée comme icône de la liste de serveurs en jeu. Semée comme server-icon.png au prochain lancement ; l'icône de l'instance sert de repli si vide.
+  iconHint: Affichée comme icône de la liste de serveurs en jeu. Semée comme server-icon.png au prochain lancement. L'icône de l'instance sert de repli si vide.
   iconPick: Choisir une image…
   join: Rejoindre
   joinWith: Rejoindre avec

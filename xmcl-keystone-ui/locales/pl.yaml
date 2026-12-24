@@ -2075,7 +2075,7 @@ server:
   usageTitle: Użycie Serwera
   usageMemory: "{used} z {total} pamięci"
   iconTitle: Ikona serwera
-  iconHint: Wyświetlana jako ikona na liście serwerów w grze. Tworzona jako server-icon.png przy następnym uruchomieniu; gdy pusta, używana jest ikona instancji.
+  iconHint: Wyświetlana jako ikona na liście serwerów w grze. Tworzona jako server-icon.png przy następnym uruchomieniu. Gdy pusta, używana jest ikona instancji.
   iconPick: Wybierz obraz…
   join: Dołącz
   joinWith: Dołącz za pomocą

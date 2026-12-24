@@ -1,11 +1,19 @@
 <script setup lang="ts">
 import { vSharedTooltip } from '@/directives/sharedTooltip'
-import { useVModel } from '@vueuse/core'
+import { useResizeObserver, useVModel } from '@vueuse/core'
+import SettingCard from '@/components/SettingCard.vue'
+import { BuiltinImages } from '@/constant'
 
 const { t } = useI18n()
 const props = defineProps<{
   icon: string
   color?: string
+  /**
+   * Icon shown when nothing is picked yet; packs bundle server-icon.png in
+   * the instance folder and the launch chain preserves it, so the preview
+   * mirrors that instead of jumping straight to the unknown-server glyph.
+   */
+  fallbackIcon?: string
 }>()
 
 const emit = defineEmits<{
@@ -15,6 +23,32 @@ const emit = defineEmits<{
 const iconModel = useVModel(props, 'icon', emit)
 
 const dragOver = ref(false)
+
+// The bundled fallback is probed through the image itself: a missing file
+// makes v-img fire error and the preview falls back to the placeholder.
+const fallbackFailed = ref(false)
+watch(
+  () => [props.icon, props.fallbackIcon],
+  () => {
+    fallbackFailed.value = false
+  },
+)
+const previewSrc = computed(() =>
+  props.icon ||
+  (props.fallbackIcon && !fallbackFailed.value ? props.fallbackIcon : BuiltinImages.unknownServer),
+)
+
+// The preview is a square that spans exactly the picker + gap + icon url
+// stack, so it is measured from the picker column rather than stretched via
+// CSS (aspect-ratio on a stretched flex item resolved against content and
+// lost the square). Below the md breakpoint the row stacks and the preview
+// keeps the fixed 96px square.
+const pickerColumn = ref<HTMLElement>()
+const previewSize = ref(96)
+useResizeObserver(pickerColumn, (entries) => {
+  const height = Math.round(entries[0]?.contentRect?.height ?? 0)
+  previewSize.value = window.innerWidth >= 960 && height > 0 ? height : 96
+})
 
 function pickIconFile() {
   windowController
@@ -51,71 +85,87 @@ function onDrop(event: DragEvent) {
 </script>
 
 <template>
-  <v-card :color="color" class="change-icon-card transition-colors" width="400">
-    <v-card-item>
-      <template #prepend>
-        <v-avatar
-          variant="text"
-          size="48"
-          rounded="lg"
-          class="change-icon-card__preview"
-          :class="{ 'change-icon-card__preview--empty': !iconModel }"
-        >
-          <v-img v-if="iconModel" :src="iconModel" :alt="t('server.iconTitle')" />
-          <v-icon v-else size="24">image</v-icon>
-        </v-avatar>
-      </template>
-      <v-card-title class="text-subtitle-1 pa-0">
-        {{ t('server.iconTitle') }}
-      </v-card-title>
-      <v-card-subtitle class="pa-0 text-caption">
-        {{ t('server.iconHint') }}
-      </v-card-subtitle>
-      <template #append>
-        <v-btn
-          v-shared-tooltip="() => t('modified.reset')"
-          :disabled="!iconModel"
-          icon
-          variant="text"
-          density="comfortable"
-          @click="iconModel = ''"
-        >
-          <v-icon>restart_alt</v-icon>
-        </v-btn>
-      </template>
-    </v-card-item>
-
-    <v-card-text class="pt-0">
-      <div
-        class="change-icon-card__drop mb-3"
-        :class="{ 'change-icon-card__drop--active': dragOver }"
-        @dragover.prevent="dragOver = true"
-        @dragleave.prevent="dragOver = false"
-        @drop.prevent="onDrop"
-        @click="pickIconFile"
+  <SettingCard
+    :title="t('server.iconTitle')"
+    :subtitle="t('server.iconHint')"
+    icon="image"
+    :color="color"
+    class="change-icon-card transition-colors"
+  >
+    <template #header-action>
+      <v-btn
+        v-shared-tooltip="() => t('modified.reset')"
+        :disabled=!iconModel
+        icon
+        variant="text"
+        density="comfortable"
+        @click="iconModel = ''"
       >
-        <v-icon class="mb-1">upload_file</v-icon>
-        <span class="text-caption">
-          {{ t('server.iconPick') }}
-        </span>
-      </div>
+        <v-icon>restore</v-icon>
+      </v-btn>
+    </template>
 
-      <v-text-field
-        v-model="iconModel"
-        :label="t('instance.iconUrl')"
-        hide-details
-        variant="outlined"
-        density="compact"
-        clearable
-        prepend-inner-icon="link"
-      />
-    </v-card-text>
-  </v-card>
+    <div class="flex flex-col items-center gap-3 md:flex-row md:items-center">
+      <div
+        class="change-icon-card__preview flex-shrink-0"
+        :class="{ 'change-icon-card__preview--empty': !iconModel && (!props.fallbackIcon || fallbackFailed) }"
+        :style="{ width: previewSize + 'px', height: previewSize + 'px' }"
+      >
+        <!-- Unknown-server placeholder keeps the preview honest about what
+             the in-game server list shows before an icon is picked. -->
+        <v-img
+          :src="previewSrc"
+          :alt="t('server.iconTitle')"
+          cover
+          @load="fallbackFailed = false"
+          @error="fallbackFailed = true"
+        />
+      </div>
+      <div ref="pickerColumn" class="flex flex-col gap-3 flex-grow-1 min-w-0">
+        <div
+          class="change-icon-card__drop"
+          :class="{ 'change-icon-card__drop--active': dragOver }"
+          @dragover.prevent="dragOver = true"
+          @dragleave.prevent="dragOver = false"
+          @drop.prevent="onDrop"
+          @click="pickIconFile"
+        >
+          <v-icon class="mb-1">upload_file</v-icon>
+          <span class="text-caption">
+            {{ t('server.iconPick') }}
+          </span>
+        </div>
+
+        <v-text-field
+          v-model="iconModel"
+          :label="t('instance.iconUrl')"
+          hide-details
+          variant="outlined"
+          density="compact"
+          clearable
+          prepend-inner-icon="link"
+        />
+      </div>
+    </div>
+  </SettingCard>
 </template>
 
 <style scoped>
+/* Square on purpose: the inline style from previewSize keeps width and
+   height equal at every breakpoint, so the artwork never squashes; the
+   image covers inside the box. */
 .change-icon-card__preview {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   background-color: rgba(var(--v-theme-on-surface), 0.06);
+}
+.change-icon-card__preview :deep(.v-img) {
+  position: absolute;
+  inset: 0;
 }
 .change-icon-card__preview--empty {
   border: 1px dashed var(--color-border, rgba(var(--v-theme-on-surface), 0.24));

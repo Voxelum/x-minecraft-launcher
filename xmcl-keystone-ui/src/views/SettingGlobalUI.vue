@@ -19,7 +19,7 @@
     </SettingCard>
 
     <SettingCard class="mb-4" :title="t('setting.themeSettings')" icon="style">
-      <AppearanceItems :theme="currentTheme" @save="onSave">
+      <AppearanceItems :theme="currentTheme" hide-color-reset @save="onSave">
         <template #before-theme-select>
           <v-btn
             class="mr-3"

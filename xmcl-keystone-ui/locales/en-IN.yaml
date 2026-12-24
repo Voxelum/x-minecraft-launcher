@@ -716,9 +716,9 @@ instance:
   showInstance: Show game folder
   updates: Updates
   useSharedOptions: Use shared game settings
-  useSharedOptionsDesc: This will link the options.txt to a shared file across instance
+  useSharedOptionsDesc: This will link the options.txt to a shared file across instance.
   useSharedServersList: Use shared servers list
-  useSharedServersListDesc: This will link the servers.dat to a shared file across instance
+  useSharedServersListDesc: This will link the servers.dat to a shared file across instance.
   vmOptions: JVM Options
   vmOptionsHint: Extra arguments to pass to the JVM
   vmOptionsMergeMode: Combine JVM Options
@@ -2148,8 +2148,8 @@ server:
   uptime: Uptime {uptime}
   usageTitle: Server Usage
   usageMemory: "{used} of {total} memory"
-  iconTitle: Server icon
-  iconHint: Shown as the in-game server list icon. Seeded as server-icon.png on the next launch; falls back to the instance icon when empty.
+  iconTitle: Server Icon
+  iconHint: Shown as the in-game server list icon. Seeded as server-icon.png on the next launch. Falls back to the instance icon when empty.
   iconPick: Pick image…
   join: Join
   joinWith: Join with
@@ -2172,7 +2172,7 @@ server:
   tabTitle: 'Dedicated Server'
   portInUse: 'Port {port} is already in use. The server might fail to start.'
   propertiesSaved: 'Saved.'
-  propertiesTitle: 'Server properties'
+  propertiesTitle: 'Server Properties'
   whitelist: 'Whitelist'
 serverStatus:
   nohost: Cannot find host!
@@ -2229,7 +2229,7 @@ setting:
   backgroundMusicUrl: Music URL
   backgroundMusicUrlPlaceholder: Enter HTTP/HTTPS URL for music
   backgroundType: Background Type
-  backgroundTypeDescription: Show special effect on background (This may impact performance)
+  backgroundTypeDescription: Show special effect on background (This may impact performance).
   backgroundTypes:
     halo: Halo
     image: Image
@@ -2251,7 +2251,7 @@ setting:
     cardColor: Card Color
     dialogColor: Dialog Color
     fontColor: Font Color
-    description: Change the colors in the theme
+    description: Change the colors in the theme.
     errorColor: Error Color
     name: Theme Color and Blur
     primaryColor: Primary Color

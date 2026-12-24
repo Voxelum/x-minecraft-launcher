@@ -55,6 +55,13 @@ defineProps<{
   flex: 1 1 auto;
   min-width: 0;
 }
+/* Vuetify ships .v-card-subtitle as a single-line ellipsis truncator;
+   setting-card subtitles are full hint sentences, so let them wrap. */
+.setting-card__header-text :deep(.v-card-subtitle) {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+}
 .setting-card__header-action {
   flex-shrink: 0;
   display: flex;

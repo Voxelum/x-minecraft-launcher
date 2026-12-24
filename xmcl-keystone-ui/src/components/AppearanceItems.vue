@@ -9,8 +9,9 @@
       <slot name="before-theme-select" />
     </template>
   </SettingItemSelect>
+  <v-divider v-if="!props.dense" class="my-3" />
   <div class="color-theme-row">
-    <div class="color-theme-row__reset">
+    <div v-if="!hideColorReset" class="color-theme-row__reset">
       <v-tooltip color="warning" location="end">
         <template #activator="{ props: tooltipProps }">
           <v-btn icon variant="text" v-bind="tooltipProps" @click="resetToDefault">
@@ -541,6 +542,11 @@ const props = defineProps<{
   instancePath?: string
 
   dense?: boolean
+  /**
+   * Hide the quick colors-only reset button; consumers that expose a full
+   * reset action (colors and blur) do not need the duplicate.
+   */
+  hideColorReset?: boolean
 }>()
 const { showOpenDialog, showSaveDialog } = windowController
 const { t } = useI18n()

@@ -1946,7 +1946,7 @@ server:
   usageTitle: Servergebruik
   usageMemory: "{used} van {total} geheugen"
   iconTitle: Serverpictogram
-  iconHint: Weergegeven als pictogram in de serverslijst in het spel. Gemaakt als server-icon.png bij de volgende start; bij leeg wordt het instance-pictogram gebruikt.
+  iconHint: Weergegeven als pictogram in de serverslijst in het spel. Gemaakt als server-icon.png bij de volgende start. Bij leeg wordt het instance-pictogram gebruikt.
   iconPick: Afbeelding kiezen…
   join: Deelnemen
   joinWith: Deelnemen met

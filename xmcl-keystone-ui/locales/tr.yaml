@@ -1948,7 +1948,7 @@ server:
   usageTitle: Sunucu Kullanımı
   usageMemory: "{total} belleğin {used} kadarı"
   iconTitle: Sunucu simgesi
-  iconHint: Oyun içi sunucu listesinde simge olarak gösterilir. Sonraki başlatmada server-icon.png olarak oluşturulur; boşsa instance simgesi kullanılır.
+  iconHint: Oyun içi sunucu listesinde simge olarak gösterilir. Sonraki başlatmada server-icon.png olarak oluşturulur. Boşsa instance simgesi kullanılır.
   iconPick: Görsel seç…
   join: Katıl
   joinWith: Şununla katıl
