@@ -1,7 +1,7 @@
 import { beforeEach, expect, it, vi } from 'vitest'
 import { createVNode, type DirectiveBinding, type ObjectDirective, type RendererNode, type VNode } from 'vue'
 
-const mocks = vi.hoisted(() => ({ setValue: vi.fn() }))
+const mocks = vi.hoisted(() => ({ setValue: vi.fn(), hoverAllowed: { value: true } }))
 
 vi.mock('@/composables/sharedTooltip', async () => {
   const { ref, shallowRef } = await import('vue')
@@ -9,6 +9,7 @@ vi.mock('@/composables/sharedTooltip', async () => {
   const blocked = ref(false)
   return {
     useSharedTooltipData: () => ({ stack, blocked, setValue: mocks.setValue }),
+    hoverShowAllowed: () => mocks.hoverAllowed.value,
     pruneTooltipStack: vi.fn(),
   }
 })
@@ -45,6 +46,7 @@ function unmount(element: TooltipElement) {
 beforeEach(() => {
   useSharedTooltipData().stack.value = []
   mocks.setValue.mockClear()
+  mocks.hoverAllowed.value = true
 })
 
 it('does not reschedule an active tooltip when an unrelated row unmounts', () => {
@@ -72,4 +74,19 @@ it('still hides a detached tooltip when another row unmounts', () => {
   expect(mocks.setValue).toHaveBeenLastCalledWith(false)
   expect(useSharedTooltipData().stack.value).toHaveLength(0)
   unmount(detached)
+})
+
+it('does not show on hover while the window is unfocused or reactivating', () => {
+  mocks.hoverAllowed.value = false
+  const element = mount()
+  element.dispatchEvent(new Event('mouseenter'))
+  expect(mocks.setValue).not.toHaveBeenCalled()
+  expect(useSharedTooltipData().stack.value).toHaveLength(0)
+
+  mocks.hoverAllowed.value = true
+  element.dispatchEvent(new Event('mouseenter'))
+  expect(mocks.setValue).toHaveBeenCalledExactlyOnceWith(true)
+  expect(useSharedTooltipData().stack.value).toHaveLength(1)
+
+  unmount(element)
 })
