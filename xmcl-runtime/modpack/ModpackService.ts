@@ -89,6 +89,7 @@ import { downloadCurseforgeServerPack } from './downloadCurseforgeServerPack'
 import { extractServerPack } from './extractServerPack'
 import { detectServerPackRuntime } from './detectServerPackRuntime'
 import { extractModrinthServerPack } from './extractModrinthServerPack'
+import { parseManifestJson } from './utils/parseManifestJson'
 import { getArchiveFiles } from './utils/archiveFiles'
 import { deduplicateInstanceFiles } from '~/util/deduplicateInstanceFiles'
 import { isPngBytes, seedServerIconFromInstanceIcon } from '../launch/serverIcon'
@@ -249,6 +250,51 @@ async function findBundledInstanceIcon(instancePath: string): Promise<string | u
 }
 
 /**
+ * Persist the pack version carried by the source manifest into the instance
+ * modpack metadata. Fresh imports, in-place updates and server pack installs
+ * all funnel through here; manifests without a usable version (MultiMC,
+ * Technic) leave the recorded value untouched. The fallbackVersion argument
+ * covers server packs whose manifest lacks a version field; the Modrinth API
+ * version number is the fallback.
+ */
+async function recordPackSourceVersion(
+  instanceService: InstanceService,
+  instancePath: string,
+  manifest: unknown,
+  fallbackVersion?: string,
+) {
+  const version = getModpackSourceVersion(manifest) ?? fallbackVersion?.trim()
+  if (!version) return
+  const previous = await instanceService.getInstanceModpackMetadata(instancePath)
+  if (previous?.modpackVersion === version) return
+  await instanceService.setInstanceModpackMetadata(instancePath, {
+    ...(previous ?? createDefaultModpackMetadata()),
+    modpackVersion: version,
+  })
+}
+
+/**
+ * Record the pack version of an extracted server pack. Server zips are
+ * extracted in place, so a shipped manifest.json / modrinth.index.json
+ * stays at the instance root and can be read straight from disk.
+ */
+async function recordExtractedServerPackVersion(instanceService: InstanceService, instancePath: string) {
+  for (const name of ['manifest.json', 'modrinth.index.json']) {
+    const bytes = await readFile(join(instancePath, name)).catch(() => undefined)
+    if (!bytes) continue
+    let manifest: unknown
+    try {
+      manifest = parseManifestJson(bytes)
+    } catch {
+      // A malformed manifest must not fail the install; keep scanning.
+      continue
+    }
+    await recordPackSourceVersion(instanceService, instancePath, manifest)
+    return
+  }
+}
+
+/**
  * Provide the abilities to import/export instance from/to modpack
  */
 @ExposeServiceKey(ModpackServiceKey)
@@ -329,6 +375,11 @@ export class ModpackService extends AbstractService implements IModpackService {
         upstream: { type: 'modrinth-modpack', projectId: project.id, versionId: version.id },
         runtime,
       })
+      // Record the pack version for the version suffix; the API version
+      // number is the fallback when the manifest carries none.
+      await recordPackSourceVersion(this.instanceService, path, manifest, version.version_number).catch((e) => {
+        this.warn(e)
+      })
       // Seed the server list icon at install time when the pack ships none.
       await seedServerIconFromInstanceIcon(this.app, path, icon).catch(() => undefined)
       return path
@@ -364,6 +415,10 @@ export class ModpackService extends AbstractService implements IModpackService {
         upstream: { type: 'curseforge-modpack', modId, fileId },
         ...(runtime ? { runtime } : {}),
       })
+      // Record the pack version shipped in the extracted manifest, if any.
+      await recordExtractedServerPackVersion(this.instanceService, path).catch((e) => {
+        this.warn(e)
+      })
       // Seed the server list icon at install time when the pack ships none.
       await seedServerIconFromInstanceIcon(this.app, path, icon).catch(() => undefined)
       return path
@@ -397,6 +452,10 @@ export class ModpackService extends AbstractService implements IModpackService {
         instanceType: 'serverInstance',
         ...(icon ? { icon } : {}),
         ...(runtime ? { runtime } : {}),
+      })
+      // Record the pack version shipped in the extracted manifest, if any.
+      await recordExtractedServerPackVersion(this.instanceService, path).catch((e) => {
+        this.warn(e)
       })
       return path
     } catch (error) {
@@ -576,9 +635,10 @@ export class ModpackService extends AbstractService implements IModpackService {
       throw installError
     }
 
-    // Record the source pack version for the sidebar suffix and the modpack
-    // settings page; in-place updates refresh it from the new manifest.
-    await this.#recordModpackSourceVersion(path, manifest).catch((e) => {
+    // Record the source pack version for the version suffix (sidebar and
+    // instance page) and the modpack settings page; in-place updates refresh
+    // it from the new manifest.
+    await recordPackSourceVersion(this.instanceService, path, manifest).catch((e) => {
       this.warn(e)
     })
 
@@ -587,23 +647,6 @@ export class ModpackService extends AbstractService implements IModpackService {
       version: options.version,
       runtime: instance.runtime!,
     }
-  }
-
-  /**
-   * Persist the pack version carried by the source manifest into the
-   * instance's modpack metadata. Fresh imports and in-place updates both
-   * funnel through here; manifests without a usable version (MultiMC,
-   * Technic) leave the recorded value untouched.
-   */
-  async #recordModpackSourceVersion(instancePath: string, manifest: unknown) {
-    const version = getModpackSourceVersion(manifest)
-    if (!version) return
-    const previous = await this.instanceService.getInstanceModpackMetadata(instancePath)
-    if (previous?.modpackVersion === version) return
-    await this.instanceService.setInstanceModpackMetadata(instancePath, {
-      ...(previous ?? createDefaultModpackMetadata()),
-      modpackVersion: version,
-    })
   }
 
   private async getInstanceLockLookup(instancePath: string): Promise<Record<string, InstanceFile>> {

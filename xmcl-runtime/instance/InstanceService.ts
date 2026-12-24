@@ -34,7 +34,7 @@ import { AnyError, isSystemError } from '@xmcl/utils'
 import filenamify from 'filenamify'
 import { fileTypeFromBuffer, fileTypeFromFile } from 'file-type'
 import { constants, existsSync } from 'fs'
-import { access, ensureDir, readdir, readlink, readJson, rename, rm, stat, writeFile, writeJson } from 'fs-extra'
+import { access, ensureDir, readFile, readdir, readlink, readJson, rename, rm, stat, writeFile, writeJson } from 'fs-extra'
 import { basename, dirname, extname, isAbsolute, join, relative, resolve, sep } from 'path'
 import { Inject, LauncherAppKey, kGameDataPath, type PathResolver } from '~/app'
 import { ImageStorage, kTasks, Tasks, ZipManager } from '~/infra'
@@ -427,10 +427,11 @@ export class InstanceService extends StatefulService<InstanceState> implements I
   }
 
   /**
-   * Record the modpack version of installed packs from the cached source
-   * archive their instance-lock.json still references. Idempotent: packs
-   * with a recorded (non-default) version are skipped, so later startups
-   * only pay one metadata read per instance.
+   * Record the modpack version of installed packs. Client packs are read
+   * from the cached source archive their instance-lock.json still
+   * references; server packs are extracted in place, so their manifest
+   * stays on disk. Idempotent: packs with a recorded (non-default) version
+   * are skipped, so later startups only pay one metadata read per instance.
    */
   async #recoverInstalledModpackVersions() {
     for (const instance of this.state.instances) {
@@ -445,27 +446,48 @@ export class InstanceService extends StatefulService<InstanceState> implements I
   async #recoverInstanceModpackVersion(instancePath: string, currentName: string) {
     const metadata = await this.getInstanceModpackMetadata(instancePath)
     if (metadata?.modpackVersion && metadata.modpackVersion !== '0.0.1') return
+    // Client imports reference their cached source zip in instance-lock.json;
+    // server packs are extracted in place, so their manifest stays on disk.
+    const info = (await this.#packInfoFromLockZip(instancePath))
+      ?? (await this.#packInfoFromManifestFiles(instancePath))
+    if (!info) return
+    await this.setInstanceModpackMetadata(instancePath, {
+      ...(metadata ?? InstanceModpackMetadataSchema.parse({ version: 0 })),
+      modpackVersion: info.version,
+    })
+    this.log('Recorded modpack version ' + info.version + ' for ' + instancePath)
+    // The old resolver appended -version to imported names. Clean it up
+    // only on an exact artifact match; user-styled names stay untouched.
+    if (info.name && currentName === info.name + '-' + info.version) {
+      this.#pendingModpackNameFixes.push({ path: instancePath, name: info.name, matched: currentName })
+    }
+  }
+
+  async #packInfoFromLockZip(instancePath: string): Promise<{ version: string; name?: string } | undefined> {
     const lock = await readJson(join(instancePath, 'instance-lock.json')).catch(() => undefined)
     const zipPath = getLockZipPath(lock)
-    if (!zipPath || !existsSync(zipPath)) return
+    if (!zipPath || !existsSync(zipPath)) return undefined
     const zipManager = await this.app.registry.getOrCreate(ZipManager)
     const zip = await zipManager.open(zipPath)
     const entryName = findPackManifestEntry(Object.keys(zip.entries))
-    if (!entryName) return
+    if (!entryName) return undefined
     const manifest = parseManifestJson(await readEntry(zip.file, zip.entries[entryName]))
     const version = getModpackSourceVersion(manifest)
-    if (!version) return
-    await this.setInstanceModpackMetadata(instancePath, {
-      ...(metadata ?? InstanceModpackMetadataSchema.parse({ version: 0 })),
-      modpackVersion: version,
-    })
-    this.log('Recorded modpack version ' + version + ' for ' + instancePath)
-    // The old resolver appended -version to imported names. Clean it up
-    // only on an exact artifact match; user-styled names stay untouched.
-    const name = getPackManifestName(manifest)
-    if (name && currentName === name + '-' + version) {
-      this.#pendingModpackNameFixes.push({ path: instancePath, name, matched: currentName })
+    return version ? { version, name: getPackManifestName(manifest) } : undefined
+  }
+
+  async #packInfoFromManifestFiles(instancePath: string): Promise<{ version: string; name?: string } | undefined> {
+    for (const name of ['manifest.json', 'modrinth.index.json']) {
+      try {
+        const manifest = parseManifestJson(await readFile(join(instancePath, name)))
+        const version = getModpackSourceVersion(manifest)
+        if (version) return { version, name: getPackManifestName(manifest) }
+      } catch {
+        // Missing or malformed manifests: try the next candidate.
+        continue
+      }
     }
+    return undefined
   }
 
   /**

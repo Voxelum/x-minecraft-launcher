@@ -64,12 +64,18 @@ describe('installCurseforgeServerPack', () => {
       getModFile: vi.fn().mockResolvedValue({ id: 2, modId: 1, gameVersions: ['1.20.1'] }),
     }
     const createInstance = vi.fn(async ({ path }: { path: string }) => path)
+    const setInstanceModpackMetadata = vi.fn()
     const service: ModpackService = Object.create(ModpackService.prototype)
     Reflect.set(service, 'app', { registry: { get: vi.fn().mockResolvedValue(client) } })
     Reflect.set(service, 'getPath', (...paths: string[]) => join(root, ...paths))
-    Reflect.set(service, 'instanceService', { createInstance })
+    Reflect.set(service, 'warn', vi.fn())
+    Reflect.set(service, 'instanceService', {
+      createInstance,
+      getInstanceModpackMetadata: vi.fn().mockResolvedValue(undefined),
+      setInstanceModpackMetadata,
+    })
     service.downloadCurseforgeServerPack = vi.fn().mockResolvedValue(archive)
-    return { root, clientPath, service, createInstance }
+    return { root, clientPath, service, createInstance, setInstanceModpackMetadata }
   }
 
   it('extracts and registers a separate server without modifying client files', async () => {
@@ -87,13 +93,15 @@ describe('installCurseforgeServerPack', () => {
   })
 
   it('stores runtime versions from a ServerPackCreator manifest', async () => {
-    const { service, createInstance } = await fixture(true)
+    const { service, createInstance, setInstanceModpackMetadata } = await fixture(true)
     const path = await service.installCurseforgeServerPack(1, 2)
     expect(createInstance).toHaveBeenCalledWith(expect.objectContaining({
       path,
       runtime: { minecraft: '1.20.1', forge: '47.4.28' },
     }))
     expect(await readFile(join(path, 'manifest.json'), 'utf8')).toContain('serverPackCreatorVersion')
+    // A ServerPackCreator manifest carries no pack version; nothing is recorded.
+    expect(setInstanceModpackMetadata).not.toHaveBeenCalled()
   })
 
   it('removes a reserved server directory if registration fails', async () => {
@@ -138,12 +146,18 @@ describe('installModrinthServerPack', () => {
       }),
     }
     const createInstance = vi.fn(async ({ path }: { path: string }) => path)
+    const setInstanceModpackMetadata = vi.fn()
     const service: ModpackService = Object.create(ModpackService.prototype)
     Reflect.set(service, 'app', {
       registry: { get: vi.fn(async (key: unknown) => (key === ModrinthV2Client ? client : {})) },
     })
     Reflect.set(service, 'getPath', (...paths: string[]) => join(root, ...paths))
-    Reflect.set(service, 'instanceService', { createInstance })
+    Reflect.set(service, 'warn', vi.fn())
+    Reflect.set(service, 'instanceService', {
+      createInstance,
+      getInstanceModpackMetadata: vi.fn().mockResolvedValue(undefined),
+      setInstanceModpackMetadata,
+    })
     vi.mocked(downloadModpackUrl).mockResolvedValue(archive)
 
     const path = await service.installModrinthServerPack('p1', 'v1')
@@ -152,6 +166,11 @@ describe('installModrinthServerPack', () => {
       instanceType: 'serverInstance',
       runtime: expect.objectContaining({ minecraft: '1.20.1', forge: '47.4.28' }),
     }))
+    // The mrpack manifest declares versionId; it is recorded as the pack version.
+    expect(setInstanceModpackMetadata).toHaveBeenCalledWith(
+      path,
+      expect.objectContaining({ modpackVersion: '0.1' }),
+    )
   })
 })
 
@@ -172,6 +191,7 @@ describe('installLocalServerPack', () => {
     loader: boolean,
     archiveName = 'My Pack.zip',
     icon?: { pack?: 'png' | 'webp' | 'junk'; server?: 'png' | 'junk' },
+    manifestVersion?: string,
   ) {
     const root = await mkdtemp(join(tmpdir(), 'xmcl-local-server-'))
     roots.push(root)
@@ -179,6 +199,9 @@ describe('installLocalServerPack', () => {
     const prefix = wrapper ? 'My Pack/' : ''
     const zip = new ZipFile()
     zip.addBuffer(Buffer.from('server mod'), `${prefix}mods/example.jar`)
+    if (manifestVersion) {
+      zip.addBuffer(Buffer.from(JSON.stringify({ name: 'My Pack', version: manifestVersion })), `${prefix}manifest.json`)
+    }
     if (loader) zip.addBuffer(Buffer.from('x'), `${prefix}forge-1.20.1-47.2.0-installer.jar`)
     if (wrapper) zip.addBuffer(Buffer.from('#!/usr/bin/env bash'), `${prefix}start.sh`)
     if (icon?.pack) {
@@ -193,10 +216,16 @@ describe('installLocalServerPack', () => {
     zip.end()
     await writing
     const createInstance = vi.fn(async ({ path }: { path: string }) => path)
+    const setInstanceModpackMetadata = vi.fn()
     const service: ModpackService = Object.create(ModpackService.prototype)
     Reflect.set(service, 'getPath', (...paths: string[]) => join(root, ...paths))
-    Reflect.set(service, 'instanceService', { createInstance })
-    return { root, service, createInstance, archive }
+    Reflect.set(service, 'warn', vi.fn())
+    Reflect.set(service, 'instanceService', {
+      createInstance,
+      getInstanceModpackMetadata: vi.fn().mockResolvedValue(undefined),
+      setInstanceModpackMetadata,
+    })
+    return { root, service, createInstance, archive, setInstanceModpackMetadata }
   }
 
   it('strips the wrapper directory and registers a server instance with the detected runtime', async () => {
@@ -259,5 +288,14 @@ describe('installLocalServerPack', () => {
     const { service, createInstance, archive } = await fixture(false, false, 'junk.zip', { pack: 'junk', server: 'junk' })
     await service.installLocalServerPack(archive)
     expect(createInstance.mock.calls[0][0]).not.toHaveProperty('icon')
+  })
+
+  it('records the pack version from a manifest shipped in the zip', async () => {
+    const { service, setInstanceModpackMetadata, archive } = await fixture(false, false, 'manifested.zip', undefined, '2.21')
+    await service.installLocalServerPack(archive)
+    expect(setInstanceModpackMetadata).toHaveBeenCalledWith(
+      expect.any(String),
+      expect.objectContaining({ modpackVersion: '2.21' }),
+    )
   })
 })
