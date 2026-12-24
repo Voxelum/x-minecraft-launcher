@@ -3927,3 +3927,5 @@ forgeZip:
 
 importServerModpack:
   name: サーバーMod パックをインポート
+  fromFileSubtitle: "サーバー用 .zip ファイルを選択"
+  unsupportedSource: "このソースはサーバーパックのインポートに対応していません。"

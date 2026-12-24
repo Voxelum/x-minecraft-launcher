@@ -404,6 +404,23 @@ export class ModpackService extends AbstractService implements IModpackService {
     }
   }
 
+  /**
+   * Download a server pack archive from a URL and install it as a standalone
+   * server instance, like {@link installLocalServerPack} but sourcing the zip
+   * from the network (GitHub release assets, direct download links, ...).
+   */
+  async installServerPackFromUrl(url: string, options?: { name?: string }): Promise<string> {
+    const downloadOptions = await this.app.registry.get(kDownloadOptions)
+    const archive = await downloadModpackUrl(url, this.getPath('modpacks'), downloadOptions)
+    try {
+      return await this.installLocalServerPack(archive, options)
+    } finally {
+      // downloadModpackUrl stages each attempt in its own temp dir; the
+      // extracted instance no longer needs those bytes.
+      await rm(dirname(archive), { recursive: true, force: true }).catch(() => undefined)
+    }
+  }
+
   async importModpack(
     modpackFile: string,
     iconUrl?: string,

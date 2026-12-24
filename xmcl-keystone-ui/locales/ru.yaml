@@ -3174,3 +3174,5 @@ forgeZip:
 
 importServerModpack:
   name: Импортировать серверную сборку модов
+  fromFileSubtitle: "Выберите .zip-файл сервера"
+  unsupportedSource: "Этот источник не поддерживает импорт серверных пакетов."

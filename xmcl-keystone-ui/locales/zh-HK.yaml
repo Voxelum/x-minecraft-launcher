@@ -3954,3 +3954,5 @@ forgeZip:
 
 importServerModpack:
   name: 匯入伺服器模組包
+  fromFileSubtitle: "選擇伺服器 .zip 檔案"
+  unsupportedSource: "此來源不支援伺服器模組包匯入。"

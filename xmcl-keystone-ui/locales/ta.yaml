@@ -3879,3 +3879,5 @@ forgeZip:
 
 importServerModpack:
   name: சேவையக மாட்பேக்கை இறக்குமதி செய்
+  fromFileSubtitle: "சர்வர் .zip கோப்பைத் தேர்ந்தெடுக்கவும்"
+  unsupportedSource: "இந்த மூலம் சர்வர் தொகுப்பு இறக்குமதியை ஆதரிக்காது."

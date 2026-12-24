@@ -3989,3 +3989,5 @@ forgeZip:
 
 importServerModpack:
   name: 导入服务器整合包
+  fromFileSubtitle: "选择服务器 .zip 文件"
+  unsupportedSource: "此来源不支持服务器整合包导入。"

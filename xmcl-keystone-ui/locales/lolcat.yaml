@@ -3879,3 +3879,5 @@ forgeZip:
 
 importServerModpack:
   name: IMPORT SERVR MODPACK
+  fromFileSubtitle: "CHOOS A SERVR ZIP FILE"
+  unsupportedSource: "DIS SOURCE DONTS SUPPORTS SERVR PACK IMPORT"

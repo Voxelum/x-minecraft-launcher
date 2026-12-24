@@ -4014,3 +4014,5 @@ forgeZip:
 
 importServerModpack:
   name: Server-Modpack importieren
+  fromFileSubtitle: "Server-.zip-Datei auswählen"
+  unsupportedSource: "Diese Quelle unterstützt keinen Server-Modpack-Import."

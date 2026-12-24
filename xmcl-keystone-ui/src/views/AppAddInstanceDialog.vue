@@ -264,17 +264,45 @@
         </div>
 
         <div v-if="creationTab === 'server'" class="flex justify-end">
-          <v-btn
-            data-testid="add-instance-import-server"
-            color="primary"
-            variant="tonal"
-            rounded="pill"
-            :loading="loading"
-            @click="onImportServerModpack"
+          <v-menu
+            location="top end"
+            :offset="10"
+            transition="slide-y-reverse-transition"
+            content-class="dialog-themed-menu"
           >
-            <v-icon start>folder_zip</v-icon>
-            {{ t('importServerModpack.name') }}
-          </v-btn>
+            <template #activator="{ props }">
+              <v-btn
+                data-testid="add-instance-import-server"
+                v-bind="props"
+                :loading="loading"
+                variant="tonal"
+                color="primary"
+                rounded="pill"
+              >
+                <v-icon start>folder_zip</v-icon>
+                {{ t('importServerModpack.name') }}
+                <v-icon end>arrow_drop_down</v-icon>
+              </v-btn>
+            </template>
+
+            <v-list>
+              <v-list-item
+                data-testid="add-instance-import-server-file"
+                :title="t('userSkin.localFile')"
+                :subtitle="t('importServerModpack.fromFileSubtitle')"
+                prepend-icon="folder_zip"
+                @click="onImportServerModpack"
+              />
+
+              <v-list-item
+                data-testid="add-instance-import-server-url"
+                :title="t('importModpack.fromUrl')"
+                :subtitle="t('importModpack.fromUrlSubtitle')"
+                prepend-icon="link"
+                @click="openServerUrlDialog"
+              />
+            </v-list>
+          </v-menu>
         </div>
 
         <div v-if="error" class="pointer-events-none left-0 flex w-full justify-center">
@@ -1041,6 +1069,13 @@ const onImportModpack = () => {
 function openUrlDialog() {
   hide()
   showImportUrl()
+}
+
+// Server tab parity: the same URL import dialog, but routed to the
+// server-pack installers instead of the client modpack flow.
+function openServerUrlDialog() {
+  hide()
+  showImportUrl({ server: true })
 }
 
 // Peer

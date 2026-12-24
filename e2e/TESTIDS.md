@@ -6,7 +6,7 @@ This file is the contract between the launcher UI in `xmcl-keystone-ui/` and the
 
 If the anchor you need is not here, add a `data-testid="…"` attribute to the corresponding Vue component, then re-run `pnpm gen:testids`.
 
-**Total anchors:** 527 (in 380 Vue files)
+**Total anchors:** 529 (in 380 Vue files)
 
 | Test ID | Defined in |
 |---|---|
@@ -26,7 +26,9 @@ If the anchor you need is not here, add a `data-testid="…"` attribute to the c
 | `add-instance-edition-java` | [`xmcl-keystone-ui/src/views/AppAddInstanceDialog.vue#L57`](../xmcl-keystone-ui/src/views/AppAddInstanceDialog.vue#L57) |
 | `add-instance-import` | [`xmcl-keystone-ui/src/views/AppAddInstanceDialog.vue#L233`](../xmcl-keystone-ui/src/views/AppAddInstanceDialog.vue#L233) |
 | `add-instance-import-file` | [`xmcl-keystone-ui/src/views/AppAddInstanceDialog.vue#L248`](../xmcl-keystone-ui/src/views/AppAddInstanceDialog.vue#L248) |
-| `add-instance-import-server` | [`xmcl-keystone-ui/src/views/AppAddInstanceDialog.vue#L268`](../xmcl-keystone-ui/src/views/AppAddInstanceDialog.vue#L268) |
+| `add-instance-import-server` | [`xmcl-keystone-ui/src/views/AppAddInstanceDialog.vue#L275`](../xmcl-keystone-ui/src/views/AppAddInstanceDialog.vue#L275) |
+| `add-instance-import-server-file` | [`xmcl-keystone-ui/src/views/AppAddInstanceDialog.vue#L290`](../xmcl-keystone-ui/src/views/AppAddInstanceDialog.vue#L290) |
+| `add-instance-import-server-url` | [`xmcl-keystone-ui/src/views/AppAddInstanceDialog.vue#L298`](../xmcl-keystone-ui/src/views/AppAddInstanceDialog.vue#L298) |
 | `add-instance-import-url` | [`xmcl-keystone-ui/src/views/AppAddInstanceDialog.vue#L256`](../xmcl-keystone-ui/src/views/AppAddInstanceDialog.vue#L256) |
 | `add-instance-link-options` | [`xmcl-keystone-ui/src/components/StepperAdvanceContent.vue#L87`](../xmcl-keystone-ui/src/components/StepperAdvanceContent.vue#L87) |
 | `add-instance-link-resourcepacks` | [`xmcl-keystone-ui/src/components/StepperAdvanceContent.vue#L67`](../xmcl-keystone-ui/src/components/StepperAdvanceContent.vue#L67) |
@@ -404,16 +406,16 @@ If the anchor you need is not here, add a `data-testid="…"` attribute to the c
 | `save-world-map-legend` | [`xmcl-keystone-ui/src/components/SaveWorldMap.vue#L70`](../xmcl-keystone-ui/src/components/SaveWorldMap.vue#L70) |
 | `save-world-map-paste` | [`xmcl-keystone-ui/src/components/SaveWorldMap.vue#L116`](../xmcl-keystone-ui/src/components/SaveWorldMap.vue#L116) |
 | `save-world-map-place-bar` | [`xmcl-keystone-ui/src/components/SaveWorldMap.vue#L155`](../xmcl-keystone-ui/src/components/SaveWorldMap.vue#L155) |
-| `server-console` | [`xmcl-keystone-ui/src/views/ServerInstance.vue#L402`](../xmcl-keystone-ui/src/views/ServerInstance.vue#L402) |
+| `server-console` | [`xmcl-keystone-ui/src/views/ServerInstance.vue#L392`](../xmcl-keystone-ui/src/views/ServerInstance.vue#L392) |
 | `server-console-error` | [`xmcl-keystone-ui/src/views/BaseSettingServerRun.vue#L344`](../xmcl-keystone-ui/src/views/BaseSettingServerRun.vue#L344) |
 | `server-console-input` | [`xmcl-keystone-ui/src/views/BaseSettingServerRun.vue#L323`](../xmcl-keystone-ui/src/views/BaseSettingServerRun.vue#L323) |
-| `server-console-search-results` | [`xmcl-keystone-ui/src/views/ServerInstance.vue#L426`](../xmcl-keystone-ui/src/views/ServerInstance.vue#L426) |
+| `server-console-search-results` | [`xmcl-keystone-ui/src/views/ServerInstance.vue#L416`](../xmcl-keystone-ui/src/views/ServerInstance.vue#L416) |
 | `server-console-send` | [`xmcl-keystone-ui/src/views/BaseSettingServerRun.vue#L332`](../xmcl-keystone-ui/src/views/BaseSettingServerRun.vue#L332) |
 | `server-eula` | [`xmcl-keystone-ui/src/views/BaseSettingServerRun.vue#L23`](../xmcl-keystone-ui/src/views/BaseSettingServerRun.vue#L23) |
 | `server-eula-checkbox` | [`xmcl-keystone-ui/src/views/BaseSettingServerRun.vue#L29`](../xmcl-keystone-ui/src/views/BaseSettingServerRun.vue#L29) |
 | `server-launch-error` | [`xmcl-keystone-ui/src/views/BaseSettingServerRun.vue#L6`](../xmcl-keystone-ui/src/views/BaseSettingServerRun.vue#L6) |
-| `server-log-match-count` | [`xmcl-keystone-ui/src/views/ServerInstance.vue#L346`](../xmcl-keystone-ui/src/views/ServerInstance.vue#L346) |
-| `server-log-search` | [`xmcl-keystone-ui/src/views/ServerInstance.vue#L334`](../xmcl-keystone-ui/src/views/ServerInstance.vue#L334) |
+| `server-log-match-count` | [`xmcl-keystone-ui/src/views/ServerInstance.vue#L362`](../xmcl-keystone-ui/src/views/ServerInstance.vue#L362) |
+| `server-log-search` | [`xmcl-keystone-ui/src/views/ServerInstance.vue#L350`](../xmcl-keystone-ui/src/views/ServerInstance.vue#L350) |
 | `server-mods` | [`xmcl-keystone-ui/src/views/BaseSettingServerRun.vue#L173`](../xmcl-keystone-ui/src/views/BaseSettingServerRun.vue#L173) |
 | `server-prop-max-players` | [`xmcl-keystone-ui/src/views/BaseSettingServerRun.vue#L86`](../xmcl-keystone-ui/src/views/BaseSettingServerRun.vue#L86) |
 | `server-prop-port` | [`xmcl-keystone-ui/src/views/BaseSettingServerRun.vue#L77`](../xmcl-keystone-ui/src/views/BaseSettingServerRun.vue#L77) |

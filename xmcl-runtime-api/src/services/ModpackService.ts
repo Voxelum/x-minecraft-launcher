@@ -259,6 +259,8 @@ export interface ModpackService {
   installModrinthServerPack(projectId: string, versionId: string): Promise<string>
   /** Install a local server pack archive (zip) as a separate server instance. */
   installLocalServerPack(archive: string, options?: { name?: string }): Promise<string>
+  /** Download a server pack archive from a URL and install it as a separate server instance. */
+  installServerPackFromUrl(url: string, options?: { name?: string }): Promise<string>
   /**
    * Export the instance as an curseforge/modrinth/mcbbs modpack
    * @param options The curseforge/modrinth/mcbbs modpack export options

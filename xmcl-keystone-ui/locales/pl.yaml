@@ -3923,3 +3923,5 @@ forgeZip:
 
 importServerModpack:
   name: Importuj modpack serwera
+  fromFileSubtitle: "Wybierz plik .zip serwera"
+  unsupportedSource: "To źródło nie obsługuje importu paczek serwerowych."

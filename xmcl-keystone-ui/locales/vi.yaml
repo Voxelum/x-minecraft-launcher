@@ -3879,3 +3879,5 @@ forgeZip:
 
 importServerModpack:
   name: Nhập modpack máy chủ
+  fromFileSubtitle: "Chọn tệp .zip máy chủ"
+  unsupportedSource: "Nguồn này không hỗ trợ nhập gói máy chủ."

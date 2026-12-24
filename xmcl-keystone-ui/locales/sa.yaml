@@ -3877,3 +3877,5 @@ forgeZip:
 
 importServerModpack:
   name: सर्वरमॉडपैकम् आयातय
+  fromFileSubtitle: "सर्वर-.zip-फ़ाइलम् चिनुत"
+  unsupportedSource: "एतत् स्रोतः सर्वरप्याकआयातनं न समर्थयते।"

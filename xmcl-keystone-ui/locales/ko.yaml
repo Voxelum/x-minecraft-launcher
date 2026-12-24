@@ -3883,3 +3883,5 @@ forgeZip:
 
 importServerModpack:
   name: 서버 모드팩 가져오기
+  fromFileSubtitle: "서버용 .zip 파일 선택"
+  unsupportedSource: "이 소스는 서버 팩 가져오기를 지원하지 않습니다."

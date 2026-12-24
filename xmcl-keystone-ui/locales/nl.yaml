@@ -3877,3 +3877,5 @@ forgeZip:
 
 importServerModpack:
   name: Servermodpack importeren
+  fromFileSubtitle: "Kies een server-.zip-bestand"
+  unsupportedSource: "Deze bron ondersteunt geen serverpack-import."

@@ -3879,3 +3879,5 @@ forgeZip:
 
 importServerModpack:
   name: Sunucu mod paketi içe aktar
+  fromFileSubtitle: "Sunucu .zip dosyası seçin"
+  unsupportedSource: "Bu kaynak sunucu paketi içe aktarmayı desteklemiyor."

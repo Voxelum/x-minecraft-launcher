@@ -3879,3 +3879,5 @@ forgeZip:
 
 importServerModpack:
   name: सर्वर मॉडपैक आयात करें
+  fromFileSubtitle: "सर्वर .zip फ़ाइल चुनें"
+  unsupportedSource: "यह स्रोत सर्वर पैक आयात का समर्थन नहीं करता।"

@@ -3937,3 +3937,5 @@ forgeZip:
 
 importServerModpack:
   name: Szerver modpack importálása
+  fromFileSubtitle: "Válassz ki egy szerver .zip fájlt"
+  unsupportedSource: "Ez a forrás nem támogatja a szervercsomag-importot."

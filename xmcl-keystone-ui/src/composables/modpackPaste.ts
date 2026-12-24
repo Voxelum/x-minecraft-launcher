@@ -2,7 +2,8 @@ import { onMounted, onBeforeUnmount } from 'vue'
 import { DialogKey, useDialog } from './dialog'
 import { getModpackProviderPath, parseModpackUrlInput } from './modpackUrlInput'
 
-export const ImportUrlDialogKey: DialogKey<string | { url?: string }> = 'import-url-dialog'
+export const ImportUrlDialogKey: DialogKey<string | { url?: string; server?: boolean }> =
+  'import-url-dialog'
 
 /**
  * Extracts the short profile ID from an XMCL shared profile URL (`/p/<id>`).

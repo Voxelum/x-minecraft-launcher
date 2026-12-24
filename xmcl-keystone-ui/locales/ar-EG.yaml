@@ -3877,3 +3877,5 @@ forgeZip:
 
 importServerModpack:
   name: استيراد حزمة تعديلات الخادم
+  fromFileSubtitle: "اختار ملف .zip للسيرفر"
+  unsupportedSource: "المصدر مش بيدعم استيراد باكدجات السيرفر."

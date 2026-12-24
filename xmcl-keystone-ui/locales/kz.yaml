@@ -3877,3 +3877,5 @@ forgeZip:
 
 importServerModpack:
   name: Сервер модпакын импорттау
+  fromFileSubtitle: "Сервер .zip файлын таңдаңыз"
+  unsupportedSource: "Бұл көз сервер пакетін импорттауды қолдамайды."

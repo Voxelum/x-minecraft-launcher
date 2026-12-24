@@ -3879,3 +3879,5 @@ forgeZip:
 
 importServerModpack:
   name: সার্ভার মডপ্যাক ইমপোর্ট করুন
+  fromFileSubtitle: "সার্ভার .zip ফাইল বেছে নিন"
+  unsupportedSource: "এই উৎসটি সার্ভার প্যাক ইমপোর্ট সমর্থন করে না।"

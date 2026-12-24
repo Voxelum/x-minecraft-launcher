@@ -3879,3 +3879,5 @@ forgeZip:
 
 importServerModpack:
   name: Impor modpack server
+  fromFileSubtitle: "Pilih file .zip server"
+  unsupportedSource: "Sumber ini tidak mendukung impor paket server."

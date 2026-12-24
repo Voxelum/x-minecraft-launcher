@@ -4037,3 +4037,5 @@ forgeZip:
 
 importServerModpack:
   name: Importer un modpack serveur
+  fromFileSubtitle: "Choisissez un fichier .zip de serveur"
+  unsupportedSource: "Cette source ne prend pas en charge l'import de packs de serveur."

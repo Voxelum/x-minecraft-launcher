@@ -15,7 +15,9 @@
         </div>
 
         <div class="flex flex-col">
-          <span class="text-base font-bold">{{ t('importModpack.name') }}</span>
+          <span class="text-base font-bold">{{
+            isServerMode ? t('importServerModpack.name') : t('importModpack.name')
+          }}</span>
           <span class="text-xs opacity-60 font-normal">{{
             t('importModpack.fromUrlSubtitle')
           }}</span>
@@ -231,7 +233,13 @@ const { notify } = useNotifier()
 const router = useRouter()
 const { selectedInstance, instances } = injection(kInstances)
 
-const { openModpack, getModpackArchiveFiles } = useService(ModpackServiceKey)
+const {
+  openModpack,
+  getModpackArchiveFiles,
+  installModrinthServerPack,
+  installCurseforgeServerPack,
+  installServerPackFromUrl,
+} = useService(ModpackServiceKey)
 const { handleUrl } = useService(BaseServiceKey)
 const { createInstance, editInstance } = useService(InstanceServiceKey)
 const { installInstanceFiles } = useService(InstanceInstallServiceKey)
@@ -245,6 +253,10 @@ const { all: javas } = injection(kJavaContext)
 
 // Dialog states
 const isShownDialog = ref(false)
+// Server mode installs server packs instead of client modpacks; opened from
+// the add-instance dialog's server tab. Only sources with a server-pack
+// counterpart (Modrinth, CurseForge, GitHub archives, direct zips) are wired.
+const isServerMode = ref(false)
 const dialogStep = ref<'input' | 'version'>('input')
 const modpackUrl = ref<string | null>('')
 const urlInput = computed(() => parseModpackUrlInput(modpackUrl.value))
@@ -278,6 +290,16 @@ const atlauncherData = ref<{ safeName: string; packName: string } | null>(null)
 const atlauncherInstallTarget = ref<{ source: string; path: string }>()
 const bbsmcData = ref<{ slug: string; versions: any[] } | null>(null)
 const xmclProfileData = ref<SharedProfilePayload | null>(null)
+
+/** Human-friendly name for a downloaded archive, used in success toasts. */
+function archiveLabel(url: string): string {
+  try {
+    const name = decodeURIComponent(new URL(url).pathname.split('/').pop() || '')
+    return name.replace(/\.(zip|mrpack)$/i, '') || url
+  } catch {
+    return url
+  }
+}
 
 function isNetdiskUrl(url?: string): boolean {
   if (!url) return false
@@ -328,6 +350,7 @@ const selectedSourceIcon = computed(() => {
 
 function closeAll() {
   revision++
+  isServerMode.value = false
   isShownDialog.value = false
   hide()
   dialogStep.value = 'input'
@@ -350,6 +373,7 @@ async function pasteFromClipboard() {
 
 const { isShown, show, hide } = useDialog(ImportUrlDialogKey, (param) => {
   revision++
+  isServerMode.value = !!(param && typeof param === 'object' && param.server === true)
   availableVersions.value = []
   selectedVersionId.value = undefined
   selectedSource.value = 'url'
@@ -411,6 +435,38 @@ async function confirmVersionSelect() {
   urlError.value = ''
   const targetProjectName = selectedProjectName.value
   try {
+    // Server mode: route the resolved project to the server-pack installers
+    // instead of the client modpack flow.
+    if (isServerMode.value) {
+      let installed: string
+      if (selectedSource.value === 'modrinth') {
+        const selectedVer = availableVersions.value.find((v) => v.id === selectedVersionId.value)
+        const projectId = (selectedVer?.raw as any)?.project_id || targetProjectName
+        installed = await op.wait(
+          installModrinthServerPack(projectId, selectedVersionId.value as string),
+        )
+      } else if (selectedSource.value === 'curseforge') {
+        const selectedVer = availableVersions.value.find((v) => v.id === selectedVersionId.value)
+        const modId = (selectedVer?.raw as any)?.modId
+        installed = await op.wait(
+          installCurseforgeServerPack(modId, selectedVersionId.value as number),
+        )
+      } else if (
+        typeof selectedVersionId.value === 'string' &&
+        (selectedVersionId.value.startsWith('http://') ||
+          selectedVersionId.value.startsWith('https://'))
+      ) {
+        installed = await op.wait(installServerPackFromUrl(selectedVersionId.value))
+      } else {
+        throw new Error(t('importServerModpack.unsupportedSource'))
+      }
+      selectedInstance.value = installed
+      notify({ level: 'success', title: t('importServerModpack.name'), body: targetProjectName })
+      await op.wait(router.push('/server-instance'))
+      closeAll()
+      return
+    }
+
     // 0. XMCL Shared Profile
     if (selectedSource.value === 'xmcl-profile' && xmclProfileData.value) {
       const targetUrl = xmclProfileData.value.url || modpackUrl.value?.trim() || ''
@@ -733,6 +789,10 @@ async function submitModpackUrl() {
   try {
     // 0. XMCL Shared Profile short URL (e.g. https://api.xmcl.app/p/<id>)
     if (input.kind === 'http' && isXmclSharedProfileUrl(input.url)) {
+      if (isServerMode.value) {
+        urlError.value = t('importServerModpack.unsupportedSource')
+        return
+      }
       const profile = await op.wait(fetchSharedProfile(input.url))
       selectedSource.value = 'xmcl-profile'
       selectedProjectName.value = profile.name
@@ -864,6 +924,10 @@ async function submitModpackUrl() {
       /^(?:www\.)?atlauncher\.com\/pack\/([a-zA-Z0-9\-_]+)/i,
     )
     if (atlauncherMatch) {
+      if (isServerMode.value) {
+        urlError.value = t('importServerModpack.unsupportedSource')
+        return
+      }
       const packSlug = atlauncherMatch[1]
       const res = await op.wait(fetch(`https://api.atlauncher.com/v1/pack/${packSlug}`))
       if (!res.ok) throw new Error(`ATLauncher: ${res.status} ${res.statusText}`)
@@ -896,6 +960,10 @@ async function submitModpackUrl() {
       /^(?:www\.)?bbsmc\.net\/(?:modpack|project)\/([a-zA-Z0-9\-_]+)/i,
     )
     if (bbsmcMatch) {
+      if (isServerMode.value) {
+        urlError.value = t('importServerModpack.unsupportedSource')
+        return
+      }
       const slug = bbsmcMatch[1]
       const versionMatch = providerPath.match(/\/version\/([a-zA-Z0-9\-_]+)/i)
       const reqVersionId = versionMatch ? versionMatch[1] : null
@@ -949,6 +1017,10 @@ async function submitModpackUrl() {
       /^(?:(?:www\.)?technicpack\.net\/modpack\/|technic:\/\/modpack\/)([a-zA-Z0-9\-_.]+)/i,
     )
     if (technicMatch) {
+      if (isServerMode.value) {
+        urlError.value = t('importServerModpack.unsupportedSource')
+        return
+      }
       const slugOrId = technicMatch[1]
       {
         const res = await op.wait(
@@ -1018,7 +1090,7 @@ async function submitModpackUrl() {
               if (Array.isArray(rel.assets)) {
                 for (const asset of rel.assets) {
                   const name = asset.name || ''
-                  if (/\.(mrpack|zip)$/i.test(name)) {
+                  if ((isServerMode.value ? /\.zip$/i : /\.(mrpack|zip)$/i).test(name)) {
                     const downloadUrl = asset.browser_download_url
                     if (!versionsList.some((v) => v.id === downloadUrl)) {
                       versionsList.push({
@@ -1047,6 +1119,8 @@ async function submitModpackUrl() {
           const assetRegex = /href="(\/[^/]+\/[^/]+\/releases\/download\/[^"]+\.(?:mrpack|zip))"/gi
           let m: RegExpExecArray | null
           while ((m = assetRegex.exec(html)) !== null) {
+            // Server packs are plain zips; keep .mrpack out of the server list.
+            if (isServerMode.value && !/\.zip$/i.test(m[1])) continue
             const downloadUrl = `https://github.com${m[1]}`
             const filename = decodeURIComponent(m[1].split('/').pop() || '')
             const tag = decodeURIComponent(m[1].split('/')[5] || '')
@@ -1084,9 +1158,25 @@ async function submitModpackUrl() {
       }
     }
 
+    if (isServerMode.value && input.kind === 'protocol') {
+      urlError.value = t('importServerModpack.unsupportedSource')
+      return
+    }
+
     const handled = await routeModpackUrlInput(
       input,
       async (url) => {
+        if (isServerMode.value) {
+          // Server mode: a raw archive URL becomes a server pack directly.
+          const installed = await op.wait(installServerPackFromUrl(url))
+          selectedInstance.value = installed
+          notify({
+            level: 'success',
+            title: t('importServerModpack.name'),
+            body: archiveLabel(url),
+          })
+          return
+        }
         const opened = await op.wait(openModpack(url))
         if (opened.error) throw opened.error
         if (opened.modpackPath) {
