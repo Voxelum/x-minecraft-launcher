@@ -1,5 +1,6 @@
 import { addPackwizMetadata, addPackwizOverride, getPackwizSide, validatePackwizPaths } from './packwizExport'
 import { resolveExportLocalUpstream, resolveOpenedModpackUpstream } from './utils/localModpackUpstream'
+import { createServerFolder, syncServerInstanceName } from './serverFolderNaming'
 import { CurseforgeV1Client } from '@xmcl/curseforge'
 import {
   InstanceLockSchema,
@@ -53,11 +54,11 @@ import {
   type SharedState,
 } from '@xmcl/runtime-api'
 import { readEntry } from '@xmcl/unzip'
-import { AnyError, isSystemError } from '@xmcl/utils'
+import { AnyError } from '@xmcl/utils'
 import { fileTypeFromBuffer } from 'file-type'
 import filenamify from 'filenamify'
 import { ensureDir, readFile, readJson, stat, unlink } from 'fs-extra'
-import { mkdir, rm } from 'node:fs/promises'
+import { rm } from 'node:fs/promises'
 import { open as openFile } from 'node:fs/promises'
 import { basename, dirname, extname, join, relative } from 'path'
 import { Entry, ZipFile as YauzlZipFile } from '@xmcl/yauzl'
@@ -200,21 +201,6 @@ export interface ModpackHandler<M = any> {
   resolveModpackMarketMetadata?(path: string, sha1: string): Promise<ResourceMetadata | undefined>
 }
 
-async function createServerFolder(root: string, name: string, fallback: string) {
-  await mkdir(root, { recursive: true })
-  const base = filenamify(name, { replacement: '_' }) || fallback
-  let path = join(root, base)
-  for (let suffix = 1; ; suffix++) {
-    try {
-      await mkdir(path)
-      return path
-    } catch (error) {
-      if (!isSystemError(error) || error.code !== 'EEXIST') throw error
-      path = join(root, `${base}${suffix}`)
-    }
-  }
-}
-
 /**
  * Root-level instance icon files a server pack may bundle, in adoption
  * priority. Beyond the normal-instance picker's suggestions
@@ -350,8 +336,11 @@ export class ModpackService extends AbstractService implements IModpackService {
       throw new Error('This Modrinth version has no modpack file')
     }
     const archive = await downloadModpackUrl(file.url, this.getPath('modpacks'), options)
-    const name = `${project.title} Server`
-    const path = await createServerFolder(this.getPath('server_instances'), name, `server-${projectId}`)
+    const requestedName = `${project.title} Server`
+    const path = await createServerFolder(this.getPath('server_instances'), requestedName, `server-${projectId}`)
+    // A collided folder gains the shared " (n)" suffix; keep the display
+    // name in sync so duplicate installs stay human-differentiable.
+    const name = syncServerInstanceName(requestedName, path)
     try {
       const manifest = await extractModrinthServerPack(archive, path, options)
       const { runtime } = getInstanceConfigFromModrinthModpack(manifest)
@@ -380,6 +369,12 @@ export class ModpackService extends AbstractService implements IModpackService {
       await recordPackSourceVersion(this.instanceService, path, manifest, version.version_number).catch((e) => {
         this.warn(e)
       })
+      // Server packs often ship no manifest version; fall back to the
+      // version recorded by a same-origin instance so the suffix shows
+      // immediately instead of waiting for the next restart's recovery.
+      await this.instanceService.inheritModpackVersion(path).catch((e) => {
+        this.warn(e)
+      })
       // Seed the server list icon at install time when the pack ships none.
       await seedServerIconFromInstanceIcon(this.app, path, icon).catch(() => undefined)
       return path
@@ -398,8 +393,11 @@ export class ModpackService extends AbstractService implements IModpackService {
     if (project.id !== modId || file.id !== fileId || file.modId !== modId) {
       throw new Error('CurseForge returned a mismatched modpack')
     }
-    const name = `${project.name} Server`
-    const path = await createServerFolder(this.getPath('server_instances'), name, `server-${modId}`)
+    const requestedName = `${project.name} Server`
+    const path = await createServerFolder(this.getPath('server_instances'), requestedName, `server-${modId}`)
+    // A collided folder gains the shared " (n)" suffix; keep the display
+    // name in sync so duplicate installs stay human-differentiable.
+    const name = syncServerInstanceName(requestedName, path)
     try {
       await extractServerPack(archive, path)
       const minecraft = file.gameVersions.find(version => /^1\.\d+(?:\.\d+)?$/.test(version))
@@ -417,6 +415,12 @@ export class ModpackService extends AbstractService implements IModpackService {
       })
       // Record the pack version shipped in the extracted manifest, if any.
       await recordExtractedServerPackVersion(this.instanceService, path).catch((e) => {
+        this.warn(e)
+      })
+      // Server zips often ship no manifest; fall back to the version
+      // recorded by a same-origin instance so the suffix shows immediately
+      // instead of waiting for the next restart's recovery.
+      await this.instanceService.inheritModpackVersion(path).catch((e) => {
         this.warn(e)
       })
       // Seed the server list icon at install time when the pack ships none.
@@ -437,8 +441,11 @@ export class ModpackService extends AbstractService implements IModpackService {
    * findBundledInstanceIcon).
    */
   async installLocalServerPack(archive: string, options?: { name?: string }): Promise<string> {
-    const name = options?.name?.trim() || basename(archive, extname(archive)) || 'Server'
-    const path = await createServerFolder(this.getPath('server_instances'), name, 'Server')
+    const requestedName = options?.name?.trim() || basename(archive, extname(archive)) || 'Server'
+    const path = await createServerFolder(this.getPath('server_instances'), requestedName, 'Server')
+    // A collided folder gains the shared " (n)" suffix; keep the display
+    // name in sync so duplicate installs stay human-differentiable.
+    const name = syncServerInstanceName(requestedName, path)
     try {
       await extractServerPack(archive, path)
       const runtime = await detectServerPackRuntime(path)
@@ -455,6 +462,12 @@ export class ModpackService extends AbstractService implements IModpackService {
       })
       // Record the pack version shipped in the extracted manifest, if any.
       await recordExtractedServerPackVersion(this.instanceService, path).catch((e) => {
+        this.warn(e)
+      })
+      // Server zips often ship no manifest; fall back to the version
+      // recorded by a same-origin instance so the suffix shows immediately
+      // instead of waiting for the next restart's recovery.
+      await this.instanceService.inheritModpackVersion(path).catch((e) => {
         this.warn(e)
       })
       return path

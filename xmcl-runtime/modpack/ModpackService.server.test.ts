@@ -73,6 +73,7 @@ describe('installCurseforgeServerPack', () => {
       createInstance,
       getInstanceModpackMetadata: vi.fn().mockResolvedValue(undefined),
       setInstanceModpackMetadata,
+      inheritModpackVersion: vi.fn().mockResolvedValue(undefined),
     })
     service.downloadCurseforgeServerPack = vi.fn().mockResolvedValue(archive)
     return { root, clientPath, service, createInstance, setInstanceModpackMetadata }
@@ -89,7 +90,9 @@ describe('installCurseforgeServerPack', () => {
       path, instanceType: 'serverInstance',
       upstream: { type: 'curseforge-modpack', modId: 1, fileId: 2 },
     }))
-    expect(await service.installCurseforgeServerPack(1, 2)).toBe(`${path}1`)
+    // The second install follows the shared collision rule: the folder --
+    // and the display name synced from it -- gain the readable " (2)" suffix.
+    expect(await service.installCurseforgeServerPack(1, 2)).toBe(`${path} (2)`)
   })
 
   it('stores runtime versions from a ServerPackCreator manifest', async () => {
@@ -157,6 +160,7 @@ describe('installModrinthServerPack', () => {
       createInstance,
       getInstanceModpackMetadata: vi.fn().mockResolvedValue(undefined),
       setInstanceModpackMetadata,
+      inheritModpackVersion: vi.fn().mockResolvedValue(undefined),
     })
     vi.mocked(downloadModpackUrl).mockResolvedValue(archive)
 
@@ -224,6 +228,7 @@ describe('installLocalServerPack', () => {
       createInstance,
       getInstanceModpackMetadata: vi.fn().mockResolvedValue(undefined),
       setInstanceModpackMetadata,
+      inheritModpackVersion: vi.fn().mockResolvedValue(undefined),
     })
     return { root, service, createInstance, archive, setInstanceModpackMetadata }
   }

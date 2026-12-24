@@ -450,7 +450,7 @@ export class InstanceService extends StatefulService<InstanceState> implements I
     }
     for (const instance of this.state.instances) {
       try {
-        await this.#inheritModpackVersion(instance.path)
+        await this.inheritModpackVersion(instance.path)
       } catch (e) {
         this.warn('Failed to inherit modpack version for ' + instance.path + ': ' + e)
       }
@@ -544,9 +544,12 @@ export class InstanceService extends StatefulService<InstanceState> implements I
    * a server pack matches its client modpack through the shared upstream
    * identity (see isUpstreamIsSameOrigin). The first recorded same-origin
    * instance in state order wins; recorded versions are never overwritten
-   * and no legacy-name cleanup is derived from inheritance.
+   * and no legacy-name cleanup is derived from inheritance. Server pack
+   * installs call it right after creating the instance so a fresh server
+   * shows its suffix immediately instead of waiting for the next restart's
+   * recovery pass.
    */
-  async #inheritModpackVersion(instancePath: string) {
+  async inheritModpackVersion(instancePath: string) {
     const metadata = await this.getInstanceModpackMetadata(instancePath)
     if (metadata?.modpackVersion && metadata.modpackVersion !== '0.0.1') return
     const upstream = this.state.all[instancePath]?.upstream

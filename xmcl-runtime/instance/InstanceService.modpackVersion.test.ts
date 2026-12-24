@@ -234,4 +234,44 @@ describe('InstanceService modpack version inheritance', () => {
     await vi.waitUntil(() => state.all[join(appDataPath, 'instances', 'Fabulously Optimized')]?.name === 'Fabulously Optimized')
     expect(await pathExists(legacyPath)).toBe(false)
   })
+
+  test('inherits on demand so a freshly installed server shows the suffix immediately', async () => {
+    const upstream = { type: 'curseforge-modpack', modId: 309939, fileId: 2949164 }
+    await writeInstance(clientPath, 'client', upstream)
+    await writeInstance(serverPath, 'server', upstream, 'serverInstance')
+
+    const state = new InstanceState() as InstanceState & { subscribe: ReturnType<typeof vi.fn> }
+    state.subscribe = vi.fn()
+    const { service, logger } = createService(state)
+
+    // Recovery already ran while neither side carried a version.
+    await service.getSharedInstancesState()
+    // The client's version lands later (its own import/recovery finished);
+    // the install-time call must pick it up without waiting for a restart.
+    await writeJson(join(clientPath, 'modpack-metadata.json'), { version: 0, modpackVersion: '2.21' })
+
+    await service.inheritModpackVersion(serverPath)
+
+    const metadata = await service.getInstanceModpackMetadata(serverPath)
+    expect(metadata?.modpackVersion).toBe('2.21')
+    expect(logger.log).toHaveBeenCalledWith(expect.stringContaining('Inherited modpack version 2.21'))
+  })
+
+  test('never overwrites a recorded version when inheriting on demand', async () => {
+    const upstream = { type: 'curseforge-modpack', modId: 309939, fileId: 2949164 }
+    await writeInstance(clientPath, 'client', upstream)
+    await writeInstance(serverPath, 'server', upstream, 'serverInstance')
+    await writeJson(join(clientPath, 'modpack-metadata.json'), { version: 0, modpackVersion: '2.21' })
+    await writeJson(join(serverPath, 'modpack-metadata.json'), { version: 0, modpackVersion: '1.0' })
+
+    const state = new InstanceState() as InstanceState & { subscribe: ReturnType<typeof vi.fn> }
+    state.subscribe = vi.fn()
+    const { service } = createService(state)
+
+    await service.getSharedInstancesState()
+    await service.inheritModpackVersion(serverPath)
+
+    const metadata = await service.getInstanceModpackMetadata(serverPath)
+    expect(metadata?.modpackVersion).toBe('1.0')
+  })
 })
