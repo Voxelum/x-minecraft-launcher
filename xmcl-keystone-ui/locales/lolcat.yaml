@@ -2891,6 +2891,7 @@ upstream:
   downgrade: DOWNGRADE
   noServerFiles: NO SERVR FILES FUR DISE VERSHUN
   onlyShowCurrentVersion: ONLY SHOW CURREN MINECWAFT VERSHUN
+  serverFile: SERVR FILE
   update: UPDAT
 user:
   demo: "DEMO"

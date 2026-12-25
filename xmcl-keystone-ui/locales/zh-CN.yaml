@@ -3113,6 +3113,7 @@ upstream:
   downgrade: 降级
   noServerFiles: 此版本没有服务器文件
   onlyShowCurrentVersion: 只显示适合当前 Minecraft 的版本
+  serverFile: 服务器文件
   update: 更新
 user:
   demo: "试玩"

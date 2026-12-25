@@ -2888,6 +2888,7 @@ upstream:
   downgrade: Downgraden
   noServerFiles: Geen serverbestanden voor deze versie
   onlyShowCurrentVersion: Alleen Huidige Minecraft Versie Tonen
+  serverFile: Serverbestand
   update: Updaten
 user:
   demo: "Demo"

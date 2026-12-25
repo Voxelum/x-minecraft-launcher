@@ -2998,6 +2998,7 @@ upstream:
   downgrade: अपकर्षतु (Downgrade)
   noServerFiles: अस्मिन् संस्करे वितरकसन्ततयः नासन्
   onlyShowCurrentVersion: केवलम् वर्तमानं माइनक्राफ्ट् संस्करणं दर्शयतु
+  serverFile: वितरकसन्ततसञ्चिका
   update: नवीकरोतु
 user:
   demo: "प्रदर्शनम्"

@@ -2908,6 +2908,7 @@ upstream:
   downgrade: الرجوع إلى إصدار سابق
   noServerFiles: لا توجد ملفات خادم لهذا الإصدار
   onlyShowCurrentVersion: عرض إصدار Minecraft الحالي فقط
+  serverFile: ملف خادم
   update: تحديث
 user:
   demo: "تجريبي"

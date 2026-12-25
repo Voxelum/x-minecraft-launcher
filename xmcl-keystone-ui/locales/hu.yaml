@@ -2945,6 +2945,7 @@ upstream:
   downgrade: Visszaváltás
   noServerFiles: Ehhez a verzióhoz nincsenek szerverfájlok
   onlyShowCurrentVersion: Csak az aktuális Minecraft verzió megjelenítése
+  serverFile: Szerverfájl
   update: Frissítés
 user:
   demo: "Demó"

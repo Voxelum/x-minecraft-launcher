@@ -2911,6 +2911,7 @@ upstream:
   downgrade: Reverter versão
   noServerFiles: Sem arquivos de servidor para esta versão
   onlyShowCurrentVersion: Mostrar Somente a Versão Atual do Minecraft
+  serverFile: Arquivo de servidor
   update: Atualizar
 user:
   demo: "Demo"

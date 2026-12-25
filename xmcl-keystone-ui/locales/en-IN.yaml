@@ -3000,6 +3000,7 @@ upstream:
   downgrade: Downgrade
   noServerFiles: No server files for this version
   onlyShowCurrentVersion: Only Show Current Minecraft Version
+  serverFile: Server file
   update: Update
 user:
   demo: "Demo"

@@ -3020,6 +3020,7 @@ upstream:
   downgrade: Rétrograder
   noServerFiles: Aucun fichier serveur pour cette version
   onlyShowCurrentVersion: Afficher uniquement la version actuelle de Minecraft
+  serverFile: Fichier serveur
   update: Mettre à jour
 user:
   demo: "Démo"

@@ -2998,6 +2998,7 @@ upstream:
   downgrade: تخفيض الإصدار
   noServerFiles: لا توجد ملفات خادم لهذا الإصدار
   onlyShowCurrentVersion: عرض إصدار ماينكرافت الحالي بس
+  serverFile: ملف خادم
   update: تحديث
 user:
   demo: "تجريبي"

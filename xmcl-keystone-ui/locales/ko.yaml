@@ -2788,6 +2788,7 @@ upstream:
   downgrade: 다운그레이드
   noServerFiles: 이 버전의 서버 파일 없음
   onlyShowCurrentVersion: 현재 마인크래프트 버전만 표시
+  serverFile: 서버 파일
   update: 업데이트
 user:
   demo: "체험판"

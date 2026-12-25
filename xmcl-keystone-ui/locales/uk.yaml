@@ -2898,6 +2898,7 @@ upstream:
   downgrade: Понизити версію
   noServerFiles: Немає серверних файлів для цієї версії
   onlyShowCurrentVersion: Показувати лише поточну версію Minecraft
+  serverFile: Файл сервера
   update: Оновити
 user:
   demo: "Демо"

@@ -3000,6 +3000,7 @@ upstream:
   downgrade: डाउनग्रेड
   noServerFiles: इस संस्करण के लिए सर्वर फ़ाइलें नहीं हैं
   onlyShowCurrentVersion: केवल वर्तमान Minecraft संस्करण दिखाएँ
+  serverFile: सर्वर फ़ाइल
   update: अपडेट
 user:
   demo: "डेमो"

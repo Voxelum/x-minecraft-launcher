@@ -3014,6 +3014,7 @@ upstream:
   downgrade: Downgrade der Version
   noServerFiles: Keine Serverdateien für diese Version
   onlyShowCurrentVersion: Nur die aktuelle Version von Minecraft anzeigen
+  serverFile: Serverdatei
   update: Update
 user:
   demo: "Demo"

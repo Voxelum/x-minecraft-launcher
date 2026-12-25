@@ -3000,6 +3000,7 @@ upstream:
   downgrade: Turunkan Versi
   noServerFiles: Tidak ada berkas server untuk versi ini
   onlyShowCurrentVersion: Hanya Tampilkan Versi Minecraft Saat Ini
+  serverFile: Berkas server
   update: Perbarui
 user:
   demo: "Demo"

@@ -2981,6 +2981,7 @@ upstream:
   downgrade: ダウングレード
   noServerFiles: このバージョンのサーバーファイルはありません
   onlyShowCurrentVersion: 現在のMinecraftバージョンのみ表示
+  serverFile: サーバーファイル
   update: アップデート
 user:
   demo: "体験版"

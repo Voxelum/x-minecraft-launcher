@@ -94,6 +94,13 @@
         {{ getDateString(version.datePublished, { timeStyle: 'short', dateStyle: 'long' }) }}
       </span>
       <span
+        v-if="version.isServerFile"
+        class="upstream-version__chip"
+      >
+        <v-icon size="14" class="material-icons-outlined">dns</v-icon>
+        {{ t('upstream.serverFile') }}
+      </span>
+      <span
         v-if="version.serverPackAvailable === false"
         class="upstream-version__chip upstream-version__chip--unavailable"
       >
@@ -137,6 +144,16 @@ export interface ProjectVersionProps {
    * means the market does not track server availability (client listings).
    */
   serverPackAvailable?: boolean
+  /**
+   * The row is a dedicated-server file of a release rather than a release
+   * itself; CurseForge lists server-pack entries outside the file listing,
+   * so the view synthesizes them from the release links.
+   */
+  isServerFile?: boolean
+  /** Release file id the server-file row belongs to (upstream tracking). */
+  parentFileId?: string
+  /** Pack-version label of the parent release, recorded when updating from a server-file row. */
+  parentVersionLabel?: string
 }
 
 const props = defineProps<{

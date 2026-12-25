@@ -3000,6 +3000,7 @@ upstream:
   downgrade: தரம் குறைத்தல்
   noServerFiles: இந்த பதிப்புக்கு சர்வர் கோப்புகள் இல்லை
   onlyShowCurrentVersion: தற்போதைய மைன்கிராஃப்ட் பதிப்பை மட்டும் காட்டு
+  serverFile: சர்வர் கோப்பு
   update: புதுப்பி
 user:
   demo: "டெமோ"

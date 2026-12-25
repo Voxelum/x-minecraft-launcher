@@ -2891,6 +2891,7 @@ upstream:
   downgrade: Downgraden
   noServerFiles: Sen ficheiros de servidor para esta versión
   onlyShowCurrentVersion: Toon Alleen Huidige Minecraft Versie
+  serverFile: Arquivo de servidor
   update: Update
 user:
   demo: "Demo"

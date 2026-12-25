@@ -3000,6 +3000,7 @@ upstream:
   downgrade: Hạ cấp
   noServerFiles: Không có tệp máy chủ cho phiên bản này
   onlyShowCurrentVersion: Chỉ hiển thị phiên bản Minecraft hiện tại
+  serverFile: Tệp máy chủ
   update: Cập nhật
 user:
   demo: "Dùng thử"

@@ -2793,6 +2793,7 @@ upstream:
   downgrade: Sürüm Düşür
   noServerFiles: Bu sürüm için sunucu dosyası yok
   onlyShowCurrentVersion: Sadece Mevcut Minecraft Sürümünü Göster
+  serverFile: Sunucu dosyası
   update: Güncelle
 user:
   demo: "Demo"

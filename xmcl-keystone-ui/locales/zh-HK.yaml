@@ -3083,6 +3083,7 @@ upstream:
   downgrade: 降級
   noServerFiles: 此版本沒有伺服器檔案
   onlyShowCurrentVersion: 只顯示適合目前 Minecraft 嘅版本
+  serverFile: 伺服器檔案
   update: 更新
 user:
   demo: "試玩"

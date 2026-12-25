@@ -2888,6 +2888,7 @@ upstream:
   downgrade: Нұсқасын төмендету
   noServerFiles: Бұл нұсқа үшін сервер файлдары жоқ
   onlyShowCurrentVersion: Тек ағымдағы Minecraft нұсқасын көрсету
+  serverFile: Сервер файлы
   update: Жаңарту
 user:
   demo: "Демо"

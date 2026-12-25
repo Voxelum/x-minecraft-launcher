@@ -13,6 +13,7 @@ import { instanceModpackVersionBus } from '@/composables/modpackVersionSuffix'
 import { useNotifier } from '@/composables/notifier'
 import { useSWRVModel } from '@/composables/swrv'
 import { kSWRVConfig } from '@/composables/swrvConfig'
+import { clientCurseforgeV1 } from '@/util/clients'
 import { getCurseforgeFileGameVersions, getCursforgeFileModLoaders } from '@/util/curseforge'
 import { getErrorMessage } from '@/util/error'
 import { injection } from '@/util/inject'
@@ -20,6 +21,7 @@ import { getSWRV } from '@/util/swrvGet'
 import { ModpackServiceKey } from '@xmcl/runtime-api'
 import HomeUpstreamBase from './HomeUpstreamBase.vue'
 import { ProjectVersionProps } from './HomeUpstreamVersion.vue'
+import type { File as CurseforgeFile } from '@xmcl/curseforge'
 import { CurseforgeUpstream } from '@xmcl/instance'
 import { throttledRef, useLocalStorage } from '@vueuse/core'
 
@@ -64,6 +66,47 @@ const currentVersion = computed(() => {
 const limit = ref(10)
 const onlyCurrentVersion = useLocalStorage(computed(() => `instanceUpstreamOnlyShowCurrentVersion/${instance.value.path}`), false, { writeDefaults: false })
 
+// CurseForge's file listing omits server-pack entries; a release links its
+// server files via serverPackFileId and alternateFileId. For server targets,
+// linked files beyond the canonical server pack get their own rows (mirroring
+// the CurseForge file page's additional files), with their metadata fetched
+// per id like the changelogs above.
+const altServerFiles = shallowRef({} as Record<string, CurseforgeFile>)
+const altServerFilesInFlight = new Set<number>()
+function linkedServerFileIds(d: CurseforgeFile): number[] {
+  if (!isServerTarget.value) return []
+  const pack = d.serverPackFileId
+  const alt = d.alternateFileId
+  if (!Number.isSafeInteger(pack) || !pack || pack <= 0) return []
+  if (!Number.isSafeInteger(alt) || !alt || alt <= 0) return []
+  if (alt === pack || alt === d.id) return []
+  return [alt]
+}
+const altServerFileIds = computed(() => {
+  const ids: number[] = []
+  for (const d of files.value?.data || []) ids.push(...linkedServerFileIds(d))
+  return ids
+})
+watch(altServerFileIds, (ids) => {
+  for (const altId of ids) {
+    const key = altId.toString()
+    if (altServerFiles.value[key] || altServerFilesInFlight.has(altId)) continue
+    altServerFilesInFlight.add(altId)
+    clientCurseforgeV1.getModFile(props.id, altId)
+      .then((file) => {
+        if (file.id === altId && file.modId === props.id) {
+          altServerFiles.value = { ...altServerFiles.value, [key]: markRaw(file) }
+        }
+      })
+      .catch(() => undefined)
+      .finally(() => altServerFilesInFlight.delete(altId))
+  }
+}, { immediate: true })
+function extraServerFile(d: CurseforgeFile): CurseforgeFile | undefined {
+  const [altId] = linkedServerFileIds(d)
+  return altId === undefined ? undefined : altServerFiles.value[altId.toString()]
+}
+
 const items = computed(() => {
   const result = {} as Record<string, ProjectVersionProps[]>
 
@@ -72,23 +115,47 @@ const items = computed(() => {
     all = all.filter(d => d.gameVersions.includes(instance.value.runtime.minecraft))
   }
   for (const d of all.slice(0, limit.value)) {
-    if (currentVersion.value?.id === d.id.toString()) continue
     const date = getDateString(d.fileDate, { dateStyle: 'long' })
-    if (!result[date]) {
-      result[date] = []
+    if (currentVersion.value?.id !== d.id.toString()) {
+      if (!result[date]) {
+        result[date] = []
+      }
+      result[date].push(markRaw({
+        id: d.id.toString(),
+        name: d.displayName,
+        versionType: d?.releaseType === 1 ? 'release' : d?.releaseType === 2 ? 'beta' : 'alpha',
+        versionNumber: d.fileName,
+        loaders: getCursforgeFileModLoaders(d),
+        gameVersions: getCurseforgeFileGameVersions(d),
+        datePublished: (d.fileDate),
+        downloads: d.downloadCount,
+        serverPackAvailable: isServerTarget.value ? !!d.serverPackFileId : undefined,
+        changelog: changelogsThrottled.value[d.id] || '',
+      }))
     }
-    result[date].push(markRaw({
-      id: d.id.toString(),
-      name: d.displayName,
-      versionType: d?.releaseType === 1 ? 'release' : d?.releaseType === 2 ? 'beta' : 'alpha',
-      versionNumber: d.fileName,
-      loaders: getCursforgeFileModLoaders(d),
-      gameVersions: getCurseforgeFileGameVersions(d),
-      datePublished: (d.fileDate),
-      downloads: d.downloadCount,
-      serverPackAvailable: isServerTarget.value ? !!d.serverPackFileId : undefined,
-      changelog: changelogsThrottled.value[d.id] || '',
-    }))
+    // Additional server files linked to the release (beyond the canonical
+    // server pack) get their own rows for server targets.
+    const extra = extraServerFile(d)
+    if (extra) {
+      if (!result[date]) {
+        result[date] = []
+      }
+      result[date].push(markRaw({
+        id: extra.id.toString(),
+        name: extra.displayName,
+        versionType: extra.releaseType === 1 ? 'release' : extra.releaseType === 2 ? 'beta' : 'alpha',
+        versionNumber: extra.fileName,
+        loaders: getCursforgeFileModLoaders(extra),
+        gameVersions: getCurseforgeFileGameVersions(extra),
+        datePublished: extra.fileDate,
+        downloads: extra.downloadCount,
+        serverPackAvailable: true,
+        changelog: '',
+        isServerFile: true,
+        parentFileId: d.id.toString(),
+        parentVersionLabel: serverPackVersionLabel(d.displayName),
+      }))
+    }
   }
 
   return result
@@ -108,7 +175,9 @@ const { show } = useDialog(InstanceInstallDialog)
 const {
   installModapckFromMarket,
   downloadCurseforgeServerPack,
+  downloadCurseforgeServerFile,
   installCurseforgeServerPack,
+  installCurseforgeServerFile,
   updateServerInstance,
 } = useService(ModpackServiceKey)
 const updating = ref(false)
@@ -146,9 +215,11 @@ async function onUpdate(v: ProjectVersionProps) {
 // suffix recording because the CurseForge API has no clean version field.
 async function updateServerVersion(v: ProjectVersionProps) {
   try {
-    const modpack = await downloadCurseforgeServerPack(Number(props.id), Number(v.id))
+    const modpack = v.isServerFile
+      ? await downloadCurseforgeServerFile(Number(props.id), Number(v.id))
+      : await downloadCurseforgeServerPack(Number(props.id), Number(v.id))
     await updateServerInstance(modpack, instance.value.path, {
-      version: serverPackVersionLabel(v.name),
+      version: v.parentVersionLabel ?? serverPackVersionLabel(v.name),
     })
     instanceModpackVersionBus.emit(instance.value.path)
   } catch (e) {
@@ -173,7 +244,9 @@ const onDuplicate = async (v: ProjectVersionProps) => {
     // for this version instead of opening the client add-instance dialog.
     duplicating.value = true
     try {
-      const path = await installCurseforgeServerPack(Number(props.id), Number(v.id))
+      const path = v.isServerFile
+        ? await installCurseforgeServerFile(Number(props.id), Number(v.id), Number(v.parentFileId))
+        : await installCurseforgeServerPack(Number(props.id), Number(v.id))
       selectedInstance.value = path
       await router.push('/server-instance')
     } catch (e) {
