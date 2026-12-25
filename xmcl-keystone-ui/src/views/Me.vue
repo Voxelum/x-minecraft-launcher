@@ -1214,6 +1214,8 @@ useTutorial(
 .search-field {
   max-width: 400px;
   border-radius: 8px;
+  -webkit-backdrop-filter: blur(var(--surface-blur));
+  backdrop-filter: blur(var(--surface-blur));
 }
 
 .group-header,
