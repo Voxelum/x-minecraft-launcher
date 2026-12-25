@@ -45,11 +45,12 @@
           variant="outlined"
           density="compact"
           hide-details
+          :disabled="nameEditLocked"
           :placeholder="isBedrock ? t('instances.editionBedrock') : `Minecraft ${data.runtime.minecraft}`"
         />
       </template>
     </SettingItem>
-    <template v-if="!isBedrock">
+    <template v-if="!isBedrock && !isStandaloneServer">
       <v-divider class="my-3" />
       <div class="base-setting-general__section-heading">
         <v-icon size="small" color="primary">flash_on</v-icon>
@@ -58,6 +59,7 @@
       <SettingItemCheckbox
         v-model="hideLauncher"
         :title="t('instanceSetting.hideLauncher')"
+        :description="t('instanceSetting.hideLauncherDescription')"
       >
         <BaseSettingGlobalLabel
           :global="isGlobalHideLauncher"
@@ -78,7 +80,7 @@
   </SettingCard>
 
   <SettingCard
-    v-if="isThirdparty || isElyBy"
+    v-if="!isStandaloneServer && (isThirdparty || isElyBy)"
     :title="t('setting.authenticationSettings')"
     icon="security"
   >
@@ -116,6 +118,8 @@ import SettingItemCheckbox from '@/components/SettingItemCheckbox.vue'
 import { useQuery } from '@/composables/query'
 import { kInstance } from '@/composables/instance'
 import { kInstanceLaunch } from '@/composables/instanceLaunch'
+import { kInstanceLaunchCoordinator } from '@/composables/instanceLaunchCoordinator'
+import { isServerLaunching, useRunningServers } from '@/composables/runningServers'
 import { useGamepadAction } from '@/composables/gamepad'
 import { kUserContext } from '@/composables/user'
 import { vSharedTooltip } from '@/directives/sharedTooltip'
@@ -145,7 +149,18 @@ const {
 } = injection(InstanceEditInjectionKey)
 const { userProfile } = injection(kUserContext)
 const { instance } = injection(kInstance)
+const { isLaunching, isRunning } = injection(kInstanceLaunchCoordinator)
+const { isServerRunning } = useRunningServers()
+// Renaming remaps the instance folder, so it must never happen while a
+// launch/install pipeline, a running process, or a server still preparing
+// (pack install and startup) owns the directory; the sidebar shows the
+// same busy states on the instance row.
+const nameEditLocked = computed(() => {
+  const p = instance.value.path
+  return isLaunching(p) || isRunning(p) || isServerRunning(p) || isServerLaunching(p)
+})
 const isBedrock = computed(() => instance.value.edition === 'bedrock')
+const isStandaloneServer = computed(() => instance.value.instanceType === 'serverInstance')
 
 const isThirdparty = computed(() => userProfile.value.authority !== AUTHORITY_MICROSOFT)
 const isElyBy = computed(() => userProfile.value.authority.startsWith('https://authserver.ely.by'))

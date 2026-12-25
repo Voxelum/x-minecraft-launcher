@@ -200,6 +200,14 @@ export function useInstanceCreation(gameProfile: Ref<GameProfile>, instances: Re
   const isManual = ref(true)
   const canCreate = computed(() => isManual.value || filesResolved.value)
 
+  /**
+   * Whether this creation form produces a standalone server instance instead
+   * of a client instance. The Add Instance dialog flips this when the user
+   * switches to its server tab; `reset()` does not touch it because the tab
+   * state owns it.
+   */
+  const asServer = ref(false)
+
   function prepareImport() {
     createdPath = ''
     isManual.value = false
@@ -279,6 +287,7 @@ export function useInstanceCreation(gameProfile: Ref<GameProfile>, instances: Re
     placeHolderName,
     linkPreferences,
     isManual,
+    asServer,
     canCreate,
     prepareImport,
     update,
@@ -311,7 +320,7 @@ export function useInstanceCreation(gameProfile: Ref<GameProfile>, instances: Re
             // Snapshot the manual-create link intent BEFORE `reset()` runs (reset
             // flips `isManual` back to true and the folder links must never be
             // synthesized for an import/template flow).
-            const shouldApplyLinks = isManual.value && data.edition !== 'bedrock'
+            const shouldApplyLinks = isManual.value && data.edition !== 'bedrock' && !asServer.value
             const linkSnapshot: InstanceCreationLinkPreferences = { ...linkPreferences.value }
             const name = getEffectiveInstanceName(data.name, placeHolderName.value)
             if (!name) {
@@ -339,6 +348,14 @@ export function useInstanceCreation(gameProfile: Ref<GameProfile>, instances: Re
                 shaderpacks: pendingFiles.some((f) => f.path.startsWith('shaderpacks')),
               }),
             ) as CreateInstanceOptions
+            if (asServer.value) {
+              payload.instanceType = 'serverInstance'
+              // Client-only form fields must not leak into server metadata.
+              delete payload.edition
+              delete payload.server
+              delete payload.fastLaunch
+              delete payload.resolution
+            }
             if (!payload.minMemory) payload.minMemory = undefined
             if (!payload.maxMemory) payload.maxMemory = undefined
             if (payload.mcOptions?.length === 0) payload.mcOptions = undefined

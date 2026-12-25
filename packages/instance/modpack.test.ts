@@ -41,7 +41,7 @@ describe('Modpack Conversion Functions', () => {
 
       const result = getInstanceConfigFromMcbbsModpack(manifest)
 
-      expect(result.name).toBe('Test Modpack-1.0.0')
+      expect(result.name).toBe('Test Modpack') // the manifest version stays out of the name
       expect(result.author).toBe('Test Author')
       expect(result.description).toBe('Test Description')
       expect(result.url).toBe('https://example.com')
@@ -479,7 +479,7 @@ describe('Modpack Conversion Functions', () => {
 
       const result = getInstanceConfigFromCurseforgeModpack(manifest)
 
-      expect(result.name).toBe('CF Test Pack-2.0.0')
+      expect(result.name).toBe('CF Test Pack') // the manifest version stays out of the name
       expect(result.author).toBe('CF Author')
       expect(result.runtime?.minecraft).toBe('1.19.2')
       expect(result.runtime?.forge).toBe('43.2.0')
@@ -566,7 +566,7 @@ describe('Modpack Conversion Functions', () => {
 
       const result = getInstanceConfigFromModrinthModpack(manifest)
 
-      expect(result.name).toBe('Modrinth Pack-v1.2.3')
+      expect(result.name).toBe('Modrinth Pack') // the versionId stays out of the name
       expect(result.description).toBe('A great modpack')
       expect(result.runtime?.minecraft).toBe('1.19.2')
       expect(result.runtime?.forge).toBe('43.2.0')

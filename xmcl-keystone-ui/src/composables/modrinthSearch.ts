@@ -14,7 +14,7 @@ export function useModrinthSearch<T extends ProjectEntry<any>>(
     gameVersion,
     isModrinthDisabled: disabled,
     currentView,
-    modrinthEnvironment: environment,
+    modrinthEnvironmentEffective: environment,
   }: SearchModel
 ) {
   const { pageSize } = useMarketPageSize()

@@ -8,7 +8,9 @@ describe('sidebar folder expansion', () => {
   afterEach(() => vi.unstubAllGlobals())
 
   it('restores each folder by id after remounting and remembers when it is closed', () => {
-    let saved = '{}'
+    // Mirrors the shared module-level expansion state from the composable,
+    // kept reactive so the component's `expanded` computed tracks it.
+    const expansion = Vue.reactive<Record<string, boolean>>({})
     const descriptor = parse(readFileSync(new URL('./AppSideBarGroupItem.vue', import.meta.url), 'utf8')).descriptor
     const compiled = ts.transpileModule(compileScript(descriptor, { id: 'group' }).content, {
       compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
@@ -17,12 +19,28 @@ describe('sidebar folder expansion', () => {
       vue: Vue,
       '@vueuse/core': {
         notNullish: (value: unknown) => value !== null && value !== undefined,
-        useLocalStorage: () => Vue.customRef<Record<string, boolean>>((track, trigger) => ({
-          get: () => { track(); return JSON.parse(saved) },
-          set: value => { saved = JSON.stringify(value); trigger() },
-        })),
       },
-      '@/composables/instanceGroup': { isDraggingInstance: Vue.ref(false), useGroupDragDropState: () => ({}) },
+      '@/composables/instanceGroup': {
+        isDraggingInstance: Vue.ref(false),
+        useGroupDragDropState: () => ({}),
+        useSidebarGroupExpansion: () => ({
+          isGroupExpanded: (id: string) => expansion[id] === true,
+          setGroupExpanded: (id: string, expanded: boolean) => {
+            if (expanded) {
+              expansion[id] = true
+            } else {
+              delete expansion[id]
+            }
+          },
+          toggleGroupExpanded: (id: string) => {
+            if (expansion[id] === true) {
+              delete expansion[id]
+            } else {
+              expansion[id] = true
+            }
+          },
+        }),
+      },
       '@/composables/instances': { kInstances: Symbol('instances') },
       '@/composables/sidebarSettings': {
         useInjectSidebarSettings: () => ({ position: Vue.ref('left') }),
@@ -58,6 +76,6 @@ describe('sidebar folder expansion', () => {
     expect(remounted.expanded.value).toBe(true)
     remounted.onClick()
     expect(setup('first', 'Folder').expanded.value).toBe(false)
-    expect(JSON.parse(saved)).toEqual({})
+    expect(Object.keys(expansion)).toEqual([])
   })
 })

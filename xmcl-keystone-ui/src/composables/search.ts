@@ -1,4 +1,4 @@
-import { InjectionKey } from 'vue'
+import { computed, InjectionKey, ref, watch } from 'vue'
 import { useLocalStorage } from '@vueuse/core'
 import { useMarketSort } from './marketSort'
 import { searlizers, useQuery, useQueryOverride } from './query'
@@ -19,7 +19,7 @@ export type SearchModel = ReturnType<typeof useSearchModel>
 
 export const kSearchModel: InjectionKey<SearchModel> = Symbol('SearchModel')
 
-export function useSearchModel(runtime: Ref<RuntimeVersions>) {
+export function useSearchModel(runtime: Ref<RuntimeVersions>, instanceType?: () => string | undefined) {
   const keyword = ref('')
   const modLoader = ref<string | undefined>(undefined)
   const modLoaders = computed(() => modLoader.value ? [modLoader.value] : [] as string[]) as MaybeRef<string[]>
@@ -35,7 +35,26 @@ export function useSearchModel(runtime: Ref<RuntimeVersions>) {
   const source = ref('remote' as 'local' | 'remote' | 'favorite')
   const notRemote = computed(() => source.value !== 'remote')
   const selectedCollection = ref(undefined as string | undefined)
-  const modrinthEnvironment = ref('' as '' | 'client' | 'server')
+  const modrinthEnvironment = ref('' as '' | 'all' | 'client' | 'server')
+  // Dedicated servers cannot run client-only mods: when the user has not
+  // picked an environment explicitly, default the Modrinth market filter to
+  // server-side mods for dedicated-server instances (the filter panel can
+  // still override it). Derived at request time instead of written back into
+  // the URL-synced `modrinthEnvironment` ref: mount-time query overrides reset
+  // that ref, which raced the one-shot default and left the filter off.
+  // `all` marks an explicit "show every environment" choice so it survives
+  // on dedicated servers instead of snapping back to the server default.
+  // CurseForge exposes no client/server side info in its API, so its results
+  // are unaffected by this default either way.
+  const modrinthEnvironmentEffective = computed(() => {
+    if (modrinthEnvironment.value === 'client' || modrinthEnvironment.value === 'server') {
+      return modrinthEnvironment.value
+    }
+    if (modrinthEnvironment.value === 'all') {
+      return ''
+    }
+    return instanceType?.() === 'serverInstance' ? 'server' : ''
+  })
 
   const currentView = computed(() => {
     const sourceValue = source.value
@@ -113,6 +132,7 @@ export function useSearchModel(runtime: Ref<RuntimeVersions>) {
     isModrinthDisabled,
     isCurseforgeDisabled,
     modrinthEnvironment,
+    modrinthEnvironmentEffective,
     effect,
   }
 }

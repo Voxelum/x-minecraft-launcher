@@ -248,7 +248,14 @@ export function useLaunchButton() {
       })
     } else {
       await launch('client', undefined, action, flow)
-      showLaunchStatusDialog()
+      // The launch can outlive the user's attention: if the selection moved
+      // to another instance while launching, showing the status dialog now
+      // would open it on an unrelated page with nothing to display (the new
+      // instance has no launch state, and its empty process list makes
+      // windowReady vacuously true).
+      if (path.value === instancePath) {
+        showLaunchStatusDialog()
+      }
     }
   }
 
@@ -319,7 +326,7 @@ export function useLaunchButton() {
         } else if (bedrockGameRunning.value) {
           launchButtonFacade.value = {
             icon: 'close',
-            text: t('launch.kill'),
+            text: t('launch.stop'),
             color: 'blue',
             right: true,
             menu: [],
@@ -392,7 +399,7 @@ export function useLaunchButton() {
         } else {
           launchButtonFacade.value = {
             icon: 'close',
-            text: t('launch.kill'),
+            text: t('launch.stop'),
             color: 'blue',
             right: true,
             menu: [],

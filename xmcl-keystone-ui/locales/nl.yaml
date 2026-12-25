@@ -1,6 +1,6 @@
 AppAddInstanceDialog:
   choiceTitle: Meerdere startprofielen gedetecteerd. Selecteer er een om te importeren.
-  createTitle: Spel Aanmaken
+  createTitle: Instant maken
   serverTitle: Voer je serveradres in
 AppShareInstanceDialog:
   editScopeDescription: Selecteer de bestanden die peers kunnen ophalen nadat ze dit actieve spel op het LAN hebben gevonden.
@@ -73,14 +73,14 @@ bedrock:
   refresh: Vernieuwen
 backup:
   title: Back-up & Herstel
-  description: Maak back-ups en herstel je instellingen, collecties, thema’s en game-instanties
+  description: Maak back-ups en herstel je instellingen, collecties, thema’s en game-instanties.
   launcherData: Launcher-gegevens
   includeSettingsTitle: Launcher-instellingen
-  includeSettingsHint: Algemene voorkeuren, taal, ontwikkelaarsmodus en uiterlijk
+  includeSettingsHint: Algemene voorkeuren, taal, ontwikkelaarsmodus en uiterlijk.
   includeCollectionsTitle: Opgeslagen collecties
-  includeCollectionsHint: Door de launcher beheerde mod- en broncollecties
+  includeCollectionsHint: Door de launcher beheerde mod- en broncollecties.
   includeThemesTitle: Aangepaste thema’s & media
-  includeThemesHint: Themakleuren, aangepaste CSS-stijlen en achtergrondmedia
+  includeThemesHint: Themakleuren, aangepaste CSS-stijlen en achtergrondmedia.
   instances: Instanties
   selectAll: Alles selecteren
   deselectAll: Alles deselecteren
@@ -144,11 +144,11 @@ backup:
   changeFile: Bestand wijzigen
   dataToRestore: Te herstellen gegevens
   restoreSettings: Instellingen herstellen
-  restoreSettingsHint: Huidige launcher-voorkeuren overschrijven met de back-up
+  restoreSettingsHint: Huidige launcher-voorkeuren overschrijven met de back-up.
   restoreCollections: Collecties herstellen
-  restoreCollectionsHint: Opgeslagen collecties importeren en samenvoegen
+  restoreCollectionsHint: Opgeslagen collecties importeren en samenvoegen.
   restoreThemes: Thema’s & media herstellen
-  restoreThemesHint: Thema’s, aangepaste CSS en achtergrondmedia opnieuw installeren
+  restoreThemesHint: Thema’s, aangepaste CSS en achtergrondmedia opnieuw installeren.
   noLauncherDataInBackup: Geen launcher-instellingen of thema’s gevonden in dit back-uparchief.
   conflictStrategyTitle: Afhandeling van naamconflicten
   conflictRename: Bestaande behouden en herstelde instantie hernoemen (bijv. name-restored)
@@ -167,7 +167,7 @@ backup:
   portableArchiveNoticeTitle: Draagbare back-ups in één bestand
   portableArchiveNoticeDescription: Back-ups worden opgeslagen als enkele .xmclbackup-archieven die je eenvoudig kunt bewaren of synchroniseren met de cloud.
   autoBackupTitle: Automatische back-up op de achtergrond
-  autoBackupDescription: Maak volgens schema automatisch op de achtergrond een back-up van een of meer geselecteerde instanties
+  autoBackupDescription: Maak volgens schema automatisch op de achtergrond een back-up van een of meer geselecteerde instanties.
   autoBackupStatusRunning: Back-up maken...
   autoBackupStatusEnabled: Actief
   autoBackupStatusDisabled: Uitgeschakeld
@@ -199,6 +199,7 @@ backup:
   interval24h: Elke 24 uur
   keepCount: Laatste {count} back-ups bewaren
 baseSetting:
+  serverTitle: "Serverinstellingen"
   title: Basisinstellingen
   info:
     address: Adres
@@ -218,6 +219,7 @@ baseSetting:
     stopped: Gestopt
     vanilla: Vanilla
     offline: Offline archief
+    starting: Opstarten
 browseApp:
   createShortcut: Snelkoppeling Maken
   default: STANDAARD
@@ -402,6 +404,9 @@ errors:
     title: Launcher reageert niet
 eula:
   body: Door het selectievakje aan te vinken, geeft u aan dat u akkoord gaat met de {eula} van Minecraft.
+  title: Minecraft-EULA
+  review: Minecraft-EULA weergeven
+  accept: Accepteren
 exception:
   http: HTTP-verzoek naar {url} mislukt. Statuscode {statusCode}. {code}. Probeer het opnieuw of controleer uw netwerk. Als deze fout aanhoudt, stuur dan een rapport naar het ontwikkelaarsteam.
 extensions:
@@ -538,15 +543,24 @@ installVersion:
   json: Installeer Versie Json
   name: Installeer Minecraft Client {version}
 instance:
+  authorHint: De naam van de maker of het team van deze instantie
+  deleteSavesTitle: Deze instantie bevat {count} savebestand(en). Wat moet er gebeuren?
+  deleteSavesShared: Verplaatsen naar gedeelde saves
+  deleteSavesSharedHint: De werelden verhuizen naar de gedeelde saves-map en blijven beschikbaar voor alle instanties.
+  deleteSavesDelete: Verwijderen met de instantie
+  deleteSavesDeleteHint: De werelden worden permanent verwijderd met de instantie en kunnen niet worden hersteld.
+  deleteSavesMoveToTrash: Naar de prullenbak met de instantie
+  deleteSavesMoveToTrashHint: De werelden gaan met de instantie naar de prullenbak en kunnen daar worden hersteld.
   changeIcon: Pictogram Wijzigen
   contents: Inhoud
   current: Huidige Instance
-  delete: Spel Verwijderen
+  delete: Instantie verwijderen
   deleteFailed: Verwijderen van instance mislukt
   deleteFailedPermission: Bestand is in gebruik door een ander programma
   deleteFile: Instantiebestanden verwijderen
   deleteHint: De instance-data wordt permanent van de schijf verwijderd. Weet u het zeker?
-  duplicate: Spel Dupliceren
+  descriptionHint: Korte samenvatting of beschrijving van wat deze instantie bevat
+  duplicate: Instantie dupliceren
   duplicatedName: Gedupliceerde Naam
   fileApi: De API-URL van de bestandssynchronisatieserver
   fileApiHint: De URL om instance-bestanden te synchroniseren vanaf een externe configuratieserver.
@@ -566,7 +580,7 @@ instance:
   mcOptions: Minecraft Opties
   mcOptionsHint: Extra Minecraft startargumenten
   name: Profielnaam
-  nameHint: De naam van de modpack
+  nameHint: De weergavenaam van deze instantie
   nameNoCyrillic: De naam mag geen Cyrillische tekens bevatten
   neverPlayed: Nooit Gespeeld
   openCrashReportFolder: Open Crash Report Map
@@ -575,7 +589,7 @@ instance:
   preExecCommand: Pre-uitvoer Commando
   preExecCommandHint: Commando om uit te voeren voordat Minecraft wordt gestart
   prependCommand: Voorvoegsel Commando
-  prependCommandHint: Dit zal dit commando voor alle startcommando's plaatsen
+  prependCommandHint: Plaatst deze opdracht vóór alle andere startopdrachten
   requireName: Naam is verplicht
   resolution: Resolutie
   resolutionPreset: Resolutie Preset
@@ -603,6 +617,8 @@ instance:
   envVarValuePlaceholder: waarde
   fileApiPlaceholder: Voer hier de externe sync-URL in als je de resources gesynchroniseerd wilt houden
   deleteHintBedrock: Minecraft Bedrock Edition en alle bijbehorende gegevens worden volledig van je computer verwijderd. Weet je het zeker?
+  deleteRunningHint: De instantie is nog actief. Stop deze voordat u verwijdert.
+  deleteStartingHint: De instantie wordt opgestart. Wacht tot het opstarten is voltooid of stop deze voordat u verwijdert.
   monitor: Volledig scherm beeldscherm
   monitorDefault: Standaard (hoofdbeeldscherm)
   monitorNumber: Beeldscherm {number}
@@ -652,17 +668,18 @@ instanceLauncher:
   title: Alle instanties
 instanceSetting:
   disableAuthlibInjector: Schakel authlib injector uit
-  disableAuthlibInjectorDescription: Als u een third-party skin-systeem gebruikt. De authlib injector kan u helpen om de skin in de game weer te geven.
+  disableAuthlibInjectorDescription: Voorkomt dat XMCL de authlib-injector-plugin installeert waar externe skin-servers op vertrouwen om skins in het spel te tonen.
   disableElyByAuthlib: Schakel de authlib-vervanging van ely.by uit
-  disableElyByAuthlibDescription: Ely.by heeft een unieke authlib-vervanging om de skin universeel weer te geven op elke server.
+  disableElyByAuthlibDescription: Schakelt de authlib-vervanging van ely.by uit, die skins op elke server toont.
   fastLaunch: Turbo Starten
-  fastLaunchHint: Negeer de gebruikersstatus en bestaande onopgeloste problemen
+  fastLaunchHint: Negeer de gebruikersstatus en bestaande onopgeloste problemen.
   hideLauncher: Verberg de launcher na het starten
+  hideLauncherDescription: Verbergt het launcher-venster zodra het game-venster gereed is. Haal het terug via het systeemvak.
   icon: Kies een afbeelding
   showLog: Toon Minecraft Log
-  showLogHint: Dit zal een venster openen om de Minecraft-log te streamen nadat de game is gestart
+  showLogHint: Opent een venster dat het Minecraft-log streamt nadat het spel is gestart.
   syncGameLanguage: Speltaal synchroniseren
-  syncGameLanguageDescription: Synchroniseer automatisch de Minecraft-taal met de taal van het opstartprogramma bij het starten
+  syncGameLanguageDescription: Synchroniseer automatisch de Minecraft-taal met de taal van het opstartprogramma bij het starten.
 instanceTemplate:
   ftb: Dit is een FTB modpack
   preview: Modpack Voorbeeld
@@ -670,15 +687,22 @@ instanceUpdate:
   preserveClientData: "Persoonlijke clientinstellingen en kaartgegevens behouden ({count})"
   basic: Instellingen Update
   files: Bestand Updates
+  selectionHint: "Aangevinkte bestanden worden toegepast: nieuwe en bijgewerkte bestanden worden geïnstalleerd en aangevinkte verwijderingen uitgevoerd. Niet-aangevinkte bestanden worden overgeslagen en bestaande bestanden behouden."
+  hideKeptFiles: "Behouden bestanden verbergen"
+  showKeptFiles: "Behouden bestanden tonen"
+  addFilesHint: "Nieuwe en bijgewerkte bestanden om te installeren"
+  backupFilesHint: "Bestanden met back-up voordat ze worden overschreven of verwijderd"
+  removeFilesHint: "Bestanden die uit de instantie worden verwijderd"
+  keepFilesHint: "Bestaande bestanden die ongewijzigd blijven"
   loaderChanged: De modloader van deze instance is gewijzigd. De oude modloader is {modloader}, en de nieuwe modloader is {newModloader}.
   summary: '{add} bestanden toegevoegd. {remove} bestanden verwijderd. {keep} bestanden behouden.'
   title: Instance Updaten
   update: Start Update
   noFiles: Geen bestandswijzigingen
 instances:
-  add: Spel Aanmaken
-  addCurseForgeDescription: Importeer vanuit de CurseForge-datamap. U moet de hoofddatamap van CurseForge selecteren
-  addDescription: Maak een nieuwe instance helemaal opnieuw
+  add: Instant maken
+  addCurseForgeDescription: Importeer vanuit de CurseForge-datamap. U moet de hoofddatamap van CurseForge selecteren.
+  addDescription: Maak een nieuwe instance helemaal opnieuw.
   addMMCDescription: Importeer een bestaande MultiMC instance. U moet de datamap van MultiMC selecteren.
   addModrinthDescription: Importeer een bestaande Modrinth instance. U moet de Modrinth hoofddatamap selecteren.
   addVanilla: Aanmaken vanaf vanilla-achtige Minecraft
@@ -698,6 +722,9 @@ instances:
   linkFailed: Kan de map {folder} niet koppelen aan de gedeelde map
   addPrismDescription: Bestaande PrismLauncher-instantie importeren.
   instanceCount: '{count} instanties'
+  tabClient: Client
+  tabServer: Server
+  createServer: Server maken
 items:
   count: '{count} items'
   total: '{total} totaal'
@@ -746,13 +773,13 @@ unauthenticatedWarning:
 launch:
   cancel: Annuleren
   createShortcut: Snelkoppeling Maken
-  kill: Stoppen
-  killServer: Stop Localhost Server
+  forceKill: Geforceerd beëindigen
   launch: Starten
   launchAnyway: Toch Starten
   launchAs: Starten als
-  forceKill: Geforceerd beëindigen
   launchTo: Starten naar
+  stop: Stoppen
+  stopServer: Stop Localhost Server
 launchBlocked:
   launchBadVersion:
     description: De {version} versie json is corrupt. Misschien deze versie opnieuw installeren?
@@ -905,6 +932,8 @@ minecraftVersion:
   showAlpha: Toon Snapshots
   snapshot: Snapshot
 mod:
+  disableMultiSelect: Multi-selectie uitschakelen
+  enableMultiSelect: Multi-selectie inschakelen
   lockVersion: "Versie vergrendelen"
   unlockVersion: "Versie ontgrendelen"
   versionLockedTooltip: "Versie is vergrendeld en wordt overgeslagen bij bulkupdates"
@@ -912,6 +941,7 @@ mod:
   collapseAllGroups: Alle groepen inklappen
   acceptVersion: Accepteer {version}
   applyGroupRules: Opgeslagen groeperingsregels toepassen
+  comfortableView: Comfortabele Weergave
   compatible: Compatibele Mod.
   createGroup: Groep Aanmaken
   currentVersion: Huidige {current}
@@ -965,7 +995,7 @@ mod:
   folderIcon: Mappictogram
   pinGroup: Bovenaan vastmaken
   pinToTop: Bovenaan vastmaken
-  pinToTopHint: Map verschijnt bovenaan de lijst
+  pinToTopHint: Map verschijnt bovenaan de lijst.
   pinned: Vastgemaakt
   unpinGroup: Map losmaken
   customColor: Aangepaste kleur
@@ -1029,9 +1059,9 @@ modified:
   unsaved: Uw wijziging is niet opgeslagen!
 modpack:
   author: Auteursnaam
-  authorHint: Dit kan worden gebruikt om een geëxporteerd modpack te ondertekenen (CurseForge)
+  authorHint: De naam van de maker of het team van deze modpack
   description: Beschrijving
-  descriptionHint: Algemene beschrijving voor uw modpack. Kan worden gebruikt voor export als curseforge modpack.
+  descriptionHint: Korte samenvatting of beschrijving van wat deze modpack bevat
   dropHint: Sleep de modpack zip hier om te importeren
   emitCurseforge: Exporteer CurseForge Modpack
   emitModrinth: Exporteer Modrinth Modpack
@@ -1039,7 +1069,7 @@ modpack:
   emitModrinthStrictDescription: Alleen URL's van de 4 domeinen die in de Modrinth-documentatie zijn vermeld zijn toegestaan
   export: Exporteer als Modpack
   exportDirectory: Export Map
-  exportDirectoryDescription: De modpack wordt standaard geëxporteerd naar de Downloads map
+  exportDirectoryDescription: De modpack wordt standaard geëxporteerd naar de Downloads map.
   includeAssets: Assets opnemen
   includes: Bestanden om in te sluiten
   modpackVersion: Modpack Versie
@@ -1047,13 +1077,13 @@ modpack:
   overrides: Overschrijvingen
   url: URL
   urlHint: De startpagina URL van uw modpack
-  emitCurseforgeDescription: Standaard ZIP-modpackarchief voor CurseForge
-  emitModrinthDescription: Lichtgewicht officieel formaat met snelle CDN-downloads
+  emitCurseforgeDescription: Standaard ZIP-modpackarchief voor CurseForge.
+  emitModrinthDescription: Lichtgewicht officieel formaat met snelle CDN-downloads.
   emitPackwiz: Packwiz-modpack exporteren
   emitPackwizDescription: Git-vriendelijk metadatagebaseerd formaat, ideaal voor versiebeheer
   exportSkippedFiles: '{count} onleesbare of vergrendelde bestanden zijn overgeslagen tijdens exporteren'
   exportSuccessWithWarnings: Modpack geëxporteerd met waarschuwingen
-  skippedFilesDialogDescription: Modpack aangemaakt, maar {count} bestanden zijn overgeslagen
+  skippedFilesDialogDescription: Modpack aangemaakt, maar {count} bestanden zijn overgeslagen.
   skippedFilesDialogTitle: Overgeslagen bestanden bij exporteren
   modrinthProject: Modrinth-project
   bindProject: Project koppelen
@@ -1268,6 +1298,7 @@ modrinth:
   downloads: Downloads
   environments:
     all: Alle
+    curseforgeHint: "Heeft alleen effect op Modrinth-resultaten: CurseForge biedt geen client/server-info."
     default: Standaard
     name: Omgeving
     optional: Optioneel
@@ -1279,6 +1310,7 @@ modrinth:
   followers: Volgers
   gallery: Galerij
   gameVersions:
+    any: Elke versie
     name: Game Versies
     snapshots: Snapshots
     releases: Stabiele versies
@@ -1757,7 +1789,7 @@ server:
   bindUpstream: Koppelen als upstream
   boundUpstream: Upstream-server gekoppeld
   boundUpstreamHint: Deze instantie volgt de Minecraft-versie van de gekoppelde server.
-  creationHint: Vul het serveradres in en ping de server
+  creationHint: Vul het serveradres in en ping de server.
   editServer: Server bewerken
   emptyHint: Nog geen servers in de servers.dat van deze instantie. Voeg er een toe om te beginnen.
   entryCount: '{count} server | {count} servers'
@@ -1796,6 +1828,10 @@ server:
   clearLog: Logboek wissen
   log: Serverlogboek
   logWaiting: Serveruitvoer verschijnt hier na het starten.
+  logMatches: '{count} treffers'
+  logNoMatches: Geen treffers
+  logMatchesTruncated: De meest recente {shown} van {total} treffers worden weergegeven
+  logWindowHint: De meest recente {shown} van {total} regels worden weergegeven
   remoteActionSuccess: Done.
   remoteAdmin: Externe serverbeheer
   remoteAuthMethod: Authenticatie
@@ -1890,7 +1926,7 @@ server:
   targetRemoteHint: Verbind, installeer, start en bewaak een server via SSH.
   unbindUpstream: Ontkoppelen
   unknown: Onbekende Server
-  unknownDescription: Onbekende Server. Vernieuw
+  unknownDescription: Onbekende Server. Vernieuw.
   unpin: Unpin
   upload: Server Uploaden
   upstreamUpToDate: Je instantie komt overeen met de server ({version}).
@@ -1903,6 +1939,56 @@ server:
   worldPreserve: Doelwereld behouden
   targetTogether: "XMCL Together"
   targetTogetherHint: "Beheerde cloudserver via XMCL Together — implementeer het modpack van deze instantie en betaal alleen tijdens gebruik."
+  closeWhileRunningTitle: Server is nog steeds actief
+  closeWhileRunningBody: Er draait nog een dedicated server. Als u nu afsluit, blijft de server op de achtergrond draaien en de launcher kan hem na heropening niet meer beheren. U moet hem handmatig stoppen, bijvoorbeeld via de taakmanager van uw systeem.
+  closeWhileRunningQuit: Toch afsluiten
+  closeWhileStartingTitle: Server start op
+  closeWhileStartingBody: Er wordt nu een dedicated server gestart. Als u nu afsluit, wordt het starten onderbroken en start de server mogelijk niet op.
+  installPack: 'Server installeren'
+  versionsTab: Versies
+  upstreamStatusUpToDate: Up-to-date
+  upstreamStatusUpdateAvailable: "Update beschikbaar"
+  viewVersions: Versies weergeven
+  command: 'Serveropdracht'
+  sendCommand: 'Verzenden'
+  statusVersionHint: Versie gemeld door de lijst-ping
+  statusUptimeHint: Tijd sinds het starten van het serverproces
+  statusPlayersHint: Spelers online vs max. slots, uit de lijst-ping
+  statusLatencyHint: Ping round-trip; groen onder 150 ms, oranje onder 300 ms, rood daarboven
+  usageDiskHint: Schijfruimte die de serverbestanden innemen
+  statusOnlineHint: Live serverslijst-ping naar het bind-adres
+  usageMemoryHint: RAM-gebruik van het serverproces
+  usageCpuHint: Deel van de CPU-capaciteit van de machine dat het serverproces gebruikt
+  usageCpu: CPU {percent}
+  uptime: Looptijd {uptime}
+  usageTitle: Servergebruik
+  usageMemory: "{used} van {total} geheugen"
+  iconTitle: Serverpictogram
+  iconHint: Weergegeven als pictogram in de serverslijst in het spel. Gemaakt als server-icon.png bij de volgende start. Bij leeg wordt het instance-pictogram gebruikt.
+  iconPick: Afbeelding kiezen…
+  join: Deelnemen
+  joinWith: Deelnemen met
+  statusTitle: Serverstatus
+  statusOnline: Online
+  statusOffline: Offline
+  statusUnknown: Nog niet gecontroleerd
+  statusPlayers: "{online}/{max} spelers"
+  statusLatency: "{ms} ms"
+  statusRefresh: Status vernieuwen
+  processExited: 'Serverproces beëindigd ({status}).'
+  packVersionsHint: 'De server is geïnstalleerd en klaar om te starten.'
+  packBundledHint: 'De serverbestanden zijn nog niet geïnstalleerd. Gebruik Installeren om ze te downloaden, of start de server; ze worden bij de eerste start geïnstalleerd.'
+  packLoaderHint: 'Dit pakket heeft een mod-loader nodig. Kies de vereiste Minecraft- en loaderversies; de loader wordt geïnstalleerd wanneer de server start.'
+  packLoaderIncomplete: 'De serverinstallatie is onderbroken of mislukt. Gebruik Installeren om opnieuw te proberen met dezelfde versie.'
+  copyAddress: 'Adres kopiëren'
+  difficulty: 'Moeilijkheidsgraad'
+  failedToStart: 'De server is onverwacht afgesloten. Controleer het logboek hierboven en de map crash-reports voor details.'
+  forceStop: 'Geforceerd stoppen'
+  tabTitle: 'Dedicated server'
+  portInUse: 'Poort {port} is al in gebruik. De server kan mogelijk niet starten.'
+  propertiesSaved: 'Opgeslagen.'
+  propertiesTitle: 'Servereigenschappen'
+  whitelist: 'Whitelist'
 serverStatus:
   nohost: Kan host niet vinden!
   ping: Pingen...
@@ -2025,9 +2111,10 @@ setting:
     loadConfirmMessage: Het laden van een opgeslagen thema vervangt het huidige thema. Maak indien nodig een back-up.
     loadTheme: Thema laden
   about: Over
-  aboutBmclDescription: BMCL API biedt handige downloads voor gebruikers in Chinees Vasteland
+  aboutHint: "Updates controleren, licentie-informatie en contributors."
+  aboutBmclDescription: BMCL API biedt handige downloads voor gebruikers in Chinees Vasteland.
   aboutContributors: 🧑‍💻 Bijdragers 🧑‍💻
-  aboutDenoDescription: XMCL maakt gebruik van het probleemloze platform van Deno Deploy voor serverloze JavaScript-toepassingen
+  aboutDenoDescription: XMCL maakt gebruik van het probleemloze platform van Deno Deploy voor serverloze JavaScript-toepassingen.
   aboutLicense: MIT LICENSE
   aboutLicenseInfo: Gratis codetekening op Windows verzorgd door SignPath.io, certificaat door SignPath Foundation
   aboutSponsors: 😇 Sponsors 😇
@@ -2038,7 +2125,7 @@ setting:
     auto: Auto (Bepaald door netwerk)
     official: Officieel (Mojang)
   appearance: Uiterlijk
-  appearanceDescription: Pas het uiterlijk van de launcher aan
+  appearanceDescription: Pas het uiterlijk van de launcher aan.
   appxUpdateHint: De launcher zal het installatieprogramma downloaden en uitvoeren. Als de pop-up van het installatieprogramma mislukt, voer het dan handmatig uit.
   authenticationSettings: Authenticatie
   backdropBlur: Achtergrondvervaging
@@ -2046,14 +2133,15 @@ setting:
   backgroundColorAboveDescription: Dit zal de achtergrondkleur boven de achtergrondafbeelding of video weergeven.
   backgroundImage: Achtergrondafbeelding
   backgroundImageClear: wissen
-  backgroundImageDescription: Selecteer een afbeelding als achtergrond of wis deze
+  backgroundImageDescription: Selecteer een afbeelding als achtergrond of wis deze.
   backgroundImageFit:
     contain: Bevat
     cover: Bedekken
     name: Afbeeldingspassing
   backgroundImageUrl: Afbeelding URL
   backgroundImageUrlPlaceholder: Voer HTTP/HTTPS URL in voor afbeelding
-  backgroundMusic: Thema Achtergrondmuziek
+  backgroundMusic: Achtergrondmuziek
+  backgroundMusicDescription: Speelt de door u toegevoegde muziek-URLs als achtergrondaudio zolang het huidige thema actief is.
   backgroundMusicUrl: Muziek URL
   backgroundMusicUrlPlaceholder: Voer HTTP/HTTPS URL in voor muziek
   backgroundType: Achtergrondtype
@@ -2065,11 +2153,11 @@ setting:
     particle: Deeltje
     video: Video
   backgroundVideo: Achtergrondvideo
-  backgroundVideoDescription: Selecteer of wis video
+  backgroundVideoDescription: Selecteer of wis video.
   backgroundVideoUrl: Video URL
   backgroundVideoUrlPlaceholder: Voer HTTP/HTTPS URL in voor video
   backgroundVideoVolume: Videovolume
-  backgroundVideoVolumeDescription: Sleep om het videovolume aan te passen
+  backgroundVideoVolumeDescription: Sleep om het videovolume aan te passen.
   changeRootLocation: Wijzigen
   checkUpdate: Controleer Update
   colorTheme:
@@ -2086,9 +2174,9 @@ setting:
     sideBarColor: Kleur van de zijbalk
     warningColor: Waarschuwingskleur
   darkTheme: Thema
-  darkThemeDescription: Kies tussen een donker of licht thema
+  darkThemeDescription: Kies tussen een donker of licht thema.
   developerMode: Ontwikkelaarsmodus
-  developerModeDescription: Ontwikkelaarsmodus is voor het testen van uw eigen mods
+  developerModeDescription: Ontwikkelaarsmodus is voor het testen van uw eigen mods.
   apiEnvironment: API-omgeving
   apiEnvironmentDescription: Kies met welke XMCL-backendomgeving je wilt verbinden. Staging gebruikt geïsoleerde testservers en aparte accountsessies; herstarten is vereist om toe te passen.
   apiEnvironmentOverriddenDescription: Wordt voor deze sessie bepaald door de omgevingsvariabele XMCL_API_ENV.
@@ -2099,30 +2187,34 @@ setting:
   apiEnvironmentRestartHint: Herstart XMCL om de nieuwe API-omgeving toe te passen.
   apiEnvironmentRestartNow: Nu herstarten
   disableTelemetry: Telemetrie Uitschakelen
-  disableTelemetryDescription: XMCL zal game-start en gebruikersinloggebeurtenissen verzamelen.
+  disableTelemetryDescription: Voorkomt dat XMCL gebruiksgebeurtenissen zoals game-starts en logins verzendt.
   enableDedicatedGPUOptimization: Toewijzen van Dedicated GPU
   enableDedicatedGPUOptimizationDescription: Deze optie zal een dedicated GPU toewijzen aan het Minecraft-proces.
   enableDiscord: Discord Presence Inschakelen
-  enableDiscordDescription: Dit zal de status van Discord bijwerken naar de launcher
+  enableDiscordDescription: Verbindt Discord Rich Presence om je XMCL-activiteit op je profiel te tonen.
   enableSandbox: Proces-sandbox inschakelen
   enableSandboxDescription: Isoleer Minecraft-processen met OS-sandboxing (AppContainer / Seatbelt / Bubblewrap) om gevoelige bestanden te beschermen.
+  moveToTrash: Verwijderde items naar prullenbak verplaatsen
+  moveToTrashDescription: Instances, saves en andere verwijderde bestanden worden naar de prullenbak van het systeem verplaatst zodat ze herstelbaar blijven, in plaats van definitief verwijderd te worden.
   enterUrl: Voer URL in
   exportSettings: Instellingen exporteren
-  exportSettingsHint: Sla uw huidige instellingen op naar een bestand
+  exportSettingsHint: Sla uw huidige instellingen op naar een bestand.
   general: Algemeen
+  generalHint: "Taal, opslaglocatie, verwijdergedrag, sandbox en ontwikkelaarsopties."
   githubRelease: Github Release
   globalJava: Voorkeurs-Java
   globalJavaHint: In de automatische modus wordt eerst deze Java geprobeerd en wordt alleen teruggevallen op automatische detectie als deze niet compatibel is met de spelversie.
-  globalSetting: Globale Instance Instellingen
+  globalSetting: Instant-standaarden
   globalSettingHint: Instance zal deze instellingen standaard gebruiken.
   importSettings: Instellingen Importeren
-  importSettingsHint: Laad instellingen van een eerder geëxporteerd bestand
+  importSettingsHint: Laad instellingen van een eerder geëxporteerd bestand.
   installJava: Java installeren
   instanceTheme:
     activeDescription: Deze instance gebruikt een aangepast thema. U kunt het verwijderen om het globale thema te gebruiken.
     description: Schakel een aangepast thema in voor deze instance. Dit zal een kopie maken van het huidige globale thema.
     name: Instance Thema
-  java: Java-instellingen
+  java: "Java"
+  javaHint: "Standaard Java-runtime, geheugentoewijzing en JVM-argumenten."
   javaInstaller:
     noCompatibleBuilds: Geen compatibele Java-builds gevonden.
     retry: Opnieuw proberen
@@ -2134,7 +2226,7 @@ setting:
   javaVmOptionsMergeModeMerge: Globale en Java-profiel JVM-opties samenvoegen
   javaVmOptionsMergeModeOnly: Alleen Java-profiel JVM-opties gebruiken
   language: Taal
-  languageDescription: De weergavetaal
+  languageDescription: De weergavetaal van de launcher-interface.
   latestVersion: Laatste Versie
   layout:
     default: Standaard Lay-out
@@ -2149,10 +2241,10 @@ setting:
   linuxEnableDedicatedGPUOptimization: Toegewezen GPU inschakelen op Linux
   linuxEnableDedicatedGPUOptimizationDescription: Start het spel met omgevingsvariabelen voor afzonderlijke GPU's (DRI_PRIME=1, __NV_PRIME_RENDER_OFFLOAD=1).
   linuxTitlebar: Native titelbalk
-  linuxTitlebarDescription: Gebruik native linux titelbalk voor de launcher
+  linuxTitlebarDescription: Gebruik native linux titelbalk voor de launcher.
   location: Opslaglocatie
   linkedDirectoriesPrimary: Primair
-  linkedDirectoriesDescription: Beheer je primaire spelmap en koppel extra Minecraft-mappen om hun instances, mods en opgeslagen werelden direct te laden zonder te kopiëren
+  linkedDirectoriesDescription: Beheer je primaire spelmap en koppel extra Minecraft-mappen om hun instances, mods en opgeslagen werelden direct te laden zonder te kopiëren.
   linkedDirectoriesAdd: Map toevoegen
   linkedDirectoriesScanAll: Alles opnieuw scannen
   linkedDirectoriesScan: Map opnieuw scannen
@@ -2177,7 +2269,8 @@ setting:
   migrateFromOther: Importeren van andere launcher
   minecraftOptions: Minecraft Opties
   name: Globale Instelling | Globale Instellingen
-  network: Netwerk Instellingen
+  network: "Netwerk"
+  networkHint: "Downloadservers, proxy-instellingen en limiet voor gelijktijdige taken."
   newsPosition: Nieuwspositie
   officialWebsite: Officiële Website
   particleMode:
@@ -2186,10 +2279,12 @@ setting:
     push: Duwen
     remove: Verwijderen
     repulse: Afstoten
-  particleModeDescription: Selecteer het deeltjes klikgedrag
+  particleModeDescription: Selecteer het deeltjes klikgedrag.
+  privacyPresence: "Privacy en aanwezigheid"
+  privacyPresenceDescription: "Beheer welke informatie je computer verlaat: telemetry, streamingprivacy en Discord Rich Presence."
   quickLaunchSettings: Snel Starten
   replaceNative: Vervang Native Bibliotheken
-  replaceNativeDescription: Vervang native bibliotheken volgens de architectuur van uw computer.
+  replaceNativeDescription: Vervang native libraries door exemplaren die passen bij de architectuur van uw apparaat. Alleen nodig op ARM-apparaten en alleen voor Minecraft-versies ouder dan 1.19, waarvan de bijgeleverde natives geen ARM-ondersteuning hebben.
   replaceNatives:
     all: Alle
     legacy: Alleen Legacy Versie
@@ -2211,13 +2306,13 @@ setting:
   showRootLocation: Tonen
   sidebarAlign: Uitlijning van de zijbalk
   sidebarAutoHide: Zijbalk automatisch verbergen
-  sidebarAutoHideHint: Verberg de zijbalk automatisch en toon bij hover
+  sidebarAutoHideHint: Verberg de zijbalk automatisch en toon bij hover.
   sidebarClassic: Klassiek
   sidebarNotch: Inkeping
   sidebarPosition: Positie van de zijbalk
   sidebarScale: Schaal van de zijbalk
   sidebarStyle: Stijl van de zijbalk
-  sidebarStyleHint: Kies tussen klassiek en modern inkeping ontwerp
+  sidebarStyleHint: Kies tussen klassiek en modern inkeping ontwerp.
   sidebarTabLayout: Indeling
   sidebarTabItems: Items & volgorde
   sidebarTabTools: Extra hulpmiddelen
@@ -2230,25 +2325,29 @@ setting:
   sidebarShapeCircle: Cirkel
   sidebarShapeSquare: Vierkant
   sidebarCompact: Compacte modus
-  sidebarCompactHint: Gebruik een smallere zijbalk met kleinere afstand tussen pictogrammen
+  sidebarCompactHint: Gebruik een smallere zijbalk met kleinere afstand tussen pictogrammen.
   sidebarShowDividers: Scheidingslijnen tonen
-  sidebarShowDividersHint: Scheidingslijnen weergeven tussen secties van de zijbalk
+  sidebarShowDividersHint: Scheidingslijnen weergeven tussen secties van de zijbalk.
   sidebarShowInstances: Instantielijst tonen
-  sidebarShowInstancesHint: Instanties en mappen rechtstreeks in de zijbalk weergeven
+  sidebarShowInstancesHint: Instanties en mappen rechtstreeks in de zijbalk weergeven.
+  sidebarModpackVersion: Modpackversie weergeven
+  sidebarModpackVersionDescription: De vastgelegde modpackversie na de instantienaam weergeven. Instanties zonder vastgelegde versie houden hun eenvoudige naam.
   sidebarShowAddInstance: Knop voor instantie toevoegen tonen
-  sidebarShowAddInstanceHint: De snelle knop (+) voor het maken van een instantie in de zijbalk weergeven
+  sidebarShowAddInstanceHint: De snelle knop (+) voor het maken van een instantie in de zijbalk weergeven.
   sidebarNotchStyle: Inkeping-dockstijl
   sidebarNotchFloating: Zwevend
   sidebarNotchAttached: Randdock
   sidebarNotchShowTrigger: Randindicator tonen
-  sidebarNotchShowTriggerHint: Toon een subtiele randpil wanneer de inkeping-zijbalk verborgen is
+  sidebarNotchShowTriggerHint: Toon een subtiele randpil wanneer de inkeping-zijbalk verborgen is.
   sidebarNotchHideDelay: Vertraging bij automatisch verbergen
   sidebarNotchMaxInstances: Zichtbare instanties
   sidebarAlwaysVisible: Altijd zichtbaar
   sidebarDragHint: Sleep items hierheen of rechtstreeks op de zijbalk om ze opnieuw te ordenen of tussen secties te verplaatsen. Instellingen blijven altijd zichtbaar.
-  sidebarDragNotchHint: Sleep om vrij te verplaatsen of zet bij een rand neer om vast te zetten
+  sidebarDragNotchHint: Sleep om vrij te verplaatsen of zet bij een rand neer om vast te zetten.
   sidebarSectionTop: Bovenste sectie
   sidebarSectionBottom: Onderste sectie
+  sidebarSectionEmpty: "Geen items in dit onderdeel."
+  sidebarSectionEmptyTools: "Nog geen extra tools ingeschakeld. Schakel ze in op het tabblad {tab}."
   sidebarMoveUp: Omhoog verplaatsen
   sidebarMoveDown: Omlaag verplaatsen
   sidebarSwapSection: Naar andere sectie verplaatsen
@@ -2273,20 +2372,20 @@ setting:
   sidebarHoverScale: Zoomen
   sidebarHoverLift: Optillen
   sidebarShowBorder: Glasrand
-  sidebarShowBorderHint: Voeg een subtiele doorschijnende rand toe rond de zijbalk
+  sidebarShowBorderHint: Voeg een subtiele doorschijnende rand toe rond de zijbalk.
   sidebarAutoHideShortcutHint: Automatisch verbergen wanneer niet aangewezen (Alt+S om te bekijken)
   sidebarExport: Exporteren
   sidebarExportCopied: Gekopieerd
   sidebarImport: Importeren
   sidebarImportPlaceholder: Plak geëxporteerde JSON-configuratie van de zijbalk...
-  sidebarImportHint: Plak een eerder geëxporteerde JSON-configuratie om deze toe te passen
+  sidebarImportHint: Plak een eerder geëxporteerde JSON-configuratie om deze toe te passen.
   sidebarImportInvalid: Ongeldige JSON-configuratie voor de zijbalk
   sidebarImportApply: Toepassen
   sidebarCategoryAll: Alle
   sidebarCategoryInstance: Instantie
   sidebarCategoryUtility: Hulpmiddelen
   streamerMode: Streamer Modus
-  streamerModeDescription: Dit zal uw privé-informatie zoals e-mail in de launcher verbergen.
+  streamerModeDescription: Verbergt accountgegevens zoals je e-mail in de launcher tijdens het streamen of opnemen.
   theme:
     dark: Donker Thema
     light: Licht Thema
@@ -2308,7 +2407,7 @@ setting:
   useBmclAPI: Gebruik BMCL API
   useBmclAPIDescription: Gebruik BMCLAPI om Minecraft te downloaden wanneer u in het vasteland van China bent. (Dit heeft geen invloed op u als u niet in het vasteland van China bent)
   useProxy: HTTP Proxy
-  useProxyDescription: Het adres van de proxyserver voor het http-verzoek
+  useProxyDescription: Het adres van de proxyserver voor het http-verzoek.
   viewBackgroundMusic: Muziek Bekijken
   setAsBackground:
     global: Instellen als achtergrond van launcher
@@ -2318,12 +2417,14 @@ setting:
     failed: Kon achtergrondafbeelding niet instellen
   multiplayerTransport: Together-overdracht
   multiplayerTransportDescription: Kies de WebRTC-implementatie die door Together wordt gebruikt. Het wijzigen hiervan verbreekt actieve peers.
+  aiAgentApiProtocol: API-protocol
+  aiAgentApiProtocolDescription: Selecteer het communicatieprotocol dat het aangepaste agent-eindpunt gebruikt.
   aiAgentApiKey: AI-assistent API-sleutel
   aiAgentApiKeyNotNeeded: Geen API-sleutel nodig
   aiAgentApiKeyNotNeededHint: Voor dit model of dit eindpunt is geen API-sleutel vereist.
   aiAgentCustom: Aangepaste provider
   agentControl: Agentbeheer
-  agentControlDescription: Loopback-MCP-server op deze computer. Deze logt niet in en leest geen accounttokens. Een lokale client kan de instances van de launcher gebruiken en bestanden daarin bewerken.
+  agentControlDescription: "Stel de AI-provider voor de ingebouwde agent en de loopback-MCP-server op deze computer in.\nDe server logt niet in en leest geen accounttokens. Een lokale client kan launcher-instanties gebruiken en bestanden daarin bewerken."
   agentControlEnabled: Agentbeheer inschakelen
   agentControlEnabledDescription: Luistert op 127.0.0.1 zolang de launcher draait. Uitzetten stopt de server.
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED overschrijft deze schakelaar.
@@ -2332,6 +2433,7 @@ setting:
   agentControlPortEnv: XMCL_AGENT_CONTROL_PORT gebruikt poort {port}.
   agentControlEndpoint: Eindpunt
   agentControlEndpointOff: Luistert niet
+  agentControlServerTitle: MCP-server
   aiAgentEndpoint: API-eindpunt
   aiAgentModel: Modelnaam
   customCss:
@@ -2353,11 +2455,12 @@ setting:
   aiAgentBuiltin: Ingebouwd
   aiAgentEndpointDescription: URL voor chat completions-eindpunt.
   aiAgentModelDescription: Modelnaam om te verzenden in chat completion-verzoeken.
+  aiAgentProviderTitle: AI-provider
   useDesktopBackground: Huidige bureaubladachtergrond gebruiken
   devModeLabel: Ontwikkelaarsmodus
   livePreview: Live voorbeeld
   sidebarShowOnlyPinned: Alleen vastgemaakte instanties tonen
-  sidebarShowOnlyPinnedHint: Alleen vastgemaakte instanties weergeven in de zijbalk
+  sidebarShowOnlyPinnedHint: Alleen vastgemaakte instanties weergeven in de zijbalk.
   appImageUpdateMode: AppImage-updatebeheer
   appImageExternalMode: Externe beheerder / handmatige vervanging (standaard)
   appImageSelfMode: Zelfbeheerd door XMCL (ik beheer deze AppImage)
@@ -2386,9 +2489,9 @@ setting:
     sortDescending: "Z–A"
 settingLabel:
   global: Globaal
-  globalHint: Deze instelling volgt de globale instelling
+  globalHint: Deze instelling volgt de globale instelling.
   local: Lokaal
-  localHint: Deze instelling is gewijzigd door de huidige instance
+  localHint: Deze instelling is gewijzigd door de huidige instance.
 setup:
   layout:
     description: Based on your previous launcher and playstyles, here is the layout we recommend. You can pick any option below.
@@ -2524,7 +2627,7 @@ shaderPack:
   manage: Shader Packs Beheren
   name: Shader Pack
   noShaderMod: Geen Shader Mod Geïnstalleerd
-  noShaderModHint: U kunt geen shader gebruiken zonder een shader mod
+  noShaderModHint: U kunt geen shader gebruiken zonder een shader mod.
   noShaderModInstallHint: U moet een van de volgende mods installeren om een shader pack te laden.
   searchHint: Zoek Shader Pack
   selectSearchHint: Zoek en selecteer Shader Pack
@@ -2547,6 +2650,7 @@ shaderPack:
     writtenTo: "{file} aangemaakt in {dir} met {count} nieuwe vertalingen"
     disclosure: "Bij het starten worden ontbrekende taalregels van het shaderpakket naar je geconfigureerde AI-provider gestuurd. Het origineel blijft ongewijzigd. Selecteer het vertaalde ZIP-bestand in het spel om het te gebruiken. Opnieuw vertalen overschrijft de kopie met dezelfde naam."
 shared:
+  open: 'Openen'
   collapse: Inklappen
   expand: Uitklappen
   defaultOption: Standaard
@@ -2570,6 +2674,7 @@ shared:
   keepSelected: Geselecteerde Behouden
   manage: Beheren
   more: "Meer"
+  clearAll: "Alles wissen"
   name: Naam
   next: Volgende
   'no': Nee
@@ -2598,6 +2703,7 @@ shared:
   failed: Mislukt
   view: Bekijken
   loading: 'Laden...'
+  installing: 'Bezig met installeren'
 sidebar:
   pin: Vastzetten
   unpin: Losmaken
@@ -2755,10 +2861,13 @@ tutorial:
   settings:
     javaDescription: Stel de standaard Java-runtime, voorkeurs-Java-leverancier, geheugentoewijzing en JVM-opstartargumenten in. Hier kun je ook Java van verschillende leveranciers installeren.
     navDescription: Schakel tussen Algemeen, Uiterlijk, Globale spelinstellingen en Netwerk.
-    generalDescription: Stel launchertaal, gegevensmap, updatekanalen en opstartopties in.
+    generalDescription: "Stel taal, gegevensmap, verwijdergedrag, proces-sandbox en ontwikkelaarsopties in."
+    agentControlDescription: "Schakel de MCP-server in, stel poort en endpoint in en verbind een AI-provider."
     appearanceDescription: Pas thema, achtergronden, accentkleuren en interfacestijl aan.
+    backupDescription: "Maak een back-up van je instellingen en instanties, of herstel een back-up uit een bestand."
     globalDescription: Kies standaard Java-runtime, geheugentoewijzing en JVM-argumenten.
     networkDescription: Stel download-mirrors, proxies en limieten voor gelijktijdige taken in.
+    privacyPresenceDescription: "Beheer telemetry, streammodus en Discord Rich Presence op één plek."
   shaderpack:
     searchTitle: Shaderpakketten zoeken
     searchDescription: Zoek shaders op Modrinth, CurseForge of in lokale cache.
@@ -2785,7 +2894,9 @@ unresolvedFiles:
   via: via {source}
 upstream:
   downgrade: Downgraden
+  noServerFiles: Geen serverbestanden voor deze versie
   onlyShowCurrentVersion: Alleen Huidige Minecraft Versie Tonen
+  serverFile: Serverbestand
   update: Updaten
 user:
   demo: "Demo"
@@ -3060,7 +3171,7 @@ bigPicture:
   newsSubtitle: Nieuwste Minecraft-updates en artikelen van de XMCL-blog
   newsEmpty: Momenteel geen nieuws beschikbaar
   randomInstance: Verras me
-  randomInstanceHint: Ga naar een willekeurige instantie uit je bibliotheek
+  randomInstanceHint: Ga naar een willekeurige instantie uit je bibliotheek.
   totalPlaytime: Totale speeltijd
   aiAssistant: AI-assistent
   aiAssistantDesc: Vraag de AI om mods te installeren, crashes op te lossen of instanties te beheren
@@ -3068,7 +3179,7 @@ bigPicture:
   selectControllerTitle: Controller selecteren
   selectControllerHint: '{count} controllers verbonden — kies welke Big Picture bestuurt.'
   switchController: Controller wisselen
-  switchControllerHint: Actieve controller wisselen
+  switchControllerHint: Actieve controller wisselen.
   controllerSlot: 'Controller #{index}'
   pcNoticeTitle: Ontworpen voor gamepads en tv's
   pcNoticeBody: Geen controller gedetecteerd. Big Picture-modus werkt het best met een gamepad, maar je kunt nog steeds navigeren met toetsenbord en muis of op elk moment terugkeren naar de bureaubladmodus.
@@ -3132,15 +3243,15 @@ bigPicture:
   noScreenshotsAvailable: Geen screenshots gevonden in deze instantie
   noThemeBgAvailable: Geen thema-achtergrond ingesteld voor deze instantie
   resetDefaultBg: Standaard herstellen
-  newInstanceTitle: Spelinstantie maken
+  newInstanceTitle: Instant maken
   newInstanceDesc: Kies een modloader en versie voor je nieuwe spel
   editionToggle: Speleditie
   loaderTitle: Modloader
   mcVersion: Minecraft-versie
-  createGame: Spel maken
+  createGame: Maken
   creatingGame: Maken…
   accountSwitcherTitle: Accounts
-  accountSwitcherHint: Selecteer een actief account of voeg een nieuw account toe
+  accountSwitcherHint: Selecteer een actief account of voeg een nieuw account toe.
   currentAccount: Actief
   tokenExpired: Sessie verlopen
   addAccount: Nieuw account toevoegen
@@ -3484,7 +3595,7 @@ dedicatedServer:
   lodgeBrandTitle: "Together Lodge"
   lodgeBrandSubtitle: "Pay-as-you-play dedicated cloud server with saved worlds & one-click modpack deployment."
   expectedPlayersLabel: "Expected players"
-  expectedPlayersHint: "Pick your group size — specs scale automatically"
+  expectedPlayersHint: "Pick your group size — specs scale automatically."
   expectedPlayersRange: "{range} players"
   playerTierCampShort: "Vanilla & light mods"
   playerTierLodgeShort: "Modded & standard"
@@ -3778,3 +3889,13 @@ forgeZip:
   enable: "ZIP-bronpakketten indexeren"
   description: "Bij de volgende start maakt een Java-agent een index in het geheugen om bronnen sneller te vinden."
   unsupported: "Vereist {loader} voor Minecraft {versions}"
+
+
+importServerModpack:
+  name: Servermodpack importeren
+  fromFileSubtitle: "Kies een server-.zip-bestand"
+  unsupportedSource: "Deze bron ondersteunt geen serverpack-import."
+
+notifier:
+  more: "{count} extra meldingen"
+  clearAll: "Alles wissen"

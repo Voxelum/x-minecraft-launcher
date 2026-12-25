@@ -78,7 +78,7 @@ function onDrop(event: DragEvent) {
           density="comfortable"
           @click="iconModel = ''"
         >
-          <v-icon>restart_alt</v-icon>
+          <v-icon>restore</v-icon>
         </v-btn>
       </template>
     </v-card-item>

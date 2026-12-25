@@ -16,7 +16,7 @@ vi.mock('@/util/basename', () => ({
   basename: (path: string) => path.split('/').pop(),
 }))
 
-import { useInstanceFocusMode, useInstanceLayoutPreferences } from './uiLayout'
+import { useActiveModrinthInstanceLayout, useInstanceFocusMode, useInstanceLayoutPreferences, useModrinthInstanceLayout } from './uiLayout'
 
 beforeEach(() => storage.clear())
 
@@ -53,5 +53,18 @@ describe('instance layout preferences', () => {
     expect(isFocus.value).toBe(false)
     small.value = false
     expect(isFocus.value).toBe(true)
+  })
+})
+
+describe('useActiveModrinthInstanceLayout', () => {
+  it('follows the Modrinth layout preference outside an instance context', () => {
+    const preference = useModrinthInstanceLayout()
+    const active = useActiveModrinthInstanceLayout()
+
+    expect(preference.value).toBe(false)
+    expect(active.value).toBe(false)
+
+    preference.value = true
+    expect(active.value).toBe(true)
   })
 })

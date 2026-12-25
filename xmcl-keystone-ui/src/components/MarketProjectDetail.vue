@@ -370,7 +370,7 @@
                     >
                       <div class="flex items-center gap-3 min-w-0 flex-1">
                         <v-avatar size="36" rounded="lg" class="border border-[var(--color-border)] shrink-0">
-                          <v-img :src="dep.icon" />
+                          <v-img :src="dep.icon || BuiltinImages.unknownServer" />
                         </v-avatar>
                         <div class="min-w-0 flex-1">
                           <div
@@ -478,7 +478,7 @@
                   >
                     <div class="flex items-center gap-3 min-w-0 flex-1">
                       <v-avatar size="36" rounded="lg" class="border border-[var(--color-border)] shrink-0">
-                        <v-img :src="dependent.icon" />
+                        <v-img :src="remoteIcons[dependent.id] || dependent.icon || BuiltinImages.unknownServer" />
                       </v-avatar>
                       <div class="min-w-0 flex-1">
                         <div
@@ -793,6 +793,10 @@ import { vRovingTabindex } from '@/directives/rovingTabindex'
 import { vSharedTooltip } from '@/directives/sharedTooltip'
 import { vFallbackImg } from '@/directives/fallbackImage'
 import { BuiltinImages } from '@/constant'
+import { getModrinthProjectModel } from '@/composables/modrinthProject'
+import { getCurseforgeProjectModel } from '@/composables/curseforge'
+import { kSWRVConfig } from '@/composables/swrvConfig'
+import { getSWRV } from '@/util/swrvGet'
 import { kLocalizedContent, useLocalizedContentControl } from '@/composables/localizedContent'
 import {
   getMarketRoutePathFromCurseforgeUrl,
@@ -898,6 +902,8 @@ export interface ProjectDependency {
 export interface ProjectDependent {
   id: string
   icon?: string
+  modrinthProjectId?: string
+  curseforgeProjectId?: number
   title: string
   description: string
   type: 'required' | 'optional'
@@ -1043,6 +1049,32 @@ const goModrinthProject = (id: string) => {
 }
 const { isDark } = injection(kTheme)
 const searchModel = injection(kSearchModel)
+
+// Dependents rows prefer the same icon source as the list rows (MarketItem):
+// Modrinth project icon first, then Curseforge logo, then the jar-declared
+// icon, then a shared placeholder. SWRV caches each distinct lookup.
+const config = injection(kSWRVConfig)
+const remoteIcons = ref<Record<string, string>>({})
+watch(
+  () => props.dependents,
+  (dependents) => {
+    for (const dependent of dependents ?? []) {
+      if (remoteIcons.value[dependent.id] !== undefined) continue
+      if (dependent.modrinthProjectId) {
+        remoteIcons.value[dependent.id] = ''
+        getSWRV(getModrinthProjectModel(ref(dependent.modrinthProjectId)), config).then((project) => {
+          if (project?.icon_url) remoteIcons.value[dependent.id] = project.icon_url
+        })
+      } else if (dependent.curseforgeProjectId !== undefined) {
+        remoteIcons.value[dependent.id] = ''
+        getSWRV(getCurseforgeProjectModel(ref(dependent.curseforgeProjectId)), config).then((project) => {
+          if (project?.logo?.url) remoteIcons.value[dependent.id] = project.logo.url
+        })
+      }
+    }
+  },
+  { immediate: true },
+)
 
 function onAuthorClicked(name: string) {
   if (searchModel) {

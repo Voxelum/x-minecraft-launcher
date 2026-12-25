@@ -1,6 +1,6 @@
 AppAddInstanceDialog:
   choiceTitle: Бірнеше іске қосу профильдері табылды. Импорттау үшін бірін таңдаңыз.
-  createTitle: Ойын жасау
+  createTitle: Экземпляр жасау
   serverTitle: Сервер мекенжайын енгізіңіз
 AppShareInstanceDialog:
   editScopeDescription: LAN желісінде іске қосылған осы ойынды анықтағаннан кейін пирлер жүктей алатын файлдарды таңдаңыз.
@@ -73,14 +73,14 @@ bedrock:
   refresh: Жаңарту
 backup:
   title: Сақтық көшірме және қалпына келтіру
-  description: Баптауларды, жинақтарды, тақырыптарды және ойын нұсқаларын сақтық көшіріңіз және қалпына келтіріңіз
+  description: Баптауларды, жинақтарды, тақырыптарды және ойын нұсқаларын сақтық көшіріңіз және қалпына келтіріңіз.
   launcherData: Лаунчер деректері
   includeSettingsTitle: Лаунчер баптаулары
-  includeSettingsHint: Жалпы параметрлер, тіл, әзірлеуші режимі және сыртқы көрініс
+  includeSettingsHint: Жалпы параметрлер, тіл, әзірлеуші режимі және сыртқы көрініс.
   includeCollectionsTitle: Сақталған жинақтар
-  includeCollectionsHint: Лаунчер басқаратын модтар мен ресурстар жинағы
+  includeCollectionsHint: Лаунчер басқаратын модтар мен ресурстар жинағы.
   includeThemesTitle: Арнайы тақырыптар мен медиа
-  includeThemesHint: Тақырып түстері, арнайы CSS стильдері және фондық медиа
+  includeThemesHint: Тақырып түстері, арнайы CSS стильдері және фондық медиа.
   instances: Инстанциялар
   selectAll: Барлығын таңдау
   deselectAll: Таңдауды алып тастау
@@ -144,11 +144,11 @@ backup:
   changeFile: Файлды өзгерту
   dataToRestore: Қалпына келтірілетін деректер
   restoreSettings: Баптауларды қалпына келтіру
-  restoreSettingsHint: Ағымдағы баптауларды сақтық көшірмемен ауыстыру
+  restoreSettingsHint: Ағымдағы баптауларды сақтық көшірмемен ауыстыру.
   restoreCollections: Жинақтарды қалпына келтіру
-  restoreCollectionsHint: Сақталған жинақтарды импорттау және біріктіру
+  restoreCollectionsHint: Сақталған жинақтарды импорттау және біріктіру.
   restoreThemes: Тақырыптар мен медианы қалпына келтіру
-  restoreThemesHint: Тақырыптарды, арнайы CSS пен фондық файлдарды қайта орнату
+  restoreThemesHint: Тақырыптарды, арнайы CSS пен фондық файлдарды қайта орнату.
   noLauncherDataInBackup: Бұл мұрағатта лаунчер баптаулары немесе тақырыптары жоқ.
   conflictStrategyTitle: Инстанция атауларының сәйкестігін шешу
   conflictRename: 'Бар нұсқаны сақтап, қалпына келтірілгенін қайта атау (мысалы: name-restored)'
@@ -167,7 +167,7 @@ backup:
   portableArchiveNoticeTitle: Портативті бір файлдық көшірмелер
   portableArchiveNoticeDescription: Сақтық көшірмелер бір .xmclbackup файлы ретінде сақталады. Оларды флешкаға көшіруге немесе бұлттық қызметтермен синхрондауға болады.
   autoBackupTitle: Фондық авто-сақтық көшірме
-  autoBackupDescription: Бір немесе бірнеше таңдалған инстанцияны кесте бойынша фонда автоматты түрде көшіру
+  autoBackupDescription: Бір немесе бірнеше таңдалған инстанцияны кесте бойынша фонда автоматты түрде көшіру.
   autoBackupStatusRunning: Көшірілуде...
   autoBackupStatusEnabled: Белсенді
   autoBackupStatusDisabled: Өшірулі
@@ -199,6 +199,7 @@ backup:
   interval24h: Әр 24 сағат сайын
   keepCount: Соңғы {count} көшірмені сақтау
 baseSetting:
+  serverTitle: "Сервер баптаулары"
   title: Жеке жағдай баптаулары
   info:
     address: Мекенжай
@@ -218,6 +219,7 @@ baseSetting:
     status: Күйі
     stopped: Тоқтатылды
     vanilla: Ванилла
+    starting: Іске қосылуда
 browseApp:
   createShortcut: Тікенше жасау
   default: ӘДЕПКІ
@@ -402,6 +404,9 @@ errors:
     title: Іске қосқыш бумасына жазу мүмкін емес
 eula:
   body: Құсбелгі қойындысын белгілеу арқылы, сіз Minecraft-тың {eula} шарттарымен келісетініңізді білдіресіз.
+  title: Minecraft EULA
+  review: Minecraft EULA көру
+  accept: Қабылдау
 exception:
   http: '{url} мекенжайына HTTP сұранысы сәтсіз аяқталды. Статус коды {statusCode}. {code}. Қайталап көріңіз немесе желіңізді тексеріңіз. Егер бұл қате жалқаса, әзірлеушілер тобына хабарлама жіберіңіз.'
 extensions:
@@ -538,15 +543,24 @@ installVersion:
   json: Нұсқа Json-ын орнату
   name: Minecraft клиентін орнату {version}
 instance:
+  authorHint: Осы инстанстің авторы немесе тобының аты
+  deleteSavesTitle: Бұл инстанцияда {count} сақтау файлы бар. Олармен не істеу керек?
+  deleteSavesShared: Ортақ сақтауларға ауыстыру
+  deleteSavesSharedHint: Әлемдер ортақ сақтаулар қалтасына ауысып, барлық инстанцияда қолжетімді болады.
+  deleteSavesDelete: Инстанциямен бірге жою
+  deleteSavesDeleteHint: Әлемдер инстанциямен бірге біржола жойылады және қалпына келтірілмейді.
+  deleteSavesMoveToTrash: Қоқыс жәшігіне инстанциямен бірге
+  deleteSavesMoveToTrashHint: Әлемдер инстанциямен бірге қоқыс жәшігіне барады және сол жерден қалпына келтіріледі.
   changeIcon: Таңбашаны өзгерту
   contents: мазмұны
   current: Ағымдағы жеке жағдай
-  delete: Ойынды жою
+  delete: Инстансты жою
   deleteFailed: Жеке жағдайды жою сәтсіз аяқталды
   deleteFailedPermission: Файлды басқа бағдарлама иемденіп алған
   deleteFile: Жеке жағдай файлдарын жою
   deleteHint: Жеке жағдай деректері дискіден мәңгі жойылады. Сенімдісіз бе?
-  duplicate: Ойынды қайталау
+  descriptionHint: Осы инстансқа не кіретіні туралы қысқаша сипаттама
+  duplicate: Инстансты қайталау
   duplicatedName: Қайталанатын атау
   fileApi: Файлдарды синхрондау сервері API мекенжайы
   fileApiHint: Қашықтаған конфигурация серверінен жеке жағдай файлдарын синхрондауға арналған URL.
@@ -566,7 +580,7 @@ instance:
   mcOptions: Minecraft баптаулары
   mcOptionsHint: Қосымша Minecraft іске қосу аргументтері
   name: Профиль атауы
-  nameHint: Мод-пак атауы
+  nameHint: Осы инстанстің көрсетілетін аты
   nameNoCyrillic: Атауда кирилл таңбалары болмауы керек
   neverPlayed: Ешқашан ойналмаған
   openCrashReportFolder: Құлау есептері қалтасын ашу
@@ -575,7 +589,7 @@ instance:
   preExecCommand: Алдын-ала орындау командасы
   preExecCommandHint: Minecraft-ты іске қосар алдында орындалатын команда
   prependCommand: Алдына қосу командасы
-  prependCommandHint: Бұл команданы барлық іске қосу командаларының алдына қояды
+  prependCommandHint: Осы команданы барлық басқа іске қосу командаларының алдына қояды
   requireName: Атау міндетті
   resolution: Ажыратымдылық
   resolutionPreset: Ажыратымдылық алдын-ала орнатуы
@@ -603,6 +617,8 @@ instance:
   envVarValuePlaceholder: мән
   fileApiPlaceholder: Ресурс синхронизациясын сақтағыңыз келсе, осында қашықтан синхрондау URL мекенжайын енгізіңіз
   deleteHintBedrock: Minecraft Bedrock Edition және оның барлық деректері компьютеріңізден толығымен жойылады. Сенімдісіз бе?
+  deleteRunningHint: Инстанс әлі іске қосылған. Оны жоймас бұрын тоқтатыңыз.
+  deleteStartingHint: Инстанс іске қосылып жатыр. Іске қосу аяқталғанша күтіңіз немесе жоймас бұрын тоқтатыңыз.
   nameInvalidChars: 'Атауда келесі таңбалар болмауы керек: < > : " / \ | ? *'
   namePathTraversal: Атауда жолды шарлау таңбалары ("..") болмауы керек
   nameReservedName: Бұл атау жүйемен брондалған және оны пайдалану мүмкін емес
@@ -652,17 +668,18 @@ instanceLauncher:
   title: Барлық даналар
 instanceSetting:
   disableAuthlibInjector: authlib injector-ды өшіру
-  disableAuthlibInjectorDescription: Егер сіз үшінші тарап тері жүйесін қолдансаңыз. authlib injector ойында теріні көрсетуге көмектеседі.
+  disableAuthlibInjectorDescription: XMCL-дің ойын ішінде skin көрсететін үшінші тарап skin серверлеріне қажетті authlib-injector плагинін орнатуын тоқтатады.
   disableElyByAuthlib: ely.by authlib алмастыруын өшіру
-  disableElyByAuthlibDescription: Ely.by кез келген серверде әмбебап түрде теріні көрсету үшін ерекше authlib алмастыруына ие.
+  disableElyByAuthlibDescription: Кез келген серверде skin көрсететін ely.by authlib алмастырусын өшіреді.
   fastLaunch: Турбо іске қосу
-  fastLaunchHint: Пайдаланушы күйін және бар болған шешілмеген мәселелерді елемеу
+  fastLaunchHint: Пайдаланушы күйін және бар болған шешілмеген мәселелерді елемеу.
   hideLauncher: Іске қосқаннан кейін іске қосқышты жасыру
+  hideLauncherDescription: Ойын терезесі дайын болған соң лансер терезесін жасырады. Оны жүйе трейінен қайта ашыңыз.
   icon: Суретті таңдаңыз
   showLog: Minecraft журналын көрсету
-  showLogHint: Бұл ойын басталғаннан кейін Minecraft журналын ағындату үшін терезе ашады
+  showLogHint: Ойын басталғаннан кейін Minecraft тіркемесін тарататын терезені ашады.
   syncGameLanguage: Ойын тілін синхрондау
-  syncGameLanguageDescription: Іске қосу кезінде Minecraft тілін іске қосқыш тілімен автоматты түрде синхрондау
+  syncGameLanguageDescription: Іске қосу кезінде Minecraft тілін іске қосқыш тілімен автоматты түрде синхрондау.
 instanceTemplate:
   ftb: Бұл FTB мод-пагы
   preview: Мод-пак алдын-ала қарауы
@@ -670,15 +687,22 @@ instanceUpdate:
   preserveClientData: "Жеке клиент баптауларын және карта деректерін сақтау ({count})"
   basic: Баптаулар жаңартуы
   files: Файл жаңартулары
+  selectionHint: "Белгіленген файлдар қолданылады: жаңа және жаңартылған файлдар орнатылады, белгіленген жоюлар орындалады. Белгіленбеген файлдар өткізіледі және бар файлдар сақталады."
+  hideKeptFiles: "Сақталған файлдарды жасыру"
+  showKeptFiles: "Сақталған файлдарды көрсету"
+  addFilesHint: "Орнатылатын жаңа және жаңартылған файлдар"
+  backupFilesHint: "Өзгертілместен немесе жойылмастан бұрын сақтық көшірмесі жасалатын файлдар"
+  removeFilesHint: "Экземплярдан жойылатын файлдар"
+  keepFilesHint: "Өзгеріссіз қалатын бар файлдар"
   loaderChanged: Бұл жеке жағдайдың мод жүктегіші өзгерді. Ескі мод жүктегіші {modloader}, ал жаңасы {newModloader}.
   summary: '{add} файл қосылды. {remove} файл жойылды. {keep} файл сақталды.'
   title: Инстансты жаңарту
   update: Жаңартуды бастау
   noFiles: Файл өзгерістері жоқ
 instances:
-  add: Ойын жасау
-  addCurseForgeDescription: CurseForge деректер қалтасынан импорттау. Сіз curseforge-тің түбірлік деректер қалтасын таңдауыңыз керек
-  addDescription: Нөлден жаңа жеке жағдай жасау
+  add: Экземпляр жасау
+  addCurseForgeDescription: CurseForge деректер қалтасынан импорттау. Сіз curseforge-тің түбірлік деректер қалтасын таңдауыңыз керек.
+  addDescription: Нөлден жаңа жеке жағдай жасау.
   addMMCDescription: Бар болып тұрған MultiMC жеке жағдайын импорттау. Сіз MultiMC-ден деректер қалтасын таңдауыңыз керек.
   addModrinthDescription: Бар болып тұрған Modrinth жеке жағдайын импорттау. Сіз Modrinth түбірлік деректер қалтасын таңдауыңыз керек.
   addVanilla: Vanilla тәрізді Minecraft-тан жасау
@@ -698,6 +722,9 @@ instances:
   linkFailed: '{folder} қалтасын ортақ қалтаға байланыстыру мүмкін болмады'
   addPrismDescription: Бар PrismLauncher данасын импорттау.
   instanceCount: '{count} инстанс'
+  tabClient: Клиент
+  tabServer: Сервер
+  createServer: Сервер жасау
 items:
   count: '{count} элемент'
   total: Барлығы {total}
@@ -746,13 +773,13 @@ unauthenticatedWarning:
 launch:
   cancel: Болдырмау
   createShortcut: Тікенше жасау
-  kill: Тоқтату
-  killServer: Жергілікті серверді өшіру
+  forceKill: Мәжбүрлеп жабу
   launch: Іске қосу
   launchAnyway: Сонда да іске қосу
   launchAs: Басқа аккаунтпен іске қосу
-  forceKill: Мәжбүрлеп жабу
   launchTo: 'Іске қосу орны:'
+  stop: Тоқтату
+  stopServer: Жергілікті серверді өшіру
 launchBlocked:
   launchBadVersion:
     description: '{version} нұсқасы json-ы бұзылған. Бұл нұсқаны қайта орнату керек пе?'
@@ -905,6 +932,8 @@ minecraftVersion:
   showAlpha: Snapshot-ты көрсету
   snapshot: Snapshot
 mod:
+  disableMultiSelect: Көп таңдауды өшіру
+  enableMultiSelect: Көп таңдауды қосу
   lockVersion: "Нұсқаны бекіту"
   unlockVersion: "Бекітуді алып тастау"
   versionLockedTooltip: "Нұсқа бекітілген және жаппай жаңарту кезінде өткізіп жіберіледі"
@@ -912,6 +941,7 @@ mod:
   collapseAllGroups: Барлық топтарды жию
   acceptVersion: '{version} нұсқасын қабылдау'
   applyGroupRules: Сақталған топтастыру ережелерін қолдану
+  comfortableView: Ыңғайлы көрініс
   compatible: Үйлесімді мод.
   createGroup: Топ жасау
   currentVersion: Ағымдағы {current}
@@ -965,7 +995,7 @@ mod:
   folderIcon: Бума таңбашасы
   pinGroup: Жоғарыға бекіту
   pinToTop: Жоғарыға бекіту
-  pinToTopHint: Бума тізімнің басында пайда болады
+  pinToTopHint: Бума тізімнің басында пайда болады.
   pinned: Бекітілген
   unpinGroup: Буманы босату
   customColor: Жеке түс
@@ -1029,9 +1059,9 @@ modified:
   unsaved: Өзгертуіңіз сақталмаған!
 modpack:
   author: Автор аты
-  authorHint: Бұл экспортталған мод-пакты қолтаңбалау үшін қолданылуы мүмкін (CurseForge)
+  authorHint: Осы мод-пактың авторы немесе тобының аты
   description: Сипаттама
-  descriptionHint: Мод-пагыңыз үшін жалпы сипаттама. CurseForge мод-пагы ретінде экспорттау үшін қолданылуы мүмкін.
+  descriptionHint: Осы мод-пакқа не кіретіні туралы қысқаша сипаттама
   dropHint: Импорттау үшін мод-пак zip файлын осы жерге апарыңыз
   emitCurseforge: CurseForge мод-пагын экспорттау
   emitModrinth: Modrinth мод-пагын экспорттау
@@ -1039,7 +1069,7 @@ modpack:
   emitModrinthStrictDescription: Modrinth құжатында тізілген 4 доменнен URL-дарға рұқсат етілген
   export: Мод-пак ретінде экспорттау
   exportDirectory: Экспорттау каталогы
-  exportDirectoryDescription: Мод-пак әдепкі түрде Жүктеп алу қалтасына экспортталады
+  exportDirectoryDescription: Мод-пак әдепкі түрде Жүктеп алу қалтасына экспортталады.
   includeAssets: Ресурстарды қосу
   includes: Қосылатын файлдар
   modpackVersion: Мод-пак нұсқасы
@@ -1047,8 +1077,8 @@ modpack:
   overrides: Алмастырулар
   url: URL
   urlHint: Мод-пагыңыздың басты бетінің URL-і
-  emitCurseforgeDescription: CurseForge үшін стандартты zip мод-пак мұрағаты
-  emitModrinthDescription: Жылдам CDN жүктеулері бар жеңіл ресми пішім
+  emitCurseforgeDescription: CurseForge үшін стандартты zip мод-пак мұрағаты.
+  emitModrinthDescription: Жылдам CDN жүктеулері бар жеңіл ресми пішім.
   emitPackwiz: Packwiz Мод-пагын экспорттау
   emitPackwizDescription: Git үшін ыңғайлы жеңіл пішім (pack.toml, index.toml және .pw.toml файлдары)
   exportSuccess: Мод-пак сәтті экспортталды!
@@ -1056,7 +1086,7 @@ modpack:
   exportSkippedFiles: Экспорттау кезінде оқылмайтын немесе бұғатталған {count} файл өткізіп жіберілді
   exportFailed: Мод-пакты экспорттау сәтсіз аяқталды
   skippedFilesDialogTitle: Кейбір файлдарды экспорттау мүмкін болмады
-  skippedFilesDialogDescription: Мод-пак жасалды, бірақ {count} файл өткізіп жіберілді
+  skippedFilesDialogDescription: Мод-пак жасалды, бірақ {count} файл өткізіп жіберілді.
   skippedReasonEperm: Қолжетімділікке тыйым салынған (ОЖ немесе басқа процесс бұғаттаған)
   skippedReasonEbusy: Файл басқа бағдарламамен пайдаланылуда
   skippedReasonEnoent: Файл табылмады немесе бүлінген
@@ -1269,6 +1299,7 @@ modrinth:
   downloads: Жүктеп алулар
   environments:
     all: Барлығы
+    curseforgeHint: "Тек Modrinth нәтижелеріне әсер етеді: CurseForge client/server ақпаратын ұсынымайды."
     default: Әдепкі
     name: Орта
     optional: Міндетті емес
@@ -1280,6 +1311,7 @@ modrinth:
   followers: Жазылушылар
   gallery: Галерея
   gameVersions:
+    any: Кез келген нұсқа
     name: Ойын нұсқалары
     snapshots: Snapshot нұсқалары
     releases: Тұрақты нұсқалар
@@ -1757,7 +1789,7 @@ server:
   bindUpstream: Негізгі ретінде байлау
   boundUpstream: Негізгі сервер байланды
   boundUpstreamHint: Бұл инстанс байланған сервердің Minecraft нұсқасын бақылайды.
-  creationHint: Сервер мекенжайын толтырып, серверге ping жасаңыз
+  creationHint: Сервер мекенжайын толтырып, серверге ping жасаңыз.
   editServer: Серверді өңдеу
   emptyHint: Бұл инстанстың servers.dat файлында әзірге серверлер жоқ. Бастау үшін қосыңыз.
   entryCount: '{count} сервер'
@@ -1796,6 +1828,10 @@ server:
   clearLog: Журналды тазалау
   log: Сервер журналы
   logWaiting: Сервер деректері күтілуде...
+  logMatches: '{count} сәйкестік'
+  logNoMatches: Сәйкестік жоқ
+  logMatchesTruncated: '{total} сәйкестіктің соңғы {shown} көрсетілуде'
+  logWindowHint: '{total} жолдың соңғы {shown} көрсетілуде'
   remoteActionSuccess: Done.
   remoteAdmin: Қашықтағы сервер әкімшісі
   remoteAuthMethod: Аутентификация
@@ -1890,7 +1926,7 @@ server:
   targetRemoteHint: SSH арқылы қашықтағы Linux серверін басқару
   unbindUpstream: Байланысты үзу
   unknown: Белгісіз сервер
-  unknownDescription: Белгісіз сервер. Жаңартып көріңіз
+  unknownDescription: Белгісіз сервер. Жаңартып көріңіз.
   unpin: Unpin
   upload: Серверді жүктеп салу
   upstreamUpToDate: Инстансыңыз серверге сәйкес келеді ({version}).
@@ -1903,6 +1939,56 @@ server:
   worldPreserve: Сервердегі әлемді сақтау
   targetTogether: "XMCL Together"
   targetTogetherHint: "XMCL Together арқылы басқарылатын бұлтты сервер — осы дананың модпагын орналастырып, тек жұмыс істеген кезде төлеңіз."
+  closeWhileRunningTitle: Сервер әлі жұмыс істеп тұр
+  closeWhileRunningBody: Арнайы сервер әлі жұмыс істеп тұр. Қазір шықсаңыз, ол фондында жұмыс істеп қалады, ал Launcher қайта ашқанда оны басқара алмайды. Оны қолмен тоқтату керек, мысалы жүйе диспетчері арқылы.
+  closeWhileRunningQuit: Бәрібір шығу
+  closeWhileStartingTitle: Сервер іске қосылуда
+  closeWhileStartingBody: Арнайы сервер іске қосылуда. Қазір шықсаңыз, іске қосу үзіліп, сервер толық іске қосылмауы мүмкін.
+  installPack: 'Серверді орнату'
+  versionsTab: Нұсқалар
+  upstreamStatusUpToDate: Жаңартылған
+  upstreamStatusUpdateAvailable: "Жаңарту қолжетімді"
+  viewVersions: Нұсқаларды көру
+  command: 'Сервер пәрмені'
+  sendCommand: 'Жіберу'
+  statusVersionHint: Тізім пингі хабарлаған нұсқа
+  statusUptimeHint: Сервер процесі іске қосылғаннан бергі уақыт
+  statusPlayersHint: Желідегі ойыншылар vs макс. ұяшықтар, тізім пингінен
+  statusLatencyHint: Пинг кері байланыс уақыты; жасыл 150 ms дейін, қызғылт сары 300 ms дейін, одан жоғары қызыл
+  usageDiskHint: Сервер файлдары алатын диск орны
+  statusOnlineHint: Байланысу мекенжайына тірі сервер тізімі пингі
+  usageMemoryHint: Сервер процесінің RAM пайдалануы
+  usageCpuHint: Сервер процесі пайдаланатын машина CPU қуатының үлесі
+  usageCpu: ЦП {percent}
+  uptime: Жұмыс уақыты {uptime}
+  usageTitle: Сервер Жүктемесі
+  usageMemory: "{total} жедел жадының {used} бөлігі"
+  iconTitle: Сервер белгіші
+  iconHint: Ойын ішіндегі сервер тізімінде белгіші ретінде көрсетіледі. Келесі іске қосуда server-icon.png ретінде жасалады. Бос болса инстанс белгіші алынады.
+  iconPick: Сурет таңдау…
+  join: Қосылу
+  joinWith: Қосылатын инстанс
+  statusTitle: Сервер Күйді
+  statusOnline: Желіде
+  statusOffline: Желіде емес
+  statusUnknown: Әзірге тексерілмеген
+  statusPlayers: "{online}/{max} ойыншы"
+  statusLatency: "{ms} ms"
+  statusRefresh: Күйді жаңарту
+  processExited: 'Сервер процесі аяқталды ({status}).'
+  packVersionsHint: 'Сервер орнатылды және іске қосуға дайын.'
+  packBundledHint: 'Сервер файлдары әлі орнатылмаған. Оларды жүктеу үшін Орнату түймесін басыңыз, немесе серверді қоссаңыз, алғашқы қосылыста орнатылады.'
+  packLoaderHint: 'Бұл пакетке мод жүктеуіші қажет. Қажетті Minecraft және жүктеуіш нұсқаларын таңдаңыз; жүктеуіш сервер іске қосылғанда орнатылады.'
+  packLoaderIncomplete: 'Сервер орнату үзілді немесе сәтсіз аяқталды. Сол нұсқамен қайталау үшін Орнату түймесін басыңыз.'
+  copyAddress: 'Мекенжайды көшіру'
+  difficulty: 'Күрделілік'
+  failedToStart: 'Сервер күтпеген жерде тоқтатылды. Толық мәлімет үшін жоғарыдағы логты және crash-reports қалтасын тексеріңіз.'
+  forceStop: 'Мәжбүрлі тоқтату'
+  tabTitle: 'Арнайы сервер'
+  portInUse: '{port} порты қазірден пайдаланылып жатқан. Сервер іске қосылмауы мүмкін.'
+  propertiesSaved: 'Сақталды.'
+  propertiesTitle: 'Сервер қасиеттері'
+  whitelist: 'Ақ тізім'
 serverStatus:
   nohost: Хост табылмады!
   ping: Ping...
@@ -2025,9 +2111,10 @@ setting:
     loadConfirmMessage: Сақталған тақырыпты жүктеу ағымдағы тақырыпты алмастырады. Қажет болса, сақтық көшірме жасаңыз.
     loadTheme: Тақырыпты жүктеу
   about: Туралы
-  aboutBmclDescription: BMCL API қытай материктік пайдаланушылар үшін ыңғайлы жүктемелерді ұсынады
+  aboutHint: "Жаңартуларды тексеру, лицензия ақпараты және үлес қосушылар."
+  aboutBmclDescription: BMCL API қытай материктік пайдаланушылар үшін ыңғайлы жүктемелерді ұсынады.
   aboutContributors: 🧑‍💻 Ымдастырушылар 🧑‍💻
-  aboutDenoDescription: XMCL серверсіз JavaScript қосымшалары үшін Deno Deploy-ның қиындықсыз платформасын пайдаланады
+  aboutDenoDescription: XMCL серверсіз JavaScript қосымшалары үшін Deno Deploy-ның қиындықсыз платформасын пайдаланады.
   aboutLicense: MIT LICENSE
   aboutLicenseInfo: Windows-та SignPath.io ұсынған тегін коды имзалау, SignPath Foundation сертификаты
   aboutSponsors: 😇 Демеушілер 😇
@@ -2038,7 +2125,7 @@ setting:
     auto: Авто (Желі бойынша анықтау)
     official: Ресми (Mojang)
   appearance: Сыртқы түрі
-  appearanceDescription: Іске қосқыштың сыртқы көрінісін реттеу
+  appearanceDescription: Іске қосқыштың сыртқы көрінісін реттеу.
   appxUpdateHint: Launcher орнатушыны жүктеп, орындайды. Егер пайда болған орнатушы сәтсіз болса, оны қолмен орындаңыз.
   authenticationSettings: Аутентификация
   backdropBlur: Фонды бұлдырлау
@@ -2046,14 +2133,15 @@ setting:
   backgroundColorAboveDescription: Бұл фон түсін фон суреті немесе видеоның үстінде көрсетеді.
   backgroundImage: Фон суреті
   backgroundImageClear: тазалау
-  backgroundImageDescription: Фон ретінде суретті таңдаңыз немесе тазалаңыз
+  backgroundImageDescription: Фон ретінде суретті таңдаңыз немесе тазалаңыз.
   backgroundImageFit:
     contain: Ішке сыйдыру
     cover: Жабу
     name: Сурет сәйкестігі
   backgroundImageUrl: Сурет URL-і
   backgroundImageUrlPlaceholder: Сурет үшін HTTP/HTTPS URL-ін енгізіңіз
-  backgroundMusic: Тақырыптық фондық музыка
+  backgroundMusic: Фон музыкасы
+  backgroundMusicDescription: Ағымдағы тема қосылып тұрғанда қосқан музыка URL-дарыңызды фон аудио ретінде ойнатады.
   backgroundMusicUrl: Музыка URL-і
   backgroundMusicUrlPlaceholder: Музыка үшін HTTP/HTTPS URL-ін енгізіңіз
   backgroundType: Фон түрі
@@ -2065,11 +2153,11 @@ setting:
     particle: Бөлшек
     video: Видео
   backgroundVideo: Фондық видео
-  backgroundVideoDescription: Видеоны таңдаңыз немесе тазалаңыз
+  backgroundVideoDescription: Видеоны таңдаңыз немесе тазалаңыз.
   backgroundVideoUrl: Видео URL-і
   backgroundVideoUrlPlaceholder: Видео үшін HTTP/HTTPS URL-ін енгізіңіз
   backgroundVideoVolume: Бейненің дыбыс деңгейі
-  backgroundVideoVolumeDescription: Бейненің дыбыс деңгейін реттеу үшін сырғытыңыз
+  backgroundVideoVolumeDescription: Бейненің дыбыс деңгейін реттеу үшін сырғытыңыз.
   changeRootLocation: Өзгерту
   checkUpdate: Жаңартуды тексеру
   colorTheme:
@@ -2086,9 +2174,9 @@ setting:
     sideBarColor: Бүйір тақтаның түсі
     warningColor: Ескерту түсі
   darkTheme: Тақырып
-  darkThemeDescription: Қараңғы немесе жарық тақырыпты таңдаңыз
+  darkThemeDescription: Қараңғы немесе жарық тақырыпты таңдаңыз.
   developerMode: Әзірлеуші режимі
-  developerModeDescription: Әзірлеуші режимі өз модтарыңызды тестеу үшін
+  developerModeDescription: Әзірлеуші режимі өз модтарыңызды тестеу үшін.
   apiEnvironment: API ортасы
   apiEnvironmentDescription: Қосылатын XMCL сервер ортасын таңдаңыз. Staging оқшауланған тест серверлерін және бөлек тіркелгі сессияларын пайдаланады; қолдану үшін қайта іске қосу қажет.
   apiEnvironmentOverriddenDescription: Бұл сессияда XMCL_API_ENV орта айнымалысы арқылы басқарылады.
@@ -2099,30 +2187,34 @@ setting:
   apiEnvironmentRestartHint: Жаңа API ортасын қолдану үшін XMCL-ді қайта іске қосыңыз.
   apiEnvironmentRestartNow: Қазір қайта іске қосу
   disableTelemetry: Телеметрияны өшіру
-  disableTelemetryDescription: XMCL ойынды іске қосу және пайдаланушы кіру оқиғаларын жинайды.
+  disableTelemetryDescription: XMCL-дың ойын іске қосу және кіру сияқты пайдалану оқиғаларын жіберуін тоқтатады.
   enableDedicatedGPUOptimization: Арнайы графикалық процессорды тағайындау
   enableDedicatedGPUOptimizationDescription: Бұл опция Minecraft процесіне арнайы графикалық процессорды тағайындайды.
   enableDiscord: Discord қатысуын қосу
-  enableDiscordDescription: Бұл launcher күйін Discord-та жаңартады
+  enableDiscordDescription: Discord Rich Presence-ті қосып, профильдегі XMCL әрекетіңізді көрсетеді.
   enableSandbox: Процесс құмсалғышын қосу
   enableSandboxDescription: Құпия файлдарды қорғау үшін ОЖ құмсалғышын (AppContainer / Seatbelt / Bubblewrap) пайдаланып Minecraft процестерін оқшаулау.
+  moveToTrash: Жоқталғандарды себетке ауыстыру
+  moveToTrashDescription: Жоқталған инстанстар, сақтаулар және басқа файлдар түпкілікті жойлмай, жүйе себетіне ауыстырылады — қажет болса қалпына келтіруге болады.
   enterUrl: URL-ді енгізу
   exportSettings: Баптауларды экспорттау
-  exportSettingsHint: Ағымдағы баптауларыңызды файлға сақтаңыз
+  exportSettingsHint: Ағымдағы баптауларыңызды файлға сақтаңыз.
   general: Жалпы
+  generalHint: "Лаунчер тілі, сақтау орны, жою мінез-құлқы, sandbox және әзірлеуші параметрлері."
   githubRelease: Github шығарылымы
   globalJava: Таңдаулы Java
   globalJavaHint: Автоматты режимде алдымен осы Java қолданылады, ол ойын нұсқасымен үйлеспеген жағдайда ғана автоанықтауға оралады.
-  globalSetting: Глобалды жеке жағдай баптаулары
+  globalSetting: Инстанс әдепкі мәндері
   globalSettingHint: Жеке жағдайлар әдепкі бұл баптауларды қолданады.
   importSettings: Баптауларды импорттау
-  importSettingsHint: Алдын-ағым экспортталған файлдан баптауларды жүктеңіз
+  importSettingsHint: Алдын-ағым экспортталған файлдан баптауларды жүктеңіз.
   installJava: Java орнату
   instanceTheme:
     activeDescription: Бұл жеке жағдай арнайы тақырыпты қолдануда. Сіз оны жойып, глобалды тақырыпты қолдана аласыз.
     description: Бұл жеке жағдай үшін арнайы тақырыпты қосыңыз. Бұл ағымдағы глобалды тақырыптың көшірмесін жасайды.
     name: Жеке жағдай тақырыбы
-  java: Java баптаулары
+  java: "Java"
+  javaHint: "Әдепкі Java орындалу уақыты, жады бөлу және JVM аргументтері."
   javaInstaller:
     noCompatibleBuilds: Үйлесімді Java жинақтары табылмады.
     retry: Қайталап көру
@@ -2134,12 +2226,12 @@ setting:
   javaVmOptionsMergeModeMerge: Жаһандық және Java профильі JVM опцияларын біріктіру
   javaVmOptionsMergeModeOnly: Тек Java профильі JVM опцияларын пайдалану
   language: Тіл
-  languageDescription: Көрсетілетін тіл
+  languageDescription: Лансер интерфейсінің көрсетілу тілі.
   latestVersion: Ең соңғы нұсқа
   layout:
     default: Әдепкі макет
     focus: Фокус макеті
-  layoutDescription: Ұнатқан интерфейс стилін таңдаңыз
+  layoutDescription: Ұнатқан интерфейс стилін таңдаңыз.
   layoutTitle: Интерфейс макеті
   expandNewInstances: 'Жаңа инстанстарды кеңейтілген көріністе ашу'
   expandNewInstancesDescription: 'Жаңа инстанстар кеңейтілген басқару тақтасында ашылады. Қолданыстағы инстанстардың орналасуы өзгермейді.'
@@ -2149,10 +2241,10 @@ setting:
   linuxEnableDedicatedGPUOptimization: Арнайы графикалық процессорды тағайындау
   linuxEnableDedicatedGPUOptimizationDescription: Бұл опция Minecraft процесіне арнайы графикалық процессорды тағайындайды.
   linuxTitlebar: Түпнұсқалы тақырып тақтасы
-  linuxTitlebarDescription: Launcher үшін түпнұсқалы linux тақырып тақтасын қолданыңыз
+  linuxTitlebarDescription: Launcher үшін түпнұсқалы linux тақырып тақтасын қолданыңыз.
   location: Сақтау орны
   linkedDirectoriesPrimary: Негізгі
-  linkedDirectoriesDescription: Негізгі ойын қалтаңызды басқарыңыз және олардың инстанцияларын, модтарын және сақтауларын көшірмей-ақ тікелей жүктеу үшін қосымша Minecraft қалталарын байланыстырыңыз
+  linkedDirectoriesDescription: Негізгі ойын қалтаңызды басқарыңыз және олардың инстанцияларын, модтарын және сақтауларын көшірмей-ақ тікелей жүктеу үшін қосымша Minecraft қалталарын байланыстырыңыз.
   linkedDirectoriesAdd: Қалта қосу
   linkedDirectoriesScanAll: Барлығын қайта сканерлеу
   linkedDirectoriesScan: Қалтаны қайта сканерлеу
@@ -2177,7 +2269,8 @@ setting:
   migrateFromOther: Басқа іске қосқыштан импорттау
   minecraftOptions: Minecraft опциялары
   name: Глобалды баптау | Глобалды баптаулар
-  network: Желі баптаулары
+  network: "Желі"
+  networkHint: "Жүктеу айналары, proxy баптаулары және қатарлы тапсырмалар шегі."
   newsPosition: Жаңалықтар бөлімін жылжыту
   officialWebsite: Ресми веб-сайт
   particleMode:
@@ -2186,10 +2279,12 @@ setting:
     push: Итеру
     remove: Жою
     repulse: Тебу
-  particleModeDescription: Бөлшекті басу мінез-құлқын таңдаңыз
+  particleModeDescription: Бөлшекті басу мінез-құлқын таңдаңыз.
+  privacyPresence: "Құпиялық және қатысу"
+  privacyPresenceDescription: "Компьютеріңізден қандай ақпарат кететінін бақылаңыз: телеметрия, стриминг құпиялылығы және Discord Rich Presence."
   quickLaunchSettings: Жылдам іске қосу
   replaceNative: Түпнұсқалы кітапханаларды алмастыру
-  replaceNativeDescription: Компьютеріңіздің архитектурасына сәйкес түпнұсқалы кітапханаларды алмастырыңыз.
+  replaceNativeDescription: Құрылғыңыздың архитектурасына сәйкес native кітапханаларды ауыстырады. ARM құрылғыларында ғана және ARM-ді қолдамайтын native кітапханалары бар 1.19-дан ескі Minecraft нұсқалары үшін қажет.
   replaceNatives:
     all: Барлығы
     legacy: Тек ескі нұсқалар
@@ -2211,13 +2306,13 @@ setting:
   showRootLocation: Көрсету
   sidebarAlign: Бүйір тақтаны туралау
   sidebarAutoHide: Бүйір тақтаны автоматты түрде жасыру
-  sidebarAutoHideHint: Бүйір тақтаны автоматты түрде жасырып, үстінен өткенде көрсету
+  sidebarAutoHideHint: Бүйір тақтаны автоматты түрде жасырып, үстінен өткенде көрсету.
   sidebarClassic: Классикалық
   sidebarNotch: Ойық
   sidebarPosition: Бүйір тақта орналасуы
   sidebarScale: Бүйір тақта масштабы
   sidebarStyle: Бүйір тақта стилі
-  sidebarStyleHint: Классикалық және заманауи ойық дизайн арасында таңдаңыз
+  sidebarStyleHint: Классикалық және заманауи ойық дизайн арасында таңдаңыз.
   sidebarTabLayout: Орналасу
   sidebarTabItems: Элементтер және реттілік
   sidebarTabTools: Қосымша құралдар
@@ -2230,25 +2325,29 @@ setting:
   sidebarShapeCircle: Шеңбер
   sidebarShapeSquare: Шаршы
   sidebarCompact: Ықшам режим
-  sidebarCompactHint: Белгішелер аралығы тығыз, жіңішке бүйір тақтаны пайдалану
+  sidebarCompactHint: Белгішелер аралығы тығыз, жіңішке бүйір тақтаны пайдалану.
   sidebarShowDividers: Бөлгіштерді көрсету
-  sidebarShowDividersHint: Бүйір тақта бөлімдерінің арасында бөлгіш сызықтарды көрсету
+  sidebarShowDividersHint: Бүйір тақта бөлімдерінің арасында бөлгіш сызықтарды көрсету.
   sidebarShowInstances: Инстанстар тізімін көрсету
-  sidebarShowInstancesHint: Инстанстар мен қалталарды тікелей бүйір тақтада көрсету
+  sidebarShowInstancesHint: Инстанстар мен қалталарды тікелей бүйір тақтада көрсету.
+  sidebarModpackVersion: Модпак нұсқасын көрсету
+  sidebarModpackVersionDescription: Инстанс атынан кейін тіркелген модпак нұсқасын көрсетеді. Тіркелген нұсқасы жоқ инстанстар әдеттегі атауын сақтайды.
   sidebarShowAddInstance: Инстанс қосу батырмасын көрсету
-  sidebarShowAddInstanceHint: Бүйір тақтада жылдам инстанс жасау (+) батырмасын көрсету
+  sidebarShowAddInstanceHint: Бүйір тақтада жылдам инстанс жасау (+) батырмасын көрсету.
   sidebarNotchStyle: Ойық бекіту стилі
   sidebarNotchFloating: Қалқымалы
   sidebarNotchAttached: Жиекке бекітілген
   sidebarNotchShowTrigger: Жиек индикаторын көрсету
-  sidebarNotchShowTriggerHint: Ойық бүйір тақта жасырын болғанда жиекте нәзік индикатор көрсету
+  sidebarNotchShowTriggerHint: Ойық бүйір тақта жасырын болғанда жиекте нәзік индикатор көрсету.
   sidebarNotchHideDelay: Автожасыру кідірісі
   sidebarNotchMaxInstances: Көрінетін инстанстар
   sidebarAlwaysVisible: Әрқашан көрінеді
   sidebarDragHint: Ретін өзгерту немесе бөлімдер арасында жылжыту үшін элементтерді осында немесе тікелей бүйір тақтаға сүйреңіз. Баптаулар әрқашан көрініп тұрады.
-  sidebarDragNotchHint: Еркін жылжыту үшін сүйреңіз немесе бекіту үшін жиекке жақын тастаңыз
+  sidebarDragNotchHint: Еркін жылжыту үшін сүйреңіз немесе бекіту үшін жиекке жақын тастаңыз.
   sidebarSectionTop: Жоғарғы бөлім
   sidebarSectionBottom: Төменгі бөлім
+  sidebarSectionEmpty: "Бұл бөлімде элементтер жоқ."
+  sidebarSectionEmptyTools: "Қосымша құралдар әлі қосылмаған. Оларды {tab} қойындысында қосыңыз."
   sidebarMoveUp: Жоғары жылжыту
   sidebarMoveDown: Төмен жылжыту
   sidebarSwapSection: Басқа бөлімге ауыстыру
@@ -2273,20 +2372,20 @@ setting:
   sidebarHoverScale: Үлкейту
   sidebarHoverLift: Көтеру
   sidebarShowBorder: Шыны жиек
-  sidebarShowBorderHint: Бүйір тақтаның айналасына нәзік жартылай мөлдір жиек қосу
+  sidebarShowBorderHint: Бүйір тақтаның айналасына нәзік жартылай мөлдір жиек қосу.
   sidebarAutoHideShortcutHint: Курсор үстінде болмағанда автоматты жасыру (көру үшін Alt+S)
   sidebarExport: Экспорттау
   sidebarExportCopied: Көшірілді
   sidebarImport: Импорттау
   sidebarImportPlaceholder: Экспортталған бүйір тақтаның JSON баптауын қойыңыз...
-  sidebarImportHint: Қолдану үшін бұрын экспортталған JSON баптауын қойыңыз
+  sidebarImportHint: Қолдану үшін бұрын экспортталған JSON баптауын қойыңыз.
   sidebarImportInvalid: Бүйір тақтаның JSON баптауы жарамсыз
   sidebarImportApply: Қолдану
   sidebarCategoryAll: Барлығы
   sidebarCategoryInstance: Инстанс
   sidebarCategoryUtility: Құралдар
   streamerMode: Стриминг режимі
-  streamerModeDescription: Бұл launcher-да электрондық пошта сияқты жеке ақпаратты жасырады.
+  streamerModeDescription: Трансляция жазу жасағанда лансердегі электрондық пошта сияқты тіркелгі деректерін жасырады.
   theme:
     dark: Қараңғы тақырып
     light: Жарық тақырып
@@ -2308,7 +2407,7 @@ setting:
   useBmclAPI: BMCL API-ны қолдану
   useBmclAPIDescription: Қытай материгінде болған кезде Minecraft-ты жүктеп алу үшін BMCLAPI-ны қолданыңыз. (Бұл сіз Қытай материгінде болмасаңыз, әсер етпейді)
   useProxy: HTTP прокси
-  useProxyDescription: HTTP сұраныстары үшін прокси сервер мекенжайы
+  useProxyDescription: HTTP сұраныстары үшін прокси сервер мекенжайы.
   viewBackgroundMusic: Музыкаларды қарау
   setAsBackground:
     global: Іске қосушының фоны етіп орнату
@@ -2319,12 +2418,15 @@ setting:
   devModeLabel: DEV
   livePreview: Тікелей алдын ала қарау
   sidebarShowOnlyPinned: Тек бекітілген инстанстарды көрсету
-  sidebarShowOnlyPinnedHint: Бүйірлік тақтада тек бекітілген инстанстарды көрсету
+  sidebarShowOnlyPinnedHint: Бүйірлік тақтада тек бекітілген инстанстарды көрсету.
+  aiAgentApiProtocol: API протоколы
+  aiAgentApiProtocolDescription: Қолданушы орнатқан агент тіреуіш нүктесінде қолданылатын протоколды таңдаңыз.
   aiAgentApiKey: AI Агентінің API кілті
   aiAgentEndpoint: AI Агентінің Endpoint мекенжайы
   aiAgentEndpointDescription: Chat completions endpoint URL мекенжайы.
   aiAgentModel: AI Агентінің моделі
   aiAgentModelDescription: Сұрауда жіберілетін модель атауы.
+  aiAgentProviderTitle: AI қамтамасыз етушісі
   useDesktopBackground: Ағымдағы жұмыс үстелі тұсқағазын пайдалану
   customCss:
     advancedDescription: Өз CSS кодыңызбен іске қосқыштың ағымдағы стилін қайта анықтаңыз.
@@ -2343,13 +2445,13 @@ setting:
   aiAgentApiKeyClear: Кілтті тазалау
   aiAgentApiKeyEmpty: API кілтіңізді қойыңыз
   aiAgentApiKeyNotNeeded: Қажет емес
-  aiAgentApiKeyNotNeededHint: Бұл провайдер жергілікті түрде жұмыс істейді және API кілтін қажет етпейді
+  aiAgentApiKeyNotNeededHint: Бұл провайдер жергілікті түрде жұмыс істейді және API кілтін қажет етпейді.
   aiAgentApiKeySaved: Сақталды
   aiAgentApiKeyStored: Кілт сақталды — ауыстыру үшін теріңіз
   aiAgentBuiltin: Кірістірілген
   aiAgentCustom: Жеке
   agentControl: Агентті басқару
-  agentControlDescription: Осы компьютердегі жергілікті MCP сервері. Ол кірмейді және тіркелгі токендерін оқымайды. Жергілікті клиент лаунчер инстанстарын пайдаланып, ішіндегі файлдарды өңдей алады.
+  agentControlDescription: "Кіріктірілген агенттің AI қамтамасыз етушісін және осы компьютердегі loopback MCP серверін баптаңыз.\nСервер тіркелмейді және тіркелгі токентерін оқымайды. Жергілікті клиент лансер инстанстарын пайдаланып, олардағы файлдарды түзте алады."
   agentControlEnabled: Агентті басқаруды қосу
   agentControlEnabledDescription: Лаунчер жұмыс істеп тұрғанда 127.0.0.1 мекенжайын тыңдайды. Өшіру серверді тоқтатады.
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED осы ауыстырғышты алмастырады.
@@ -2358,6 +2460,7 @@ setting:
   agentControlPortEnv: XMCL_AGENT_CONTROL_PORT {port} портын қолданады.
   agentControlEndpoint: Соңғы нүкте
   agentControlEndpointOff: Тыңдамайды
+  agentControlServerTitle: MCP сервері
   appImageUpdateMode: AppImage жаңартуларын басқару
   appImageExternalMode: Сыртқы менеджер / қолмен ауыстыру (әдепкі)
   appImageSelfMode: XMCL өзіндік басқаруы (осы AppImage-ді өзім басқарамын)
@@ -2386,9 +2489,9 @@ setting:
     sortDescending: "Z–A"
 settingLabel:
   global: Глобалды
-  globalHint: Бұл баптау глобалды баптауға ереді
+  globalHint: Бұл баптау глобалды баптауға ереді.
   local: Жергілікті
-  localHint: Бұл баптау ағымдағы жеке жағдаймен өзгертілген
+  localHint: Бұл баптау ағымдағы жеке жағдаймен өзгертілген.
 setup:
   layout:
     description: Based on your previous launcher and playstyles, here is the layout we recommend. You can pick any option below.
@@ -2524,7 +2627,7 @@ shaderPack:
   manage: Шейдерлер жинағын басқару
   name: Шейдерлер жинағы
   noShaderMod: Шейдер моды орнатылмаған
-  noShaderModHint: Сіз шейдерсіз шейдер қолдана алмайсыз
+  noShaderModHint: Сіз шейдерсіз шейдер қолдана алмайсыз.
   noShaderModInstallHint: Шейдерлер жинағын жүктеу үшін келесі модтардың бірін орнатуыңыз керек.
   searchHint: Шейдерлер жинағын іздеу
   selectSearchHint: Шейдерлер жинағын іздеу және таңдау
@@ -2547,6 +2650,7 @@ shaderPack:
     writtenTo: "{dir} ішінде {count} жаңа аудармамен {file} жасалды"
     disclosure: "Бастаған кезде шейдер бумасының жетіспейтін тіл жолдары бапталған AI провайдеріне жіберіледі. Түпнұсқа өзгермейді. Пайдалану үшін ойында аударылған ZIP файлын таңдаңыз. Қайта аудару сол аттас көшірмені үстінен жазады."
 shared:
+  open: 'Ашу'
   collapse: Жию
   expand: Жаю
   showInFolder: Қалтада көрсету
@@ -2571,6 +2675,7 @@ shared:
   keepSelected: Таңдалғанды сақтау
   manage: Басқару
   more: "Көбірек"
+  clearAll: "Барлығын тазалау"
   name: Атау
   next: Келесі
   'no': Жоқ
@@ -2598,6 +2703,7 @@ shared:
   failed: Сәтсіз
   view: Көру
   loading: 'Жүктелуде...'
+  installing: 'Орнатылуда'
 sidebar:
   pin: Бекіту
   unpin: Бекітуді алып тастау
@@ -2755,10 +2861,13 @@ tutorial:
   settings:
     javaDescription: Әдепкі Java ортасын, таңдаулы Java жеткізушісін, жад бөлуді және JVM іске қосу аргументтерін баптаңыз. Мұнда әртүрлі жеткізушілерден Java орнатуға да болады.
     navDescription: Жалпы, Сыртқы көрініс, Ойын параметрлері және Желі арасында ауысыңыз.
-    generalDescription: Лаунчер тілін, деректер каталогын, жаңарту арналарын және қосу параметрлерін реттеңіз.
+    generalDescription: "Лаунчер тілін, деректер каталогын, жою мінез-құлқын, процесс sandbox-ын және әзірлеуші параметрлерін реттеңіз."
+    agentControlDescription: "MCP серверін қосып, порт пен endpoint'ті баптап, AI қамтамасыз етушісін қосыңыз."
     appearanceDescription: Тақырыпты, тұсқағаздарды, түстерді және интерфейс стилін баптаңыз.
+    backupDescription: "Баптаулар мен жеке жағдайлардың резервтік көшірмесін жасаңыз немесе файлдан қалпына келтіріңіз."
     globalDescription: Әдепкі Java нұсқасын, жад көлемін және JVM параметрлерін көрсетіңіз.
     networkDescription: Жүктеу айналарын, прокси параметрлерін және бір мезгілдегі тапсырмалар шегін баптаңыз.
+    privacyPresenceDescription: "Телеметрияны, стриминг режимін және Discord Rich Presence-ті бір жерде басқарыңыз."
   shaderpack:
     searchTitle: Шейдерпактарды іздеу
     searchDescription: Modrinth, CurseForge немесе жергілікті кэштен шейдерлерді іздеңіз.
@@ -2785,7 +2894,9 @@ unresolvedFiles:
   via: '{source} арқылы'
 upstream:
   downgrade: Нұсқасын төмендету
+  noServerFiles: Бұл нұсқа үшін сервер файлдары жоқ
   onlyShowCurrentVersion: Тек ағымдағы Minecraft нұсқасын көрсету
+  serverFile: Сервер файлы
   update: Жаңарту
 user:
   demo: "Демо"
@@ -3060,7 +3171,7 @@ bigPicture:
   newsSubtitle: Соңғы Minecraft жаңартулары мен XMCL блогының жазбалары
   newsEmpty: Қазіргі уақытта жаңалықтар жоқ
   randomInstance: Кездейсоқ таңдау
-  randomInstanceHint: Кітапханаңыздан кездейсоқ данаға өту
+  randomInstanceHint: Кітапханаңыздан кездейсоқ данаға өту.
   totalPlaytime: Жалпы ойын уақыты
   aiAssistant: AI көмекші
   aiAssistantDesc: AI-дан модтарды орнатуды, ақауларды түзетуді немесе даналарды басқаруды сұраңыз
@@ -3068,7 +3179,7 @@ bigPicture:
   selectControllerTitle: Контроллерді таңдау
   selectControllerHint: '{count} контроллер қосылған — Big Picture режимін қайсысы басқаратынын таңдаңыз.'
   switchController: Контроллерді ауыстыру
-  switchControllerHint: Белсенді контроллерді ауыстыру
+  switchControllerHint: Белсенді контроллерді ауыстыру.
   controllerSlot: 'Контроллер #{index}'
   pcNoticeTitle: Геймпадтар мен теледидарларға арналған
   pcNoticeBody: Контроллер анықталмады. Big Picture режимі геймпадпен жақсырақ жұмыс істейді, бірақ пернетақта мен тінтуірді пайдаланып шарлай бере аласыз немесе кез келген уақытта Жұмыс үстелі режиміне орала аласыз.
@@ -3132,15 +3243,15 @@ bigPicture:
   noScreenshotsAvailable: Бұл данада скриншоттар табылмады
   noThemeBgAvailable: Бұл дана үшін тақырып фоны бапталмаған
   resetDefaultBg: Әдепкіге қайтару
-  newInstanceTitle: Ойын данасын жасау
+  newInstanceTitle: Экземпляр жасау
   newInstanceDesc: Жаңа ойыныңыз үшін мод жүктегіші мен нұсқасын таңдаңыз
   editionToggle: Ойын басылымы
   loaderTitle: Мод жүктегіші
   mcVersion: Minecraft нұсқасы
-  createGame: Ойын жасау
+  createGame: Жасау
   creatingGame: Жасалуда…
   accountSwitcherTitle: Тіркелгілер
-  accountSwitcherHint: Белсенді тіркелгіні таңдаңыз немесе жаңасын қосыңыз
+  accountSwitcherHint: Белсенді тіркелгіні таңдаңыз немесе жаңасын қосыңыз.
   currentAccount: Ағымдағы
   tokenExpired: Сеанс мерзімі бітті
   addAccount: Жаңа тіркелгі қосу
@@ -3484,7 +3595,7 @@ dedicatedServer:
   lodgeBrandTitle: "Together Lodge"
   lodgeBrandSubtitle: "Pay-as-you-play dedicated cloud server with saved worlds & one-click modpack deployment."
   expectedPlayersLabel: "Expected players"
-  expectedPlayersHint: "Pick your group size — specs scale automatically"
+  expectedPlayersHint: "Pick your group size — specs scale automatically."
   expectedPlayersRange: "{range} players"
   playerTierCampShort: "Vanilla & light mods"
   playerTierLodgeShort: "Modded & standard"
@@ -3778,3 +3889,13 @@ forgeZip:
   enable: "ZIP ресурс бумаларын индекстеу"
   description: "Келесі іске қосуда Java агенті жадта индекс жасап, ресурстарды іздеуді жылдамдатады."
   unsupported: "Қажет нұсқалар – {loader} және Minecraft {versions}"
+
+
+importServerModpack:
+  name: Сервер модпакын импорттау
+  fromFileSubtitle: "Сервер .zip файлын таңдаңыз"
+  unsupportedSource: "Бұл көз сервер пакетін импорттауды қолдамайды."
+
+notifier:
+  more: "тағы {count} хабарлама"
+  clearAll: "Барлығын тазалау"

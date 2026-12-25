@@ -1,4 +1,4 @@
-import { SharedTooltipData, pruneTooltipStack, useSharedTooltipData } from '@/composables/sharedTooltip'
+import { SharedTooltipData, hoverShowAllowed, pruneTooltipStack, useSharedTooltipData } from '@/composables/sharedTooltip'
 import { Directive, DirectiveBinding, EffectScope, effectScope, markRaw, watchEffect } from 'vue'
 
 export type VSharedTooltipParam = {
@@ -129,6 +129,9 @@ function bind(el: AttachedEl, bindings: DirectiveBinding<any>) {
 
   const onEnter = () => {
     if (blocked.value) return
+    // Tooltips belong to the focused window; never show on a background
+    // hover or on the synthetic re-fire right after reactivation.
+    if (!hoverShowAllowed()) return
     const currentBinding = el[BINDING_KEY]
     if (!currentBinding) return
     const data = buildData(el, currentBinding)

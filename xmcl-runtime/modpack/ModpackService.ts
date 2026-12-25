@@ -1,16 +1,20 @@
 import { addPackwizMetadata, addPackwizOverride, getPackwizSide, validatePackwizPaths } from './packwizExport'
 import { resolveExportLocalUpstream, resolveOpenedModpackUpstream } from './utils/localModpackUpstream'
+import { createServerFolder, syncServerInstanceName } from './serverFolderNaming'
 import { CurseforgeV1Client } from '@xmcl/curseforge'
 import {
   InstanceLockSchema,
   PartialRuntimeVersions,
+  computeFileUpdates,
   getCurseforgeModpackFromInstance,
   getModrinthModpackFromInstance,
   getPackwizModpackFromInstance,
   type CurseforgeModpackManifest,
+  getInstanceConfigFromModrinthModpack,
   type Instance,
   type InstanceData,
   type InstanceFile,
+  type InstanceFileUpdate,
   type MMCModpackManifest,
   type ModpackInstallProfile,
   type ModrinthModpackManifest,
@@ -53,8 +57,10 @@ import {
 } from '@xmcl/runtime-api'
 import { readEntry } from '@xmcl/unzip'
 import { AnyError } from '@xmcl/utils'
+import { fileTypeFromBuffer } from 'file-type'
 import filenamify from 'filenamify'
 import { ensureDir, readFile, readJson, stat, unlink } from 'fs-extra'
+import { copyFile, mkdir, rm } from 'node:fs/promises'
 import { open as openFile } from 'node:fs/promises'
 import { basename, dirname, extname, join, relative } from 'path'
 import { Entry, ZipFile as YauzlZipFile } from '@xmcl/yauzl'
@@ -75,14 +81,23 @@ import { persistMmcStandaloneVersion } from '../util/mmcStandaloneVersion'
 import { ZipTrackerEvents, writeZipFile } from '../util/zip'
 import { createCurseforgeHandler } from './utils/curseforgeHandler'
 import { exportOfflineModpack } from './utils/exportOffline'
+import { getModpackSourceVersion } from './utils/getModpackSourceVersion'
+import { versionLabelFromArchiveName } from './utils/versionLabelFromArchiveName'
 import { createMcbbsHandler } from './utils/mcbbsHandler'
 import { createMmcHandler } from './utils/mmcHandler'
 import { createModrinthHandler } from './utils/modrinthHandler'
 import { createTechnicHandler } from './utils/technicHandler'
 import { remapModpackZipDownloads } from './utils/remapZipDownloads'
 import { downloadModpackUrl } from './downloadModpackUrl'
+import { downloadCurseforgeServerFile, downloadCurseforgeServerPack } from './downloadCurseforgeServerPack'
+import { extractServerPack, type ExtractedServerPackFile } from './extractServerPack'
+import { detectServerPackRuntime } from './detectServerPackRuntime'
+import { extractModrinthServerPack } from './extractModrinthServerPack'
+import { listServerPackFiles, sha1OfFile } from './serverPackFiles'
+import { parseManifestJson } from './utils/parseManifestJson'
 import { getArchiveFiles } from './utils/archiveFiles'
 import { deduplicateInstanceFiles } from '~/util/deduplicateInstanceFiles'
+import { isPngBytes, seedServerIconFromInstanceIcon } from '../launch/serverIcon'
 import {
   addExportFileAsOverride,
   getModrinthProfileFiles,
@@ -149,6 +164,7 @@ function createDefaultModpackMetadata() {
     emitPackwiz: false,
     emittedFiles: [],
     emittedServerFiles: [],
+    serverPackFiles: [],
     filesEnvironments: {},
     modrinth: {
       projectId: '',
@@ -191,6 +207,124 @@ export interface ModpackHandler<M = any> {
 }
 
 /**
+ * Root-level instance icon files a server pack may bundle, in adoption
+ * priority. Beyond the normal-instance picker's suggestions
+ * (AppChangeInstanceIconCard: png/jpg/jpeg/bmp/gif/svg), webp and avif
+ * qualify too: the icon store gates on `file-type` content rather than
+ * extension, and the UI renders both formats.
+ */
+const BUNDLED_INSTANCE_ICONS = ['icon.png', 'icon.jpg', 'icon.jpeg', 'icon.bmp', 'icon.gif', 'icon.webp', 'icon.avif', 'icon.svg']
+
+/** Whether the bytes decode as an image the instance-icon UI can display. */
+async function isDisplayableImage(bytes: Buffer): Promise<boolean> {
+  const type = await fileTypeFromBuffer(bytes).catch(() => undefined)
+  if (type?.mime.startsWith('image/')) return true
+  // SVG is markup rather than a binary signature, and file-type does not
+  // detect it; sniff it the same way the instance-icon store does.
+  return bytes.subarray(0, 512).toString().includes('<svg')
+}
+
+/**
+ * Resolve the instance icon for a freshly extracted server pack: the first
+ * valid root-level `icon.*` image wins, otherwise the bundled
+ * `server-icon.png` doubles as the icon (vanilla only decodes PNGs there),
+ * otherwise nothing is adopted and the instance keeps the generic glyph.
+ */
+async function findBundledInstanceIcon(instancePath: string): Promise<string | undefined> {
+  for (const name of BUNDLED_INSTANCE_ICONS) {
+    const bytes = await readFile(join(instancePath, name)).catch(() => undefined)
+    if (bytes && (await isDisplayableImage(bytes))) return name
+  }
+  const serverIcon = await readFile(join(instancePath, 'server-icon.png')).catch(() => undefined)
+  if (serverIcon && isPngBytes(serverIcon)) return 'server-icon.png'
+  return undefined
+}
+
+/**
+ * Persist the pack version carried by the source manifest into the instance
+ * modpack metadata. Fresh imports, in-place updates and server pack installs
+ * all funnel through here; manifests without a usable version (MultiMC,
+ * Technic) leave the recorded value untouched. The fallbackVersion argument
+ * covers server packs whose manifest lacks a version field; the Modrinth API
+ * version number is the fallback.
+ *
+ * @returns whether a version was recorded, or the stored value already
+ *   matched (nothing further to fall back to).
+ */
+async function recordPackSourceVersion(
+  instanceService: InstanceService,
+  instancePath: string,
+  manifest: unknown,
+  fallbackVersion?: string,
+): Promise<boolean> {
+  const version = getModpackSourceVersion(manifest) ?? fallbackVersion?.trim()
+  if (!version) return false
+  const previous = await instanceService.getInstanceModpackMetadata(instancePath)
+  if (previous?.modpackVersion === version) return true
+  await instanceService.setInstanceModpackMetadata(instancePath, {
+    ...(previous ?? createDefaultModpackMetadata()),
+    modpackVersion: version,
+  })
+  return true
+}
+
+/**
+ * Record the pack version of an extracted server pack. Server zips are
+ * extracted in place, so a shipped manifest.json / modrinth.index.json
+ * stays at the instance root and can be read straight from disk.
+ *
+ * @returns whether a version was recorded; `false` when no usable manifest
+ *   or version was found, letting callers apply their own fallback.
+ */
+async function recordExtractedServerPackVersion(
+  instanceService: InstanceService,
+  instancePath: string,
+  fallbackVersion?: string,
+  archivePath?: string,
+): Promise<boolean> {
+  for (const name of ['manifest.json', 'modrinth.index.json']) {
+    const bytes = await readFile(join(instancePath, name)).catch(() => undefined)
+    if (!bytes) continue
+    let manifest: unknown
+    try {
+      manifest = parseManifestJson(bytes)
+    } catch {
+      // A malformed manifest must not fail the install; keep scanning.
+      continue
+    }
+    return recordPackSourceVersion(instanceService, instancePath, manifest, fallbackVersion)
+  }
+  // No manifest shipped: the caller-provided label is next, and the archive
+  // basename's version-like token last, so label-less flows (local imports,
+  // dialog applies without a seeded version) record something truthful
+  // instead of keeping a stale label from an older pack release.
+  return recordPackSourceVersion(
+    instanceService,
+    instancePath,
+    undefined,
+    fallbackVersion?.trim() || versionLabelFromArchiveName(archivePath ?? ''),
+  )
+}
+
+/**
+ * Record the files an in-place server pack install/update emitted, with the
+ * SHA-1 they were written with. The server update window diffs the new pack
+ * against this manifest (see {@link ModpackService.previewServerPackUpdate});
+ * files the pack never shipped are never candidates for deletion.
+ */
+async function recordEmittedServerFiles(
+  instanceService: InstanceService,
+  instancePath: string,
+  files: ExtractedServerPackFile[],
+): Promise<void> {
+  const previous = await instanceService.getInstanceModpackMetadata(instancePath)
+  await instanceService.setInstanceModpackMetadata(instancePath, {
+    ...(previous ?? createDefaultModpackMetadata()),
+    serverPackFiles: files.map(file => ({ path: file.path, sha1: file.sha1 })),
+  })
+}
+
+/**
  * Provide the abilities to import/export instance from/to modpack
  */
 @ExposeServiceKey(ModpackServiceKey)
@@ -228,6 +362,346 @@ export class ModpackService extends AbstractService implements IModpackService {
       )
     }
     return paths
+  }
+
+  async downloadCurseforgeServerPack(modId: number, fileId: number): Promise<string> {
+    const client = await this.app.registry.get(CurseforgeV1Client)
+    const options = await this.app.registry.get(kDownloadOptions)
+    return downloadCurseforgeServerPack(client, modId, fileId, this.getPath('modpacks'), options, this.tasks, this.resourceManager, this.worker)
+  }
+
+  async downloadCurseforgeServerFile(modId: number, fileId: number): Promise<string> {
+    const client = await this.app.registry.get(CurseforgeV1Client)
+    const options = await this.app.registry.get(kDownloadOptions)
+    return downloadCurseforgeServerFile(client, modId, fileId, this.getPath('modpacks'), options, this.tasks, this.resourceManager, this.worker)
+  }
+
+  async installModrinthServerPack(projectId: string, versionId: string): Promise<string> {
+    const client = await this.app.registry.get(ModrinthV2Client)
+    const options = await this.app.registry.get(kDownloadOptions)
+    const [project, version] = await Promise.all([client.getProject(projectId), client.getProjectVersion(versionId)])
+    if (version.project_id !== project.id) throw new Error('Modrinth returned a mismatched modpack')
+    const file = version.files.find(f => f.primary) ?? version.files[0]
+    if (!file || !file.filename.toLowerCase().endsWith('.mrpack')) {
+      throw new Error('This Modrinth version has no modpack file')
+    }
+    const archive = await downloadModpackUrl(file.url, this.getPath('modpacks'), options)
+    const requestedName = `${project.title} Server`
+    const path = await createServerFolder(this.getPath('server_instances'), requestedName, `server-${projectId}`)
+    // A collided folder gains the shared " (n)" suffix; keep the display
+    // name in sync so duplicate installs stay human-differentiable.
+    const name = syncServerInstanceName(requestedName, path)
+    try {
+      const { manifest, files: extracted } = await extractModrinthServerPack(archive, path, options)
+      const { runtime } = getInstanceConfigFromModrinthModpack(manifest)
+      // Server packs often bundle a mod loader without declaring it in the
+      // manifest; detect it from the extracted files, like the CurseForge
+      // server pack flow does.
+      const detected = await detectServerPackRuntime(path, runtime.minecraft || undefined)
+      if (detected) {
+        runtime.forge ||= detected.forge
+        runtime.neoForged ||= detected.neoForged
+        runtime.fabricLoader ||= detected.fabricLoader
+        runtime.quiltLoader ||= detected.quiltLoader
+      }
+      const icon = project.icon_url ?? undefined
+      await this.instanceService.createInstance({
+        path,
+        name,
+        instanceType: 'serverInstance',
+        icon,
+        description: project.description,
+        upstream: { type: 'modrinth-modpack', projectId: project.id, versionId: version.id },
+        runtime,
+      })
+      // Record the pack version for the version suffix; the API version
+      // number is the fallback when the manifest carries none.
+      await recordPackSourceVersion(this.instanceService, path, manifest, version.version_number).catch((e) => {
+        this.warn(e)
+      })
+      await recordEmittedServerFiles(this.instanceService, path, extracted).catch((e) => {
+        this.warn(e)
+      })
+      // Server packs often ship no manifest version; fall back to the
+      // version recorded by a same-origin instance so the suffix shows
+      // immediately instead of waiting for the next restart's recovery.
+      await this.instanceService.inheritModpackVersion(path).catch((e) => {
+        this.warn(e)
+      })
+      // Seed the server list icon at install time when the pack ships none.
+      await seedServerIconFromInstanceIcon(this.app, path, icon).catch(() => undefined)
+      return path
+    } catch (error) {
+      await rm(path, { recursive: true, force: true })
+      throw error
+    } finally {
+      await rm(dirname(archive), { recursive: true, force: true }).catch(() => undefined)
+    }
+  }
+
+  async installCurseforgeServerPack(modId: number, fileId: number, options?: { version?: string }): Promise<string> {
+    return this.installCurseforgeServerArchive(modId, fileId, fileId, () => this.downloadCurseforgeServerPack(modId, fileId), options?.version)
+  }
+
+  /**
+   * Install a specific CurseForge file that is itself a server archive (an
+   * additional server upload linked to a release) as a separate server
+   * instance. `upstreamFileId` stays the parent release file so the version
+   * list and update checks keep matching the modpack release.
+   */
+  async installCurseforgeServerFile(modId: number, fileId: number, upstreamFileId: number, options?: { version?: string }): Promise<string> {
+    return this.installCurseforgeServerArchive(modId, fileId, upstreamFileId, () => this.downloadCurseforgeServerFile(modId, fileId), options?.version)
+  }
+
+  private async installCurseforgeServerArchive(
+    modId: number,
+    downloadFileId: number,
+    upstreamFileId: number,
+    download: () => Promise<string>,
+    version?: string,
+  ): Promise<string> {
+    const archive = await download()
+    const client = await this.app.registry.get(CurseforgeV1Client)
+    const [project, file] = await Promise.all([client.getMod(modId), client.getModFile(modId, downloadFileId)])
+    if (project.id !== modId || file.id !== downloadFileId || file.modId !== modId) {
+      throw new Error('CurseForge returned a mismatched modpack')
+    }
+    const requestedName = `${project.name} Server`
+    const path = await createServerFolder(this.getPath('server_instances'), requestedName, `server-${modId}`)
+    // A collided folder gains the shared " (n)" suffix; keep the display
+    // name in sync so duplicate installs stay human-differentiable.
+    const name = syncServerInstanceName(requestedName, path)
+    try {
+      const { files: extracted } = await extractServerPack(archive, path)
+      const minecraft = file.gameVersions.find(version => /^1\.\d+(?:\.\d+)?$/.test(version))
+      const runtime = await detectServerPackRuntime(path, minecraft)
+      const icon = project.logo?.thumbnailUrl
+      await this.instanceService.createInstance({
+        path,
+        name,
+        instanceType: 'serverInstance',
+        icon,
+        description: project.summary,
+        author: project.authors.map(author => author.name).join(', '),
+        upstream: { type: 'curseforge-modpack', modId, fileId: upstreamFileId },
+        ...(runtime ? { runtime } : {}),
+      })
+      // Record the pack version shipped in the extracted manifest, if any;
+      // the caller-provided label is the fallback for packs that ship none.
+      await recordExtractedServerPackVersion(this.instanceService, path, version, archive).catch((e) => {
+        this.warn(e)
+      })
+      await recordEmittedServerFiles(this.instanceService, path, extracted).catch((e) => {
+        this.warn(e)
+      })
+      // Server zips often ship no manifest; fall back to the version
+      // recorded by a same-origin instance so the suffix shows immediately
+      // instead of waiting for the next restart's recovery.
+      await this.instanceService.inheritModpackVersion(path).catch((e) => {
+        this.warn(e)
+      })
+      // Seed the server list icon at install time when the pack ships none.
+      await seedServerIconFromInstanceIcon(this.app, path, icon).catch(() => undefined)
+      return path
+    } catch (error) {
+      await rm(path, { recursive: true, force: true })
+      throw error
+    }
+  }
+
+  /**
+   * Import a local server pack archive (e.g. a CurseForge or manually shared
+   * server zip) as a standalone server instance. The runtime is detected from
+   * the extracted files, like the CurseForge server pack flow does. Local
+   * packs ship no market metadata to source an icon from, so the instance
+   * icon is adopted from the pack's own root-level images (see
+   * findBundledInstanceIcon).
+   */
+  async installLocalServerPack(archive: string, options?: { name?: string }): Promise<string> {
+    const requestedName = options?.name?.trim() || basename(archive, extname(archive)) || 'Server'
+    const path = await createServerFolder(this.getPath('server_instances'), requestedName, 'Server')
+    // A collided folder gains the shared " (n)" suffix; keep the display
+    // name in sync so duplicate installs stay human-differentiable.
+    const name = syncServerInstanceName(requestedName, path)
+    try {
+      const { files: extracted } = await extractServerPack(archive, path)
+      const runtime = await detectServerPackRuntime(path)
+      // Adopt the pack's best bundled image as the instance icon; the
+      // reference stays a portable relative path in `instance.json`, and a
+      // bundled `server-icon.png` keeps doubling as the server list icon.
+      const icon = await findBundledInstanceIcon(path)
+      await this.instanceService.createInstance({
+        path,
+        name,
+        instanceType: 'serverInstance',
+        ...(icon ? { icon } : {}),
+        ...(runtime ? { runtime } : {}),
+      })
+      // Record the pack version shipped in the extracted manifest, if any.
+      await recordExtractedServerPackVersion(this.instanceService, path, undefined, archive).catch((e) => {
+        this.warn(e)
+      })
+      await recordEmittedServerFiles(this.instanceService, path, extracted).catch((e) => {
+        this.warn(e)
+      })
+      // Server zips often ship no manifest; fall back to the version
+      // recorded by a same-origin instance so the suffix shows immediately
+      // instead of waiting for the next restart's recovery.
+      await this.instanceService.inheritModpackVersion(path).catch((e) => {
+        this.warn(e)
+      })
+      return path
+    } catch (error) {
+      await rm(path, { recursive: true, force: true })
+      throw error
+    }
+  }
+
+  /**
+   * Update an existing dedicated server instance in place with a freshly
+   * downloaded server pack archive. A CurseForge server zip is extracted
+   * over the instance directory with the same wrapper and reserved-name
+   * safeguards as the creation flows; a Modrinth `.mrpack`
+   * (options.modrinth) goes through the creation flow's extractor, which
+   * downloads exactly the server-supported files and merges the overrides.
+   *
+   * Deletions are manifest-scoped: `removePaths` (the update window's
+   * approved removal candidates) are deleted only after the extraction
+   * succeeded, mirroring the client install flow's deferred deletions; only
+   * recorded pack files ever appear there -- runtime-generated configs and
+   * manual additions are never touched. `excludePaths` skips pack entries
+   * the user unchecked in the window.
+   *
+   * Version recording follows the creation order: a manifest shipped in the
+   * pack wins, then the caller-provided label (CurseForge's API has no
+   * clean version field), then the same-origin inheritance fallback. The
+   * emitted-file manifest is rewritten afterwards so the next update diffs
+   * against the new pack.
+   */
+  async updateServerInstance(
+    archive: string,
+    instancePath: string,
+    options?: { version?: string; modrinth?: boolean; removePaths?: string[]; excludePaths?: string[] },
+  ): Promise<void> {
+    // The update window promises that overwritten and removed files are
+    // backed up before they change; mirror the client install flow, which
+    // keeps those copies under <instance>/.backups/<operation>, so the
+    // server in-place update honors the same promise.
+    const backupPaths = new Set(options?.removePaths ?? [])
+    const excludedPaths = new Set(options?.excludePaths ?? [])
+    for (const file of await listServerPackFiles(archive, { modrinth: options?.modrinth })) {
+      if (excludedPaths.has(file.path)) continue
+      const diskPath = join(instancePath, ...file.path.split('/'))
+      if (await stat(diskPath).then((info) => info.isFile()).catch(() => false)) {
+        backupPaths.add(file.path)
+      }
+    }
+    if (backupPaths.size > 0) {
+      const backupDir = join(instancePath, '.backups', randomUUID())
+      for (const path of backupPaths) {
+        const source = join(instancePath, ...path.split('/'))
+        const target = join(backupDir, ...path.split('/'))
+        if (!(await stat(source).then((info) => info.isFile()).catch(() => false))) continue
+        await mkdir(dirname(target), { recursive: true })
+        await copyFile(source, target)
+      }
+    }
+    let extracted: ExtractedServerPackFile[]
+    let recorded: boolean
+    if (options?.modrinth) {
+      const downloadOptions = await this.app.registry.get(kDownloadOptions)
+      const { manifest, files } = await extractModrinthServerPack(archive, instancePath, downloadOptions, options.excludePaths)
+      extracted = files
+      recorded = await recordPackSourceVersion(
+        this.instanceService,
+        instancePath,
+        manifest,
+        options.version,
+      ).catch((e) => {
+        this.warn(e)
+        return false
+      })
+    } else {
+      extracted = (await extractServerPack(archive, instancePath, { overwrite: true, excludePaths: options?.excludePaths })).files
+      recorded = await recordExtractedServerPackVersion(
+        this.instanceService,
+        instancePath,
+        options?.version,
+        archive,
+      ).catch((e) => {
+        this.warn(e)
+        return false
+      })
+    }
+    // Mirror the client install flow's deferred deletions: approved removals
+    // only go away once the new pack is in place, so a failed extraction
+    // leaves the old files intact instead of half-updating the instance.
+    // Removal candidates never overlap pack entries, so the order is safe.
+    for (const path of options?.removePaths ?? []) {
+      await rm(join(instancePath, ...path.split('/')), { force: true })
+    }
+    if (!recorded) {
+      await this.instanceService.inheritModpackVersion(instancePath).catch((e) => {
+        this.warn(e)
+      })
+    }
+    await recordEmittedServerFiles(this.instanceService, instancePath, extracted).catch((e) => {
+      this.warn(e)
+    })
+  }
+
+  /**
+   * Diff a freshly downloaded server pack archive against the manifest of
+   * files the instance last emitted, for the server update window: adds,
+   * replacements, keeps and removal candidates. Because no install time is
+   * passed, the shared delta engine hash-compares the recorded SHA-1
+   * against the disk, so user-edited removals surface as `backup-remove`
+   * while pristine ones surface as `remove`. Files outside the recorded
+   * manifest (generated configs, manual additions) never appear.
+   */
+  async previewServerPackUpdate(
+    archive: string,
+    instancePath: string,
+    options?: { modrinth?: boolean },
+  ): Promise<{ oldFiles: InstanceFile[]; files: InstanceFile[]; delta: InstanceFileUpdate[] }> {
+    const files = await listServerPackFiles(archive, { modrinth: options?.modrinth })
+    const metadata = await this.instanceService.getInstanceModpackMetadata(instancePath)
+    const oldFiles: InstanceFile[] = (metadata?.serverPackFiles ?? []).map((file): InstanceFile => ({
+      path: file.path,
+      hashes: file.sha1 ? { sha1: file.sha1 } : {},
+    }))
+    const diskFs = {
+      getFile: async (filePath: string) => {
+        const info = await stat(filePath).catch(() => undefined)
+        if (!info || info.isDirectory()) return undefined
+        return { path: filePath, size: info.size, mtime: info.mtimeMs, ino: info.ino }
+      },
+      getSha1: async (_instancePath: string, file: { path: string; size: number; mtime: number }) => sha1OfFile(file.path),
+      // Server pack files carry SHA-1 only; the delta engine never asks
+      // for CRC-32 against them.
+      getCrc32: async (_instancePath: string, _file: { size: number; mtime: number }) => {
+        throw new Error('CRC-32 is not supported for server pack updates')
+      },
+    }
+    const delta = await computeFileUpdates(instancePath, oldFiles, files, undefined, diskFs)
+    return { oldFiles, files, delta }
+  }
+
+  /**
+   * Download a server pack archive from a URL and install it as a standalone
+   * server instance, like {@link installLocalServerPack} but sourcing the zip
+   * from the network (GitHub release assets, direct download links, ...).
+   */
+  async installServerPackFromUrl(url: string, options?: { name?: string }): Promise<string> {
+    const downloadOptions = await this.app.registry.get(kDownloadOptions)
+    const archive = await downloadModpackUrl(url, this.getPath('modpacks'), downloadOptions)
+    try {
+      return await this.installLocalServerPack(archive, options)
+    } finally {
+      // downloadModpackUrl stages each attempt in its own temp dir; the
+      // extracted instance no longer needs those bytes.
+      await rm(dirname(archive), { recursive: true, force: true }).catch(() => undefined)
+    }
   }
 
   async importModpack(
@@ -383,6 +857,13 @@ export class ModpackService extends AbstractService implements IModpackService {
       )
       throw installError
     }
+
+    // Record the source pack version for the version suffix (sidebar and
+    // instance page) and the modpack settings page; in-place updates refresh
+    // it from the new manifest.
+    await recordPackSourceVersion(this.instanceService, path, manifest).catch((e) => {
+      this.warn(e)
+    })
 
     return {
       instancePath: path,
@@ -1380,6 +1861,7 @@ export class ModpackService extends AbstractService implements IModpackService {
           emitPackwiz: false,
           emittedFiles: options.files.map((file) => file.path),
           emittedServerFiles: [],
+          serverPackFiles: [],
           filesEnvironments: {},
           modrinth: {
             projectId: '',
@@ -1679,6 +2161,10 @@ export class ModpackService extends AbstractService implements IModpackService {
 
       this.log(`Parse modpack profile ${modpackFile} with handler ${handler.constructor.name}`)
       const instance = handler.resolveInstanceOptions(manifest)
+      // Carry the manifest's pack version for callers that install the files
+      // directly (the upgrade dialog records it into the instance metadata
+      // after installing, since importModpack's recording is bypassed).
+      state.manifestVersion = getModpackSourceVersion(manifest)
 
       let mmcVersionId: string | undefined
       if (isMMCModpackManifest(manifest)) {

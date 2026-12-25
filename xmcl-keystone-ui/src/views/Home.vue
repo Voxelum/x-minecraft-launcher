@@ -61,7 +61,7 @@ import { useGamepadAction } from '@/composables/gamepad'
 import { kUpstream } from '@/composables/instanceUpdate'
 import { kCompact } from '@/composables/scrollTop'
 import { useTutorial } from '@/composables/tutorial'
-import { useInFocusMode, useModrinthInstanceLayout } from '@/composables/uiLayout'
+import { useInFocusMode, useActiveModrinthInstanceLayout } from '@/composables/uiLayout'
 import { useHomeFocusCards } from '@/composables/homeCards'
 import { vContextMenu } from '@/directives/contextMenu'
 import { injection } from '@/util/inject'
@@ -76,7 +76,7 @@ import HomeUpstreamFeedTheBeast from './HomeUpstreamFeedTheBeast.vue'
 import HomeUpstreamModrinth from './HomeUpstreamModrinth.vue'
 
 const focusMode = useInFocusMode()
-const modrinthLayout = useModrinthInstanceLayout()
+const modrinthLayout = useActiveModrinthInstanceLayout()
 // The Modrinth-style layout always shows the overview dashboard.
 const isFocus = computed({
   get: () => !modrinthLayout.value && focusMode.value,

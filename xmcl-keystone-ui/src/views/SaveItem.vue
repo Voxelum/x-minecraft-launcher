@@ -30,13 +30,13 @@
       </v-chip>
     </template>
     <template
-      v-if="!dense && installedOne"
+      v-if="!dense && installedOne && !isShared"
       #labels
     >
       <AvatarChip
         small
         :avatar="BuiltinImages.minecraft"
-        :text="installedOne.gameVersion"
+        :text="chipVersion"
       />
     </template>
     <template
@@ -93,6 +93,20 @@ const props = defineProps<{
 
 const installedOne = computed(() => props.item.installed[0])
 const isSearchResult = computed(() => props.item.installed.length === 0)
+/**
+ * Saves from older worlds (e.g. 1.7.10 modpacks) ship a `level.dat` without a
+ * `Version.Name`, so `gameVersion` can be empty; fall back to the instance's
+ * Minecraft version instead of rendering a chip with no text.
+ */
+const chipVersion = computed(
+  () => installedOne.value?.gameVersion || instance.value?.runtime.minecraft || '',
+)
+/**
+ * Shared (foreign-instance) saves are listed with `enabled: false` by the
+ * saves composable. Their version — even the instance-version fallback above,
+ * which describes *this* instance — can mislead, so hide the chip for them.
+ */
+const isShared = computed(() => installedOne.value?.enabled === false)
 
 const emit = defineEmits(['click', 'checked', 'install', 'delete', 'import-datapack'])
 

@@ -157,6 +157,15 @@ export class LauncherApp extends EventEmitter {
 
   get systemLocale() { return this.host.getLocale() }
 
+  /**
+   * Convert icon bytes the vanilla server cannot decode (GIF/JPEG/WebP…)
+   * into PNG. The base host has no decoder; the Electron app overrides this
+   * with nativeImage, and hosts without one skip non-PNG server icons.
+   */
+  async toPng(_bytes: Buffer): Promise<Buffer | undefined> {
+    return undefined
+  }
+
   get userAgent() {
     const version = IS_DEV ? '0.0.0' : this.host.getVersion()
     return `voxelum/x_minecraft_launcher/${version} (xmcl.app)`
@@ -280,6 +289,30 @@ export class LauncherApp extends EventEmitter {
 
   getLogger(tag: string, destination = 'main'): Logger {
     return createDummyLogger(tag, destination, this.logEmitter)
+  }
+
+  /**
+   * Delete `path` through the OS trash can when the global setting enables it
+   * and the platform shell provides a trash handler; otherwise fall back to
+   * `remove` (permanent deletion). Trashing failures (e.g. cross-volume moves)
+   * fall back to `remove` as well.
+   * @param path The path to delete.
+   * @param remove The permanent deletion callback used as fallback.
+   */
+  async deletePathToTrashOrRemove(path: string, remove: () => Promise<void>): Promise<void> {
+    const settings = await this.registry.get(kSettings).catch(() => undefined)
+    if (settings?.moveToTrash !== false && this.shell.trash) {
+      try {
+        await this.shell.trash(path)
+        this.getLogger('main').log(`Moved ${path} to trash`)
+        return
+      } catch (e) {
+        this.getLogger('main').warn(
+          `Fail to move ${path} to trash, deleting it permanently instead: ${e}`,
+        )
+      }
+    }
+    await remove()
   }
 
   /**

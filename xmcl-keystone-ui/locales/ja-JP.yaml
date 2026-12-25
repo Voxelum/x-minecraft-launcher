@@ -1,6 +1,6 @@
 AppAddInstanceDialog:
   choiceTitle: 複数のランチャー構成が検出されました。インポートするものを一つ選択してください。
-  createTitle: ゲームを作成
+  createTitle: インスタンスを作成
   serverTitle: サーバーアドレスを入力
 AppShareInstanceDialog:
   editScopeDescription: LAN上で実行中のこのゲームを検出したピアが取得できるファイルを選択します。
@@ -75,14 +75,14 @@ bedrock:
   refresh: 更新
 backup:
   title: バックアップと復元
-  description: 設定、コレクション、テーマ、およびゲームインスタンスをバックアップ・復元します
+  description: 設定、コレクション、テーマ、およびゲームインスタンスをバックアップ・復元します.
   launcherData: ランチャーデータ
   includeSettingsTitle: ランチャー設定
-  includeSettingsHint: 一般設定、言語、開発者モード、外観設定
+  includeSettingsHint: 一般設定、言語、開発者モード、外観設定。
   includeCollectionsTitle: 保存済みコレクション
-  includeCollectionsHint: ランチャーで管理されているModおよびリソースコレクション
+  includeCollectionsHint: ランチャーで管理されているModおよびリソースコレクション。
   includeThemesTitle: カスタムテーマとメディア
-  includeThemesHint: テーマカラー、カスタムCSS、背景メディア
+  includeThemesHint: テーマカラー、カスタムCSS、背景メディア。
   instances: インスタンス
   selectAll: すべて選択
   deselectAll: 選択解除
@@ -146,11 +146,11 @@ backup:
   changeFile: ファイルを変更
   dataToRestore: 復元するデータ
   restoreSettings: 設定を復元
-  restoreSettingsHint: 現在のランチャー設定をバックアップで上書きします
+  restoreSettingsHint: 現在のランチャー設定をバックアップで上書きします。
   restoreCollections: コレクションを復元
-  restoreCollectionsHint: 保存済みコレクションをインポートして結合します
+  restoreCollectionsHint: 保存済みコレクションをインポートして結合します。
   restoreThemes: テーマとメディアを復元
-  restoreThemesHint: テーマ、カスタムCSS、背景メディアを再インストールします
+  restoreThemesHint: テーマ、カスタムCSS、背景メディアを再インストールします。
   noLauncherDataInBackup: このバックアップにはランチャー設定やテーマが含まれていません。
   conflictStrategyTitle: インスタンス名の競合処理
   conflictRename: '既存を維持し、復元インスタンスの名前を変更 (例: name-restored)'
@@ -169,7 +169,7 @@ backup:
   portableArchiveNoticeTitle: ポータブルな単一ファイルバックアップ
   portableArchiveNoticeDescription: バックアップは単一の .xmclbackup ファイルとして保存されます。USBメモリへのコピーやクラウド同期が簡単に行えます。
   autoBackupTitle: バックグラウンド自動バックアップ
-  autoBackupDescription: 選択した1つまたは複数のインスタンスをスケジュールに従ってバックグラウンドで自動バックアップします
+  autoBackupDescription: 選択した1つまたは複数のインスタンスをスケジュールに従ってバックグラウンドで自動バックアップします。
   autoBackupStatusRunning: バックアップ中...
   autoBackupStatusEnabled: 有効
   autoBackupStatusDisabled: 無効
@@ -201,6 +201,7 @@ backup:
   interval24h: 24時間ごと
   keepCount: 最新 {count} 件を保持
 baseSetting:
+  serverTitle: "サーバー設定"
   title: 基本設定
   info:
     address: アドレス
@@ -220,6 +221,7 @@ baseSetting:
     status: 状態
     stopped: 停止
     vanilla: バニラ
+    starting: 起動中
 browseApp:
   createShortcut: ショートカットを作成
   default: デフォルト
@@ -402,6 +404,9 @@ errors:
     title: ランチャーフォルダーに書き込めません
 eula:
   body: このチェックボックスを押すことで、Minecraftの {eula} に同意したことになります。
+  title: Minecraft EULA
+  review: Minecraft EULA を表示
+  accept: 同意する
 exception:
   http: '{url} へのHTTPリクエストに失敗しました。エラーコードは {code}、ステータスコードは {statusCode} です。再度試すか、ネットワーク接続を確認してください。エラーが続く場合は、レポートを開発者に送ってください。'
 extensions:
@@ -538,15 +543,24 @@ installVersion:
   json: Jsonファイルをインストール
   name: Minecraft Client {version} をインストール
 instance:
+  authorHint: このインスタンスの作成者またはチーム名
+  deleteSavesTitle: このインスタンスにはセーブファイルが {count} 個あります。どうしますか？
+  deleteSavesShared: 共有セーブに移動
+  deleteSavesSharedHint: ワールドは共有セーブフォルダに移動し、すべてのインスタンスで利用可能になります。
+  deleteSavesDelete: インスタンスと一緒に削除
+  deleteSavesDeleteHint: ワールドはインスタンスとともに完全に削除され、復元できません。
+  deleteSavesMoveToTrash: インスタンスごとにゴミ箱へ
+  deleteSavesMoveToTrashHint: ワールドはインスタンスとともにゴミ箱へ移動し、そこから復元できます。
   changeIcon: アイコンを変更
   contents: コンテンツ
   current: 現在の起動構成
-  delete: ゲームを削除
+  delete: インスタンスを削除
   deleteFailed: インスタンスの削除に失敗しました
   deleteFailedPermission: 他のプログラムがファイルを占有しています
   deleteFile: インスタンスのファイルを削除
   deleteHint: 起動構成はディスクから永久に削除されます。続行しますか?
-  duplicate: ゲームを複製
+  descriptionHint: このインスタンスの内容を示す簡潔な概要または説明
+  duplicate: インスタンスを複製
   duplicatedName: 複製された名前
   fileApi: ファイル同期サーバーのAPIのURL
   fileApiHint: このURLはリモートの同期サーバーから起動構成ファイルを同期します。
@@ -568,7 +582,7 @@ instance:
   mcOptions: Minecraftのオプション
   mcOptionsHint: 追加のMinecraft実行引数
   name: 起動構成の名前
-  nameHint: Modpackの名前
+  nameHint: このインスタンスの表示名
   nameNoCyrillic: キリル文字は使用できません
   neverPlayed: 未プレイ
   openCrashReportFolder: クラッシュレポートフォルダを開く
@@ -577,7 +591,7 @@ instance:
   preExecCommand: プレスタート・コマンド
   preExecCommandHint: Minecraftを起動する前に実行するコマンド
   prependCommand: 先頭にコマンドを追加
-  prependCommandHint: 全ての起動コマンドの先頭に追加されます
+  prependCommandHint: このコマンドを他のすべての起動コマンドの前に挿入します
   requireName: 名前は必須項目です
   resolution: 解像度
   resolutionPreset: 解像度プリセット
@@ -605,6 +619,8 @@ instance:
   envVarValuePlaceholder: 値
   fileApiPlaceholder: リソースを同期させたい場合は、ここにリモート同期URLを入力してください
   deleteHintBedrock: Minecraft 統合版とそのすべてのデータがコンピューターから完全に削除されます。よろしいですか？
+  deleteRunningHint: インスタンスは実行中です。削除する前に停止してください。
+  deleteStartingHint: インスタンスを起動中です。起動が完了するのを待つか、削除する前に停止してください。
   nameInvalidChars: '名前に次の文字を含めることはできません: < > : " / \ | ? *'
   namePathTraversal: 名前にパス走査文字列 ("..") を含めることはできません
   nameReservedName: この名前はシステムによって予約されているため使用できません
@@ -654,17 +670,18 @@ instanceInstallSkip:
     現在のファイルが有効であることを確認した場合は、検証チェックをスキップできます。
 instanceSetting:
   disableAuthlibInjector: authlib injectorを無効化する
-  disableAuthlibInjectorDescription: サードパーティのスキンシステムを使用しているのならば、authlib injectorはスキンの表示に役立ちます。
+  disableAuthlibInjectorDescription: サードパーティ製スキンサーバーがゲーム内のスキン表示に必要とする authlib-injector プラグインのインストールを XMCL が停止します。
   disableElyByAuthlib: ely.by のauthlibの置き換えを無効化
-  disableElyByAuthlibDescription: ely.by はユニークなauthlibの置き換えでどのサーバーでも互換性を保ちスキンを表示できます。
+  disableElyByAuthlibDescription: 任意のサーバーでスキンを表示する ely.by の authlib 置換を無効にします。
   fastLaunch: 高速起動
-  fastLaunchHint: ユーザーステータスと問題を無視します
+  fastLaunchHint: ユーザーステータスと問題を無視します。
   hideLauncher: ゲームの起動後ランチャーを隠す
+  hideLauncherDescription: ゲームウィンドウの準備ができたらランチャーウィンドウを隠します。システムトレイから戻せます。
   icon: 画像を選択
   showLog: Minecraftのログを表示
-  showLogHint: ゲーム起動後にMinecraftのログを流すポップアップウィンドウを表示します
+  showLogHint: ゲーム開始後に Minecraft ログをストリームするウィンドウを開きます。
   syncGameLanguage: ゲームの言語を同期
-  syncGameLanguageDescription: 起動時にMinecraftの言語をランチャーの言語と自動的に同期します
+  syncGameLanguageDescription: 起動時にMinecraftの言語をランチャーの言語と自動的に同期します。
 instanceTemplate:
   ftb: FTB のModpackです
   preview: Modpackのプレビュー
@@ -672,6 +689,13 @@ instanceUpdate:
   preserveClientData: "個人のクライアント設定とマップデータを保持 ({count})"
   basic: 設定の更新
   files: ファイルのアップデート
+  selectionHint: "チェックしたファイルは適用されます：新しいファイルと更新ファイルはインストールされ、チェックした削除は実行されます。チェックを外したファイルはスキップされ、既存のファイルは保持されます。"
+  hideKeptFiles: "保持されたファイルを非表示"
+  showKeptFiles: "保持されたファイルを表示"
+  addFilesHint: "インストールする新しいファイルと更新ファイル"
+  backupFilesHint: "上書きまたは削除前にバックアップされるファイル"
+  removeFilesHint: "インスタンスから削除されるファイル"
+  keepFilesHint: "変更されずに残る既存ファイル"
   loaderChanged: この起動構成のModloaderが変更されました。以前のModloaderは {modloader}, 現在のModloacerは {newModloader}です。
   summary: |-
     {add}ファイルを追加します。
@@ -681,11 +705,11 @@ instanceUpdate:
   update: 更新を開始
   noFiles: ファイルの変更はありません
 instances:
-  add: ゲームを作成
+  add: インスタンスを作成
   addCurseForgeDescription: |-
     Cursforge データ フォルダーからインポートします。
-    Cursforgeのルートデータフォルダーを選択する必要があります
-  addDescription: 新しい起動構成を1から作る
+    Cursforgeのルートデータフォルダーを選択する必要があります。
+  addDescription: 新しい起動構成を1から作る。
   addMMCDescription: |-
     既存の MultiMC インスタンスをインポートします。
     MultiMC からデータ フォルダーを選択する必要があります。
@@ -709,6 +733,9 @@ instances:
   linkFailed: '{folder} フォルダーを共有フォルダーにリンクできませんでした'
   addPrismDescription: 既存のPrismLauncherインスタンスをインポート。
   instanceCount: '{count} 個のインスタンス'
+  tabClient: クライアント
+  tabServer: サーバー
+  createServer: サーバーを作成
 items:
   count: '{count} 個'
   total: 合計 {total} 個
@@ -757,13 +784,13 @@ unauthenticatedWarning:
 launch:
   cancel: キャンセル
   createShortcut: ショートカットを作成します
-  kill: 停止
-  killServer: Localhost Serverを終了
+  forceKill: 強制終了
   launch: 起動
   launchAnyway: どちらでも走れる
   launchAs: 別のアカウントで起動
-  forceKill: 強制終了
   launchTo: 起動先
+  stop: 停止
+  stopServer: Localhost Serverを終了
 launchBlocked:
   launchBadVersion:
     description: このバージョン {version} のjsonはこわれています。このバージョンを再インストールすると解決するかもしれません?
@@ -917,6 +944,8 @@ minecraftVersion:
   showAlpha: スナップショットを表示
   snapshot: スナップショット
 mod:
+  disableMultiSelect: 複数選択を無効にする
+  enableMultiSelect: 複数選択を有効にする
   lockVersion: "バージョンを固定"
   unlockVersion: "バージョン固定を解除"
   versionLockedTooltip: "バージョンが固定されているため、一括更新時にスキップされます"
@@ -924,6 +953,7 @@ mod:
   collapseAllGroups: すべてのグループを折りたたむ
   acceptVersion: '{version} を受け入れる'
   applyGroupRules: 保存されたグループ化ルールを適用します
+  comfortableView: 快適なビュー
   compatible: 利用可能なModです。
   createGroup: グループを作成
   currentVersion: 現在 {current}
@@ -984,7 +1014,7 @@ mod:
   folderIcon: フォルダーアイコン
   pinGroup: 先頭に固定
   pinToTop: 先頭に固定
-  pinToTopHint: フォルダーがリストの先頭に表示されます
+  pinToTopHint: フォルダーがリストの先頭に表示されます。
   pinned: 固定済み
   unpinGroup: 固定を解除
   customColor: カスタムカラー
@@ -1048,9 +1078,9 @@ modified:
   unsaved: 変更が保存されていません!
 modpack:
   author: 著者名
-  authorHint: これらはエクスポートされたModpackに署名する際使われます (CurseForge)
+  authorHint: このModpackの作成者またはチーム名
   description: 説明
-  descriptionHint: このModpackにおける全般的な説明です。CurseForge Modpackとしてエクスポートする際使われます。
+  descriptionHint: このModpackの内容を示す簡潔な概要または説明
   dropHint: ここにModpackのzipをドロップしてインポートします。
   emitCurseforge: CurseForge modpackをエクスポートします
   emitModrinth: Modrinth Modpackをエクスポートします
@@ -1058,7 +1088,7 @@ modpack:
   emitModrinthStrictDescription: Modrinthのドキュメントに記載された4つのドメインのURLのみ許可します
   export: Modpackとしてエクスポート
   exportDirectory: エクスポートディレクトリ
-  exportDirectoryDescription: ModPackはデフォルトでダウンロードフォルダーにエクスポートされます
+  exportDirectoryDescription: ModPackはデフォルトでダウンロードフォルダーにエクスポートされます。
   includeAssets: アセットを含む
   includes: 含めるファイル
   modpackVersion: Modpackのバージョン
@@ -1066,8 +1096,8 @@ modpack:
   overrides: オーバーライド
   url: URL
   urlHint: あなたのModpackのホームページのURL
-  emitCurseforgeDescription: CurseForge用の標準zip形式Modパックアーカイブ
-  emitModrinthDescription: 高速CDNダウンロードに対応した軽量な公式フォーマット
+  emitCurseforgeDescription: CurseForge用の標準zip形式Modパックアーカイブ。
+  emitModrinthDescription: 高速CDNダウンロードに対応した軽量な公式フォーマット。
   emitPackwiz: Packwiz Modパックをエクスポート
   emitPackwizDescription: Gitと相性の良い軽量フォーマット (pack.toml、index.toml、.pw.tomlファイル)
   exportSuccess: Modパックを正常にエクスポートしました！
@@ -1075,7 +1105,7 @@ modpack:
   exportSkippedFiles: エクスポート中に読み取り不能またはロックされた {count} 個のファイルをスキップしました
   exportFailed: Modパックのエクスポートに失敗しました
   skippedFilesDialogTitle: 一部のファイルをエクスポートできませんでした
-  skippedFilesDialogDescription: Modパックは作成されましたが、{count} 個のファイルがスキップされました
+  skippedFilesDialogDescription: Modパックは作成されましたが、{count} 個のファイルがスキップされました。
   skippedReasonEperm: アクセスが拒否されました (OSまたは他のプロセスによってロックされています)
   skippedReasonEbusy: ファイルが他のプログラムで使用中です
   skippedReasonEnoent: ファイルが見つからないか破損しています
@@ -1294,12 +1324,14 @@ modrinth:
     required: 必須
     unsupported: 未サポート
     all: すべて
+    curseforgeHint: "Modrinth の検索結果にのみ適用されます。CurseForge は client/server 情報を公開していません。"
   externalResources: 外部リンク
   featuredVersions: 推奨バージョン
   followedProjects: プロジェクトに従った
   followers: フォロワー
   gallery: ギャラリー
   gameVersions:
+    any: すべてのバージョン
     name: ゲームバージョン
     snapshots: スナップショット
     releases: 正式版
@@ -1842,7 +1874,7 @@ server:
   bindUpstream: アップストリームとしてバインド
   boundUpstream: アップストリームサーバーをバインド済み
   boundUpstreamHint: このインスタンスはバインドされたサーバーのMinecraftバージョンに追従します。
-  creationHint: サーバーアドレスを入力し、pingしてください
+  creationHint: サーバーアドレスを入力し、pingしてください。
   editServer: サーバーを編集
   emptyHint: このインスタンスのservers.datにはまだサーバーがありません。追加してください。
   entryCount: '{count} 件のサーバー'
@@ -1881,6 +1913,10 @@ server:
   clearLog: ログをクリア
   log: サーバーログ
   logWaiting: サーバー出力は起動後にここに表示されます。
+  logMatches: '{count} 件の一致'
+  logNoMatches: 一致なし
+  logMatchesTruncated: 最新 {shown} / {total} 件の一致を表示中
+  logWindowHint: 最新 {shown} / {total} 行を表示中
   remoteActionSuccess: Done.
   remoteAdmin: リモートサーバー管理
   remoteAuthMethod: 認証方式
@@ -1988,6 +2024,56 @@ server:
   worldPreserve: ターゲット側のワールドを保持
   targetTogether: "XMCL Together"
   targetTogetherHint: "XMCL Together のマネージドクラウドサーバー — このインスタンスの Modpack をデプロイし、稼働中のみ課金されます。"
+  closeWhileRunningTitle: サーバーは実行中です
+  closeWhileRunningBody: 専用サーバーが実行中です。今終了すると、サーバーはバックグラウンドで実行され続け、ランチャーを再度開いても管理できなくなります。手動で停止する必要があります（システムタスクマネージャーなど）。
+  closeWhileRunningQuit: それでも終了
+  closeWhileStartingTitle: サーバーは起動中です
+  closeWhileStartingBody: 専用サーバーが起動中です。今終了すると、起動処理が中断され、サーバーが起動を完了できない場合があります。
+  installPack: 'サーバーをインストール'
+  versionsTab: バージョン
+  upstreamStatusUpToDate: 最新です
+  upstreamStatusUpdateAvailable: "アップデート利用可能"
+  viewVersions: バージョン一覧
+  command: 'サーバーコマンド'
+  sendCommand: '送信'
+  statusVersionHint: リスト ping が報告するバージョン
+  statusUptimeHint: サーバープロセスの起動からの時間
+  statusPlayersHint: オンラインプレイヤーと最大スロット、リスト ping より
+  statusLatencyHint: ping のラウンドトリップ；150 ms 未満は緑、300 ms 未満はオレンジ、それ以上は赤
+  usageDiskHint: サーバーファイルが占有するディスク領域
+  statusOnlineHint: バインドアドレスへのライブサーバーリスト ping
+  usageMemoryHint: サーバープロセスの RAM 使用量
+  usageCpuHint: サーバープロセスが使用するマシンの CPU 容量の割合
+  usageCpu: CPU {percent}
+  uptime: 稼働時間 {uptime}
+  usageTitle: サーバー使用量
+  usageMemory: メモリ {used} / {total}
+  iconTitle: サーバーアイコン
+  iconHint: ゲーム内のサーバーリストのアイコンとして表示されます。次の起動時に server-icon.png として作成され、空の場合はインスタンスのアイコンを使用します。
+  iconPick: 画像を選択…
+  join: 参加
+  joinWith: 参加するインスタンス
+  statusTitle: サーバーの状態
+  statusOnline: オンライン
+  statusOffline: オフライン
+  statusUnknown: 未確認
+  statusPlayers: "{online}/{max} プレイヤー"
+  statusLatency: "{ms} ms"
+  statusRefresh: 状態を再取得
+  processExited: 'サーバープロセスが終了しました ({status})。'
+  packVersionsHint: 'サーバーはインストール済みで、起動できます。'
+  packBundledHint: 'サーバーファイルはまだインストールされていません。「インストール」でダウンロードするか、サーバーを起動すると初回起動時にインストールされます。'
+  packLoaderHint: 'このパックにはModローダーが必要です。必要な Minecraft とローダーのバージョンを選択してください。ローダーはサーバー起動時にインストールされます。'
+  packLoaderIncomplete: 'サーバーのインストールが中断または失敗しました。「インストール」で同じバージョンを再試行してください。'
+  copyAddress: 'アドレスをコピー'
+  difficulty: '難易度'
+  failedToStart: 'サーバーが予期せず終了しました。詳細は上のログと crash-reports フォルダを確認してください。'
+  forceStop: '強制停止'
+  tabTitle: '専用サーバー'
+  portInUse: 'ポート {port} はすでに使用されています。サーバーが起動できない可能性があります。'
+  propertiesSaved: '保存しました。'
+  propertiesTitle: 'サーバープロパティ'
+  whitelist: 'ホワイトリスト'
 serverStatus:
   nohost: ホストが見つかりません!
   ping: Ping...
@@ -2110,9 +2196,10 @@ setting:
     loadConfirmMessage: 保存済みテーマを読み込むと現在のテーマが置き換わります。必要ならバックアップしてください。
     loadTheme: テーマを読み込む
   about: について
-  aboutBmclDescription: BMCL APIは、中国本土のユーザーに便利なダウンロードを提供します
+  aboutHint: "アップデートの確認、ライセンス情報、貢献者クレジット。"
+  aboutBmclDescription: BMCL APIは、中国本土のユーザーに便利なダウンロードを提供します。
   aboutContributors: 🧑‍💻 コントリビューター 🧑‍💻
-  aboutDenoDescription: XMCLはサーバーレスJavaScriptアプリケーション用のDeno Deployの手間のかかからないプラットフォームを活用しています
+  aboutDenoDescription: XMCLはサーバーレスJavaScriptアプリケーション用のDeno Deployの手間のかかからないプラットフォームを活用しています。
   aboutLicense: MIT LICENSE
   aboutLicenseInfo: SignPath.ioが提供するWindows上の無料コード署名、SignPath Foundationによる証明書
   aboutSponsors: 😇 スポンサー 😇
@@ -2123,7 +2210,7 @@ setting:
     auto: 自動 (ネットワークにより判断)
     official: 公式 (Mojang)
   appearance: 外観
-  appearanceDescription: ランチャーの外観をカスタマイズ
+  appearanceDescription: ランチャーの外観をカスタマイズ.
   appxUpdateHint: ランチャーがインストーラーをダウンロードし実行します。もしポップアップしたインストーラーが失敗したら手動で実行してください。
   authenticationSettings: 認証
   backdropBlur: 背景のぼかし
@@ -2131,7 +2218,7 @@ setting:
   backgroundColorAboveDescription: 背景の画像、映像の上に背景色を適用できるようにします
   backgroundImage: 背景画像
   backgroundImageClear: クリア
-  backgroundImageDescription: 背景に使う画像を選択、またはクリア
+  backgroundImageDescription: 背景に使う画像を選択、またはクリア。
   backgroundImageFit:
     contain: 含む
     cover: 覆う
@@ -2139,6 +2226,7 @@ setting:
   backgroundImageUrl: 画像URL
   backgroundImageUrlPlaceholder: 画像のHTTP/HTTPS URLを入力してください
   backgroundMusic: BGM
+  backgroundMusicDescription: 現在のテーマが有効な間、追加した音楽 URL をバックグラウンドオーディオとして再生します。
   backgroundMusicUrl: 音楽URL
   backgroundMusicUrlPlaceholder: 音楽のHTTP/HTTPS URLを入力してください
   backgroundType: 背景の種類
@@ -2150,11 +2238,11 @@ setting:
     particle: パーティクル
     video: ビデオ
   backgroundVideo: 背景のビデオ
-  backgroundVideoDescription: 映像を選ぶかクリアする
+  backgroundVideoDescription: 映像を選ぶかクリアする。
   backgroundVideoUrl: 動画のURL
   backgroundVideoUrlPlaceholder: ビデオのHTTP/HTTPS URLを入力してください
   backgroundVideoVolume: 動画の音量
-  backgroundVideoVolumeDescription: ドラッグして動画の音量を調整
+  backgroundVideoVolumeDescription: ドラッグして動画の音量を調整。
   changeRootLocation: 変更
   checkUpdate: アップデートを確認
   colorTheme:
@@ -2171,10 +2259,10 @@ setting:
     sideBarColor: サイドバーの色
     warningColor: 警告の色
   darkTheme: テーマ
-  darkThemeDescription: ダークテーマかライトテーマを選択してください
+  darkThemeDescription: ダークテーマかライトテーマを選択してください。
   devModeLabel: 開発
   developerMode: 開発者モード
-  developerModeDescription: あなたの作成したModを簡単に試せます
+  developerModeDescription: あなたの作成したModを簡単に試せます。
   apiEnvironment: API 環境
   apiEnvironmentDescription: 接続先の XMCL バックエンド環境を選択します。Staging では独立したテストサーバーとアカウントセッションが使用され、反映には再起動が必要です。
   apiEnvironmentOverriddenDescription: このセッションでは環境変数 XMCL_API_ENV によって制御されています。
@@ -2185,24 +2273,27 @@ setting:
   apiEnvironmentRestartHint: 新しい API 環境を適用するには XMCL を再起動してください。
   apiEnvironmentRestartNow: 今すぐ再起動
   disableTelemetry: テレメトリを無効化
-  disableTelemetryDescription: XMCLはゲームの立ち上げとユーザーイベントを収集します
+  disableTelemetryDescription: ゲームの起動やログインなどの使用イベントを XMCL が送信することを停止します。
   enableDedicatedGPUOptimization: 外部GPUを使用
   enableDedicatedGPUOptimizationDescription: Minecraftのプロセスに外部GPUを割り当てます
   enableDiscord: Discord RPCを有効化
-  enableDiscordDescription: XMCLでのリッチプレゼンス
+  enableDiscordDescription: Discord Rich Presence を接続し、XMCL でのアクティビティをプロフィールに表示します。
   enableSandbox: プロセスサンドボックスを有効にする
   enableSandboxDescription: OSのサンドボックス機能（AppContainer / Seatbelt / Bubblewrap）を使用してMinecraftプロセスを隔離し、機密ファイルを保護します。
+  moveToTrash: 削除した項目をゴミ箱へ移動する
+  moveToTrashDescription: インスタンスやセーブデータなどの削除ファイルは恒久削除されず、システムのごみ箱へ移動されるため、必要に応じて復元できます。
   enterUrl: URLを入力してください
   exportSettings: 設定をエクスポート
-  exportSettingsHint: 現在の設定をファイルに保存
+  exportSettingsHint: 現在の設定をファイルに保存。
   general: 一般
+  generalHint: "ランチャーの言語、保存先、削除の挙動、サンドボックス、開発者オプション。"
   githubRelease: Github リリース
   globalJava: 優先する Java
   globalJavaHint: 自動モードではまずこの Java を試し、ゲームバージョンと互換性がない場合のみ自動検出にフォールバックします。
-  globalSetting: グローバル設定
+  globalSetting: インスタンスのデフォルト
   globalSettingHint: 起動構成はこれらの設定をデフォルトとして設定します
   importSettings: 設定をインポート
-  importSettingsHint: 以前エクスポートしたファイルから設定を読み込み
+  importSettingsHint: 以前エクスポートしたファイルから設定を読み込み。
   installJava: Java をインストール
   instanceTheme:
     activeDescription: |-
@@ -2212,7 +2303,8 @@ setting:
       このインスタンスのカスタム テーマを有効にします。
       これにより、現在のグローバル テーマのコピーが作成されます。
     name: インスタンスのテーマ
-  java: Java の設定
+  java: "Java"
+  javaHint: "デフォルトの Java ランタイム、メモリ割り当て、JVM 引数。"
   javaInstaller:
     noCompatibleBuilds: 互換性のある Java ビルドが見つかりません。
     retry: 再試行
@@ -2224,12 +2316,12 @@ setting:
   javaVmOptionsMergeModeMerge: グローバルおよび Java プロファイルの JVM オプションをマージ
   javaVmOptionsMergeModeOnly: Java プロファイルの JVM オプションのみを使用
   language: 言語
-  languageDescription: 表示する言語
+  languageDescription: ランチャーインターフェースの表示言語。
   latestVersion: 最新版
   layout:
     default: デフォルトのレイアウト
     focus: レイアウトをフォーカス
-  layoutDescription: ランチャーUIのレイアウト
+  layoutDescription: ランチャーUIのレイアウト。
   layoutTitle: レイアウト
   expandNewInstances: '新しいインスタンスを展開表示で開く'
   expandNewInstancesDescription: '新しいインスタンスを展開されたダッシュボードで開きます。既存のインスタンスの表示は変更されません。'
@@ -2239,11 +2331,11 @@ setting:
   linuxEnableDedicatedGPUOptimization: 外部GPUを使用
   linuxEnableDedicatedGPUOptimizationDescription: Minecraftのプロセスに外部GPUを割り当て、外部GPUをDRI PRIME, Optimusなどで優先的に使用します
   linuxTitlebar: システムのタイトルバー
-  linuxTitlebarDescription: ランチャーでシステム標準のタイトルバーを使用します
+  linuxTitlebarDescription: ランチャーでシステム標準のタイトルバーを使用します。
   livePreview: ライブプレビュー
   location: 保存場所
   linkedDirectoriesPrimary: メイン
-  linkedDirectoriesDescription: メインのゲームフォルダを管理し、追加の Minecraft フォルダをリンクして、コピーせずにインスタンス、Mod、セーブデータを直接読み込みます
+  linkedDirectoriesDescription: メインのゲームフォルダを管理し、追加の Minecraft フォルダをリンクして、コピーせずにインスタンス、Mod、セーブデータを直接読み込みます。
   linkedDirectoriesAdd: フォルダを追加
   linkedDirectoriesScanAll: すべて再スキャン
   linkedDirectoriesScan: フォルダを再スキャン
@@ -2268,7 +2360,8 @@ setting:
   migrateFromOther: 他のランチャーからインポートする
   minecraftOptions: Minecraftオプション
   name: グローバル設定 | グローバル設定
-  network: ネットワーク設定
+  network: "ネットワーク"
+  networkHint: "ダウンロードミラー、プロキシ設定、同時タスクの上限。"
   newsPosition: ニュースセクションを移動
   officialWebsite: 公式サイト
   particleMode:
@@ -2277,10 +2370,12 @@ setting:
     push: プッシュ
     remove: 削除
     repulse: リパルス
-  particleModeDescription: パーティクルの挙動を選ぶ
+  particleModeDescription: パーティクルの挙動を選ぶ。
+  privacyPresence: "プライバシーとプレゼンス"
+  privacyPresenceDescription: "マシンから外部に出る情報を制御します：テレメトリ、配信時のプライバシー、Discord Rich Presence。"
   quickLaunchSettings: クイック起動
   replaceNative: ネイティブライブラリを置き換えます
-  replaceNativeDescription: ネイティブライブラリをあなたのコンピューターアーキテクチャに合わせて置き換えます
+  replaceNativeDescription: デバイスのアーキテクチャに合ったネイティブライブラリに置き換えます。ARM デバイスでのみ必要で、対象は ARM 未対応のネイティブを同梱する 1.19 より古い Minecraft バージョンです。
   replaceNatives:
     all: すべて
     legacy: 古いバーキョンのみ
@@ -2302,15 +2397,15 @@ setting:
   showRootLocation: 表示
   sidebarAlign: サイドバーの配置
   sidebarAutoHide: サイドバーを自動的に隠す
-  sidebarAutoHideHint: サイドバーを自動的に隠し、ホバー時に表示する
+  sidebarAutoHideHint: サイドバーを自動的に隠し、ホバー時に表示する。
   sidebarClassic: クラシック
   sidebarNotch: ノッチ
   sidebarPosition: サイドバーの位置
   sidebarScale: サイドバーのスケール
   sidebarShowOnlyPinned: ピン留めされたインスタンスのみを表示
-  sidebarShowOnlyPinnedHint: サイドバーにピン留めされたインスタンスのみを表示する
+  sidebarShowOnlyPinnedHint: サイドバーにピン留めされたインスタンスのみを表示する。
   sidebarStyle: サイドバーのスタイル
-  sidebarStyleHint: クラシックとモダンなノッチデザインから選択
+  sidebarStyleHint: クラシックとモダンなノッチデザインから選択。
   sidebarTabLayout: レイアウト
   sidebarTabItems: 項目と並び順
   sidebarTabTools: その他のツール
@@ -2323,25 +2418,29 @@ setting:
   sidebarShapeCircle: 円形
   sidebarShapeSquare: 四角形
   sidebarCompact: コンパクトモード
-  sidebarCompactHint: よりスリムなサイドバーと狭いアイコン間隔を使用します
+  sidebarCompactHint: よりスリムなサイドバーと狭いアイコン間隔を使用します。
   sidebarShowDividers: 区切り線を表示
-  sidebarShowDividersHint: サイドバーのセクション間に区切り線を表示します
+  sidebarShowDividersHint: サイドバーのセクション間に区切り線を表示します。
   sidebarShowInstances: インスタンス一覧を表示
-  sidebarShowInstancesHint: インスタンスとフォルダをサイドバー内に直接表示します
+  sidebarShowInstancesHint: インスタンスとフォルダをサイドバー内に直接表示します。
+  sidebarModpackVersion: Modpack バージョンを表示
+  sidebarModpackVersionDescription: インスタンス名に、記録済みの Modpack バージョンを追加表示します。バージョンが記録されていないインスタンスは通常の名前のままです。
   sidebarShowAddInstance: インスタンス追加ボタンを表示
-  sidebarShowAddInstanceHint: サイドバーにクイックインスタンス作成 (+) ボタンを表示します
+  sidebarShowAddInstanceHint: サイドバーにクイックインスタンス作成 (+) ボタンを表示します。
   sidebarNotchStyle: ノッチのドックスタイル
   sidebarNotchFloating: フローティング
   sidebarNotchAttached: エッジドック
   sidebarNotchShowTrigger: エッジインジケーターを表示
-  sidebarNotchShowTriggerHint: ノッチサイドバーが非表示のときに控えめなエッジピルを表示します
+  sidebarNotchShowTriggerHint: ノッチサイドバーが非表示のときに控えめなエッジピルを表示します。
   sidebarNotchHideDelay: 自動非表示の遅延
   sidebarNotchMaxInstances: 表示するインスタンス数
   sidebarAlwaysVisible: 常に表示
   sidebarDragHint: ここまたはサイドバー上で項目をドラッグして並び替えやセクション間の移動ができます。設定は常に表示されます。
-  sidebarDragNotchHint: ドラッグで自由に移動、または端の近くにドロップしてドッキング
+  sidebarDragNotchHint: ドラッグで自由に移動、または端の近くにドロップしてドッキング。
   sidebarSectionTop: 上部セクション
   sidebarSectionBottom: 下部セクション
+  sidebarSectionEmpty: "このセクションに項目はありません。"
+  sidebarSectionEmptyTools: "追加ツールはまだ有効になっていません。{tab}タブで有効にしてください。"
   sidebarMoveUp: 上へ移動
   sidebarMoveDown: 下へ移動
   sidebarSwapSection: 別のセクションへ移動
@@ -2366,20 +2465,20 @@ setting:
   sidebarHoverScale: ズーム
   sidebarHoverLift: リフト
   sidebarShowBorder: グラスボーダー
-  sidebarShowBorderHint: サイドバーの周囲に控えめな半透明の枠線を追加します
+  sidebarShowBorderHint: サイドバーの周囲に控えめな半透明の枠線を追加します。
   sidebarAutoHideShortcutHint: ホバーしていないときに自動的に非表示（Alt+S で一時表示）
   sidebarExport: エクスポート
   sidebarExportCopied: コピーしました
   sidebarImport: インポート
   sidebarImportPlaceholder: エクスポートしたサイドバーの JSON 設定を貼り付け...
-  sidebarImportHint: 以前にエクスポートした JSON 設定を貼り付けて適用します
+  sidebarImportHint: 以前にエクスポートした JSON 設定を貼り付けて適用します。
   sidebarImportInvalid: 無効なサイドバー設定 JSON です
   sidebarImportApply: 適用
   sidebarCategoryAll: すべて
   sidebarCategoryInstance: インスタンス
   sidebarCategoryUtility: ユーティリティ
   streamerMode: ストリーミングモード
-  streamerModeDescription: ランチャーでメールアドレスのような機密性の高い情報を隠します。
+  streamerModeDescription: 配信や録画中、ランチャー内でメールアドレスなどのアカウント情報を隠します。
   theme:
     dark: ダークテーマ
     light: ライトテーマ
@@ -2401,7 +2500,7 @@ setting:
   useBmclAPI: BMCL APIを使う
   useBmclAPIDescription: 中国本土にいる場合 BMCLAPI を用いてMinecraftをダウンロードします (中国本土に居ない場合機能しません)
   useProxy: HTTPプロキシ
-  useProxyDescription: HTTPリクエストのためのプロキシサーバーのアドレス
+  useProxyDescription: HTTPリクエストのためのプロキシサーバーのアドレス。
   viewBackgroundMusic: BGMフォルダを見る
   setAsBackground:
     global: ランチャーの背景に設定
@@ -2409,11 +2508,14 @@ setting:
     successGlobal: 背景画像を更新しました。
     successInstance: インスタンスの背景画像を更新しました。
     failed: 背景画像の設定に失敗しました
+  aiAgentApiProtocol: API プロトコル
+  aiAgentApiProtocolDescription: カスタムエージェントエンドポイントで使用される通信プロトコルを選択してください。
   aiAgentApiKey: AIエージェント APIキー
   aiAgentEndpoint: AIエージェント エンドポイント
   aiAgentEndpointDescription: Chat completionsのエンドポイントURL。
   aiAgentModel: AIエージェント モデル
   aiAgentModelDescription: Chat completionsリクエストで送信するモデル名。
+  aiAgentProviderTitle: AI プロバイダー
   useDesktopBackground: 現在のデスクトップ壁紙を使用
   customCss:
     advancedDescription: 独自のCSSでランチャーの現在のスタイルを上書きします。
@@ -2432,13 +2534,13 @@ setting:
   aiAgentApiKeyClear: キーを消去
   aiAgentApiKeyEmpty: APIキーを貼り付け
   aiAgentApiKeyNotNeeded: 不要
-  aiAgentApiKeyNotNeededHint: このプロバイダーはローカルで実行されるため、APIキーは不要です
+  aiAgentApiKeyNotNeededHint: このプロバイダーはローカルで実行されるため、APIキーは不要です。
   aiAgentApiKeySaved: 保存済み
   aiAgentApiKeyStored: キーが保存されました - 入力して置き換え
   aiAgentBuiltin: 内蔵
   aiAgentCustom: カスタム
   agentControl: エージェント制御
-  agentControlDescription: このコンピュータ上のループバック MCP サーバーです。ログインせず、アカウントトークンも読み取りません。ローカルのクライアントはランチャーのインスタンスを使い、その中のファイルを編集できます。
+  agentControlDescription: "組み込みエージェントの AI プロバイダーと、このコンピューター上のループバック MCP サーバーを設定します。\nサーバーはログインやアカウントトークンの読み取りを行いません。ローカルクライアントはランチャーのインスタンスを使用し、内部のファイルを編集できます。"
   agentControlEnabled: エージェント制御を有効にする
   agentControlEnabledDescription: ランチャーの実行中は 127.0.0.1 で待ち受けます。オフにするとサーバーは停止します。
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED がこのスイッチを上書きします。
@@ -2447,6 +2549,7 @@ setting:
   agentControlPortEnv: XMCL_AGENT_CONTROL_PORT がポート {port} を使用しています。
   agentControlEndpoint: エンドポイント
   agentControlEndpointOff: 待ち受けていません
+  agentControlServerTitle: MCP サーバー
   appImageUpdateMode: AppImage 更新管理方式
   appImageExternalMode: 外部マネージャー / 手動置換（デフォルト）
   appImageSelfMode: XMCL セルフマネージド（自身で AppImage を管理）
@@ -2475,9 +2578,9 @@ setting:
     sortDescending: "Z–A"
 settingLabel:
   global: グローバル
-  globalHint: グローバル設定に従います
+  globalHint: グローバル設定に従います。
   local: ローカル
-  localHint: 現在の起動構成にのみ適用されます
+  localHint: 現在の起動構成にのみ適用されます。
 setup:
   layout:
     description: Based on your previous launcher and playstyles, here is the layout we recommend. You can pick any option below.
@@ -2616,7 +2719,7 @@ shaderPack:
   manage: シェーダーパックを管理
   name: シェーダーパック
   noShaderMod: シェーダーモッドがインストールされていません
-  noShaderModHint: シェーダーMODがないとシェーダーは使えない
+  noShaderModHint: シェーダーMODがないとシェーダーは使えない。
   noShaderModInstallHint: シェーダー パックを読み込むには、次のいずれかの MOD をインストールする必要があります。
   searchHint: シェーダーパックを検索
   selectSearchHint: シェーダーパックを検索して選ぶ
@@ -2639,6 +2742,7 @@ shaderPack:
     writtenTo: "{dir} に {file} を作成しました（新規翻訳 {count} 件）"
     disclosure: "開始すると、シェーダーパックの未翻訳言語エントリが設定済みの AI プロバイダーへ送信されます。元のファイルは変更されません。使用する際はゲーム内で翻訳済み ZIP を選択してください。再翻訳すると同名のコピーが上書きされます。"
 shared:
+  open: '開く'
   collapse: 折りたたむ
   expand: 展開
   defaultOption: デフォルト
@@ -2662,6 +2766,7 @@ shared:
   keepSelected: 選択したままにする
   manage: 管理
   more: "その他"
+  clearAll: "すべて消去"
   name: 名前
   next: 次へ
   'no': いいえ
@@ -2690,6 +2795,7 @@ shared:
   failed: 失敗
   view: 表示
   loading: '読み込み中...'
+  installing: 'インストール中'
 sidebar:
   pin: ピン留めする
   unpin: 固定を解除する
@@ -2848,10 +2954,13 @@ tutorial:
   settings:
     javaDescription: デフォルトの Java ランタイム、優先する Java ベンダー、メモリ割り当て、JVM 起動引数を設定します。ここでは別のベンダーから Java をインストールすることもできます。
     navDescription: 一般、外観、ゲーム全体設定、ネットワーク設定を切り替えます。
-    generalDescription: 言語、データフォルダ、更新チャンネル、起動オプションを設定します。
+    generalDescription: "言語、データフォルダ、削除の挙動、プロセスサンドボックス、開発者オプションを設定します。"
+    agentControlDescription: "MCP サーバーを有効にし、ポートとエンドポイントを設定して AI プロバイダーを接続します。"
     appearanceDescription: テーマ、壁紙、アクセントカラー、レイアウトスタイルをカスタマイズします。
+    backupDescription: "設定とインスタンスのバックアップを作成するか、ファイルから復元します。"
     globalDescription: デフォルトJava、メモリ割り当て量、JVM起動引数を設定します。
     networkDescription: ダウンロードミラー、プロキシ設定、同時タスク数を構成します。
+    privacyPresenceDescription: "テレメトリ、配信モード、Discord Rich Presence を一箇所で管理します。"
   shaderpack:
     searchTitle: シェーダーパックの検索
     searchDescription: Modrinth、CurseForge、またはローカルキャッシュからシェーダーを検索します。
@@ -2878,7 +2987,9 @@ unresolvedFiles:
   via: '{source} 経由'
 upstream:
   downgrade: ダウングレード
+  noServerFiles: このバージョンのサーバーファイルはありません
   onlyShowCurrentVersion: 現在のMinecraftバージョンのみ表示
+  serverFile: サーバーファイル
   update: アップデート
 user:
   demo: "体験版"
@@ -3103,7 +3214,7 @@ bigPicture:
   newsSubtitle: 最新の Minecraft アップデートと XMCL ブログ記事
   newsEmpty: 現在表示できるニュースはありません
   randomInstance: おまかせ選択
-  randomInstanceHint: ライブラリからランダムなインスタンスへ移動します
+  randomInstanceHint: ライブラリからランダムなインスタンスへ移動します。
   totalPlaytime: 総プレイ時間
   aiAssistant: AI アシスタント
   aiAssistantDesc: AI に Mod の導入、クラッシュ修正、インスタンス管理を依頼できます
@@ -3111,7 +3222,7 @@ bigPicture:
   selectControllerTitle: コントローラーを選択
   selectControllerHint: '{count} 台のコントローラーが接続されています — Big Picture を操作するコントローラーを選んでください。'
   switchController: コントローラーを切り替え
-  switchControllerHint: 使用するコントローラーを切り替え
+  switchControllerHint: 使用するコントローラーを切り替え。
   controllerSlot: 'コントローラー #{index}'
   pcNoticeTitle: ゲームパッド＆テレビ向け設計
   pcNoticeBody: コントローラーが検出されませんでした。Big Picture モードはゲームパッドでの操作に最適ですが、キーボードやマウスでも操作でき、いつでもデスクトップモードに戻れます。
@@ -3175,15 +3286,15 @@ bigPicture:
   noScreenshotsAvailable: このインスタンスにスクリーンショットが見つかりません
   noThemeBgAvailable: このインスタンスにテーマ背景が設定されていません
   resetDefaultBg: デフォルトにリセット
-  newInstanceTitle: ゲームインスタンスを作成
+  newInstanceTitle: インスタンスを作成
   newInstanceDesc: 新しいゲームの Mod ローダーとバージョンを選択してください
   editionToggle: ゲームエディション
   loaderTitle: Mod ローダー
   mcVersion: Minecraft バージョン
-  createGame: ゲームを作成
+  createGame: 作成
   creatingGame: 作成中…
   accountSwitcherTitle: アカウント
-  accountSwitcherHint: 使用するアカウントを選択するか、新しく追加します
+  accountSwitcherHint: 使用するアカウントを選択するか、新しく追加します。
   currentAccount: 使用中
   tokenExpired: セッション期限切れ
   addAccount: 新しいアカウントを追加
@@ -3534,7 +3645,7 @@ dedicatedServer:
   lodgeBrandTitle: "Together Lodge"
   lodgeBrandSubtitle: "Pay-as-you-play dedicated cloud server with saved worlds & one-click modpack deployment."
   expectedPlayersLabel: "Expected players"
-  expectedPlayersHint: "Pick your group size — specs scale automatically"
+  expectedPlayersHint: "Pick your group size — specs scale automatically。"
   expectedPlayersRange: "{range} players"
   playerTierCampShort: "Vanilla & light mods"
   playerTierLodgeShort: "Modded & standard"
@@ -3828,3 +3939,13 @@ forgeZip:
   enable: "ZIP リソースパックのインデックスを作成"
   description: "次回起動時に Java エージェントがメモリ上にインデックスを作成し、リソース検索を高速化します。"
   unsupported: "必要な環境は {loader} と Minecraft {versions}"
+
+
+importServerModpack:
+  name: サーバーMod パックをインポート
+  fromFileSubtitle: "サーバー用 .zip ファイルを選択"
+  unsupportedSource: "このソースはサーバーパックのインポートに対応していません。"
+
+notifier:
+  more: "{count}件の通知"
+  clearAll: "すべて消去"

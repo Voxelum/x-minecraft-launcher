@@ -83,7 +83,7 @@
           role="region"
           :aria-label="t('setting.general')"
         >
-          <SettingHeader :title="t('setting.general')" icon="tune" />
+          <SettingHeader :title="t('setting.general')" :subtitle="t('setting.generalHint')" icon="tune" />
           <SettingGeneral class="mb-4" />
           <SettingAdvanced />
         </section>
@@ -114,7 +114,7 @@
           <SettingGlobal />
         </section>
         <section id="java" class="mb-8 scroll-target" role="region" :aria-label="t('setting.java')">
-          <SettingHeader :title="t('setting.java')" icon="coffee" />
+          <SettingHeader :title="t('setting.java')" :subtitle="t('setting.javaHint')" icon="coffee" />
           <SettingJava />
         </section>
         <section
@@ -123,8 +123,21 @@
           role="region"
           :aria-label="t('setting.network')"
         >
-          <SettingHeader :title="t('setting.network')" icon="wifi" />
+          <SettingHeader :title="t('setting.network')" :subtitle="t('setting.networkHint')" icon="wifi" />
           <SettingNetwork />
+        </section>
+        <section
+          id="privacy-presence"
+          class="mb-8 scroll-target"
+          role="region"
+          :aria-label="t('setting.privacyPresence')"
+        >
+          <SettingHeader
+            :title="t('setting.privacyPresence')"
+            :subtitle="t('setting.privacyPresenceDescription')"
+            icon="shield"
+          />
+          <SettingPrivacyPresence />
         </section>
         <section
           id="agent-control"
@@ -158,7 +171,7 @@
           role="region"
           :aria-label="t('setting.about')"
         >
-          <SettingHeader :title="t('setting.about')" icon="info" />
+          <SettingHeader :title="t('setting.about')" :subtitle="t('setting.aboutHint')" icon="info" />
           <SettingUpdate class="mb-4" />
           <SettingAbout />
         </section>
@@ -184,6 +197,7 @@ import SettingMigrationDialog from './SettingMigrationDialog.vue'
 import SettingGlobal from './SettingGlobal.vue'
 import SettingAbout from './SettingAbout.vue'
 import SettingNetwork from './SettingNetwork.vue'
+import SettingPrivacyPresence from './SettingPrivacyPresence.vue'
 import SettingBackup from './SettingBackup.vue'
 import BackupCreateDialog from './BackupCreateDialog.vue'
 import BackupRestoreDialog from './BackupRestoreDialog.vue'
@@ -243,6 +257,7 @@ const sections = [
   { id: 'global', title: 'setting.globalSetting', icon: 'videogame_asset' },
   { id: 'java', title: 'setting.java', icon: 'coffee' },
   { id: 'network', title: 'setting.network', icon: 'wifi' },
+  { id: 'privacy-presence', title: 'setting.privacyPresence', icon: 'shield' },
   { id: 'agent-control', title: 'setting.agentControl', icon: 'hub' },
   { id: 'backup', title: 'backup.title', icon: 'archive' },
   { id: 'about', title: 'setting.about', icon: 'info' },
@@ -379,6 +394,27 @@ useTutorial(
       popover: {
         title: t('setting.network'),
         description: t('tutorial.settings.networkDescription'),
+      },
+    },
+    {
+      element: '#privacy-presence > .v-heading > h3',
+      popover: {
+        title: t('setting.privacyPresence'),
+        description: t('tutorial.settings.privacyPresenceDescription'),
+      },
+    },
+    {
+      element: '#agent-control > .v-heading > h3',
+      popover: {
+        title: t('setting.agentControl'),
+        description: t('tutorial.settings.agentControlDescription'),
+      },
+    },
+    {
+      element: '#backup > .v-heading > h3',
+      popover: {
+        title: t('backup.title'),
+        description: t('tutorial.settings.backupDescription'),
       },
     },
   ]),

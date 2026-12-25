@@ -235,6 +235,10 @@ export const InstanceServerConfigSchema = z.object({
     name: z.string().catch('').default(''),
     startCommand: z.string().optional().catch(undefined),
   }).catch({ enabled: false, name: '' }).default({ enabled: false, name: '' }),
+  /** Client instance to launch when joining this server from the instance page. */
+  joinInstancePath: z.string().optional().catch(undefined),
+  /** Server-list icon source (instance-folder path or media/URL); seeded as server-icon.png on launch. */
+  serverIcon: z.string().optional().catch(undefined),
 })
 
 export type InstanceServerConfig = z.infer<typeof InstanceServerConfigSchema>
@@ -297,6 +301,8 @@ export type InstanceVmOptionsMergeMode = z.infer<typeof InstanceVmOptionsMergeMo
  * Core instance data structure
  */
 export const InstanceDataSchema = z.object({
+  /** Standalone servers have their own files and are never client instances. */
+  instanceType: z.enum(['clientInstance', 'serverInstance']).optional(),
   /** The display name of the profile. It will also be the modpack display name */
   name: z.coerce
     .string()

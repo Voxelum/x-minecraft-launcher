@@ -1,6 +1,6 @@
 AppAddInstanceDialog:
   choiceTitle: Виявлено кілька профілів запуску. Будь ласка, виберіть один для імпорту.
-  createTitle: Створити гру
+  createTitle: Створити екземпляр
   serverTitle: Введіть адресу вашого сервера
 AppShareInstanceDialog:
   editScopeDescription: Виберіть файли, які інші учасники зможуть отримати після виявлення цієї запущеної гри в локальній мережі.
@@ -173,14 +173,14 @@ bedrock:
   removeFailed: Не вдалося видалити Bedrock {version}
 backup:
   title: Резервне копіювання
-  description: Створення та відновлення резервних копій налаштувань, колекцій, тем та інстанцій
+  description: Створення та відновлення резервних копій налаштувань, колекцій, тем та інстанцій.
   launcherData: Дані лаунчера
   includeSettingsTitle: Налаштування лаунчера
-  includeSettingsHint: Загальні параметри, мова, режим розробника та зовнішній вигляд
+  includeSettingsHint: Загальні параметри, мова, режим розробника та зовнішній вигляд.
   includeCollectionsTitle: Збережені колекції
-  includeCollectionsHint: Колекції модів та ресурсів лаунчера
+  includeCollectionsHint: Колекції модів та ресурсів лаунчера.
   includeThemesTitle: Власні теми та медіа
-  includeThemesHint: Кольори тем, власні CSS-стилі та фонові медіафайли
+  includeThemesHint: Кольори тем, власні CSS-стилі та фонові медіафайли.
   instances: Інстанції
   selectAll: Вибрати всі
   deselectAll: Зняти вибір
@@ -244,11 +244,11 @@ backup:
   changeFile: Змінити файл
   dataToRestore: Дані для відновлення
   restoreSettings: Відновити налаштування
-  restoreSettingsHint: Перезаписати поточні налаштування копією з архіву
+  restoreSettingsHint: Перезаписати поточні налаштування копією з архіву.
   restoreCollections: Відновити колекції
-  restoreCollectionsHint: Імпортувати та об'єднати збережені колекції
+  restoreCollectionsHint: Імпортувати та об'єднати збережені колекції.
   restoreThemes: Відновити теми та медіа
-  restoreThemesHint: Перевстановити теми, власний CSS та фонові файли
+  restoreThemesHint: Перевстановити теми, власний CSS та фонові файли.
   noLauncherDataInBackup: У цьому архіві немає налаштувань чи тем лаунчера.
   conflictStrategyTitle: Конфлікти імен інстанцій
   conflictRename: 'Зберегти наявну та перейменувати відновлену (наприклад: name-restored)'
@@ -267,7 +267,7 @@ backup:
   portableArchiveNoticeTitle: Портативні локальні архіви
   portableArchiveNoticeDescription: Резервні копії зберігаються одним файлом .xmclbackup. Ви можете безпечно зберігати їх, копіювати на флешку чи синхронізувати через хмарні сховища (Google Диск, OneDrive тощо).
   autoBackupTitle: Фонове авто-резервне копіювання
-  autoBackupDescription: Автоматичне створення резервних копій однієї або декількох обраних інстанцій у фоновому режимі за розкладом
+  autoBackupDescription: Автоматичне створення резервних копій однієї або декількох обраних інстанцій у фоновому режимі за розкладом.
   autoBackupStatusRunning: Копіювання...
   autoBackupStatusEnabled: Активно
   autoBackupStatusDisabled: Вимкнено
@@ -299,6 +299,7 @@ backup:
   interval24h: Кожні 24 години
   keepCount: Зберігати останні {count} копій
 baseSetting:
+  serverTitle: "Налаштування сервера"
   title: Основні налаштування
   info:
     offline: Офлайн режим
@@ -318,6 +319,7 @@ baseSetting:
     status: Статус
     stopped: Зупинено
     vanilla: Ванільний
+    starting: Запускається
 browseApp:
   createShortcut: Створити ярлик
   default: ЗА ЗАМОВЧУВАННЯМ
@@ -497,6 +499,9 @@ errors:
     title: Немає доступу на запис до папки лаунчера
 eula:
   body: Поставивши прапорець, ви погоджуєтеся з {eula} Minecraft.
+  title: EULA Minecraft
+  review: Переглянути EULA Minecraft
+  accept: Прийняти
 exception:
   http: HTTP-запит до {url} не вдався. Код стану {statusCode}. {code}. Будь ласка, спробуйте ще раз або перевірте ваше мережеве з'єднання. Якщо ця помилка не зникає, будь ласка, надішліть звіт команді розробників.
 extensions:
@@ -633,15 +638,26 @@ installVersion:
   json: Встановити Json версії
   name: Встановити клієнт Minecraft {version}
 instance:
+  authorHint: Ім'я творця або команди цього інстанса
+  deleteSavesTitle: У цьому примірнику є {count} файл(ів) збережень. Що з ними зробити?
+  deleteSavesShared: Перемістити до спільних збережень
+  deleteSavesSharedHint: Світи переміщуються до теки спільних збережень і залишаються доступними в усіх примірниках.
+  deleteSavesDelete: Видалити разом із примірником
+  deleteSavesDeleteHint: Світи назавжди видаляються разом із примірником і не можуть бути відновлені.
+  deleteSavesMoveToTrash: До кошика разом з інстанцією
+  deleteSavesMoveToTrashHint: Світи потраплять до кошика разом з інстанцією і можуть бути відновлені звідти.
   changeIcon: Змінити іконку
   contents: Зміст
   current: Поточний екземпляр
-  delete: Видалити гру
+  delete: Видалити екземпляр
   deleteFailed: Не вдалося видалити екземпляр
   deleteFailedPermission: Інша програма зайняла файл
   deleteFile: Видалити файли екземпляра
+  deleteRunningHint: Екземпляр ще працює. Зупиніть його перед видаленням.
+  deleteStartingHint: Екземпляр запускається. Дочекайтеся завершення запуску або зупиніть його перед видаленням.
   deleteHint: Дані екземпляра будуть назавжди видалені з диска. Ви впевнені?
   deleteHintBedrock: Minecraft Bedrock Edition та всі його дані будуть повністю видалені з вашого комп'ютера. Продовжити?
+  descriptionHint: Короткий опис того, що містить цей інстанс
   duplicate: Дублювати екземпляр
   duplicatedName: Повторювана назва
   fileApi: URL-адреса API сервера синхронізації файлів
@@ -662,7 +678,7 @@ instance:
   mcOptions: Опції Minecraft
   mcOptionsHint: Додаткові аргументи запуску Minecraft
   name: Назва профілю
-  nameHint: Назва модпаку
+  nameHint: Відображувана назва цього інстанса
   nameNoCyrillic: Назва повинна бути без кирилиці
   neverPlayed: Ніколи не грав
   openCrashReportFolder: Відкрити папку звітів про збої
@@ -671,7 +687,7 @@ instance:
   preExecCommand: Команда попереднього запуску
   preExecCommandHint: Команда для виконання перед запуском Minecraft
   prependCommand: Додати команду на початку
-  prependCommandHint: Це додасть цю команду перед усіма командами запуску
+  prependCommandHint: Ставить цю команду перед усіма іншими командами запуску
   requireName: Назва обов'язкова
   resolution: Роздільна здатність вікон
   resolutionPreset: Позначена роздільна здатність
@@ -743,17 +759,18 @@ instanceInstallSkip:
   warning: Деякі файли завантажувалися кілька разів з невідповідністю контрольної суми. Це може бути пов'язано з тим, що початкова контрольна сума неправильна. Будь ласка, перевірте. Якщо ви підтверджуєте, що поточні файли дійсні, ви можете пропустити перевірку валідації.
 instanceSetting:
   disableAuthlibInjector: Вимкнути інжектор authlib
-  disableAuthlibInjectorDescription: Якщо ви використовуєте сторонню систему скінів. Інжектор authlib може допомогти вам відображати скіни в грі.
+  disableAuthlibInjectorDescription: Припиняє встановлення XMCL плагіна authlib-injector, від якого залежать сторонні сервери скінів для відображення скінів у грі.
   disableElyByAuthlib: Вимкнути заміну authlib від ely.by
-  disableElyByAuthlibDescription: Ely.by має унікальну заміну authlib для універсального відображення скінів на будь-якому сервері.
+  disableElyByAuthlibDescription: Вимикає заміну authlib від ely.by, яка показує скіни на будь-якому сервері.
   fastLaunch: Турбозапуск
-  fastLaunchHint: Ігнорувати статус користувача та наявні невиправлені проблеми
+  fastLaunchHint: Ігнорувати статус користувача та наявні невиправлені проблеми.
   hideLauncher: Сховати лаунчер після запуску
+  hideLauncherDescription: Приховує вікно лончера, коли ігрове вікно готове. Повернути його можна з системного трея.
   icon: Вибрати зображення
   showLog: Показати лог Minecraft
   syncGameLanguage: Синхронізація мови гри
-  syncGameLanguageDescription: Автоматично синхронізувати мову Minecraft із мовою лаунчера під час запуску
-  showLogHint: Це відкриє вікно для потокової передачі логу Minecraft після запуску гри
+  syncGameLanguageDescription: Автоматично синхронізувати мову Minecraft із мовою лаунчера під час запуску.
+  showLogHint: Відкриває вікно, що транслює журнал Minecraft після запуску гри.
 instanceTemplate:
   ftb: Це модпак FTB
   preview: Попередній перегляд модпаку
@@ -761,15 +778,22 @@ instanceUpdate:
   preserveClientData: "Зберегти особисті налаштування клієнта та дані карт ({count})"
   basic: Оновлення налаштувань
   files: Оновлення файлів
+  selectionHint: "Відмічені файли застосовуються: нові та оновлені файли встановлюються, а відмічені видалення виконуються. Файли без позначки пропускаються, а наявні зберігаються."
+  hideKeptFiles: "Приховати збережені файли"
+  showKeptFiles: "Показати збережені файли"
+  addFilesHint: "Нові та оновлені файли для встановлення"
+  backupFilesHint: "Файли, збережені в резервну копію перед перезаписом або видаленням"
+  removeFilesHint: "Файли, які буде видалено з екземпляра"
+  keepFilesHint: "Наявні файли, які залишаться без змін"
   loaderChanged: Завантажувач модів цього екземпляра було змінено. Старий завантажувач модів - {modloader}, а новий - {newModloader}.
   noFiles: Немає змін у файлах
   summary: Додано {add} файлів. Видалено {remove} файлів. Збережено {keep} файлів.
   title: Оновити екземпляр
   update: Почати оновлення
 instances:
-  add: Створити гру
-  addCurseForgeDescription: Імпортувати з папки даних CurseForge. Вам потрібно вибрати кореневу папку даних CurseForge
-  addDescription: Створити новий екземпляр з нуля
+  add: Створити екземпляр
+  addCurseForgeDescription: Імпортувати з папки даних CurseForge. Вам потрібно вибрати кореневу папку даних CurseForge.
+  addDescription: Створити новий екземпляр з нуля.
   addMMCDescription: Імпортувати наявний екземпляр MultiMC. Вам потрібно вибрати папку даних з MultiMC.
   addModrinthDescription: Імпортувати наявний екземпляр Modrinth. Вам потрібно вибрати кореневу папку даних Modrinth.
   addVanilla: Створити з ванільного Minecraft
@@ -789,6 +813,9 @@ instances:
   addPrismDescription: Імпортувати існуючий інстанс PrismLauncher.
   instanceCount: '{count} екземплярів'
   folder: Папка
+  tabClient: Клієнт
+  tabServer: Сервер
+  createServer: Створити сервер
 items:
   count: '{count} елементів'
   total: '{total} всього'
@@ -837,13 +864,13 @@ unauthenticatedWarning:
 launch:
   cancel: Скасувати
   createShortcut: Створити ярлик
-  kill: Зупинити
-  killServer: Зупинити сервер
+  forceKill: Примусово завершити
   launch: Запустити
   launchAnyway: Запустити все одно
   launchAs: Запустити від імені
-  forceKill: Примусово завершити
   launchTo: Запустити у
+  stop: Зупинити
+  stopServer: Зупинити сервер
 launchBlocked:
   launchBadVersion:
     description: Файл JSON версії {version} пошкоджено. Можливо, перевстановити цю версію?
@@ -998,6 +1025,8 @@ minecraftVersion:
   showAlpha: Показати знімки стану (Snapshot)
   snapshot: Знімок стану (Snapshot)
 mod:
+  disableMultiSelect: Вимкнути множинний вибір
+  enableMultiSelect: Увімкнути множинний вибір
   lockVersion: "Закріпити версію"
   unlockVersion: "Відкріпити версію"
   versionLockedTooltip: "Версію закріплено, її буде пропущено під час масового оновлення"
@@ -1011,13 +1040,14 @@ mod:
   ungroupAll: Розгрупувати все
   organization: Організація папок
   collapseAll: Згорнути всі папки
+  comfortableView: Комфортний вигляд
   expandAll: Розкрити всі папки
   folderSetting: Налаштування папки
   folderColor: Колір папки
   folderIcon: Іконка папки
   pinGroup: Закріпити нагорі
   pinToTop: Закріпити нагорі
-  pinToTopHint: Папка відображатиметься першою у списку
+  pinToTopHint: Папка відображатиметься першою у списку.
   pinned: Закріплено
   unpinGroup: Відкріпити папку
   customColor: Власний колір
@@ -1130,14 +1160,14 @@ modified:
   unsaved: Ваші зміни не збережено!
 modpack:
   author: Автор
-  authorHint: Ім'я автора або команди
+  authorHint: Ім'я творця або команди цього модпака
   description: Опис
-  descriptionHint: Детальний опис модпака у форматі Markdown
+  descriptionHint: Короткий опис того, що містить цей модпак
   dropHint: Перетягніть сюди zip-файл модпаку для імпорту
   emitCurseforge: Експортувати CurseForge (.zip)
-  emitCurseforgeDescription: Стандартний zip-архів модпака для CurseForge
+  emitCurseforgeDescription: Стандартний zip-архів модпака для CurseForge.
   emitModrinth: Експортувати Modrinth (.mrpack)
-  emitModrinthDescription: Офіційний полегшений формат зі швидким завантаженням через CDN
+  emitModrinthDescription: Офіційний полегшений формат зі швидким завантаженням через CDN.
   emitModrinthStrict: Сувора політика доменів Modrinth
   emitModrinthStrictDescription: Дозволяти завантаження лише з перевірених джерел (Modrinth, GitHub, GitLab)
   emitPackwiz: Експортувати модпак Packwiz
@@ -1148,7 +1178,7 @@ modpack:
   exportSkippedFiles: '{count} недоступних або заблокованих файлів було пропущено'
   exportFailed: Не вдалося експортувати модпак
   skippedFilesDialogTitle: Деякі файли не вдалося експортувати
-  skippedFilesDialogDescription: Модпак створено, але {count} файлів було пропущено
+  skippedFilesDialogDescription: Модпак створено, але {count} файлів було пропущено.
   skippedReasonEperm: Доступ заборонено (заблоковано системою або іншим процесом)
   skippedReasonEbusy: Файл використовується іншою програмою
   skippedReasonEnoent: Файл не знайдено або пошкоджено
@@ -1156,7 +1186,7 @@ modpack:
   openExportFolder: Відкрити папку з модпаком
   closeDialog: Зрозуміло
   exportDirectory: Каталог для збереження
-  exportDirectoryDescription: Папка, в яку буде збережено готовий файл збірки
+  exportDirectoryDescription: Папка, в яку буде збережено готовий файл збірки.
   includeAssets: Включити ресурси
   includes: Файли для включення
   expandAll: Розгорнути всі папки
@@ -1375,12 +1405,14 @@ modrinth:
     required: Обов'язково
     unsupported: Не підтримується
     all: Всі
+    curseforgeHint: "Працює лише для результатів Modrinth: CurseForge не надає інформації про client/server."
   externalResources: Зовнішні ресурси
   featuredVersions: Рекомендовані версії
   followedProjects: Відстежувані проєкти
   followers: Підписників
   gallery: Галерея
   gameVersions:
+    any: Будь-яка версія
     name: Версії гри
     snapshots: Знімки стану
     releases: Релізи
@@ -1860,7 +1892,7 @@ server:
   bindUpstream: Прив'язати як апстрім
   boundUpstream: Апстрім сервера прив'язано
   boundUpstreamHint: Цей екземпляр слідує версії Minecraft прив'язаного сервера.
-  creationHint: Будь ласка, заповніть адресу сервера та пропінгуйте сервер
+  creationHint: Будь ласка, заповніть адресу сервера та пропінгуйте сервер.
   editServer: Редагувати сервер
   emptyHint: У servers.dat цього екземпляра ще немає серверів. Додайте один, щоб почати.
   entryCount: '{count} сервер | {count} сервери | {count} серверів'
@@ -1899,6 +1931,10 @@ server:
   clearLog: Очистити журнал
   log: Журнал сервера
   logWaiting: Вивід сервера з'явиться тут після запуску.
+  logMatches: 'Знайдено збігів: {count}'
+  logNoMatches: Збігів не знайдено
+  logMatchesTruncated: Показано останні {shown} із {total} збігів
+  logWindowHint: Показано останні {shown} із {total} рядків
   remoteActionSuccess: Готово.
   remoteAdmin: Керування віддаленим сервером
   remoteAuthMethod: Автентифікація
@@ -1993,7 +2029,7 @@ server:
   targetRemoteHint: Підключення, встановлення, запуск та моніторинг сервера через SSH.
   unbindUpstream: Відв'язати
   unknown: Невідомий сервер
-  unknownDescription: Невідомий сервер. Будь ласка, оновіть
+  unknownDescription: Невідомий сервер. Будь ласка, оновіть.
   unpin: Відкріпити
   upload: Завантажити сервер
   upstreamUpToDate: Ваш екземпляр відповідає серверу ({version}).
@@ -2006,6 +2042,56 @@ server:
   worldPreserve: Зберегти світ на цілі
   targetTogether: "XMCL Together"
   targetTogetherHint: "Керований хмарний сервер через XMCL Together — розгорніть збірку цього екземпляра й платіть лише під час роботи."
+  closeWhileRunningTitle: Сервер усе ще працює
+  closeWhileRunningBody: Виділений сервер усе ще працює. Якщо ви вийдете зараз, він продовжить працювати у фоновому режимі, і лаунчер більше не зможе ним керувати після повторного відкриття. Його доведеться зупиняти вручну, наприклад через диспетчер завдань системи.
+  closeWhileRunningQuit: Усе одно вийти
+  closeWhileStartingTitle: Сервер запускається
+  closeWhileStartingBody: Виділений сервер запускається. Якщо ви вийдете зараз, запуск буде перервано і сервер може не запуститися.
+  installPack: 'Встановити сервер'
+  versionsTab: Версії
+  upstreamStatusUpToDate: Актуальна версія
+  upstreamStatusUpdateAvailable: "Доступне оновлення"
+  viewVersions: Переглянути версії
+  command: 'Команда сервера'
+  sendCommand: 'Надіслати'
+  statusVersionHint: Версія, повідомлена пінгом списку
+  statusUptimeHint: Час із запуску процесу сервера
+  statusPlayersHint: Гравці онлайн vs макс. слоти з пінгу списку
+  statusLatencyHint: Час відгуку пінгу; зелений до 150 мс, помаранчевий до 300 мс, червоний вище
+  usageDiskHint: Місце на диску, яке займають файли сервера
+  statusOnlineHint: Живий пінг списку серверів до адреси прив'язки
+  usageMemoryHint: Споживання RAM процесом сервера
+  usageCpuHint: Частка CPU-ємності машини, яку використовує процес сервера
+  usageCpu: ЦП {percent}
+  uptime: Час роботи {uptime}
+  usageTitle: Навантаження Сервера
+  usageMemory: "{used} з {total} пам'яті"
+  iconTitle: Значок сервера
+  iconHint: Відображається як значок у списку серверів у грі. Створюється як server-icon.png під час наступного запуску. Якщо порожньо — береться значок інстансу.
+  iconPick: Вибрати зображення…
+  join: Приєднатися
+  joinWith: Приєднатися через
+  statusTitle: Статус Сервера
+  statusOnline: Онлайн
+  statusOffline: Офлайн
+  statusUnknown: Ще не перевірялося
+  statusPlayers: "{online}/{max} гравців"
+  statusLatency: "{ms} мс"
+  statusRefresh: Оновити статус
+  processExited: 'Процес сервера завершився ({status}).'
+  packVersionsHint: 'Сервер встановлено і готовий до запуску.'
+  packBundledHint: 'Файли сервера ще не встановлено. Використайте «Встановити», щоб завантажити їх, або запустіть сервер — вони встановляться під час першого запуску.'
+  packLoaderHint: 'Для цієї збірки потрібен завантажувач модів. Виберіть потрібні версії Minecraft та завантажувача; завантажувач буде встановлено під час запуску сервера.'
+  packLoaderIncomplete: 'Встановлення сервера було перервано або не вдалося. Використайте «Встановити», щоб повторити спробу з тією самою версією.'
+  copyAddress: 'Копіювати адресу'
+  difficulty: 'Складність'
+  failedToStart: 'Сервер несподівано завершився. Перевірте лог вище та теку crash-reports для подробиць.'
+  forceStop: 'Примусова зупинка'
+  tabTitle: 'Виділений сервер'
+  portInUse: 'Порт {port} уже зайнятий. Сервер може не запуститися.'
+  propertiesSaved: 'Збережено.'
+  propertiesTitle: 'Властивості сервера'
+  whitelist: 'Білий список'
 serverStatus:
   nohost: Не вдалося знайти хост!
   ping: Пінг...
@@ -2038,9 +2124,12 @@ setting:
     title: Власний CSS
     warning: Власний CSS дозволяє налаштувати будь-який аспект лаунчера. Будьте обережні при вставленні CSS з ненадійних джерел, оскільки це може змінити інтерфейс.
   about: Про
+  aboutHint: "Перевірка оновлень, ліцензійна інформація та вклад учасників."
   advancedJavaOptions: Розширені параметри Java
   advancedSettings: Розширені налаштування
   advancedSettingsHint: Небезпечна зона - скидання або керування даними лаунчера
+  aiAgentApiProtocol: Протокол API
+  aiAgentApiProtocolDescription: Виберіть протокол зв'язку, який використовує користувацька кінцева точка агента.
   aiAgentApiKey: API key AI Agent
   aiAgentApiKeyDescription: Налаштуйте OpenAI-сумісного провайдера, наприклад OpenAI або gateway для Claude. Ключ зберігається локально на цьому пристрої.
   aiAgentApiKeyPlaceholder: Введіть ваш API ключ (sk-...)
@@ -2050,11 +2139,12 @@ setting:
   aiAgentModelPlaceholder: gpt-5.6 або claude-sonnet-4-5
   aiAgentModel: Модель AI Agent
   aiAgentModelDescription: Назва моделі для запитів chat completion.
+  aiAgentProviderTitle: Постачальник ШІ
   apiSets:
     auto: Автоматично (визначається мережею)
     official: Офіційний (Mojang)
   appearance: Зовнішній вигляд
-  appearanceDescription: Налаштування зовнішнього вигляду лаунчера
+  appearanceDescription: Налаштування зовнішнього вигляду лаунчера.
   appxUpdateHint: Лаунчер завантажить та виконає інсталятор. Якщо спливаюче вікно інсталятора не вдалося, будь ласка, запустіть його вручну.
   authenticationSettings: Автентифікація
   backdropBlur: Розмиття фонів
@@ -2062,14 +2152,15 @@ setting:
   backgroundColorAboveDescription: Це зробить колір фону видимим поверх фонового зображення або відео.
   backgroundImage: Фонове зображення
   backgroundImageClear: очистити
-  backgroundImageDescription: Вибрати зображення як фон або очистити
+  backgroundImageDescription: Вибрати зображення як фон або очистити.
   backgroundImageFit:
     contain: Вмістити
     cover: Покрити
     name: Підгонка зображення
   backgroundImageUrl: URL зображення
   backgroundImageUrlPlaceholder: Введіть URL-адресу HTTP/HTTPS для зображення
-  backgroundMusic: Фонова музика теми
+  backgroundMusic: Фонова музика
+  backgroundMusicDescription: Відтворює додані URL музики як фоновий звук, доки активна поточна тема.
   backgroundMusicUrl: URL-адреса музики
   backgroundMusicUrlPlaceholder: Введіть URL-адресу HTTP/HTTPS для музики
   backgroundType: Тип фону
@@ -2081,11 +2172,11 @@ setting:
     particle: Частинки
     video: Відео
   backgroundVideo: Фонове відео
-  backgroundVideoDescription: вибрати або очистити відео
+  backgroundVideoDescription: вибрати або очистити відео.
   backgroundVideoUrl: URL відео
   backgroundVideoUrlPlaceholder: Введіть URL-адресу HTTP/HTTPS для відео
   backgroundVideoVolume: Гучність відео
-  backgroundVideoVolumeDescription: Перетягніть, щоб налаштувати гучність відео
+  backgroundVideoVolumeDescription: Перетягніть, щоб налаштувати гучність відео.
   changeRootLocation: Змінити
   checkUpdate: Перевірити оновлення
   colorTheme:
@@ -2102,9 +2193,9 @@ setting:
     sideBarColor: Колір бічної панелі
     warningColor: Колір попередження
   darkTheme: Тема
-  darkThemeDescription: Виберіть між темною або світлою темою
+  darkThemeDescription: Виберіть між темною або світлою темою.
   developerMode: Режим розробника
-  developerModeDescription: Режим розробника призначений для тестування ваших власних модів
+  developerModeDescription: Режим розробника призначений для тестування ваших власних модів.
   apiEnvironment: Середовище API
   apiEnvironmentDescription: Виберіть середовище бекенду XMCL для підключення. Staging використовує ізольовані тестові сервери та окремі сесії облікового запису; для застосування потрібен перезапуск.
   apiEnvironmentOverriddenDescription: Керується змінною середовища XMCL_API_ENV для цієї сесії.
@@ -2115,24 +2206,27 @@ setting:
   apiEnvironmentRestartHint: 'Перезапустіть XMCL, щоб застосувати нове середовище API.'
   apiEnvironmentRestartNow: Перезапустити зараз
   disableTelemetry: Вимкнути телеметрію
-  disableTelemetryDescription: XMCL збиратиме події запуску гри та входу користувачів.
+  disableTelemetryDescription: Припиняє надсилання XMCL подій використання, таких як запуски ігор і входи в систему.
   enableDedicatedGPUOptimization: Призначити дискретну відеокарту
   enableDedicatedGPUOptimizationDescription: Ця опція призначить дискретну відеокарту процесу Minecraft.
   enableDiscord: Увімкнути присутність Discord
-  enableDiscordDescription: Це оновить статус Discord до лаунчера
+  enableDiscordDescription: Підключає Discord Rich Presence, щоб показувати вашу активність XMCL у профілі.
   enableSandbox: Увімкнути пісочницю процесів
   enableSandboxDescription: Ізолювати процеси Minecraft за допомогою пісочниці ОС (AppContainer / Seatbelt / Bubblewrap) для захисту конфіденційних файлів.
+  moveToTrash: Переміщувати видалені елементи до кошика
+  moveToTrashDescription: Видалені екземпляри, збереження та інші файли переміщуються до системного кошика, щоб їх можна було відновити, замість безповоротного видалення.
   enterUrl: Введіть URL
   exportSettings: Експорт налаштувань
-  exportSettingsHint: Зберегти поточні налаштування у файл
+  exportSettingsHint: Зберегти поточні налаштування у файл.
   general: Загальні
+  generalHint: "Мова лаунчера, місце зберігання, поведінка при видаленні, пісочниця та параметри розробника."
   githubRelease: Реліз на Github
   globalJava: Бажана Java
   globalJavaHint: В автоматичному режимі спочатку використовується ця Java, і лише за несумісності з версією гри відбувається перехід до автовизначення.
-  globalSetting: Глобальні налаштування екземпляра
+  globalSetting: Параметри примірників за замовчуванням
   globalSettingHint: Екземпляр використовуватиме ці налаштування за замовчуванням.
   importSettings: Імпорт налаштувань
-  importSettingsHint: Завантажити налаштування з раніше експортованого файлу
+  importSettingsHint: Завантажити налаштування з раніше експортованого файлу.
   installJava: Встановити Java
   instanceTheme:
     activeDescription: |-
@@ -2142,7 +2236,8 @@ setting:
       Увімкніть спеціальну тему для цього екземпляра.
       Це створить копію поточної глобальної теми.
     name: Тема екземпляра
-  java: Налаштування Java
+  java: "Java"
+  javaHint: "Java за замовчуванням, виділення пам'яті та аргументи JVM."
   javaInstaller:
     noCompatibleBuilds: Сумісних збірок Java не знайдено.
     retry: Спробувати ще раз
@@ -2154,12 +2249,12 @@ setting:
   javaVmOptionsMergeModeMerge: Об'єднувати глобальні параметри JVM та параметри профілю Java
   javaVmOptionsMergeModeOnly: Використовувати лише параметри JVM профілю Java
   language: Мова
-  languageDescription: Мова відображення
+  languageDescription: Мова відображення інтерфейсу лончера.
   latestVersion: Остання версія
   layout:
     default: Типовий макет
     focus: Макет фокусування
-  layoutDescription: Налаштування розміщення елементів головного екрана
+  layoutDescription: Налаштування розміщення елементів головного екрана.
   layoutTitle: Макет інтерфейсу
   expandNewInstances: 'Відкривати нові екземпляри в розгорнутому вигляді'
   expandNewInstancesDescription: 'Нові екземпляри відкриваються з розгорнутою панеллю. Вигляд наявних екземплярів не зміниться.'
@@ -2169,10 +2264,10 @@ setting:
   linuxEnableDedicatedGPUOptimization: Оптимізація дискретної відеокарти (Linux)
   linuxEnableDedicatedGPUOptimizationDescription: Запускати гру на потужнішій дискретній GPU через prime-run/DRI_PRIME.
   linuxTitlebar: Нативний заголовок вікна
-  linuxTitlebarDescription: Використовувати нативний заголовок вікна Linux для лаунчера
+  linuxTitlebarDescription: Використовувати нативний заголовок вікна Linux для лаунчера.
   location: Розташування сховища
   linkedDirectoriesPrimary: Основна
-  linkedDirectoriesDescription: Керуйте основною текою даних та підключайте додаткові теки Minecraft, щоб напряму завантажувати їхні збірки, моди й збереження без копіювання
+  linkedDirectoriesDescription: Керуйте основною текою даних та підключайте додаткові теки Minecraft, щоб напряму завантажувати їхні збірки, моди й збереження без копіювання.
   linkedDirectoriesAdd: Додати теку
   linkedDirectoriesScanAll: Пересканувати всі
   linkedDirectoriesScan: Пересканувати теку
@@ -2197,7 +2292,8 @@ setting:
   migrateFromOther: Імпортувати з іншого лаунчера
   minecraftOptions: Налаштування Minecraft
   name: Глобальне налаштування | Глобальні налаштування
-  network: Мережеві налаштування
+  network: "Мережа"
+  networkHint: "Дзеркала завантажень, налаштування прокси та ліміт одночасних задач."
   newsPosition: Позиція блоку новин
   officialWebsite: Офіційний вебсайт
   particleMode:
@@ -2206,10 +2302,12 @@ setting:
     push: Відштовхування
     remove: Видалення
     repulse: Відштовхування (сильне)
-  particleModeDescription: Виберіть поведінку частинок при натисканні
+  particleModeDescription: Виберіть поведінку частинок при натисканні.
+  privacyPresence: "Приватність і присутність"
+  privacyPresenceDescription: "Керуйте тим, яка інформація залишає ваш комп'ютер: телеметрія, приватність під час стрімів і Discord Rich Presence."
   quickLaunchSettings: Швидкий запуск
   replaceNative: Замінити нативні бібліотеки
-  replaceNativeDescription: Замінити нативні бібліотеки відповідно до архітектури вашого комп'ютера.
+  replaceNativeDescription: Замініть нативні бібліотеки на ті, що відповідають архітектурі вашого пристрою. Потрібно лише на пристроях ARM і лише для версій Minecraft старіших за 1.19, вбудовані нативні бібліотеки яких не підтримують ARM.
   replaceNatives:
     all: Усі
     legacy: Лише застарілі версії
@@ -2231,15 +2329,15 @@ setting:
   showRootLocation: Показати
   sidebarAlign: Вирівнювання бічної панелі
   sidebarAutoHide: Автоматично приховувати бічну панель
-  sidebarAutoHideHint: Автоматично приховує бічну панель, коли миша віддаляється
+  sidebarAutoHideHint: Автоматично приховує бічну панель, коли миша віддаляється.
   sidebarClassic: Класичний
   sidebarNotch: Notch
   sidebarPosition: Позиція бічної панелі
   sidebarScale: Масштаб бічної панелі
   sidebarShowOnlyPinned: Показувати лише закріплені
-  sidebarShowOnlyPinnedHint: Показувати лише закріплені екземпляри на бічній панелі
+  sidebarShowOnlyPinnedHint: Показувати лише закріплені екземпляри на бічній панелі.
   sidebarStyle: Стиль бічної панелі
-  sidebarStyleHint: Виберіть між класичним та сучасним дизайном
+  sidebarStyleHint: Виберіть між класичним та сучасним дизайном.
   sidebarTabLayout: Макет
   sidebarTabItems: Іконки та порядок
   sidebarTabTools: Інструменти
@@ -2252,25 +2350,29 @@ setting:
   sidebarShapeCircle: Круглі
   sidebarShapeSquare: Квадратні
   sidebarCompact: Компактний режим
-  sidebarCompactHint: Вужча бічна панель із меншими відступами між іконками
+  sidebarCompactHint: Вужча бічна панель із меншими відступами між іконками.
   sidebarShowDividers: Показувати роздільники
-  sidebarShowDividersHint: Відображати розділювальні лінії між секціями панелі
+  sidebarShowDividersHint: Відображати розділювальні лінії між секціями панелі.
   sidebarShowInstances: Показувати список збірок
-  sidebarShowInstancesHint: Відображати екземпляри та папки безпосередньо на бічній панелі
+  sidebarShowInstancesHint: Відображати екземпляри та папки безпосередньо на бічній панелі.
+  sidebarModpackVersion: Показувати версію модпака
+  sidebarModpackVersionDescription: Показувати записану версію модпака після назви інстанса. Інстанси без записаної версії зберігають звичайну назву.
   sidebarShowAddInstance: Кнопка додавання збірки
-  sidebarShowAddInstanceHint: Показувати кнопку швидкого створення екземпляра (+) на панелі
+  sidebarShowAddInstanceHint: Показувати кнопку швидкого створення екземпляра (+) на панелі.
   sidebarNotchStyle: Тип панелі Notch
   sidebarNotchFloating: Плаваюча
   sidebarNotchAttached: Притиснута до краю
   sidebarNotchShowTrigger: Індикатор на краю екрана
-  sidebarNotchShowTriggerHint: Показувати тонку мітку біля краю, коли панель Notch прихована
+  sidebarNotchShowTriggerHint: Показувати тонку мітку біля краю, коли панель Notch прихована.
   sidebarNotchHideDelay: Затримка приховування
   sidebarNotchMaxInstances: Кількість видимих збірок
   sidebarAlwaysVisible: Завжди видно
   sidebarDragHint: Перетягуйте елементи тут або прямо на бічній панелі, щоб змінити порядок чи секцію. Кнопка налаштувань завжди видима.
-  sidebarDragNotchHint: Тягніть, щоб вільно перемістити панель, або підведіть до краю для закріплення
+  sidebarDragNotchHint: Тягніть, щоб вільно перемістити панель, або підведіть до краю для закріплення.
   sidebarSectionTop: Верхня секція
   sidebarSectionBottom: Нижня секція
+  sidebarSectionEmpty: "У цьому розділі немає елементів."
+  sidebarSectionEmptyTools: "Додаткові інструменти ще не ввімкнено. Увімкніть їх на вкладці «{tab}»."
   sidebarMoveUp: Перемістити вище
   sidebarMoveDown: Перемістити нижче
   sidebarSwapSection: Перенести в іншу секцію
@@ -2295,20 +2397,20 @@ setting:
   sidebarHoverScale: Масштаб
   sidebarHoverLift: Підйом
   sidebarShowBorder: Скляна рамка
-  sidebarShowBorderHint: Тонка напівпрозора рамка навколо бічної панелі
+  sidebarShowBorderHint: Тонка напівпрозора рамка навколо бічної панелі.
   sidebarAutoHideShortcutHint: Автоматично ховати без наведення (Alt+S щоб показати)
   sidebarExport: Експорт
   sidebarExportCopied: Скопійовано
   sidebarImport: Імпорт
   sidebarImportPlaceholder: Вставте експортований JSON конфігурації панелі...
-  sidebarImportHint: Вставте раніше збережену JSON-конфігурацію для застосування
+  sidebarImportHint: Вставте раніше збережену JSON-конфігурацію для застосування.
   sidebarImportInvalid: Некоректний формат JSON конфігурації
   sidebarImportApply: Застосувати
   sidebarCategoryAll: Усі
   sidebarCategoryInstance: Збірка
   sidebarCategoryUtility: Інструменти
   streamerMode: Режим стрімера
-  streamerModeDescription: Це приховає вашу приватну інформацію, таку як електронна пошта, в лаунчері.
+  streamerModeDescription: Приховує дані облікового запису, например e-mail, у лончері під час стриму або запису.
   theme:
     dark: Темна тема
     light: Світла тема
@@ -2330,7 +2432,7 @@ setting:
   useBmclAPI: Використовувати BMCL API
   useBmclAPIDescription: Використовуйте BMCLAPI для завантаження Minecraft, якщо ви перебуваєте в материковому Китаї. (Це не вплине на вас, якщо ви не в материковому Китаї)
   useProxy: HTTP-проксі
-  useProxyDescription: Адреса проксі-сервера для HTTP-запитів
+  useProxyDescription: Адреса проксі-сервера для HTTP-запитів.
   viewBackgroundMusic: Переглянути музику
   setAsBackground:
     global: Встановити як тло лаунчера
@@ -2342,7 +2444,7 @@ setting:
   aiAgentApiKeyNotNeededHint: При активній підписці XMCL запити обробляються автоматично через захищений шлюз.
   aiAgentCustom: Власний постачальник ШІ
   agentControl: Керування агентом
-  agentControlDescription: Локальний MCP-сервер на цьому комп’ютері. Він не входить в обліковий запис і не читає токени. Локальний клієнт може використовувати екземпляри лаунчера та редагувати файли в них.
+  agentControlDescription: "Налаштуйте постачальника ШІ вбудованого агента та loopback-сервер MCP на цьому комп'ютері.\nСервер не входить у систему і не читає токени облікових записів. Локальний клієнт може використовувати примірники лончера та редагувати файли в них."
   agentControlEnabled: Увімкнути керування агентом
   agentControlEnabledDescription: Слухає 127.0.0.1, поки лаунчер працює. Вимкнення зупиняє сервер.
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED замінює цей перемикач.
@@ -2351,11 +2453,12 @@ setting:
   agentControlPortEnv: XMCL_AGENT_CONTROL_PORT використовує порт {port}.
   agentControlEndpoint: Кінцева точка
   agentControlEndpointOff: Не слухає
+  agentControlServerTitle: Сервер MCP
   multiplayerTransport: Транспорт для Together
   multiplayerTransportDescription: Виберіть реалізацію WebRTC для зв'язку в Together. Зміна транспорту відключить активні з'єднання.
-  aboutBmclDescription: BMCL API надає швидкі та надійні дзеркала завантажень
+  aboutBmclDescription: BMCL API надає швидкі та надійні дзеркала завантажень.
   aboutContributors: 🧑‍💻 Автори та контриб'ютори 🧑‍💻
-  aboutDenoDescription: XMCL використовує надійну платформу Deno Deploy для хмарних сервісів
+  aboutDenoDescription: XMCL використовує надійну платформу Deno Deploy для хмарних сервісів.
   aboutLicense: ЛІЦЕНЗІЯ MIT
   aboutLicenseInfo: Безкоштовний цифровий підпис коду для Windows надано SignPath.io, сертифікат від SignPath Foundation
   aboutSponsors: 😇 Спонсори проєкту 😇
@@ -2395,9 +2498,9 @@ setting:
     sortDescending: "Z–A"
 settingLabel:
   global: Глобальний
-  globalHint: Це налаштування буде слідувати глобальним налаштуванням
+  globalHint: Це налаштування буде слідувати глобальним налаштуванням.
   local: Локальний
-  localHint: Це налаштування змінено поточним екземпляром
+  localHint: Це налаштування змінено поточним екземпляром.
 setup:
   layout:
     description: Based on your previous launcher and playstyles, here is the layout we recommend. You can pick any option below.
@@ -2533,7 +2636,7 @@ shaderPack:
   manage: Керувати пакетами шейдерів
   name: Пакет шейдерів
   noShaderMod: Мод для шейдерів не встановлено
-  noShaderModHint: Ви не можете використовувати шейдери без мода для шейдерів
+  noShaderModHint: Ви не можете використовувати шейдери без мода для шейдерів.
   noShaderModInstallHint: Вам потрібно встановити один з наступних модів, щоб завантажити пакет шейдерів.
   searchHint: Шукати пакет шейдерів
   selectSearchHint: Введіть назву для пошуку шейдерпаків
@@ -2556,6 +2659,7 @@ shaderPack:
     writtenTo: "Створено {file} у {dir} з {count} новими перекладами"
     disclosure: "Після запуску відсутні мовні рядки шейдерпака надсилаються налаштованому вами ШІ-провайдеру. Оригінал залишається незмінним. Виберіть перекладений ZIP у грі, щоб скористатися ним. Повторний переклад перезаписує копію з тією самою назвою."
 shared:
+  open: 'Відкрити'
   collapse: Згорнути
   expand: Розгорнути
   showInFolder: Показати в папці
@@ -2587,6 +2691,7 @@ shared:
   keepSelected: Залишити вибране
   manage: Керувати модами
   more: "Ще"
+  clearAll: "Очистити все"
   name: Назва
   next: Далі
   'no': Ні
@@ -2607,6 +2712,7 @@ shared:
   copied: Скопійовано
   copy: Копіювати
   loading: 'Завантаження...'
+  installing: 'Встановлення'
 sidebar:
   pin: Закріпити
   unpin: Відкріпити
@@ -2765,10 +2871,13 @@ tutorial:
   settings:
     javaDescription: Налаштуйте середовище Java за замовчуванням, бажаного постачальника Java, виділення памʼяті та аргументи запуску JVM. Тут також можна встановити Java від різних постачальників.
     navDescription: Перемикайтеся між основними, візуальними, глобальними ігровими та мережевими налаштуваннями.
-    generalDescription: Налаштуйте мову лаунчера, каталог даних, канали оновлень та параметри запуску.
+    generalDescription: "Налаштуйте мову лаунчера, каталог даних, поведінку при видаленні, пісочницю процесів і параметри розробника."
+    agentControlDescription: "Увімкніть MCP-сервер, задайте порт і кінцеву точку та підключіть постачальника ШІ."
     appearanceDescription: Налаштуйте тему, шпалери, акцентні кольори та стиль інтерфейсу.
+    backupDescription: "Створіть резервну копію налаштувань та екземплярів або відновіть її з файлу."
     globalDescription: Встановіть стандартну версію Java, виділення пам'яті та аргументи JVM.
     networkDescription: Налаштуйте дзеркала завантаження, параметри проксі та обмеження завдань.
+    privacyPresenceDescription: "Керуйте телеметрією, режимом стрімера та Discord Rich Presence в одному місці."
   shaderpack:
     searchTitle: Пошук шейдерпаків
     searchDescription: Шукайте шейдерпаки на Modrinth, CurseForge або в локальному кеші.
@@ -2795,7 +2904,9 @@ unresolvedFiles:
   via: через {source}
 upstream:
   downgrade: Понизити версію
+  noServerFiles: Немає серверних файлів для цієї версії
   onlyShowCurrentVersion: Показувати лише поточну версію Minecraft
+  serverFile: Файл сервера
   update: Оновити
 user:
   demo: "Демо"
@@ -3112,7 +3223,7 @@ bigPicture:
   newsSubtitle: Останні новини Minecraft та статті блогу XMCL
   newsEmpty: Новин наразі немає
   randomInstance: Випадкова збірка
-  randomInstanceHint: Перейти до випадкової збірки з вашої бібліотеки
+  randomInstanceHint: Перейти до випадкової збірки з вашої бібліотеки.
   totalPlaytime: Загальний час гри
   aiAssistant: ШІ-асистент
   aiAssistantDesc: Попросіть ШІ встановити моди, виправити краші або налаштувати збірки
@@ -3120,7 +3231,7 @@ bigPicture:
   selectControllerTitle: Вибір контролера
   selectControllerHint: 'Підключено контролерів: {count} — оберіть, яким керувати Big Picture.'
   switchController: Змінити контролер
-  switchControllerHint: Перемкнути активний геймпад
+  switchControllerHint: Перемкнути активний геймпад.
   controllerSlot: 'Контролер №{index}'
   pcNoticeTitle: Створено для геймпадів та ТБ
   pcNoticeBody: Геймпад не підключено. Режим Big Picture найкраще підходить для гри з контролером, але ви все одно можете користуватися клавіатурою й мишею або повернутися у звичайний режим.
@@ -3184,15 +3295,15 @@ bigPicture:
   noScreenshotsAvailable: У цьому екземплярі ще немає скріншотів
   noThemeBgAvailable: Для цього екземпляра не встановлено фону в темі
   resetDefaultBg: Скинути за замовчуванням
-  newInstanceTitle: Створення гри
+  newInstanceTitle: Створити екземпляр
   newInstanceDesc: Оберіть завантажувач модів та версію для нового екземпляра
   editionToggle: Версія гри
   loaderTitle: Завантажувач модів
   mcVersion: Версія Minecraft
-  createGame: Створити гру
+  createGame: Створити
   creatingGame: Створення…
   accountSwitcherTitle: Акаунти
-  accountSwitcherHint: Оберіть активний акаунт або додайте новий
+  accountSwitcherHint: Оберіть активний акаунт або додайте новий.
   currentAccount: Поточний
   tokenExpired: Термін дії закінчився
   addAccount: Додати новий акаунт
@@ -3494,7 +3605,7 @@ dedicatedServer:
   lodgeBrandTitle: "Together Lodge"
   lodgeBrandSubtitle: "Pay-as-you-play dedicated cloud server with saved worlds & one-click modpack deployment."
   expectedPlayersLabel: "Expected players"
-  expectedPlayersHint: "Pick your group size — specs scale automatically"
+  expectedPlayersHint: "Pick your group size — specs scale automatically."
   expectedPlayersRange: "{range} players"
   playerTierCampShort: "Vanilla & light mods"
   playerTierLodgeShort: "Modded & standard"
@@ -3788,3 +3899,13 @@ forgeZip:
   enable: "Індексувати ZIP-пакети ресурсів"
   description: "Під час наступного запуску Java-агент створить індекс у пам’яті для швидшого пошуку ресурсів."
   unsupported: "Потрібен {loader} для Minecraft {versions}"
+
+
+importServerModpack:
+  name: Імпортувати серверний модпак
+  fromFileSubtitle: "Виберіть .zip-файл сервера"
+  unsupportedSource: "Це джерело не підтримує імпорт серверних пакетів."
+
+notifier:
+  more: "ще {count} сповіщень"
+  clearAll: "Очистити все"

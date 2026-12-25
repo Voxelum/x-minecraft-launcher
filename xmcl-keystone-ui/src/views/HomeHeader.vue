@@ -25,7 +25,7 @@
             fontSize: headerFontSize
           }"
           class="home-title overflow-hidden overflow-ellipsis whitespace-nowrap transition-all"
-        >{{ name || `Minecraft ${version.minecraft}` }}</span>
+        >{{ displayName }}</span>
         <router-view name="route" />
         <div class="flex-grow" />
         <router-view name="actions" v-slot="{ Component }">
@@ -84,13 +84,22 @@ import { useDialog } from '@/composables/dialog'
 import { kDropHandler } from '@/composables/dropHandler'
 import { kInstance } from '@/composables/instance'
 import { AddInstanceDialogKey } from '@/composables/instanceTemplates'
+import { useModpackVersionSuffix } from '@/composables/modpackVersionSuffix'
 import { kCompact } from '@/composables/scrollTop'
 import { injection } from '@/util/inject'
 
 defineProps<{ scrolled: boolean }>()
 
-const { name, runtime: version } = injection(kInstance)
+const { instance, name, path, runtime: version } = injection(kInstance)
 const { t } = useI18n()
+// The recorded modpack version suffix, shared with the sidebar items.
+const { versions: modpackVersions } = useModpackVersionSuffix(path, instance)
+const modpackVersionSuffix = computed(() => {
+  const recorded = modpackVersions.get(path.value)
+  return recorded ? ' - ' + recorded : ''
+})
+const displayName = computed(() => (name.value ? name.value + modpackVersionSuffix.value : 'Minecraft ' + version.value.minecraft))
+
 
 const transitioning = ref(false)
 provide('transitioning', transitioning)

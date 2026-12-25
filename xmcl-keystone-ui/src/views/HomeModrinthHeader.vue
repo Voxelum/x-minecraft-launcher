@@ -1,5 +1,6 @@
 <template>
   <div
+    ref="headerRef"
     class="modrinth-header select-none px-6 pb-0 pt-6"
     :class="{ 'is-scrolled': scrolled }"
     data-testid="modrinth-header"
@@ -8,21 +9,15 @@
     <div class="flex items-center gap-4">
       <div class="modrinth-header__icon flex shrink-0 items-center justify-center overflow-hidden">
         <img
-          v-if="instance.icon"
-          :src="instance.icon"
+          v-if="favicon"
+          :src="favicon"
           alt=""
           class="h-full w-full object-cover"
         >
-        <v-icon
-          v-else
-          size="40"
-        >
-          deployed_code
-        </v-icon>
       </div>
       <div class="flex min-w-0 flex-1 flex-col gap-1">
         <h1 class="m-0 overflow-hidden text-ellipsis whitespace-nowrap text-2xl font-bold">
-          {{ name || `Minecraft ${version.minecraft}` }}
+          {{ displayName }}
         </h1>
         <div class="flex flex-wrap items-center gap-1">
           <AvatarItemList v-if="!showRouteSlots" :items="items" class="modrinth-header__meta" />
@@ -35,7 +30,7 @@
           id="modrinth-header-primary-action-slot"
           class="flex items-center justify-end"
         />
-        <template v-if="!hasContextualPrimaryAction">
+        <template v-if="showClientLaunchButton">
           <HomeLaunchButtonStatus :active="active" />
           <HomeLaunchButton
             compact
@@ -102,6 +97,10 @@ import AvatarItemList from '@/components/AvatarItemList.vue'
 import { useExtensionItemsGamePlay, useExtensionItemsVersion } from '@/composables/extensionItems'
 import { kInstance } from '@/composables/instance'
 import { kInstanceVersion } from '@/composables/instanceVersion'
+import { useModpackVersionSuffix } from '@/composables/modpackVersionSuffix'
+import { useInstanceServerStatus } from '@/composables/serverStatus'
+import { useResizeObserver } from '@vueuse/core'
+import { getInstanceIcon } from '@/util/favicon'
 import { injection } from '@/util/inject'
 import { isBedrockInstance } from '@xmcl/instance'
 import HomeLaunchButton from './HomeLaunchButton.vue'
@@ -109,26 +108,59 @@ import HomeLaunchButtonStatus from './HomeLaunchButtonStatus.vue'
 
 defineProps<{ scrolled?: boolean }>()
 
-const { instance, name, runtime: version } = injection(kInstance)
+const { instance, name, path, runtime: version } = injection(kInstance)
+const { status } = useInstanceServerStatus(instance)
+// Same default-icon resolution as the sidebar and every other surface, so a
+// freshly created instance without an icon shows its builtin default here
+// instead of a placeholder glyph (or a broken raw icon reference).
+const favicon = computed(() => getInstanceIcon(instance.value, instance.value.server ? status.value : undefined))
 const { versionHeader } = injection(kInstanceVersion)
 const isBedrock = computed(() => isBedrockInstance(instance.value))
 const { t } = useI18n()
 const route = useRoute()
+const isServerInstance = computed(() => instance.value.instanceType === 'serverInstance')
+// The recorded modpack version suffix, shared with the sidebar items.
+const { versions: modpackVersions } = useModpackVersionSuffix(path, instance)
+const modpackVersionSuffix = computed(() => {
+  const recorded = modpackVersions.get(path.value)
+  return recorded ? ' - ' + recorded : ''
+})
+const displayName = computed(() => (name.value ? name.value + modpackVersionSuffix.value : 'Minecraft ' + version.value.minecraft))
+
 
 const active = ref(false)
 
 const versionItems = useExtensionItemsVersion(instance, versionHeader)
 const playDataItems = useExtensionItemsGamePlay(instance)
-const items = computed(() => [...versionItems.value, ...playDataItems.value])
+// Dedicated servers have no client play statistics; keep their meta to version info.
+const items = computed(() => isServerInstance.value
+  ? [...versionItems.value]
+  : [...versionItems.value, ...playDataItems.value])
 
-const tabs = computed(() => [
-  { id: 'overview', to: '/', icon: 'dashboard', label: t('setting.modrinthLayoutOverview') },
-  { id: 'settings', to: '/base-setting', icon: 'settings', label: t('baseSetting.title', 2) },
-  { id: 'mods', to: '/mods', icon: 'extension', label: t('mod.name', 2) },
-  { id: 'resourcepacks', to: '/resourcepacks', icon: 'texture', label: t('resourcepack.name', 2) },
-  { id: 'shaderpacks', to: '/shaderpacks', icon: 'gradient', label: t('shaderPack.name', 2) },
-  { id: 'saves', to: '/save', icon: 'public', label: t('save.name', 2) },
-])
+// The version list exists only for markets that publish dedicated-server
+// files through the upstream APIs (Modrinth / CurseForge).
+const showUpstreamVersionsTab = computed(() => {
+  const up = instance.value.upstream
+  return up?.type === 'modrinth-modpack' || up?.type === 'curseforge-modpack'
+})
+
+const tabs = computed(() => isServerInstance.value
+  ? [
+      { id: 'server', to: '/server-instance', icon: 'dns', label: t('server.tabTitle') },
+      ...(showUpstreamVersionsTab.value
+        ? [{ id: 'upstream', to: '/server-upstream', icon: 'history', label: t('server.versionsTab') }]
+        : []),
+      { id: 'settings', to: '/base-setting', icon: 'settings', label: t('baseSetting.serverTitle') },
+      { id: 'mods', to: '/mods', icon: 'extension', label: t('mod.name', 2) },
+    ]
+  : [
+      { id: 'overview', to: '/', icon: 'dashboard', label: t('setting.modrinthLayoutOverview') },
+      { id: 'settings', to: '/base-setting', icon: 'settings', label: t('baseSetting.title', 2) },
+      { id: 'mods', to: '/mods', icon: 'extension', label: t('mod.name', 2) },
+      { id: 'resourcepacks', to: '/resourcepacks', icon: 'texture', label: t('resourcepack.name', 2) },
+      { id: 'shaderpacks', to: '/shaderpacks', icon: 'gradient', label: t('shaderPack.name', 2) },
+      { id: 'saves', to: '/save', icon: 'public', label: t('save.name', 2) },
+    ])
 
 function isActive(to: string) {
   return to === '/' ? route.path === '/' : route.path.startsWith(to)
@@ -139,9 +171,27 @@ const showRouteSlots = computed(() => route.path !== '/' && !route.path.startsWi
 const isBaseSettingRoute = computed(() => route.path.startsWith('/base-setting'))
 const showRouteExtensions = computed(() => showRouteSlots.value || isBaseSettingRoute.value)
 const hasContextualPrimaryAction = computed(() => {
+  // The dedicated server console teleports its own start/stop control here.
+  if (isServerInstance.value) return route.path === '/server-instance'
   if (!isBaseSettingRoute.value) return false
   const target = route.query.target
   return target === 'modpack' || (target === 'server' && !isBedrock.value) || target === 'modrinth-project'
+})
+
+// The client launch flow does not apply to dedicated server instances.
+const showClientLaunchButton = computed(() => !isServerInstance.value && !hasContextualPrimaryAction.value)
+
+// The instance-page modpack sidebar sticks right below this bar; publish its
+// rendered height so the sticky offset tracks theme, DPI and compact mode.
+const headerRef = ref<HTMLElement | null>(null)
+useResizeObserver(headerRef, () => {
+  const height = headerRef.value?.offsetHeight
+  if (height) {
+    document.documentElement.style.setProperty('--modrinth-header-h', `${height}px`)
+  }
+})
+onUnmounted(() => {
+  document.documentElement.style.removeProperty('--modrinth-header-h')
 })
 </script>
 

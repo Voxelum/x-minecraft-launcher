@@ -6,6 +6,7 @@ import {
   getCurseforgeProjectDescriptionModel,
   getCurseforgeProjectFilesModel,
   getCurseforgeProjectModel,
+  serverPackVersionLabel,
   useCurseforgeCategoryI18n,
 } from '@/composables/curseforge'
 import { getCurseforgeChangelogModel } from '@/composables/curseforgeChangelog'
@@ -20,11 +21,13 @@ import { getCurseforgeFileGameVersions, getCursforgeFileModLoaders } from '@/uti
 import { injection } from '@/util/inject'
 import { getSWRV } from '@/util/swrvGet'
 import { FileRelationType } from '@xmcl/curseforge'
-import { TaskState, ProjectMapping, ProjectMappingServiceKey } from '@xmcl/runtime-api'
+import { TaskState, ProjectMapping, ProjectMappingServiceKey, ModpackServiceKey } from '@xmcl/runtime-api'
 import { useI18nSearchFlights } from '@/composables/flights'
 import { useAutoI18nCommunityContent } from '@/composables/i18n'
 import { useService } from '@/composables/service'
 import { watchCommunityTranslation } from '@/composables/watchCommunityTranslation'
+import { useNotifier } from '@/composables/notifier'
+import { getErrorMessage } from '@/util/error'
 
 const props = defineProps<{ id: number }>()
 
@@ -158,6 +161,9 @@ const versions = computed(() => {
       game_versions: getCurseforgeFileGameVersions(v),
       loaders: getCursforgeFileModLoaders(v),
       date_published: v.fileDate,
+      serverPack: !!v.serverPackFileId,
+      serverPackFileId: v.serverPackFileId,
+      alternateFileId: v.alternateFileId,
     }
     result.push(x)
   }
@@ -196,7 +202,7 @@ const onInstall = (v: StoreProjectVersion) => {
 const { instances, selectedInstance } = injection(kInstances)
 const existed = computed(() =>
   instances.value.find(
-    (i) => i.upstream?.type === 'curseforge-modpack' && i.upstream?.modId === props.id,
+    (i) => i.instanceType !== 'serverInstance' && i.upstream?.type === 'curseforge-modpack' && i.upstream?.modId === props.id,
   ),
 )
 const { push } = useRouter()
@@ -216,6 +222,38 @@ const tasks = useTasks((t) => {
 })
 const isDownloading = computed(() => tasks.value.length > 0)
 const installModpack = useModpackInstaller()
+const { installCurseforgeServerPack, installCurseforgeServerFile } = useService(ModpackServiceKey)
+const { notify } = useNotifier()
+async function onInstallServer(version: StoreProjectVersion) {
+  if (!proj.value) return
+  _installing.value = true
+  try {
+    // A release can link several server files (the canonical server pack plus
+    // an additional upload, e.g. Break Out 2.2 ships two); the market button
+    // installs the newest of them by upload date.
+    const modId = proj.value.id
+    const releaseId = Number(version.id)
+    const versionLabel = serverPackVersionLabel(proj.value.name, version.name)
+    const candidates = [...new Set([version.serverPackFileId, version.alternateFileId])]
+      .filter((id): id is number => Number.isSafeInteger(id) && !!id && id > 0 && id !== releaseId)
+    let path: string
+    if (candidates.length > 1) {
+      const files = await Promise.all(candidates.map((id) => clientCurseforgeV1.getModFile(modId, id)))
+      const newest = files.reduce((best, f) => (new Date(f.fileDate).getTime() > new Date(best.fileDate).getTime() ? f : best))
+      path = await installCurseforgeServerFile(modId, newest.id, releaseId, { version: versionLabel })
+    } else if (candidates.length === 1) {
+      path = await installCurseforgeServerFile(modId, candidates[0], releaseId, { version: versionLabel })
+    } else {
+      path = await installCurseforgeServerPack(modId, releaseId, { version: versionLabel })
+    }
+    selectedInstance.value = path
+    await push('/server-instance')
+  } catch (error) {
+    notify({ level: 'error', title: t('server.installPack'), body: getErrorMessage(error) })
+  } finally {
+    _installing.value = false
+  }
+}
 const config = injection(kSWRVConfig)
 
 async function getVersionDetail(version: StoreProjectVersion) {
@@ -266,6 +304,7 @@ async function getVersionDetail(version: StoreProjectVersion) {
     :team-error="undefined"
     :get-version-detail="getVersionDetail"
     @install="onInstall"
+    @install-server="onInstallServer"
     @open="onOpen"
   />
 </template>

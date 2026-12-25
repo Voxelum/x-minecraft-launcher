@@ -314,6 +314,7 @@ const { t } = useI18n()
             icon
             size="small"
             variant="text"
+            rounded="pill"
             :aria-label="t('shared.close')"
             class="text-[rgba(var(--v-theme-on-surface),0.5)] hover:text-[rgb(var(--v-theme-on-surface))]"
             @click="isShown = false"
@@ -827,12 +828,11 @@ const { t } = useI18n()
                 <v-icon size="28" color="primary">add_photo_alternate</v-icon>
               </div>
 
-              <div class="text-sm text-[rgb(var(--v-theme-on-surface))] font-medium">
-                {{
-                  isImageUrl(icon)
-                    ? t('instanceSetting.icon')
-                    : t('shared.browse') || 'Select image or drop file here'
-                }}
+              <div
+                v-if="isImageUrl(icon)"
+                class="text-sm text-[rgb(var(--v-theme-on-surface))] font-medium"
+              >
+                {{ t('instanceSetting.icon') }}
               </div>
               <v-btn variant="text" @click.stop="pickImageFile">
                 {{ t('shared.browse') }}

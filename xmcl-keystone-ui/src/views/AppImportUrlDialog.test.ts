@@ -10,6 +10,15 @@ import { isXmclSharedProfileUrl, ImportUrlDialogKey } from '../composables/modpa
 import { useRetainedDialogs } from '../composables/dialog'
 import { getModpackProviderPath, parseModpackUrlInput, routeModpackUrlInput } from '../composables/modpackUrlInput'
 
+// The compiled dialog setup runs outside a component instance, so the real
+// `useLocaleError` (which reaches vue-i18n's `useI18n`) would refuse to run
+// there. Serve the same key-echoing `t` the global `useI18n` stub provides,
+// keeping every other vue-i18n export intact.
+vi.mock('vue-i18n', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('vue-i18n')>()
+  return { ...actual, useI18n: () => ({ t: (key: string) => key }) }
+})
+
 // Compile the real SFC setup, without a DOM or a second copy of its orchestration.
 // Only the service/router/network boundaries are replaced.
 const source = readFileSync(new URL('./AppImportUrlDialog.vue', import.meta.url), 'utf8')
@@ -22,6 +31,8 @@ const service = {
   createInstance: vi.fn(), editInstance: vi.fn(), installInstanceFiles: vi.fn(),
   getModpackArchiveFiles: vi.fn(),
   fetchSharedProfile: vi.fn(), resolveSharedProfile: vi.fn(),
+  installModrinthServerPack: vi.fn(), installCurseforgeServerPack: vi.fn(),
+  installServerPackFromUrl: vi.fn(),
 }
 const versionInstaller = {
   getInstanceLock: () => ({ runExclusive: (run: () => Promise<void>) => run() }),
@@ -40,7 +51,7 @@ const shown = Vue.ref(false)
 let onShow: (value?: unknown) => void
 const hide = () => { shown.value = false }
 let scope: Vue.EffectScope
-function setup() {
+function setup(param?: unknown) {
   scope = Vue.effectScope()
   const modules: Record<string, unknown> = {
     vue: Vue,
@@ -70,7 +81,7 @@ function setup() {
   }, module, module.exports)
   const state = scope.run(() => module.exports.default.setup({}, { expose: () => {} }))!
   shown.value = true
-  onShow()
+  onShow(param)
   return state
 }
 function deferred<T>() {
@@ -90,6 +101,9 @@ beforeEach(() => {
   vi.stubGlobal('window', { open: vi.fn() })
   vi.stubGlobal('navigator', { clipboard: { readText: vi.fn(), writeText: vi.fn() } })
   service.openModpack.mockResolvedValue({ modpackPath: 'fixture.zip' })
+  service.installModrinthServerPack.mockResolvedValue('server-instance')
+  service.installCurseforgeServerPack.mockResolvedValue('server-instance')
+  service.installServerPackFromUrl.mockResolvedValue('server-instance')
   service.createInstance.mockResolvedValue('new-instance')
   versionInstaller.getInstallInstruction.mockResolvedValue({ runtime: 'fixture' })
   clients.clientModrinthV2.getProject.mockResolvedValue({ title: 'Project' })
@@ -211,6 +225,42 @@ describe('actual URL import dialog orchestration', () => {
     await state.submitModpackUrl()
     await state.confirmVersionSelect()
     expect(install).toHaveBeenCalledWith({ market: MarketType.CurseForge, modId: 12, fileId: 34 })
+  })
+
+  it('routes Modrinth versions to the server pack installer in server mode', async () => {
+    const state = setup({ server: true })
+    state.modpackUrl.value = 'https://modrinth.com/modpack/project'
+    await state.submitModpackUrl()
+    expect(state.dialogStep.value).toBe('version')
+    await state.confirmVersionSelect()
+    expect(service.installModrinthServerPack).toHaveBeenCalledWith('p1', 'v1')
+    expect(install).not.toHaveBeenCalled()
+    expect(state.selectedInstance.value).toBe('server-instance')
+    expect(notify).toHaveBeenCalledWith({
+      level: 'success',
+      title: 'importServerModpack.name',
+      body: 'Project',
+    })
+  })
+
+  it('imports a direct zip URL as a server pack without the client archive flow', async () => {
+    const state = setup({ server: true })
+    const url = 'https://example.com/server-pack.zip'
+    state.modpackUrl.value = url
+    await state.submitModpackUrl()
+    expect(service.installServerPackFromUrl).toHaveBeenCalledWith(url)
+    expect(service.openModpack).not.toHaveBeenCalled()
+    expect(finish).not.toHaveBeenCalled()
+    expect(state.selectedInstance.value).toBe('server-instance')
+  })
+
+  it('rejects client-only sources in server mode with a visible error', async () => {
+    const state = setup({ server: true })
+    state.modpackUrl.value = 'https://www.technicpack.net/modpack/the-pack'
+    await state.submitModpackUrl()
+    expect(state.urlError.value).toBe('importServerModpack.unsupportedSource')
+    expect(service.openModpack).not.toHaveBeenCalled()
+    expect(service.installServerPackFromUrl).not.toHaveBeenCalled()
   })
 
   it('imports direct downloads with provider-like text in the query as archives', async () => {

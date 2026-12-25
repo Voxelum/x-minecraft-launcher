@@ -4,7 +4,9 @@ import { useInstanceContextMenuItems } from '@/composables/instanceContextMenu'
 import { kInstanceLaunchCoordinator } from '@/composables/instanceLaunchCoordinator'
 import { kInstances } from '@/composables/instances'
 import { kLaunchButton } from '@/composables/launchButton'
+import { useRunningServers } from '@/composables/runningServers'
 import { useInjectSidebarSettings } from '@/composables/sidebarSettings'
+import { useModpackVersionSuffix } from '@/composables/modpackVersionSuffix'
 import { getInstanceIcon } from '@/util/favicon'
 import { injection } from '@/util/inject'
 import { useInstanceServerStatus } from '../composables/serverStatus'
@@ -19,16 +21,20 @@ const props = defineProps<{
 
 const { instances, selectedInstance, getInstanceDuplicateFolder } = injection(kInstances)
 const { isLaunching, isRunning, launch } = injection(kInstanceLaunchCoordinator)
+const { isServerRunning } = useRunningServers()
 const { onClick: onLaunchClick } = injection(kLaunchButton)
 const { isInstancePinned } = useInjectSidebarSettings()
 
 const instance = computed(() => instances.value.find((i) => i.path === props.path))
+const { versions: modpackVersions } = useModpackVersionSuffix(computed(() => props.path), instance)
 const isPinned = computed(() => isInstancePinned(props.path))
 const name = computed(() => {
   if (!instance.value) return ''
   const base = instance.value.name || (instance.value.runtime.minecraft ? `Minecraft ${instance.value.runtime.minecraft}` : '')
+  const version = modpackVersions.get(props.path)
+  const withVersion = version ? base + ' - ' + version : base
   const folder = getInstanceDuplicateFolder(instance.value)
-  return folder ? `${base} (${folder})` : base
+  return folder ? withVersion + ' (' + folder + ')' : withVersion
 })
 const runtimes = computed(() => {
   const inst = instance.value
@@ -44,8 +50,6 @@ const runtimes = computed(() => {
   return iconAndVersion
 })
 
-const router = useRouter()
-
 const { select } = injection(kInstance)
 
 const { status } = useInstanceServerStatus(instance)
@@ -58,19 +62,45 @@ const favicon = computed(() => {
 const getContextMenu = useInstanceContextMenuItems(instance)
 
 const route = useRoute()
-const isActive = computed(() => props.path === selectedInstance.value && route.path === '/')
+const router = useRouter()
+const isActive = computed(() => props.path === selectedInstance.value && (route.path === '/' || route.path === '/server-instance'))
 
 const navigate = () => {
-  if (router.currentRoute.value.path !== '/') {
-    router.push('/').then(() => {
-      select(props.path)
-    })
-  } else {
-    select(props.path)
+  // Switching instances keeps the current page/tab when it belongs to the
+  // instance; HomeLayout is the single redirect authority for client <->
+  // server mismatches. Global pages (e.g. /setting) have no instance page to
+  // keep, so return to the instance home before switching.
+  const target = instances.value.find((i) => i.path === props.path)
+  // Warm the lazy dedicated-server panel chunk so switching to a server
+  // instance does not stall on the module load.
+  if (target?.instanceType === 'serverInstance') {
+    void import('./ServerInstance.vue')
   }
+  if (route.matched[0]?.path !== '/') {
+    // Global page: switch the instance first so the committed route always
+    // matches the instance type, then jump straight to the matching home --
+    // an intermediate '/' commit would mount the client overview for a
+    // server instance until the redirect corrects it.
+    select(props.path)
+    void router.replace(target?.instanceType === 'serverInstance' ? '/server-instance' : '/')
+    return
+  }
+  // Re-clicking the already-selected instance returns to its main tab --
+  // the dedicated-server console for servers, the overview for clients --
+  // mirroring a header tab click instead of keeping the open sub-page.
+  if (props.path === selectedInstance.value) {
+    const main = target?.instanceType === 'serverInstance' ? '/server-instance' : '/'
+    if (route.path !== main) void router.push(main)
+    return
+  }
+  select(props.path)
 }
 
 const launchInstance = () => {
+  if (instance.value?.instanceType === 'serverInstance') {
+    navigate()
+    return
+  }
   void launch(props.path, async () => {
     select(props.path)
     await nextTick()
@@ -87,7 +117,7 @@ function onDragStart(event: DragEvent) {
 
 </script>
 <template>
-  <div class="notch-instance-wrapper" draggable="true" @dragstart="onDragStart">
+  <div class="notch-instance-wrapper" :data-instance-path="path" draggable="true" @dragstart="onDragStart">
     <AppSideBarNotchItem
       :image="favicon"
       :tooltip="() => ({ text: name, items: runtimes, direction: props.direction })"
@@ -99,7 +129,7 @@ function onDragStart(event: DragEvent) {
     <div v-if="isLaunching(path)" class="instance-status instance-status--launching">
       <v-progress-circular indeterminate :size="18" :width="2" color="white" />
     </div>
-    <div v-else-if="isRunning(path)" class="instance-status instance-status--running">
+    <div v-else-if="isRunning(path) || isServerRunning(path)" class="instance-status instance-status--running">
       <v-icon :size="11" color="white">play_arrow</v-icon>
     </div>
     <div

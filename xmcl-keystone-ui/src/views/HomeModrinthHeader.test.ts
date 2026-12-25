@@ -4,7 +4,11 @@ import ts from 'typescript'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import * as Vue from 'vue'
 
-function setupModrinthHeader(initialRoute: { path: string; query: Record<string, string | undefined> }, isBedrock = false) {
+function setupModrinthHeader(
+  initialRoute: { path: string; query: Record<string, string | undefined> },
+  isBedrock = false,
+  instanceType = 'client',
+) {
   const route = Vue.reactive(initialRoute)
   const descriptor = parse(readFileSync(new URL('./HomeModrinthHeader.vue', import.meta.url), 'utf8')).descriptor
   const compiled = ts.transpileModule(compileScript(descriptor, { id: 'modrinth-header' }).content, {
@@ -15,6 +19,7 @@ function setupModrinthHeader(initialRoute: { path: string; query: Record<string,
     name: 'Test Instance',
     icon: '',
     edition: isBedrock ? 'bedrock' : 'java',
+    instanceType,
     runtime: { minecraft: '1.21.4' },
   })
 
@@ -27,16 +32,28 @@ function setupModrinthHeader(initialRoute: { path: string; query: Record<string,
     },
     '@/composables/instance': { kInstance: Symbol('instance') },
     '@/composables/instanceVersion': { kInstanceVersion: Symbol('instanceVersion') },
+    '@/composables/modpackVersionSuffix': {
+      useModpackVersionSuffix: () => ({ versions: new Map([['/test-instance', '1.2.3']]) }),
+    },
+    '@/composables/serverStatus': {
+      useInstanceServerStatus: () => ({ status: Vue.ref(undefined) }),
+    },
+    '@/util/favicon': {
+      getInstanceIcon: (inst: { icon?: string; edition?: string }) => inst.icon || 'builtin:default',
+    },
     '@/util/inject': {
       injection: (key: symbol) => {
         if (key.description === 'instance') {
-          return { instance, name: Vue.ref('Test Instance'), runtime: Vue.ref({ minecraft: '1.21.4' }) }
+          return { instance, name: Vue.ref('Test Instance'), path: Vue.ref('/test-instance'), runtime: Vue.ref({ minecraft: '1.21.4' }) }
         }
         return { versionHeader: Vue.ref(undefined) }
       },
     },
     '@xmcl/instance': {
       isBedrockInstance: (inst: { edition?: string }) => inst.edition === 'bedrock',
+    },
+    '@vueuse/core': {
+      useResizeObserver: () => {},
     },
     './HomeLaunchButton.vue': {},
     './HomeLaunchButtonStatus.vue': {},
@@ -92,6 +109,28 @@ describe('HomeModrinthHeader contextual primary action', () => {
   it('does not enable server contextual primary action for Bedrock instances', () => {
     const { state } = setupModrinthHeader({ path: '/base-setting', query: { target: 'server' } }, true)
     expect(state.hasContextualPrimaryAction.value).toBe(false)
+  })
+
+  it('uses dedicated server tabs and hides the client launch button for server instances', () => {
+    const { route, state } = setupModrinthHeader({ path: '/server-instance', query: {} }, false, 'serverInstance')
+
+    expect(state.tabs.value.map((tab: { to: string }) => tab.to)).toEqual(['/server-instance', '/base-setting', '/mods'])
+    // The console page provides its own start/stop control in the header slot.
+    expect(state.hasContextualPrimaryAction.value).toBe(true)
+    expect(state.showClientLaunchButton.value).toBe(false)
+
+    route.path = '/mods'
+    expect(state.hasContextualPrimaryAction.value).toBe(false)
+    expect(state.showClientLaunchButton.value).toBe(false)
+
+    route.path = '/base-setting'
+    expect(state.showClientLaunchButton.value).toBe(false)
+  })
+
+  it('appends the recorded modpack version to the instance page title', () => {
+    const { state } = setupModrinthHeader({ path: '/', query: {} })
+    expect(state.modpackVersionSuffix.value).toBe(' - 1.2.3')
+    expect(state.displayName.value).toBe('Test Instance - 1.2.3')
   })
 
   it('teleports BaseSettingExtension contextual actions into the Modrinth primary action slot', () => {

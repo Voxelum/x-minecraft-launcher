@@ -276,6 +276,9 @@ export interface File {
    */
   isAlternate: boolean
   alternateFileId: number
+  /** The associated server pack, if this file has one. */
+  serverPackFileId?: number
+  isServerPack?: boolean
   dependencies: FileDependency[]
   /**
    * What files inside?

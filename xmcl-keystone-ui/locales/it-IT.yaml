@@ -1,6 +1,6 @@
 AppAddInstanceDialog:
   choiceTitle: Rilevati più profili di lancio. Selezionane uno da importare.
-  createTitle: Crea gioco
+  createTitle: Crea istanza
   serverTitle: Inserisci l'indirizzo del server
 AppShareInstanceDialog:
   editScopeDescription: Seleziona i file che gli altri peer potranno scaricare dopo aver rilevato questo gioco in esecuzione sulla LAN.
@@ -75,14 +75,14 @@ bedrock:
   refresh: Aggiorna
 backup:
   title: Backup e ripristino
-  description: Esegui il backup e ripristina impostazioni, collezioni, temi e istanze di gioco
+  description: Esegui il backup e ripristina impostazioni, collezioni, temi e istanze di gioco.
   launcherData: Dati del launcher
   includeSettingsTitle: Impostazioni del launcher
-  includeSettingsHint: Preferenze generali, lingua, modalità sviluppatore e aspetto
+  includeSettingsHint: Preferenze generali, lingua, modalità sviluppatore e aspetto.
   includeCollectionsTitle: Collezioni salvate
-  includeCollectionsHint: Collezioni di mod e risorse gestite dal launcher
+  includeCollectionsHint: Collezioni di mod e risorse gestite dal launcher.
   includeThemesTitle: Temi e media personalizzati
-  includeThemesHint: Colori del tema, stili CSS personalizzati e sfondi
+  includeThemesHint: Colori del tema, stili CSS personalizzati e sfondi.
   instances: Istanze
   selectAll: Seleziona tutto
   deselectAll: Deseleziona tutto
@@ -146,11 +146,11 @@ backup:
   changeFile: Cambia file
   dataToRestore: Dati da ripristinare
   restoreSettings: Ripristina impostazioni
-  restoreSettingsHint: Sovrascrivi le preferenze attuali con la copia di backup
+  restoreSettingsHint: Sovrascrivi le preferenze attuali con la copia di backup.
   restoreCollections: Ripristina collezioni
-  restoreCollectionsHint: Importa e unisci le collezioni salvate nel launcher
+  restoreCollectionsHint: Importa e unisci le collezioni salvate nel launcher.
   restoreThemes: Ripristina temi e media
-  restoreThemesHint: Reinstalla temi, CSS personalizzato e sfondi
+  restoreThemesHint: Reinstalla temi, CSS personalizzato e sfondi.
   noLauncherDataInBackup: Nessuna impostazione o tema trovato in questo archivio di backup.
   conflictStrategyTitle: Gestione conflitti nomi istanza
   conflictRename: Mantieni esistente e rinomina l’istanza ripristinata (es. name-restored)
@@ -169,7 +169,7 @@ backup:
   portableArchiveNoticeTitle: Backup portatili in un unico file
   portableArchiveNoticeDescription: I backup vengono salvati come singoli archivi .xmclbackup, facili da copiare su USB o sincronizzare nel cloud.
   autoBackupTitle: Backup automatico in background
-  autoBackupDescription: Esegui automaticamente il backup di una o più istanze selezionate in background secondo una pianificazione
+  autoBackupDescription: Esegui automaticamente il backup di una o più istanze selezionate in background secondo una pianificazione.
   autoBackupStatusRunning: Backup in corso...
   autoBackupStatusEnabled: Attivo
   autoBackupStatusDisabled: Disattivato
@@ -201,6 +201,7 @@ backup:
   interval24h: Ogni 24 ore
   keepCount: Conserva gli ultimi {count} backup
 baseSetting:
+  serverTitle: "Impostazioni del server"
   title: Impostazioni di base
   info:
     address: Indirizzo
@@ -220,6 +221,7 @@ baseSetting:
     status: Stato
     stopped: Arrestato
     vanilla: Vanilla
+    starting: Avvio
 browseApp:
   createShortcut: Crea collegamento
   default: DEFAULT
@@ -402,6 +404,9 @@ errors:
     title: Impossibile scrivere nella cartella del launcher
 eula:
   body: cliccando la casella di controllo, indichi la tua accettazione  con l'{eula} di Minecraft.
+  title: EULA di Minecraft
+  review: Visualizza l'EULA di Minecraft
+  accept: Accetta
 exception:
   http: |-
     La richiesta HTTP a {url} non è riuscita. Codice di stato {statusCode}. {code}.
@@ -543,15 +548,24 @@ installVersion:
   json: Installa versione Json
   name: Installa client Minecraft {version}
 instance:
+  authorHint: Il nome del creatore o del team di questa istanza
+  deleteSavesTitle: Questa istanza contiene {count} file di salvataggio. Che cosa deve accadere?
+  deleteSavesShared: Sposta nelle salvataggi condivise
+  deleteSavesSharedHint: I mondi passano nella cartella delle salvataggi condivise e restano disponibili per tutte le istanze.
+  deleteSavesDelete: Elimina con l’istanza
+  deleteSavesDeleteHint: I mondi vengono eliminati definitivamente con l’istanza e non possono essere recuperati.
+  deleteSavesMoveToTrash: Sposta nel cestino con l'istanza
+  deleteSavesMoveToTrashHint: I mondi passano al cestino con l'istanza e possono essere ripristinati da lì.
   changeIcon: Cambia icona
   contents: Contenuto
   current: Istanza corrente
-  delete: Elimina gioco
+  delete: Elimina istanza
   deleteFailed: Impossibile eliminare l'istanza
   deleteFailedPermission: Un altro programma occupava il file
   deleteFile: Elimina i file dell'istanza
   deleteHint: I dati dell'istanza verranno rimossi definitivamente dal disco. Sei sicuro di volerlerlo fare?
-  duplicate: Duplica gioco
+  descriptionHint: Riassunto o descrizione breve di ciò che include questa istanza
+  duplicate: Duplica istanza
   duplicatedName: Nome duplicato
   fileApi: L'URL API del server di sincronizzazione dei file
   fileApiHint: L'URL per sincronizzare i file dell'istanza da un server di configurazione remoto.
@@ -573,7 +587,7 @@ instance:
   mcOptions: Opzioni Minecraft
   mcOptionsHint: Argomenti di avvio aggiuntivi di Minecraft
   name: Nome profilo
-  nameHint: Il nome utilizzato per identificare il gioco
+  nameHint: Il nome di questa istanza
   nameNoCyrillic: Il nome non può contenere caratteri cirillici
   neverPlayed: Mai giocato
   openCrashReportFolder: Apri la cartella del report di arresto anomalo
@@ -582,7 +596,7 @@ instance:
   preExecCommand: Comando di pre-avvio
   preExecCommandHint: Comando da eseguire prima di lanciare Minecraft
   prependCommand: Anteponi comando
-  prependCommandHint: Questo anteporrà questo comando prima di tutti i comandi di avvio
+  prependCommandHint: Antepone questo comando a tutti gli altri comandi di avvio
   requireName: Il nome è obbligatorio
   resolution: Risoluzione della finestra
   resolutionPreset: Preimpostazione della risoluzione
@@ -614,6 +628,8 @@ instance:
   monitorNumber: Monitor {number}
   monitorPrimary: Principale
   deleteHintBedrock: Minecraft Bedrock Edition e tutti i suoi dati verranno completamente eliminati dal computer. Sei sicuro?
+  deleteRunningHint: L'istanza è ancora in esecuzione. Arrestala prima di eliminarla.
+  deleteStartingHint: L'istanza si sta avviando. Attendi il termine dell'avvio o arrestala prima di eliminarla.
   nameInvalidChars: 'Il nome non può contenere questi caratteri: < > : " / \ | ? *'
   namePathTraversal: Il nome non può contenere attraversamenti di percorso ("..")
   nameReservedName: Questo nome è riservato dal sistema e non può essere utilizzato
@@ -659,21 +675,22 @@ instanceInstallSkip:
     Se confermi che i file correnti sono validi, puoi saltare il controllo di convalida.
 instanceSetting:
   disableAuthlibInjector: Disabilita l'iniezione di authlib
-  disableAuthlibInjectorDescription: |-
+  disableAuthlibInjectorDescription: Impedisce a XMCL di installare il plugin authlib-injector da cui dipendono i server di skin di terzi per mostrare le skin in gioco.
     Se si utilizza un sistema di skin di terze parti. L'iniezione di authlib può
       aiutarti a visualizzare la pelle nel gioco.
   disableElyByAuthlib: Disabilita la sostituzione di authlib di ely.by
-  disableElyByAuthlibDescription: |-
+  disableElyByAuthlibDescription: Disattiva la sostituzione di authlib di ely.by, che mostra le skin su qualsiasi server.
     Ely.by ha una sostituzione di authlib unica per visualizzare la skin
       universalmente in qualsiasi server.
   fastLaunch: Lancio Turbo
-  fastLaunchHint: Ignora lo stato dell'utente e i problemi non risolti esistenti
+  fastLaunchHint: Ignora lo stato dell'utente e i problemi non risolti esistenti.
   hideLauncher: Nascondi il launcher dopo l'avvio
+  hideLauncherDescription: Nasconde la finestra del launcher quando la finestra di gioco è pronta. Ripristinala dal vassoio di sistema.
   icon: Scegli un'immagine
   showLog: Mostra il registro di Minecraft
-  showLogHint: Verrà visualizzata una finestra per trasmettere il registro di Minecraft dopo l'avvio del gioco
+  showLogHint: Apre una finestra che trasmette il log di Minecraft una volta che il gioco è avviato.
   syncGameLanguage: Sincronizza la lingua del gioco
-  syncGameLanguageDescription: Sincronizza automaticamente la lingua di Minecraft con quella del launcher all'avvio
+  syncGameLanguageDescription: Sincronizza automaticamente la lingua di Minecraft con quella del launcher all'avvio.
 instanceTemplate:
   ftb: Questo è un modpack FTB
   preview: Anteprima modpack
@@ -681,6 +698,13 @@ instanceUpdate:
   preserveClientData: "Mantieni impostazioni personali del client e dati delle mappe ({count})"
   basic: Aggiornamento impostazioni
   files: Aggiornamento file
+  selectionHint: "I file selezionati vengono applicati: i nuovi file e gli aggiornamenti vengono installati e le rimozioni selezionate eliminate. I file deselezionati vengono ignorati e quelli esistenti mantenuti."
+  hideKeptFiles: "Nascondi i file mantenuti"
+  showKeptFiles: "Mostra i file mantenuti"
+  addFilesHint: "File nuovi e aggiornati da installare"
+  backupFilesHint: "File salvati in backup prima di essere sovrascritti o rimossi"
+  removeFilesHint: "File che verranno eliminati dall'istanza"
+  keepFilesHint: "File esistenti che resteranno immutati"
   loaderChanged: Il modloader di questa istanza è stato modificato. Il vecchio modloader è {modloader}, e il nuovo modloader è {newModloader}.
   summary: |-
     Aggiungi {add} file.
@@ -690,11 +714,11 @@ instanceUpdate:
   update: Avvia aggiornamento
   noFiles: Nessuna modifica ai file
 instances:
-  add: Crea gioco
+  add: Crea istanza
   addCurseForgeDescription: |-
     Importa dalla cartella dei dati di curseforge.
-    Devi selezionare la cartella dei dati root di curseforge
-  addDescription: Crea una nuova istanza da zero
+    Devi selezionare la cartella dei dati root di curseforge.
+  addDescription: Crea una nuova istanza da zero.
   addMMCDescription: |-
     Importa l'istanza MultiMC esistente.
     È necessario selezionare la cartella dati da MultiMC.
@@ -718,6 +742,9 @@ instances:
   addPrismDescription: Importa un'istanza PrismLauncher esistente.
   instanceCount: '{count} istanze'
   folder: Cartella
+  tabClient: Client
+  tabServer: Server
+  createServer: Crea server
 items:
   count: '{count} elementi'
   total: '{total} totale'
@@ -766,13 +793,13 @@ unauthenticatedWarning:
 launch:
   cancel: Annulla
   createShortcut: Crea scorciatoia
-  kill: Arresta
-  killServer: Uccidi il server Localhost
+  forceKill: Forza arresto
   launch: Avvia
   launchAnyway: Avvia comunque
   launchAs: Avvia come
-  forceKill: Forza arresto
   launchTo: Avvia in
+  stop: Arresta
+  stopServer: Uccidi il server Localhost
 launchBlocked:
   launchBadVersion:
     description: Il file json della versione {version} è danneggiato. Forse reinstallare questa versione?
@@ -929,6 +956,8 @@ minecraftVersion:
   showAlpha: Mostra snapshot
   snapshot: Snapshot
 mod:
+  disableMultiSelect: Disattiva selezione multipla
+  enableMultiSelect: Attiva selezione multipla
   lockVersion: "Blocca versione"
   unlockVersion: "Sblocca versione"
   versionLockedTooltip: "La versione è bloccata e verrà saltata negli aggiornamenti di massa"
@@ -936,6 +965,7 @@ mod:
   collapseAllGroups: Comprimi tutti i gruppi
   acceptVersion: Accetta {version}
   applyGroupRules: Applicare le regole di raggruppamento salvate
+  comfortableView: Vista confortevole
   compatible: Mod compatibile.
   createGroup: Crea gruppo
   currentVersion: Versione corrente {current}
@@ -995,7 +1025,7 @@ mod:
   folderIcon: Icona cartella
   pinGroup: Fissa in alto
   pinToTop: Fissa in alto
-  pinToTopHint: La cartella apparirà in cima all'elenco
+  pinToTopHint: La cartella apparirà in cima all'elenco.
   pinned: Fissato
   unpinGroup: Rimuovi cartella dall'alto
   customColor: Colore personalizzato
@@ -1062,9 +1092,9 @@ modified:
   unsaved: La tua modifica non è stata salvata!
 modpack:
   author: Nome autore
-  authorHint: Questo potrebbe essere utilizzato per firmare l'esportazione del modpack (CurseForge)
+  authorHint: Il nome del creatore o del team di questo modpack
   description: Descrizione
-  descriptionHint: Descrizione generale del tuo modpack. Potrebbe essere utilizzato per l'esportazione come modpack curseforge.
+  descriptionHint: Riassunto o descrizione breve di ciò che include questo modpack
   dropHint: Rilascia lo zip del modpack qui per importare
   emitCurseforge: Emisfero CurseForge Modpack
   emitModrinth: Emisfero Modrinth Modpack
@@ -1072,7 +1102,7 @@ modpack:
   emitModrinthStrictDescription: Sono consentiti solo gli URL dei 4 domini elencati nel documento modrinth
   export: Esporta come Modpack
   exportDirectory: Directory di esportazione
-  exportDirectoryDescription: Il modpack verrà esportato in cartella per il download per impostazione predefinita
+  exportDirectoryDescription: Il modpack verrà esportato in cartella per il download per impostazione predefinita.
   includeAssets: Includi risorse
   includes: File da includere
   modpackVersion: Versione Modpack
@@ -1080,8 +1110,8 @@ modpack:
   overrides: Sostituisce
   url: URL
   urlHint: L'homepage del tuo modpack
-  emitCurseforgeDescription: Archivio zip standard di modpack per CurseForge
-  emitModrinthDescription: Formato ufficiale leggero con download veloci da CDN
+  emitCurseforgeDescription: Archivio zip standard di modpack per CurseForge.
+  emitModrinthDescription: Formato ufficiale leggero con download veloci da CDN.
   emitPackwiz: Esporta modpack Packwiz
   emitPackwizDescription: Formato leggero compatibile con Git (file pack.toml, index.toml e .pw.toml)
   exportSuccess: Modpack esportato con successo!
@@ -1089,7 +1119,7 @@ modpack:
   exportSkippedFiles: "{count} file illeggibili o bloccati sono stati saltati durante l'esportazione"
   exportFailed: Impossibile esportare il modpack
   skippedFilesDialogTitle: Alcuni file non sono stati esportati
-  skippedFilesDialogDescription: Modpack creato, ma {count} file sono stati saltati
+  skippedFilesDialogDescription: Modpack creato, ma {count} file sono stati saltati.
   skippedReasonEperm: Accesso negato (bloccato dal sistema operativo o da un altro processo)
   skippedReasonEbusy: Il file è in uso da un altro programma
   skippedReasonEnoent: File non trovato o danneggiato
@@ -1308,12 +1338,14 @@ modrinth:
     required: Richiesto
     unsupported: Non supportato
     all: Tutti
+    curseforgeHint: "Riguarda solo i risultati Modrinth: CurseForge non espone informazioni client/server."
   externalResources: Risorse esterne
   featuredVersions: Versioni in primo piano
   followedProjects: Seguiti progetti
   followers: Seguaci
   gallery: Galleria
   gameVersions:
+    any: Qualsiasi versione
     name: Versioni del gioco
     snapshots: Snapshot
     releases: Versioni stabili
@@ -1796,7 +1828,7 @@ server:
   bindUpstream: Collega come upstream
   boundUpstream: Server upstream collegato
   boundUpstreamHint: Questa istanza segue la versione di Minecraft del server collegato.
-  creationHint: Inserire l'indirizzo del server e fare ping al server
+  creationHint: Inserire l'indirizzo del server e fare ping al server.
   editServer: Modifica server
   emptyHint: Nessun server in servers.dat per questa istanza. Aggiungine uno per iniziare.
   entryCount: '{count} server | {count} server'
@@ -1835,6 +1867,10 @@ server:
   clearLog: Cancella registro
   log: Registro del server
   logWaiting: L'output del server apparirà qui dopo l'avvio.
+  logMatches: '{count} risultati'
+  logNoMatches: Nessun risultato
+  logMatchesTruncated: Visualizzazione degli {shown} risultati più recenti su {total}
+  logWindowHint: Visualizzazione delle {shown} righe più recenti su {total}
   remoteActionSuccess: Done.
   remoteAdmin: Amministrazione server remoto
   remoteAuthMethod: Autenticazione
@@ -1929,7 +1965,7 @@ server:
   targetRemoteHint: Connetti, installa, avvia e monitora un server via SSH.
   unbindUpstream: Scollega
   unknown: Server sconosciuto
-  unknownDescription: Server sconosciuto. Aggiorna
+  unknownDescription: Server sconosciuto. Aggiorna.
   unpin: Unpin
   upload: Carica server
   upstreamUpToDate: La tua istanza corrisponde al server ({version}).
@@ -1942,6 +1978,56 @@ server:
   worldPreserve: Conserva mondo di destinazione
   targetTogether: "XMCL Together"
   targetTogetherHint: "Server cloud gestito tramite XMCL Together — distribuisci il modpack di questa istanza e paga solo mentre è in esecuzione."
+  closeWhileRunningTitle: Il server è ancora in esecuzione
+  closeWhileRunningBody: Un server dedicato è ancora in esecuzione. Se esci ora, continuerà a funzionare in background e il launcher non potrà più gestirlo dopo la riapertura. Dovrai fermarlo manualmente, ad esempio con il gestore delle attività del sistema.
+  closeWhileRunningQuit: Esci comunque
+  closeWhileStartingTitle: Il server si sta avviando
+  closeWhileStartingBody: Un server dedicato si sta avviando. Se esci ora, l'avvio sarà interrotto e il server potrebbe non avviarsi.
+  installPack: 'Installa server'
+  versionsTab: Versioni
+  upstreamStatusUpToDate: Aggiornato
+  upstreamStatusUpdateAvailable: "Aggiornamento disponibile"
+  viewVersions: Vedi versioni
+  command: 'Comando del server'
+  sendCommand: 'Invia'
+  statusVersionHint: Versione segnalata dal ping della lista
+  statusUptimeHint: Tempo dall'avvio del processo server
+  statusPlayersHint: Giocatori online vs slot max, dal ping della lista
+  statusLatencyHint: Tempo di andata e ritorno del ping; verde sotto 150 ms, arancione sotto 300 ms, rosso oltre
+  usageDiskHint: Spazio su disco occupato dai file del server
+  statusOnlineHint: Ping live della lista server verso l'indirizzo di bind
+  usageMemoryHint: Utilizzo della RAM dal processo server
+  usageCpuHint: Quota della capacità CPU della macchina usata dal processo server
+  usageCpu: CPU {percent}
+  uptime: Tempo di attività {uptime}
+  usageTitle: Utilizzo Del Server
+  usageMemory: "{used} di {total} di memoria"
+  iconTitle: Icona del server
+  iconHint: Mostrata come icona nella lista server in gioco. Creata come server-icon.png al prossimo avvio. Se vuota, usa l'icona dell'istanza.
+  iconPick: Scegli immagine…
+  join: Entra
+  joinWith: Entra con
+  statusTitle: Stato Del Server
+  statusOnline: Online
+  statusOffline: Offline
+  statusUnknown: Non controllato
+  statusPlayers: "{online}/{max} giocatori"
+  statusLatency: "{ms} ms"
+  statusRefresh: Aggiorna stato
+  processExited: 'Il processo del server è terminato ({status}).'
+  packVersionsHint: 'Il server è installato e pronto per l''avvio.'
+  packBundledHint: 'I file del server non sono ancora installati. Usa Installa per scaricarli, oppure avvia il server per installarli al primo avvio.'
+  packLoaderHint: 'Questo pacchetto richiede un loader di mod. Seleziona le versioni di Minecraft e del loader richieste; il loader verrà installato all''avvio del server.'
+  packLoaderIncomplete: 'L''installazione del server è stata interrotta o non è riuscita. Usa Installa per riprovare con la stessa versione.'
+  copyAddress: 'Copia indirizzo'
+  difficulty: 'Difficoltà'
+  failedToStart: 'Il server si è chiuso in modo imprevisto. Controlla il log sopra e la cartella crash-reports per i dettagli.'
+  forceStop: 'Forza arresto'
+  tabTitle: 'Server dedicato'
+  portInUse: 'La porta {port} è già in uso. Il server potrebbe non avviarsi.'
+  propertiesSaved: 'Salvato.'
+  propertiesTitle: 'Proprietà del server'
+  whitelist: 'Lista bianca'
 serverStatus:
   nohost: Impossibile trovare l'host!
   ping: Ping...
@@ -2064,9 +2150,10 @@ setting:
     loadConfirmMessage: Caricare un tema salvato sostituirà il tema attuale. Fai un backup se necessario.
     loadTheme: Carica tema
   about: Di
-  aboutBmclDescription: L'API BMCL fornisce download convenienti per gli utenti nella Cina continentale
+  aboutHint: "Controlla gli aggiornamenti, informazioni sulla licenza e contributori."
+  aboutBmclDescription: L'API BMCL fornisce download convenienti per gli utenti nella Cina continentale.
   aboutContributors: 🧑‍💻 Collaboratori 🧑‍💻
-  aboutDenoDescription: XMCL sfrutta la piattaforma semplice di Deno Deploy per applicazioni JavaScript senza server
+  aboutDenoDescription: XMCL sfrutta la piattaforma semplice di Deno Deploy per applicazioni JavaScript senza server.
   aboutLicense: MIT LICENSE
   aboutLicenseInfo: Firma del codice gratuita su Windows fornita da SignPath.io, certificato dalla SignPath Foundation
   aboutSponsors: 😇 Sponsor 😇
@@ -2077,7 +2164,7 @@ setting:
     auto: Auto (Determina dalla rete)
     official: Ufficiale (Mojang)
   appearance: Aspetto
-  appearanceDescription: Personalizza l'aspetto del launcher
+  appearanceDescription: Personalizza l'aspetto del launcher.
   appxUpdateHint: Il launcher scaricherà ed eseguirà l'installer. Se l'installer popup non funziona, eseguilo manualmente.
   authenticationSettings: Autenticazione
   backdropBlur: Sfocatura
@@ -2085,14 +2172,15 @@ setting:
   backgroundColorAboveDescription: Questa opzione farà sì che il colore di sfondo venga visualizzato sopra l'immagine o il video di sfondo.
   backgroundImage: Immagine di sfondo
   backgroundImageClear: Cancella
-  backgroundImageDescription: Seleziona un'immagine come sfondo o cancella
+  backgroundImageDescription: Seleziona un'immagine come sfondo o cancella.
   backgroundImageFit:
     contain: Contenuto
     cover: Copertura
     name: Adatta immagine
   backgroundImageUrl: URL dell'immagine
   backgroundImageUrlPlaceholder: Inserisci l'URL HTTP/HTTPS per l'immagine
-  backgroundMusic: Tema musica di sottofondo
+  backgroundMusic: Musica di sottofondo
+  backgroundMusicDescription: Riproduce gli URL di musica aggiunti come audio di sottofondo mentre il tema attuale è attivo.
   backgroundMusicUrl: URL della musica
   backgroundMusicUrlPlaceholder: Inserisci l'URL HTTP/HTTPS per la musica
   backgroundType: Tipo di sfondo
@@ -2104,11 +2192,11 @@ setting:
     particle: Particella
     video: video
   backgroundVideo: Video di sfondo
-  backgroundVideoDescription: seleziona o cancella il video
+  backgroundVideoDescription: seleziona o cancella il video.
   backgroundVideoUrl: URL del video
   backgroundVideoUrlPlaceholder: Inserisci l'URL HTTP/HTTPS per il video
   backgroundVideoVolume: Volume del video
-  backgroundVideoVolumeDescription: Trascina per regolare il volume del video
+  backgroundVideoVolumeDescription: Trascina per regolare il volume del video.
   changeRootLocation: Cambia
   checkUpdate: Controlla aggiornamenti
   colorTheme:
@@ -2125,9 +2213,9 @@ setting:
     sideBarColor: Colore della barra laterale
     warningColor: Colore di avviso
   darkTheme: Tema scuro
-  darkThemeDescription: Scegli il tema chiaro o scuro
+  darkThemeDescription: Scegli il tema chiaro o scuro.
   developerMode: Modalità sviluppatore
-  developerModeDescription: La modalità sviluppatore è destinata a testare i mod scritti personalmente
+  developerModeDescription: La modalità sviluppatore è destinata a testare i mod scritti personalmente.
   apiEnvironment: Ambiente API
   apiEnvironmentDescription: Scegli a quale ambiente backend di XMCL connetterti. Staging utilizza server di test isolati e sessioni account separate; è necessario riavviare per applicare la modifica.
   apiEnvironmentOverriddenDescription: "Controllato dalla variabile d'ambiente XMCL_API_ENV per questa sessione."
@@ -2138,24 +2226,27 @@ setting:
   apiEnvironmentRestartHint: Riavvia XMCL per applicare il nuovo ambiente API.
   apiEnvironmentRestartNow: Riavvia ora
   disableTelemetry: Disabilita telemetria
-  disableTelemetryDescription: XMCL racoglie gli eventi di avvio del gioco e di accesso dell'utente.
+  disableTelemetryDescription: Impedisce a XMCL di inviare eventi di uso come avii di gioco e accessi.
   enableDedicatedGPUOptimization: Assegna GPU dedicata
   enableDedicatedGPUOptimizationDescription: Questa opzione assegnerà una GPU dedicata al processo di Minecraft.
   enableDiscord: Abilita la presenza di Discord
-  enableDiscordDescription: Questo aggiornerà il tuo stato del launcher su Discord
+  enableDiscordDescription: Collega Discord Rich Presence per mostrare la tua attività XMCL sul tuo profilo.
   enableSandbox: Abilita sandbox dei processi
   enableSandboxDescription: Isola i processi di Minecraft utilizzando il sandboxing del sistema operativo (AppContainer / Seatbelt / Bubblewrap) per proteggere i file sensibili.
+  moveToTrash: Sposta gli elementi eliminati nel cestino
+  moveToTrashDescription: Istanze, salvataggi e altri file eliminati vengono spostati nel cestino del sistema così da poterli recuperare, invece di essere eliminati definitivamente.
   enterUrl: Inserisci l'URL
   exportSettings: Esporta impostazioni
-  exportSettingsHint: Salva le impostazioni correnti in un file
+  exportSettingsHint: Salva le impostazioni correnti in un file.
   general: Generale
+  generalHint: "Lingua, posizione di archiviazione, comportamento di eliminazione, sandbox e opzioni sviluppatore."
   githubRelease: Rilascio Github
   globalJava: Java preferito
   globalJavaHint: In modalità automatica viene provato prima questo Java e si ricorre al rilevamento automatico solo quando non è compatibile con la versione del gioco.
-  globalSetting: Impostazioni globali
+  globalSetting: Impostazioni predefinite dell'istanza
   globalSettingHint: L'istanza utilizzerà queste impostazioni per impostazione predefinita.
   importSettings: Importa impostazioni
-  importSettingsHint: Carica impostazioni da un file esportato in precedenza
+  importSettingsHint: Carica impostazioni da un file esportato in precedenza.
   installJava: Installa Java
   instanceTheme:
     activeDescription: |-
@@ -2165,7 +2256,8 @@ setting:
       Abilita un tema personalizzato per questa istanza.
       Questo creerà una copia del tema globale corrente.
     name: Tema dell'istanza
-  java: Impostazioni Java
+  java: "Java"
+  javaHint: "Runtime Java predefinito, allocazione della memoria e argomenti JVM."
   javaInstaller:
     noCompatibleBuilds: Nessuna build compatibile di Java trovata.
     retry: Riprova
@@ -2177,12 +2269,12 @@ setting:
   javaVmOptionsMergeModeMerge: Unisci le opzioni JVM globali e del profilo Java
   javaVmOptionsMergeModeOnly: Usa solo le opzioni JVM del profilo Java
   language: Lingua
-  languageDescription: La lingua visualizzata
+  languageDescription: La lingua di visualizzazione dell'interfaccia del launcher.
   latestVersion: Ultima versione
   layout:
     default: Layout predefinito
     focus: Layout a fuoco
-  layoutDescription: Il layout del launcher rappresenta una diversa logica UI
+  layoutDescription: Il layout del launcher rappresenta una diversa logica UI.
   layoutTitle: Layout
   expandNewInstances: 'Apri le nuove istanze nella vista espansa'
   expandNewInstancesDescription: 'Le nuove istanze si aprono con la dashboard espansa. Il layout delle istanze esistenti non cambia.'
@@ -2192,10 +2284,10 @@ setting:
   linuxEnableDedicatedGPUOptimization: Assegnazione di un processore grafico dedicato
   linuxEnableDedicatedGPUOptimizationDescription: Questa opzione assegna una GPU dedicata al processo di Minecraft.
   linuxTitlebar: Barra del titolo nativa Linux
-  linuxTitlebarDescription: Usa la barra del titolo nativa di Linux per il launcher
+  linuxTitlebarDescription: Usa la barra del titolo nativa di Linux per il launcher.
   location: Posizione di archiviazione
   linkedDirectoriesPrimary: Principale
-  linkedDirectoriesDescription: Gestisci la cartella principale di gioco e collega cartelle Minecraft aggiuntive per caricare direttamente le loro istanze, mod e salvataggi senza copiarli
+  linkedDirectoriesDescription: Gestisci la cartella principale di gioco e collega cartelle Minecraft aggiuntive per caricare direttamente le loro istanze, mod e salvataggi senza copiarli.
   linkedDirectoriesAdd: Aggiungi cartella
   linkedDirectoriesScanAll: Riscansiona tutto
   linkedDirectoriesScan: Riscansiona cartella
@@ -2220,7 +2312,8 @@ setting:
   migrateFromOther: Importa da un altro launcher
   minecraftOptions: Opzioni Minecraft
   name: Impostazioni globali | Impostazioni globali
-  network: Impostazioni di rete
+  network: "Rete"
+  networkHint: "Mirror di download, impostazioni proxy e limite di attività simultanee."
   newsPosition: Sposta sezione notizie
   officialWebsite: Sito ufficiale
   particleMode:
@@ -2229,10 +2322,12 @@ setting:
     push: Spingi
     remove: Rimuovi
     repulse: Ripulsa
-  particleModeDescription: Seleziona il comportamento del clic della particella
+  particleModeDescription: Seleziona il comportamento del clic della particella.
+  privacyPresence: "Privacy e presenza"
+  privacyPresenceDescription: "Controlla quali informazioni lasciano il tuo computer: telemetria, privacy in streaming e Discord Rich Presence."
   quickLaunchSettings: Avvio rapido
   replaceNative: Sostituisci librerie native
-  replaceNativeDescription: Sostituisci le librerie native in base all'architettura del tuo computer.
+  replaceNativeDescription: Sostituisci le librerie native con altre compatibili con l'architettura del tuo dispositivo. Necessario solo su dispositivi ARM e solo per versioni di Minecraft anteriori alla 1.19, le cui native incluse non supportano ARM.
   replaceNatives:
     all: Tutti
     legacy: Solo versione legacy
@@ -2254,15 +2349,15 @@ setting:
   showRootLocation: Mostra
   sidebarAlign: Allineamento barra laterale
   sidebarAutoHide: Nascondi barra laterale automaticamente
-  sidebarAutoHideHint: Nascondi automaticamente la barra laterale quando il mouse si allontana
+  sidebarAutoHideHint: Nascondi automaticamente la barra laterale quando il mouse si allontana.
   sidebarClassic: Classico
   sidebarNotch: Tacca
   sidebarPosition: Posizione barra laterale
   sidebarScale: Scala barra laterale
   sidebarShowOnlyPinned: Mostra solo fissati
-  sidebarShowOnlyPinnedHint: Mostra solo le istanze fissate nella barra laterale
+  sidebarShowOnlyPinnedHint: Mostra solo le istanze fissate nella barra laterale.
   sidebarStyle: Stile barra laterale
-  sidebarStyleHint: Scegli lo stile di aspetto della barra laterale
+  sidebarStyleHint: Scegli lo stile di aspetto della barra laterale.
   sidebarTabLayout: Layout
   sidebarTabItems: Elementi e ordine
   sidebarTabTools: Strumenti extra
@@ -2275,25 +2370,29 @@ setting:
   sidebarShapeCircle: Cerchio
   sidebarShapeSquare: Quadrata
   sidebarCompact: Modalità compatta
-  sidebarCompactHint: Usa una barra laterale più sottile con minore spaziatura tra le icone
+  sidebarCompactHint: Usa una barra laterale più sottile con minore spaziatura tra le icone.
   sidebarShowDividers: Mostra divisori
-  sidebarShowDividersHint: Mostra linee di separazione tra le sezioni della barra laterale
+  sidebarShowDividersHint: Mostra linee di separazione tra le sezioni della barra laterale.
   sidebarShowInstances: Mostra elenco istanze
-  sidebarShowInstancesHint: Mostra le tue istanze e cartelle direttamente nella barra laterale
+  sidebarShowInstancesHint: Mostra le tue istanze e cartelle direttamente nella barra laterale.
+  sidebarModpackVersion: Mostra versione del modpack
+  sidebarModpackVersionDescription: Mostra la versione registrata del modpack dopo il nome dell’istanza. Le istanze senza versione registrata mantengono il nome semplice.
   sidebarShowAddInstance: Mostra pulsante aggiungi istanza
-  sidebarShowAddInstanceHint: Mostra il pulsante rapido per creare un'istanza (+) nella barra laterale
+  sidebarShowAddInstanceHint: Mostra il pulsante rapido per creare un'istanza (+) nella barra laterale.
   sidebarNotchStyle: Stile di ancoraggio tacca
   sidebarNotchFloating: Flottante
   sidebarNotchAttached: Ancorata al bordo
   sidebarNotchShowTrigger: Mostra indicatore bordo
-  sidebarNotchShowTriggerHint: Mostra una discreta pillola sul bordo quando la barra laterale a tacca è nascosta
+  sidebarNotchShowTriggerHint: Mostra una discreta pillola sul bordo quando la barra laterale a tacca è nascosta.
   sidebarNotchHideDelay: Ritardo di scomparsa automatica
   sidebarNotchMaxInstances: Istanze visibili
   sidebarAlwaysVisible: Sempre visibile
   sidebarDragHint: Trascina gli elementi qui o direttamente sulla barra laterale per riordinarli o spostarli tra le sezioni. Impostazioni rimane sempre visibile.
-  sidebarDragNotchHint: Trascina per spostare liberamente o rilascia vicino a un bordo per ancorare
+  sidebarDragNotchHint: Trascina per spostare liberamente o rilascia vicino a un bordo per ancorare.
   sidebarSectionTop: Sezione superiore
   sidebarSectionBottom: Sezione inferiore
+  sidebarSectionEmpty: "Nessun elemento in questa sezione."
+  sidebarSectionEmptyTools: "Nessuno strumento extra ancora attivo. Attivali nella scheda {tab}."
   sidebarMoveUp: Sposta su
   sidebarMoveDown: Sposta giù
   sidebarSwapSection: Sposta nell'altra sezione
@@ -2318,20 +2417,20 @@ setting:
   sidebarHoverScale: Zoom
   sidebarHoverLift: Sollevamento
   sidebarShowBorder: Bordo effetto vetro
-  sidebarShowBorderHint: Aggiunge un sottile bordo traslucido attorno alla barra laterale
+  sidebarShowBorderHint: Aggiunge un sottile bordo traslucido attorno alla barra laterale.
   sidebarAutoHideShortcutHint: Nascondi automaticamente quando non sei sopra col mouse (Alt+S per mostrare)
   sidebarExport: Esporta
   sidebarExportCopied: Copiato
   sidebarImport: Importa
   sidebarImportPlaceholder: Incolla la configurazione JSON esportata della barra laterale...
-  sidebarImportHint: Incolla una configurazione JSON esportata in precedenza per applicarla
+  sidebarImportHint: Incolla una configurazione JSON esportata in precedenza per applicarla.
   sidebarImportInvalid: Configurazione JSON della barra laterale non valida
   sidebarImportApply: Applica
   sidebarCategoryAll: Tutto
   sidebarCategoryInstance: Istanza
   sidebarCategoryUtility: Utilità
   streamerMode: Modalità streaming
-  streamerModeDescription: '"Questa opzione nasconde le tue informazioni private, come l''email, nel launcher."'
+  streamerModeDescription: Nasconde i dettagli dell’account, come la tua email, nel launcher mentre trasmetti o registri.
   theme:
     dark: Tema scuro
     light: Tema chiaro
@@ -2353,7 +2452,7 @@ setting:
   useBmclAPI: Usa BMCL API
   useBmclAPIDescription: Usa BMCLAPI per scaricare Minecraft quando ti trovi nella Cina continentale. (Questo non influenzerà se non ti trovi in Cina)
   useProxy: Proxy HTTP
-  useProxyDescription: L'indirizzo del server proxy per la richiesta http
+  useProxyDescription: L'indirizzo del server proxy per la richiesta http.
   viewBackgroundMusic: Visualizza musiche
   setAsBackground:
     global: Imposta come sfondo del launcher
@@ -2366,13 +2465,13 @@ setting:
   aiAgentApiKeyClear: Cancella chiave
   aiAgentApiKeyEmpty: Incolla la tua chiave API
   aiAgentApiKeyNotNeeded: Non richiesta
-  aiAgentApiKeyNotNeededHint: Questo fornitore viene eseguito in locale e non richiede alcuna chiave API
+  aiAgentApiKeyNotNeededHint: Questo fornitore viene eseguito in locale e non richiede alcuna chiave API.
   aiAgentApiKeySaved: Salvata
   aiAgentApiKeyStored: Chiave salvata — digita per sostituire
   aiAgentBuiltin: Integrato
   aiAgentCustom: Personalizzato
   agentControl: Controllo agente
-  agentControlDescription: Server MCP in loopback su questo computer. Non esegue l’accesso e non legge i token degli account. Un client locale può usare le istanze del launcher e modificare i file al loro interno.
+  agentControlDescription: "Configura il fornitore IA dell’agente integrato e il server MCP loopback su questo computer.\nIl server non effettua il login né legge token dell’account. Un client locale può usare le istanze del launcher e modificarne i file."
   agentControlEnabled: Attiva il controllo agente
   agentControlEnabledDescription: Resta in ascolto su 127.0.0.1 mentre il launcher è in esecuzione. Disattivarlo ferma il server.
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED sostituisce questo interruttore.
@@ -2381,12 +2480,16 @@ setting:
   agentControlPortEnv: XMCL_AGENT_CONTROL_PORT sta usando la porta {port}.
   agentControlEndpoint: Endpoint
   agentControlEndpointOff: Non in ascolto
+  agentControlServerTitle: Server MCP
   useDesktopBackground: Usa lo sfondo corrente del desktop
+  aiAgentApiProtocol: Protocollo API
+  aiAgentApiProtocolDescription: Seleziona il protocollo di comunicazione usato dall'endpoint dell'agente personalizzato.
   aiAgentApiKey: Chiave API dell'Agente IA
   aiAgentEndpoint: Endpoint dell'Agente IA
   aiAgentEndpointDescription: URL dell'endpoint di completamento chat.
   aiAgentModel: Modello dell'Agente IA
   aiAgentModelDescription: Nome del modello da inviare nelle richieste di completamento chat.
+  aiAgentProviderTitle: Fornitore IA
   customCss:
     advancedDescription: Sovrascrivi lo stile corrente del launcher con il tuo CSS personalizzato.
     assistantHint: Descrivi l'aspetto che desideri e scriverò il CSS per te.
@@ -2429,9 +2532,9 @@ setting:
     sortDescending: "Z–A"
 settingLabel:
   global: Globale
-  globalHint: Questa impostazione seguirà le impostazioni globali
+  globalHint: Questa impostazione seguirà le impostazioni globali.
   local: Locale
-  localHint: Questa impostazione è modificata dall'istanza corrente
+  localHint: Questa impostazione è modificata dall'istanza corrente.
 setup:
   layout:
     description: Based on your previous launcher and playstyles, here is the layout we recommend. You can pick any option below.
@@ -2570,7 +2673,7 @@ shaderPack:
   manage: Gestisci Shader Pack
   name: Shader Pack
   noShaderMod: Nessuna mod Shader installata
-  noShaderModHint: Non puoi usare lo shader senza un mod shader
+  noShaderModHint: Non puoi usare lo shader senza un mod shader.
   noShaderModInstallHint: È necessario installare una delle seguenti mod per caricare lo shader pack.
   searchHint: Cerca Shader Pack
   selectSearchHint: Cerca e seleziona Shader Pack
@@ -2593,6 +2696,7 @@ shaderPack:
     writtenTo: "Creato {file} in {dir} con {count} nuove traduzioni"
     disclosure: "L'avvio invia le voci di lingua mancanti del pacchetto shader al provider IA configurato. L'originale rimane invariato. Seleziona lo ZIP tradotto nel gioco per usarlo. Tradurre di nuovo sovrascrive la copia con lo stesso nome."
 shared:
+  open: 'Apri'
   collapse: Comprimi
   expand: Espandi
   defaultOption: Predefinito
@@ -2616,6 +2720,7 @@ shared:
   keepSelected: Mantieni selezionato
   manage: Gestisci Mod
   more: "Altro"
+  clearAll: "Cancella tutto"
   name: Nome
   next: Prossimo
   'no': 'No'
@@ -2644,6 +2749,7 @@ shared:
   copyFailedHint: Impossibile copiare negli appunti
   save: Salva
   loading: 'Caricamento...'
+  installing: 'Installazione'
 sidebar:
   pin: Fissa
   unpin: Sblocca
@@ -2802,10 +2908,13 @@ tutorial:
   settings:
     javaDescription: Imposta il runtime Java predefinito, il fornitore Java preferito, la memoria allocata e gli argomenti di avvio della JVM. Qui puoi anche installare Java da diversi fornitori.
     navDescription: Passa tra Generale, Aspetto, Impostazioni globali di gioco e Rete.
-    generalDescription: Configura la lingua, la cartella dati, i canali di aggiornamento e l'avvio.
+    generalDescription: "Imposta lingua, cartella dati, comportamento di eliminazione, sandbox dei processi e opzioni sviluppatore."
+    agentControlDescription: "Attiva il server MCP, imposta porta ed endpoint e collega un provider IA."
     appearanceDescription: Personalizza il tema, gli sfondi, i colori d'accento e il layout grafico.
+    backupDescription: "Crea un backup delle impostazioni e delle istanze, o ripristinalo da un file."
     globalDescription: Imposta la versione Java predefinita, la memoria allocata e gli argomenti JVM.
     networkDescription: Configura i mirror di download, i proxy e i limiti delle attività simultanee.
+    privacyPresenceDescription: "Gestisci telemetria, modalità streaming e Discord Rich Presence in un unico posto."
   shaderpack:
     searchTitle: Cerca pacchetti shader
     searchDescription: Cerca shader su Modrinth, CurseForge o nella cache locale.
@@ -2832,7 +2941,9 @@ unresolvedFiles:
   via: tramite {source}
 upstream:
   downgrade: Downgrade
+  noServerFiles: Nessun file server per questa versione
   onlyShowCurrentVersion: Mostra solo la versione corrente di Minecraft
+  serverFile: File server
   update: Aggiornare
 user:
   demo: "Demo"
@@ -3111,7 +3222,7 @@ bigPicture:
   newsSubtitle: Ultime novità di Minecraft e articoli del blog XMCL
   newsEmpty: Nessuna notizia disponibile al momento
   randomInstance: Sorprendimi
-  randomInstanceHint: Passa a un’istanza casuale della tua libreria
+  randomInstanceHint: Passa a un’istanza casuale della tua libreria.
   totalPlaytime: Tempo di gioco totale
   aiAssistant: Assistente IA
   aiAssistantDesc: Chiedi all’IA di installare mod, risolvere crash o gestire istanze
@@ -3119,7 +3230,7 @@ bigPicture:
   selectControllerTitle: Seleziona controller
   selectControllerHint: '{count} controller connessi — scegli quale controlla Big Picture.'
   switchController: Cambia controller
-  switchControllerHint: Cambia il controller attivo
+  switchControllerHint: Cambia il controller attivo.
   controllerSlot: 'Controller #{index}'
   pcNoticeTitle: Progettata per gamepad e TV
   pcNoticeBody: Nessun controller rilevato. La modalità Big Picture dà il meglio con un gamepad, ma puoi comunque navigare con tastiera e mouse o tornare alla modalità Desktop in qualsiasi momento.
@@ -3183,15 +3294,15 @@ bigPicture:
   noScreenshotsAvailable: Nessuno screenshot trovato in questa istanza
   noThemeBgAvailable: Nessuno sfondo tema configurato per questa istanza
   resetDefaultBg: Ripristina predefinito
-  newInstanceTitle: Crea istanza di gioco
+  newInstanceTitle: Crea istanza
   newInstanceDesc: Scegli un modloader e una versione per il tuo nuovo gioco
   editionToggle: Edizione del gioco
   loaderTitle: Mod loader
   mcVersion: Versione di Minecraft
-  createGame: Crea gioco
+  createGame: Crea
   creatingGame: Creazione…
   accountSwitcherTitle: Account
-  accountSwitcherHint: Seleziona un account attivo o aggiungine uno nuovo
+  accountSwitcherHint: Seleziona un account attivo o aggiungine uno nuovo.
   currentAccount: Attuale
   tokenExpired: Sessione scaduta
   addAccount: Aggiungi nuovo account
@@ -3539,7 +3650,7 @@ dedicatedServer:
   lodgeBrandTitle: "Together Lodge"
   lodgeBrandSubtitle: "Pay-as-you-play dedicated cloud server with saved worlds & one-click modpack deployment."
   expectedPlayersLabel: "Expected players"
-  expectedPlayersHint: "Pick your group size — specs scale automatically"
+  expectedPlayersHint: "Pick your group size — specs scale automatically."
   expectedPlayersRange: "{range} players"
   playerTierCampShort: "Vanilla & light mods"
   playerTierLodgeShort: "Modded & standard"
@@ -3833,3 +3944,13 @@ forgeZip:
   enable: "Indicizza i pacchetti di risorse ZIP"
   description: "Al prossimo avvio un agente Java creerà un indice in memoria per velocizzare la ricerca delle risorse."
   unsupported: "Richiede {loader} per Minecraft {versions}"
+
+
+importServerModpack:
+  name: Importa modpack server
+  fromFileSubtitle: "Scegli un file .zip del server"
+  unsupportedSource: "Questa origine non supporta l'importazione di pacchetti server."
+
+notifier:
+  more: "{count} notifiche in più"
+  clearAll: "Cancella tutto"

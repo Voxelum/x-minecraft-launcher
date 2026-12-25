@@ -8,8 +8,11 @@ import {
   InstanceSchema,
   computeInstanceEditChanges,
   createInstance,
+  createServerInstance,
+  ServerInstanceSchema,
   type EditInstanceOptions,
   DuplicateInstanceTrackerEvents,
+  type InstanceUpstream,
 } from '@xmcl/instance'
 import {
   InstanceGroupDataOrStringArray,
@@ -17,6 +20,7 @@ import {
   InstanceServiceKey,
   InstanceState,
   InstancesSchema,
+  isUpstreamIsSameOrigin,
   type LinkedDirectory,
   type LinkedDirectoryConflict,
   type LinkedDirectoryConflictCandidate,
@@ -25,6 +29,28 @@ import {
   type InstanceService as IInstanceService,
   type SharedState,
 } from '@xmcl/runtime-api'
+
+/**
+ * Upstream identity meaning "the same pack release": client and server
+ * installs of one release share the release's upstream id (the market file
+ * differs per side, the release id does not). Version inheritance must not
+ * cross releases — an older release's server install would otherwise inherit
+ * a newer sibling's recorded label and show the wrong version suffix.
+ */
+function isSameUpstreamRelease(a: InstanceUpstream, b: InstanceUpstream) {
+  if (a.type !== b.type) return false
+  if (a.type === 'curseforge-modpack') {
+    const other = b as Extract<InstanceUpstream, { type: 'curseforge-modpack' }>
+    const self = a as Extract<InstanceUpstream, { type: 'curseforge-modpack' }>
+    return self.modId === other.modId && self.fileId === other.fileId
+  }
+  if (a.type === 'modrinth-modpack') {
+    const other = b as Extract<InstanceUpstream, { type: 'modrinth-modpack' }>
+    const self = a as Extract<InstanceUpstream, { type: 'modrinth-modpack' }>
+    return self.projectId === other.projectId && self.versionId === other.versionId
+  }
+  return isUpstreamIsSameOrigin(a, b)
+}
 import { writeFile as writeFileAtomically } from 'atomically'
 import { randomUUID } from 'crypto'
 import { scanLinkedDirectoryPath, type DiscoveredInstance } from './linkedDirectoryScanner'
@@ -32,10 +58,10 @@ import { AnyError, isSystemError } from '@xmcl/utils'
 import filenamify from 'filenamify'
 import { fileTypeFromBuffer, fileTypeFromFile } from 'file-type'
 import { constants, existsSync } from 'fs'
-import { access, ensureDir, readdir, readlink, readJson, rename, rm, stat, writeFile, writeJson } from 'fs-extra'
+import { access, ensureDir, readFile, readdir, readlink, readJson, rename, rm, stat, writeFile, writeJson } from 'fs-extra'
 import { basename, dirname, extname, isAbsolute, join, relative, resolve, sep } from 'path'
 import { Inject, LauncherAppKey, kGameDataPath, type PathResolver } from '~/app'
-import { ImageStorage, kTasks, Tasks } from '~/infra'
+import { ImageStorage, kTasks, Tasks, ZipManager } from '~/infra'
 import { VersionMetadataService } from '~/install/VersionMetadataService'
 import { ExposeServiceKey, ServiceStateManager, Singleton, StatefulService } from '~/service'
 import { validateDirectory } from '~/util/validate'
@@ -45,8 +71,15 @@ import { getMediaIconPath, resolveInstanceIcon, serializeInstanceIcon, toMediaIc
 import { requireObject, requireString } from '../util/object'
 import { getTracker } from '~/util/taskHelper'
 import { getJavaReferenceGate } from '~/java/javaReferenceGate'
+import { readEntry } from '@xmcl/unzip'
+import { findPackManifestEntry, getLockZipPath, getPackManifestName } from '~/modpack/utils/lockPackSource'
+import { getModpackSourceVersion } from '~/modpack/utils/getModpackSourceVersion'
+import { parseManifestJson } from '~/modpack/utils/parseManifestJson'
 
 const INSTANCES_FOLDER = 'instances'
+const SERVER_INSTANCES_FOLDER = 'server_instances'
+/** Version-like tail found in legacy artifact names. */
+const LEGACY_NAME_TAIL = /^\d+(?:\.\d+)*(?:[-+.][\w.]+)?$/
 // A broken sidebar layout must not invalidate the registry of external instances.
 const startupSchema = InstancesSchema.extend({ groups: InstancesSchema.shape.groups.catch([]) })
 
@@ -76,6 +109,9 @@ export class InstanceService extends StatefulService<InstanceState> implements I
   #metadataWriter?: RestoreWriter
   private selectedInstance = ''
   #onRenamedInstancePath?: (oldPath: string, newPath: string) => void
+  // Legacy name-with-version display names collected during initialization,
+  // applied once the initializer settles (editInstance awaits it).
+  #pendingModpackNameFixes: Array<{ path: string; name: string; matched: string }> = []
 
   constructor(
     @Inject(LauncherAppKey) app: LauncherApp,
@@ -118,14 +154,22 @@ export class InstanceService extends StatefulService<InstanceState> implements I
         for (const p of instanceConfig.excludedInstancePaths) {
           this.#excludedPaths.add(this.#toComparePath(p))
         }
-        const managed = (await readdirEnsured(this.getPathUnder())).map((p) => this.getPathUnder(p))
+        const serverInstancesPath = join(this.app.appDataPath, 'server-instances.json')
+        const serverConfig = await readJson(serverInstancesPath)
+          .then(InstancesSchema.parse)
+          .catch(() => InstancesSchema.parse({}))
+        const serverExternal = serverConfig.instances.map(p => isAbsolute(p) ? p : this.getServerPathUnder(p))
+        const managed = [
+          ...(await readdirEnsured(this.getPathUnder())).map(p => this.getPathUnder(p)),
+          ...(await readdirEnsured(this.getServerPathUnder())).map(p => this.getServerPathUnder(p)),
+        ]
 
         this.log(
           `Found ${managed.length} managed instances and ${instanceConfig.instances.length} external instances.`,
         )
 
         const resolveInstancePath = (path: string) => isAbsolute(path) ? path : this.getPathUnder(path)
-        const all = [...new Set([...instanceConfig.instances.map(resolveInstancePath), ...managed])]
+        const all = [...new Set([...instanceConfig.instances.map(resolveInstancePath), ...serverExternal, ...managed])]
         const staleInstances = new Set<string>()
 
         const renamed = new Map<string, string>()
@@ -206,11 +250,17 @@ export class InstanceService extends StatefulService<InstanceState> implements I
           } else {
             await writeJson(instancesPath, snapshot)
           }
+          await writeJson(serverInstancesPath, {
+            instances: serverExternal
+              .filter((p) => !staleInstances.has(p))
+              .map(p => this.normalizeServerInstancePath(p)),
+          })
         }
 
         const gate = getRestoreGate(app)
         const metadataWriter = gate.writer(async () => {
           if (!this.#registryError) await writeFile(instancesPath, this.prepareRestoreInstances([]))
+          await writeFile(serverInstancesPath, this.prepareServerInstances())
         })
         this.#metadataWriter = metadataWriter
         this.state.subscribe('instanceGroupsSet', () => metadataWriter.schedule())
@@ -239,7 +289,8 @@ export class InstanceService extends StatefulService<InstanceState> implements I
             writer = gate.writer(async () => {
               const inst = this.state.all[path]
               if (!inst) return
-              const persisted = { ...inst, icon: serializeInstanceIcon(inst.icon, path) }
+              const metadata = { ...inst, icon: serializeInstanceIcon(inst.icon, path) }
+              const persisted = inst.instanceType === 'serverInstance' ? ServerInstanceSchema.parse(metadata) : metadata
               await writeFile(join(path, 'instance.json'), JSON.stringify(persisted, null, 2))
               this.log(`Saved instance ${path}`)
             }, 0, 'java-update')
@@ -251,6 +302,17 @@ export class InstanceService extends StatefulService<InstanceState> implements I
           await metadataWriter.flush()
           await Promise.all([...instanceWriters.values()].map(w => w.flush()))
         })
+
+        // Recover the modpack version of installed packs (from the cached
+        // source archive their lock references, an on-disk manifest, or a
+        // same-origin instance) and queue the legacy name cleanup. The
+        // version write is awaited so the renderer never sees an
+        // unrecorded pack; the rename goes through editInstance, which
+        // awaits this initializer, so it runs after initialization.
+        await this.#recoverInstalledModpackVersions().catch((e) => this.warn(e))
+        if (this.#pendingModpackNameFixes.length) {
+          void this.#applyModpackNameFixes()
+        }
       },
     )
     const gate = getRestoreGate(app)
@@ -308,23 +370,57 @@ export class InstanceService extends StatefulService<InstanceState> implements I
   }
 
   #storedPath(path: string) {
-    return path && this.isUnderManaged(path) ? relative(this.getPathUnder(), path) : path
+    // Only client-instance paths are relativized: server instances keep their
+    // absolute location here (instances.json references a selected server
+    // instance as-is), and their own registry serializes them separately.
+    if (!path) return path
+    const clientRoot = resolve(this.getPathUnder())
+    const full = resolve(path)
+    return full.startsWith(clientRoot + sep) ? relative(this.getPathUnder(), path) : path
   }
 
   prepareRestoreInstances(incoming: RestoreInstancePlan[]): Buffer {
     if (this.#registryError) throw this.#registryError
     const normalize = (path: string) => this.#storedPath(path)
     const nonLinkedInstances = this.state.instances
+      .filter(i => i.instanceType !== 'serverInstance' && !this.#isOwnedByLinkedDirectory(i.path))
       .map(i => i.path)
-      .filter(p => !this.#isOwnedByLinkedDirectory(p))
     const data = InstancesSchema.parse({
       selectedInstance: normalize(this.selectedInstance),
-      instances: [...new Set([...nonLinkedInstances, ...this.#deniedExternalPaths, ...incoming.map(i => i.path)])].map(normalize),
+      instances: [...new Set([
+        ...nonLinkedInstances,
+        ...this.#deniedExternalPaths,
+        ...incoming.filter(i => i.data.instanceType !== 'serverInstance').map(i => i.path),
+      ])].map(normalize),
       groups: mapGroupPaths(this.#groupsForPersistence(), normalize),
       linkedDirectories: this.state.linkedDirectories,
       excludedInstancePaths: [...this.#excludedPaths],
     })
     return Buffer.from(JSON.stringify(data, null, 2))
+  }
+
+  /** Serialize the standalone server list, kept separate from instances.json. */
+  prepareServerInstances(): Buffer {
+    const data = InstancesSchema.parse({
+      instances: this.state.instances
+        .filter(i => i.instanceType === 'serverInstance' && !this.#isOwnedByLinkedDirectory(i.path))
+        .map(i => this.normalizeServerInstancePath(i.path)),
+    })
+    return Buffer.from(JSON.stringify({ instances: data.instances }, null, 2))
+  }
+
+  private normalizeClientInstancePath(path: string) {
+    const full = resolve(path)
+    const root = resolve(this.getPathUnder())
+    if (full === root || full.startsWith(root + sep)) return relative(root, full)
+    return path
+  }
+
+  private normalizeServerInstancePath(path: string) {
+    const full = resolve(path)
+    const root = resolve(this.getServerPathUnder())
+    if (full === root || full.startsWith(root + sep)) return relative(root, full)
+    return path
   }
 
   publishRestoreInstances(incoming: RestoreInstancePlan[]) {
@@ -354,6 +450,183 @@ export class InstanceService extends StatefulService<InstanceState> implements I
       return writeJson(metadataPath, InstanceModpackMetadataSchema.parse(metadata))
     } else {
       return rm(metadataPath, { force: true }).catch(() => undefined)
+    }
+  }
+
+  /**
+   * Record the modpack version of installed packs. Client packs are read
+   * from the cached source archive their instance-lock.json still
+   * references; server packs are extracted in place, so their manifest
+   * stays on disk. Instances whose packs ship no version metadata anywhere
+   * (server packs often carry no manifest) then inherit the recorded
+   * version of a same-origin instance. Idempotent: packs with a recorded
+   * (non-default) version are skipped, so later startups only pay one
+   * metadata read per instance.
+   */
+  async #recoverInstalledModpackVersions() {
+    for (const instance of this.state.instances) {
+      try {
+        await this.#recoverInstanceModpackVersion(instance.path, instance.name)
+      } catch (e) {
+        this.warn('Failed to recover modpack version for ' + instance.path + ': ' + e)
+      }
+    }
+    for (const instance of this.state.instances) {
+      try {
+        await this.inheritModpackVersion(instance.path)
+      } catch (e) {
+        this.warn('Failed to inherit modpack version for ' + instance.path + ': ' + e)
+      }
+    }
+  }
+
+  async #recoverInstanceModpackVersion(instancePath: string, currentName: string) {
+    const metadata = await this.getInstanceModpackMetadata(instancePath)
+    if (metadata?.modpackVersion && metadata.modpackVersion !== '0.0.1') {
+      // An earlier run may have recorded the version while the rename was
+      // blocked (the bare name is often occupied by a duplicate), so
+      // re-derive the cleanup from the recorded version instead of giving
+      // up after the first attempt.
+      const suffix = '-' + metadata.modpackVersion
+      if (currentName.endsWith(suffix) && currentName.length > suffix.length) {
+        this.#queueLegacyNameFix(instancePath, currentName, currentName.slice(0, -suffix.length))
+        return
+      }
+      // The name may embed an older version than the recorded one (the pack
+      // was updated in place after the import). Only a version-like tail
+      // after a dash triggers the source lookup, and the manifest name must
+      // prefix the remainder exactly, so ordinary names never pay for the
+      // archives and user-styled names stay untouched.
+      // A version tail may itself contain dashes (semver prereleases such as
+      // 15.0.0-beta.6), so scan every dash and keep the earliest remainder
+      // that is version-like.
+      let dash = -1
+      for (let i = currentName.indexOf('-'); i >= 0; i = currentName.indexOf('-', i + 1)) {
+        if (LEGACY_NAME_TAIL.test(currentName.slice(i + 1))) {
+          dash = i
+          break
+        }
+      }
+      if (dash > 0) {
+        const info = (await this.#packInfoFromLockZip(instancePath))
+          ?? (await this.#packInfoFromManifestFiles(instancePath))
+        if (info?.name && currentName.startsWith(info.name + '-')) {
+          this.#queueLegacyNameFix(instancePath, currentName, info.name)
+        }
+      }
+      return
+    }
+    // Client imports reference their cached source zip in instance-lock.json;
+    // server packs are extracted in place, so their manifest stays on disk.
+    const info = (await this.#packInfoFromLockZip(instancePath))
+      ?? (await this.#packInfoFromManifestFiles(instancePath))
+    if (!info) return
+    await this.setInstanceModpackMetadata(instancePath, {
+      ...(metadata ?? InstanceModpackMetadataSchema.parse({ version: 0 })),
+      modpackVersion: info.version,
+    })
+    this.log('Recorded modpack version ' + info.version + ' for ' + instancePath)
+    // The old resolver appended -version to imported names. Clean it up
+    // only on an exact artifact match; user-styled names stay untouched.
+    if (info.name && currentName === info.name + '-' + info.version) {
+      this.#queueLegacyNameFix(instancePath, currentName, info.name)
+    }
+  }
+
+  async #packInfoFromLockZip(instancePath: string): Promise<{ version: string; name?: string } | undefined> {
+    const lock = await readJson(join(instancePath, 'instance-lock.json')).catch(() => undefined)
+    const zipPath = getLockZipPath(lock)
+    if (!zipPath || !existsSync(zipPath)) return undefined
+    const zipManager = await this.app.registry.getOrCreate(ZipManager)
+    const zip = await zipManager.open(zipPath)
+    const entryName = findPackManifestEntry(Object.keys(zip.entries))
+    if (!entryName) return undefined
+    const manifest = parseManifestJson(await readEntry(zip.file, zip.entries[entryName]))
+    const version = getModpackSourceVersion(manifest)
+    return version ? { version, name: getPackManifestName(manifest) } : undefined
+  }
+
+  async #packInfoFromManifestFiles(instancePath: string): Promise<{ version: string; name?: string } | undefined> {
+    for (const name of ['manifest.json', 'modrinth.index.json']) {
+      try {
+        const manifest = parseManifestJson(await readFile(join(instancePath, name)))
+        const version = getModpackSourceVersion(manifest)
+        if (version) return { version, name: getPackManifestName(manifest) }
+      } catch {
+        // Missing or malformed manifests: try the next candidate.
+        continue
+      }
+    }
+    return undefined
+  }
+
+  /**
+   * Server packs often ship no manifest, and CurseForge/Modrinth upstreams
+   * carry no version string either. When an instance has no recorded
+   * version, inherit the one recorded for a same-release instance instead:
+   * a server pack matches its client modpack of the same release through the
+   * shared upstream identity (see isSameUpstreamRelease). Releases never
+   * inherit from each other — an older release's install must not pick up a
+   * newer sibling's label. The first recorded same-release
+   * instance in state order wins; recorded versions are never overwritten
+   * and no legacy-name cleanup is derived from inheritance. Server pack
+   * installs call it right after creating the instance so a fresh server
+   * shows its suffix immediately instead of waiting for the next restart's
+   * recovery pass.
+   */
+  async inheritModpackVersion(instancePath: string) {
+    const metadata = await this.getInstanceModpackMetadata(instancePath)
+    if (metadata?.modpackVersion && metadata.modpackVersion !== '0.0.1') return
+    const upstream = this.state.all[instancePath]?.upstream
+    if (!upstream) return
+    for (const other of this.state.instances) {
+      if (other.path === instancePath) continue
+      const otherUpstream = this.state.all[other.path]?.upstream
+      if (!otherUpstream || !isSameUpstreamRelease(upstream, otherUpstream)) continue
+      const otherMetadata = await this.getInstanceModpackMetadata(other.path)
+      const version = otherMetadata?.modpackVersion
+      if (!version || version === '0.0.1') continue
+      await this.setInstanceModpackMetadata(instancePath, {
+        ...(metadata ?? InstanceModpackMetadataSchema.parse({ version: 0 })),
+        modpackVersion: version,
+      })
+      this.log('Inherited modpack version ' + version + ' for ' + instancePath + ' from ' + other.path)
+      return
+    }
+  }
+
+  /**
+   * Queue the legacy-name cleanup for an instance whose current name is the
+   * old resolver's `<name>-<version>` artifact. The rename itself stays
+   * guarded inside editInstance; a blocked cleanup logs once per startup
+   * instead of failing silently, so it lands as soon as the name frees up.
+   */
+  #queueLegacyNameFix(instancePath: string, currentName: string, name: string) {
+    if (this.#pendingModpackNameFixes.some((fix) => fix.path === instancePath)) return
+    const candidate = join(dirname(instancePath), filenamify(name, { replacement: '_' }))
+    if (existsSync(candidate)) {
+      this.warn('Legacy modpack name cleanup for ' + instancePath + ' is blocked: ' + candidate + ' already exists')
+      return
+    }
+    this.#pendingModpackNameFixes.push({ path: instancePath, name, matched: currentName })
+  }
+
+  /**
+   * Apply the deferred legacy-name cleanup collected during initialization.
+   * A fix is skipped when the instance disappeared or was renamed while the
+   * launcher was starting.
+   */
+  async #applyModpackNameFixes() {
+    const fixes = this.#pendingModpackNameFixes.splice(0)
+    for (const fix of fixes) {
+      try {
+        const instance = this.state.all[fix.path]
+        if (!instance || instance.name !== fix.matched) continue
+        this.log('Normalize legacy modpack name ' + fix.path + ' -> ' + fix.name)
+        await this.editInstance({ instancePath: fix.path, name: fix.name })
+      } catch (e) {
+        this.warn('Failed to normalize modpack name for ' + fix.path + ': ' + e)
+      }
     }
   }
 
@@ -392,18 +665,26 @@ export class InstanceService extends StatefulService<InstanceState> implements I
     return this.getPath(INSTANCES_FOLDER, ...ps)
   }
 
-  private getCandidatePath(name: string) {
-    const candidate = this.getPathUnder(filenamify(name, { replacement: '_' }))
+  protected getServerPathUnder(...ps: string[]) {
+    return this.getPath(SERVER_INSTANCES_FOLDER, ...ps)
+  }
+
+  private getCandidatePath(name: string, type?: InstanceDataWithTime['instanceType']) {
+    const root = type === 'serverInstance' ? this.getServerPathUnder() : this.getPathUnder()
+    const candidate = join(root, filenamify(name, { replacement: '_' }))
     if (!existsSync(candidate)) {
       return candidate
-    } else {
-      // find the first available path
-      let i = 1
-      while (existsSync(candidate + i)) {
-        i++
-      }
-      return candidate + i
     }
+    // Folder collision: append a readable " (n)" suffix so the folder — and
+    // the display name synced from it — stays human-differentiable instead
+    // of producing a bare "Name1" that is indistinguishable from "Name".
+    let i = 2
+    let next = `${candidate} (${i})`
+    while (existsSync(next)) {
+      i++
+      next = `${candidate} (${i})`
+    }
+    return next
   }
 
   registerRemoveHandler(path: string, handler: () => Promise<void> | void): () => void {
@@ -433,13 +714,22 @@ export class InstanceService extends StatefulService<InstanceState> implements I
       path = this.getPathUnder(path)
     }
 
-    let option: InstanceDataWithTime
+    let instance: ReturnType<typeof createInstance>
 
     try {
       if (!(await stat(path)).isDirectory()) return false
       this.log(`Start load instance under ${path}`)
-      option = await readJson(join(path, 'instance.json')).then(InstanceSchema.parse)
+      const metadata = await readJson(join(path, 'instance.json'))
+      const option = metadata?.instanceType === 'serverInstance'
+        ? ServerInstanceSchema.parse(metadata)
+        : InstanceSchema.parse(metadata)
       delete option.path
+      if (option.instanceType === 'serverInstance') {
+        const server = createServerInstance(option, () => path, this.versionMetadataService.getLatestRelease, false)
+        instance = { ...InstanceSchema.parse(server), path: server.path }
+      } else {
+        instance = createInstance(option, () => path, this.versionMetadataService.getLatestRelease, false)
+      }
     } catch (e) {
       if (isSystemError(e) && (e.code === 'EACCES' || e.code === 'EPERM')) onAccessDenied?.()
       this.warn(`Cannot load instance json ${path}`)
@@ -447,17 +737,10 @@ export class InstanceService extends StatefulService<InstanceState> implements I
       return false
     }
 
-    // Fix the wrong path if user set the name start/end with space
-    const instance = createInstance(
-      option,
-      () => path,
-      this.versionMetadataService.getLatestRelease,
-      false,
-    )
     instance.path = path
 
     const name = instance.name
-    const expectPath = this.getPathUnder(filenamify(name, { replacement: '_' }))
+    const expectPath = join(instance.instanceType === 'serverInstance' ? this.getServerPathUnder() : this.getPathUnder(), filenamify(name, { replacement: '_' }))
 
     try {
       if (this.isUnderManaged(path) && expectPath !== path && !existsSync(expectPath)) {
@@ -481,6 +764,18 @@ export class InstanceService extends StatefulService<InstanceState> implements I
     // path so the renderer can display them.
     instance.icon = resolveInstanceIcon(instance.icon, instance.path)
 
+    // Self-heal an icon poisoned by a rename on a build that did not re-anchor
+    // the media URL: the persisted value can be an absolute media URL pointing
+    // at the pre-rename folder. When that file is gone but the same file name
+    // exists inside the current folder, re-anchor to it.
+    const staleMediaPath = getMediaIconPath(instance.icon)
+    if (staleMediaPath && !existsSync(staleMediaPath)) {
+      const candidate = join(instance.path, basename(staleMediaPath))
+      if (existsSync(candidate)) {
+        instance.icon = toMediaIconUrl(candidate)
+      }
+    }
+
     this.state.instanceAdd(instance)
 
     this.log(`Loaded instance ${instance.path}`)
@@ -495,18 +790,36 @@ export class InstanceService extends StatefulService<InstanceState> implements I
       throw new TypeError('payload.name should not be empty!')
     }
 
-    const instance = createInstance(
-      payload,
-      (v) => this.getCandidatePath(v),
-      this.versionMetadataService.getLatestRelease,
-    )
+    let folderCollided = false
+    const candidatePath = (name: string) => {
+      const candidate = this.getCandidatePath(name, payload.instanceType)
+      folderCollided = basename(candidate) !== filenamify(name, { replacement: '_' })
+      return candidate
+    }
+    let instance: ReturnType<typeof createInstance>
+    if (payload.instanceType === 'serverInstance') {
+      const server = createServerInstance(payload, candidatePath, this.versionMetadataService.getLatestRelease)
+      instance = { ...InstanceSchema.parse(server), path: server.path }
+    } else {
+      instance = createInstance(payload, candidatePath, this.versionMetadataService.getLatestRelease)
+    }
+    if (folderCollided) {
+      // The generated folder collided and gained a " (n)" suffix; keep the
+      // display name in sync so instances created over an existing name stay
+      // human-differentiable instead of sharing an identical title.
+      instance.name = basename(instance.path)
+    }
+
+    if (instance.instanceType === 'serverInstance' && dirname(resolve(instance.path)) !== resolve(this.getServerPathUnder())) {
+      throw new TypeError('Server instances must be created directly under server_instances')
+    }
 
     if (!isPathDiskRootPath(instance.path)) {
       await ensureDir(instance.path).catch(() => undefined)
     }
 
     const isBedrock = instance.edition === 'bedrock'
-    if (!isBedrock) {
+    if (!isBedrock && instance.instanceType !== 'serverInstance') {
       const forceFolder = true
       if (forceFolder || payload.resourcepacks) {
         await ensureDir(join(instance.path, 'resourcepacks')).catch(() => undefined)
@@ -522,11 +835,29 @@ export class InstanceService extends StatefulService<InstanceState> implements I
       this.error(e)
       return ''
     })
+    if (instance.serverConfig?.serverIcon) {
+      instance.serverConfig = {
+        ...instance.serverConfig,
+        serverIcon: await this.#resolveIncomingInstanceIcon(instance.path, instance.serverConfig.serverIcon).catch((e) => {
+          this.error(e)
+          return instance.serverConfig?.serverIcon ?? ''
+        }),
+      }
+    }
 
-    await writeJson(join(instance.path, 'instance.json'), {
+    const metadata = {
       ...instance,
       icon: serializeInstanceIcon(instance.icon, instance.path),
-    })
+    }
+    if (metadata.serverConfig) {
+      metadata.serverConfig = {
+        ...metadata.serverConfig,
+        serverIcon: metadata.serverConfig.serverIcon
+          ? serializeInstanceIcon(metadata.serverConfig.serverIcon, instance.path)
+          : undefined,
+      }
+    }
+    await writeJson(join(instance.path, 'instance.json'), instance.instanceType === 'serverInstance' ? ServerInstanceSchema.parse(metadata) : metadata)
     this.state.instanceAdd(instance)
 
     this.log('Created instance with option')
@@ -616,6 +947,12 @@ export class InstanceService extends StatefulService<InstanceState> implements I
     if (!ext) ext = 'png'
     const iconPath = join(instancePath, `icon.${ext}`)
     if (resolve(source) !== resolve(iconPath)) {
+      // Fail before touching the existing icon when the source is gone: a
+      // copy that cannot run must not delete the icon it replaces (e.g. a
+      // stale pre-rename media URL whose folder has already moved).
+      if (!existsSync(source)) {
+        throw new Error(`Instance icon source does not exist: ${source}`)
+      }
       await ensureDir(instancePath)
       await rm(iconPath, { force: true }).catch(() => undefined)
       await linkOrCopyFile(source, iconPath)
@@ -631,7 +968,7 @@ export class InstanceService extends StatefulService<InstanceState> implements I
     }
 
     const instance = this.state.all[path]
-    const newPath = this.getCandidatePath(instance.name || basename(path))
+    const newPath = this.getCandidatePath(instance.name || basename(path), instance.instanceType)
     const newName = basename(newPath)
 
     await this.createInstance({
@@ -702,10 +1039,34 @@ export class InstanceService extends StatefulService<InstanceState> implements I
   /**
    * Delete the managed instance from the disk
    * @param path The instance path
+   * @param savesAction What to do with the instance's local saves:
+   * `'moveToShared'` rescues the worlds into the shared saves pool before
+   * the deletion, `'delete'` lets them travel with the instance (through
+   * the system trash when enabled, permanently deleted otherwise).
    */
-  async deleteInstance(path: string, deleteData = true) {
+  /**
+   * Refuse to delete an instance whose game or server process is still alive:
+   * unlinking the directory underneath a running JVM corrupts worlds (Linux)
+   * or races the saves rescue. Lives here so every caller is covered, the
+   * agent port included. LaunchService is imported lazily: it resolves
+   * InstanceService the same way back, and the lazy import keeps the two
+   * module graphs from circling each other at load time.
+   */
+  async #assertNotRunning(path: string) {
+    const registry = this.app.registry
+    if (!registry) return
+    const { LaunchService } = await import('~/launch/LaunchService')
+    const launch = await registry.get(LaunchService).catch(() => undefined)
+    const processes = await launch?.getGameProcesses().catch(() => undefined)
+    if (processes?.some((tracked) => tracked.options.gameDirectory === path)) {
+      throw new Error('This instance is still running. Stop it before deleting.')
+    }
+  }
+
+  async deleteInstance(path: string, deleteData = true, savesAction: 'moveToShared' | 'delete' = 'moveToShared') {
     await this.initialize()
     requireString(path)
+    await this.#assertNotRunning(path)
 
     const instance = this.state.instances.find(i => i.path === path)
     const isBedrock = instance?.edition === 'bedrock'
@@ -744,6 +1105,11 @@ export class InstanceService extends StatefulService<InstanceState> implements I
           // block deletion.
           await Promise.allSettled(handlerPromises)
 
+          // A queued launch spawns only once it wins the instance lock: the
+          // re-check makes a process started while the queue waited abort
+          // the deletion instead of racing it.
+          await this.#assertNotRunning(path)
+
           if (isBedrock && process.platform === 'win32') {
             try {
               const { execFile } = require('child_process')
@@ -760,9 +1126,16 @@ export class InstanceService extends StatefulService<InstanceState> implements I
           }
 
           if (deleteData) {
-            await this.moveSavesToShared(path)
+            // Rescue the worlds into the shared saves pool first when asked:
+            // the rescue applies whether the folder then goes through the
+            // system trash or is deleted permanently.
+            if (savesAction === 'moveToShared' && instance?.instanceType !== 'serverInstance') {
+              await this.moveSavesToShared(path)
+            }
             try {
-              await rm(path, { recursive: true, force: true, maxRetries: 3, retryDelay: 100 })
+              await this.app.deletePathToTrashOrRemove(path, async () => {
+                await rm(path, { recursive: true, force: true, maxRetries: 3, retryDelay: 100 })
+              })
             } catch (e) {
               if (isSystemError(e) && (e.code === ENOENT_ERROR || e.code === 'EPERM')) {
                 this.warn(`Fail to remove instance ${path}: ${e}`)
@@ -805,7 +1178,7 @@ export class InstanceService extends StatefulService<InstanceState> implements I
 
     requireObject(options)
 
-    const instancePath = options.instancePath
+    let instancePath = options.instancePath
 
     if (!instancePath) {
       return
@@ -830,14 +1203,93 @@ export class InstanceService extends StatefulService<InstanceState> implements I
       }
     }
 
+    // Set when the rename block moved the folder, so the edit broadcast can
+    // carry the re-anchored icon even if no other field changed.
+    let renamedFrom: string | undefined
+    let serverIconReanchored = false
     if (options.name) {
       if (this.isUnderManaged(instancePath)) {
-        const newPath = join(dirname(instancePath), options.name)
+        const newPath = join(dirname(instancePath), filenamify(options.name, { replacement: '_' }))
         if (newPath !== instancePath) {
           if (this.state.instances.some((i) => i.path === newPath)) {
-            options.name = undefined
+            // Drop the key entirely: leaving `name: undefined` in place would
+            // still let the schema default (`''`) flow into the edit and
+            // wipe the current name out.
+            delete options.name
             this.error(new AnyError('InstanceNameDuplicatedError'))
+          } else if (!existsSync(newPath)) {
+            // Rename the folder right away so the UI and the disk stay in
+            // sync. Previously this migration only happened on the next
+            // launcher start (see `loadInstance`), which left the folder
+            // name stale until then.
+            try {
+              this.log(`Migrate instance ${instancePath} -> ${newPath}`)
+              await rename(instancePath, newPath)
+              this.state.instanceMove({ from: instancePath, to: newPath })
+              // The in-memory icon is an absolute media URL resolved against
+              // the folder at load time. Re-anchor it to the moved folder --
+              // otherwise the renderer keeps requesting the pre-rename path,
+              // and the metadata write serializes the stale URL back into
+              // `instance.json` verbatim (it points outside the new folder,
+              // so `serializeInstanceIcon` keeps it as-is).
+              const moved = this.state.all[newPath]
+              if (moved?.icon) {
+                moved.icon = resolveInstanceIcon(serializeInstanceIcon(moved.icon, instancePath), newPath)
+              }
+              // `serverIcon` is stored relative on disk, but `createInstance`
+              // leaves the absolute media URL in memory until the next edit or
+              // restart. Re-anchor it only when it points inside the moved
+              // folder; relative and external values are rename-safe and keep
+              // their format.
+              if (moved?.serverConfig) {
+                const rawServerIcon = moved.serverConfig.serverIcon
+                const serverIconPath = rawServerIcon ? getMediaIconPath(rawServerIcon) : undefined
+                if (serverIconPath && serverIconPath.startsWith(instancePath + sep)) {
+                  moved.serverConfig = {
+                    ...moved.serverConfig,
+                    serverIcon: toMediaIconUrl(join(newPath, relative(instancePath, serverIconPath))),
+                  }
+                  serverIconReanchored = true
+                }
+              }
+              renamedFrom = instancePath
+              this.#onRenamedInstancePath?.(instancePath, newPath)
+              if (this.selectedInstance === instancePath) {
+                this.selectedInstance = newPath
+              }
+              this.#metadataWriter?.schedule()
+              instancePath = newPath
+            } catch (e) {
+              this.warn(`Fail to rename instance ${instancePath} -> ${newPath}`)
+              this.warn(e)
+            }
           }
+        }
+      }
+    }
+
+    // A rename can race an open edit form: the submitted payload may still
+    // carry the pre-rename icon URL (the move broadcast updates the store,
+    // but an already-built payload keeps the stale value). It references the
+    // same file inside the moved folder, so re-anchor it before the diff --
+    // otherwise the stale URL looks like a changed icon, the store callback
+    // deletes the moved file first, and the copy from the vanished old path
+    // fails and wipes the icon entirely.
+    if (renamedFrom) {
+      const from = renamedFrom
+      const reanchoredIcon = (icon: string | undefined) => {
+        if (!icon) return icon
+        const mediaPath = getMediaIconPath(icon)
+        if (!mediaPath?.startsWith(from + sep)) return icon
+        return resolveInstanceIcon(serializeInstanceIcon(icon, from), instancePath)
+      }
+      if (options.icon !== undefined) {
+        options.icon = reanchoredIcon(options.icon)
+      }
+      if (options.serverConfig?.serverIcon !== undefined) {
+        options.serverConfig = {
+          ...options.serverConfig,
+          serverIcon: reanchoredIcon(options.serverConfig.serverIcon),
         }
       }
     }
@@ -845,14 +1297,26 @@ export class InstanceService extends StatefulService<InstanceState> implements I
     const result = await computeInstanceEditChanges(state, options, async (path: string) =>
       this.#storeInstanceIcon(instancePath, path).catch((e) => {
         this.error(e)
-        return ''
+        // Keep the current icon instead of wiping it when storing fails.
+        return state.icon ?? ''
       }),
     )
     if (result.icon) {
       result.icon = await this.#resolveIncomingInstanceIcon(instancePath, result.icon)
     }
+    if (result.serverConfig && result.serverConfig.serverIcon !== undefined) {
+      result.serverConfig = {
+        ...result.serverConfig,
+        serverIcon: result.serverConfig.serverIcon
+          ? serializeInstanceIcon(
+              await this.#resolveIncomingInstanceIcon(instancePath, result.serverConfig.serverIcon),
+              instancePath,
+            )
+          : undefined,
+      }
+    }
 
-    if (Object.keys(result).length > 0) {
+    if (Object.keys(result).length > 0 || renamedFrom) {
       this.log(
         `Modify instance ${instancePath} (${options.name}) ${JSON.stringify(result, null, 4)}.`,
       )
@@ -867,14 +1331,24 @@ export class InstanceService extends StatefulService<InstanceState> implements I
         const value = (result as any)[key]
         payload[key] = value === undefined ? null : value
       }
+      if (renamedFrom) {
+        const movedInst = this.state.all[instancePath]
+        if (movedInst?.icon) {
+          // Broadcast the re-anchored icon so renderers drop the pre-rename URL.
+          payload.icon = movedInst.icon
+        }
+        if (serverIconReanchored && movedInst?.serverConfig) {
+          // Same for the in-game server-list icon reference.
+          payload.serverConfig = { ...movedInst.serverConfig }
+        }
+      }
       this.state.instanceEdit(payload as any)
     }
   }
 
   isUnderManaged(path: string) {
-    const root = resolve(this.getPathUnder())
     const full = resolve(path)
-    return full === root || full.startsWith(root + sep)
+    return [this.getPathUnder(), this.getServerPathUnder()].some(root => full.startsWith(resolve(root) + sep))
   }
 
   async acquireInstanceById(id: string): Promise<string> {

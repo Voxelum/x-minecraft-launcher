@@ -141,11 +141,15 @@
   border-bottom-color: var(--color-dialog-bg, var(--color-card-bg, rgb(var(--v-theme-surface))));
 }
 
-/* Stage outline glow */
-.driver-active-element {
-  outline: 2px solid rgba(var(--v-theme-primary, 59, 130, 246), 0.8) !important;
-  outline-offset: 2px;
-  border-radius: inherit;
+.xmcl-tour-ring {
+  position: fixed;
+  z-index: 10001;
+  border: 2px solid rgba(var(--v-theme-primary, 59, 130, 246), 0.8);
+  pointer-events: none;
+}
+
+.setting-page .driver-active-element {
+  border-radius: 12px;
 }
 
 body.driver-active .setting-page .scroll-container {

@@ -1,6 +1,6 @@
 AppAddInstanceDialog:
   choiceTitle: Multiple launch profiles detected. Please select one to import.
-  createTitle: Create Game
+  createTitle: Create Instance
   serverTitle: Input your server address
 AppShareInstanceDialog:
   editScopeDescription: Select the files peers can pull after discovering this running game on LAN.
@@ -171,14 +171,14 @@ bedrock:
   removeFailed: Failed to remove Bedrock {version}
 backup:
   title: Backup & Restore
-  description: Back up and restore your settings, collections, themes, and game instances
+  description: Back up and restore your settings, collections, themes, and game instances.
   launcherData: Launcher Data
   includeSettingsTitle: Launcher Settings
-  includeSettingsHint: General preferences, language, developer mode, and appearance settings
+  includeSettingsHint: General preferences, language, developer mode, and appearance settings.
   includeCollectionsTitle: Saved Collections
-  includeCollectionsHint: Launcher-managed mod and resource collections
+  includeCollectionsHint: Launcher-managed mod and resource collections.
   includeThemesTitle: Custom Themes & Media
-  includeThemesHint: Theme colors, custom CSS styles, and background media
+  includeThemesHint: Theme colors, custom CSS styles, and background media.
   instances: Instances
   selectAll: Select All
   deselectAll: Deselect All
@@ -242,11 +242,11 @@ backup:
   changeFile: Change File
   dataToRestore: Data to Restore
   restoreSettings: Restore Settings
-  restoreSettingsHint: Overwrite current launcher preferences with the backup copy
+  restoreSettingsHint: Overwrite current launcher preferences with the backup copy.
   restoreCollections: Restore Collections
-  restoreCollectionsHint: Import and merge saved collections into the launcher
+  restoreCollectionsHint: Import and merge saved collections into the launcher.
   restoreThemes: Restore Themes & Media
-  restoreThemesHint: Reinstall themes, custom CSS, and background media
+  restoreThemesHint: Reinstall themes, custom CSS, and background media.
   noLauncherDataInBackup: No launcher settings or themes found in this backup archive.
   conflictStrategyTitle: Instance Name Conflict Handling
   conflictRename: Keep existing and rename restored instance (e.g. name-restored)
@@ -265,7 +265,7 @@ backup:
   portableArchiveNoticeTitle: Portable Single-File Backups
   portableArchiveNoticeDescription: Backups are saved as single .xmclbackup archives. You can easily keep them safe, copy them to a USB drive, or sync them with cloud services like Google Drive or OneDrive.
   autoBackupTitle: Background Auto-Backup
-  autoBackupDescription: Automatically back up one or more selected instances in the background on a schedule
+  autoBackupDescription: Automatically back up one or more selected instances in the background on a schedule.
   autoBackupStatusRunning: Backing up...
   autoBackupStatusEnabled: Active
   autoBackupStatusDisabled: Disabled
@@ -297,6 +297,7 @@ backup:
   interval24h: Every 24 hours
   keepCount: Keep last {count} backups
 baseSetting:
+  serverTitle: "Server Settings"
   title: Instance Settings
   info:
     address: Address
@@ -316,6 +317,7 @@ baseSetting:
     status: Status
     stopped: Stopped
     vanilla: Vanilla
+    starting: Starting
 browseApp:
   createShortcut: Create Shortcut
   default: DEFAULT
@@ -504,6 +506,9 @@ errors:
   SocketError: Server socket error
 eula:
   body: By checking the checkbox button, you are indicating your agreement to Minecraft's {eula}.
+  title: Minecraft EULA
+  review: View the Minecraft EULA
+  accept: Accept
 exception:
   http: HTTP request to {url} failed. Status code {statusCode}. {code}. Please retry or check your network. If this error persists, please send a report to developer team.
 exportModpack:
@@ -646,16 +651,27 @@ installVersion:
   json: Install Version Json
   name: Install Minecraft Client {version}
 instance:
+  authorHint: The creator or team name for this instance
+  deleteSavesTitle: This instance contains {count} save file(s). What should happen to them?
+  deleteSavesShared: Move to shared saves
+  deleteSavesSharedHint: The worlds move to the shared saves folder and stay available to every instance.
+  deleteSavesDelete: Delete with the instance
+  deleteSavesDeleteHint: The worlds are permanently deleted along with the instance and cannot be recovered.
+  deleteSavesMoveToTrash: Move to trash with the instance
+  deleteSavesMoveToTrashHint: The worlds move to the trash with the instance and can be restored from there.
   changeIcon: Change Icon
   contents: Content
   current: Current Instances
-  delete: Delete Game
+  delete: Delete Instance
   deleteFailed: Fail to delete instance
   deleteFailedPermission: Other program occupied the file
   deleteFile: Delete Instance Files
   deleteHint: The instance data will be removed from the disk forever. Are you sure?
   deleteHintBedrock: Minecraft Bedrock Edition and all its data will be completely deleted from your computer. Are you sure?
-  duplicate: Duplicate Game
+  deleteRunningHint: The instance is still running. Stop it before deleting.
+  deleteStartingHint: The instance is starting up. Wait for it to finish starting or stop it before deleting.
+  descriptionHint: Short summary or description of what this instance includes
+  duplicate: Duplicate Instance
   duplicatedName: Duplicated Name
   envVarKey: Key
   envVarKeyPlaceholder: MY_VAR
@@ -680,7 +696,7 @@ instance:
   mcOptions: Minecraft Options
   mcOptionsHint: Additional Minecraft launch arguments
   name: Profile Name
-  nameHint: The name of the modpack
+  nameHint: The display name of this instance
   nameInvalidChars: 'The name cannot contain these characters: < > : " / \\ | ? *'
   nameNoCyrillic: The name cannot contain Cyrillic characters
   namePathTraversal: The name cannot contain path traversal ("..")
@@ -694,7 +710,7 @@ instance:
   preExecCommand: Pre-Execute Command
   preExecCommandHint: Command to execute before launching Minecraft
   prependCommand: Prepend Command
-  prependCommandHint: This will prepend this command before all the launch commands
+  prependCommandHint: Prepends this command ahead of all other launch commands
   requireName: The name is required
   resolution: Resolution
   resolutionPreset: Resolution Preset
@@ -702,9 +718,9 @@ instance:
   showInstance: Show game folder
   updates: Updates
   useSharedOptions: Use shared game settings
-  useSharedOptionsDesc: This will link the options.txt to a shared file across instance
+  useSharedOptionsDesc: This will link the options.txt to a shared file across instance.
   useSharedServersList: Use shared servers list
-  useSharedServersListDesc: This will link the servers.dat to a shared file across instance
+  useSharedServersListDesc: This will link the servers.dat to a shared file across instance.
   vmOptions: JVM Options
   vmOptionsHint: Extra arguments to pass to the JVM
   vmOptionsMergeMode: Combine JVM Options
@@ -760,17 +776,18 @@ instanceLauncher:
   title: All Instances
 instanceSetting:
   disableAuthlibInjector: Disable authlib injector
-  disableAuthlibInjectorDescription: If you are using third-party skin system. The authlib injector can help you to display skin in game.
+  disableAuthlibInjectorDescription: Stops XMCL from installing the authlib-injector plugin that third-party skin servers rely on to render skins in game.
   disableElyByAuthlib: Disable ely.by's authlib replacement
-  disableElyByAuthlibDescription: Ely.by has a unique authlib replacement to display skin universally in any server.
+  disableElyByAuthlibDescription: Disables the ely.by authlib replacement that renders skins on any server.
   fastLaunch: Turbo Launch
-  fastLaunchHint: Ignore the user status and existing unfixed problems
+  fastLaunchHint: Ignore the user status and existing unfixed problems.
   hideLauncher: Hide the launcher after launch
+  hideLauncherDescription: Hides the launcher window when the game window is ready. Bring it back from the system tray.
   icon: Pick an image
   showLog: Show Minecraft Log
-  showLogHint: This will popup a window to stream Minecraft log after game started
+  showLogHint: Opens a window that streams the Minecraft log once the game has started.
   syncGameLanguage: Synchronize Game Language
-  syncGameLanguageDescription: Automatically synchronize Minecraft's language with the launcher language on launch
+  syncGameLanguageDescription: Automatically synchronize Minecraft's language with the launcher language on launch.
 instanceTemplate:
   ftb: This is a FTB modpack
   preview: Modpack Preview
@@ -778,15 +795,22 @@ instanceUpdate:
   preserveClientData: "Preserve personal client settings & map data ({count})"
   basic: Setting Update
   files: File Updates
+  selectionHint: "Checked files are applied: new and updated files are installed and checked removals are deleted. Unchecked files are skipped and existing files are kept."
+  hideKeptFiles: "Hide kept files"
+  showKeptFiles: "Show kept files"
+  addFilesHint: "New and updated files to install"
+  backupFilesHint: "Files backed up before they are overwritten or removed"
+  removeFilesHint: "Files that will be deleted from the instance"
+  keepFilesHint: "Existing files that will be left untouched"
   loaderChanged: The modloader of this instance has been changed. The old modloader is {modloader}, and the new modloader is {newModloader}.
   noFiles: No file changes
   summary: Add {add} files. Remove {remove} files. Keep {keep} files.
   title: Update Instance
   update: Start Update
 instances:
-  add: Create Game
-  addCurseForgeDescription: Import from curseforge data folder. You need to select curseforge's root data folder
-  addDescription: Create a new instance from scratch
+  add: Create Instance
+  addCurseForgeDescription: Import from curseforge data folder. You need to select curseforge's root data folder.
+  addDescription: Create a new instance from scratch.
   addMMCDescription: Import existing MultiMC instance. You need to select the data folder from MultiMC.
   addModrinthDescription: Import existing Modrinth instance. You need to select the Modrinth root data folder.
   addPrismDescription: Import existing PrismLauncher instance.
@@ -806,6 +830,9 @@ instances:
   linkSharedFolders: Share folders across instances
   linkSharedFoldersHint: Create these folders as links to the launcher's shared folders so this instance shares their content with every other linked instance. This is not a copy — changes made in one instance appear in all of them. Unchecked folders stay private to this instance.
   linkFailed: Failed to link the {folder} folder to the shared folder
+  tabClient: Client
+  tabServer: Server
+  createServer: Create Server
 items:
   count: '{count} items'
   total: '{total} total'
@@ -849,12 +876,12 @@ launch:
   cancel: Cancel
   createShortcut: Create shortcut
   forceKill: Force Kill
-  kill: Stop
-  killServer: Kill Localhost Server
   launch: Launch
   launchAnyway: Launch Anyway
   launchAs: Launch as
   launchTo: Launch to
+  stop: Stop
+  stopServer: Kill Localhost Server
 launchBlocked:
   launchBadVersion:
     description: The version {version} json is breaking. Maybe re-install this version?
@@ -1041,6 +1068,8 @@ minecraftVersion:
   showAlpha: Show Snapshot
   snapshot: Snapshot
 mod:
+  disableMultiSelect: Disable Multi-select
+  enableMultiSelect: Enable Multi-select
   lockVersion: "Lock version"
   unlockVersion: "Unlock version"
   versionLockedTooltip: "Version is locked and will be skipped during bulk updates"
@@ -1048,6 +1077,7 @@ mod:
   collapseAllGroups: Collapse all groups
   acceptVersion: Accept {version}
   applyGroupRules: Apply saved grouping rules
+  comfortableView: Comfortable View
   compatible: Compatible Mod.
   createGroup: Create Group
   currentVersion: Current {current}
@@ -1101,7 +1131,7 @@ mod:
   folderIcon: Folder Icon
   pinGroup: Pin to Top
   pinToTop: Pin to Top
-  pinToTopHint: Folder will appear at the top of the list
+  pinToTopHint: Folder will appear at the top of the list.
   pinned: Pinned
   unpinGroup: Unpin Folder
   customColor: Custom Color
@@ -1165,9 +1195,9 @@ modified:
   unsaved: Your modification is unsaved!
 modpack:
   author: Author Name
-  authorHint: This might be used to sign an exported modpack (CurseForge)
+  authorHint: The creator or team name for this modpack
   description: Description
-  descriptionHint: General description for you modpack. Might be used for exporting as curseforge modpack.
+  descriptionHint: Short summary or description of what this modpack includes
   dropHint: Drop modpack zip to here to import
   emitCurseforge: Export CurseForge Modpack
   emitModrinth: Export Modrinth Modpack
@@ -1175,7 +1205,7 @@ modpack:
   emitModrinthStrictDescription: Only the URLs from 4 domains listed in modrinth document are allowed
   export: Export as Modpack
   exportDirectory: Export Directory
-  exportDirectoryDescription: The modpack will be exported to Downloads folder by default
+  exportDirectoryDescription: The modpack will be exported to Downloads folder by default.
   includeAssets: Include Assets
   includes: Files to include
   modpackVersion: Modpack Version
@@ -1183,8 +1213,8 @@ modpack:
   overrides: Overrides
   url: URL
   urlHint: The home page url of your modpack
-  emitCurseforgeDescription: Standard zip modpack archive for CurseForge
-  emitModrinthDescription: Lightweight official format with fast CDN downloads
+  emitCurseforgeDescription: Standard zip modpack archive for CurseForge.
+  emitModrinthDescription: Lightweight official format with fast CDN downloads.
   emitPackwiz: Export Packwiz Modpack
   emitPackwizDescription: Lightweight git-friendly format (pack.toml, index.toml, and .pw.toml files)
   exportSuccess: Modpack exported successfully!
@@ -1192,7 +1222,7 @@ modpack:
   exportSkippedFiles: '{count} unreadable or locked files were skipped during export'
   exportFailed: Failed to export modpack
   skippedFilesDialogTitle: Some files could not be exported
-  skippedFilesDialogDescription: Modpack created, but {count} files were skipped
+  skippedFilesDialogDescription: Modpack created, but {count} files were skipped.
   skippedReasonEperm: Access denied (locked by OS or another process)
   skippedReasonEbusy: File is in use by another program
   skippedReasonEnoent: File not found or broken
@@ -1405,6 +1435,7 @@ modrinth:
   downloads: Downloads
   environments:
     all: All
+    curseforgeHint: "Only affects Modrinth results: CurseForge does not expose client/server side information."
     default: Default
     name: Environment
     optional: Optional
@@ -1416,6 +1447,7 @@ modrinth:
   followers: Followers
   gallery: Gallery
   gameVersions:
+    any: Any version
     name: Game Versions
     snapshots: Snapshots
     releases: Releases
@@ -1960,7 +1992,7 @@ server:
   bindUpstream: Bind as upstream
   boundUpstream: Server upstream bound
   boundUpstreamHint: This instance follows the bound server's Minecraft version.
-  creationHint: Please Fill the server address and ping the server
+  creationHint: Please Fill the server address and ping the server.
   editServer: Edit Server
   emptyHint: No servers in this instance's servers.dat yet. Add one to get started.
   entryCount: '{count} server | {count} servers'
@@ -1999,6 +2031,10 @@ server:
   clearLog: Clear log
   log: Server Log
   logWaiting: Server output will appear here after launch.
+  logMatches: '{count} matches'
+  logNoMatches: No matches
+  logMatchesTruncated: Showing the latest {shown} of {total} matches
+  logWindowHint: Showing the latest {shown} of {total} lines
   remoteActionSuccess: Done.
   remoteAdmin: Remote Server Admin
   remoteAuthMethod: Authentication
@@ -2093,7 +2129,7 @@ server:
   targetRemoteHint: Connect, install, launch, and monitor a server over SSH.
   unbindUpstream: Unbind
   unknown: Unknown Server
-  unknownDescription: Unknown Server. Please Refresh
+  unknownDescription: Unknown Server. Please Refresh.
   unpin: Unpin
   upload: Upload Server
   upstreamUpToDate: Your instance matches the server ({version}).
@@ -2106,6 +2142,56 @@ server:
   worldPreserve: Preserve target world
   targetTogether: "XMCL Together"
   targetTogetherHint: "Managed cloud server via XMCL Together — deploy this instance's modpack and pay only while running."
+  closeWhileRunningTitle: Server still running
+  closeWhileRunningBody: A dedicated server is still running. If you quit now, it will keep running in the background, and the launcher will not be able to manage it after you reopen it. You would need to stop it manually, for example with your system's task manager.
+  closeWhileRunningQuit: Quit anyway
+  closeWhileStartingTitle: Server is starting
+  closeWhileStartingBody: A dedicated server is starting up. If you quit now, the launch will be interrupted and the server may not finish starting.
+  installPack: 'Install server'
+  versionsTab: Versions
+  upstreamStatusUpToDate: Up to date
+  upstreamStatusUpdateAvailable: "Update available"
+  viewVersions: View versions
+  command: 'Server command'
+  sendCommand: 'Send'
+  statusVersionHint: Version reported by the server-list ping
+  statusUptimeHint: Time since the server process started
+  statusPlayersHint: Players online vs max slots, from the server-list ping
+  statusLatencyHint: Ping round-trip time; green under 150 ms, orange under 300 ms, red above
+  usageDiskHint: Disk space the server files occupy
+  statusOnlineHint: Live server-list ping against the bind address
+  usageMemoryHint: RAM usage of the server process
+  usageCpuHint: Share of the machine's CPU capacity used by the server process
+  usageCpu: CPU {percent}
+  uptime: Uptime {uptime}
+  usageTitle: Server Usage
+  usageMemory: "{used} of {total} memory"
+  iconTitle: Server Icon
+  iconHint: Shown as the in-game server list icon. Seeded as server-icon.png on the next launch. Falls back to the instance icon when empty.
+  iconPick: Pick image…
+  join: Join
+  joinWith: Join with
+  statusTitle: Server Status
+  statusOnline: Online
+  statusOffline: Offline
+  statusUnknown: Not checked yet
+  statusPlayers: "{online}/{max} players"
+  statusLatency: "{ms} ms"
+  statusRefresh: Refresh status
+  processExited: 'Server process exited ({status}).'
+  packVersionsHint: 'The server is installed and ready to start.'
+  packBundledHint: 'The server files are not installed yet. Use Install to download them, or start the server to install them on first launch.'
+  packLoaderHint: 'This pack needs a mod loader. Select its required Minecraft and loader versions; the loader will be installed when the server starts.'
+  packLoaderIncomplete: 'The server installation was interrupted or failed. Use Install to try again with the same version.'
+  copyAddress: 'Copy address'
+  difficulty: 'Difficulty'
+  failedToStart: 'The server exited unexpectedly. Check the log above and the crash-reports folder for details.'
+  forceStop: 'Force Stop'
+  tabTitle: 'Dedicated Server'
+  portInUse: 'Port {port} is already in use. The server might fail to start.'
+  propertiesSaved: 'Saved.'
+  propertiesTitle: 'Server Properties'
+  whitelist: 'Whitelist'
 serverStatus:
   nohost: Cannot find host!
   ping: Ping...
@@ -2114,15 +2200,18 @@ serverStatus:
 setting:
   aboutLauncherNotice: NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.
   about: About
-  aboutBmclDescription: BMCL API provides convenient downloads for users in Chinese Mainland
+  aboutHint: "Check for updates, license information, and contributor credits."
+  aboutBmclDescription: BMCL API provides convenient downloads for users in Chinese Mainland.
   aboutContributors: 🧑‍💻 Contributors 🧑‍💻
-  aboutDenoDescription: XMCL leverages Deno Deploy's hassle-free platform for serverless JavaScript applications
+  aboutDenoDescription: XMCL leverages Deno Deploy's hassle-free platform for serverless JavaScript applications.
   aboutLicense: MIT LICENSE
   aboutLicenseInfo: Free code signing on Windows provided by SignPath.io, certificate by SignPath Foundation
   aboutSponsors: 😇 Sponsors 😇
   advancedJavaOptions: Advanced Java Options
   advancedSettings: Advanced Settings
   advancedSettingsHint: Danger zone - reset or manage launcher data
+  aiAgentApiProtocol: API Protocol
+  aiAgentApiProtocolDescription: Select the wire protocol used by the custom agent endpoint.
   aiAgentApiKey: AI Agent API Key
   aiAgentApiKeyDescription: Configure an OpenAI-compatible provider, such as OpenAI or a gateway for Claude. The key is stored locally on this device.
   aiAgentApiKeyPlaceholder: OpenAI or Claude provider API key
@@ -2132,19 +2221,20 @@ setting:
   aiAgentModelPlaceholder: gpt-5.6 or claude-sonnet-4-5
   aiAgentModel: AI Agent Model
   aiAgentModelDescription: Model name to send in chat completion requests.
+  aiAgentProviderTitle: AI Provider
   apiSets:
     auto: Auto (Determined by network)
     official: Official (Mojang)
   appearance: Appearance
-  appearanceDescription: Customize the launcher appearance
+  appearanceDescription: Customize the launcher appearance.
   appxUpdateHint: The launcher will download and execute installer. If popup installer failed, please run it manually.
   authenticationSettings: Authentication
   backdropBlur: Backdrop Blur
   backgroundColorAbove: Show background color as overlay
   backgroundColorAboveDescription: This will make background color display above the background image or video.
-  backgroundImage: Background image
+  backgroundImage: Background Image
   backgroundImageClear: Clear
-  backgroundImageDescription: Select an image as background or clear
+  backgroundImageDescription: Select an image as background or clear.
   useDesktopBackground: Use current desktop wallpaper
   backgroundImageFit:
     contain: Contain
@@ -2152,11 +2242,12 @@ setting:
     name: Image Fit
   backgroundImageUrl: Image URL
   backgroundImageUrlPlaceholder: Enter HTTP/HTTPS URL for image
-  backgroundMusic: Theme Background Music
+  backgroundMusic: Background Music
+  backgroundMusicDescription: Plays the music URLs you add as background audio while the current theme is active.
   backgroundMusicUrl: Music URL
   backgroundMusicUrlPlaceholder: Enter HTTP/HTTPS URL for music
   backgroundType: Background Type
-  backgroundTypeDescription: Show special effect on background (This may impact performance)
+  backgroundTypeDescription: Show special effect on background (This may impact performance).
   backgroundTypes:
     halo: Halo
     image: Image
@@ -2164,11 +2255,11 @@ setting:
     particle: Particle
     video: Video
   backgroundVideo: Background Video
-  backgroundVideoDescription: Select or clear video
+  backgroundVideoDescription: Select or clear video.
   backgroundVideoUrl: Video URL
   backgroundVideoUrlPlaceholder: Enter HTTP/HTTPS URL for video
   backgroundVideoVolume: Video Volume
-  backgroundVideoVolumeDescription: Drag to adjust video volume
+  backgroundVideoVolumeDescription: Drag to adjust video volume.
   changeRootLocation: Change
   checkUpdate: Check Update
   colorTheme:
@@ -2178,7 +2269,7 @@ setting:
     cardColor: Card Color
     dialogColor: Dialog Color
     fontColor: Font Color
-    description: Change the colors in the theme
+    description: Change the colors in the theme.
     errorColor: Error Color
     name: Theme Color and Blur
     primaryColor: Primary Color
@@ -2197,10 +2288,10 @@ setting:
     title: Custom CSS
     warning: Custom CSS allows you to customize any aspect of the launcher. Be careful when pasting CSS from untrusted sources, as it can modify the UI layout.
   darkTheme: Theme
-  darkThemeDescription: Choose between dark or light theme
+  darkThemeDescription: Choose between dark or light theme.
   devModeLabel: DEV
   developerMode: Developer Mode
-  developerModeDescription: Developer Mode is for testing your own mods
+  developerModeDescription: Developer Mode is for testing your own mods.
   apiEnvironment: API Environment
   apiEnvironmentDescription: Choose which XMCL backend environment to connect to. Staging uses isolated test servers and separate account sessions; restart required to apply.
   apiEnvironmentOverriddenDescription: Controlled by the XMCL_API_ENV environment variable for this session.
@@ -2211,30 +2302,34 @@ setting:
   apiEnvironmentRestartHint: Restart XMCL to apply the new API environment.
   apiEnvironmentRestartNow: Restart Now
   disableTelemetry: Disable Telemetry
-  disableTelemetryDescription: XMCL will collect the game launch and user login events.
+  disableTelemetryDescription: Stops XMCL from sending usage events such as game launches and user logins.
   enableDedicatedGPUOptimization: Assign Dedicated GPU
   enableDedicatedGPUOptimizationDescription: This option will assign dedicated GPU to Minecraft process.
   enableDiscord: Enable Discord Presence
-  enableDiscordDescription: This will update Discord status to the launcher
+  enableDiscordDescription: Connects Discord Rich Presence to show your XMCL activity on your profile.
   enableSandbox: Enable Process Sandbox
   enableSandboxDescription: Isolate Minecraft processes using OS sandboxing (AppContainer / Seatbelt / Bubblewrap) to protect sensitive files.
+  moveToTrash: Move deleted items to trash
+  moveToTrashDescription: Instances, saves and other deleted files are moved to the system trash so they can be recovered, instead of being permanently deleted.
   enterUrl: Enter URL
   exportSettings: Export Settings
-  exportSettingsHint: Save your current settings to a file
+  exportSettingsHint: Save your current settings to a file.
   general: General
+  generalHint: "Launcher language, storage location, deletion behavior, sandboxing, and developer options."
   githubRelease: Github Release
   globalJava: Preferred Java
   globalJavaHint: In auto mode this Java is tried first, and only falls back to auto-detection when it is not compatible with the game version.
-  globalSetting: Global Instance Settings
+  globalSetting: Instance Defaults
   globalSettingHint: Instance will use these settings by default.
   importSettings: Import Settings
-  importSettingsHint: Load settings from a previously exported file
+  importSettingsHint: Load settings from a previously exported file.
   installJava: Install Java
   instanceTheme:
     activeDescription: This instance is using a custom theme. You can delete it to use the global theme.
     description: Enable a custom theme for this instance. This will create a copy of the current global theme.
     name: Instance Theme
-  java: Java Settings
+  java: "Java"
+  javaHint: "Default Java runtime, memory allocation, and JVM arguments."
   javaInstaller:
     noCompatibleBuilds: No compatible Java builds found.
     retry: Retry
@@ -2246,12 +2341,12 @@ setting:
   javaVmOptionsMergeModeMerge: Merge global and Java profile JVM options
   javaVmOptionsMergeModeOnly: Only use Java profile JVM options
   language: Language
-  languageDescription: The display language
+  languageDescription: The display language of the launcher interface.
   latestVersion: Latest Version
   layout:
     default: Default Layout
     focus: Focus Layout
-  layoutDescription: Choose your preferred interface style
+  layoutDescription: Choose your preferred interface style.
   layoutTitle: Interface Layout
   expandNewInstances: 'Expand new instances by default'
   expandNewInstancesDescription: 'New instances open in the expanded dashboard. Existing instance layouts are unchanged.'
@@ -2261,11 +2356,11 @@ setting:
   linuxEnableDedicatedGPUOptimization: Assignment of a dedicated graphics processor
   linuxEnableDedicatedGPUOptimizationDescription: This option assigns a dedicated GPU to the Minecraft process.
   linuxTitlebar: Native title bar
-  linuxTitlebarDescription: Use native linux title bar for launcher
+  linuxTitlebarDescription: Use native linux title bar for launcher.
   livePreview: Live Preview
   location: Storage Location
   linkedDirectoriesPrimary: Primary
-  linkedDirectoriesDescription: Manage your primary game folder and link additional Minecraft folders to load their instances, mods, and saves directly without copying
+  linkedDirectoriesDescription: Manage your primary game folder and link additional Minecraft folders to load their instances, mods, and saves directly without copying.
   linkedDirectoriesAdd: Add Folder
   linkedDirectoriesScanAll: Rescan All
   linkedDirectoriesScan: Rescan folder
@@ -2290,7 +2385,8 @@ setting:
   migrateFromOther: Import from other launcher
   minecraftOptions: Minecraft Options
   name: Global Setting | Global Settings
-  network: Network Settings
+  network: "Network"
+  networkHint: "Download mirrors, proxy settings, and concurrent task limits."
   newsPosition: Move News Section
   officialWebsite: Official Website
   particleMode:
@@ -2299,10 +2395,12 @@ setting:
     push: Push
     remove: Remove
     repulse: Repulse
-  particleModeDescription: Select the particle click behavior
+  particleModeDescription: Select the particle click behavior.
+  privacyPresence: "Privacy & Presence"
+  privacyPresenceDescription: "Control what information leaves your machine: telemetry, streaming privacy, and Discord Rich Presence."
   quickLaunchSettings: Quick Launch
   replaceNative: Replace Native Libraries
-  replaceNativeDescription: Replace native libraries according to your computer's arch.
+  replaceNativeDescription: Replace native libraries with ones matching your device's architecture. Needed on ARM devices for Minecraft versions older than 1.19, whose bundled natives lack ARM support.
   replaceNatives:
     all: All
     legacy: Legacy Version Only
@@ -2330,15 +2428,15 @@ setting:
   showRootLocation: Show
   sidebarAlign: Sidebar Alignment
   sidebarAutoHide: Auto-hide Sidebar
-  sidebarAutoHideHint: Hide sidebar automatically and show on hover
+  sidebarAutoHideHint: Hide sidebar automatically and show on hover.
   sidebarClassic: Classic
   sidebarNotch: Notch
   sidebarPosition: Sidebar Position
   sidebarScale: Sidebar Scale
   sidebarShowOnlyPinned: Show Only Pinned Instances
-  sidebarShowOnlyPinnedHint: Only display pinned instances in the sidebar
+  sidebarShowOnlyPinnedHint: Only display pinned instances in the sidebar.
   sidebarStyle: Sidebar Style
-  sidebarStyleHint: Choose between classic and modern notch design
+  sidebarStyleHint: Choose between classic and modern notch design.
   sidebarTabLayout: Layout
   sidebarTabItems: Items & Order
   sidebarTabTools: Extra Tools
@@ -2351,25 +2449,29 @@ setting:
   sidebarShapeCircle: Circle
   sidebarShapeSquare: Square
   sidebarCompact: Compact Mode
-  sidebarCompactHint: Use a slimmer sidebar with tighter icon spacing
+  sidebarCompactHint: Use a slimmer sidebar with tighter icon spacing.
   sidebarShowDividers: Show Dividers
-  sidebarShowDividersHint: Display separator lines between sidebar sections
+  sidebarShowDividersHint: Display separator lines between sidebar sections.
   sidebarShowInstances: Show Instances List
-  sidebarShowInstancesHint: Display your instances and folders directly inside the sidebar
+  sidebarShowInstancesHint: Display your instances and folders directly inside the sidebar.
+  sidebarModpackVersion: Show Modpack Version
+  sidebarModpackVersionDescription: Show the recorded modpack version after the instance name. Instances without a recorded version keep their plain name.
   sidebarShowAddInstance: Show Add Instance Button
-  sidebarShowAddInstanceHint: Display the quick create instance (+) button in the sidebar
+  sidebarShowAddInstanceHint: Display the quick create instance (+) button in the sidebar.
   sidebarNotchStyle: Notch Dock Style
   sidebarNotchFloating: Floating
   sidebarNotchAttached: Edge Dock
   sidebarNotchShowTrigger: Show Edge Indicator
-  sidebarNotchShowTriggerHint: Show a subtle edge pill when the Notch sidebar is hidden
+  sidebarNotchShowTriggerHint: Show a subtle edge pill when the Notch sidebar is hidden.
   sidebarNotchHideDelay: Auto-Hide Delay
   sidebarNotchMaxInstances: Visible Instances
   sidebarAlwaysVisible: Always visible
   sidebarDragHint: Drag items here or directly on the sidebar to reorder or move between sections. Settings is always kept visible.
-  sidebarDragNotchHint: Drag to move freely or drop near an edge to dock
+  sidebarDragNotchHint: Drag to move freely or drop near an edge to dock.
   sidebarSectionTop: Top Section
   sidebarSectionBottom: Bottom Section
+  sidebarSectionEmpty: "No items in this section."
+  sidebarSectionEmptyTools: "No extra tools enabled yet. Turn them on in the {tab} tab."
   sidebarMoveUp: Move Up
   sidebarMoveDown: Move Down
   sidebarSwapSection: Move to Other Section
@@ -2394,20 +2496,20 @@ setting:
   sidebarHoverScale: Zoom
   sidebarHoverLift: Lift
   sidebarShowBorder: Glass Border
-  sidebarShowBorderHint: Add a subtle translucent edge border around the sidebar
+  sidebarShowBorderHint: Add a subtle translucent edge border around the sidebar.
   sidebarAutoHideShortcutHint: Automatically hide when not hovered (Alt+S to peek)
   sidebarExport: Export
   sidebarExportCopied: Copied
   sidebarImport: Import
   sidebarImportPlaceholder: Paste exported sidebar JSON configuration...
-  sidebarImportHint: Paste a previously exported JSON config to apply it
+  sidebarImportHint: Paste a previously exported JSON config to apply it.
   sidebarImportInvalid: Invalid sidebar configuration JSON
   sidebarImportApply: Apply
   sidebarCategoryAll: All
   sidebarCategoryInstance: Instance
   sidebarCategoryUtility: Utilities
   streamerMode: Streaming Mode
-  streamerModeDescription: This will hide your private information like email in launcher.
+  streamerModeDescription: Hides account details such as your email in the launcher while you stream or record.
   theme:
     dark: Dark Theme
     light: Light Theme
@@ -2441,20 +2543,20 @@ setting:
   useBmclAPI: Use BMCL API
   useBmclAPIDescription: Use BMCLAPI to download Minecraft when you are in Chinese Mainland. (This won't affect you if you're not in Chinese Mainland)
   useProxy: HTTP Proxy
-  useProxyDescription: The proxy server address for the http request
+  useProxyDescription: The proxy server address for the http request.
   viewBackgroundMusic: View Musics
   multiplayerTransport: Together transport
   multiplayerTransportDescription: Choose the WebRTC implementation used by Together. Changing transport disconnects active peers.
   aiAgentApiKeyClear: Clear key
   aiAgentApiKeyEmpty: Paste your API key
   aiAgentApiKeyNotNeeded: Not required
-  aiAgentApiKeyNotNeededHint: This provider runs locally and needs no API key
+  aiAgentApiKeyNotNeededHint: This provider runs locally and needs no API key.
   aiAgentApiKeySaved: Saved
   aiAgentApiKeyStored: Key saved - type to replace
   aiAgentBuiltin: Built-in
   aiAgentCustom: Custom
-  agentControl: Agent control
-  agentControlDescription: Loopback MCP server on this computer. It does not log in or read account tokens. A local client can use the launcher instances and edit files inside them.
+  agentControl: Agent Control
+  agentControlDescription: "Set up the AI provider for the built-in agent and the loopback MCP server on this computer.\nThe server does not log in or read account tokens. A local client can use launcher instances and edit files inside them."
   agentControlEnabled: Enable agent control
   agentControlEnabledDescription: Listen on 127.0.0.1 while the launcher is running. Turning this off stops the server.
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED overrides this switch.
@@ -2463,6 +2565,7 @@ setting:
   agentControlPortEnv: XMCL_AGENT_CONTROL_PORT is using port {port}.
   agentControlEndpoint: Endpoint
   agentControlEndpointOff: Not listening
+  agentControlServerTitle: MCP Server
   appImageUpdateMode: AppImage update ownership
   appImageExternalMode: External manager / manual replacement (default)
   appImageSelfMode: XMCL self-managed (I own this AppImage)
@@ -2491,9 +2594,9 @@ setting:
     sortDescending: "Z–A"
 settingLabel:
   global: Global
-  globalHint: This setting will follow the global setting
+  globalHint: This setting will follow the global setting.
   local: Local
-  localHint: This setting is modified by current instance
+  localHint: This setting is modified by current instance.
 setup:
   layout:
     description: Based on your previous launcher and playstyles, here is the layout we recommend. You can pick any option below.
@@ -2633,7 +2736,7 @@ shaderPack:
   noPacks: No shader packs installed
   noPacksInstalled: You don't have any shader packs installed.
   noShaderMod: No Shader Mod Installed
-  noShaderModHint: You cannot use shader without a shader mod
+  noShaderModHint: You cannot use shader without a shader mod.
   noShaderModInstallHint: You need to install one of the following mod to load shader pack.
   search: Search Shader Packs...
   searchHint: Search for shader packs on Modrinth and CurseForge
@@ -2652,6 +2755,7 @@ shaderPack:
     writtenTo: "Created {file} in {dir} with {count} new translations"
     disclosure: "Starting sends missing shader-pack language entries to your configured AI provider. The original stays unchanged. Select the translated ZIP in the game to use it. Translating again overwrites the copy with the same name."
 shared:
+  open: 'Open'
   collapse: Collapse
   expand: Expand
   showInFolder: Show in Folder
@@ -2680,6 +2784,7 @@ shared:
   keepSelected: Keep Selected
   manage: Manage
   more: "More"
+  clearAll: "Clear all"
   name: Name
   next: Next
   'no': 'No'
@@ -2703,6 +2808,7 @@ shared:
   failed: Failed
   view: View
   loading: 'Loading...'
+  installing: 'Installing'
 sidebar:
   pin: Pin
   unpin: Unpin
@@ -2861,10 +2967,13 @@ tutorial:
   settings:
     javaDescription: Set default Java runtime, preferred Java vendor, memory allocation and JVM launch arguments. Here you can also install Java from different vendors.
     navDescription: Switch between General, Appearance, Global Game Settings, and Network.
-    generalDescription: Configure launcher language, data directory, update channels, and startup options.
+    generalDescription: "Set the launcher language, data directory, deletion behavior, process sandbox, and developer options."
+    agentControlDescription: "Enable the MCP server, set its port and endpoint, and connect an AI provider."
     appearanceDescription: Customize theme, background wallpapers, accent colors, and layout style.
+    backupDescription: "Create a backup of your settings and instances, or restore one from a file."
     globalDescription: Set default Java runtime, memory allocation, and JVM launch arguments.
     networkDescription: Configure download mirrors, proxy settings, and concurrent task limits.
+    privacyPresenceDescription: "Manage telemetry, streaming mode, and Discord Rich Presence in one place."
   shaderpack:
     searchTitle: Search Shader Packs
     searchDescription: Search shader packs from Modrinth, CurseForge, or local cache.
@@ -2897,7 +3006,9 @@ unresolvedFiles:
   via: via {source}
 upstream:
   downgrade: Downgrade
+  noServerFiles: No server files for this version
   onlyShowCurrentVersion: Only Show Current Minecraft Version
+  serverFile: Server file
   update: Update
 user:
   demo: "Demo"
@@ -3104,7 +3215,7 @@ bigPicture:
   newsSubtitle: Latest Minecraft updates and XMCL Blog stories
   newsEmpty: No news available right now
   randomInstance: Surprise Me
-  randomInstanceHint: Jump to a random instance from your library
+  randomInstanceHint: Jump to a random instance from your library.
   totalPlaytime: Total Playtime
   aiAssistant: AI Assistant
   aiAssistantDesc: Ask AI to install mods, fix crashes, or manage instances
@@ -3112,7 +3223,7 @@ bigPicture:
   selectControllerTitle: Select Controller
   selectControllerHint: '{count} controllers connected — choose which one controls Big Picture.'
   switchController: Switch Controller
-  switchControllerHint: Switch active controller
+  switchControllerHint: Switch active controller.
   controllerSlot: 'Controller #{index}'
   pcNoticeTitle: Designed for gamepads & TVs
   pcNoticeBody: No controller detected. Big Picture Mode works best with a gamepad, though you can still navigate using keyboard and mouse or return to Desktop Mode anytime.
@@ -3176,15 +3287,15 @@ bigPicture:
   noScreenshotsAvailable: No screenshots found in this instance
   noThemeBgAvailable: No theme background configured for this instance
   resetDefaultBg: Reset to Default
-  newInstanceTitle: Create Game Instance
+  newInstanceTitle: Create Instance
   newInstanceDesc: Choose a modloader and version for your new game
   editionToggle: Game Edition
   loaderTitle: Mod Loader
   mcVersion: Minecraft Version
-  createGame: Create Game
+  createGame: Create
   creatingGame: Creating…
   accountSwitcherTitle: Accounts
-  accountSwitcherHint: Select an active account or add a new one
+  accountSwitcherHint: Select an active account or add a new one.
   currentAccount: Current
   tokenExpired: Session Expired
   addAccount: Add New Account
@@ -3486,7 +3597,7 @@ dedicatedServer:
   lodgeBrandTitle: "Together Lodge"
   lodgeBrandSubtitle: "Pay-as-you-play dedicated cloud server with saved worlds & one-click modpack deployment."
   expectedPlayersLabel: "Expected players"
-  expectedPlayersHint: "Pick your group size — specs scale automatically"
+  expectedPlayersHint: "Pick your group size — specs scale automatically."
   expectedPlayersRange: "{range} players"
   playerTierCampShort: "Vanilla & light mods"
   playerTierLodgeShort: "Modded & standard"
@@ -3589,7 +3700,7 @@ dedicatedServer:
   consoleCommandError: "Failed to send command."
   inspectLogs: "Inspect logs"
   settings: "Settings"
-  settingsTitle: "Server settings"
+  settingsTitle: "Server Settings"
   settingsNextStartHint: "Gameplay property changes will apply the next time the server starts."
   settingsSave: "Save settings"
   settingsSaveError: "Failed to save server settings."
@@ -3780,3 +3891,13 @@ forgeZip:
   enable: "Index ZIP resource packs"
   description: "Speed up resource scans on the next launch. Uses an in-memory index and a Java agent."
   unsupported: "Requires {loader} for Minecraft {versions}"
+
+
+importServerModpack:
+  name: Import Server Modpack
+  fromFileSubtitle: "Choose a server .zip file"
+  unsupportedSource: "This source does not support server pack import."
+
+notifier:
+  more: "{count} more notifications"
+  clearAll: "Clear all"

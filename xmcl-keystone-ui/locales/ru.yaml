@@ -132,7 +132,27 @@ bedrock:
   launchFailed: Failed to launch this Bedrock version
   removeFailed: 'Failed to remove Bedrock {version}'
 baseSetting:
+  serverTitle: "Настройки сервера"
   title: Локальные настройки
+  info:
+    address: 'Адрес'
+    changes: 'Изменения'
+    custom: 'Своя'
+    disabled: 'Отключено'
+    enabled: 'Включено'
+    exportFormats: 'Форматы экспорта'
+    inherited: 'Унаследовано'
+    modLoader: 'Загрузчик модов'
+    notConfigured: 'Не настроено'
+    notSet: 'Не задано'
+    offline: 'Автономный архив'
+    projectId: 'ID проекта'
+    running: 'Запущен'
+    saved: 'Сохранено'
+    status: 'Состояние'
+    stopped: 'Остановлен'
+    vanilla: 'Ванильный'
+    starting: Запускается
 browseApp:
   createShortcut: Создать ярлык
   default: По умолчанию
@@ -265,6 +285,11 @@ diagnosis:
   unzipFileNotFound:
     description: Не могу найти {file}
     title: Файл Modpack не найден
+difficulty:
+  easy: 'Лёгкая'
+  hard: 'Сложная'
+  normal: 'Обычная'
+  peaceful: 'Мирная'
 disk:
   available: Доступно
   used: Использовано
@@ -303,6 +328,9 @@ errors:
   SocketError: Ошибка сокета сервера
 eula:
   body: Устанавливая флажок, вы подтверждаете свое согласие с {eula} Minecraft.
+  title: EULA Minecraft
+  review: Просмотреть EULA Minecraft
+  accept: Принять
 exception:
   http: >-
     HTTP-запрос с {url} не выполнен. Код состояния {statusCode}. {code}. Повторите попытку или проверьте свой интернет. Если эта ошибка сохраняется, отправьте отчет команда разработчиков.
@@ -434,6 +462,14 @@ installVersion:
   json: Установить Json-файл версии
   name: Установить клиент Minecraft {version}
 instance:
+  authorHint: Имя создателя или команды этого инстанса
+  deleteSavesTitle: В этом экземпляре есть {count} файл(ов) сохранений. Что с ними сделать?
+  deleteSavesShared: Переместить в общие сохранения
+  deleteSavesSharedHint: Миры перемещаются в папку общих сохранений и остаются доступными во всех экземплярах.
+  deleteSavesDelete: Удалить вместе с экземпляром
+  deleteSavesDeleteHint: Миры безвозвратно удаляются вместе с экземпляром и не могут быть восстановлены.
+  deleteSavesMoveToTrash: В корзину вместе с инстанцией
+  deleteSavesMoveToTrashHint: Миры отправятся в корзину вместе с инстанцией и могут быть восстановлены оттуда.
   changeIcon: Изменить значок
   contents: Содержание
   current: Текущий экземпляр
@@ -441,8 +477,11 @@ instance:
   deleteFailed: Не удалось удалить экземпляр
   deleteFailedPermission: Другая программа заняла файл
   deleteFile: Удалить файлы экземпляра
+  deleteRunningHint: Инстанс всё ещё запущен. Остановите его перед удалением.
+  deleteStartingHint: Инстанс запускается. Дождитесь завершения запуска или остановите его перед удалением.
   deleteHint: >-
     Данные экземпляра будут удалены с диска навсегда. Вы уверены, что хотите это сделать?
+  descriptionHint: Краткое описание того, что содержит этот инстанс
   duplicate: Дублировать экземпляр
   duplicatedName: Дублированное имя
   fileApi: URL API сервера синхронизации файлов
@@ -465,7 +504,7 @@ instance:
   mcOptions: Опции Minecraft
   mcOptionsHint: Дополнительные аргументы запуска Minecraft
   name: Имя экземпляра
-  nameHint: Имя, используемое для идентификации экземпляра.
+  nameHint: Отображаемое имя этого инстанса
   nameNoCyrillic: Название не может содержать кириллические символы
   neverPlayed: Никогда не играли
   openCrashReportFolder: Открыть папку с отчётами об ошибках
@@ -474,7 +513,7 @@ instance:
   preExecCommand: Команда предварительного запуска
   preExecCommandHint: Команда для выполнения перед запуском Minecraft
   prependCommand: Добавить команду в начало
-  prependCommandHint: Это добавит эту команду перед всеми командами запуска.
+  prependCommandHint: Ставит эту команду перед всеми остальными командами запуска
   requireName: Требуется имя
   resolution: Разрешение окна
   resolutionPreset: Резолюция предустановлена
@@ -544,19 +583,20 @@ instanceInstallSkip:
     Если вы подтвердите, что текущие файлы действительны, вы можете пропустить проверку.
 instanceSetting:
   disableAuthlibInjector: Отключить authlib injector
-  disableAuthlibInjectorDescription: >-
+  disableAuthlibInjectorDescription: Останавливает установку XMCL плагина authlib-injector, от которого зависят серверы сторонних скинов для отображения скинов в игре.
     Если вы используете систему скинов от сторонних разработчиков, authlib injector может помочь отображать скины в игре.
   disableElyByAuthlib: Отключить замену authlib от ely.by
-  disableElyByAuthlibDescription: >-
+  disableElyByAuthlibDescription: Отключает замену authlib от ely.by, которая показывает скины на любом сервере.
     Ely.by имеет уникальную замену authlib для универсального отображения скинов на любом сервере.
   fastLaunch: Быстрый запуск
   fastLaunchHint: Игнорировать статус пользователя и существующие неисправленные проблемы.
   hideLauncher: Скрыть лаунчер после запуска
+  hideLauncherDescription: Скрывает окно лончера, когда игровое окно готово. Вернуть его можно из системного трея.
   icon: Выбрать изображение
   showLog: Показывать журнал Minecraft
-  showLogHint: Это откроет окно журнала Minecraft после запуска экземпляра
+  showLogHint: Открывает окно, транслирующее журнал Minecraft после запуска игры.
   syncGameLanguage: Синхронизировать язык игры
-  syncGameLanguageDescription: Автоматически синхронизировать язык Minecraft с языком лаунчера при запуске
+  syncGameLanguageDescription: Автоматически синхронизировать язык Minecraft с языком лаунчера при запуске.
 instanceTemplate:
   ftb: Это сборка модов FTB
   preview: Предварительный просмотр сборки модов
@@ -564,6 +604,13 @@ instanceUpdate:
   preserveClientData: "Сохранить личные настройки клиента и данные карт ({count})"
   basic: Обновление настроек
   files: Обновление файлов
+  selectionHint: "Отмеченные файлы применяются: новые и обновлённые файлы устанавливаются, а отмеченные удаления выполняются. Файлы без отметки пропускаются, а существующие сохраняются."
+  hideKeptFiles: "Скрыть сохранённые файлы"
+  showKeptFiles: "Показать сохранённые файлы"
+  addFilesHint: "Новые и обновлённые файлы для установки"
+  backupFilesHint: "Файлы, сохраняемые в резервную копию перед перезаписью или удалением"
+  removeFilesHint: "Файлы, которые будут удалены из экземпляра"
+  keepFilesHint: "Существующие файлы, которые останутся без изменений"
   loaderChanged: |-
     Модлоадер этого экземпляра был изменен.
     Старый модлоадер - это {modloader}, а новый - {newModloader}.
@@ -578,7 +625,7 @@ instances:
   addCurseForgeDescription: |-
     Импортируйте из папки данных CurseForge.
     Вам нужно выбрать корневую папку данных CurseForge.
-  addDescription: Создать новый экземпляр с нуля
+  addDescription: Создать новый экземпляр с нуля.
   addMMCDescription: |-
     Импортируйте существующий экземпляр MultiMC.
     Вам нужно выбрать папку с данными из MultiMC.
@@ -609,6 +656,9 @@ instances:
     папки остаются приватными для этой сборки.
   linkFailed: Не удалось связать папку {folder} с общей папкой
   addPrismDescription: Импортировать существующий инстанс PrismLauncher.
+  tabClient: Клиент
+  tabServer: Сервер
+  createServer: Создать сервер
 items:
   count: '{count} элементов'
   total: '{total} всего'
@@ -657,12 +707,12 @@ unauthenticatedWarning:
 launch:
   cancel: Отменить
   createShortcut: Создать ярлык
-  kill: Остановить
-  killServer: Остановить локальный сервер
+  forceKill: Принудительно завершить
   launch: Запустить
   launchAnyway: Запустить в любом случае
   launchAs: Запустить от имени
-  forceKill: Принудительно завершить
+  stop: Остановить
+  stopServer: Остановить локальный сервер
 launchBlocked:
   launchBadVersion:
     description: >-
@@ -808,6 +858,8 @@ minecraftVersion:
   showAlpha: Показать snapshot
   snapshot: Снапшот
 mod:
+  disableMultiSelect: Отключить множественный выбор
+  enableMultiSelect: Включить множественный выбор
   lockVersion: "Закрепить версию"
   unlockVersion: "Открепить версию"
   versionLockedTooltip: "Версия закреплена и будет пропущена при массовом обновлении"
@@ -821,13 +873,14 @@ mod:
   ungroupAll: Разгруппировать все
   organization: Организация папок
   collapseAll: Свернуть все папки
+  comfortableView: Комфортное отображение модов
   expandAll: Развернуть все папки
   folderSetting: Настройки папки
   folderColor: Цвет папки
   folderIcon: Иконка папки
   pinGroup: Закрепить наверху
   pinToTop: Закрепить наверху
-  pinToTopHint: Папка будет отображаться первой в списке
+  pinToTopHint: Папка будет отображаться первой в списке.
   pinned: Закреплено
   unpinGroup: Открепить папку
   customColor: Пользовательский цвет
@@ -951,10 +1004,9 @@ modified:
   unsaved: Ваши изменения не сохранены!
 modpack:
   author: Имя автора
-  authorHint: Используется для подписи экспортируемой сборки модов (CurseForge).
+  authorHint: Имя создателя или команды этой сборки модов
   description: Описание
-  descriptionHint: >-
-    Общее описание для вашей сборки модов. Используется при экспорте в формат CurseForge.
+  descriptionHint: Краткое описание того, что содержит эта сборка модов
   dropHint: Скиньте сюда zip-файл modpack для импорта
   emitCurseforge: Создать сборку модов для CurseForge
   emitModrinth: Создать сборку модов для Modrinth
@@ -963,7 +1015,7 @@ modpack:
   export: Экспортировать как сборку модов
   exportDirectory: Экспортный каталог
   autoSelectServerCompatible: "Автовыбор файлов, совместимых с сервером"
-  exportDirectoryDescription: Modpack будет экспортирован в папку загрузки по умолчанию
+  exportDirectoryDescription: Modpack будет экспортирован в папку загрузки по умолчанию.
   includeAssets: Включить ресурсы
   includes: Файлы для включения
   modpackVersion: Версия сборки модов
@@ -1094,12 +1146,14 @@ modrinth:
     required: Требуется
     unsupported: Не поддерживается
     all: Все
+    curseforgeHint: "Действует только на результаты Modrinth: CurseForge не предоставляет сведений о стороне client/server."
   externalResources: Внешние ресурсы
   featuredVersions: Рекомендуемые версии
   followedProjects: Следовал проектам
   followers: Подписчики
   gallery: Галерея
   gameVersions:
+    any: Любая версия
     name: Версии игры
     snapshots: Снапшоты
     releases: Релизы
@@ -1425,8 +1479,17 @@ search:
   noResults: Ничего не найдено
   pageSize: Результатов на странице
 server:
+  launch: 'Запустить сервер'
+  stop: 'Остановить сервер'
+  log: 'Журнал сервера'
+  clearLog: 'Очистить журнал'
+  logWaiting: 'Вывод сервера появится здесь после запуска.'
+  logMatches: 'Найдено совпадений: {count}'
+  logNoMatches: Совпадений не найдено
+  logMatchesTruncated: Показаны последние {shown} из {total} совпадений
+  logWindowHint: Показаны последние {shown} из {total} строк
   acceptingMinecraftVersion: Принятие версии Minecraft
-  creationHint: Пожалуйста, заполните адрес сервера и протестируйте сервер
+  creationHint: Пожалуйста, заполните адрес сервера и протестируйте сервер.
   expectedVersions: Поддерживаемые версии
   export: Экспортный сервер
   exportNoFilesHint: >-
@@ -1464,6 +1527,56 @@ server:
   versionHint: Версия Minecraft для пинга
   targetTogether: "XMCL Together"
   targetTogetherHint: "Управляемый облачный сервер через XMCL Together — разверните сборку этого экземпляра и платите только во время работы."
+  closeWhileRunningTitle: Сервер всё ещё работает
+  closeWhileRunningBody: Выделенный сервер всё ещё работает. Если вы выйдете сейчас, он продолжит работать в фоновом режиме, и лаунчер не сможет управлять им после повторного открытия. Его придётся останавливать вручную, например через диспетчер задач системы.
+  closeWhileRunningQuit: Всё равно выйти
+  closeWhileStartingTitle: Сервер запускается
+  closeWhileStartingBody: Выделенный сервер запускается. Если вы выйдете сейчас, запуск будет прерван и сервер может не запуститься.
+  installPack: 'Установить сервер'
+  versionsTab: Версии
+  upstreamStatusUpToDate: Актуальная версия
+  upstreamStatusUpdateAvailable: "Доступно обновление"
+  viewVersions: Посмотреть версии
+  command: 'Команда сервера'
+  sendCommand: 'Отправить'
+  statusVersionHint: Версия, сообщённая пингом списка
+  statusUptimeHint: Время с запуска процесса сервера
+  statusPlayersHint: Игроки онлайн vs макс. слоты из пинга списка
+  statusLatencyHint: Время отклика пинга; зелёный до 150 мс, оранжевый до 300 мс, красный выше
+  usageDiskHint: Место на диске, занимаемое файлами сервера
+  statusOnlineHint: Живой пинг списка серверов к адресу привязки
+  usageMemoryHint: Потребление RAM процессом сервера
+  usageCpuHint: Доля CPU-ёмкости машины, используемая процессом сервера
+  usageCpu: ЦП {percent}
+  uptime: Время работы {uptime}
+  usageTitle: Нагрузка Сервера
+  usageMemory: "{used} из {total} памяти"
+  iconTitle: Значок сервера
+  iconHint: Отображается как значок в списке серверов в игре. Создаётся как server-icon.png при следующем запуске. Если пусто — берётся значок инстанса.
+  iconPick: Выбрать изображение…
+  join: Присоединиться
+  joinWith: Присоединиться через
+  statusTitle: Статус Сервера
+  statusOnline: В сети
+  statusOffline: Не в сети
+  statusUnknown: Ещё не проверялось
+  statusPlayers: "{online}/{max} игроков"
+  statusLatency: "{ms} мс"
+  statusRefresh: Обновить статус
+  processExited: 'Процесс сервера завершился ({status}).'
+  packVersionsHint: 'Сервер установлен и готов к запуску.'
+  packBundledHint: 'Файлы сервера ещё не установлены. Используйте «Установить», чтобы скачать их, или запустите сервер — они установятся при первом запуске.'
+  packLoaderHint: 'Этой сборке нужен загрузчик модов. Выберите нужные версии Minecraft и загрузчика; загрузчик будет установлен при запуске сервера.'
+  packLoaderIncomplete: 'Установка сервера была прервана или не удалась. Используйте «Установить», чтобы повторить попытку с той же версией.'
+  copyAddress: 'Копировать адрес'
+  difficulty: 'Сложность'
+  failedToStart: 'Сервер нештатно завершился. Подробности ищите в логе выше и в папке crash-reports.'
+  forceStop: 'Принудительная остановка'
+  tabTitle: 'Выделенный сервер'
+  portInUse: 'Порт {port} уже занят. Сервер может не запуститься.'
+  propertiesSaved: 'Сохранено.'
+  propertiesTitle: 'Свойства сервера'
+  whitelist: 'Белый список'
 serverStatus:
   nohost: Невозможно найти хост!
   ping: Соединение...
@@ -1471,7 +1584,7 @@ serverStatus:
   timeout: Вышло время подключения к серверу!
 setting:
   agentControl: Управление агентом
-  agentControlDescription: Локальный MCP-сервер на этом компьютере. Он не входит в аккаунт и не читает токены. Локальный клиент может использовать экземпляры лаунчера и редактировать файлы в них.
+  agentControlDescription: "Настройте провайдера ИИ встроенного агента и loopback-сервер MCP на этом компьютере.\nСервер не входит в систему и не читает токены учётных записей. Локальный клиент может использовать экземпляры лончера и редактировать файлы в них."
   agentControlEnabled: Включить управление агентом
   agentControlEnabledDescription: Слушает 127.0.0.1, пока лаунчер запущен. Выключение останавливает сервер.
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED переопределяет этот переключатель.
@@ -1480,6 +1593,7 @@ setting:
   agentControlPortEnv: XMCL_AGENT_CONTROL_PORT использует порт {port}.
   agentControlEndpoint: Конечная точка
   agentControlEndpointOff: Не слушает
+  agentControlServerTitle: Сервер MCP
   appImageExternalUpdateHint: Если приложение установлено через менеджер приложений, обновляйте его там и сохраняйте внешний режим. Иначе самостоятельно замените AppImage по текущему пути. Во внешнем режиме XMCL не скачивает и не устанавливает обновления, а также не изменяет записи менеджера приложений или ярлыки рабочего стола.
   appImageSelfUpdateHint: Выбирайте самостоятельное управление только для AppImage, которым управляете вы сами, а не менеджер приложений. Для встроенных обновлений нужен абсолютный путь к AppImage без номера версии в имени файла (например, xmcl.AppImage). Если имя содержит версию, например 0.73.0, закройте XMCL, самостоятельно переименуйте файл, измените свой ярлык рабочего стола на этот постоянный путь и снова запустите приложение. До этого обновления выполняются вручную. XMCL не переименует файлы за вас. После смены режима снова проверьте наличие обновлений.
   themeStore:
@@ -1495,15 +1609,18 @@ setting:
     loadConfirmMessage: Загрузка сохранённой темы заменит текущую. При необходимости сделайте резервную копию.
     loadTheme: Загрузить тему
   about: О
-  aboutBmclDescription: BMCL API предоставляет удобные загрузки для пользователей материка
+  aboutHint: "Проверка обновлений, лицензионная информация и вклад участников."
+  aboutBmclDescription: BMCL API предоставляет удобные загрузки для пользователей материка.
   aboutContributors: 🧑‍💻 Участники 🧑‍💻
-  aboutDenoDescription: XMCL использует серверную платформу Deno Deploy для приложений JavaScript
+  aboutDenoDescription: XMCL использует серверную платформу Deno Deploy для приложений JavaScript.
   aboutLicense: Лицензия MIT
   aboutLicenseInfo: Благодарим SignPath.io за бесплатную подпись кода Windows
   aboutSponsors: 😇 Спонсоры 😇
   advancedJavaOptions: Расширенные параметры Java
   advancedSettings: Расширенные настройки
   advancedSettingsHint: Опасная зона - сброс или управление данными лаунчера
+  aiAgentApiProtocol: Протокол API
+  aiAgentApiProtocolDescription: Выберите протокол связи, который использует пользовательская конечная точка агента.
   aiAgentApiKey: API-ключ AI Agent
   aiAgentApiKeyDescription: Настройте OpenAI-совместимого провайдера, например OpenAI или gateway для Claude. Ключ хранится локально на этом устройстве.
   aiAgentApiKeyPlaceholder: API-ключ провайдера OpenAI или Claude
@@ -1513,11 +1630,12 @@ setting:
   aiAgentModelPlaceholder: gpt-5.6 или claude-sonnet-4-5
   aiAgentModel: Модель AI Agent
   aiAgentModelDescription: Имя модели для запросов chat completion.
+  aiAgentProviderTitle: Поставщик ИИ
   apiSets:
     auto: Автоматически (определяется сетью)
     official: Официальный (Mojang)
   appearance: Внешний вид
-  appearanceDescription: Настройка внешнего вида лаунчера
+  appearanceDescription: Настройка внешнего вида лаунчера.
   appxUpdateHint: >-
     Лаунчер скачает и запустит установщик. Если всплывающее окно установщика не откроется автоматически, пожалуйста, запустите его вручную.
   authenticationSettings: Аутентификация
@@ -1534,6 +1652,7 @@ setting:
   backgroundImageUrl: URL-адрес изображения
   backgroundImageUrlPlaceholder: Введите URL-адрес HTTP/HTTPS для изображения
   backgroundMusic: Фоновая музыка
+  backgroundMusicDescription: Воспроизводит добавленные URL музыки как фоновый звук, пока активна текущая тема.
   backgroundMusicUrl: URL-адрес музыки
   backgroundMusicUrlPlaceholder: Введите URL-адрес HTTP/HTTPS для музыки
   backgroundType: Фоновой эффект
@@ -1550,7 +1669,7 @@ setting:
   backgroundVideoUrl: URL-адрес видео
   backgroundVideoUrlPlaceholder: Введите URL-адрес HTTP/HTTPS для видео
   backgroundVideoVolume: Громкость видео
-  backgroundVideoVolumeDescription: Перетащите, чтобы отрегулировать громкость видео
+  backgroundVideoVolumeDescription: Перетащите, чтобы отрегулировать громкость видео.
   changeRootLocation: Изменить
   checkUpdate: Проверить обновление
   colorTheme:
@@ -1581,25 +1700,28 @@ setting:
   apiEnvironmentRestartHint: 'Перезапустите XMCL, чтобы применить новую среду API.'
   apiEnvironmentRestartNow: Перезапустить сейчас
   disableTelemetry: Отключить телеметрию
-  disableTelemetryDescription: >-
+  disableTelemetryDescription: Останавливает отправку XMCL событий использования, таких как запуски игр и входы в систему.
     Если включено, XMCL будет собирать информацию о запуске экземпляра и входа пользователя.
   enableDedicatedGPUOptimization: Назначить выделенный графический процессор
   enableDedicatedGPUOptimizationDescription: Эта опция назначит выделенный графический процессор процессу Minecraft.
   enableDiscord: Включить активность Discord
-  enableDiscordDescription: Эта опция будет показывать статус лаунчера в Discord.
+  enableDiscordDescription: Подключает Discord Rich Presence, чтобы показывать вашу активность XMCL в профиле.
   enableSandbox: Включить песочницу процессов
   enableSandboxDescription: Изолировать процессы Minecraft с помощью песочницы ОС (AppContainer / Seatbelt / Bubblewrap) для защиты конфиденциальных файлов.
+  moveToTrash: Перемещать удалённые элементы в корзину
+  moveToTrashDescription: Удалённые экземпляры, сохранения и другие файлы перемещаются в системную корзину, чтобы их можно было восстановить, вместо безвозвратного удаления.
   enterUrl: Введите URL
   exportSettings: Экспорт настроек
-  exportSettingsHint: Сохранить текущие настройки в файл
+  exportSettingsHint: Сохранить текущие настройки в файл.
   general: Общее
+  generalHint: "Язык лаунчера, место хранения, поведение при удалении, песочница и параметры разработчика."
   githubRelease: Релиз GitHub
   globalJava: Предпочитаемая Java
   globalJavaHint: 'В автоматическом режиме сначала используется эта Java и только при несовместимости с версией игры выполняется переход к автоопределению.'
-  globalSetting: Глобальные настройки экземпляра
+  globalSetting: Настройки экземпляров по умолчанию
   globalSettingHint: Экземпляр будет использовать эти настройки по умолчанию.
   importSettings: Импорт настроек
-  importSettingsHint: Загрузить настройки из ранее экспортированного файла
+  importSettingsHint: Загрузить настройки из ранее экспортированного файла.
   installJava: Установить Java
   instanceTheme:
     activeDescription: |-
@@ -1609,7 +1731,8 @@ setting:
       Включите пользовательскую тему для этого экземпляра.
       Это создаст копию текущей глобальной темы.
     name: Тема экземпляра
-  java: Настройки Java
+  java: "Java"
+  javaHint: "Java по умолчанию, выделение памяти и аргументы JVM."
   javaInstaller:
     noCompatibleBuilds: Совместимые сборки Java не найдены.
     retry: Повторить попытку
@@ -1621,7 +1744,7 @@ setting:
   javaVmOptionsMergeModeMerge: Объединять глобальные параметры JVM и параметры профиля Java
   javaVmOptionsMergeModeOnly: Использовать только параметры JVM профиля Java
   language: Язык
-  languageDescription: Отображаемый язык интерфейса.
+  languageDescription: Язык отображения интерфейса лончера.
   latestVersion: Последняя версия
   layout:
     default: Стандартный
@@ -1651,7 +1774,8 @@ setting:
   migrateFromOther: Импорт из другого лаунчера
   minecraftOptions: Настройки Minecraft
   name: Глобальные настройки | Глобальные настройки
-  network: Настройки сети
+  network: "Сеть"
+  networkHint: "Зеркала загрузок, прокси и лимит одновременных задач."
   newsPosition: Переместить раздел новостей
   officialWebsite: Официальный сайт
   particleMode:
@@ -1661,10 +1785,11 @@ setting:
     remove: Удаление
     repulse: Отталкивание
   particleModeDescription: Выберите поведение частиц при нажатии.
+  privacyPresence: "Приватность и присутствие"
+  privacyPresenceDescription: "Контролируйте, какая информация покидает ваш компьютер: телеметрия, приватность во время стримов и Discord Rich Presence."
   quickLaunchSettings: Быстрый запуск
   replaceNative: Заменить нативные библиотеки
-  replaceNativeDescription: >-
-    Заменить нативные библиотеки в соответствии с архитектурой вашего компьютера.
+  replaceNativeDescription: Заменяет нативные библиотеки на подходящие архитектуре вашего устройства. Нужно только на устройствах ARM и только для версий Minecraft старше 1.19, встроенные нативные библиотеки которых не поддерживают ARM.
   replaceNatives:
     all: Все
     legacy: Только старые версии
@@ -1687,15 +1812,15 @@ setting:
   showRootLocation: Открыть папку
   sidebarAlign: Выравнивание боковой панели
   sidebarAutoHide: Авто-скрытие боковой панели
-  sidebarAutoHideHint: Скрывать боковую панель автоматически и показывать при наведении
+  sidebarAutoHideHint: Скрывать боковую панель автоматически и показывать при наведении.
   sidebarClassic: Классический
   sidebarNotch: Notch
   sidebarPosition: Положение боковой панели
   sidebarScale: Масштаб боковой панели
   sidebarShowOnlyPinned: Показывать только закрепленные экземпляры
-  sidebarShowOnlyPinnedHint: Отображать только закрепленные экземпляры на боковой панели
+  sidebarShowOnlyPinnedHint: Отображать только закрепленные экземпляры на боковой панели.
   sidebarStyle: Стиль боковой панели
-  sidebarStyleHint: Выберите между классическим и современным дизайном Notch
+  sidebarStyleHint: Выберите между классическим и современным дизайном Notch.
   sidebarTabLayout: Макет
   sidebarTabItems: Элементы и порядок
   sidebarTabTools: Дополнительные инструменты
@@ -1708,25 +1833,29 @@ setting:
   sidebarShapeCircle: Круглые
   sidebarShapeSquare: Квадратные
   sidebarCompact: Компактный режим
-  sidebarCompactHint: Более узкая боковая панель с плотным расположением иконок
+  sidebarCompactHint: Более узкая боковая панель с плотным расположением иконок.
   sidebarShowDividers: Показывать разделители
-  sidebarShowDividersHint: Отображать разделительные линии между секциями боковой панели
+  sidebarShowDividersHint: Отображать разделительные линии между секциями боковой панели.
   sidebarShowInstances: Показывать список сборок
-  sidebarShowInstancesHint: Отображать сборки и папки прямо на боковой панели
+  sidebarShowInstancesHint: Отображать сборки и папки прямо на боковой панели.
+  sidebarModpackVersion: Показывать версию модпака
+  sidebarModpackVersionDescription: Показывать записанную версию модпака после названия инстанса. Инстансы без записанной версии сохраняют обычное название.
   sidebarShowAddInstance: Показывать кнопку добавления сборки
-  sidebarShowAddInstanceHint: Отображать кнопку быстрого создания сборки (+) на боковой панели
+  sidebarShowAddInstanceHint: Отображать кнопку быстрого создания сборки (+) на боковой панели.
   sidebarNotchStyle: Стиль панели Notch
   sidebarNotchFloating: Плавающая
   sidebarNotchAttached: Прикреплённая к краю
   sidebarNotchShowTrigger: Показывать индикатор края
-  sidebarNotchShowTriggerHint: Отображать тонкую полоску у края экрана, когда панель Notch скрыта
+  sidebarNotchShowTriggerHint: Отображать тонкую полоску у края экрана, когда панель Notch скрыта.
   sidebarNotchHideDelay: Задержка авто-скрытия
   sidebarNotchMaxInstances: Видимые сборки
   sidebarAlwaysVisible: Всегда отображается
   sidebarDragHint: Перетаскивайте элементы здесь или прямо на боковой панели, чтобы изменить порядок или перенести между секциями. Настройки всегда остаются видимыми.
-  sidebarDragNotchHint: Перетащите для свободного перемещения или отпустите у края, чтобы прикрепить
+  sidebarDragNotchHint: Перетащите для свободного перемещения или отпустите у края, чтобы прикрепить.
   sidebarSectionTop: Верхняя секция
   sidebarSectionBottom: Нижняя секция
+  sidebarSectionEmpty: "В этом разделе нет элементов."
+  sidebarSectionEmptyTools: "Дополнительные инструменты ещё не включены. Включите их на вкладке «{tab}»."
   sidebarMoveUp: Переместить выше
   sidebarMoveDown: Переместить ниже
   sidebarSwapSection: Переместить в другую секцию
@@ -1751,20 +1880,20 @@ setting:
   sidebarHoverScale: Увеличение
   sidebarHoverLift: Подъём
   sidebarShowBorder: Стеклянная рамка
-  sidebarShowBorderHint: Добавить тонкую полупрозрачную рамку вокруг боковой панели
+  sidebarShowBorderHint: Добавить тонкую полупрозрачную рамку вокруг боковой панели.
   sidebarAutoHideShortcutHint: Автоматически скрывать, когда курсор убран (Alt+S для показа)
   sidebarExport: Экспорт
   sidebarExportCopied: Скопировано
   sidebarImport: Импорт
   sidebarImportPlaceholder: Вставьте экспортированную JSON-конфигурацию боковой панели...
-  sidebarImportHint: Вставьте ранее экспортированную JSON-конфигурацию для применения
+  sidebarImportHint: Вставьте ранее экспортированную JSON-конфигурацию для применения.
   sidebarImportInvalid: Некорректный JSON конфигурации боковой панели
   sidebarImportApply: Применить
   sidebarCategoryAll: Все
   sidebarCategoryInstance: Сборка
   sidebarCategoryUtility: Утилиты
   streamerMode: Режим стримера
-  streamerModeDescription: >-
+  streamerModeDescription: Скрывает данные учётной записи, например e-mail, в лончере во время стрима или записи.
     Эта опция скроет вашу личную информацию, такую как электронная почта, в лаунчере.
   theme:
     dark: Тёмная тема
@@ -1787,7 +1916,7 @@ setting:
   useBmclAPI: Использовать BMCL API
   useBmclAPIDescription: Скачайте Minecraft в Китае с помощью BMCL-API
   useProxy: HTTP-прокси
-  useProxyDescription: Адрес прокси-сервера для http-запроса
+  useProxyDescription: Адрес прокси-сервера для http-запроса.
   viewBackgroundMusic: Просмотр музыки
   setAsBackground:
     global: Сделать фоном лаунчера
@@ -1987,11 +2116,16 @@ shaderPack:
     writtenTo: "Создан файл {file} в {dir}, добавлено переводов: {count}"
     disclosure: "При запуске недостающие языковые строки шейдерпака отправляются выбранному вами ИИ-провайдеру. Оригинал не изменяется. Выберите переведённый ZIP в игре, чтобы использовать его. Повторный перевод перезаписывает копию с тем же именем."
 shared:
+  open: 'Открыть'
   collapse: Свернуть
   expand: Развернуть
   showInFolder: Показать в папке
   reset: Сбросить
   close: Закрыть
+  save: 'Сохранить'
+  copied: 'Скопировано'
+  copyFailed: 'Не удалось скопировать'
+  copyFailedHint: 'Не удалось скопировать в буфер обмена'
   pressKeyCombination: Нажмите сочетание клавиш...
   add: Добавить
   author: Автор
@@ -2011,6 +2145,7 @@ shared:
   keepSelected: Сохранить выбранное
   manage: Управление
   more: "Ещё"
+  clearAll: "Очистить всё"
   name: Name
   next: Далее
   'no': Нет
@@ -2028,6 +2163,7 @@ shared:
   delete: Удалить
   view: Просмотреть
   loading: 'Загрузка...'
+  installing: 'Установка'
 sidebar:
   pin: Закрепить
   unpin: Открепить
@@ -2132,6 +2268,11 @@ tutorial:
   storeSearchDescription: >-
     Вы можете найти сборку модов, введя необходимый запрос в это поле поиска. Нажмите клавишу Enter для начала поиска.
   storeSearchResultDescription: Вы увидите все результаты поиска перечисленными здесь.
+  settings:
+    agentControlDescription: "Включите MCP-сервер, задайте порт и конечную точку и подключите провайдера ИИ."
+    backupDescription: "Создайте резервную копию настроек и экземпляров или восстановите её из файла."
+    generalDescription: "Настройте язык лаунчера, каталог данных, поведение при удалении, песочницу процессов и параметры разработчика."
+    privacyPresenceDescription: "Управляйте телеметрией, режимом стримера и Discord Rich Presence в одном месте."
   userAccountDescription: >-
     Нажмите на эту иконку, чтобы добавить или изменить свою учётную запись Minecraft.
 universalDrop:
@@ -2156,7 +2297,9 @@ unresolvedFiles:
   via: 'через {source}'
 upstream:
   downgrade: Понизить версию
+  noServerFiles: Нет серверных файлов для этой версии
   onlyShowCurrentVersion: Показывать только текущую версию Minecraft
+  serverFile: Файл сервера
   update: Обновить
 user:
   demo: "Демо"
@@ -2434,7 +2577,7 @@ bigPicture:
   newsSubtitle: Последние обновления Minecraft и записи в блоге XMCL
   newsEmpty: Пока нет новостей
   randomInstance: Удиви меня
-  randomInstanceHint: Перейти к случайному экземпляру в библиотеке
+  randomInstanceHint: Перейти к случайному экземпляру в библиотеке.
   totalPlaytime: Общее время в игре
   aiAssistant: ИИ-помощник
   aiAssistantDesc: Попросите ИИ установить моды, устранить сбои или настроить экземпляры
@@ -2442,7 +2585,7 @@ bigPicture:
   selectControllerTitle: Выбор геймпада
   selectControllerHint: 'Подключено геймпадов: {count}. Выберите, каким из них управлять в режиме Big Picture.'
   switchController: Сменить геймпад
-  switchControllerHint: Выбрать другой геймпад для управления
+  switchControllerHint: Выбрать другой геймпад для управления.
   controllerSlot: 'Геймпад №{index}'
   pcNoticeTitle: Для геймпада и телевизора
   pcNoticeBody: Геймпад не обнаружен. В режиме Big Picture удобнее играть с геймпадом, но вы можете пользоваться клавиатурой и мышью или в любой момент вернуться в обычный режим.
@@ -2506,15 +2649,15 @@ bigPicture:
   noScreenshotsAvailable: В этом экземпляре нет скриншотов
   noThemeBgAvailable: Для этого экземпляра не задан фон темы
   resetDefaultBg: Сбросить по умолчанию
-  newInstanceTitle: Создать экземпляр игры
+  newInstanceTitle: Создать экземпляр
   newInstanceDesc: Выберите загрузчик модов и версию для нового экземпляра
   editionToggle: Издание игры
   loaderTitle: Загрузчик модов
   mcVersion: Версия Minecraft
-  createGame: Создать игру
+  createGame: Создать
   creatingGame: Создание…
   accountSwitcherTitle: Аккаунты
-  accountSwitcherHint: Выберите активный аккаунт или добавьте новый
+  accountSwitcherHint: Выберите активный аккаунт или добавьте новый.
   currentAccount: Текущий
   tokenExpired: Сеанс истёк
   addAccount: Добавить аккаунт
@@ -2749,7 +2892,7 @@ dedicatedServer:
   lodgeBrandTitle: "Together Lodge"
   lodgeBrandSubtitle: "Pay-as-you-play dedicated cloud server with saved worlds & one-click modpack deployment."
   expectedPlayersLabel: "Expected players"
-  expectedPlayersHint: "Pick your group size — specs scale automatically"
+  expectedPlayersHint: "Pick your group size — specs scale automatically."
   expectedPlayersRange: "{range} players"
   playerTierCampShort: "Vanilla & light mods"
   playerTierLodgeShort: "Modded & standard"
@@ -3043,3 +3186,13 @@ forgeZip:
   enable: "Индексировать ZIP-пакеты ресурсов"
   description: "При следующем запуске Java-агент создаст индекс в памяти для ускорения поиска ресурсов."
   unsupported: "Требуется {loader} для Minecraft {versions}"
+
+
+importServerModpack:
+  name: Импортировать серверную сборку модов
+  fromFileSubtitle: "Выберите .zip-файл сервера"
+  unsupportedSource: "Этот источник не поддерживает импорт серверных пакетов."
+
+notifier:
+  more: "{count} дополнительных уведомлений"
+  clearAll: "Очистить всё"

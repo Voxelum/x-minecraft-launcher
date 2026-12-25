@@ -19,10 +19,7 @@
       :title="t('instanceSetting.syncGameLanguage')"
       :description="t('instanceSetting.syncGameLanguageDescription')"
     >
-      <BaseSettingGlobalLabel
-        :global="isGlobalSyncGameLanguage"
-        @clear="resetSyncGameLanguage"
-      />
+      <BaseSettingGlobalLabel :global="isGlobalSyncGameLanguage" @clear="resetSyncGameLanguage" />
     </SettingItemCheckbox>
 
     <v-divider class="my-4" />
@@ -35,7 +32,7 @@
       <div>
         <div class="font-weight-medium mb-2 flex items-center">
           <v-icon start size="small">play_arrow</v-icon>
-          {{ t("instance.preExecCommand") }}
+          {{ t('instance.preExecCommand') }}
           <BaseSettingGlobalLabel
             :global="isGlobalPreExecuteCommand"
             @clear="resetPreExecuteCommand"
@@ -53,7 +50,7 @@
       <div>
         <div class="font-weight-medium mb-2 flex items-center">
           <v-icon start size="small">tune</v-icon>
-          {{ t("instance.mcOptions") }}
+          {{ t('instance.mcOptions') }}
           <BaseSettingGlobalLabel
             :global="isGlobalMcOptions"
             @clear="resetMcOptions"
@@ -74,8 +71,11 @@
   <SettingCard :title="t('instance.launchArguments')" icon="preview">
     <div class="flex flex-wrap items-center gap-2">
       <span class="font-weight-medium">{{ t('shared.server') }}</span>
+
       <v-divider vertical class="mx-1" />
+
       <v-btn
+        v-shared-tooltip="() => t('shared.copy')"
         :disabled="!serverVersionId"
         icon
         variant="text"
@@ -86,7 +86,9 @@
         <v-icon v-if="!copiedServer">content_copy</v-icon>
         <v-icon v-else color="primary">check</v-icon>
       </v-btn>
+
       <v-btn
+        v-shared-tooltip="() => t('instance.launchArguments')"
         :disabled="!serverVersionId"
         icon
         variant="text"
@@ -96,10 +98,15 @@
       >
         <v-icon>print</v-icon>
       </v-btn>
+
       <span class="mx-2" />
+
       <span class="font-weight-medium">{{ t('shared.client') }}</span>
+
       <v-divider vertical class="mx-1" />
+
       <v-btn
+        v-shared-tooltip="() => t('shared.copy')"
         :disabled="!versionId"
         icon
         variant="text"
@@ -110,7 +117,9 @@
         <v-icon v-if="!copiedClient">content_copy</v-icon>
         <v-icon v-else color="primary">check</v-icon>
       </v-btn>
+
       <v-btn
+        v-shared-tooltip="() => t('instance.launchArguments')"
         :disabled="!versionId"
         icon
         variant="text"
@@ -123,60 +132,8 @@
     </div>
   </SettingCard>
 
-  <v-dialog v-model="isPreviewShown" :width="720">
-    <v-card class="flex max-h-[85vh] flex-col overflow-hidden">
-      <v-toolbar color="primary" flat density="comfortable">
-        <v-app-bar-nav-icon
-          icon="terminal"
-          :ripple="false"
-          style="cursor: default"
-        />
-        <v-toolbar-title class="font-medium">
-          {{ t('instance.launchArguments') }}
-        </v-toolbar-title>
-        <v-spacer />
-        <v-chip
-          size="small"
-          variant="flat"
-          color="white"
-          class="text-primary mr-2 font-mono font-medium"
-        >
-          {{ preview.length }}
-        </v-chip>
-        <v-btn
-          v-shared-tooltip="() => previewCopied ? 'Copied' : 'Copy'"
-          :icon="previewCopied ? 'check' : 'content_copy'"
-          variant="text"
-          @click="copyPreview"
-        />
-        <v-btn
-          icon="close"
-          variant="text"
-          @click="isPreviewShown = false"
-        />
-      </v-toolbar>
+  <LaunchArgumentsPreviewDialog v-model="isPreviewShown" :preview="preview" />
 
-      <div
-        class="flex-1 overflow-auto p-3 font-mono text-xs"
-        style="background-color: rgba(var(--v-theme-on-surface), 0.04)"
-      >
-        <div
-          v-for="(arg, i) in preview"
-          :key="i"
-          class="group flex items-start gap-3 rounded px-2 py-1 transition-colors hover:bg-[rgba(var(--v-theme-primary),0.08)]"
-        >
-          <span
-            class="select-none text-right opacity-50"
-            style="min-width: 2.5rem"
-          >{{ i + 1 }}</span>
-          <span
-            class="break-all leading-relaxed"
-            :style="{ color: argColor(arg) }"
-          >{{ arg }}</span>
-        </div>
-      </div>
-    </v-card>
-  </v-dialog>
   <v-dialog v-model="model" width="440">
     <v-card>
       <v-card-item>
@@ -197,13 +154,7 @@
           {{ t('shared.cancel') }}
         </v-btn>
         <v-spacer />
-        <v-btn
-          color="primary"
-          variant="flat"
-          rounded="pill"
-          prepend-icon="link"
-          @click="confirm"
-        >
+        <v-btn color="primary" variant="flat" rounded="pill" prepend-icon="link" @click="confirm">
           {{ t('shared.yes') }}
         </v-btn>
       </v-card-actions>
@@ -217,13 +168,9 @@ import SettingItemCheckbox from '@/components/SettingItemCheckbox.vue'
 import { useService } from '@/composables'
 import { useSimpleDialog } from '@/composables/dialog'
 import { kInstance } from '@/composables/instance'
-import { vSharedTooltip } from '@/directives/sharedTooltip'
+import LaunchArgumentsPreviewDialog from '@/components/LaunchArgumentsPreviewDialog.vue'
 import { injection } from '@/util/inject'
-import {
-  InstanceOptionsServiceKey,
-  LaunchException,
-  isException,
-} from '@xmcl/runtime-api'
+import { InstanceOptionsServiceKey, LaunchException, isException } from '@xmcl/runtime-api'
 import useSWRV from 'swrv'
 import { InstanceEditInjectionKey } from '../composables/instanceEdit'
 import { useLaunchPreview } from '../composables/launchPreview'
@@ -232,6 +179,7 @@ import BaseSettingGlobalLabel from '@/components/BaseSettingGlobalLabel.vue'
 import BaseSettingResolution from './BaseSettingResolution.vue'
 import { useLaunchException } from '@/composables/launchException'
 import { kInstanceVersion } from '@/composables/instanceVersion'
+import { vSharedTooltip } from '@/directives/sharedTooltip'
 
 const { t } = useI18n()
 const { preview, refresh, command, error } = useLaunchPreview()
@@ -249,25 +197,6 @@ const {
   resetSyncGameLanguage,
 } = injection(InstanceEditInjectionKey)
 const isPreviewShown = ref(false)
-const previewText = computed(() => preview.value.join('\n'))
-const previewCopied = ref(false)
-const copyPreview = () => {
-  windowController.writeClipboard(previewText.value)
-  previewCopied.value = true
-  setTimeout(() => { previewCopied.value = false }, 2000)
-}
-function argColor(arg: string) {
-  if (arg.startsWith('-D') || arg.startsWith('-X')) {
-    return 'rgb(var(--v-theme-info))'
-  }
-  if (arg.startsWith('--')) {
-    return 'rgb(var(--v-theme-warning))'
-  }
-  if (arg.startsWith('-')) {
-    return 'rgb(var(--v-theme-success))'
-  }
-  return undefined
-}
 const { push } = useRouter()
 
 const { path } = injection(kInstance)
@@ -279,13 +208,11 @@ const { data: isGameOptionsLinkedCache, mutate: mutateOptions } = useSWRV(
   (key) => isGameOptionsLinked(key.substring(0, key.lastIndexOf('/'))),
 )
 
-const { model, show, target, confirm, cancel } = useSimpleDialog<'options.txt'>(
-  (type) => {
-    if (type === 'options.txt') {
-      linkGameOptions(path.value).then(() => mutateOptions())
-    }
-  },
-)
+const { model, show, target, confirm, cancel } = useSimpleDialog<'options.txt'>((type) => {
+  if (type === 'options.txt') {
+    linkGameOptions(path.value).then(() => mutateOptions())
+  }
+})
 
 async function showPreview(side = 'client' as 'client' | 'server') {
   try {

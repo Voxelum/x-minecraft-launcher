@@ -78,6 +78,7 @@
       :get-version-detail="getVersionDetail"
       @load="emit('load')"
       @install="onInstallVersion"
+      @install-server="onInstallServerVersion"
     />
   </div>
 </template>
@@ -146,6 +147,7 @@ const props = defineProps<{
 
 const emit = defineEmits<{
   (event: 'install', version: StoreProjectVersion): void
+  (event: 'install-server', version: StoreProjectVersion): void
   (event: 'open'): void
   (event: 'load'): void
 }>()
@@ -163,6 +165,11 @@ const onOpen = () => {
 const onInstallVersion = (v: StoreProjectVersion) => {
   installDialog.value = false
   emit('install', v)
+}
+
+const onInstallServerVersion = (v: StoreProjectVersion) => {
+  installDialog.value = false
+  emit('install-server', v)
 }
 
 // Gamepad X installs the project (opens the version picker).

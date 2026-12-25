@@ -30,6 +30,7 @@
           icon
           variant="text"
           size="small"
+          rounded="pill"
           :aria-label="t('shared.close')"
           data-testid="backup-create-close"
           @click="hide"

@@ -80,7 +80,7 @@
 
         <div v-if="showDividers && showInstances && visibleTopItems.length > 0" class="sidebar-notch__divider moveable" />
 
-        <div v-if="showInstances" class="sidebar-notch__instances">
+        <div v-if="showInstances" ref="instanceListEl" class="sidebar-notch__instances">
           <template v-for="i of instanceItems" :key="typeof i === 'string' ? i : i.id">
             <AppSideBarNotchItemInstance
               v-if="typeof i === 'string'"
@@ -216,7 +216,7 @@
 import { useDialog } from '@/composables/dialog'
 import { useInstanceGroup, useInstanceGroupDefaultColor } from '@/composables/instanceGroup'
 import { AddInstanceDialogKey } from '@/composables/instanceTemplates'
-import { kInstances } from '@/composables/instances'
+import { instanceSelectionMoveBus, kInstances } from '@/composables/instances'
 import {
   useSidebarContextMenu,
   useSidebarItemCatalog,
@@ -233,7 +233,7 @@ import { vContextMenu } from '@/directives/contextMenu'
 import { vSharedTooltip } from '@/directives/sharedTooltip'
 import { injection } from '@/util/inject'
 import { useEventListener, useWindowSize } from '@vueuse/core'
-import { computed, onBeforeUnmount, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import AppSideBarAccountMenu from './AppSideBarAccountMenu.vue'
 import AppSideBarItemContent from './AppSideBarItemContent.vue'
 import AppSideBarNotchItem from './AppSideBarNotchItem.vue'
@@ -279,7 +279,77 @@ function onItemContextMenu(item: SidebarItemMeta, event: MouseEvent) {
 }
 
 const { borderRadiusEnabled } = injection(kTheme)
-const { instances } = injection(kInstances)
+const { instances, selectedInstance } = injection(kInstances)
+const instanceListEl = ref<HTMLElement | null>(null)
+// Scroll the selected instance into view only when the selection actually
+// changed (or when the selected row has not been rendered yet, e.g. inside a
+// collapsed group). Plain list mutations — drag reordering, folder expand or
+// collapse — must never yank the scroll back to the selected instance; that
+// fought the browser's native drag auto-scroll and made folders jump.
+let pendingScroll = false
+function scrollSelectedIntoView(): boolean {
+  if (!selectedInstance.value || !instanceListEl.value) return false
+  const selector = selectedInstance.value.replace(/\\/g, '\\\\').replace(/"/g, '\\"')
+  const el = instanceListEl.value.querySelector<HTMLElement>(`[data-instance-path="${selector}"]`)
+  if (!el) return false
+  let scroller: HTMLElement | null = el.parentElement
+  while (scroller && scroller !== document.body) {
+    const oy = getComputedStyle(scroller).overflowY
+    if ((oy === 'auto' || oy === 'scroll' || oy === 'hidden') && scroller.scrollHeight > scroller.clientHeight) break
+    scroller = scroller.parentElement
+  }
+  if (!scroller) return true
+  const sr = scroller.getBoundingClientRect()
+  const er = el.getBoundingClientRect()
+  if (er.top < sr.top || er.bottom > sr.bottom) {
+    el.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+  }
+  return true
+}
+function tryScrollSelected(): boolean {
+  if (!pendingScroll) return false
+  if (scrollSelectedIntoView()) {
+    pendingScroll = false
+    return true
+  }
+  return false
+}
+// A rename remap keeps the same instance selected and its row in place —
+// re-arming the scroll would make the sidebar jump for a selection that
+// never changed. The store emits the bus synchronously inside its
+// `instanceMove` replay, before the watcher below is flushed.
+let skipMoveScroll = false
+const stopSelectionMove = instanceSelectionMoveBus.on(() => {
+  skipMoveScroll = true
+})
+watch(selectedInstance, async () => {
+  await nextTick()
+  if (skipMoveScroll) {
+    skipMoveScroll = false
+    return
+  }
+  pendingScroll = true
+  tryScrollSelected()
+}, { immediate: true })
+// The selected item may not be rendered yet when the watch fires (async list
+// updates, collapsed groups), so re-check whenever the list mutates.
+let scrollRaf = 0
+const listObserver = new MutationObserver(() => {
+  cancelAnimationFrame(scrollRaf)
+  scrollRaf = requestAnimationFrame(() => tryScrollSelected())
+})
+watch(instanceListEl, (el) => {
+  listObserver.disconnect()
+  if (el) {
+    listObserver.observe(el, { childList: true, subtree: true })
+    tryScrollSelected()
+  }
+}, { immediate: true })
+onBeforeUnmount(() => {
+  stopSelectionMove()
+  listObserver.disconnect()
+  cancelAnimationFrame(scrollRaf)
+})
 const { gameProfile } = injection(kUserContext)
 const {
   position,

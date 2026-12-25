@@ -298,6 +298,7 @@
           icon="close"
           variant="text"
           size="small"
+          rounded="pill"
           @click="skippedDialogShown = false"
         />
       </div>

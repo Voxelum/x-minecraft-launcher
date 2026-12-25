@@ -1,9 +1,10 @@
 import { NetworkErrorCode, NetworkException } from '@xmcl/runtime-api'
 import { LauncherApp, Shell } from '@xmcl/runtime/app'
+import { SERVER_ICON_SIZE } from '@xmcl/runtime/launch/serverIcon'
 import { LAUNCHER_NAME } from '@xmcl/runtime/constant'
 import { kFlights, runWithExternalHttpTrace } from '@xmcl/runtime/infra'
 import { AnyError } from '@xmcl/utils'
-import { Menu, app, net, shell } from 'electron'
+import { Menu, app, nativeImage, net, shell } from 'electron'
 import { stat } from 'fs-extra'
 import { join } from 'path'
 import { fetch as ufetch, FormData as UndiciFormData } from 'undici'
@@ -15,6 +16,7 @@ import defaultApp from './defaultApp'
 import { definedPlugins } from './definedPlugins'
 import { isReplayableFetchBody, splitFetchBody } from './fetchBody'
 import { getOzonePlatform } from './ozonePlatform'
+import { resizeToServerIconBitmap } from './serverIconResize'
 import { ElectronUpdater } from './utils/updater'
 import { getWindowsUtils } from './utils/windowsUtils'
 
@@ -23,7 +25,12 @@ class ElectronShell implements Shell {
   async openDirectory(path: string) {
     const fstat = await stat(path).catch(() => undefined)
     if (fstat?.isDirectory()) {
-      return shell.openPath(path).then(r => r !== '')
+      // Never hold the service reply hostage to the shell promise: some
+      // platforms spawn the file manager without the openPath promise ever
+      // settling, which leaves the IPC reply unsent ("reply was never
+      // sent") even though the folder opened.
+      shell.openPath(path).catch(() => undefined)
+      return true
     }
     return false
   }
@@ -74,6 +81,10 @@ class ElectronShell implements Shell {
     toastActivatorClsid?: string
   }): boolean {
     return shell.writeShortcutLink(path, details)
+  }
+
+  async trash(path: string) {
+    await shell.trashItem(path)
   }
 }
 
@@ -205,6 +216,33 @@ export default class ElectronLauncherApp extends LauncherApp {
 
   get systemLocale(): string {
     return app.getSystemLocale()
+  }
+
+  /** Electron's nativeImage decodes whatever Chromium can (PNG/JPEG/GIF/
+   *  WebP/BMP); the runtime uses it to plant server icons converted from
+   *  non-PNG or wrong-sized instance icons or picker selections. Vanilla
+   *  validates a strict 64x64, so the decoded bitmap is resampled into the
+   *  box and centered on a transparent canvas before encoding. */
+  async toPng(bytes: Buffer): Promise<Buffer | undefined> {
+    try {
+      const image = nativeImage.createFromBuffer(bytes)
+      if (image.isEmpty()) return undefined
+      const size = image.getSize()
+      if (!size.width || !size.height) return undefined
+      const resized = resizeToServerIconBitmap({
+        width: size.width,
+        height: size.height,
+        bytes: image.toBitmap(),
+      })
+      const converted = nativeImage.createFromBitmap(Buffer.from(resized), {
+        width: SERVER_ICON_SIZE,
+        height: SERVER_ICON_SIZE,
+      })
+      if (converted.isEmpty()) return undefined
+      return converted.toPNG()
+    } catch {
+      return undefined
+    }
   }
 
   fetch: typeof fetch = async (...args: any[]) => {

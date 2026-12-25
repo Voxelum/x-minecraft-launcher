@@ -58,6 +58,7 @@
             icon
             variant="text"
             size="small"
+            rounded="pill"
             data-testid="java-installer-close"
             @click="hide"
           >

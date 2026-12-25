@@ -1,4 +1,4 @@
-import type { InstanceData, InstanceFile, ModpackInstallProfile, PartialRuntimeVersions, RuntimeVersions } from '@xmcl/instance'
+import type { InstanceData, InstanceFile, InstanceFileUpdate, ModpackInstallProfile, PartialRuntimeVersions, RuntimeVersions } from '@xmcl/instance'
 import type { ResourceMetadata, ResourceState } from '@xmcl/resource'
 import { Exception } from '../entities/exception'
 import type { InstallMarketOptions } from '../entities/market'
@@ -226,6 +226,13 @@ export class ModpackState {
   modpackPath: string = ''
   config!: ModpackInstallProfile['instance']
 
+  /**
+   * The pack version carried by the source manifest, when the manifest
+   * provides one. Callers that install the pack files directly (the upgrade
+   * dialog) record it into the instance metadata after installing.
+   */
+  manifestVersion: string | undefined = undefined
+
   files: InstanceFile[] = []
   ready = false
   error = undefined as any
@@ -251,6 +258,44 @@ export interface ModpackService {
    * @returns The installed modpack path
    */
   installModapckFromMarket(options: InstallMarketOptions): Promise<string[]>
+  /** Download the server archive associated with a CurseForge modpack file. */
+  downloadCurseforgeServerPack(modId: number, fileId: number): Promise<string>
+  /** Install a CurseForge server pack as a separate server instance. */
+  installCurseforgeServerPack(modId: number, fileId: number, options?: { version?: string }): Promise<string>
+  /** Download a specific CurseForge file that is itself a server archive. */
+  downloadCurseforgeServerFile(modId: number, fileId: number): Promise<string>
+  /**
+   * Install a specific CurseForge server file as a separate server instance.
+   * `upstreamFileId` is the release file the new instance tracks, so version
+   * list and update checks keep matching the modpack release.
+   */
+  installCurseforgeServerFile(modId: number, fileId: number, upstreamFileId: number, options?: { version?: string }): Promise<string>
+  /** Install the server-compatible files of a Modrinth modpack version as a separate server instance. */
+  installModrinthServerPack(projectId: string, versionId: string): Promise<string>
+  /** Install a local server pack archive (zip) as a separate server instance. */
+  installLocalServerPack(archive: string, options?: { name?: string }): Promise<string>
+  /**
+   * Update an existing server instance in place with a server pack archive.
+   * `modrinth` selects the .mrpack extractor (server-supported files plus
+   * overrides); plain zips are extracted with the creation-flow safeguards.
+   */
+  updateServerInstance(
+    archive: string,
+    instancePath: string,
+    options?: { version?: string; modrinth?: boolean; removePaths?: string[]; excludePaths?: string[] },
+  ): Promise<void>
+  /**
+   * Diff a server pack archive against the instance's recorded emitted-file
+   * manifest for the server update window (add/replace/keep/remove
+   * candidates, with user-edited removals flagged as backup-remove).
+   */
+  previewServerPackUpdate(
+    archive: string,
+    instancePath: string,
+    options?: { modrinth?: boolean },
+  ): Promise<{ oldFiles: InstanceFile[]; files: InstanceFile[]; delta: InstanceFileUpdate[] }>
+  /** Download a server pack archive from a URL and install it as a separate server instance. */
+  installServerPackFromUrl(url: string, options?: { name?: string }): Promise<string>
   /**
    * Export the instance as an curseforge/modrinth/mcbbs modpack
    * @param options The curseforge/modrinth/mcbbs modpack export options

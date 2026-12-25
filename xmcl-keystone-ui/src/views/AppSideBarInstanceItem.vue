@@ -2,6 +2,7 @@
   <div
     class="relative sidebar-instance-wrapper"
     :class="{ 'sidebar-instance-wrapper--dragging': dragging }"
+    :data-instance-path="path"
   >
     <AppSideBarGroupItemIndicator :state="overState" />
 
@@ -13,7 +14,7 @@
       :class="{
         'sidebar-instance--active': isActive,
         'sidebar-instance--launching': isLaunching(path),
-        'sidebar-instance--running': isRunning(path),
+        'sidebar-instance--running': isRunning(path) || isServerRunning(path),
       }"
       role="button"
       tabindex="0"
@@ -48,7 +49,7 @@
           <v-progress-circular indeterminate :size="22" :width="3" color="white" />
         </span>
         <span
-          v-else-if="isRunning(path)"
+          v-else-if="isRunning(path) || isServerRunning(path)"
           class="sidebar-instance__status sidebar-instance__status--running"
         >
           <v-icon :size="14" color="white">play_arrow</v-icon>
@@ -70,6 +71,7 @@ import { kInstance } from '@/composables/instance'
 import { useInstanceContextMenuItems } from '@/composables/instanceContextMenu'
 import { kInstanceLaunchCoordinator } from '@/composables/instanceLaunchCoordinator'
 import { kLaunchButton } from '@/composables/launchButton'
+import { useRunningServers } from '@/composables/runningServers'
 import {
   useClassicSidebarTooltipDirection,
   useInjectSidebarSettings,
@@ -80,6 +82,7 @@ import { useInstanceServerStatus } from '../composables/serverStatus'
 import { vContextMenu } from '../directives/contextMenu'
 import { BuiltinImages } from '../constant'
 import { kInstances } from '@/composables/instances'
+import { useModpackVersionSuffix } from '@/composables/modpackVersionSuffix'
 import AppSideBarGroupItemIndicator from './AppSideBarGroupItemIndicator.vue'
 import { isDraggingInstance, useGroupDragDropState } from '@/composables/instanceGroup'
 import { vSharedTooltip } from '@/directives/sharedTooltip'
@@ -95,13 +98,17 @@ const { position } = useInjectSidebarSettings()
 const tooltipDirection = useClassicSidebarTooltipDirection(position)
 const { instances, selectedInstance, getInstanceDuplicateFolder } = injection(kInstances)
 const { isLaunching, isRunning, launch } = injection(kInstanceLaunchCoordinator)
+const { isServerRunning } = useRunningServers()
 const { onClick: onLaunchClick } = injection(kLaunchButton)
 const instance = computed(() => instances.value.find((i) => i.path === props.path))
+const { versions: modpackVersions } = useModpackVersionSuffix(computed(() => props.path), instance)
 const name = computed(() => {
   if (!instance.value) return ''
   const base = instance.value.name || (instance.value.runtime.minecraft ? `Minecraft ${instance.value.runtime.minecraft}` : '')
+  const version = modpackVersions.get(props.path)
+  const withVersion = version ? base + ' - ' + version : base
   const folder = getInstanceDuplicateFolder(instance.value)
-  return folder ? `${base} (${folder})` : base
+  return folder ? withVersion + ' (' + folder + ')' : withVersion
 })
 const runtimes = computed(() => {
   const inst = instance.value
@@ -124,8 +131,6 @@ const runtimes = computed(() => {
   return iconAndVersion
 })
 
-const router = useRouter()
-
 const { select } = injection(kInstance)
 
 const { status } = useInstanceServerStatus(instance)
@@ -138,6 +143,7 @@ const favicon = computed(() => {
 const getItems = useInstanceContextMenuItems(instance)
 
 const route = useRoute()
+const router = useRouter()
 const isActive = computed(() => {
   if (props.path !== selectedInstance.value) return false
   // Active when the current route is hosted by the instance HomeLayout
@@ -146,16 +152,42 @@ const isActive = computed(() => {
 })
 
 const navigate = () => {
-  if (router.currentRoute.value.path !== '/') {
-    router.push('/').then(() => {
-      select(props.path)
-    })
-  } else {
-    select(props.path)
+  // Switching instances keeps the current page/tab when it belongs to the
+  // instance (e.g. comparing mods across instances); HomeLayout is the single
+  // redirect authority for client <-> server mismatches. Global pages (e.g.
+  // /setting) have no instance page to keep, so return to the instance home
+  // before switching.
+  const target = instances.value.find((i) => i.path === props.path)
+  // Warm the lazy dedicated-server panel chunk so switching to a server
+  // instance does not stall on the module load.
+  if (target?.instanceType === 'serverInstance') {
+    void import('./ServerInstance.vue')
   }
+  if (route.matched[0]?.path !== '/') {
+    // Global page: switch the instance first so the committed route always
+    // matches the instance type, then jump straight to the matching home --
+    // an intermediate '/' commit would mount the client overview for a
+    // server instance until the redirect corrects it.
+    select(props.path)
+    void router.replace(target?.instanceType === 'serverInstance' ? '/server-instance' : '/')
+    return
+  }
+  // Re-clicking the already-selected instance returns to its main tab --
+  // the dedicated-server console for servers, the overview for clients --
+  // mirroring a header tab click instead of keeping the open sub-page.
+  if (props.path === selectedInstance.value) {
+    const main = target?.instanceType === 'serverInstance' ? '/server-instance' : '/'
+    if (route.path !== main) void router.push(main)
+    return
+  }
+  select(props.path)
 }
 
 const launchInstance = () => {
+  if (instance.value?.instanceType === 'serverInstance') {
+    navigate()
+    return
+  }
   void launch(props.path, async () => {
     select(props.path)
     await nextTick()

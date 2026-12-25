@@ -99,7 +99,10 @@
     </v-card>
 
     <div v-if="header" class="lg:(col-span-3 row-start-auto) col-span-9 row-start-1">
-      <div class="upstream-base__sidebar">
+      <div
+        class="upstream-base__sidebar"
+        :class="{ 'upstream-base__sidebar--modrinth': modrinthLayout }"
+      >
         <HomeUpstreamHeader :value="header" />
       </div>
     </div>
@@ -111,11 +114,13 @@ import { useVModel } from '@vueuse/core'
 import HomeUpstreamHeader, { UpstreamHeaderProps } from './HomeUpstreamHeader.vue'
 import HomeUpstreamVersion, { ProjectVersionProps } from './HomeUpstreamVersion.vue'
 import { useVirtualizer, VirtualizerOptions } from '@tanstack/vue-virtual'
+import { useActiveModrinthInstanceLayout } from '@/composables/uiLayout'
 import { getEl } from '@/util/el'
 import { injection } from '@/util/inject'
 import { kTheme } from '@/composables/theme'
 
 const { cardColor, blurCard } = injection(kTheme)
+const modrinthLayout = useActiveModrinthInstanceLayout()
 
 const props = defineProps<{
   duplicating?: boolean
@@ -260,6 +265,12 @@ watch(_only, () => {
   display: flex;
   flex-direction: column;
   gap: 12px;
+}
+
+/* The modrinth topbar is taller than the classic one; pin the sidebar to its
+   measured height plus a breathing gap below the tab bar's border line. */
+.upstream-base__sidebar--modrinth {
+  top: calc(var(--modrinth-header-h, 120px) + 12px);
 }
 
 .upstream-base__section-header {

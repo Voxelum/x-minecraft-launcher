@@ -1,6 +1,6 @@
 AppAddInstanceDialog:
   choiceTitle: कई लॉन्च प्रोफाइल पाए गए। कृपया आयात करने के लिए एक का चयन करें।
-  createTitle: गेम बनाएं
+  createTitle: इन्स्टेंस बनाएं
   serverTitle: अपना सर्वर पता दर्ज करें
 AppShareInstanceDialog:
   editScopeDescription: LAN पर चल रहे इस गेम का पता लगने के बाद पीयर जिन फ़ाइलों को प्राप्त कर सकते हैं, उन्हें चुनें।
@@ -171,14 +171,14 @@ bedrock:
   removeFailed: बेडरोक {version} को हटाने में विफल
 backup:
   title: बैकअप और रीस्टोर
-  description: अपनी सेटिंग्स, कलेक्शन, थीम और गेम इंस्टेंस का बैकअप लें और रीस्टोर करें
+  description: अपनी सेटिंग्स, कलेक्शन, थीम और गेम इंस्टेंस का बैकअप लें और रीस्टोर करें.
   launcherData: लॉन्चर डेटा
   includeSettingsTitle: लॉन्चर सेटिंग्स
-  includeSettingsHint: सामान्य प्राथमिकताएं, भाषा, डेवलपर मोड और दिखावट सेटिंग्स
+  includeSettingsHint: सामान्य प्राथमिकताएं, भाषा, डेवलपर मोड और दिखावट सेटिंग्स।
   includeCollectionsTitle: सहेजे गए कलेक्शन
-  includeCollectionsHint: लॉन्चर द्वारा प्रबंधित मॉड और रिसोर्स कलेक्शन
+  includeCollectionsHint: लॉन्चर द्वारा प्रबंधित मॉड और रिसोर्स कलेक्शन।
   includeThemesTitle: कस्टम थीम और मीडिया
-  includeThemesHint: थीम रंग, कस्टम CSS और बैकग्राउंड मीडिया
+  includeThemesHint: थीम रंग, कस्टम CSS और बैकग्राउंड मीडिया।
   instances: इंस्टेंस
   selectAll: सभी चुनें
   deselectAll: चयन हटाएं
@@ -242,11 +242,11 @@ backup:
   changeFile: फ़ाइल बदलें
   dataToRestore: रीस्टोर करने के लिए डेटा
   restoreSettings: सेटिंग्स रीस्टोर करें
-  restoreSettingsHint: वर्तमान लॉन्चर सेटिंग्स को बैकअप कॉपी से बदलें
+  restoreSettingsHint: वर्तमान लॉन्चर सेटिंग्स को बैकअप कॉपी से बदलें।
   restoreCollections: कलेक्शन रीस्टोर करें
-  restoreCollectionsHint: सहेजे गए कलेक्शन आयात और मर्ज करें
+  restoreCollectionsHint: सहेजे गए कलेक्शन आयात और मर्ज करें।
   restoreThemes: थीम और मीडिया रीस्टोर करें
-  restoreThemesHint: थीम, कस्टम CSS और बैकग्राउंड मीडिया पुनः इंस्टॉल करें
+  restoreThemesHint: थीम, कस्टम CSS और बैकग्राउंड मीडिया पुनः इंस्टॉल करें।
   noLauncherDataInBackup: इस बैकअप आर्काइव में कोई लॉन्चर सेटिंग या थीम नहीं मिली।
   conflictStrategyTitle: इंस्टेंस नाम टकराव प्रबंधन
   conflictRename: मौजूदा रखें और रीस्टोर किए गए इंस्टेंस का नाम बदलें (जैसे name-restored)
@@ -265,7 +265,7 @@ backup:
   portableArchiveNoticeTitle: पोर्टेबल सिंगल-फ़ाइल बैकअप
   portableArchiveNoticeDescription: बैकअप एकल .xmclbackup आर्काइव के रूप में सहेजे जाते हैं जिन्हें आप USB या क्लाउड पर सुरक्षित रख सकते हैं।
   autoBackupTitle: बैकग्राउंड ऑटो-बैकअप
-  autoBackupDescription: शेड्यूल के अनुसार बैकग्राउंड में एक या अधिक चयनित इंस्टेंस का स्वचालित रूप से बैकअप लें
+  autoBackupDescription: शेड्यूल के अनुसार बैकग्राउंड में एक या अधिक चयनित इंस्टेंस का स्वचालित रूप से बैकअप लें।
   autoBackupStatusRunning: बैकअप हो रहा है...
   autoBackupStatusEnabled: सक्रिय
   autoBackupStatusDisabled: निष्क्रिय
@@ -297,6 +297,7 @@ backup:
   interval24h: हर 24 घंटे
   keepCount: अंतिम {count} बैकअप रखें
 baseSetting:
+  serverTitle: "सर्वर सेटिंग्स"
   title: इंस्टेंस सेटिंग्स
   info:
     address: पता
@@ -316,6 +317,7 @@ baseSetting:
     status: स्थिति
     stopped: रोका गया
     vanilla: वेनिला
+    starting: शुरू हो रहा है
 browseApp:
   createShortcut: शॉर्टकट बनाएं
   default: डिफ़ॉल्ट
@@ -504,6 +506,9 @@ errors:
   SocketError: सर्वर सॉकेट त्रुटि
 eula:
   body: चेकबॉक्स बटन पर टिक करके, आप माइनक्राफ्ट के {eula} के प्रति अपनी सहमति व्यक्त कर रहे हैं।
+  title: माइनक्राफ्ट EULA
+  review: माइनक्राफ्ट EULA देखें
+  accept: स्वीकारें
 exception:
   http: '{url} पर HTTP अनुरोध विफल रहा। स्टेटस कोड {statusCode}। {code}। कृपया पुनः प्रयास करें या अपना नेटवर्क जांचें। यदि यह त्रुटि बनी रहती है, तो कृपया डेवलपर टीम को एक रिपोर्ट भेजें।'
 exportModpack:
@@ -646,16 +651,27 @@ installVersion:
   json: संस्करण जेसन स्थापित करें
   name: माइनक्राफ्ट क्लाइंट {version} स्थापित करें
 instance:
+  authorHint: इस इंस्टेंस के निर्माता या टीम का नाम
+  deleteSavesTitle: इस इंस्टेंस में {count} सेव फ़ाइल(ें) हैं। इनका क्या किया जाए?
+  deleteSavesShared: साझा सेव में ले जाएँ
+  deleteSavesSharedHint: दुनियाएँ साझा सेव फ़ोल्डर में चली जाएँगी और सभी इंस्टेंस में उपलब्ध रहेंगी।
+  deleteSavesDelete: इंस्टेंस के साथ हटाएँ
+  deleteSavesDeleteHint: दुनियाएँ इंस्टेंस के साथ स्थायी रूप से हटा दी जाएँगी और वापस नहीं लाई जा सकेंगी।
+  deleteSavesMoveToTrash: इंस्टेंस के साथ रद्दी में ले जाएँ
+  deleteSavesMoveToTrashHint: विश्व इंस्टेंस के साथ रद्दी में चले जाएंगे और वहाँ से पुनर्स्थापित किए जा सकते हैं।
   changeIcon: आिकन बदलें
   contents: सामग्री
   current: वर्तमान इंस्टेंस
-  delete: गेम हटाएं
+  delete: इंस्टेंस हटाएं
   deleteFailed: इंस्टेंस को हटाने में विफल
   deleteFailedPermission: अन्य प्रोग्राम ने फ़ाइल पर कब्ज़ा कर रखा है
   deleteFile: इंस्टेंस फ़ाइलें हटाएं
   deleteHint: इंस्टेंस डेटा हमेशा के लिए डिस्क से हटा दिया जाएगा। क्या आप सुनिश्चित हैं?
   deleteHintBedrock: Minecraft Bedrock Edition और इसका सारा डेटा आपके कंप्यूटर से पूरी तरह हटा दिया जाएगा। क्या आप वाकई ऐसा करना चाहते हैं?
-  duplicate: गेम की प्रतिलिपि बनाएँ
+  deleteRunningHint: इंस्टेंस अभी भी चल रहा है। हटाने से पहले इसे रोकें।
+  deleteStartingHint: इंस्टेंस शुरू हो रहा है। शुरू होना पूरा होने तक रुकें या हटाने से पहले इसे रोकें।
+  descriptionHint: इस इंस्टेंस में शामिल सामग्री का संक्षिप्त सार या विवरण
+  duplicate: इंस्टेंस की प्रतिलिपि बनाएँ
   duplicatedName: डुप्लिकेट नाम
   envVarKey: कुंजी (Key)
   envVarKeyPlaceholder: MY_VAR
@@ -680,7 +696,7 @@ instance:
   mcOptions: माइनक्राफ्ट विकल्प
   mcOptionsHint: अअतिरिक्त माइनक्राफ्ट लॉन्च तर्क (arguments)
   name: प्रोफ़ाइल नाम
-  nameHint: मॉडपैक का नाम
+  nameHint: इस इंस्टेंस का प्रदर्शित नाम
   nameInvalidChars: 'नाम में ये वर्ण नहीं हो सकते: < > : " / \\ | ? *'
   nameNoCyrillic: नाम में सिरिलिक वर्ण नहीं हो सकते
   namePathTraversal: नाम में पथ ट्रैवर्सल ("..") नहीं हो सकता
@@ -694,7 +710,7 @@ instance:
   preExecCommand: प्री-एग्जीक्यूट कमांड
   preExecCommandHint: माइनक्राफ्ट लॉन्च करने से पहले निष्पादित (execute) की जाने वाली कमांड
   prependCommand: प्रिपेंड कमांड
-  prependCommandHint: यह सभी लॉन्च कमांड से पहले इस कमांड को जोड़ेगा
+  prependCommandHint: इस कमांड को सभी लॉन्च कमांड से पहले जोड़ता है
   requireName: नाम आवश्यक है
   resolution: रिज़ॉल्यूशन
   resolutionPreset: रिज़ॉल्यूशन प्रीसेट
@@ -760,17 +776,18 @@ instanceLauncher:
   title: सभी इंस्टेंस
 instanceSetting:
   disableAuthlibInjector: authlib इंजेक्टर को अक्षम करें
-  disableAuthlibInjectorDescription: यदि आप तृतीय-पक्ष त्वचा (skin) प्रणाली का उपयोग कर रहे हैं। authlib इंजेक्टर आपको गेम में त्वचा प्रदर्शित करने में मदद कर सकता है।
+  disableAuthlibInjectorDescription: XMCL को authlib-injector प्लगइन इंस्टॉल करना रोकता है, जिस पर थर्ड-पार्टी स्किन सर्वर गेम में स्किन दिखाने के लिए निर्भर हैं।
   disableElyByAuthlib: ely.by के authlib प्रतिस्थापन को अक्षम करें
-  disableElyByAuthlibDescription: किसी भी सर्वर में सार्वभौमिक रूप से त्वचा प्रदर्शित करने के लिए Ely.by में एक अनूठा authlib प्रतिस्थापन है।
+  disableElyByAuthlibDescription: ely.by के authlib प्रतिस्थापन को अक्षम करता है, जो किसी भी सर्वर पर स्किन दिखाता है।
   fastLaunch: टर्बो लॉन्च
-  fastLaunchHint: उपयोगकर्ता की स्थिति और मौजूदा अनसुलझी समस्याओं को अनदेखा करें
+  fastLaunchHint: उपयोगकर्ता की स्थिति और मौजूदा अनसुलझी समस्याओं को अनदेखा करें।
   hideLauncher: लॉन्च के बाद लॉन्चर छुपाएं
+  hideLauncherDescription: गेम विंडो तैयार होते ही लॉन्चर विंडो छिप जाती है। इसे सिस्टम ट्रे से वापस लाएँ।
   icon: एक छवि चुनें
   showLog: माइनक्राफ्ट लॉग दिखाएं
-  showLogHint: यह गेम शुरू होने के बाद माइनक्राफ्ट लॉग स्ट्रीम करने के लिए एक विंडो पॉपअप करेगा
+  showLogHint: गेम शुरू होने के बाद Minecraft लॉग स्ट्रीम करने वाली एक विंडो खोलता है।
   syncGameLanguage: गेम भाषा सिंक करें
-  syncGameLanguageDescription: लॉन्च के समय Minecraft की भाषा को लॉन्चर भाषा के साथ स्वचालित रूप से सिंक करें
+  syncGameLanguageDescription: लॉन्च के समय Minecraft की भाषा को लॉन्चर भाषा के साथ स्वचालित रूप से सिंक करें।
 instanceTemplate:
   ftb: यह एक FTB मॉडपैक है
   preview: मॉडपैक पूर्वावलोकन
@@ -778,15 +795,22 @@ instanceUpdate:
   preserveClientData: "व्यक्तिगत क्लाइंट सेटिंग्स और मैप डेटा सुरक्षित रखें ({count})"
   basic: सेटिंग अपडेट
   files: फ़ाइल अपडेट
+  selectionHint: "चयनित फ़ाइलें लागू होती हैं: नई और अपडेट की गई फ़ाइलें इंस्टॉल होती हैं और चयनित हटाने किए जाते हैं। बिना चयन वाली फ़ाइलें छोड़ दी जाती हैं और मौजूदा फ़ाइलें सुरक्षित रहती हैं।"
+  hideKeptFiles: "सुरक्षित फ़ाइलें छिपाएँ"
+  showKeptFiles: "सुरक्षित फ़ाइलें दिखाएँ"
+  addFilesHint: "इंस्टॉल की जाने वाली नई और अपडेट की गई फ़ाइलें"
+  backupFilesHint: "अधिलेखन या हटाने से पहले जिन फ़ाइलों का बैकअप लिया जाएगा"
+  removeFilesHint: "फ़ाइलें जिन्हें इंस्टेंस से हटाया जाएगा"
+  keepFilesHint: "मौजूदा फ़ाइलें जिन्हें अछूता छोड़ा जाएगा"
   loaderChanged: इस इंस्टेंस के मॉडलोडर को बदल दिया गया है। पुराना मॉडलोडर {modloader} है, और नया मॉडलोडर {newModloader} है।
   noFiles: कोई फ़ाइल परिवर्तन नहीं
   summary: '{add} फ़ाइलें जोड़ें। {remove} फ़ाइलें हटाएँ। {keep} फ़ाइलें रखें।'
   title: इंस्टेंस अपडेट करें
   update: अपडेट शुरू करें
 instances:
-  add: गेम बनाएं
-  addCurseForgeDescription: कर्सफ़ोर्ज डेटा फ़ोल्डर से आयात करें। आपको कर्सफ़ोर्ज के रूट डेटा फ़ोल्डर का चयन करना होगा
-  addDescription: शुरुआत से एक नया इंस्टेंस बनाएं
+  add: इन्स्टेंस बनाएं
+  addCurseForgeDescription: कर्सफ़ोर्ज डेटा फ़ोल्डर से आयात करें। आपको कर्सफ़ोर्ज के रूट डेटा फ़ोल्डर का चयन करना होगा।
+  addDescription: शुरुआत से एक नया इंस्टेंस बनाएं।
   addMMCDescription: मौजूदा MultiMC इंस्टेंस आयात करें। आपको MultiMC से डेटा फ़ोल्डर का चयन करना होगा।
   addModrinthDescription: मौजूदा मोडरिंथ इंस्टेंस आयात करें। आपको मोडरिंथ रूट डेटा फ़ोल्डर का चयन करना होगा।
   addPrismDescription: मौजूदा PrismLauncher इंस्टेंस आयात करें।
@@ -806,6 +830,9 @@ instances:
   linkSharedFolders: इंस्टेंस के बीच फ़ोल्डर साझा करें
   linkSharedFoldersHint: इन फ़ोल्डरों को लॉन्चर के साझा फ़ोल्डरों के लिंक के रूप में बनाएं ताकि यह इंस्टेंस अपनी सामग्री अन्य सभी लिंक किए गए इंस्टेंस के साथ साझा कर सके। यह कोई कॉपी नहीं है — एक इंस्टेंस में किए गए बदलाव सभी में दिखाई देंगे। अनचेक किए गए फ़ोल्डर इस इंस्टेंस के लिए निजी रहेंगे।
   linkFailed: '{folder} फ़ोल्डर को साझा फ़ोल्डर से लिंक करने में विफल'
+  tabClient: क्लाइंट
+  tabServer: सर्वर
+  createServer: सर्वर बनाएं
 items:
   count: '{count} आइटम'
   total: '{total} कुल'
@@ -849,12 +876,12 @@ launch:
   cancel: रद्द करें
   createShortcut: शॉर्टकट बनाएं
   forceKill: जबरन बंद करें
-  kill: रोकें
-  killServer: लोकलहोस्ट सर्वर बंद करें
   launch: लॉन्च करें
   launchAnyway: फिर भी लॉन्च करें
   launchAs: के रूप में लॉन्च करें
   launchTo: में लॉन्च करें
+  stop: रोकें
+  stopServer: लोकलहोस्ट सर्वर बंद करें
 launchBlocked:
   launchBadVersion:
     description: '{version} संस्करण की json खराब है। शायद इस संस्करण को फिर से स्थापित करें?'
@@ -1041,6 +1068,8 @@ minecraftVersion:
   showAlpha: स्नैपशॉट दिखाएं
   snapshot: स्नैपशॉट
 mod:
+  disableMultiSelect: मल्टी-सिलेक्ट अक्षम करें
+  enableMultiSelect: मल्टी-सिलेक्ट सक्षम करें
   lockVersion: "संस्करण लॉक करें"
   unlockVersion: "संस्करण अनलॉक करें"
   versionLockedTooltip: "संस्करण लॉक है और बल्क अपडेट के दौरान छोड़ा जाएगा"
@@ -1048,6 +1077,7 @@ mod:
   collapseAllGroups: सभी समूहों को संकुचित करें
   acceptVersion: '{version} स्वीकार करें'
   applyGroupRules: सहेजे गए समूहीकरण नियम लागू करें
+  comfortableView: आरामदायक दृश्य
   compatible: संगत मॉड।
   createGroup: समूह बनाएं
   currentVersion: वर्तमान {current}
@@ -1101,7 +1131,7 @@ mod:
   folderIcon: फ़ोल्डर आइकन
   pinGroup: शीर्ष पर पिन करें
   pinToTop: शीर्ष पर पिन करें
-  pinToTopHint: फ़ोल्डर सूची के शीर्ष पर दिखाई देगा
+  pinToTopHint: फ़ोल्डर सूची के शीर्ष पर दिखाई देगा।
   pinned: पिन किया गया
   unpinGroup: फ़ोल्डर अनपिन करें
   customColor: कस्टम रंग
@@ -1165,9 +1195,9 @@ modified:
   unsaved: आपका संशोधन सहेजा नहीं गया है!
 modpack:
   author: लेखक का नाम
-  authorHint: इसका उपयोग निर्यात किए गए मॉडपैक (CurseForge) पर हस्ताक्षर करने के लिए किया जा सकता है
+  authorHint: इस मॉडपैक के निर्माता या टीम का नाम
   description: विवरण
-  descriptionHint: आपके मॉडपैक के लिए सामान्य विवरण। इसका उपयोग कर्सफोर्ज मॉडपैक के रूप में निर्यात करने के लिए किया जा सकता है।
+  descriptionHint: इस मॉडपैक में शामिल सामग्री का संक्षिप्त सार या विवरण
   dropHint: आयात करने के लिए मॉडपैक ज़िप फ़ाइल यहाँ छोड़ें
   emitCurseforge: कर्सफ़ोर्ज मॉडपैक निर्यात करें
   emitModrinth: मोडरिंथ मॉडपैक निर्यात करें
@@ -1175,7 +1205,7 @@ modpack:
   emitModrinthStrictDescription: केवल मोडरिंथ दस्तावेज़ में सूचीबद्ध 4 डोमेन के यूआरएल की अनुमति है
   export: मॉडपैक के रूप में निर्यात करें
   exportDirectory: निर्देशिका निर्यात करें
-  exportDirectoryDescription: मॉडपैक डिफ़ॉल्ट रूप से डाउनलोड फ़ोल्डर में निर्यात किया जाएगा
+  exportDirectoryDescription: मॉडपैक डिफ़ॉल्ट रूप से डाउनलोड फ़ोल्डर में निर्यात किया जाएगा।
   includeAssets: एसेट शामिल करें
   includes: शामिल करने के लिए फ़ाइलें
   modpackVersion: मॉडपैक संस्करण
@@ -1183,8 +1213,8 @@ modpack:
   overrides: ओवरराइड्स
   url: यूआरएल
   urlHint: आपके मॉडपैक का होम पेज यूआरएल
-  emitCurseforgeDescription: CurseForge के लिए मानक ज़िप मॉडपैक संग्रह
-  emitModrinthDescription: तेज़ CDN डाउनलोड के साथ हल्का आधिकारिक प्रारूप
+  emitCurseforgeDescription: CurseForge के लिए मानक ज़िप मॉडपैक संग्रह।
+  emitModrinthDescription: तेज़ CDN डाउनलोड के साथ हल्का आधिकारिक प्रारूप।
   emitPackwiz: Packwiz मॉडपैक निर्यात करें
   emitPackwizDescription: हल्का गिट-अनुकूल प्रारूप (pack.toml, index.toml, और .pw.toml फाइलें)
   exportSuccess: मॉडपैक सफलतापूर्वक निर्यात किया गया!
@@ -1192,7 +1222,7 @@ modpack:
   exportSkippedFiles: निर्यात के दौरान {count} अपठनीय या लॉक की गई फ़ाइलों को छोड़ दिया गया
   exportFailed: मॉडपैक निर्यात करने में विफल
   skippedFilesDialogTitle: कुछ फ़ाइलों को निर्यात नहीं किया जा सका
-  skippedFilesDialogDescription: मॉडपैक बनाया गया, लेकिन {count} फ़ाइलें छोड़ दी गईं
+  skippedFilesDialogDescription: मॉडपैक बनाया गया, लेकिन {count} फ़ाइलें छोड़ दी गईं।
   skippedReasonEperm: पहुँच अस्वीकृत (ओएस या अन्य प्रक्रिया द्वारा लॉक किया गया)
   skippedReasonEbusy: फ़ाइल किसी अन्य प्रोग्राम द्वारा उपयोग में है
   skippedReasonEnoent: फ़ाइल नहीं मिली या क्षतिग्रस्त है
@@ -1404,6 +1434,7 @@ modrinth:
   downloads: डाउनलोड
   environments:
     all: सभी
+    curseforgeHint: "केवल Modrinth परिणामों पर लागू होता है: CurseForge client/server जानकारी प्रदान नहीं करता।"
     default: डिफ़ॉल्ट
     name: वातावरण (Environment)
     optional: वैकल्पिक
@@ -1415,6 +1446,7 @@ modrinth:
   followers: अनुयायी
   gallery: गैलरी
   gameVersions:
+    any: कोई भी संस्करण
     name: गेम संस्करण
     snapshots: स्नैपशॉट
     releases: जारी संस्करण
@@ -1960,7 +1992,7 @@ server:
   bindUpstream: अपस्ट्रीम के रूप में बाइंड करें
   boundUpstream: सर्वर अपस्ट्रीम बाउंड
   boundUpstreamHint: यह इंस्टेंस बाउंड सर्वर के Minecraft संस्करण का पालन करता है।
-  creationHint: कृपया सर्वर पता भरें और सर्वर को पिंग करें
+  creationHint: कृपया सर्वर पता भरें और सर्वर को पिंग करें।
   editServer: सर्वर संपादित करें
   emptyHint: इस इंस्टेंस के servers.dat में अभी कोई सर्वर नहीं है। शुरू करने के लिए जोड़ें।
   entryCount: '{count} सर्वर'
@@ -1999,6 +2031,10 @@ server:
   clearLog: लॉग साफ़ करें
   log: सर्वर लॉग
   logWaiting: सर्वर आउटपुट की प्रतीक्षा है...
+  logMatches: '{count} परिणाम'
+  logNoMatches: कोई परिणाम नहीं
+  logMatchesTruncated: कुल {total} परिणामों में से नवीनतम {shown} दिखाए जा रहे हैं
+  logWindowHint: कुल {total} पंक्तियों में से नवीनतम {shown} दिखाई जा रही हैं
   remoteActionSuccess: Done.
   remoteAdmin: रिमोट सर्वर व्यवस्थापक
   remoteAuthMethod: प्रमाणीकरण
@@ -2093,7 +2129,7 @@ server:
   targetRemoteHint: SSH के माध्यम से रिमोट लिनक्स सर्वर प्रबंधित करें
   unbindUpstream: अनबाइंड करें
   unknown: अज्ञात सर्वर
-  unknownDescription: अज्ञात सर्वर। कृपया रिफ्रेश करें
+  unknownDescription: अज्ञात सर्वर। कृपया रिफ्रेश करें।
   unpin: अनपिन करें
   upload: सर्वर अपलोड करें
   upstreamUpToDate: आपका इंस्टेंस सर्वर ({version}) से मेल खाता है।
@@ -2106,6 +2142,56 @@ server:
   worldPreserve: लक्ष्य विश्व को संरक्षित रखें
   targetTogether: "XMCL Together"
   targetTogetherHint: "XMCL Together के ज़रिए प्रबंधित क्लाउड सर्वर — इस इंस्टेंस का मॉडपैक डिप्लॉय करें और केवल चलते समय भुगतान करें।"
+  closeWhileRunningTitle: सर्वर अभी भी चल रहा है
+  closeWhileRunningBody: एक डेडिकेटेड सर्वर अभी भी चल रहा है। यदि आप अब बाहर निकलते हैं, तो यह पृष्ठभूमि में चलता रहेगा, और लॉन्चर इसे फिर से खोलने के बाद प्रबंधित नहीं कर पाएगा। आपको इसे मैन्युअल रूप से रोकना होगा, उदाहरण के लिए अपने सिस्टम के टास्क मैनेजर से।
+  closeWhileRunningQuit: फिर भी बाहर निकलें
+  closeWhileStartingTitle: सर्वर शुरू हो रहा है
+  closeWhileStartingBody: एक डेडिकेटेड सर्वर शुरू हो रहा है। यदि आप अब बाहर निकलते हैं, तो लॉन्च बाधित हो जाएगा और सर्वर संभवतः शुरू नहीं हो पाएगा।
+  installPack: 'सर्वर इंस्टॉल करें'
+  versionsTab: संस्करण
+  upstreamStatusUpToDate: अद्यतन
+  upstreamStatusUpdateAvailable: "अद्यतन उपलब्ध"
+  viewVersions: संस्करण देखें
+  command: 'सर्वर कमांड'
+  sendCommand: 'भेजें'
+  statusVersionHint: सूची पिंग द्वारा रिपोर्ट संस्करण
+  statusUptimeHint: सर्वर प्रक्रिया शुरू होने से बीता समय
+  statusPlayersHint: ऑनलाइन खिलाड़ी vs अधिकतम स्लॉट, सूची पिंग से
+  statusLatencyHint: पिंग राउंड-ट्रिप समय; 150 ms से कम हरा, 300 ms से कम नारंगी, उससे ऊपर लाल
+  usageDiskHint: डिस्क स्थान जो सर्वर फ़ाइलें घेरती हैं
+  statusOnlineHint: बाइंड पते के विरुद्ध लाइव सर्वर सूची पिंग
+  usageMemoryHint: सर्वर प्रक्रिया का RAM उपयोग
+  usageCpuHint: सर्वर प्रक्रिया द्वारा मशीन की CPU क्षमता का भाग
+  usageCpu: CPU {percent}
+  uptime: अपटाइम {uptime}
+  usageTitle: सर्वर उपयोग
+  usageMemory: "{total} मेमोरी में से {used}"
+  iconTitle: सर्वर आइकन
+  iconHint: गेम में सर्वर सूची में आइकन के रूप में दिखता है। अगली लॉन्च पर server-icon.png के रूप में बनता है. खाली होने पर इंस्टेंस आइकन उपयोग होता है।
+  iconPick: छवि चुनें…
+  join: जोड़ें
+  joinWith: जिससे जुड़ें
+  statusTitle: सर्वर स्थिति
+  statusOnline: ऑनलाइन
+  statusOffline: ऑफ़लाइन
+  statusUnknown: अभी जाँचा नहीं गया
+  statusPlayers: "{online}/{max} खिलाड़ी"
+  statusLatency: "{ms} ms"
+  statusRefresh: स्थिति ताज़ा करें
+  processExited: 'सर्वर प्रक्रिया समाप्त हो गई ({status})।'
+  packVersionsHint: 'सर्वर इंस्टॉल हो चुका है और शुरू होने के लिए तैयार है।'
+  packBundledHint: 'सर्वर फ़ाइलें अभी इंस्टॉल नहीं हुई हैं। उन्हें डाउनलोड करने के लिए इंस्टॉल का उपयोग करें, या सर्वर शुरू करें तो पहले लॉन्च पर इंस्टॉल हो जाएँगी।'
+  packLoaderHint: 'इस पैक को एक मॉड लोडर चाहिए। आवश्यक Minecraft और लोडर संस्करण चुनें; लोडर सर्वर शुरू होने पर इंस्टॉल हो जाएगा।'
+  packLoaderIncomplete: 'सर्वर इंस्टॉलेशन बाधित हुआ या विफल रहा। उसी संस्करण के साथ दोबारा कोशिश करने के लिए इंस्टॉल का उपयोग करें।'
+  copyAddress: 'पता कॉपी करें'
+  difficulty: 'कठिनाई'
+  failedToStart: 'सर्वर अनपेक्षित रूप से बंद हो गया। विवरण के लिए ऊपर का लॉग और crash-reports फ़ोल्डर देखें।'
+  forceStop: 'जबरन रोकें'
+  tabTitle: 'डेडिकेटेड सर्वर'
+  portInUse: 'पोर्ट {port} पहले से ही उपयोग में है। सर्वर शुरू नहीं हो पा सकता।'
+  propertiesSaved: 'सहेजा गया।'
+  propertiesTitle: 'सर्वर विशेषताएँ'
+  whitelist: 'श्वेतसूची'
 serverStatus:
   nohost: होस्ट नहीं मिल रहा!
   ping: पिंग किया जा रहा है...
@@ -2114,15 +2200,18 @@ serverStatus:
 setting:
   aboutLauncherNotice: यह आधिकारिक MINECRAFT उत्पाद नहीं है। MOJANG या MICROSOFT द्वारा अनुमोदित या उनसे संबद्ध नहीं है।
   about: के बारे में
-  aboutBmclDescription: BMCL API चीनी मुख्य भूमि के उपयोगकर्ताओं के लिए सुविधाजनक डाउनलोड प्रदान करता है
+  aboutHint: "अपडेट जाँचें, लाइसेंस जानकारी और योगदानकर्ता क्रेडिट।"
+  aboutBmclDescription: BMCL API चीनी मुख्य भूमि के उपयोगकर्ताओं के लिए सुविधाजनक डाउनलोड प्रदान करता है।
   aboutContributors: 🧑‍💻 योगदानकर्ता 🧑‍💻
-  aboutDenoDescription: XMCL Deno Deploy के सरल प्लेटफॉर्म का उपयोग करता है
+  aboutDenoDescription: XMCL Deno Deploy के सरल प्लेटफॉर्म का उपयोग करता है।
   aboutLicense: MIT लाइसेंस
   aboutLicenseInfo: विंडोज पर मुफ्त कोड हस्ताक्षर SignPath.io द्वारा प्रदान किया गया है, प्रमाणपत्र SignPath Foundation द्वारा प्रदान किया गया है
   aboutSponsors: 😇 प्रायोजक 😇
   advancedJavaOptions: उन्नत Java विकल्प
   advancedSettings: उन्नत सेटिंग
   advancedSettingsHint: खतरनाक क्षेत्र - लॉन्चर डेटा रीसेट या प्रबंधित करें
+  aiAgentApiProtocol: API प्रोटोकॉल
+  aiAgentApiProtocolDescription: कस्टम एजेंट एंडपॉइंट द्वारा उपयोग किए जाने वाले वायर प्रोटोकॉल का चयन करें।
   aiAgentApiKey: AI एजेंट API कुंजी
   aiAgentApiKeyDescription: OpenAI-संगत प्रदाता कॉन्फ़िगर करें, जैसे OpenAI या Claude के लिए कोई गेटवे। कुंजी इस डिवाइस पर स्थानीय रूप से संग्रहीत रहती है।
   aiAgentApiKeyPlaceholder: OpenAI या Claude प्रदाता की API कुंजी
@@ -2132,11 +2221,12 @@ setting:
   aiAgentModelPlaceholder: gpt-5.6 या claude-sonnet-4-5
   aiAgentModel: AI एजेंट मॉडल
   aiAgentModelDescription: चैट कम्पलीशन अनुरोधों में भेजने के लिए मॉडल नाम।
+  aiAgentProviderTitle: एआई प्रोवाइडर
   apiSets:
     auto: स्वचालित (नेटवर्क द्वारा निर्धारित)
     official: आधिकारिक (Mojang)
   appearance: सजावट (Appearance)
-  appearanceDescription: लॉन्चर की उपस्थिति को अनुकूलित करें
+  appearanceDescription: लॉन्चर की उपस्थिति को अनुकूलित करें.
   appxUpdateHint: लॉन्चर इंस्टॉलर डाउनलोड और निष्पादित करेगा। यदि पॉपअप इंस्टॉलर विफल हो, तो इसे मैन्युअल रूप से चलाएँ।
   authenticationSettings: प्रमाणीकरण
   backdropBlur: पृष्ठभूमि धुंधलापन (Backdrop Blur)
@@ -2144,7 +2234,7 @@ setting:
   backgroundColorAboveDescription: यह पृष्ठभूमि छवि या वीडियो के ऊपर पृष्ठभूमि रंग प्रदर्शित करेगा।
   backgroundImage: पृष्ठभूमि छवि
   backgroundImageClear: साफ़ करें
-  backgroundImageDescription: पृष्ठभूमि के रूप में एक छवि चुनें या साफ़ करें
+  backgroundImageDescription: पृष्ठभूमि के रूप में एक छवि चुनें या साफ़ करें।
   useDesktopBackground: वर्तमान डेस्कटॉप वॉलपेपर का उपयोग करें
   backgroundImageFit:
     contain: समाहित
@@ -2152,7 +2242,8 @@ setting:
     name: छवि फ़िट
   backgroundImageUrl: छवि यूआरएल
   backgroundImageUrlPlaceholder: छवि के लिए HTTP/HTTPS यूआरएल दर्ज करें
-  backgroundMusic: थीम पृष्ठभूमि संगीत
+  backgroundMusic: बैकग्राउंड म्यूज़िक
+  backgroundMusicDescription: वर्तमान थीम सक्रिय रहते आपकी जोड़ी गई म्यूज़िक URL को बैकग्राउंड ऑडियो के रूप में बजाता है।
   backgroundMusicUrl: संगीत यूआरएल
   backgroundMusicUrlPlaceholder: संगीत के लिए HTTP/HTTPS यूआरएल दर्ज करें
   backgroundType: पृष्ठभूमि प्रकार
@@ -2164,11 +2255,11 @@ setting:
     particle: कण (Particle)
     video: वीडियो
   backgroundVideo: पृष्ठभूमि वीडियो
-  backgroundVideoDescription: वीडियो चुनें या साफ़ करें
+  backgroundVideoDescription: वीडियो चुनें या साफ़ करें।
   backgroundVideoUrl: वीडियो यूआरएल
   backgroundVideoUrlPlaceholder: वीडियो के लिए HTTP/HTTPS यूआरएल दर्ज करें
   backgroundVideoVolume: वीडियो की आवाज़
-  backgroundVideoVolumeDescription: वीडियो की आवाज़ समायोजित करने के लिए खींचें
+  backgroundVideoVolumeDescription: वीडियो की आवाज़ समायोजित करने के लिए खींचें।
   changeRootLocation: बदलें
   checkUpdate: अपडेट जांचें
   colorTheme:
@@ -2197,10 +2288,10 @@ setting:
     title: कस्टम CSS
     warning: कस्टम CSS आपको लॉन्चर के किसी भी पहलू को अनुकूलित करने की अनुमति देता है। अविश्वसनीय स्रोतों से CSS पेस्ट करते समय सावधान रहें, क्योंकि यह UI लेआउट बदल सकता है।
   darkTheme: थीम
-  darkThemeDescription: डार्क या लाइट थीम चुनें
+  darkThemeDescription: डार्क या लाइट थीम चुनें।
   devModeLabel: DEV
   developerMode: डेवलपर मोड
-  developerModeDescription: डेवलपर मोड आपके अपने मॉड का परीक्षण करने के लिए है
+  developerModeDescription: डेवलपर मोड आपके अपने मॉड का परीक्षण करने के लिए है।
   apiEnvironment: API एनवायरनमेंट
   apiEnvironmentDescription: चुनें कि किस XMCL बैकएंड एनवायरनमेंट से कनेक्ट करना है। Staging अलग टेस्ट सर्वर और अलग खाता सत्र उपयोग करता है; लागू करने के लिए रीस्टार्ट आवश्यक है।
   apiEnvironmentOverriddenDescription: इस सत्र के लिए XMCL_API_ENV एनवायरनमेंट वेरिएबल द्वारा नियंत्रित।
@@ -2211,30 +2302,34 @@ setting:
   apiEnvironmentRestartHint: नया API एनवायरनमेंट लागू करने के लिए XMCL को रीस्टार्ट करें।
   apiEnvironmentRestartNow: अभी रीस्टार्ट करें
   disableTelemetry: टेलीमेट्री अक्षम करें
-  disableTelemetryDescription: XMCL गेम लॉन्च और उपयोगकर्ता लॉगिन इवेंट एकत्र करेगा।
+  disableTelemetryDescription: XMCL को खेल लॉन्च और लॉगिन जैसी उपयोग घटनाएँ भेजना रोकता है।
   enableDedicatedGPUOptimization: समर्पित GPU असाइन करें
   enableDedicatedGPUOptimizationDescription: यह विकल्प Minecraft प्रक्रिया को समर्पित GPU असाइन करेगा।
   enableDiscord: Discord प्रेजेंस सक्षम करें
-  enableDiscordDescription: यह लॉन्चर पर Discord स्टेटस अपडेट करेगा
+  enableDiscordDescription: Discord Rich Presence को कनेक्ट करता है ताकि आपकी XMCL गतिविधि आपकी प्रोफ़ाइल पर दिखे।
   enableSandbox: प्रोसेस सैंडबॉक्स सक्षम करें
   enableSandboxDescription: संवेदनशील फ़ाइलों की सुरक्षा के लिए OS सैंडबॉक्सिंग (AppContainer / Seatbelt / Bubblewrap) का उपयोग करके Minecraft प्रोसेस को अलग करें।
+  moveToTrash: हटाई गई वस्तुएँ रद्दी में ले जाएँ
+  moveToTrashDescription: उदाहरण, सेव और अन्य हटाई गई फ़ाइलें स्थायी रूप से हटाए जाने के बजाय सिस्टम रद्दी में ले जाई जाती हैं, ताकि आवश्यकता पड़ने पर उन्हें बरामद किया जा सके।
   enterUrl: URL दर्ज करें
   exportSettings: सेटिंग निर्यात करें
-  exportSettingsHint: अपनी वर्तमान सेटिंग को एक फ़ाइल में सहेजें
+  exportSettingsHint: अपनी वर्तमान सेटिंग को एक फ़ाइल में सहेजें।
   general: सामान्य
+  generalHint: "लॉन्चर भाषा, भंडारण स्थान, हटाने का व्यवहार, सैंडबॉक्स और डेवलपर विकल्प।"
   githubRelease: Github रिलीज़
   globalJava: पसंदीदा Java
   globalJavaHint: ऑटो मोड में पहले यह Java आज़माया जाता है, और गेम संस्करण के साथ असंगत होने पर ही ऑटो-डिटेक्शन पर वापस जाता है।
-  globalSetting: वैश्विक इंस्टेंस सेटिंग
+  globalSetting: इंस्टेंस डिफ़ॉल्ट
   globalSettingHint: इंस्टेंस डिफ़ॉल्ट रूप से इन सेटिंग का उपयोग करेगा।
   importSettings: सेटिंग आयात करें
-  importSettingsHint: पहले निर्यात की गई फ़ाइल से सेटिंग लोड करें
+  importSettingsHint: पहले निर्यात की गई फ़ाइल से सेटिंग लोड करें।
   installJava: जावा इंस्टॉल करें
   instanceTheme:
     activeDescription: यह इंस्टेंस एक कस्टम थीम का उपयोग कर रहा है। आप वैश्विक थीम का उपयोग करने के लिए इसे हटा सकते हैं।
     description: इस इंस्टेंस के लिए एक कस्टम थीम सक्षम करें। यह वर्तमान वैश्विक थीम की एक प्रति बनाएगा।
     name: इंस्टेंस थीम
-  java: जावा सेटिंग्स
+  java: "जावा"
+  javaHint: "डिफ़ॉल्ट Java रनटाइम, मेमोरी आवंटन और JVM तर्क।"
   javaInstaller:
     noCompatibleBuilds: जावा का कोई संगत बिल्ड नहीं मिला।
     retry: फिर से कोशिश करें
@@ -2246,12 +2341,12 @@ setting:
   javaVmOptionsMergeModeMerge: ग्लोबल और जावा प्रोफ़ाइल JVM विकल्प मर्ज करें
   javaVmOptionsMergeModeOnly: केवल जावा प्रोफ़ाइल JVM विकल्पों का उपयोग करें
   language: भाषा
-  languageDescription: प्रदर्शन भाषा
+  languageDescription: लॉन्चर इंटरफ़ेस की प्रदर्शन भाषा।
   latestVersion: नवीनतम संस्करण
   layout:
     default: डिफ़ॉल्ट लेआउट
     focus: फोकस लेआउट
-  layoutDescription: अपना पसंदीदा इंटरफ़ेस स्टाइल चुनें
+  layoutDescription: अपना पसंदीदा इंटरफ़ेस स्टाइल चुनें।
   layoutTitle: इंटरफ़ेस लेआउट
   expandNewInstances: 'नए इंस्टेंस विस्तृत दृश्य में खोलें'
   expandNewInstancesDescription: 'नए इंस्टेंस विस्तृत डैशबोर्ड में खुलेंगे। मौजूदा इंस्टेंस का लेआउट नहीं बदलेगा।'
@@ -2261,11 +2356,11 @@ setting:
   linuxEnableDedicatedGPUOptimization: समर्पित ग्राफिक्स प्रोसेसर सौंपना
   linuxEnableDedicatedGPUOptimizationDescription: यह विकल्प माइनक्राफ्ट प्रक्रिया को एक समर्पित GPU सौंपता है।
   linuxTitlebar: मूल शीर्षक बार (Native title bar)
-  linuxTitlebarDescription: लॉन्चर के लिए मूल लिनक्स शीर्षक बार का उपयोग करें
+  linuxTitlebarDescription: लॉन्चर के लिए मूल लिनक्स शीर्षक बार का उपयोग करें।
   livePreview: लाइव पूर्वावलोकन
   location: स्टोरेज का स्थान
   linkedDirectoriesPrimary: प्राथमिक
-  linkedDirectoriesDescription: अपने प्राथमिक गेम फ़ोल्डर को प्रबंधित करें और बिना कॉपी किए उनके इंस्टेंस, मॉड्स और सेव्स को सीधे लोड करने के लिए अतिरिक्त Minecraft फ़ोल्डर लिंक करें
+  linkedDirectoriesDescription: अपने प्राथमिक गेम फ़ोल्डर को प्रबंधित करें और बिना कॉपी किए उनके इंस्टेंस, मॉड्स और सेव्स को सीधे लोड करने के लिए अतिरिक्त Minecraft फ़ोल्डर लिंक करें।
   linkedDirectoriesAdd: फ़ोल्डर जोड़ें
   linkedDirectoriesScanAll: सभी को फिर से स्कैन करें
   linkedDirectoriesScan: फ़ोल्डर फिर से स्कैन करें
@@ -2290,7 +2385,8 @@ setting:
   migrateFromOther: अन्य लॉन्चर से आयात करें
   minecraftOptions: Minecraft विकल्प
   name: वैश्विक सेटिंग | वैश्विक सेटिंग्स
-  network: नेटवर्क सेटिंग
+  network: "नेटवर्क"
+  networkHint: "डाउनलोड मिरर, प्रॉक्सी सेटिंग्स और समकालीन कार्यों की सीमा।"
   newsPosition: समाचार अनुभाग स्थानांतरित करें
   officialWebsite: आधिकारिक वेबसाइट
   particleMode:
@@ -2299,10 +2395,12 @@ setting:
     push: धकेलें (Push)
     remove: हटाएं
     repulse: प्रतिकर्षित करें
-  particleModeDescription: पार्टिकल क्लिक व्यवहार चुनें
+  particleModeDescription: पार्टिकल क्लिक व्यवहार चुनें।
+  privacyPresence: "गोपनीयता और उपस्थिति"
+  privacyPresenceDescription: "नियंत्रित करें कि आपका कंप्यूटर कौन सी जानकारी भेजता है: टेलीमेट्री, स्ट्रीमिंग गोपनीयता, और Discord Rich Presence।"
   quickLaunchSettings: त्वरित लॉन्च
   replaceNative: नेटिव लाइब्रेरी बदलें
-  replaceNativeDescription: आपके कंप्यूटर की आर्किटेक्चर के अनुसार नेटिव लाइब्रेरी बदलें।
+  replaceNativeDescription: आपके डिवाइस की आर्किटेक्चर से मेल खाती नेटिव लाइब्रेरीज़ से इन्हें बदलें। ARM डिवाइस पर और 1.19 से पुराने Minecraft संस्करणों के लिए ही ज़रूरी है, जिनके साथ आए नेटिव लाइब्रेरीज़ में ARM सपोर्ट नहीं होता।
   replaceNatives:
     all: All
     legacy: केवल लेगेसी संस्करण
@@ -2330,15 +2428,15 @@ setting:
   showRootLocation: दिखाएँ
   sidebarAlign: साइडबार संरेखण
   sidebarAutoHide: Sidebar Auto-hide
-  sidebarAutoHideHint: साइडबार स्वतः छुपाएँ और होवर पर दिखाएँ
+  sidebarAutoHideHint: साइडबार स्वतः छुपाएँ और होवर पर दिखाएँ।
   sidebarClassic: क्लासिक
   sidebarNotch: नॉच
   sidebarPosition: साइडबार स्थिति
   sidebarScale: साइडबार स्केल
   sidebarShowOnlyPinned: केवल पिन किए गए इंस्टेंस दिखाएँ
-  sidebarShowOnlyPinnedHint: साइडबार में केवल पिन किए गए इंस्टेंस प्रदर्शित करें
+  sidebarShowOnlyPinnedHint: साइडबार में केवल पिन किए गए इंस्टेंस प्रदर्शित करें।
   sidebarStyle: साइडबार स्टाइल
-  sidebarStyleHint: क्लासिक और मॉडर्न नॉच डिज़ाइन के बीच चुनें
+  sidebarStyleHint: क्लासिक और मॉडर्न नॉच डिज़ाइन के बीच चुनें।
   sidebarTabLayout: लेआउट
   sidebarTabItems: आइटम और क्रम
   sidebarTabTools: अतिरिक्त टूल्स
@@ -2351,25 +2449,29 @@ setting:
   sidebarShapeCircle: वृत्त
   sidebarShapeSquare: वर्ग
   sidebarCompact: कॉम्पैक्ट मोड
-  sidebarCompactHint: कम आइकन दूरी के साथ पतला साइडबार उपयोग करें
+  sidebarCompactHint: कम आइकन दूरी के साथ पतला साइडबार उपयोग करें।
   sidebarShowDividers: विभाजक दिखाएँ
-  sidebarShowDividersHint: साइडबार अनुभागों के बीच विभाजक रेखाएँ दिखाएँ
+  sidebarShowDividersHint: साइडबार अनुभागों के बीच विभाजक रेखाएँ दिखाएँ।
   sidebarShowInstances: इंस्टेंस सूची दिखाएँ
-  sidebarShowInstancesHint: अपने इंस्टेंस और फ़ोल्डर सीधे साइडबार के अंदर दिखाएँ
+  sidebarShowInstancesHint: अपने इंस्टेंस और फ़ोल्डर सीधे साइडबार के अंदर दिखाएँ।
+  sidebarModpackVersion: मॉडपैक संस्करण दिखाएँ
+  sidebarModpackVersionDescription: इंस्टेंस नाम के बाद दर्ज मॉडपैक संस्करण दिखाएँ। जिन इंस्टेंस का कोई दर्ज संस्करण नहीं है, उनका साधारण नाम बना रहता है।
   sidebarShowAddInstance: इंस्टेंस जोड़ें बटन दिखाएँ
-  sidebarShowAddInstanceHint: साइडबार में त्वरित इंस्टेंस निर्माण (+) बटन दिखाएँ
+  sidebarShowAddInstanceHint: साइडबार में त्वरित इंस्टेंस निर्माण (+) बटन दिखाएँ।
   sidebarNotchStyle: नॉच डॉक स्टाइल
   sidebarNotchFloating: फ़्लोटिंग
   sidebarNotchAttached: एज डॉक
   sidebarNotchShowTrigger: एज संकेतक दिखाएँ
-  sidebarNotchShowTriggerHint: जब नॉच साइडबार छिपा हो तो किनारे पर हल्का संकेतक दिखाएँ
+  sidebarNotchShowTriggerHint: जब नॉच साइडबार छिपा हो तो किनारे पर हल्का संकेतक दिखाएँ।
   sidebarNotchHideDelay: ऑटो-हाइड विलंब
   sidebarNotchMaxInstances: दृश्यमान इंस्टेंस
   sidebarAlwaysVisible: हमेशा दृश्यमान
   sidebarDragHint: आइटम को पुनर्व्यवस्थित करने या अनुभागों के बीच ले जाने के लिए यहाँ या सीधे साइडबार पर खींचें। सेटिंग्स हमेशा दृश्यमान रहती हैं।
-  sidebarDragNotchHint: स्वतंत्र रूप से ले जाने के लिए खींचें या डॉक करने के लिए किनारे के पास छोड़ें
+  sidebarDragNotchHint: स्वतंत्र रूप से ले जाने के लिए खींचें या डॉक करने के लिए किनारे के पास छोड़ें।
   sidebarSectionTop: शीर्ष अनुभाग
   sidebarSectionBottom: निचला अनुभाग
+  sidebarSectionEmpty: "इस खंड में कोई आइटम नहीं है।"
+  sidebarSectionEmptyTools: "अभी कोई अतिरिक्त टूल सक्षम नहीं है। उन्हें {tab} टैब में चालू करें।"
   sidebarMoveUp: ऊपर ले जाएँ
   sidebarMoveDown: नीचे ले जाएँ
   sidebarSwapSection: दूसरे अनुभाग में ले जाएँ
@@ -2394,20 +2496,20 @@ setting:
   sidebarHoverScale: ज़ूम
   sidebarHoverLift: उभार
   sidebarShowBorder: ग्लास बॉर्डर
-  sidebarShowBorderHint: साइडबार के चारों ओर हल्की पारभासी किनारा बॉर्डर जोड़ें
+  sidebarShowBorderHint: साइडबार के चारों ओर हल्की पारभासी किनारा बॉर्डर जोड़ें।
   sidebarAutoHideShortcutHint: होवर न होने पर स्वचालित रूप से छिपाएँ (झाँकने के लिए Alt+S)
   sidebarExport: निर्यात करें
   sidebarExportCopied: कॉपी किया गया
   sidebarImport: आयात करें
   sidebarImportPlaceholder: निर्यात किया गया साइडबार JSON कॉन्फ़िगरेशन पेस्ट करें...
-  sidebarImportHint: इसे लागू करने के लिए पहले से निर्यात किया गया JSON कॉन्फ़िग पेस्ट करें
+  sidebarImportHint: इसे लागू करने के लिए पहले से निर्यात किया गया JSON कॉन्फ़िग पेस्ट करें।
   sidebarImportInvalid: अमान्य साइडबार कॉन्फ़िगरेशन JSON
   sidebarImportApply: लागू करें
   sidebarCategoryAll: सभी
   sidebarCategoryInstance: इंस्टेंस
   sidebarCategoryUtility: उपयोगिताएँ
   streamerMode: स्ट्रीमिंग मोड
-  streamerModeDescription: यह लॉन्चर में आपकी निजी जानकारी जैसे ईमेल को छुपा देगा।
+  streamerModeDescription: स्ट्रीम या रिकॉर्ड करते समय लॉन्चर में आपके ईमेल जैसे खाता विवरण छिपाता है।
   theme:
     dark: डार्क थीम
     light: लाइट थीम
@@ -2441,20 +2543,20 @@ setting:
   useBmclAPI: BMCL API उपयोग करें
   useBmclAPIDescription: जब आप चीनी मुख्य भूमि में हों तो माइनक्राफ्ट डाउनलोड करने के लिए BMCLAPI का उपयोग करें। (यदि आप चीनी मुख्य भूमि में नहीं हैं तो यह आपको प्रभावित नहीं करेगा)
   useProxy: HTTP प्रॉक्सी
-  useProxyDescription: http अनुरोध के लिए प्रॉक्सी सर्वर पता
+  useProxyDescription: http अनुरोध के लिए प्रॉक्सी सर्वर पता।
   viewBackgroundMusic: संगीत देखें
   multiplayerTransport: Together ट्रांसपोर्ट
   multiplayerTransportDescription: Together द्वारा उपयोग किए जाने वाले WebRTC कार्यान्वयन को चुनें। ट्रांसपोर्ट बदलने से सक्रिय साथियों का संपर्क टूट जाता है।
   aiAgentApiKeyClear: कुंजी साफ़ करें
   aiAgentApiKeyEmpty: अपनी API कुंजी चिपकाएँ
   aiAgentApiKeyNotNeeded: आवश्यक नहीं
-  aiAgentApiKeyNotNeededHint: यह प्रदाता स्थानीय रूप से चलता है और इसे किसी API कुंजी की आवश्यकता नहीं है
+  aiAgentApiKeyNotNeededHint: यह प्रदाता स्थानीय रूप से चलता है और इसे किसी API कुंजी की आवश्यकता नहीं है।
   aiAgentApiKeySaved: सहेजा गया
   aiAgentApiKeyStored: कुंजी सहेजी गई - बदलने के लिए टाइप करें
   aiAgentBuiltin: अंतर्निहित (Built-in)
   aiAgentCustom: कस्टम
   agentControl: एजेंट नियंत्रण
-  agentControlDescription: इस कंप्यूटर पर लूपबैक MCP सर्वर। यह लॉग इन नहीं करता और खाता टोकन नहीं पढ़ता। एक स्थानीय क्लाइंट लॉन्चर के इंस्टेंस इस्तेमाल कर सकता है और उनके अंदर की फ़ाइलें संपादित कर सकता है।
+  agentControlDescription: "अंतर्निहित एजेंट के लिए एआई प्रोवाइडर और इस कंप्यूटर पर लूपबैक MCP सर्वर सेट अप करें।\nसर्वर लॉग इन नहीं करता या खाता टोकन नहीं पढ़ता. स्थानीय क्लाइंट लॉन्चर इंस्टेंस और उनके अंदर की फ़ाइलों का उपयोग कर सकता है।"
   agentControlEnabled: एजेंट नियंत्रण चालू करें
   agentControlEnabledDescription: लॉन्चर चलते समय 127.0.0.1 पर सुनता है। इसे बंद करने से सर्वर रुक जाता है।
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED इस स्विच को ओवरराइड करता है।
@@ -2463,6 +2565,7 @@ setting:
   agentControlPortEnv: XMCL_AGENT_CONTROL_PORT पोर्ट {port} का उपयोग कर रहा है।
   agentControlEndpoint: एंडपॉइंट
   agentControlEndpointOff: सुन नहीं रहा
+  agentControlServerTitle: MCP सर्वर
   appImageUpdateMode: AppImage अपडेट प्रबंधन मोड
   appImageExternalMode: बाहरी प्रबंधक / मैन्युअल प्रतिस्थापन (डिफ़ॉल्ट)
   appImageSelfMode: XMCL स्व-प्रबंधित (मैं इस AppImage का स्वामी हूँ)
@@ -2491,9 +2594,9 @@ setting:
     sortDescending: "Z–A"
 settingLabel:
   global: वैश्विक
-  globalHint: यह सेटिंग वैश्विक सेटिंग का अनुसरण करेगी
+  globalHint: यह सेटिंग वैश्विक सेटिंग का अनुसरण करेगी।
   local: स्थानीय
-  localHint: यह सेटिंग वर्तमान इंस्टेंस द्वारा संशोधित है
+  localHint: यह सेटिंग वर्तमान इंस्टेंस द्वारा संशोधित है।
 setup:
   layout:
     description: Based on your previous launcher and playstyles, here is the layout we recommend. You can pick any option below.
@@ -2633,7 +2736,7 @@ shaderPack:
   noPacks: कोई शेडर पैक इंस्टॉल नहीं है
   noPacksInstalled: आपके पास कोई शेडर पैक इंस्टॉल नहीं है।
   noShaderMod: कोई शेडर मॉड इंस्टॉल नहीं
-  noShaderModHint: बिना शेडर मॉड के शेडर उपयोग नहीं कर सकते
+  noShaderModHint: बिना शेडर मॉड के शेडर उपयोग नहीं कर सकते।
   noShaderModInstallHint: शेडर पैक लोड करने के लिए निम्नलिखित में से एक मॉड इंस्टॉल करना होगा।
   search: शेडर पैक खोजें...
   searchHint: Modrinth और CurseForge पर शेडर पैक खोजें
@@ -2652,6 +2755,7 @@ shaderPack:
     writtenTo: "{dir} में {count} नए अनुवादों के साथ {file} बनाया गया"
     disclosure: "शुरू करने पर शेडर पैक की छूटी हुई भाषा प्रविष्टियाँ आपके कॉन्फ़िगर किए गए AI प्रदाता को भेजी जाएँगी। मूल फ़ाइल अपरिवर्तित रहेगी। उपयोग करने के लिए गेम में अनुवादित ZIP चुनें। दोबारा अनुवाद करने पर उसी नाम की कॉपी ओवरराइट हो जाएगी।"
 shared:
+  open: 'खोलें'
   collapse: संक्षिप्त करें
   expand: विस्तार करें
   defaultOption: डिफ़ॉल्ट
@@ -2679,6 +2783,7 @@ shared:
   keepSelected: चुना हुआ रखें
   manage: प्रबंधित करें
   more: "अधिक"
+  clearAll: "सभी साफ़ करें"
   name: नाम
   next: अगला
   'no': 'No'
@@ -2703,6 +2808,7 @@ shared:
   failed: विफल
   view: देखें
   loading: 'लोड हो रहा है...'
+  installing: 'इंस्टॉल हो रहा है'
 sidebar:
   pin: Pin
   unpin: अनपिन करें
@@ -2861,10 +2967,13 @@ tutorial:
   settings:
     javaDescription: डिफ़ॉल्ट Java रनटाइम, पसंदीदा Java प्रदाता, मेमोरी आवंटन और JVM लॉन्च तर्क सेट करें। यहाँ आप विभिन्न प्रदाताओं से Java इंस्टॉल भी कर सकते हैं।
     navDescription: सामान्य, रूप-रंग, वैश्विक गेम सेटिंग्स और नेटवर्क के बीच स्विच करें।
-    generalDescription: लॉन्चर भाषा, डेटा निर्देशिका, अपडेट चैनल और स्टार्टअप विकल्प कॉन्फ़िगर करें।
+    generalDescription: "लॉन्चर भाषा, डेटा निर्देशिका, हटाने का व्यवहार, प्रोसेस सैंडबॉक्स और डेवलपर विकल्प कॉन्फ़िगर करें।"
+    agentControlDescription: "MCP सर्वर सक्षम करें, अपना पोर्ट और एंडपॉइंट सेट करें, और AI प्रदाता कनेक्ट करें।"
     appearanceDescription: थीम, बैकग्राउंड वॉलपेपर, एक्सेंट रंग और लेआउट कस्टमाइज़ करें।
+    backupDescription: "अपनी सेटिंग्स और इंस्टेंस का बैकअप बनाएँ, या फ़ाइल से पुनर्स्थापित करें।"
     globalDescription: डिफ़ॉल्ट जावा रनटाइम, मेमोरी आवंटन और JVM तर्क सेट करें।
     networkDescription: डाउनलोड मिरर, प्रॉक्सी सेटिंग्स और समवर्ती कार्य सीमाएं कॉन्फ़िगर करें।
+    privacyPresenceDescription: "एक जगह टेलीमेट्री, स्ट्रीमिंग मोड और Discord Rich Presence प्रबंधित करें।"
   shaderpack:
     searchTitle: शेडर पैक खोजें
     searchDescription: Modrinth, CurseForge या स्थानीय कैश से शेडर खोजें।
@@ -2897,7 +3006,9 @@ unresolvedFiles:
   via: '{source} के माध्यम से'
 upstream:
   downgrade: डाउनग्रेड
+  noServerFiles: इस संस्करण के लिए सर्वर फ़ाइलें नहीं हैं
   onlyShowCurrentVersion: केवल वर्तमान Minecraft संस्करण दिखाएँ
+  serverFile: सर्वर फ़ाइल
   update: अपडेट
 user:
   demo: "डेमो"
@@ -3104,7 +3215,7 @@ bigPicture:
   newsSubtitle: नवीनतम Minecraft अपडेट और XMCL ब्लॉग लेख
   newsEmpty: इस समय कोई समाचार उपलब्ध नहीं है
   randomInstance: मुझे चौंकाएँ
-  randomInstanceHint: अपनी लाइब्रेरी से किसी यादृच्छिक इंस्टेंस पर जाएँ
+  randomInstanceHint: अपनी लाइब्रेरी से किसी यादृच्छिक इंस्टेंस पर जाएँ।
   totalPlaytime: कुल खेलने का समय
   aiAssistant: AI सहायक
   aiAssistantDesc: मॉड्स इंस्टॉल करने, क्रैश ठीक करने या इंस्टेंस प्रबंधित करने के लिए AI से पूछें
@@ -3112,7 +3223,7 @@ bigPicture:
   selectControllerTitle: कंट्रोलर चुनें
   selectControllerHint: '{count} कंट्रोलर जुड़े हैं — चुनें कि कौन सा बिग पिक्चर को नियंत्रित करेगा।'
   switchController: कंट्रोलर बदलें
-  switchControllerHint: सक्रिय कंट्रोलर बदलें
+  switchControllerHint: सक्रिय कंट्रोलर बदलें।
   controllerSlot: 'कंट्रोलर #{index}'
   pcNoticeTitle: गेमपैड और टीवी के लिए डिज़ाइन किया गया
   pcNoticeBody: कोई कंट्रोलर नहीं मिला। बिग पिक्चर मोड गेमपैड के साथ सबसे अच्छा काम करता है, हालाँकि आप कीबोर्ड और माउस से भी नेविगेट कर सकते हैं या कभी भी डेस्कटॉप मोड पर लौट सकते हैं।
@@ -3176,15 +3287,15 @@ bigPicture:
   noScreenshotsAvailable: इस इंस्टेंस में कोई स्क्रीनशॉट नहीं मिला
   noThemeBgAvailable: इस इंस्टेंस के लिए कोई थीम बैकग्राउंड कॉन्फ़िगर नहीं है
   resetDefaultBg: डिफ़ॉल्ट पर रीसेट करें
-  newInstanceTitle: गेम इंस्टेंस बनाएँ
+  newInstanceTitle: इन्स्टेंस बनाएं
   newInstanceDesc: अपने नए गेम के लिए एक मॉडलोडर और संस्करण चुनें
   editionToggle: गेम संस्करण
   loaderTitle: मॉड लोडर
   mcVersion: Minecraft संस्करण
-  createGame: गेम बनाएँ
+  createGame: बनाएं
   creatingGame: बनाया जा रहा है…
   accountSwitcherTitle: खाते
-  accountSwitcherHint: एक सक्रिय खाता चुनें या नया खाता जोड़ें
+  accountSwitcherHint: एक सक्रिय खाता चुनें या नया खाता जोड़ें।
   currentAccount: वर्तमान
   tokenExpired: सत्र समाप्त
   addAccount: नया खाता जोड़ें
@@ -3486,7 +3597,7 @@ dedicatedServer:
   lodgeBrandTitle: "Together Lodge"
   lodgeBrandSubtitle: "Pay-as-you-play dedicated cloud server with saved worlds & one-click modpack deployment."
   expectedPlayersLabel: "Expected players"
-  expectedPlayersHint: "Pick your group size — specs scale automatically"
+  expectedPlayersHint: "Pick your group size — specs scale automatically।"
   expectedPlayersRange: "{range} players"
   playerTierCampShort: "Vanilla & light mods"
   playerTierLodgeShort: "Modded & standard"
@@ -3780,3 +3891,13 @@ forgeZip:
   enable: "ZIP संसाधन पैक की सूची बनाएँ"
   description: "अगली बार शुरू करते समय Java एजेंट मेमोरी में सूची बनाकर संसाधनों की खोज तेज़ करेगा।"
   unsupported: "आवश्यक है {loader} और Minecraft {versions}"
+
+
+importServerModpack:
+  name: सर्वर मॉडपैक आयात करें
+  fromFileSubtitle: "सर्वर .zip फ़ाइल चुनें"
+  unsupportedSource: "यह स्रोत सर्वर पैक आयात का समर्थन नहीं करता।"
+
+notifier:
+  more: "{count} और सूचनाएँ"
+  clearAll: "सभी साफ़ करें"

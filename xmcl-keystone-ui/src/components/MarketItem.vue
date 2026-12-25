@@ -292,13 +292,14 @@ watch(
       favoriteCount.value = undefined
       followerCount.value = undefined
 
-      // Optimize: only fetch online details if icon or description is not already provided locally
-      if (
-        !newVal.curseforge &&
-        !newVal.modrinth &&
-        (!newVal.icon || (!newVal.description && !newVal.localizedDescription))
-      ) {
-        const { curseforgeProjectId, modrinthProjectId } = newVal
+      // Fetch online details for entries that carry a project id but no
+      // embedded search hit. The list prefers the Modrinth icon over the one
+      // declared inside the jar (often different artworks); unmapped mods
+      // keep falling back to the jar icon via `item.icon`.
+      if (!newVal.curseforge && !newVal.modrinth) {
+        const curseforgeProjectId = newVal.curseforgeProjectId
+        const modrinthProjectId =
+          newVal.modrinthProjectId ?? newVal.installed?.[0]?.modrinth?.projectId
         if (modrinthProjectId) {
           getSWRV(getModrinthProjectModel(ref(modrinthProjectId)), config).then((project) => {
             if (project) {

@@ -1,6 +1,6 @@
 AppAddInstanceDialog:
   choiceTitle: একাধিক লঞ্চ প্রোফাইল পাওয়া গেছে। অনুগ্রহ করে আমদানি করার জন্য একটি বেছে নিন।
-  createTitle: গেম তৈরি করুন
+  createTitle: ইনস্ট্যান্স তৈরি করুন
   serverTitle: আপনার সার্ভার ঠিকানা লিখুন
 AppShareInstanceDialog:
   editScopeDescription: ল্যানে চলমান এই গেমটি শনাক্ত করার পর পিয়াররা যেসব ফাইল আনতে পারবে সেগুলো নির্বাচন করুন।
@@ -171,14 +171,14 @@ bedrock:
   removeFailed: Bedrock {version} অপসারণ করতে ব্যর্থ হয়েছে
 backup:
   title: ব্যাকআপ এবং পুনরুদ্ধার
-  description: আপনার সেটিংস, কালেকশন, থিম এবং গেম ইনস্ট্যান্স ব্যাকআপ ও পুনরুদ্ধার করুন
+  description: আপনার সেটিংস, কালেকশন, থিম এবং গেম ইনস্ট্যান্স ব্যাকআপ ও পুনরুদ্ধার করুন.
   launcherData: Launcher Data
   includeSettingsTitle: Launcher Settings
-  includeSettingsHint: General preferences, language, developer mode, and appearance settings
+  includeSettingsHint: General preferences, language, developer mode, and appearance settings।
   includeCollectionsTitle: Saved Collections
-  includeCollectionsHint: Launcher-managed mod and resource collections
+  includeCollectionsHint: Launcher-managed mod and resource collections।
   includeThemesTitle: Custom Themes & Media
-  includeThemesHint: Theme colors, custom CSS styles, and background media
+  includeThemesHint: Theme colors, custom CSS styles, and background media।
   instances: Instances
   selectAll: Select All
   deselectAll: Deselect All
@@ -242,11 +242,11 @@ backup:
   changeFile: Change File
   dataToRestore: Data to Restore
   restoreSettings: Restore Settings
-  restoreSettingsHint: Overwrite current launcher preferences with the backup copy
+  restoreSettingsHint: Overwrite current launcher preferences with the backup copy।
   restoreCollections: Restore Collections
-  restoreCollectionsHint: Import and merge saved collections into the launcher
+  restoreCollectionsHint: Import and merge saved collections into the launcher।
   restoreThemes: Restore Themes & Media
-  restoreThemesHint: Reinstall themes, custom CSS, and background media
+  restoreThemesHint: Reinstall themes, custom CSS, and background media।
   noLauncherDataInBackup: No launcher settings or themes found in this backup archive.
   conflictStrategyTitle: Instance Name Conflict Handling
   conflictRename: Keep existing and rename restored instance (e.g. name-restored)
@@ -265,7 +265,7 @@ backup:
   portableArchiveNoticeTitle: Portable Single-File Backups
   portableArchiveNoticeDescription: Backups are saved as single .xmclbackup archives. You can easily keep them safe, copy them to a USB drive, or sync them with cloud services like Google Drive or OneDrive.
   autoBackupTitle: ব্যাকগ্রাউন্ড অটো-ব্যাকআপ
-  autoBackupDescription: নির্ধারিত সময় অনুযায়ী ব্যাকগ্রাউন্ডে এক বা একাধিক নির্বাচিত ইনস্ট্যান্স স্বয়ংক্রিয়ভাবে ব্যাকআপ করুন
+  autoBackupDescription: নির্ধারিত সময় অনুযায়ী ব্যাকগ্রাউন্ডে এক বা একাধিক নির্বাচিত ইনস্ট্যান্স স্বয়ংক্রিয়ভাবে ব্যাকআপ করুন।
   autoBackupStatusRunning: ব্যাকআপ হচ্ছে...
   autoBackupStatusEnabled: সক্রিয়
   autoBackupStatusDisabled: নিষ্ক্রিয়
@@ -297,6 +297,7 @@ backup:
   interval24h: প্রতি ২৪ ঘণ্টায়
   keepCount: শেষ {count}টি ব্যাকআপ রাখুন
 baseSetting:
+  serverTitle: "সার্ভার সেটিংস"
   title: ইনস্ট্যান্স সেটিংস
   info:
     address: ঠিকানা
@@ -316,6 +317,7 @@ baseSetting:
     status: স্থিতি
     stopped: বন্ধ
     vanilla: ভ্যানিলা
+    starting: শুরু হচ্ছে
 browseApp:
   createShortcut: শর্টকাট তৈরি করুন
   default: ডিফল্ট
@@ -504,6 +506,9 @@ errors:
   SocketError: সার্ভার সকেট ত্রুটি
 eula:
   body: চেকবক্স বোতামটি টিক দেওয়ার মাধ্যমে, আপনি Minecraft এর {eula} এর প্রতি সম্মতি জ্ঞাপন করছেন।
+  title: মাইনক্রাফট EULA
+  review: মাইনক্রাফট EULA দেখুন
+  accept: গ্রহণ
 exception:
   http: '{url} এ HTTP অনুরোধ ব্যর্থ হয়েছে। স্ট্যাটাস কোড {statusCode}। {code}। অনুগ্রহ করে আবার চেষ্টা করুন অথবা আপনার নেটওয়ার্ক পরীক্ষা করুন। এই ত্রুটিটি অব্যাহত থাকলে অনুগ্রহ করে ডেভেলপার টিমকে একটি রিপোর্ট পাঠান।'
 exportModpack:
@@ -646,16 +651,27 @@ installVersion:
   json: সংস্করণ Json ইনস্টল করুন
   name: Minecraft ক্লায়েন্ট {version} ইনস্টল করুন
 instance:
+  authorHint: এই ইনস্ট্যান্সের নির্মাতা বা দলের নাম
+  deleteSavesTitle: এই ইনস্ট্যান্সে {count}টি সেভ ফাইল আছে। এদের কী করা হবে?
+  deleteSavesShared: শেয়ার্ড সেভে সরান
+  deleteSavesSharedHint: ওয়ার্ল্ডগুলো শেয়ার্ড সেভ ফোল্ডারে যায় এবং সব ইনস্ট্যান্সে উপলব্ধ থাকে।
+  deleteSavesDelete: ইনস্ট্যান্সের সাথে মুছুন
+  deleteSavesDeleteHint: ওয়ার্ল্ডগুলো ইনস্ট্যান্সের সাথে স্থায়ীভাবে মুছে যায় এবং আর ফেরানো যায় না।
+  deleteSavesMoveToTrash: ইনস্ট্যান্সের সাথে ট্র্যাশে নিন
+  deleteSavesMoveToTrashHint: ওয়ার্ল্ডগুলো ইনস্ট্যান্সের সাথে ট্র্যাশে যাবে এবং সেখান থেকে পুনরুদ্ধার করা যাবে।
   changeIcon: আইকন পরিবর্তন করুন
   contents: বিষয়বস্তু
   current: বর্তমান ইনস্ট্যান্স
-  delete: গেমটি মুছে ফেলুন
+  delete: ইনস্ট্যান্স মুছে ফেলুন
   deleteFailed: ইনস্ট্যান্স মুছে ফেলতে ব্যর্থ
   deleteFailedPermission: অন্য একটি প্রোগ্রাম ফাইলটি ব্যবহার করছে
   deleteFile: ইনস্ট্যান্সের ফাইলগুলি মুছে ফেলুন
   deleteHint: ইনস্ট্যান্স ডেটা ডিস্ক থেকে চিরতরে মুছে ফেলা হবে। আপনি কি নিশ্চিত?
   deleteHintBedrock: Minecraft Bedrock Edition এবং এর সমস্ত ডেটা আপনার কম্পিউটার থেকে সম্পূর্ণরূপে মুছে ফেলা হবে। আপনি কি নিশ্চিত?
-  duplicate: গেমের অনুলিপি তৈরি করুন
+  deleteRunningHint: ইনস্ট্যান্সটি এখনো চলছে। মুছে ফেলার আগে এটি বন্ধ করুন।
+  deleteStartingHint: ইনস্ট্যান্সটি শুরু হচ্ছে। শুরু শেষ হওয়া পর্যন্ত অপেক্ষা করুন অথবা মুছে ফেলার আগে এটি বন্ধ করুন।
+  descriptionHint: এই ইনস্ট্যান্সে কী আছে তার সংক্ষিপ্ত সারসংক্ষেপ বা বিবরণ
+  duplicate: ইনস্ট্যান্সের অনুলিপি তৈরি করুন
   duplicatedName: অনুলিপিকৃত নাম
   envVarKey: কী
   envVarKeyPlaceholder: MY_VAR
@@ -680,7 +696,7 @@ instance:
   mcOptions: Minecraft বিকল্পসমূহ
   mcOptionsHint: অতিরিক্ত Minecraft লঞ্চ আর্গুমেন্ট
   name: প্রোফাইলের নাম
-  nameHint: মডপ্যাকের নাম
+  nameHint: এই ইনস্ট্যান্সের প্রদর্শিত নাম
   nameInvalidChars: 'নামে এই অক্ষরগুলি থাকতে পারবে না: < > : " / \\ | ? *'
   nameNoCyrillic: নামে সিরিলিক (Cyrillic) অক্ষর থাকতে পারবে না
   namePathTraversal: নামে পাথ ট্রাভার্সাল ("..") থাকতে পারবে না
@@ -694,7 +710,7 @@ instance:
   preExecCommand: প্রি-এক্সিকিউট কমান্ড
   preExecCommandHint: Minecraft লঞ্চ করার আগে চালানোর কমান্ড
   prependCommand: প্রিপেন্ড (Prepend) কমান্ড
-  prependCommandHint: এটি সমস্ত লঞ্চ কমান্ডের আগে এই কমান্ডটি প্রিপেন্ড করবে
+  prependCommandHint: সব লঞ্চ কমান্ডের আগে এই কমান্ড যোগ করে
   requireName: নাম আবশ্যক
   resolution: রেজোলিউশন
   resolutionPreset: রেজোলিউশন প্রিসেট
@@ -760,17 +776,18 @@ instanceLauncher:
   title: সব ইন্সট্যান্স
 instanceSetting:
   disableAuthlibInjector: authlib ইনজেক্টর নিষ্ক্রিয় করুন
-  disableAuthlibInjectorDescription: আপনি যদি কোনো তৃতীয় পক্ষের স্কিন সিস্টেম ব্যবহার করেন, তবে authlib ইনজেক্টর আপনাকে গেমে স্কিন প্রদর্শন করতে সাহায্য করতে পারে।
+  disableAuthlibInjectorDescription: XMCL কে authlib-injector প্লাগিন ইনস্টল করা থেকে থামায়, যার ওপর থার্ড-পার্টি স্কিন সার্ভারগুলো গেম-এ স্কিন দেখাতে নির্ভর করে।
   disableElyByAuthlib: ely.by-এর authlib প্রতিস্থাপন নিষ্ক্রিয় করুন
-  disableElyByAuthlibDescription: যেকোনো সার্ভারে সার্বজনীনভাবে স্কিন প্রদর্শন করার জন্য Ely.by-এর একটি অনন্য authlib প্রতিস্থাপন রয়েছে।
+  disableElyByAuthlibDescription: elly.by-র authlib প্রতিস্থাপনটি অক্ষম করে, যা যেকোনো সার্ভারে স্কিন দেখায়।
   fastLaunch: টার্বো লঞ্চ
-  fastLaunchHint: ব্যবহারকারীর স্ট্যাটাস এবং বিদ্যমান অমীমাংসিত সমস্যাগুলি উপেক্ষা করুন
+  fastLaunchHint: ব্যবহারকারীর স্ট্যাটাস এবং বিদ্যমান অমীমাংসিত সমস্যাগুলি উপেক্ষা করুন।
   hideLauncher: লঞ্চ করার পর লঞ্চারটি লুকান
+  hideLauncherDescription: গেম উইন্ডো প্রস্তুত হলে লঞ্চার উইন্ডোটি লুকিয়ে যায়। সিস্টেম ট্রে থেকে এটি ফিরিয়ে আনুন।
   icon: একটি ছবি বেছে নিন
   showLog: Minecraft লগ দেখান
-  showLogHint: গেম শুরু হওয়ার পর এটি Minecraft লগ স্ট্রিম করার জন্য একটি উইন্ডো পপআপ করবে
+  showLogHint: গেম শুরু হওয়ার পর Minecraft লগ স্ট্রিম করার জন্য একটি উইন্ডো খোলে।
   syncGameLanguage: গেমের ভাষা সিঙ্ক করুন
-  syncGameLanguageDescription: লঞ্চ করার সময় স্বয়ংক্রিয়ভাবে মাইনক্রাফ্টের ভাষা লঞ্চারের ভাষার সাথে সিঙ্ক করুন
+  syncGameLanguageDescription: লঞ্চ করার সময় স্বয়ংক্রিয়ভাবে মাইনক্রাফ্টের ভাষা লঞ্চারের ভাষার সাথে সিঙ্ক করুন।
 instanceTemplate:
   ftb: এটি একটি FTB মডপ্যাক
   preview: মডপ্যাক প্রিভিউ
@@ -778,15 +795,22 @@ instanceUpdate:
   preserveClientData: "ব্যক্তিগত ক্লায়েন্ট সেটিংস ও ম্যাপ ডেটা সংরক্ষণ করুন ({count})"
   basic: সেটিং আপডেট
   files: ফাইল আপডেট
+  selectionHint: "চিহ্নিত ফাইলগুলো প্রয়োগ হয়: নতুন ও হালনাগাদ ফাইল ইনস্টল হয় এবং চিহ্নিত মুছেফেলাগুলো সম্পন্ন হয়। চিহ্নিত না করা ফাইল বাদ দেওয়া হয় এবং বিদ্যমান ফাইল রাখা হয়।"
+  hideKeptFiles: "সংরক্ষিত ফাইলগুলো লুকান"
+  showKeptFiles: "সংরক্ষিত ফাইলগুলো দেখান"
+  addFilesHint: "ইনস্টল করার জন্য নতুন ও হালনাগাদ ফাইল"
+  backupFilesHint: "প্রতিস্থাপন বা মুছে ফেলার আগে যে ফাইলগুলোর ব্যাকআপ নেওয়া হবে"
+  removeFilesHint: "ফাইলগুলো যা ইনস্টেন্স থেকে মুছে ফেলা হবে"
+  keepFilesHint: "বিদ্যমান ফাইলগুলো যা অপরিবর্তিত থাকবে"
   loaderChanged: এই ইন্সট্যান্সের মডলোডার পরিবর্তন করা হয়েছে। পুরনো মডলোডারটি হলো {modloader}, এবং নতুন মডলোডারটি হলো {newModloader}।
   noFiles: কোনো ফাইল পরিবর্তন হয়নি
   summary: '{add}টি ফাইল যোগ করুন। {remove}টি ফাইল সরান। {keep}টি ফাইল রাখুন।'
   title: ইন্সট্যান্স আপডেট করুন
   update: আপডেট শুরু করুন
 instances:
-  add: গেম তৈরি করুন
-  addCurseForgeDescription: curseforge ডেটা ফোল্ডার থেকে ইম্পোর্ট করুন। আপনাকে curseforge-এর রুট ডেটা ফোল্ডারটি নির্বাচন করতে হবে
-  addDescription: নতুন করে একটি নতুন ইন্সট্যান্স তৈরি করুন
+  add: ইনস্ট্যান্স তৈরি করুন
+  addCurseForgeDescription: curseforge ডেটা ফোল্ডার থেকে ইম্পোর্ট করুন। আপনাকে curseforge-এর রুট ডেটা ফোল্ডারটি নির্বাচন করতে হবে।
+  addDescription: নতুন করে একটি নতুন ইন্সট্যান্স তৈরি করুন।
   addMMCDescription: বিদ্যমান MultiMC ইন্সট্যান্স ইম্পোর্ট করুন। আপনাকে MultiMC থেকে ডেটা ফোল্ডারটি নির্বাচন করতে হবে।
   addModrinthDescription: বিদ্যমান Modrinth ইন্সট্যান্স ইম্পোর্ট করুন। আপনাকে Modrinth রুট ডেটা ফোল্ডারটি নির্বাচন করতে হবে।
   addPrismDescription: বিদ্যমান PrismLauncher ইন্সট্যান্স ইম্পোর্ট করুন।
@@ -806,6 +830,9 @@ instances:
   linkSharedFolders: ইনস্ট্যান্সগুলোর মধ্যে ফোল্ডার শেয়ার করুন
   linkSharedFoldersHint: এই ফোল্ডারগুলোকে লঞ্চারের শেয়ার করা ফোল্ডারের লিংক হিসেবে তৈরি করুন যাতে এই ইনস্ট্যান্স অন্যান্য সমস্ত সংযুক্ত ইনস্ট্যান্সের সাথে কন্টেন্ট শেয়ার করতে পারে। এটি কোনো কপি নয় — একটি ইনস্ট্যান্সে হওয়া পরিবর্তন সবগুলোতে দৃশ্যমান হবে। টিক না দেওয়া ফোল্ডারগুলো এই ইনস্ট্যান্সের নিজস্ব থাকবে।
   linkFailed: '{folder} ফোল্ডারটি শেয়ার করা ফোল্ডারের সাথে লিংক করতে ব্যর্থ হয়েছে'
+  tabClient: ক্লায়েন্ট
+  tabServer: সার্ভার
+  createServer: সার্ভার তৈরি করুন
 items:
   count: '{count}টি আইটেম'
   total: মোট {total}টি
@@ -849,12 +876,12 @@ launch:
   cancel: বাতিল করুন
   createShortcut: শর্টকাট তৈরি করুন
   forceKill: জোরপূর্বক বন্ধ করুন
-  kill: বন্ধ করুন
-  killServer: লোকালহোস্ট সার্ভার বন্ধ করুন
   launch: চালু করুন
   launchAnyway: তবুও চালু করুন
   launchAs: হিসাবে চালু করুন
   launchTo: এতে চালু করুন
+  stop: বন্ধ করুন
+  stopServer: লোকালহোস্ট সার্ভার বন্ধ করুন
 launchBlocked:
   launchBadVersion:
     description: সংস্করণ {version} এর json-টি ত্রুটিযুক্ত। সংস্করণটি সম্ভবত পুনরায় ইনস্টল করা প্রয়োজন?
@@ -1041,6 +1068,8 @@ minecraftVersion:
   showAlpha: স্ন্যাপশট দেখান
   snapshot: স্ন্যাপশট (Snapshot)
 mod:
+  disableMultiSelect: মাল্টি-সিলেক্ট নিষ্ক্রিয় করুন
+  enableMultiSelect: মাল্টি-সিলেক্ট সক্রিয় করুন
   lockVersion: "সংস্করণ লক করুন"
   unlockVersion: "সংস্করণ আনলক করুন"
   versionLockedTooltip: "সংস্করণ লক করা আছে এবং একসাথে আপডেটের সময় বাদ দেওয়া হবে"
@@ -1048,6 +1077,7 @@ mod:
   collapseAllGroups: সব গ্রুপ গুটিয়ে নিন
   acceptVersion: '{version} গ্রহণ করুন'
   applyGroupRules: সংরক্ষিত গ্রুপিং নিয়ম প্রয়োগ করুন
+  comfortableView: আরামদায়ক ভিউ (Comfortable View)
   compatible: সামঞ্জস্যপূর্ণ মড।
   createGroup: গ্রুপ তৈরি করুন
   currentVersion: বর্তমান {current}
@@ -1101,7 +1131,7 @@ mod:
   folderIcon: ফোল্ডারের আইকন
   pinGroup: শীর্ষে পিন করুন
   pinToTop: শীর্ষে পিন করুন
-  pinToTopHint: ফোল্ডারটি তালিকার শীর্ষে প্রদর্শিত হবে
+  pinToTopHint: ফোল্ডারটি তালিকার শীর্ষে প্রদর্শিত হবে।
   pinned: পিন করা হয়েছে
   unpinGroup: ফোল্ডার আনপিন করুন
   customColor: কাস্টম রঙ
@@ -1165,9 +1195,9 @@ modified:
   unsaved: আপনার পরিবর্তন সংরক্ষিত হয়নি!
 modpack:
   author: লেখকের নাম
-  authorHint: এটি এক্সপোর্ট করা মডপ্যাক (CurseForge) সাইন করতে ব্যবহৃত হতে পারে
+  authorHint: এই মডপ্যাকের নির্মাতা বা দলের নাম
   description: বিবরণ
-  descriptionHint: আপনার মডপ্যাকের সাধারণ বিবরণ। এটি CurseForge মডপ্যাক হিসেবে এক্সপোর্ট করার জন্য ব্যবহৃত হতে পারে।
+  descriptionHint: এই মডপ্যাকে কী আছে তার সংক্ষিপ্ত সারসংক্ষেপ বা বিবরণ
   dropHint: ইম্পোর্ট করতে এখানে মডপ্যাক জিপ (zip) ফাইলটি ড্রপ করুন
   emitCurseforge: CurseForge মডপ্যাক এক্সপোর্ট করুন
   emitModrinth: Modrinth মডপ্যাক এক্সপোর্ট করুন
@@ -1175,7 +1205,7 @@ modpack:
   emitModrinthStrictDescription: শুধুমাত্র Modrinth নথিতে তালিকাভুক্ত ৪টি ডোমেইনের ইউআরএল অনুমোদিত
   export: মডপ্যাক হিসেবে এক্সপোর্ট করুন
   exportDirectory: ডিরেক্টরি এক্সপোর্ট করুন
-  exportDirectoryDescription: মডপ্যাকটি ডিফল্টরূপে ডাউনলোড ফোল্ডারে এক্সপোর্ট করা হবে
+  exportDirectoryDescription: মডপ্যাকটি ডিফল্টরূপে ডাউনলোড ফোল্ডারে এক্সপোর্ট করা হবে।
   includeAssets: রিসোর্স অন্তর্ভুক্ত করুন
   includes: অন্তর্ভুক্ত করার মতো ফাইলসমূহ
   modpackVersion: মডপ্যাক সংস্করণ
@@ -1183,8 +1213,8 @@ modpack:
   overrides: ওভাররাইড
   url: ইউআরএল
   urlHint: আপনার মডপ্যাকের হোম পেজ ইউআরএল
-  emitCurseforgeDescription: CurseForge এর জন্য আদর্শ জিপ মডপ্যাক আর্কাইভ
-  emitModrinthDescription: দ্রুত CDN ডাউনলোড সহ হালকা অফিসিয়াল ফরম্যাট
+  emitCurseforgeDescription: CurseForge এর জন্য আদর্শ জিপ মডপ্যাক আর্কাইভ।
+  emitModrinthDescription: দ্রুত CDN ডাউনলোড সহ হালকা অফিসিয়াল ফরম্যাট।
   emitPackwiz: Packwiz মডপ্যাক রপ্তানি করুন
   emitPackwizDescription: হালকা গিট-বান্ধব ফরম্যাট (pack.toml, index.toml, এবং .pw.toml ফাইলসমূহ)
   exportSuccess: মডপ্যাক সফলভাবে রপ্তানি করা হয়েছে!
@@ -1192,7 +1222,7 @@ modpack:
   exportSkippedFiles: রপ্তানির সময় {count}টি অপাঠ্য বা লক করা ফাইল এড়িয়ে যাওয়া হয়েছে
   exportFailed: মডপ্যাক রপ্তানি করতে ব্যর্থ হয়েছে
   skippedFilesDialogTitle: কিছু ফাইল রপ্তানি করা যায়নি
-  skippedFilesDialogDescription: মডপ্যাক তৈরি হয়েছে, তবে {count}টি ফাইল বাদ পড়েছে
+  skippedFilesDialogDescription: মডপ্যাক তৈরি হয়েছে, তবে {count}টি ফাইল বাদ পড়েছে।
   skippedReasonEperm: অনুমতি অস্বীকৃত (ওএস বা অন্য প্রক্রিয়া দ্বারা লক করা)
   skippedReasonEbusy: ফাইলটি অন্য একটি প্রোগ্রাম দ্বারা ব্যবহৃত হচ্ছে
   skippedReasonEnoent: ফাইল পাওয়া যায়নি বা ক্ষতিগ্রস্ত
@@ -1404,6 +1434,7 @@ modrinth:
   downloads: ডাউনলোড
   environments:
     all: সব
+    curseforgeHint: "কেবল Modrinth ফলাফলের উপরে প্রভাব ফেলে: CurseForge client/server তথ্য দেয় না।"
     default: ডিফল্ট
     name: পরিবেশ
     optional: ঐচ্ছিক
@@ -1415,6 +1446,7 @@ modrinth:
   followers: অনুসরণকারী
   gallery: গ্যালারি
   gameVersions:
+    any: যেকোনো সংস্করণ
     name: গেম সংস্করণ
     snapshots: স্ন্যাপশট
     releases: প্রকাশিত সংস্করণ
@@ -1960,7 +1992,7 @@ server:
   bindUpstream: আপস্ট্রিম হিসেবে বাঁধুন
   boundUpstream: আপস্ট্রিম সার্ভার আবদ্ধ
   boundUpstreamHint: এই ইনস্ট্যান্সটি আবদ্ধ সার্ভারের Minecraft সংস্করণ অনুসরণ করে।
-  creationHint: অনুগ্রহ করে সার্ভারের ঠিকানাটি পূরণ করুন এবং সার্ভারে পিং করুন
+  creationHint: অনুগ্রহ করে সার্ভারের ঠিকানাটি পূরণ করুন এবং সার্ভারে পিং করুন।
   editServer: সার্ভার সম্পাদনা
   emptyHint: এই ইনস্ট্যান্সের servers.dat এ কোনো সার্ভার নেই। শুরু করতে একটি যোগ করুন।
   entryCount: '{count}টি সার্ভার'
@@ -1999,6 +2031,10 @@ server:
   clearLog: লগ সাফ করুন
   log: সার্ভার লগ
   logWaiting: সার্ভার আউটপুটের জন্য অপেক্ষা করা হচ্ছে...
+  logMatches: '{count}টি মিল'
+  logNoMatches: কোনো মিল নেই
+  logMatchesTruncated: মোট {total}টির মধ্যে সর্বশেষ {shown}টি মিল দেখানো হচ্ছে
+  logWindowHint: মোট {total}টির মধ্যে সর্বশেষ {shown}টি লাইন দেখানো হচ্ছে
   remoteActionSuccess: Done.
   remoteAdmin: রিমোট সার্ভার অ্যাডমিন
   remoteAuthMethod: প্রমাণীকরণ
@@ -2093,7 +2129,7 @@ server:
   targetRemoteHint: SSH দিয়ে রিমোট লিনাক্স সার্ভার পরিচালনা করুন
   unbindUpstream: আনবাইন্ড
   unknown: অজানা সার্ভার
-  unknownDescription: অজানা সার্ভার। অনুগ্রহ করে রিফ্রেশ করুন
+  unknownDescription: অজানা সার্ভার। অনুগ্রহ করে রিফ্রেশ করুন।
   unpin: আনপিন করুন
   upload: সার্ভার আপলোড করুন
   upstreamUpToDate: আপনার ইনস্ট্যান্স সার্ভারের সাথে মেলে ({version})।
@@ -2106,6 +2142,56 @@ server:
   worldPreserve: টার্গেট বিশ্ব সংরক্ষণ করুন
   targetTogether: "XMCL Together"
   targetTogetherHint: "XMCL Together-এর মাধ্যমে পরিচালিত ক্লাউড সার্ভার — এই ইনস্ট্যান্সের মডপ্যাক ডিপ্লয় করুন এবং শুধুমাত্র চালু থাকাকালীন অর্থ প্রদান করুন।"
+  closeWhileRunningTitle: সার্ভার এখনও চলছে
+  closeWhileRunningBody: একটি ডেডিকেটেড সার্ভার এখনও চলছে। আপনি এখন প্রস্থান করলে এটি ব্যাকগ্রাউন্ডে চলতে থাকবে এবং লঞ্চার পরে আবার খোলার পর এটি আর পরিচালনা করতে পারবে না। আপনাকে এটি ম্যানুয়ালি থামাতে হবে, যেমন সিস্টেমের টাস্ক ম্যানেজার দিয়ে।
+  closeWhileRunningQuit: তবুও প্রস্থান করুন
+  closeWhileStartingTitle: সার্ভার শুরু হচ্ছে
+  closeWhileStartingBody: একটি ডেডিকেটেড সার্ভার শুরু হচ্ছে। আপনি এখন প্রস্থান করলে শুরু প্রক্রিয়াটি বাধাপ্রাপ্ত হবে এবং সার্ভারটি সম্ভবত শুরু হতে পারবে না।
+  installPack: 'সার্ভার ইনস্টল করুন'
+  versionsTab: সংস্করণ
+  upstreamStatusUpToDate: হালনাগাদ
+  upstreamStatusUpdateAvailable: "আপডেট উপলব্ধ"
+  viewVersions: সংস্করণ দেখুন
+  command: 'সার্ভার কমান্ড'
+  sendCommand: 'পাঠান'
+  statusVersionHint: তালিকা পিং যে সংস্করণ জানায়
+  statusUptimeHint: সার্ভার প্রসেস শুরু হওয়ার পরের সময়
+  statusPlayersHint: অনলাইন প্লেয়ার vs সর্বোচ্চ স্লট, তালিকা পিং থেকে
+  statusLatencyHint: পিং রাউন্ড-ট্রিপ সময়; ১৫ ms এর নিচে সবুজ, ৩০০ ms এর নিচে কমলা, তার উপরে লাল
+  usageDiskHint: সার্ভার ফাইলের দখলে থাকা ডিস্ক জায়গা
+  statusOnlineHint: বাইন্ড ঠিকানায় লাইভ সার্ভার তালিকা পিং
+  usageMemoryHint: সার্ভার প্রসেসের RAM ব্যবহার
+  usageCpuHint: সার্ভার প্রসেস যে মেশিনের CPU ক্ষমতা ব্যবহার করে
+  usageCpu: CPU {percent}
+  uptime: আপটাইম {uptime}
+  usageTitle: সার্ভার ব্যবহার
+  usageMemory: "{total} মেমোরির {used}"
+  iconTitle: সার্ভার আইকন
+  iconHint: গেমের সার্ভার তালিকায় আইকন হিসেবে দেখায়। পরের লঞ্চের আগে server-icon.png হিসেবে তৈরি হয়. খালি হলে ইনস্ট্যান্স আইকন ব্যবহৃত হয়।
+  iconPick: ছবি বেছে নিন…
+  join: যোগ দিন
+  joinWith: যার সাথে যোগ দেবেন
+  statusTitle: সার্ভারের অবস্থা
+  statusOnline: অনলাইন
+  statusOffline: অফলাইন
+  statusUnknown: পরীক্ষা করা হয়নি
+  statusPlayers: "{online}/{max} জন খেলোয়াড়"
+  statusLatency: "{ms} ms"
+  statusRefresh: অবস্থা রিফ্রেশ
+  processExited: 'সার্ভার প্রক্রিয়া শেষ হয়েছে ({status})।'
+  packVersionsHint: 'সার্ভার ইনস্টল হয়েছে এবং শুরু হওয়ার জন্য প্রস্তুত।'
+  packBundledHint: 'সার্ভার ফাইল এখনো ইনস্টল হয়নি। নামাতে ইনস্টল ব্যবহার করুন, অথবা সার্ভার চালু করলে প্রথম লঞ্চতেই ইনস্টল হবে।'
+  packLoaderHint: 'এই প্যাকের একটি মড লোডার প্রয়োজন। প্রয়োজনীয় Minecraft ও লোডার সংস্করণ বেছে নিন; লোডার সার্ভার শুরু হলে ইনস্টল হবে।'
+  packLoaderIncomplete: 'সার্ভার ইনস্টলেশন বাধাগ্রস্ত বা ব্যর্থ হয়েছে। একই সংস্করণে আবার চেষ্টা করতে ইনস্টল ব্যবহার করুন।'
+  copyAddress: 'ঠিকানা কপি করুন'
+  difficulty: 'কঠিনতা'
+  failedToStart: 'সার্ভার অপ্রত্যাশিতভাবে বন্ধ হয়েছে। বিস্তারিতের জন্য উপরের লগ এবং crash-reports ফোল্ডার দেখুন।'
+  forceStop: 'বালপূর্বক থামান'
+  tabTitle: 'ডেডিকেটেড সার্ভার'
+  portInUse: '{port} পোর্টটি ইতিমধ্যে ব্যবহৃত হচ্ছে। সার্ভার শুরু ব্যর্থ হতে পারে।'
+  propertiesSaved: 'সংরক্ষিত হয়েছে।'
+  propertiesTitle: 'সার্ভার বৈশিষ্ট্য'
+  whitelist: 'হোয়াইটলিস্ট'
 serverStatus:
   nohost: হোস্ট খুঁজে পাওয়া যাচ্ছে না!
   ping: পিং করা হচ্ছে...
@@ -2114,15 +2200,18 @@ serverStatus:
 setting:
   aboutLauncherNotice: এটি কোনো অফিসিয়াল MINECRAFT পণ্য নয়। MOJANG বা MICROSOFT দ্বারা অনুমোদিত বা তাদের সাথে সম্পর্কিত নয়।
   about: সম্পর্কে
-  aboutBmclDescription: BMCL API চীনের মূল ভূখণ্ডের ব্যবহারকারীদের জন্য সুবিধাজনক ডাউনলোডের সুবিধা প্রদান করে
+  aboutHint: "আপডেট পরীক্ষা, লাইসেন্স তথ্য এবং অবদানকারীদের কৃতজ্ঞতা।"
+  aboutBmclDescription: BMCL API চীনের মূল ভূখণ্ডের ব্যবহারকারীদের জন্য সুবিধাজনক ডাউনলোডের সুবিধা প্রদান করে।
   aboutContributors: 🧑‍💻 অবদানকারীগণ 🧑‍💻
-  aboutDenoDescription: সার্ভারহীন জাভাস্ক্রিপ্ট অ্যাপ্লিকেশনের জন্য XMCL ডেনো ডিপ্লয় (Deno Deploy)-এর ঝামেলামুক্ত প্ল্যাটফর্ম ব্যবহার করে
+  aboutDenoDescription: সার্ভারহীন জাভাস্ক্রিপ্ট অ্যাপ্লিকেশনের জন্য XMCL ডেনো ডিপ্লয় (Deno Deploy)-এর ঝামেলামুক্ত প্ল্যাটফর্ম ব্যবহার করে।
   aboutLicense: MIT লাইসেন্স
   aboutLicenseInfo: SignPath.io দ্বারা উইন্ডোজে বিনামূল্যে কোড সাইনিং এবং SignPath ফাউন্ডেশন দ্বারা সার্টিফিকেট প্রদান করা হয়েছে
   aboutSponsors: 😇 পৃষ্ঠপোষকগণ 😇
   advancedJavaOptions: উন্নত জাভা অপশনসমূহ
   advancedSettings: উন্নত সেটিংস
   advancedSettingsHint: বিপদ অঞ্চল - লঞ্চারের ডেটা রিসেট বা পরিচালনা করুন
+  aiAgentApiProtocol: API প্রোটোকল
+  aiAgentApiProtocolDescription: কাস্টম এজেন্ট এন্ডপয়েন্টের ব্যবহৃত ওয়্যার প্রোটোকলটি নির্বাচন করুন।
   aiAgentApiKey: এআই এজেন্ট এপিআই কী (AI Agent API Key)
   aiAgentApiKeyDescription: OpenAI-সামঞ্জস্যপূর্ণ প্রোভাইডার কনফিগার করুন, যেমন OpenAI অথবা Claude-এর জন্য একটি গেটওয়ে। কীটি এই ডিভাইসে স্থানীয়ভাবে সংরক্ষিত থাকে।
   aiAgentApiKeyPlaceholder: OpenAI বা Claude প্রোভাইডারের API কী
@@ -2132,11 +2221,12 @@ setting:
   aiAgentModelPlaceholder: gpt-5.6 বা claude-sonnet-4-5
   aiAgentModel: এআই এজেন্ট মডেল
   aiAgentModelDescription: চ্যাট সমাপ্তির অনুরোধে পাঠানোর জন্য মডেলের নাম।
+  aiAgentProviderTitle: এআই প্রোভাইডার
   apiSets:
     auto: স্বয়ংক্রিয় (নেটওয়ার্ক দ্বারা নির্ধারিত)
     official: অফিসিয়াল (Mojang)
   appearance: বাহ্যিক রূপ
-  appearanceDescription: লঞ্চারের বাহ্যিক রূপ কাস্টমাইজ করুন
+  appearanceDescription: লঞ্চারের বাহ্যিক রূপ কাস্টমাইজ করুন.
   appxUpdateHint: লঞ্চারটি ইনস্টলার ডাউনলোড এবং এক্সিকিউট করবে। পপআপ ইনস্টলার ব্যর্থ হলে, অনুগ্রহ করে এটি ম্যানুয়ালি চালান।
   authenticationSettings: প্রমাণীকরণ
   backdropBlur: ব্যাকড্রপ ব্লার
@@ -2144,7 +2234,7 @@ setting:
   backgroundColorAboveDescription: এটি ব্যাকগ্রাউন্ড ইমেজ বা ভিডিওর উপরে ব্যাকগ্রাউন্ড কালার প্রদর্শন করবে।
   backgroundImage: ব্যাকগ্রাউন্ড ইমেজ
   backgroundImageClear: সাফ করুন
-  backgroundImageDescription: ব্যাকগ্রাউন্ড হিসেবে একটি ইমেজ নির্বাচন করুন অথবা সাফ করুন
+  backgroundImageDescription: ব্যাকগ্রাউন্ড হিসেবে একটি ইমেজ নির্বাচন করুন অথবা সাফ করুন।
   useDesktopBackground: বর্তমান ডেস্কটপ ওয়ালপেপার ব্যবহার করুন
   backgroundImageFit:
     contain: কন্টেইন
@@ -2152,7 +2242,8 @@ setting:
     name: ইমেজ ফিট
   backgroundImageUrl: ইমেজ ইউআরএল
   backgroundImageUrlPlaceholder: ইমেজের জন্য HTTP/HTTPS ইউআরএল প্রবেশ করান
-  backgroundMusic: থিম ব্যাকগ্রাউন্ড মিউজিক
+  backgroundMusic: ব্যাকগ্রাউন্ড মিউজিক
+  backgroundMusicDescription: বর্তমান থিম সক্রিয় থাকতে আপনি যে মিউজিক URL যোগ করেন তা ব্যাকগ্রাউন্ড অডিও হিসেবে বাজায়।
   backgroundMusicUrl: মিউজিক ইউআরএল
   backgroundMusicUrlPlaceholder: মিউজিকের জন্য HTTP/HTTPS ইউআরএল প্রবেশ করান
   backgroundType: ব্যাকগ্রাউন্ড টাইপ
@@ -2164,11 +2255,11 @@ setting:
     particle: পার্টিকেল
     video: ভিডিও
   backgroundVideo: ব্যাকগ্রাউন্ড ভিডিও
-  backgroundVideoDescription: ভিডিও নির্বাচন করুন বা সাফ করুন
+  backgroundVideoDescription: ভিডিও নির্বাচন করুন বা সাফ করুন।
   backgroundVideoUrl: ভিডিও ইউআরএল
   backgroundVideoUrlPlaceholder: ভিডিওর জন্য HTTP/HTTPS ইউআরএল প্রবেশ করান
   backgroundVideoVolume: ভিডিওর শব্দের মাত্রা
-  backgroundVideoVolumeDescription: ভিডিওর শব্দের মাত্রা সামঞ্জস্য করতে টেনে আনুন
+  backgroundVideoVolumeDescription: ভিডিওর শব্দের মাত্রা সামঞ্জস্য করতে টেনে আনুন।
   changeRootLocation: পরিবর্তন করুন
   checkUpdate: আপডেট চেক করুন
   colorTheme:
@@ -2197,10 +2288,10 @@ setting:
     title: কাস্টম সিএসএস
     warning: কাস্টম সিএসএস আপনাকে লঞ্চারের যেকোনো অংশ কাস্টমাইজ করতে দেয়। বিশ্বস্ত নয় এমন উৎস থেকে সিএসএস পেস্ট করার সময় সতর্ক থাকুন, কারণ এটি ইউআই (UI) লেআউট পরিবর্তন করতে পারে।
   darkTheme: থিম
-  darkThemeDescription: ডার্ক বা লাইট থিমের মধ্যে নির্বাচন করুন
+  darkThemeDescription: ডার্ক বা লাইট থিমের মধ্যে নির্বাচন করুন।
   devModeLabel: DEV
   developerMode: ডেভেলপার মোড
-  developerModeDescription: ডেভেলপার মোড আপনার নিজস্ব মড পরীক্ষার জন্য
+  developerModeDescription: ডেভেলপার মোড আপনার নিজস্ব মড পরীক্ষার জন্য।
   apiEnvironment: API পরিবেশ
   apiEnvironmentDescription: কোন XMCL ব্যাকএন্ড পরিবেশের সাথে সংযুক্ত হবে তা নির্বাচন করুন। Staging বিচ্ছিন্ন টেস্ট সার্ভার এবং আলাদা অ্যাকাউন্ট সেশন ব্যবহার করে; কার্যকর করতে রিস্টার্ট প্রয়োজন।
   apiEnvironmentOverriddenDescription: এই সেশনের জন্য XMCL_API_ENV এনভায়রনমেন্ট ভ্যারিয়েবল দ্বারা নিয়ন্ত্রিত।
@@ -2211,30 +2302,34 @@ setting:
   apiEnvironmentRestartHint: নতুন API পরিবেশ কার্যকর করতে XMCL রিস্টার্ট করুন।
   apiEnvironmentRestartNow: এখনই রিস্টার্ট করুন
   disableTelemetry: টেলিমেট্রি নিষ্ক্রিয় করুন
-  disableTelemetryDescription: XMCL গেম চালু এবং ব্যবহারকারীর লগইন ইভেন্টগুলি সংগ্রহ করবে।
+  disableTelemetryDescription: XMCL ব্যবহার-ইভেন্ট যেমন গেম লঞ্চ ও লগইন পাঠানো বন্ধ করে।
   enableDedicatedGPUOptimization: ডেডিকেটেড জিপিইউ বরাদ্দ করুন
   enableDedicatedGPUOptimizationDescription: এই বিকল্পটি মাইনক্রাফ্ট প্রসেসের জন্য ডেডিকেটেড জিপিইউ বরাদ্দ করবে।
   enableDiscord: ডিসকর্ড প্রেসেন্স সক্ষম করুন
-  enableDiscordDescription: এটি লঞ্চারে ডিসকর্ড স্ট্যাটাস আপডেট করবে
+  enableDiscordDescription: Discord Rich Presence যুক্ত করে আপনার XMCL কার্যকলাপ আপনার প্রোফাইলে দেখায়।
   enableSandbox: প্রসেস স্যান্ডবক্স সক্ষম করুন
   enableSandboxDescription: সংবেদনশীল ফাইল সুরক্ষিত রাখতে OS স্যান্ডবক্সিং (AppContainer / Seatbelt / Bubblewrap) ব্যবহার করে Minecraft প্রসেস বিচ্ছিন্ন করুন।
+  moveToTrash: মুছে ফেলা আইটেম ট্র্যাশে সরান
+  moveToTrashDescription: ইনস্ট্যান্স, সেভ ও অন্যান্য মুছে ফেলা ফাইল স্থায়ীভাবে মুছে ফেলার বদলে সিস্টেম ট্র্যাশে সরানো হয়, ফলে প্রয়োজনে সেগুলো ফিরিয়ে আনা যায়।
   enterUrl: ইউআরএল প্রবেশ করান
   exportSettings: সেটিংস এক্সপোর্ট করুন
-  exportSettingsHint: আপনার বর্তমান সেটিংস একটি ফাইলে সংরক্ষণ করুন
+  exportSettingsHint: আপনার বর্তমান সেটিংস একটি ফাইলে সংরক্ষণ করুন।
   general: সাধারণ
+  generalHint: "লঞ্চারের ভাষা, সংরক্ষণের অবস্থান, মুছে ফেলার আচরণ, স্যান্ডবক্স এবং ডেভেলপার বিকল্প।"
   githubRelease: গিটহাব রিলিজ
   globalJava: পছন্দের Java
   globalJavaHint: স্বয়ংক্রিয় মোডে প্রথমে এই Java চেষ্টা করা হয়, এবং গেম সংস্করণের সাথে অসামঞ্জস্যপূর্ণ হলেই কেবল স্বয়ংক্রিয় শনাক্তকরণে ফিরে যায়।
-  globalSetting: গ্লোবাল ইনস্ট্যান্স সেটিংস
+  globalSetting: ইনস্ট্যান্স ডিফল্ট
   globalSettingHint: ইনস্ট্যান্স ডিফল্টরূপে এই সেটিংস ব্যবহার করবে।
   importSettings: সেটিংস ইম্পোর্ট করুন
-  importSettingsHint: পূর্বে এক্সপোর্ট করা ফাইল থেকে সেটিংস লোড করুন
+  importSettingsHint: পূর্বে এক্সপোর্ট করা ফাইল থেকে সেটিংস লোড করুন।
   installJava: জাভা ইনস্টল করুন
   instanceTheme:
     activeDescription: এই ইনস্ট্যান্সটি একটি কাস্টম থিম ব্যবহার করছে। গ্লোবাল থিম ব্যবহার করতে আপনি এটি মুছে ফেলতে পারেন।
     description: এই ইনস্ট্যান্সের জন্য একটি কাস্টম থিম সক্ষম করুন। এটি বর্তমান গ্লোবাল থিমের একটি অনুলিপি তৈরি করবে।
     name: ইনস্ট্যান্স থিম
-  java: জাভা সেটিংস
+  java: "জাভা"
+  javaHint: "ডিফল্ট Java রানটাইম, মেমরি বরাদ্দ এবং JVM আর্গুমেন্ট।"
   javaInstaller:
     noCompatibleBuilds: জাভার কোনো সামঞ্জস্যপূর্ণ বিল্ড পাওয়া যায়নি।
     retry: আবার চেষ্টা করুন
@@ -2246,12 +2341,12 @@ setting:
   javaVmOptionsMergeModeMerge: গ্লোবাল ও জাভা প্রোফাইলের JVM বিকল্প মার্জ করুন
   javaVmOptionsMergeModeOnly: শুধুমাত্র জাভা প্রোফাইলের JVM বিকল্প ব্যবহার করুন
   language: ভাষা
-  languageDescription: প্রদর্শনের ভাষা
+  languageDescription: লঞ্চারের ইন্টারফেসের প্রদর্শন ভাষা।
   latestVersion: সর্বশেষ সংস্করণ
   layout:
     default: ডিফল্ট লেআউট
     focus: ফোকাস লেআউট
-  layoutDescription: আপনার পছন্দের ইন্টারফেস শৈলী নির্বাচন করুন
+  layoutDescription: আপনার পছন্দের ইন্টারফেস শৈলী নির্বাচন করুন।
   layoutTitle: ইন্টারফেস লেআউট
   expandNewInstances: 'নতুন ইনস্ট্যান্স বিস্তৃত ভিউতে খুলুন'
   expandNewInstancesDescription: 'নতুন ইনস্ট্যান্স বিস্তৃত ড্যাশবোর্ডে খুলবে। বিদ্যমান ইনস্ট্যান্সের লেআউট অপরিবর্তিত থাকবে।'
@@ -2261,11 +2356,11 @@ setting:
   linuxEnableDedicatedGPUOptimization: একটি ডেডিকেটেড গ্রাফিক্স প্রসেসর বরাদ্দ করা
   linuxEnableDedicatedGPUOptimizationDescription: এই বিকল্পটি মাইনক্রাফ্ট (Minecraft) প্রক্রিয়ার জন্য একটি ডেডিকেটেড জিপিইউ (GPU) বরাদ্দ করে।
   linuxTitlebar: নেティブ টাইটেল বার
-  linuxTitlebarDescription: লঞ্চারের জন্য নেティブ লিনাক্স টাইটেল বার ব্যবহার করুন
+  linuxTitlebarDescription: লঞ্চারের জন্য নেティブ লিনাক্স টাইটেল বার ব্যবহার করুন।
   livePreview: লাইভ প্রিভিউ
   location: স্টোরেজের অবস্থান
   linkedDirectoriesPrimary: প্রাথমিক
-  linkedDirectoriesDescription: আপনার প্রাথমিক গেম ফোল্ডার পরিচালনা করুন এবং কপি না করেই সরাসরি তাদের ইনস্ট্যান্স, মড এবং সেভ লোড করতে অতিরিক্ত মাইনক্রাফ্ট ফোল্ডার লিঙ্ক করুন
+  linkedDirectoriesDescription: আপনার প্রাথমিক গেম ফোল্ডার পরিচালনা করুন এবং কপি না করেই সরাসরি তাদের ইনস্ট্যান্স, মড এবং সেভ লোড করতে অতিরিক্ত মাইনক্রাফ্ট ফোল্ডার লিঙ্ক করুন।
   linkedDirectoriesAdd: ফোল্ডার যোগ করুন
   linkedDirectoriesScanAll: সব পুনরায় স্ক্যান করুন
   linkedDirectoriesScan: ফোল্ডার পুনরায় স্ক্যান করুন
@@ -2290,7 +2385,8 @@ setting:
   migrateFromOther: অন্য লঞ্চার থেকে ইম্পোর্ট করুন
   minecraftOptions: মাইনক্রাফ্ট অপশন
   name: গ্লোবাল সেটিং | গ্লোবাল সেটিংস
-  network: নেটওয়ার্ক সেটিংস
+  network: "নেটওয়ার্ক"
+  networkHint: "ডাউনলোড মিরর, প্রক্সি সেটিংস এবং সমকালীন কাজের সীমা।"
   newsPosition: খবর বিভাগ স্থানান্তর করুন
   officialWebsite: অফিসিয়াল ওয়েবসাইট
   particleMode:
@@ -2299,10 +2395,12 @@ setting:
     push: পুশ
     remove: রিমুভ
     repulse: রিপালস
-  particleModeDescription: পার্টিকেল ক্লিক আচরণ নির্বাচন করুন
+  particleModeDescription: পার্টিকেল ক্লিক আচরণ নির্বাচন করুন।
+  privacyPresence: "গোপনীয়তা ও উপস্থিতি"
+  privacyPresenceDescription: "আপনার কম্পিউটার থেকে কী তথ্য বেরিয়ে যায় তা নিয়ন্ত্রণ করুন: টেলিমেট্রি, স্ট্রিমিং গোপনীয়তা, এবং Discord Rich Presence।"
   quickLaunchSettings: কুইক লঞ্চ
   replaceNative: নেটিভ লাইব্রেরি প্রতিস্থাপন করুন
-  replaceNativeDescription: আপনার কম্পিউটারের আর্কিটেকচার অনুযায়ী নেটিভ লাইব্রেরি প্রতিস্থাপন করুন।
+  replaceNativeDescription: আপনার ডিভাইসের আর্কিটেকচারের সাথে মানানসই নেটিভ লাইব্রেরি দিয়ে এগুলো প্রতিস্থাপন করুন। ARM ডিভাইসে এবং 1.19-এর পুরনো Minecraft সংস্করণের জন্যই প্রয়োজন, যেগুলোর bundled নেটিভ লাইব্রেরিতে ARM সাপোর্ট নেই।
   replaceNatives:
     all: সব
     legacy: শুধুমাত্র লেগাসি সংস্করণ
@@ -2330,15 +2428,15 @@ setting:
   showRootLocation: দেখান
   sidebarAlign: সাইডবার অ্যালাইনমেন্ট
   sidebarAutoHide: সাইডবার অটো-হাইড করুন
-  sidebarAutoHideHint: সাইডবার স্বয়ংক্রিয়ভাবে হাইড করুন এবং কার্সার উপরে আনলে দেখান
+  sidebarAutoHideHint: সাইডবার স্বয়ংক্রিয়ভাবে হাইড করুন এবং কার্সার উপরে আনলে দেখান।
   sidebarClassic: ক্লাসিক
   sidebarNotch: নচ
   sidebarPosition: সাইডবারের অবস্থান
   sidebarScale: সাইডবার স্কেল
   sidebarShowOnlyPinned: শুধুমাত্র পিন করা ইনস্ট্যান্সগুলো দেখান
-  sidebarShowOnlyPinnedHint: সাইডবারে শুধুমাত্র পিন করা ইনস্ট্যান্সগুলো প্রদর্শন করুন
+  sidebarShowOnlyPinnedHint: সাইডবারে শুধুমাত্র পিন করা ইনস্ট্যান্সগুলো প্রদর্শন করুন।
   sidebarStyle: সাইডবারের স্টাইল
-  sidebarStyleHint: ক্লাসিক এবং আধুনিক নচ ডিজাইনের মধ্যে বেছে নিন
+  sidebarStyleHint: ক্লাসিক এবং আধুনিক নচ ডিজাইনের মধ্যে বেছে নিন।
   sidebarTabLayout: লেআউট
   sidebarTabItems: আইটেম ও ক্রম
   sidebarTabTools: অতিরিক্ত টুলস
@@ -2351,25 +2449,29 @@ setting:
   sidebarShapeCircle: বৃত্তাকার
   sidebarShapeSquare: বর্গাকার
   sidebarCompact: কমপ্যাক্ট মোড
-  sidebarCompactHint: কম আইকন ব্যবধানসহ আরও সরু সাইডবার ব্যবহার করুন
+  sidebarCompactHint: কম আইকন ব্যবধানসহ আরও সরু সাইডবার ব্যবহার করুন।
   sidebarShowDividers: বিভাজক দেখান
-  sidebarShowDividersHint: সাইডবারের অংশগুলোর মধ্যে বিভাজক রেখা প্রদর্শন করুন
+  sidebarShowDividersHint: সাইডবারের অংশগুলোর মধ্যে বিভাজক রেখা প্রদর্শন করুন।
   sidebarShowInstances: ইনস্ট্যান্স তালিকা দেখান
-  sidebarShowInstancesHint: আপনার ইনস্ট্যান্স এবং ফোল্ডারগুলো সরাসরি সাইডবারের ভেতরে প্রদর্শন করুন
+  sidebarShowInstancesHint: আপনার ইনস্ট্যান্স এবং ফোল্ডারগুলো সরাসরি সাইডবারের ভেতরে প্রদর্শন করুন।
+  sidebarModpackVersion: মডপ্যাক সংস্করণ দেখান
+  sidebarModpackVersionDescription: ইনস্ট্যান্সের নামের পরে রেকর্ড করা মডপ্যাক সংস্করণ দেখান। যেসব ইনস্ট্যান্সের রেকর্ড করা সংস্করণ নেই, তারা সাধারণ নামেই থাকে।
   sidebarShowAddInstance: ইনস্ট্যান্স যোগ বাটন দেখান
-  sidebarShowAddInstanceHint: সাইডবারে দ্রুত ইনস্ট্যান্স তৈরির (+) বাটন প্রদর্শন করুন
+  sidebarShowAddInstanceHint: সাইডবারে দ্রুত ইনস্ট্যান্স তৈরির (+) বাটন প্রদর্শন করুন।
   sidebarNotchStyle: নচ ডক স্টাইল
   sidebarNotchFloating: ভাসমান
   sidebarNotchAttached: প্রান্ত ডক
   sidebarNotchShowTrigger: প্রান্ত নির্দেশক দেখান
-  sidebarNotchShowTriggerHint: নচ সাইডবার লুকানো থাকলে প্রান্তে একটি সূক্ষ্ম নির্দেশক দেখান
+  sidebarNotchShowTriggerHint: নচ সাইডবার লুকানো থাকলে প্রান্তে একটি সূক্ষ্ম নির্দেশক দেখান।
   sidebarNotchHideDelay: অটো-হাইড বিলম্ব
   sidebarNotchMaxInstances: দৃশ্যমান ইনস্ট্যান্স
   sidebarAlwaysVisible: সর্বদা দৃশ্যমান
   sidebarDragHint: আইটেমগুলো পুনরায় সাজাতে বা অংশগুলোর মধ্যে সরাতে এখানে অথবা সরাসরি সাইডবারে টেনে আনুন। সেটিংস সর্বদা দৃশ্যমান থাকে।
-  sidebarDragNotchHint: স্বাধীনভাবে সরাতে টেনে আনুন অথবা ডক করতে প্রান্তের কাছে ছেড়ে দিন
+  sidebarDragNotchHint: স্বাধীনভাবে সরাতে টেনে আনুন অথবা ডক করতে প্রান্তের কাছে ছেড়ে দিন।
   sidebarSectionTop: উপরের অংশ
   sidebarSectionBottom: নিচের অংশ
+  sidebarSectionEmpty: "এই বিভাগে কোনো আইটেম নেই।"
+  sidebarSectionEmptyTools: "কোনো অতিরিক্ত টুল এখনও সক্রিয় নয়। {tab} ট্যাবে সেগুলো চালু করুন।"
   sidebarMoveUp: উপরে সরান
   sidebarMoveDown: নিচে সরান
   sidebarSwapSection: অন্য অংশে সরান
@@ -2394,20 +2496,20 @@ setting:
   sidebarHoverScale: জুম
   sidebarHoverLift: উত্তোলন
   sidebarShowBorder: গ্লাস বর্ডার
-  sidebarShowBorderHint: সাইডবারের চারপাশে একটি সূক্ষ্ম আধা-স্বচ্ছ প্রান্ত বর্ডার যোগ করুন
+  sidebarShowBorderHint: সাইডবারের চারপাশে একটি সূক্ষ্ম আধা-স্বচ্ছ প্রান্ত বর্ডার যোগ করুন।
   sidebarAutoHideShortcutHint: হোভার না করলে স্বয়ংক্রিয়ভাবে লুকান (এক ঝলক দেখতে Alt+S)
   sidebarExport: এক্সপোর্ট
   sidebarExportCopied: কপি হয়েছে
   sidebarImport: ইমপোর্ট
   sidebarImportPlaceholder: এক্সপোর্ট করা সাইডবার JSON কনফিগারেশন পেস্ট করুন...
-  sidebarImportHint: প্রয়োগ করতে পূর্বে এক্সপোর্ট করা একটি JSON কনফিগ পেস্ট করুন
+  sidebarImportHint: প্রয়োগ করতে পূর্বে এক্সপোর্ট করা একটি JSON কনফিগ পেস্ট করুন।
   sidebarImportInvalid: অবৈধ সাইডবার কনফিগারেশন JSON
   sidebarImportApply: প্রয়োগ করুন
   sidebarCategoryAll: সব
   sidebarCategoryInstance: ইনস্ট্যান্স
   sidebarCategoryUtility: ইউটিলিটি
   streamerMode: স্ট্রিমিং মোড
-  streamerModeDescription: এটি লঞ্চারে আপনার ইমেলের মতো ব্যক্তিগত তথ্য লুকিয়ে রাখবে।
+  streamerModeDescription: স্ট্রিম বা রেকর্ড করার সময় লঞ্চারে আপনার ইমেইলের মতো অ্যাকাউন্টের বিবরণ লুকায়।
   theme:
     dark: ডার্ক থিম
     light: লাইট থিম
@@ -2441,20 +2543,20 @@ setting:
   useBmclAPI: BMCL API ব্যবহার করুন
   useBmclAPIDescription: আপনি যখন চীনের মূল ভূখণ্ডে থাকবেন তখন মাইনক্রাফ্ট ডাউনলোড করতে BMCLAPI ব্যবহার করুন। (আপনি চীনের মূল ভূখণ্ডে না থাকলে এটি আপনাকে প্রভাবিত করবে না)
   useProxy: HTTP প্রক্সি
-  useProxyDescription: http অনুরোধের জন্য প্রক্সি সার্ভার ঠিকানা
+  useProxyDescription: http অনুরোধের জন্য প্রক্সি সার্ভার ঠিকানা।
   viewBackgroundMusic: মিউজিক দেখুন
   multiplayerTransport: Together ট্রান্সপোর্ট
   multiplayerTransportDescription: Together দ্বারা ব্যবহৃত WebRTC বাস্তবায়ন বেছে নিন। ট্রান্সপোর্ট পরিবর্তন করলে সক্রিয় সংযোগগুলো বিচ্ছিন্ন হবে।
   aiAgentApiKeyClear: কী মুছুন
   aiAgentApiKeyEmpty: আপনার API কী পেস্ট করুন
   aiAgentApiKeyNotNeeded: প্রয়োজন নেই
-  aiAgentApiKeyNotNeededHint: এই প্রদানকারী স্থানীয়ভাবে চলে এবং এর জন্য কোনো API কী প্রয়োজন হয় না
+  aiAgentApiKeyNotNeededHint: এই প্রদানকারী স্থানীয়ভাবে চলে এবং এর জন্য কোনো API কী প্রয়োজন হয় না।
   aiAgentApiKeySaved: সংরক্ষিত হয়েছে
   aiAgentApiKeyStored: কী সংরক্ষিত হয়েছে - পরিবর্তন করতে টাইপ করুন
   aiAgentBuiltin: বিল্ট-ইন
   aiAgentCustom: কাস্টম
   agentControl: এজেন্ট নিয়ন্ত্রণ
-  agentControlDescription: এই কম্পিউটারের লুপব্যাক MCP সার্ভার। এটি লগ ইন করে না এবং অ্যাকাউন্ট টোকেন পড়ে না। একটি স্থানীয় ক্লায়েন্ট লঞ্চারের ইনস্ট্যান্স ব্যবহার করতে এবং তার ভিতরের ফাইল সম্পাদনা করতে পারে।
+  agentControlDescription: "বিল্ট-ইন এজেন্টের জন্য এআই প্রোভাইডার এবং এই কম্পিউটারে লুপব্যাক MCP সার্ভার সেট আপ করুন।\nসার্ভারটি লগইন করে না বা অ্যাকাউন্ট টোকেন পড়ে না. স্থানীয় ক্লায়েন্ট লঞ্চার ইনস্ট্যান্স ব্যবহার করতে ও তার ভেতরের ফাইল সম্পাদনা করতে পারে।"
   agentControlEnabled: এজেন্ট নিয়ন্ত্রণ চালু করুন
   agentControlEnabledDescription: লঞ্চার চলাকালীন 127.0.0.1-এ শোনে। এটি বন্ধ করলে সার্ভার থেমে যায়।
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED এই সুইচকে ওভাররাইড করে।
@@ -2463,6 +2565,7 @@ setting:
   agentControlPortEnv: XMCL_AGENT_CONTROL_PORT পোর্ট {port} ব্যবহার করছে।
   agentControlEndpoint: এন্ডপয়েন্ট
   agentControlEndpointOff: শুনছে না
+  agentControlServerTitle: MCP সার্ভার
   appImageUpdateMode: AppImage আপডেট ব্যবস্থাপনা
   appImageExternalMode: বাহ্যিক ব্যবস্থাপক / ম্যানুয়াল প্রতিস্থাপন (ডিফল্ট)
   appImageSelfMode: XMCL স্ব-পরিচালিত (আমি এই AppImage নিয়ন্ত্রণ করি)
@@ -2491,9 +2594,9 @@ setting:
     sortDescending: "Z–A"
 settingLabel:
   global: গ্লোবাল
-  globalHint: এই সেটিংটি গ্লোবাল সেটিং অনুসরণ করবে
+  globalHint: এই সেটিংটি গ্লোবাল সেটিং অনুসরণ করবে।
   local: লোকাল
-  localHint: এই সেটিংটি বর্তমান ইনস্ট্যান্স দ্বারা পরিবর্তিত হয়েছে
+  localHint: এই সেটিংটি বর্তমান ইনস্ট্যান্স দ্বারা পরিবর্তিত হয়েছে।
 setup:
   layout:
     description: Based on your previous launcher and playstyles, here is the layout we recommend. You can pick any option below.
@@ -2633,7 +2736,7 @@ shaderPack:
   noPacks: কোনো শেডার প্যাক ইনস্টল করা নেই
   noPacksInstalled: আপনার কোনো শেডার প্যাক ইনস্টল করা নেই।
   noShaderMod: কোনো শেডার মড ইনস্টল করা নেই
-  noShaderModHint: শেডার মড ছাড়া আপনি শেডার ব্যবহার করতে পারবেন না
+  noShaderModHint: শেডার মড ছাড়া আপনি শেডার ব্যবহার করতে পারবেন না।
   noShaderModInstallHint: শেডার প্যাক লোড করতে আপনাকে নিচের যেকোনো একটি মড ইনস্টল করতে হবে।
   search: শেডার প্যাক অনুসন্ধান করুন...
   searchHint: Modrinth এবং CurseForge-এ শেডার প্যাক অনুসন্ধান করুন
@@ -2652,6 +2755,7 @@ shaderPack:
     writtenTo: "{dir}-এ {count}টি নতুন অনুবাদসহ {file} তৈরি হয়েছে"
     disclosure: "শুরু করলে শেডার প্যাকের অনুপস্থিত ভাষার এন্ট্রিগুলো আপনার কনফিগার করা AI প্রদানকারীর কাছে পাঠানো হবে। মূল ফাইল অপরিবর্তিত থাকবে। ব্যবহার করতে গেমের ভেতরে অনূদিত ZIP নির্বাচন করুন। পুনরায় অনুবাদ করলে একই নামের কপিটি ওভাররাইট হবে।"
 shared:
+  open: 'খুলুন'
   collapse: সংকুচিত করুন
   expand: প্রসারিত করুন
   defaultOption: ডিফল্ট
@@ -2679,6 +2783,7 @@ shared:
   keepSelected: নির্বাচিত অংশ রাখুন
   manage: পরিচালনা করুন
   more: "আরও"
+  clearAll: "সব মুছুন"
   name: নাম
   next: পরবর্তী
   'no': না
@@ -2703,6 +2808,7 @@ shared:
   view: দেখুন
   upgrade: আপগ্রেড করুন
   loading: 'লোড হচ্ছে...'
+  installing: 'ইনস্টল হচ্ছে'
 sidebar:
   pin: পিন করুন
   unpin: আনপিন করুন
@@ -2861,10 +2967,13 @@ tutorial:
   settings:
     javaDescription: ডিফল্ট Java রানটাইম, পছন্দের Java ভেন্ডর, মেমরি বরাদ্দ এবং JVM লঞ্চ আর্গুমেন্ট সেট করুন। এখানে আপনি বিভিন্ন ভেন্ডর থেকে Java ইনস্টলও করতে পারেন।
     navDescription: সাধারণ, রূপরেখা, গ্লোবাল গেম সেটিংস এবং নেটওয়ার্কের মধ্যে স্যুইচ করুন।
-    generalDescription: লঞ্চারের ভাষা, ডেটা ডিরেক্টরি, আপডেট চ্যানেল এবং স্টার্টআপ বিকল্প কনফিগার করুন।
+    generalDescription: "লঞ্চারের ভাষা, ডেটা ডিরেক্টরি, মুছে ফেলার আচরণ, প্রসেস স্যান্ডবক্স এবং ডেভেলপার বিকল্প কনফিগার করুন।"
+    agentControlDescription: "MCP সার্ভার সক্রিয় করুন, পোর্ট ও এন্ডপয়েন্ট সেট করুন, এবং AI প্রোভাইডার সংযোগ করুন।"
     appearanceDescription: থিম, পটভূমির ওয়ালপেপার, অ্যাকসেন্ট রঙ এবং ইন্টারফেস শৈলী কাস্টমাইজ করুন।
+    backupDescription: "আপনার সেটিংস ও ইনস্ট্যান্সের ব্যাকআপ তুলুন, অথবা ফাইল থেকে পুনরুদ্ধার করুন।"
     globalDescription: ডিফল্ট Java রানটাইম, মেমরি বরাদ্দ এবং JVM আর্গুমেন্ট সেট করুন।
     networkDescription: ডাউনলোড মিরর, প্রক্সি সেটিংস এবং একযোগে কাজের সীমা কনফিগার করুন।
+    privacyPresenceDescription: "এক জায়গায় টেলিমেট্রি, স্ট্রিমিং মোড এবং Discord Rich Presence পরিচালনা করুন।"
   shaderpack:
     searchTitle: শেডার প্যাক খুঁজুন
     searchDescription: Modrinth, CurseForge বা লোকাল ক্যাশ থেকে শেডার অনুসন্ধান করুন।
@@ -2897,7 +3006,9 @@ unresolvedFiles:
   via: '{source}-এর মাধ্যমে'
 upstream:
   downgrade: ডাউনগ্রেড
+  noServerFiles: এই সংস্করণের জন্য সার্ভার ফাইল নেই
   onlyShowCurrentVersion: শুধুমাত্র বর্তমান মাইনক্রাফ্ট সংস্করণ দেখান
+  serverFile: সার্ভার ফাইল
   update: আপডেট
 user:
   demo: "ডেমো"
@@ -3104,7 +3215,7 @@ bigPicture:
   newsSubtitle: সর্বশেষ Minecraft আপডেট এবং XMCL ব্লগের খবর
   newsEmpty: এই মুহূর্তে কোনো খবর উপলব্ধ নেই
   randomInstance: চমকে দিন
-  randomInstanceHint: আপনার লাইব্রেরি থেকে এলোমেলো একটি ইনস্ট্যান্সে যান
+  randomInstanceHint: আপনার লাইব্রেরি থেকে এলোমেলো একটি ইনস্ট্যান্সে যান।
   totalPlaytime: মোট খেলার সময়
   aiAssistant: AI সহকারী
   aiAssistantDesc: মড ইনস্টল করা, ক্র্যাশ ঠিক করা বা ইনস্ট্যান্স পরিচালনার জন্য AI-কে বলুন
@@ -3112,7 +3223,7 @@ bigPicture:
   selectControllerTitle: কন্ট্রোলার নির্বাচন করুন
   selectControllerHint: '{count}টি কন্ট্রোলার সংযুক্ত আছে — কোনটি বিগ পিকচার নিয়ন্ত্রণ করবে তা বেছে নিন।'
   switchController: কন্ট্রোলার বদলান
-  switchControllerHint: সক্রিয় কন্ট্রোলার বদলান
+  switchControllerHint: সক্রিয় কন্ট্রোলার বদলান।
   controllerSlot: 'কন্ট্রোলার #{index}'
   pcNoticeTitle: গেমপ্যাড ও টিভির জন্য ডিজাইন করা
   pcNoticeBody: কোনো কন্ট্রোলার শনাক্ত হয়নি। বিগ পিকচার মোড গেমপ্যাডের সাথে সবচেয়ে ভালো কাজ করে, তবে আপনি এখনও কীবোর্ড ও মাউস দিয়ে নেভিগেট করতে পারেন অথবা যেকোনো সময় ডেস্কটপ মোডে ফিরে যেতে পারেন।
@@ -3176,15 +3287,15 @@ bigPicture:
   noScreenshotsAvailable: এই ইনস্ট্যান্সে কোনো স্ক্রিনশট পাওয়া যায়নি
   noThemeBgAvailable: এই ইনস্ট্যান্সের জন্য কোনো থিম ব্যাকগ্রাউন্ড কনফিগার করা নেই
   resetDefaultBg: ডিফল্টে রিসেট করুন
-  newInstanceTitle: গেম ইনস্ট্যান্স তৈরি করুন
+  newInstanceTitle: ইনস্ট্যান্স তৈরি করুন
   newInstanceDesc: আপনার নতুন গেমের জন্য একটি মডলোডার এবং সংস্করণ বেছে নিন
   editionToggle: গেম এডিশন
   loaderTitle: মড লোডার
   mcVersion: Minecraft সংস্করণ
-  createGame: গেম তৈরি করুন
+  createGame: তৈরি করুন
   creatingGame: তৈরি হচ্ছে…
   accountSwitcherTitle: অ্যাকাউন্টসমূহ
-  accountSwitcherHint: একটি সক্রিয় অ্যাকাউন্ট বেছে নিন বা নতুন একটি যোগ করুন
+  accountSwitcherHint: একটি সক্রিয় অ্যাকাউন্ট বেছে নিন বা নতুন একটি যোগ করুন।
   currentAccount: বর্তমান
   tokenExpired: সেশনের মেয়াদ শেষ
   addAccount: নতুন অ্যাকাউন্ট যোগ করুন
@@ -3486,7 +3597,7 @@ dedicatedServer:
   lodgeBrandTitle: "Together Lodge"
   lodgeBrandSubtitle: "Pay-as-you-play dedicated cloud server with saved worlds & one-click modpack deployment."
   expectedPlayersLabel: "Expected players"
-  expectedPlayersHint: "Pick your group size — specs scale automatically"
+  expectedPlayersHint: "Pick your group size — specs scale automatically।"
   expectedPlayersRange: "{range} players"
   playerTierCampShort: "Vanilla & light mods"
   playerTierLodgeShort: "Modded & standard"
@@ -3780,3 +3891,13 @@ forgeZip:
   enable: "ZIP রিসোর্স প্যাক সূচিবদ্ধ করুন"
   description: "পরের বার চালুর সময় Java এজেন্ট ও মেমরির সূচি দিয়ে দ্রুত রিসোর্স খুঁজুন।"
   unsupported: "প্রয়োজন {loader} ও Minecraft {versions}"
+
+
+importServerModpack:
+  name: সার্ভার মডপ্যাক ইমপোর্ট করুন
+  fromFileSubtitle: "সার্ভার .zip ফাইল বেছে নিন"
+  unsupportedSource: "এই উৎসটি সার্ভার প্যাক ইমপোর্ট সমর্থন করে না।"
+
+notifier:
+  more: "আরও {count}টি বিজ্ঞপ্তি"
+  clearAll: "সব মুছুন"

@@ -61,6 +61,10 @@ function useLocalModsSearch(path: Ref<string>, runtime: Ref<InstanceData['runtim
       const obj = indices[name] || (modrinthId && indices[modrinthId]) || (curseforgeId && indices[curseforgeId])
       if (obj) {
         obj.files?.push(m)
+        // The entry icon comes from the file that created it; adopt an icon
+        // from later files when that one does not ship any, so the list row
+        // still shows the mod's own icon.
+        if (!obj.icon && m.icon) obj.icon = m.icon
         if (instanceFile) {
           if (!obj.installed.some(i => i.path === m.path)) {
             obj.installed?.push(m)
@@ -212,6 +216,37 @@ const getOptifineAsMod = () => {
   return result
 }
 
+/**
+ * Backfill cross-provider project ids from the mapping dictionary so entries
+ * that originate from different providers can be deduplicated by
+ * `useMergedProjects` (which keys on id, modrinthProjectId and
+ * curseforgeProjectId). Mutates the entries in place; returns true when any
+ * id was added.
+ */
+export function applyProjectMappingIds(
+  entries: ProjectEntry<ModFile>[],
+  mapping: Record<string, ProjectMapping>,
+): boolean {
+  let changed = false
+  for (const entry of entries) {
+    const mr = entry.modrinthProjectId || entry.modrinth?.project_id
+    const cf = entry.curseforgeProjectId ?? entry.curseforge?.id
+    const map = (mr ? mapping[mr] : undefined) || (cf !== undefined ? mapping[cf.toString()] : undefined)
+    if (!map) {
+      continue
+    }
+    if (map.modrinthId && !entry.modrinthProjectId) {
+      entry.modrinthProjectId = map.modrinthId
+      changed = true
+    }
+    if (map.curseforgeId && entry.curseforgeProjectId === undefined) {
+      entry.curseforgeProjectId = map.curseforgeId
+      changed = true
+    }
+  }
+  return changed
+}
+
 export function useModsSearch(path: Ref<string>, runtime: Ref<InstanceData['runtime']>, instanceMods: Ref<ModFile[]>, isValidating: Ref<boolean>, settings: Ref<Settings | undefined>,
   { collections, follows } = injection(kModrinthAuthenticatedAPI), searchModel: SearchModel) {
   const {
@@ -231,23 +266,39 @@ export function useModsSearch(path: Ref<string>, runtime: Ref<InstanceData['runt
 
   const loading = computed(() => loadingModrinth.value || loadingCurseforge.value || loadingCached.value || isValidating.value)
 
-  const all = useMergedProjects<ProjectEntry<ModFile>>(
-    computed(() => {
-      const view = currentView.value
-      if (view === 'local') {
-        return [instances.value, [...cachedMods.value, ...instancesAll.value]]
-      }
-      if (view === 'favorite') {
-        return [collectionItems.value, [...cachedMods.value, ...instancesAll.value]]
-      }
-      return [[
-        ...mergeSorted(modrinth.value, curseforge.value),
-        ...i18nProjects.value,
-        ...cachedMods.value,
-      ], [...instancesAll.value, ...instances.value]
-      ]
-    }),
-  )
+  const groups = computed(() => {
+    const view = currentView.value
+    if (view === 'local') {
+      return [instances.value, [...cachedMods.value, ...instancesAll.value]]
+    }
+    if (view === 'favorite') {
+      return [collectionItems.value, [...cachedMods.value, ...instancesAll.value]]
+    }
+    return [[
+      ...mergeSorted(modrinth.value, curseforge.value),
+      ...i18nProjects.value,
+      ...cachedMods.value,
+    ], [...instancesAll.value, ...instances.value]
+    ]
+  })
+
+  const { lookupBatch } = useService(ProjectMappingServiceKey)
+
+  const mapping = shallowRef<Record<string, ProjectMapping>>({})
+
+  // Backfill cross-provider ids before merging: an installed entry keyed by
+  // its Modrinth id and a market hit of the same mod keyed by its CurseForge
+  // id only dedupe once both ids are known. Enriching after the merge (as
+  // localization did) never retriggered the dedupe, so the same mod rendered
+  // twice - the installed row and its market row - for the whole session.
+  const enrichedGroups = computed(() => {
+    const [source, decorators] = groups.value
+    applyProjectMappingIds(source, mapping.value)
+    applyProjectMappingIds(decorators, mapping.value)
+    return [source, decorators] as [ProjectEntry<ModFile>[], ProjectEntry<ModFile>[]]
+  })
+
+  const all = useMergedProjects<ProjectEntry<ModFile>>(enrichedGroups)
 
   const items = useProjectsSort(
     keyword,
@@ -255,11 +306,9 @@ export function useModsSearch(path: Ref<string>, runtime: Ref<InstanceData['runt
     currentView,
   )
 
-  const { lookupBatch } = useService(ProjectMappingServiceKey)
-
-  const mapping = shallowRef<Record<string, ProjectMapping>>({})
-  watch([items, computed(() => settings.value?.locale)], ([newItems]) => {
-    const filtered = newItems
+  watch([groups, computed(() => settings.value?.locale)], ([newGroups]) => {
+    const [source, decorators] = newGroups
+    const filtered = [...source, ...decorators]
     const modrinthsToLookup = filtered.map(i => i.modrinthProjectId || i.modrinth?.project_id).filter(notNullish)
     const curseforgesToLookup = filtered.map(i => i.curseforgeProjectId || i.curseforge?.id).filter(notNullish)
 

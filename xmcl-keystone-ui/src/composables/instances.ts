@@ -5,7 +5,7 @@ import { InstanceGroupDataOrStringArray, InstanceServiceKey, InstanceState, AUTH
 import { InjectionKey, inject } from 'vue'
 import { useService } from './service'
 import { useState } from './syncableState'
-import { InstanceOrGroupData } from './instanceGroup'
+import { InstanceOrGroupData, migrateInstanceGroupLayout } from './instanceGroup'
 import { autoGroupConfig, reconcileInstanceGroups } from './instanceAutoGroup'
 import { kUserContext } from './user'
 import { useMinecraftReleaseTimes } from './version'
@@ -14,11 +14,30 @@ import { useInstanceLayoutPreferences } from './uiLayout'
 export const kInstances: InjectionKey<ReturnType<typeof useInstances>> = Symbol('Instances')
 
 /**
+ * Emits when a folder move (e.g. a rename under the managed root) remaps the
+ * selected instance path to the same instance's new folder. Views that keep
+ * their mounted page keyed on the selection path use it to hold the key
+ * steady instead of replaying the instance-switch transition.
+ */
+export const instanceSelectionMoveBus = useEventBus<{ from: string; to: string }>('instance-selection-move')
+
+/**
  * Hook of a view of all instances & some deletion/selection functions
  */
 export function useInstances() {
   const { getSharedInstancesState, persistInstanceGroups, editInstance, deleteInstance, validateInstancePath } = useService(InstanceServiceKey)
   const { initializeInstance } = useInstanceLayoutPreferences()
+  const _path = useLocalStorage('selectedInstancePath', '' as string)
+  const path = ref('')
+  // Guard against `watch(instances)` clobbering the restored selection before
+  // the async `watch(state)` initializer has finished. Without this, the
+  // instances list populates (synchronously) while `path` is still empty,
+  // causing the first instance to be selected and persisted over the real
+  // last-selected instance.
+  const initialized = ref(false)
+  // Set by `instanceMove` right before it remaps the selection, consumed by
+  // `watch(path)` so a rename remap is not recorded as an instance switch.
+  let selectionRemap: { from: string; to: string } | undefined
   const { state, isValidating, error } = useState(getSharedInstancesState, class extends InstanceState {
     constructor() {
       super()
@@ -81,6 +100,43 @@ export function useInstances() {
         ...this.instances.slice(idx + 1),
       ])
     }
+
+    override instanceMove({ from, to }: { from: string; to: string }): void {
+      // A managed-root rename moves the instance folder. The base class
+      // mutates the stored entry's `.path` in place, which the watchers
+      // cannot observe (entries are markRaw), leaving the selection on the
+      // vanished old path — the instances-list watcher would then treat it
+      // as a deletion and open the first instance instead. Swap in a fresh
+      // observable copy and remap the selection in the same tick.
+      const idx = this.instances.findIndex((i) => i.path === from)
+      if (idx === -1) return
+      const next = markRaw({ ...this.instances[idx], path: to })
+      delete this.all[from]
+      this.all[to] = next
+      this.instances = markRaw([
+        ...this.instances.slice(0, idx),
+        next,
+        ...this.instances.slice(idx + 1),
+      ])
+      // Migrate the saved sidebar layout in the same tick: the main process
+      // broadcasts the migrated `instanceGroupsSet` as a separate message,
+      // and the reconcile pass (watching `instances`) would otherwise run
+      // before it lands, treat the old path as a deletion and refile the
+      // instance somewhere else (end of the list, or an auto folder).
+      // Keeping the layout consistent here preserves the instance's folder
+      // and slot. Direct assignment mirrors the base `instanceGroupsSet`
+      // (parse + assign); the swap preserves the structure, so re-parsing
+      // would add nothing.
+      const migratedGroups = migrateInstanceGroupLayout(this.groups, from, to)
+      if (migratedGroups) {
+        this.groups = migratedGroups
+      }
+      if (path.value === from) {
+        selectionRemap = { from, to }
+        path.value = to
+        instanceSelectionMoveBus.emit({ from, to })
+      }
+    }
   })
   const userContext = inject(kUserContext)
   const userProfile = userContext?.userProfile
@@ -126,21 +182,17 @@ export function useInstances() {
         return dir.name
       }
     }
+    // Default layout (.../instances/<Name>, .../server_instances/<Name>): the
+    // parent component is the generic root folder ("instances",
+    // "server_instances", ...) and carries no distinguishing information —
+    // an "(instances)" suffix helped nobody. Use the instance's own folder
+    // name when it differs from the display name (colliding folders get a
+    // numeric suffix), otherwise no suffix at all.
     const parts = instance.path.replace(/\\/g, '/').replace(/\/+$/, '').split('/').filter(Boolean)
-    if (parts.length >= 3 && parts[parts.length - 2].toLowerCase() === 'instances') {
-      return parts[parts.length - 3]
-    }
-    return parts.length >= 2 ? parts[parts.length - 2] : instance.path
+    const own = parts[parts.length - 1]
+    if (own && own.toLowerCase() !== key) return own
+    return undefined
   }
-
-  const _path = useLocalStorage('selectedInstancePath', '' as string)
-  const path = ref('')
-  // Guard against `watch(instances)` clobbering the restored selection before
-  // the async `watch(state)` initializer has finished. Without this, the
-  // instances list populates (synchronously) while `path` is still empty,
-  // causing the first instance to be selected and persisted over the real
-  // last-selected instance.
-  const initialized = ref(false)
 
   const migrationBus = useEventBus<{ oldRoot: string; newRoot: string }>('migration')
 
@@ -160,10 +212,10 @@ export function useInstances() {
       resolution: options.resolution ? JSON.parse(JSON.stringify(options.resolution)) : options.resolution,
     })
   }
-  async function remove(instancePath: string, deleteData = true) {
+  async function remove(instancePath: string, deleteData = true, savesAction?: 'moveToShared' | 'delete') {
     const index = instances.value.findIndex(i => i.path === instancePath)
     const lastSelected = path.value
-    await deleteInstance(instancePath, deleteData)
+    await deleteInstance(instancePath, deleteData, savesAction)
     if (instancePath === lastSelected) {
       path.value = instances.value[Math.max(index - 1, 0)]?.path ?? ''
     }
@@ -203,7 +255,11 @@ export function useInstances() {
     }
   })
   watch(path, (newPath, oldPath) => {
-    if (initialized.value && oldPath && newPath && newPath !== oldPath) {
+    // A rename remap keeps the same instance selected; only a real switch
+    // counts as an instance-switch journey action.
+    const isMoveRemap = !!selectionRemap && selectionRemap.from === oldPath && selectionRemap.to === newPath
+    selectionRemap = undefined
+    if (initialized.value && oldPath && newPath && newPath !== oldPath && !isMoveRemap) {
       uiJourney.recordAction('instance.switch')
     }
     if (newPath !== _path.value) {
@@ -211,9 +267,19 @@ export function useInstances() {
       _path.value = newPath
     }
     if (!newPath) return
-    editInstance({
+    // Selecting instances rapidly should not enqueue a disk-backed edit for
+    // every intermediate selection. The access timestamp is informational;
+    // refreshing it once per minute preserves its meaning while avoiding
+    // repeated IPC + instance.json writes during quick navigation.
+    const selected = state.value?.all[newPath]
+    const now = Date.now()
+    if (selected && now - (selected.lastAccessDate || 0) < 60_000) return
+    void editInstance({
       instancePath: newPath,
-      lastAccessDate: Date.now(),
+      lastAccessDate: now,
+    }).catch(() => {
+      // Selection must remain responsive if this non-critical timestamp
+      // update fails; the next selection after the throttle window retries.
     })
   })
 
