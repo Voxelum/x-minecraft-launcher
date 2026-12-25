@@ -10,11 +10,19 @@
     <HomeHeader v-else class="sticky top-0 z-20" :scrolled="!arrivedState.top" />
 
     <!-- This is to fix strange hover color issue... -->
-    <router-view v-slot="{ Component }">
-      <transition name="view-fade" mode="out-in" @after-enter="end" @leave="start">
-        <component :is="Component" v-if="pageVisible" :key="viewKey" />
-      </transition>
-    </router-view>
+    <!-- The leaving page is taken out of flow (see .view-fade-leave-active)
+         so the crossfade cannot stack both pages in the column. <Transition
+         mode="out-in"> is not an option: when its placeholder render unmounts
+         the leaving child without running the leave hook, afterLeave never
+         fires, isLeaving stays true, and every later render returns the
+         placeholder — a permanently blank page body. -->
+    <div class="relative flex min-h-0 flex-1 flex-col">
+      <router-view v-slot="{ Component }">
+        <transition name="view-fade" @after-enter="end" @leave="start">
+          <component :is="Component" v-if="pageVisible" :key="viewKey" />
+        </transition>
+      </router-view>
+    </div>
 
     <HomeDropModpackDialog />
     <HomeLaunchMultiInstanceDialog />
@@ -219,6 +227,15 @@ provide('scrollElement', containerRef)
 .view-fade-enter-from,
 .view-fade-leave-to {
   opacity: 0;
+}
+
+/* Default (non out-in) mode overlaps leave and enter; keeping the leaving
+   page out of flow stops the two pages from stacking in the column while
+   the crossfade runs. */
+.view-fade-leave-active {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
 }
 
 .home-page::-webkit-scrollbar-track {
