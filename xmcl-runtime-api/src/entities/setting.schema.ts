@@ -110,7 +110,7 @@ export const SettingSchema = z.object({
   /** Linux titlebar setting */
   linuxTitlebar: z.boolean().catch(false),
   /** Show the recorded modpack version after the instance name in the sidebar. */
-  sidebarModpackVersion: z.boolean().catch(false),
+  sidebarModpackVersion: z.boolean().catch(true),
   /** Enable dedicated GPU optimization */
   enableDedicatedGPUOptimization: z.boolean().catch(true),
   /** Enable OS-level process sandboxing for Minecraft via modrinth-sandbox */

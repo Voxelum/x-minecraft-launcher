@@ -38,7 +38,7 @@ export class Settings implements SettingSchema {
   agentModel = DEFAULT_AGENT_MODEL
   agentApi: AgentProviderApi = DEFAULT_AGENT_API
   linuxTitlebar = false
-  sidebarModpackVersion = false
+  sidebarModpackVersion = true
   windowTranslucent = false
   quickActionShortcut = ''
   agentControlEnabled = true

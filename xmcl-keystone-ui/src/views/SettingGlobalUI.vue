@@ -270,7 +270,7 @@ const linuxTitlebar = computed({
   set: (v) => state.value?.linuxTitlebarSet(v),
 })
 const sidebarModpackVersion = computed({
-  get: () => state.value?.sidebarModpackVersion ?? false,
+  get: () => state.value?.sidebarModpackVersion ?? true,
   set: (v) => state.value?.sidebarModpackVersionSet(v),
 })
 

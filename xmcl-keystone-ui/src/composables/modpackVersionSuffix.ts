@@ -30,7 +30,7 @@ const modpackVersions = shallowReactive(new Map<string, string>())
 export function useModpackVersionSuffix(path: Ref<string>, instance: Ref<{ path: string } | undefined>) {
   const { getInstanceModpackMetadata } = useService(InstanceServiceKey)
   const { state: settingsState } = injection(kSettingsState)
-  const enabled = computed(() => settingsState.value?.sidebarModpackVersion ?? false)
+  const enabled = computed(() => settingsState.value?.sidebarModpackVersion ?? true)
 
   async function refresh() {
     const instancePath = path.value
