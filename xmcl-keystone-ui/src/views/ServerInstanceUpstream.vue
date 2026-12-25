@@ -1,12 +1,17 @@
 <template>
-  <HomeUpstreamCurseforge
-    v-if="upstream?.type === 'curseforge-modpack'"
-    :id="upstream.modId"
-  />
-  <HomeUpstreamModrinth
-    v-else-if="upstream?.type === 'modrinth-modpack'"
-    :id="upstream.projectId"
-  />
+  <!-- Same content container as the dedicated-server console page so the
+       list keeps the page family spacing (top gap below the sticky tab
+       bar, capped width, bottom breathing room). -->
+  <main class="mx-auto w-full max-w-[88rem] px-4 pb-8 pt-3">
+    <HomeUpstreamCurseforge
+      v-if="upstream?.type === 'curseforge-modpack'"
+      :id="upstream.modId"
+    />
+    <HomeUpstreamModrinth
+      v-else-if="upstream?.type === 'modrinth-modpack'"
+      :id="upstream.projectId"
+    />
+  </main>
 </template>
 
 <script lang="ts" setup>
