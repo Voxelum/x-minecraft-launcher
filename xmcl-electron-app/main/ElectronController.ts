@@ -9,8 +9,9 @@ import loggerWinUrl from '@renderer/logger.html'
 import migrateWinUrl from '@renderer/migration.html'
 import { parseOAuthRedirect } from '@xmcl/runtime/user/accountSystems/oauthRedirect'
 import { normalizeMicrosoftWebViewLoadError } from '@xmcl/runtime/user/accountSystems/MicrosoftAuthErrors'
-import { InstalledAppManifest, Settings } from '@xmcl/runtime-api'
+import { InstalledAppManifest, Settings, commands as defaultCommands } from '@xmcl/runtime-api'
 import { Client, LauncherAppController, MicrosoftAuthTelemetryEvent } from '@xmcl/runtime/app'
+import { shouldDeferWindow } from '@xmcl/runtime/commands/cliDriver'
 import { Logger } from '@xmcl/runtime/infra'
 import { kSettings } from '@xmcl/runtime/settings'
 import { BrowserWindow, Event, HandlerDetails, type IpcMainInvokeEvent, Session, Tray, WebContents, app, dialog, ipcMain, nativeTheme, protocol, shell } from 'electron'
@@ -132,15 +133,18 @@ export class ElectronController implements LauncherAppController {
     })
 
     this.app.on('second-instance', (argv?: string[]) => {
-      if (this.parking) {
-        if (this.mainWin) {
-          if (this.mainWin.isMinimized()) {
-            this.mainWin.restore()
-          } else if (!this.mainWin.isVisible()) {
-            this.mainWin.show()
-          }
-          this.mainWin.focus()
+      if (Array.isArray(argv) && shouldDeferWindow(argv, defaultCommands)) {
+        return
+      }
+      if (!this.mainWin || this.mainWin.isDestroyed()) {
+        this.requireFocus()
+      } else if (this.parking) {
+        if (this.mainWin.isMinimized()) {
+          this.mainWin.restore()
+        } else if (!this.mainWin.isVisible()) {
+          this.mainWin.show()
         }
+        this.mainWin.focus()
       }
       if (Array.isArray(argv) && (argv.includes('--big-picture') || argv.includes('--gamepad'))) {
         if (this.mainWin && !this.mainWin.isDestroyed()) {
@@ -260,14 +264,19 @@ export class ElectronController implements LauncherAppController {
 
   async activate(manifest: InstalledAppManifest, isBootstrap = false): Promise<void> {
     this.logger.log(`Activate app ${manifest.name} ${manifest.url}`)
+    this.activatedManifest = manifest
+
+    if (this.app.deferredWindowOpen && !isBootstrap) {
+      app.dock?.hide()
+      this.app.emit('app-booted', manifest)
+      return
+    }
+
     this.parking = true
 
-    // close the old window
     if (this.mainWin && !this.mainWin.isDestroyed()) {
       this.mainWin.close()
     }
-
-    this.activatedManifest = manifest
 
     try {
       await this.createAppWindow(isBootstrap)
@@ -467,12 +476,20 @@ export class ElectronController implements LauncherAppController {
   }
 
   requireFocus(): void {
-    if (this.mainWin) {
+    this.app.deferredWindowOpen = false
+    app.dock?.show()
+    if (this.mainWin && !this.mainWin.isDestroyed()) {
+      if (this.mainWin.isMinimized()) {
+        this.mainWin.restore()
+      }
       if (!this.mainWin.isVisible()) {
         this.mainWin.show()
-      } else {
-        this.mainWin.focus()
       }
+      this.mainWin.focus()
+    } else if (this.activatedManifest) {
+      void this.activate(this.activatedManifest, false).catch((e) => {
+        this.logger.error(e)
+      })
     } else if (this.loggerWin) {
       this.loggerWin.focus()
     }

@@ -9,7 +9,8 @@ import createDesktopShortcut, { type ShortcutOptions } from 'create-desktop-shor
 import vbTextContent from 'create-desktop-shortcuts/src/windows.vbs'
 import { randomUUID } from 'crypto'
 import { constants, existsSync } from 'fs'
-import { access, stat, writeFile } from 'fs-extra'
+import { access, chmod, copyFile, stat, writeFile } from 'fs-extra'
+import { buildLinuxDesktopEntry, buildMacOsInfoPlist, buildMacOsLaunchScript, buildWindowsLaunchArgs } from './shortcut'
 import { basename, dirname, join } from 'path'
 import { Readable } from 'stream'
 import { finished } from 'stream/promises'
@@ -896,43 +897,70 @@ export class LaunchService extends AbstractService implements ILaunchService {
       }
     }
 
-    const shortcutOptions: ShortcutOptions = {}
-
-    const launchArgs = IS_DEV
-      ? `"${process.argv[1]}" launch "${options.userId}" "${options.instancePath}"`
-      : `launch "${options.userId}" "${options.instancePath}"`
+    const shortcutInput = {
+      execPath: process.execPath,
+      instancePath: options.instancePath,
+      userId: options.userId,
+      isDev: IS_DEV,
+      devEntry: process.argv[1],
+      appImagePath: process.env.APPIMAGE,
+      flatpakId: process.env.FLATPAK_ID,
+    }
 
     if (process.platform === 'win32') {
       const c = vbTextContent
       const vbPath = join(this.app.appDataPath, 'vbscript.vbs')
       await writeFile(vbPath, c, { encoding: 'utf-8' })
-      shortcutOptions.windows = {
-        VBScriptPath: vbPath,
-        filePath: process.execPath,
-        outputPath: dirname(options.destination),
-        name: basename(options.destination),
-        icon: instanceIcoPath,
-        arguments: launchArgs,
+      const shortcutOptions: ShortcutOptions = {
+        windows: {
+          VBScriptPath: vbPath,
+          filePath: process.execPath,
+          outputPath: dirname(options.destination),
+          name: basename(options.destination),
+          icon: instanceIcoPath,
+          arguments: buildWindowsLaunchArgs(shortcutInput),
+        },
       }
       if (!existsSync(shortcutOptions.windows!.icon!)) {
-        delete shortcutOptions.windows.icon
+        delete shortcutOptions.windows!.icon
       }
-    } else {
-      const outputDir = dirname(options.destination)
-      const absoluteOutputDir = require("path").resolve(outputDir)
-      await ensureDir(absoluteOutputDir)
-      shortcutOptions.linux = {
-        filePath: process.execPath,
-        outputPath: absoluteOutputDir,
-        name: basename(options.destination),
-        icon: instanceIcoPath,
-        arguments: launchArgs,
-      }
-      if (!existsSync(shortcutOptions.linux!.icon!)) {
-        delete shortcutOptions.linux.icon
-      }
-    }
+      createDesktopShortcut(shortcutOptions)
+    } else if (process.platform === 'darwin') {
+      const appBundlePath = options.destination.endsWith('.app')
+        ? options.destination
+        : `${options.destination}.app`
+      const contentsDir = join(appBundlePath, 'Contents')
+      const macOsDir = join(contentsDir, 'MacOS')
+      const resourcesDir = join(contentsDir, 'Resources')
+      await ensureDir(macOsDir)
+      await ensureDir(resourcesDir)
 
-    createDesktopShortcut(shortcutOptions)
+      let iconFileName: string | undefined
+      if (existsSync(instanceIcoPath)) {
+        iconFileName = basename(instanceIcoPath)
+        await copyFile(instanceIcoPath, join(resourcesDir, iconFileName))
+      }
+
+      const launchScriptPath = join(macOsDir, 'launch')
+      await writeFile(launchScriptPath, buildMacOsLaunchScript(shortcutInput), { encoding: 'utf-8' })
+      await chmod(launchScriptPath, 0o755)
+      await writeFile(
+        join(contentsDir, 'Info.plist'),
+        buildMacOsInfoPlist(basename(appBundlePath), iconFileName),
+        { encoding: 'utf-8' },
+      )
+    } else {
+      const desktopPath = options.destination.endsWith('.desktop')
+        ? options.destination
+        : `${options.destination}.desktop`
+      await ensureDir(dirname(desktopPath))
+      const content = buildLinuxDesktopEntry({
+        ...shortcutInput,
+        name: basename(desktopPath),
+        iconPath: existsSync(instanceIcoPath) ? instanceIcoPath : undefined,
+      })
+      await writeFile(desktopPath, content, { encoding: 'utf-8' })
+      await chmod(desktopPath, 0o755)
+    }
   }
 }

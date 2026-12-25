@@ -42,8 +42,35 @@ export interface RunCliOptions {
  * it through the {@link BackendCommandHost} and emit output. Errors are
  * caught and rendered in the format requested by `--json`.
  */
+export function normalizeLegacyShortcutArgv(argv: ReadonlyArray<string>): string[] {
+  const result = [...argv]
+  const launchIdx = result.indexOf('launch')
+  if (launchIdx === -1) return result
+
+  const tail = result.slice(launchIdx + 1)
+  if (
+    tail.length === 2 &&
+    !tail[0].startsWith('-') &&
+    !tail[1].startsWith('-') &&
+    !tail[0].includes('/') &&
+    !tail[0].includes('\\') &&
+    (tail[1].includes('/') || tail[1].includes('\\'))
+  ) {
+    const [userId, instancePath] = tail
+    const prefix = result.slice(0, launchIdx)
+    const normalized = [...prefix]
+    if (!normalized.includes('--no-window')) {
+      normalized.push('--no-window')
+    }
+    normalized.push('launch', instancePath, '--user', userId)
+    return normalized
+  }
+
+  return result
+}
+
 export async function runCli(host: BackendCommandHost, opts: RunCliOptions = {}): Promise<CliRunResult> {
-  const argv = opts.argv ?? process.argv
+  const argv = normalizeLegacyShortcutArgv(opts.argv ?? process.argv)
   const registry = opts.registry ?? host.registry
   const programName = opts.programName ?? 'xmcl'
   const logger = opts.logger
@@ -124,7 +151,7 @@ function printError(out: ReturnType<typeof createStdoutOutput>, commandId: strin
  * command name appears in argv. Used by the host to defer window creation.
  */
 export function shouldDeferWindow(argv: ReadonlyArray<string>, registry: CommandRegistry): boolean {
-  const parsed = parseCli(argv, registry)
+  const parsed = parseCli(normalizeLegacyShortcutArgv(argv), registry)
   if (parsed.globals.noWindow) return true
   return parsed.kind === 'command' || parsed.kind === 'help' || parsed.kind === 'help-command' || parsed.kind === 'version'
 }
