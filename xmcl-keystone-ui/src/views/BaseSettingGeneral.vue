@@ -45,6 +45,7 @@
           variant="outlined"
           density="compact"
           hide-details
+          :disabled="nameEditLocked"
           :placeholder="isBedrock ? t('instances.editionBedrock') : `Minecraft ${data.runtime.minecraft}`"
         />
       </template>
@@ -117,6 +118,8 @@ import SettingItemCheckbox from '@/components/SettingItemCheckbox.vue'
 import { useQuery } from '@/composables/query'
 import { kInstance } from '@/composables/instance'
 import { kInstanceLaunch } from '@/composables/instanceLaunch'
+import { kInstanceLaunchCoordinator } from '@/composables/instanceLaunchCoordinator'
+import { useRunningServers } from '@/composables/runningServers'
 import { useGamepadAction } from '@/composables/gamepad'
 import { kUserContext } from '@/composables/user'
 import { vSharedTooltip } from '@/directives/sharedTooltip'
@@ -146,6 +149,15 @@ const {
 } = injection(InstanceEditInjectionKey)
 const { userProfile } = injection(kUserContext)
 const { instance } = injection(kInstance)
+const { isLaunching, isRunning } = injection(kInstanceLaunchCoordinator)
+const { isServerRunning } = useRunningServers()
+// Renaming remaps the instance folder, so it must never happen while a
+// launch/install pipeline or a running process owns the directory; the
+// sidebar shows the same busy states on the instance row.
+const nameEditLocked = computed(() => {
+  const p = instance.value.path
+  return isLaunching(p) || isRunning(p) || isServerRunning(p)
+})
 const isBedrock = computed(() => instance.value.edition === 'bedrock')
 const isStandaloneServer = computed(() => instance.value.instanceType === 'serverInstance')
 
