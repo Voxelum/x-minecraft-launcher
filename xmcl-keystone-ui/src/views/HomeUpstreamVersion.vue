@@ -94,7 +94,7 @@
         {{ getDateString(version.datePublished, { timeStyle: 'short', dateStyle: 'long' }) }}
       </span>
       <span
-        v-if="version.isServerFile"
+        v-if="version.isServerFile || version.serverPackAvailable === true"
         class="upstream-version__chip"
       >
         <v-icon size="14" class="material-icons-outlined">dns</v-icon>
@@ -152,8 +152,8 @@ export interface ProjectVersionProps {
   isServerFile?: boolean
   /** Release file id the server-file row belongs to (upstream tracking). */
   parentFileId?: string
-  /** Pack-version label of the parent release, recorded when updating from a server-file row. */
-  parentVersionLabel?: string
+  /** Pack-version label recorded when this row installs; independent of the display name. */
+  versionLabel?: string
 }
 
 const props = defineProps<{

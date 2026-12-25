@@ -49,9 +49,10 @@ const currentVersion = computed(() => {
   if (!val || val.type !== 'curseforge-modpack') return undefined
   const ver = files.value?.data?.find(v => v.id === val?.fileId)
   if (!ver) return undefined
+  const packFile = canonicalServerFile(ver)
   const result: ProjectVersionProps = reactive({
     id: ver.id.toString(),
-    name: ver.displayName,
+    name: packFile ? `${ver.displayName} (${packFile.displayName})` : ver.displayName,
     versionType: ver.releaseType === 1 ? 'release' : ver.releaseType === 2 ? 'beta' : 'alpha',
     versionNumber: ver.fileName,
     loaders: getCursforgeFileModLoaders(ver),
@@ -59,6 +60,7 @@ const currentVersion = computed(() => {
     datePublished: (ver.fileDate),
     downloads: ver.downloadCount,
     serverPackAvailable: isServerTarget.value ? !!ver.serverPackFileId : undefined,
+    versionLabel: serverPackVersionLabel(ver.displayName),
     changelog: changelogsThrottled.value[ver.id] ?? '',
   })
   return result
@@ -68,43 +70,51 @@ const onlyCurrentVersion = useLocalStorage(computed(() => `instanceUpstreamOnlyS
 
 // CurseForge's file listing omits server-pack entries; a release links its
 // server files via serverPackFileId and alternateFileId. For server targets,
-// linked files beyond the canonical server pack get their own rows (mirroring
-// the CurseForge file page's additional files), with their metadata fetched
-// per id like the changelogs above.
-const altServerFiles = shallowRef({} as Record<string, CurseforgeFile>)
-const altServerFilesInFlight = new Set<number>()
+// every row names itself "version (server file)": release rows append their
+// canonical pack, additional linked files get their own rows (mirroring the
+// CurseForge file page). The linked files' metadata is fetched per id.
+const serverFileMeta = shallowRef({} as Record<string, CurseforgeFile>)
+const serverFileMetaInFlight = new Set<number>()
+function validServerFileId(id: number | undefined): id is number {
+  return Number.isSafeInteger(id) && !!id && id > 0
+}
 function linkedServerFileIds(d: CurseforgeFile): number[] {
   if (!isServerTarget.value) return []
-  const pack = d.serverPackFileId
-  const alt = d.alternateFileId
-  if (!Number.isSafeInteger(pack) || !pack || pack <= 0) return []
-  if (!Number.isSafeInteger(alt) || !alt || alt <= 0) return []
-  if (alt === pack || alt === d.id) return []
-  return [alt]
+  return [...new Set([d.serverPackFileId, d.alternateFileId]
+    .filter((id): id is number => validServerFileId(id) && id !== d.id))]
 }
-const altServerFileIds = computed(() => {
+const linkedServerFileIdList = computed(() => {
   const ids: number[] = []
   for (const d of files.value?.data || []) ids.push(...linkedServerFileIds(d))
   return ids
 })
-watch(altServerFileIds, (ids) => {
-  for (const altId of ids) {
-    const key = altId.toString()
-    if (altServerFiles.value[key] || altServerFilesInFlight.has(altId)) continue
-    altServerFilesInFlight.add(altId)
-    clientCurseforgeV1.getModFile(props.id, altId)
+watch(linkedServerFileIdList, (ids) => {
+  for (const fileId of ids) {
+    const key = fileId.toString()
+    if (serverFileMeta.value[key] || serverFileMetaInFlight.has(fileId)) continue
+    serverFileMetaInFlight.add(fileId)
+    clientCurseforgeV1.getModFile(props.id, fileId)
       .then((file) => {
-        if (file.id === altId && file.modId === props.id) {
-          altServerFiles.value = { ...altServerFiles.value, [key]: markRaw(file) }
+        if (file.id === fileId && file.modId === props.id) {
+          serverFileMeta.value = { ...serverFileMeta.value, [key]: markRaw(file) }
         }
       })
       .catch(() => undefined)
-      .finally(() => altServerFilesInFlight.delete(altId))
+      .finally(() => serverFileMetaInFlight.delete(fileId))
   }
 }, { immediate: true })
-function extraServerFile(d: CurseforgeFile): CurseforgeFile | undefined {
-  const [altId] = linkedServerFileIds(d)
-  return altId === undefined ? undefined : altServerFiles.value[altId.toString()]
+/** The release's canonical server-pack file, once its metadata loaded. */
+function canonicalServerFile(d: CurseforgeFile): CurseforgeFile | undefined {
+  const pack = d.serverPackFileId
+  if (!validServerFileId(pack) || pack === d.id) return undefined
+  return serverFileMeta.value[pack.toString()]
+}
+/** The additional linked server file, when it differs from the canonical pack. */
+function alternateServerFile(d: CurseforgeFile): CurseforgeFile | undefined {
+  const pack = d.serverPackFileId
+  const alt = d.alternateFileId
+  if (!validServerFileId(pack) || !validServerFileId(alt) || alt === pack || alt === d.id) return undefined
+  return serverFileMeta.value[alt.toString()]
 }
 
 const items = computed(() => {
@@ -120,9 +130,10 @@ const items = computed(() => {
       if (!result[date]) {
         result[date] = []
       }
+      const packFile = canonicalServerFile(d)
       result[date].push(markRaw({
         id: d.id.toString(),
-        name: d.displayName,
+        name: packFile ? `${d.displayName} (${packFile.displayName})` : d.displayName,
         versionType: d?.releaseType === 1 ? 'release' : d?.releaseType === 2 ? 'beta' : 'alpha',
         versionNumber: d.fileName,
         loaders: getCursforgeFileModLoaders(d),
@@ -130,19 +141,20 @@ const items = computed(() => {
         datePublished: (d.fileDate),
         downloads: d.downloadCount,
         serverPackAvailable: isServerTarget.value ? !!d.serverPackFileId : undefined,
+        versionLabel: serverPackVersionLabel(d.displayName),
         changelog: changelogsThrottled.value[d.id] || '',
       }))
     }
     // Additional server files linked to the release (beyond the canonical
     // server pack) get their own rows for server targets.
-    const extra = extraServerFile(d)
+    const extra = alternateServerFile(d)
     if (extra) {
       if (!result[date]) {
         result[date] = []
       }
       result[date].push(markRaw({
         id: extra.id.toString(),
-        name: extra.displayName,
+        name: `${d.displayName} (${extra.displayName})`,
         versionType: extra.releaseType === 1 ? 'release' : extra.releaseType === 2 ? 'beta' : 'alpha',
         versionNumber: extra.fileName,
         loaders: getCursforgeFileModLoaders(extra),
@@ -153,7 +165,7 @@ const items = computed(() => {
         changelog: '',
         isServerFile: true,
         parentFileId: d.id.toString(),
-        parentVersionLabel: serverPackVersionLabel(d.displayName),
+        versionLabel: serverPackVersionLabel(d.displayName),
       }))
     }
   }
@@ -219,7 +231,7 @@ async function updateServerVersion(v: ProjectVersionProps) {
       ? await downloadCurseforgeServerFile(Number(props.id), Number(v.id))
       : await downloadCurseforgeServerPack(Number(props.id), Number(v.id))
     await updateServerInstance(modpack, instance.value.path, {
-      version: v.parentVersionLabel ?? serverPackVersionLabel(v.name),
+      version: v.versionLabel ?? serverPackVersionLabel(v.name),
     })
     instanceModpackVersionBus.emit(instance.value.path)
   } catch (e) {
