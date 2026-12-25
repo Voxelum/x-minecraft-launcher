@@ -486,6 +486,7 @@ import { useNotifier } from '@/composables/notifier'
 import { vSharedTooltip } from '@/directives/sharedTooltip'
 import { useServerSetupLog } from '@/composables/serverSetupLog'
 import { isServerLaunching, markServerLaunching, unmarkServerLaunching } from '@/composables/runningServers'
+import { pruneServerControlState, useServerControlState } from '@/composables/serverControlState'
 import { createServerLogStore, type ServerLogLine, type ServerLogLineKind, type ServerLogLineLevel } from '@/composables/serverLogStore'
 import { useService } from '@/composables/service'
 import { useMinecraftProtocol } from '@/composables/protocol'
@@ -545,7 +546,23 @@ useGamepadAction('X', {
 // Server List Ping probe below, which is the actual readiness gate.
 const pid = ref<number>()
 const serverReady = ref(false)
-const serverStopping = ref(false)
+// Stop / force-stop / install state lives in the module-level registry so it
+// survives tab switches: the process and the provisioning keep running while
+// this page is unmounted.
+const {
+  serverStopping,
+  forceStopVisible,
+  serverInstalling,
+  scheduleForceStop,
+  cancelForceStop,
+} = useServerControlState(path)
+// The force-stop escape hatch belongs to the running process, not to this
+// mount: drop the grace period as soon as the process is gone, and forget
+// entries of instances that no longer exist.
+watch(pid, (p) => {
+  if (!p) cancelForceStop()
+})
+watch(instances, (list) => pruneServerControlState(list.map((i) => i.path)), { immediate: true })
 const busy = ref(false)
 const eula = ref(false)
 // The checkbox stays disabled until the EULA state has actually been read,
@@ -609,7 +626,6 @@ const setupAlertText = computed(() => {
   }
 })
 
-const serverInstalling = ref(false)
 // Pre-spawn provisioning outlives this component: the module-level launching
 // registry keeps the indicator alive across tab/instance switches, where the
 // local refs above would reset.
@@ -702,11 +718,6 @@ watch(pid, (value) => {
 // Crash / failed-start banner. Raised by fatal startup log patterns and by
 // unexpected non-zero exits that were not a user-initiated stop.
 const startupFailed = ref(false)
-// A graceful `stop` can hang on a modded server; after a grace period,
-// offer the process-tree kill as an escape hatch.
-const forceStopVisible = ref(false)
-const FORCE_STOP_GRACE_MS = 5_000
-let forceStopTimer: ReturnType<typeof setTimeout> | undefined
 // Listen port resolved from server.properties (vanilla default when unset).
 const DEFAULT_SERVER_PORT = 25565
 const serverPort = ref(DEFAULT_SERVER_PORT)
@@ -1202,19 +1213,6 @@ function markStartupFailed() {
   readyProbe.stop()
 }
 
-function scheduleForceStop() {
-  if (forceStopTimer) clearTimeout(forceStopTimer)
-  forceStopTimer = setTimeout(() => {
-    forceStopVisible.value = true
-  }, FORCE_STOP_GRACE_MS)
-}
-
-function cancelForceStop() {
-  if (forceStopTimer) clearTimeout(forceStopTimer)
-  forceStopTimer = undefined
-  forceStopVisible.value = false
-}
-
 async function forceStop() {
   if (!pid.value) return
   // Mark as stopping so the unexpected-exit detection does not treat the
@@ -1254,6 +1252,7 @@ function resetServerState() {
   pid.value = undefined
   serverReady.value = false
   serverStopping.value = false
+  cancelForceStop()
   statusProbed.value = false
   setupState.value = undefined
   startupFailed.value = false
@@ -1488,7 +1487,10 @@ service.on('minecraft-exit', onExit)
 onBeforeUnmount(() => {
   if (flushTimer) clearTimeout(flushTimer)
   if (logSearchDebounceTimer) clearTimeout(logSearchDebounceTimer)
-  if (forceStopTimer) clearTimeout(forceStopTimer)
+  // The force-stop grace timer is module-level on purpose: it must fire
+  // (and stay visible after remount) while the stop is in flight across a
+  // tab switch. It is cancelled when the process exits, on reset, and for
+  // deleted instances.
   readyProbe.stop()
   service.removeListener('server-setup-output', onSetupOutput)
   service.removeListener('minecraft-start', onStart)
