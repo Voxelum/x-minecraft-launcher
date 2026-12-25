@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { useService } from '@/composables'
-import { getCurseforgeProjectFilesModel, getCurseforgeProjectModel, useCurseforgeUpstreamHeader } from '@/composables/curseforge'
+import { getCurseforgeProjectFilesModel, getCurseforgeProjectModel, serverPackVersionLabel, useCurseforgeUpstreamHeader } from '@/composables/curseforge'
 import { getCurseforgeChangelogModel } from '@/composables/curseforgeChangelog'
 import { useDateString } from '@/composables/date'
 import { classifyRendererErrorReason, createFunnelContext, trackFunnelStep } from '@/funnelTelemetry'
@@ -60,7 +60,7 @@ const currentVersion = computed(() => {
     datePublished: (ver.fileDate),
     downloads: ver.downloadCount,
     serverPackAvailable: isServerTarget.value ? !!ver.serverPackFileId : undefined,
-    versionLabel: serverPackVersionLabel(ver.displayName),
+    versionLabel: serverPackVersionLabel(project.value?.name, ver.displayName),
     changelog: changelogsThrottled.value[ver.id] ?? '',
   })
   return result
@@ -141,7 +141,7 @@ const items = computed(() => {
         datePublished: (d.fileDate),
         downloads: d.downloadCount,
         serverPackAvailable: isServerTarget.value ? !!d.serverPackFileId : undefined,
-        versionLabel: serverPackVersionLabel(d.displayName),
+        versionLabel: serverPackVersionLabel(project.value?.name, d.displayName),
         changelog: changelogsThrottled.value[d.id] || '',
       }))
     }
@@ -165,7 +165,7 @@ const items = computed(() => {
         changelog: '',
         isServerFile: true,
         parentFileId: d.id.toString(),
-        versionLabel: serverPackVersionLabel(d.displayName),
+        versionLabel: serverPackVersionLabel(project.value?.name, d.displayName),
       }))
     }
   }
@@ -231,21 +231,12 @@ async function updateServerVersion(v: ProjectVersionProps) {
       ? await downloadCurseforgeServerFile(Number(props.id), Number(v.id))
       : await downloadCurseforgeServerPack(Number(props.id), Number(v.id))
     await updateServerInstance(modpack, instance.value.path, {
-      version: v.versionLabel ?? serverPackVersionLabel(v.name),
+      version: v.versionLabel ?? serverPackVersionLabel(project.value?.name, v.name),
     })
     instanceModpackVersionBus.emit(instance.value.path)
   } catch (e) {
     notify({ level: 'error', title: t('server.installPack'), body: getErrorMessage(e) })
   }
-}
-
-function serverPackVersionLabel(displayName: string): string {
-  const projectName = project.value?.name
-  const name = displayName.trim()
-  if (projectName && name.toLowerCase().startsWith(projectName.toLowerCase())) {
-    return name.slice(projectName.length).trim() || name
-  }
-  return name
 }
 
 const { show: showAddInstanceDialog } = useDialog(AddInstanceDialogKey)
@@ -257,8 +248,8 @@ const onDuplicate = async (v: ProjectVersionProps) => {
     duplicating.value = true
     try {
       const path = v.isServerFile
-        ? await installCurseforgeServerFile(Number(props.id), Number(v.id), Number(v.parentFileId))
-        : await installCurseforgeServerPack(Number(props.id), Number(v.id))
+        ? await installCurseforgeServerFile(Number(props.id), Number(v.id), Number(v.parentFileId), { version: v.versionLabel ?? serverPackVersionLabel(project.value?.name, v.name) })
+        : await installCurseforgeServerPack(Number(props.id), Number(v.id), { version: v.versionLabel ?? serverPackVersionLabel(project.value?.name, v.name) })
       selectedInstance.value = path
       await router.push('/server-instance')
     } catch (e) {

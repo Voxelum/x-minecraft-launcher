@@ -12,6 +12,7 @@ import {
   ServerInstanceSchema,
   type EditInstanceOptions,
   DuplicateInstanceTrackerEvents,
+  type InstanceUpstream,
 } from '@xmcl/instance'
 import {
   InstanceGroupDataOrStringArray,
@@ -28,6 +29,28 @@ import {
   type InstanceService as IInstanceService,
   type SharedState,
 } from '@xmcl/runtime-api'
+
+/**
+ * Upstream identity meaning "the same pack release": client and server
+ * installs of one release share the release's upstream id (the market file
+ * differs per side, the release id does not). Version inheritance must not
+ * cross releases — an older release's server install would otherwise inherit
+ * a newer sibling's recorded label and show the wrong version suffix.
+ */
+function isSameUpstreamRelease(a: InstanceUpstream, b: InstanceUpstream) {
+  if (a.type !== b.type) return false
+  if (a.type === 'curseforge-modpack') {
+    const other = b as Extract<InstanceUpstream, { type: 'curseforge-modpack' }>
+    const self = a as Extract<InstanceUpstream, { type: 'curseforge-modpack' }>
+    return self.modId === other.modId && self.fileId === other.fileId
+  }
+  if (a.type === 'modrinth-modpack') {
+    const other = b as Extract<InstanceUpstream, { type: 'modrinth-modpack' }>
+    const self = a as Extract<InstanceUpstream, { type: 'modrinth-modpack' }>
+    return self.projectId === other.projectId && self.versionId === other.versionId
+  }
+  return isUpstreamIsSameOrigin(a, b)
+}
 import { writeFile as writeFileAtomically } from 'atomically'
 import { randomUUID } from 'crypto'
 import { scanLinkedDirectoryPath, type DiscoveredInstance } from './linkedDirectoryScanner'
@@ -540,9 +563,11 @@ export class InstanceService extends StatefulService<InstanceState> implements I
   /**
    * Server packs often ship no manifest, and CurseForge/Modrinth upstreams
    * carry no version string either. When an instance has no recorded
-   * version, inherit the one recorded for a same-origin instance instead:
-   * a server pack matches its client modpack through the shared upstream
-   * identity (see isUpstreamIsSameOrigin). The first recorded same-origin
+   * version, inherit the one recorded for a same-release instance instead:
+   * a server pack matches its client modpack of the same release through the
+   * shared upstream identity (see isSameUpstreamRelease). Releases never
+   * inherit from each other — an older release's install must not pick up a
+   * newer sibling's label. The first recorded same-release
    * instance in state order wins; recorded versions are never overwritten
    * and no legacy-name cleanup is derived from inheritance. Server pack
    * installs call it right after creating the instance so a fresh server
@@ -557,7 +582,7 @@ export class InstanceService extends StatefulService<InstanceState> implements I
     for (const other of this.state.instances) {
       if (other.path === instancePath) continue
       const otherUpstream = this.state.all[other.path]?.upstream
-      if (!otherUpstream || !isUpstreamIsSameOrigin(upstream, otherUpstream)) continue
+      if (!otherUpstream || !isSameUpstreamRelease(upstream, otherUpstream)) continue
       const otherMetadata = await this.getInstanceModpackMetadata(other.path)
       const version = otherMetadata?.modpackVersion
       if (!version || version === '0.0.1') continue

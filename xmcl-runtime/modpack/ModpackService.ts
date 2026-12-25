@@ -405,8 +405,8 @@ export class ModpackService extends AbstractService implements IModpackService {
     }
   }
 
-  async installCurseforgeServerPack(modId: number, fileId: number): Promise<string> {
-    return this.installCurseforgeServerArchive(modId, fileId, fileId, () => this.downloadCurseforgeServerPack(modId, fileId))
+  async installCurseforgeServerPack(modId: number, fileId: number, options?: { version?: string }): Promise<string> {
+    return this.installCurseforgeServerArchive(modId, fileId, fileId, () => this.downloadCurseforgeServerPack(modId, fileId), options?.version)
   }
 
   /**
@@ -415,8 +415,8 @@ export class ModpackService extends AbstractService implements IModpackService {
    * instance. `upstreamFileId` stays the parent release file so the version
    * list and update checks keep matching the modpack release.
    */
-  async installCurseforgeServerFile(modId: number, fileId: number, upstreamFileId: number): Promise<string> {
-    return this.installCurseforgeServerArchive(modId, fileId, upstreamFileId, () => this.downloadCurseforgeServerFile(modId, fileId))
+  async installCurseforgeServerFile(modId: number, fileId: number, upstreamFileId: number, options?: { version?: string }): Promise<string> {
+    return this.installCurseforgeServerArchive(modId, fileId, upstreamFileId, () => this.downloadCurseforgeServerFile(modId, fileId), options?.version)
   }
 
   private async installCurseforgeServerArchive(
@@ -424,6 +424,7 @@ export class ModpackService extends AbstractService implements IModpackService {
     downloadFileId: number,
     upstreamFileId: number,
     download: () => Promise<string>,
+    version?: string,
   ): Promise<string> {
     const archive = await download()
     const client = await this.app.registry.get(CurseforgeV1Client)
@@ -451,8 +452,9 @@ export class ModpackService extends AbstractService implements IModpackService {
         upstream: { type: 'curseforge-modpack', modId, fileId: upstreamFileId },
         ...(runtime ? { runtime } : {}),
       })
-      // Record the pack version shipped in the extracted manifest, if any.
-      await recordExtractedServerPackVersion(this.instanceService, path).catch((e) => {
+      // Record the pack version shipped in the extracted manifest, if any;
+      // the caller-provided label is the fallback for packs that ship none.
+      await recordExtractedServerPackVersion(this.instanceService, path, version).catch((e) => {
         this.warn(e)
       })
       // Server zips often ship no manifest; fall back to the version

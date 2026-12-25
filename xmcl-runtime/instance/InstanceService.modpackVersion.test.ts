@@ -101,10 +101,10 @@ describe('InstanceService modpack version inheritance', () => {
     })
   }
 
-  test('inherits the recorded version from a same-origin client instance', async () => {
+  test('inherits the recorded version from a same-release client instance', async () => {
     const clientUpstream = { type: 'curseforge-modpack', modId: 309939, fileId: 2949164 }
     await writeInstance(clientPath, 'client', clientUpstream)
-    await writeInstance(serverPath, 'server', { type: 'curseforge-modpack', modId: 309939, fileId: 111 }, 'serverInstance')
+    await writeInstance(serverPath, 'server', clientUpstream, 'serverInstance')
     await writeJson(join(clientPath, 'modpack-metadata.json'), { version: 0, modpackVersion: '2.21' })
 
     const state = new InstanceState() as InstanceState & { subscribe: ReturnType<typeof vi.fn> }
@@ -116,6 +116,23 @@ describe('InstanceService modpack version inheritance', () => {
     const metadata = await readJson(join(serverPath, 'modpack-metadata.json'))
     expect(metadata.modpackVersion).toBe('2.21')
     expect(logger.log).toHaveBeenCalledWith(expect.stringContaining('Inherited modpack version 2.21'))
+  })
+
+  test('does not inherit across releases of the same project', async () => {
+    // A server installed from an older release must keep showing its own
+    // (or no) version, never a newer sibling's label.
+    const clientUpstream = { type: 'curseforge-modpack', modId: 309939, fileId: 2949164 }
+    await writeInstance(clientPath, 'client', clientUpstream)
+    await writeInstance(serverPath, 'server', { type: 'curseforge-modpack', modId: 309939, fileId: 2929400 }, 'serverInstance')
+    await writeJson(join(clientPath, 'modpack-metadata.json'), { version: 0, modpackVersion: '2.21' })
+
+    const state = new InstanceState() as InstanceState & { subscribe: ReturnType<typeof vi.fn> }
+    state.subscribe = vi.fn()
+    const { service } = createService(state)
+
+    await service.getSharedInstancesState()
+
+    expect(await pathExists(join(serverPath, 'modpack-metadata.json'))).toBe(false)
   })
 
   test('leaves instances without a recorded same-origin version untouched', async () => {

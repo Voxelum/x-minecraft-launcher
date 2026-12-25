@@ -6,6 +6,7 @@ import {
   getCurseforgeProjectDescriptionModel,
   getCurseforgeProjectFilesModel,
   getCurseforgeProjectModel,
+  serverPackVersionLabel,
   useCurseforgeCategoryI18n,
 } from '@/composables/curseforge'
 import { getCurseforgeChangelogModel } from '@/composables/curseforgeChangelog'
@@ -232,17 +233,18 @@ async function onInstallServer(version: StoreProjectVersion) {
     // installs the newest of them by upload date.
     const modId = proj.value.id
     const releaseId = Number(version.id)
+    const versionLabel = serverPackVersionLabel(proj.value.name, version.name)
     const candidates = [...new Set([version.serverPackFileId, version.alternateFileId])]
       .filter((id): id is number => Number.isSafeInteger(id) && !!id && id > 0 && id !== releaseId)
     let path: string
     if (candidates.length > 1) {
       const files = await Promise.all(candidates.map((id) => clientCurseforgeV1.getModFile(modId, id)))
       const newest = files.reduce((best, f) => (new Date(f.fileDate).getTime() > new Date(best.fileDate).getTime() ? f : best))
-      path = await installCurseforgeServerFile(modId, newest.id, releaseId)
+      path = await installCurseforgeServerFile(modId, newest.id, releaseId, { version: versionLabel })
     } else if (candidates.length === 1) {
-      path = await installCurseforgeServerFile(modId, candidates[0], releaseId)
+      path = await installCurseforgeServerFile(modId, candidates[0], releaseId, { version: versionLabel })
     } else {
-      path = await installCurseforgeServerPack(modId, releaseId)
+      path = await installCurseforgeServerPack(modId, releaseId, { version: versionLabel })
     }
     selectedInstance.value = path
     await push('/server-instance')
