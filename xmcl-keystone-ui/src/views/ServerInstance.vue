@@ -1,5 +1,5 @@
 <template>
-  <main class="server-instance mx-auto w-full max-w-[88rem] px-4 pb-8 pt-3">
+  <main class="server-instance mx-auto w-full max-w-[96rem] px-4 pb-8 pt-3">
     <Teleport defer to="#modrinth-header-primary-action-slot">
       <div class="flex items-center gap-2 flex-wrap">
         <v-select
