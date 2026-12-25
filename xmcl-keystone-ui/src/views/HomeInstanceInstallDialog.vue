@@ -317,6 +317,21 @@
                 </v-icon>
                 {{ tOperations[item.data.operation] }}
               </v-chip>
+              <div v-else-if="folderChips(item).length > 0" class="flex items-center gap-1">
+                <v-chip
+                  v-for="chip in folderChips(item)"
+                  :key="chip.key"
+                  v-shared-tooltip.bottom="t(chip.hint)"
+                  size="x-small"
+                  variant="tonal"
+                  :color="chip.color"
+                  label
+                  class="font-semibold"
+                >
+                  <v-icon start size="x-small">{{ chip.icon }}</v-icon>
+                  {{ chip.count }}
+                </v-chip>
+              </div>
             </template>
           </InstanceManifestFileTree>
         </div>
@@ -538,8 +553,11 @@ const cOperations = {
   add: 'success',
   remove: 'error',
   keep: 'info',
-  'backup-add': 'success-darken-1',
-  'backup-remove': 'error-lighten-1',
+  // Both backup operations share the header's amber backup color: the theme
+  // palette has no darken/lighten shades, and the row chips should sum up to
+  // the header counts (add/backup/remove/keep).
+  'backup-add': 'warning',
+  'backup-remove': 'warning',
 } as Record<string, string>
 
 const iOperations = {
@@ -549,6 +567,43 @@ const iOperations = {
   'backup-add': 'restore_page',
   'backup-remove': 'restore_page',
 } as Record<string, string>
+
+// Folder rows aggregate the changes underneath them, so a collapsed tree still
+// shows which folders carry adds, backups or removals. Kept files are not
+// changes, so they never contribute a folder chip.
+const folderChipSpecs = [
+  { key: 'add', color: 'success', icon: 'add', hint: 'instanceUpdate.addFilesHint' },
+  { key: 'backup', color: 'warning', icon: 'restore_page', hint: 'instanceUpdate.backupFilesHint' },
+  { key: 'remove', color: 'error', icon: 'delete', hint: 'instanceUpdate.removeFilesHint' },
+] as const
+
+const folderCounts = computed(() => {
+  const delta = upgrade.value?.delta
+  const result = new Map<string, Record<string, number>>()
+  if (!delta) return result
+  for (const u of delta) {
+    const op = u.operation
+    if (op === 'keep') continue
+    const group = op === 'backup-add' || op === 'backup-remove' ? 'backup' : op
+    const parts = u.file.path.split('/')
+    for (let i = 1; i < parts.length; i++) {
+      const folder = parts.slice(0, i).join('/')
+      let entry = result.get(folder)
+      if (!entry) {
+        entry = { add: 0, backup: 0, remove: 0 }
+        result.set(folder, entry)
+      }
+      entry[group]++
+    }
+  }
+  return result
+})
+
+const folderChips = (node: InstanceFileNode<any>) => {
+  const counts = folderCounts.value.get(node.path)
+  if (!counts) return []
+  return folderChipSpecs.filter((spec) => counts[spec.key] > 0).map((spec) => ({ ...spec, count: counts[spec.key] }))
+}
 
 type FileOperationNode = InstanceFileNode<{ operation: InstanceFileUpdate['operation'] }>
 
@@ -603,7 +658,31 @@ watch(
   },
   { immediate: true },
 )
-provideFileNodes(fileNodes)
+const { nodes: fileTreeNodes } = provideFileNodes(fileNodes)
+
+// Folder rows carry the same operation colors as file rows: the severest
+// operation inside wins (remove > backup > add); folders that only keep
+// files stay neutral. Painted after the tree rebuilds so the flattened
+// rows pick the style up in the same flush.
+watch(fileTreeNodes, (nodes) => {
+  const walk = (list: InstanceFileNode<any>[]) => {
+    for (const node of list) {
+      if (!node.children) continue
+      const counts = folderCounts.value.get(node.path)
+      const op =
+        counts && counts.remove > 0
+          ? 'remove'
+          : counts && counts.backup > 0
+            ? 'backup-add'
+            : counts && counts.add > 0
+              ? 'add'
+              : undefined
+      node.style = op ? { color: getColorCode(cOperations[op]) } : {}
+      walk(node.children)
+    }
+  }
+  walk(nodes)
+})
 
 const { runtime: currentRuntime, path: instancePath } = injection(kInstance)
 // Pack version carried by the manifest of the file installed over an
