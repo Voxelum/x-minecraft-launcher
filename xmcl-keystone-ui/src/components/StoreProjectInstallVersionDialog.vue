@@ -265,6 +265,10 @@ export interface StoreProjectVersion {
   loaders: string[]
   date_published?: string
   serverPack?: boolean
+  /** CurseForge: id of the linked server-pack file, when the release has one. */
+  serverPackFileId?: number
+  /** CurseForge: id of the additional linked server file, when the release links one. */
+  alternateFileId?: number
 }
 
 export interface StoreProjectVersionDetail {

@@ -161,6 +161,8 @@ const versions = computed(() => {
       loaders: getCursforgeFileModLoaders(v),
       date_published: v.fileDate,
       serverPack: !!v.serverPackFileId,
+      serverPackFileId: v.serverPackFileId,
+      alternateFileId: v.alternateFileId,
     }
     result.push(x)
   }
@@ -219,13 +221,29 @@ const tasks = useTasks((t) => {
 })
 const isDownloading = computed(() => tasks.value.length > 0)
 const installModpack = useModpackInstaller()
-const { installCurseforgeServerPack } = useService(ModpackServiceKey)
+const { installCurseforgeServerPack, installCurseforgeServerFile } = useService(ModpackServiceKey)
 const { notify } = useNotifier()
 async function onInstallServer(version: StoreProjectVersion) {
   if (!proj.value) return
   _installing.value = true
   try {
-    const path = await installCurseforgeServerPack(proj.value.id, Number(version.id))
+    // A release can link several server files (the canonical server pack plus
+    // an additional upload, e.g. Break Out 2.2 ships two); the market button
+    // installs the newest of them by upload date.
+    const modId = proj.value.id
+    const releaseId = Number(version.id)
+    const candidates = [...new Set([version.serverPackFileId, version.alternateFileId])]
+      .filter((id): id is number => Number.isSafeInteger(id) && !!id && id > 0 && id !== releaseId)
+    let path: string
+    if (candidates.length > 1) {
+      const files = await Promise.all(candidates.map((id) => clientCurseforgeV1.getModFile(modId, id)))
+      const newest = files.reduce((best, f) => (new Date(f.fileDate).getTime() > new Date(best.fileDate).getTime() ? f : best))
+      path = await installCurseforgeServerFile(modId, newest.id, releaseId)
+    } else if (candidates.length === 1) {
+      path = await installCurseforgeServerFile(modId, candidates[0], releaseId)
+    } else {
+      path = await installCurseforgeServerPack(modId, releaseId)
+    }
     selectedInstance.value = path
     await push('/server-instance')
   } catch (error) {
