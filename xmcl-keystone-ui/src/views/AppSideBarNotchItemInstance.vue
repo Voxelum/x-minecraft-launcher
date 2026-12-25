@@ -85,6 +85,14 @@ const navigate = () => {
     void router.replace(target?.instanceType === 'serverInstance' ? '/server-instance' : '/')
     return
   }
+  // Re-clicking the already-selected instance returns to its main tab --
+  // the dedicated-server console for servers, the overview for clients --
+  // mirroring a header tab click instead of keeping the open sub-page.
+  if (props.path === selectedInstance.value) {
+    const main = target?.instanceType === 'serverInstance' ? '/server-instance' : '/'
+    if (route.path !== main) void router.push(main)
+    return
+  }
   select(props.path)
 }
 
