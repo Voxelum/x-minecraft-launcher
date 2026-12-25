@@ -1,9 +1,15 @@
 <template>
-  <v-card v-if="status" class="server-upstream-card pa-4" data-testid="server-upstream-card">
+  <v-card
+    v-if="status"
+    class="server-upstream-card pa-4"
+    data-testid="server-upstream-card"
+    :color="cardColor"
+    :style="{ 'backdrop-filter': `blur(${blurCard}px)` }"
+  >
     <div class="flex flex-wrap items-center justify-between gap-3">
       <div class="flex min-w-0 items-center gap-2">
-        <v-icon size="20" :color="status === 'outdated' ? 'primary' : undefined">
-          {{ status === 'outdated' ? 'system_update' : 'cloud_done' }}
+        <v-icon size="20" color="primary">
+          {{ status === 'outdated' ? 'update' : 'check_circle' }}
         </v-icon>
         <span class="min-w-0 truncate">{{ statusText }}</span>
       </div>
@@ -26,11 +32,13 @@ import { getCurseforgeProjectFilesModel } from '@/composables/curseforge'
 import { kInstance } from '@/composables/instance'
 import { getModrinthVersionModel } from '@/composables/modrinthVersions'
 import { useSWRVModel } from '@/composables/swrv'
+import { kTheme } from '@/composables/theme'
 import { injection } from '@/util/inject'
 
 const router = useRouter()
 const { t } = useI18n()
 const { instance } = injection(kInstance)
+const { cardColor, blurCard } = injection(kTheme)
 const upstream = computed(() => instance.value.upstream)
 
 // Market data behind the update check. CurseForge releases carry the
