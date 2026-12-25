@@ -86,7 +86,7 @@ import { createModrinthHandler } from './utils/modrinthHandler'
 import { createTechnicHandler } from './utils/technicHandler'
 import { remapModpackZipDownloads } from './utils/remapZipDownloads'
 import { downloadModpackUrl } from './downloadModpackUrl'
-import { downloadCurseforgeServerPack } from './downloadCurseforgeServerPack'
+import { downloadCurseforgeServerFile, downloadCurseforgeServerPack } from './downloadCurseforgeServerPack'
 import { extractServerPack } from './extractServerPack'
 import { detectServerPackRuntime } from './detectServerPackRuntime'
 import { extractModrinthServerPack } from './extractModrinthServerPack'
@@ -339,6 +339,12 @@ export class ModpackService extends AbstractService implements IModpackService {
     return downloadCurseforgeServerPack(client, modId, fileId, this.getPath('modpacks'), options, this.tasks, this.resourceManager, this.worker)
   }
 
+  async downloadCurseforgeServerFile(modId: number, fileId: number): Promise<string> {
+    const client = await this.app.registry.get(CurseforgeV1Client)
+    const options = await this.app.registry.get(kDownloadOptions)
+    return downloadCurseforgeServerFile(client, modId, fileId, this.getPath('modpacks'), options, this.tasks, this.resourceManager, this.worker)
+  }
+
   async installModrinthServerPack(projectId: string, versionId: string): Promise<string> {
     const client = await this.app.registry.get(ModrinthV2Client)
     const options = await this.app.registry.get(kDownloadOptions)
@@ -400,10 +406,29 @@ export class ModpackService extends AbstractService implements IModpackService {
   }
 
   async installCurseforgeServerPack(modId: number, fileId: number): Promise<string> {
-    const archive = await this.downloadCurseforgeServerPack(modId, fileId)
+    return this.installCurseforgeServerArchive(modId, fileId, fileId, () => this.downloadCurseforgeServerPack(modId, fileId))
+  }
+
+  /**
+   * Install a specific CurseForge file that is itself a server archive (an
+   * additional server upload linked to a release) as a separate server
+   * instance. `upstreamFileId` stays the parent release file so the version
+   * list and update checks keep matching the modpack release.
+   */
+  async installCurseforgeServerFile(modId: number, fileId: number, upstreamFileId: number): Promise<string> {
+    return this.installCurseforgeServerArchive(modId, fileId, upstreamFileId, () => this.downloadCurseforgeServerFile(modId, fileId))
+  }
+
+  private async installCurseforgeServerArchive(
+    modId: number,
+    downloadFileId: number,
+    upstreamFileId: number,
+    download: () => Promise<string>,
+  ): Promise<string> {
+    const archive = await download()
     const client = await this.app.registry.get(CurseforgeV1Client)
-    const [project, file] = await Promise.all([client.getMod(modId), client.getModFile(modId, fileId)])
-    if (project.id !== modId || file.id !== fileId || file.modId !== modId) {
+    const [project, file] = await Promise.all([client.getMod(modId), client.getModFile(modId, downloadFileId)])
+    if (project.id !== modId || file.id !== downloadFileId || file.modId !== modId) {
       throw new Error('CurseForge returned a mismatched modpack')
     }
     const requestedName = `${project.name} Server`
@@ -423,7 +448,7 @@ export class ModpackService extends AbstractService implements IModpackService {
         icon,
         description: project.summary,
         author: project.authors.map(author => author.name).join(', '),
-        upstream: { type: 'curseforge-modpack', modId, fileId },
+        upstream: { type: 'curseforge-modpack', modId, fileId: upstreamFileId },
         ...(runtime ? { runtime } : {}),
       })
       // Record the pack version shipped in the extracted manifest, if any.

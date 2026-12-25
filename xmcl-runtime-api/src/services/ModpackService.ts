@@ -262,6 +262,14 @@ export interface ModpackService {
   downloadCurseforgeServerPack(modId: number, fileId: number): Promise<string>
   /** Install a CurseForge server pack as a separate server instance. */
   installCurseforgeServerPack(modId: number, fileId: number): Promise<string>
+  /** Download a specific CurseForge file that is itself a server archive. */
+  downloadCurseforgeServerFile(modId: number, fileId: number): Promise<string>
+  /**
+   * Install a specific CurseForge server file as a separate server instance.
+   * `upstreamFileId` is the release file the new instance tracks, so version
+   * list and update checks keep matching the modpack release.
+   */
+  installCurseforgeServerFile(modId: number, fileId: number, upstreamFileId: number): Promise<string>
   /** Install the server-compatible files of a Modrinth modpack version as a separate server instance. */
   installModrinthServerPack(projectId: string, versionId: string): Promise<string>
   /** Install a local server pack archive (zip) as a separate server instance. */

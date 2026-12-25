@@ -1,4 +1,4 @@
-import { CurseforgeV1Client, HashAlgo, getCurseforgeFileDownloadUrls } from '@xmcl/curseforge'
+import { CurseforgeV1Client, HashAlgo, getCurseforgeFileDownloadUrls, type File } from '@xmcl/curseforge'
 import type { DownloadBaseOptions } from '@xmcl/file-transfer'
 import { diagnoseFile, onDownloadSingle } from '@xmcl/installer'
 import type { ResourceManager } from '@xmcl/resource'
@@ -42,41 +42,22 @@ async function registerServerPackResource(
     // resource cache until the next successful indexing pass.
   }
 }
-
-export async function downloadCurseforgeServerPack(
-  client: Pick<CurseforgeV1Client, 'getMod' | 'getModFile'>,
+/**
+ * Shared tail of the CurseForge server downloads: resolve the cache and
+ * destination shortcuts, then stage-download the already-validated archive
+ * with size and checksum verification before publishing it.
+ */
+async function downloadResolvedServerArchive(
   modId: number,
-  fileId: number,
+  serverFile: File,
+  version: string,
+  task: { key: string; fileId: number; title: string },
   directory: string,
   options: DownloadBaseOptions,
   tasks?: Tasks,
   resourceManager?: ResourceManager,
   resourceWorker?: ResourceWorker,
 ): Promise<string> {
-  if (!Number.isSafeInteger(modId) || modId <= 0 || !Number.isSafeInteger(fileId) || fileId <= 0) {
-    throw new TypeError('Invalid CurseForge project or file ID')
-  }
-
-  const [project, file] = await Promise.all([client.getMod(modId), client.getModFile(modId, fileId)])
-  if (project.id !== modId || file.id !== fileId || file.modId !== modId) {
-    throw new Error('CurseForge returned a mismatched modpack')
-  }
-  const serverFileId = file.serverPackFileId
-  if (!Number.isSafeInteger(serverFileId) || !serverFileId || serverFileId <= 0) {
-    throw new Error('This CurseForge modpack file has no server pack')
-  }
-  const serverFile = await client.getModFile(modId, serverFileId)
-  if (serverFile.id !== serverFileId || serverFile.modId !== modId) {
-    throw new Error('CurseForge returned a mismatched server pack')
-  }
-  if (!serverFile.fileName.toLowerCase().endsWith('.zip')) {
-    throw new Error('The CurseForge server pack is not a ZIP archive')
-  }
-
-  // CurseForge's displayName already contains both the modpack name and version.
-  // Do not prepend project.name again, otherwise the name is duplicated.
-  const displayName = (file.displayName || String(fileId)).replace(/\.zip$/i, '')
-  const version = filenamify(displayName, { replacement: '_' }).slice(0, 180) || String(fileId)
   const filename = `${version}_server_files.zip`
   await mkdir(directory, { recursive: true })
   const destination = join(directory, filename)
@@ -124,17 +105,17 @@ export async function downloadCurseforgeServerPack(
   // Each concurrent download gets a unique staging file. Only the verified
   // archive is published to /modpacks.
   const staging = join(directory, `.${filename}.${randomUUID()}`)
-  let task: ReturnType<Tasks['create']> | undefined
+  let downloadTask: ReturnType<Tasks['create']> | undefined
   try {
-    task = tasks?.create<InstallCurseforgeFileTask>({
+    downloadTask = tasks?.create<InstallCurseforgeFileTask>({
       type: 'installCurseforgeFile',
-      key: `installCurseforgeServerPack-${modId}-${fileId}`,
+      key: task.key,
       projectId: modId,
-      fileId,
+      fileId: task.fileId,
       filename,
-      title: `${displayName} (Server files)`,
+      title: task.title,
     })
-    const tracker = task ? getTracker<InstallCurseforgeFileTrackerEvents>(task) : undefined
+    const tracker = downloadTask ? getTracker<InstallCurseforgeFileTrackerEvents>(downloadTask) : undefined
     await downloadStaged({
       ...options,
       tracker: tracker ? onDownloadSingle(tracker, 'download', {}) : undefined,
@@ -162,12 +143,90 @@ export async function downloadCurseforgeServerPack(
       await rename(staging, destination)
     }
     await registerServerPackResource(resourceManager, destination, uri, modId, serverFile.id)
-    task?.complete()
+    downloadTask?.complete()
     return destination
   } catch (error) {
-    task?.fail(error)
+    downloadTask?.fail(error)
     await unlink(staging).catch(() => undefined)
     await unlink(`${staging}.pending`).catch(() => undefined)
     throw error
   }
+}
+
+export async function downloadCurseforgeServerPack(
+  client: Pick<CurseforgeV1Client, 'getMod' | 'getModFile'>,
+  modId: number,
+  fileId: number,
+  directory: string,
+  options: DownloadBaseOptions,
+  tasks?: Tasks,
+  resourceManager?: ResourceManager,
+  resourceWorker?: ResourceWorker,
+): Promise<string> {
+  if (!Number.isSafeInteger(modId) || modId <= 0 || !Number.isSafeInteger(fileId) || fileId <= 0) {
+    throw new TypeError('Invalid CurseForge project or file ID')
+  }
+
+  const [project, file] = await Promise.all([client.getMod(modId), client.getModFile(modId, fileId)])
+  if (project.id !== modId || file.id !== fileId || file.modId !== modId) {
+    throw new Error('CurseForge returned a mismatched modpack')
+  }
+  const serverFileId = file.serverPackFileId
+  if (!Number.isSafeInteger(serverFileId) || !serverFileId || serverFileId <= 0) {
+    throw new Error('This CurseForge modpack file has no server pack')
+  }
+  const serverFile = await client.getModFile(modId, serverFileId)
+  if (serverFile.id !== serverFileId || serverFile.modId !== modId) {
+    throw new Error('CurseForge returned a mismatched server pack')
+  }
+  if (!serverFile.fileName.toLowerCase().endsWith('.zip')) {
+    throw new Error('The CurseForge server pack is not a ZIP archive')
+  }
+
+  // CurseForge's displayName already contains both the modpack name and version.
+  // Do not prepend project.name again, otherwise the name is duplicated.
+  const displayName = (file.displayName || String(fileId)).replace(/\.zip$/i, '')
+  const version = filenamify(displayName, { replacement: '_' }).slice(0, 180) || String(fileId)
+  return downloadResolvedServerArchive(
+    modId, serverFile, version,
+    { key: `installCurseforgeServerPack-${modId}-${fileId}`, fileId, title: `${displayName} (Server files)` },
+    directory, options, tasks, resourceManager, resourceWorker,
+  )
+}
+
+/**
+ * Download a specific CurseForge file that is itself a server archive. The
+ * file-listing endpoint omits server-pack entries, so the additional server
+ * uploads linked to a release (e.g. `alternateFileId`) are fetched by their
+ * own id and installed directly.
+ */
+export async function downloadCurseforgeServerFile(
+  client: Pick<CurseforgeV1Client, 'getMod' | 'getModFile'>,
+  modId: number,
+  fileId: number,
+  directory: string,
+  options: DownloadBaseOptions,
+  tasks?: Tasks,
+  resourceManager?: ResourceManager,
+  resourceWorker?: ResourceWorker,
+): Promise<string> {
+  if (!Number.isSafeInteger(modId) || modId <= 0 || !Number.isSafeInteger(fileId) || fileId <= 0) {
+    throw new TypeError('Invalid CurseForge project or file ID')
+  }
+
+  const [project, file] = await Promise.all([client.getMod(modId), client.getModFile(modId, fileId)])
+  if (project.id !== modId || file.id !== fileId || file.modId !== modId) {
+    throw new Error('CurseForge returned a mismatched modpack')
+  }
+  if (!file.fileName.toLowerCase().endsWith('.zip')) {
+    throw new Error('The CurseForge server file is not a ZIP archive')
+  }
+
+  const displayName = (file.displayName || String(fileId)).replace(/\.zip$/i, '')
+  const version = filenamify(displayName, { replacement: '_' }).slice(0, 180) || String(fileId)
+  return downloadResolvedServerArchive(
+    modId, file, version,
+    { key: `installCurseforgeServerFile-${modId}-${fileId}`, fileId, title: `${displayName} (Server files)` },
+    directory, options, tasks, resourceManager, resourceWorker,
+  )
 }

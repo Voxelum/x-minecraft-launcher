@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os'
 import { basename, join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { CurseforgeV1Client, File, Mod } from '@xmcl/curseforge'
-import { downloadCurseforgeServerPack } from './downloadCurseforgeServerPack'
+import { downloadCurseforgeServerFile, downloadCurseforgeServerPack } from './downloadCurseforgeServerPack'
 
 describe('downloadCurseforgeServerPack', () => {
   let directory: string
@@ -186,5 +186,46 @@ describe('downloadCurseforgeServerPack', () => {
     expect(paths.map(path => basename(path))).toEqual(['Pack 1.2.3_server_files.zip', 'Pack 1.2.3_server_files.zip'])
     expect(await readdir(directory)).toEqual(['Pack 1.2.3_server_files.zip'])
     expect(await Promise.all(paths.map(path => readFile(path, 'utf8')))).toEqual([content, content])
+  })
+
+  it('downloads a specific CurseForge file directly when it is itself the server archive', async () => {
+    const serverFile = {
+      id: 10, modId: 1, displayName: 'Test Pack 1.2.3 Server', fileName: 'serverfiles.zip', downloadUrl: url,
+      fileLength: Buffer.byteLength(content),
+      hashes: [{ algo: 1, value: createHash('sha1').update(content).digest('hex') }],
+    } as File
+    const direct = {
+      getMod: vi.fn().mockResolvedValue({ id: 1, name: 'Test Pack' } as Mod),
+      getModFile: vi.fn().mockResolvedValue(serverFile),
+    } satisfies Pick<CurseforgeV1Client, 'getMod' | 'getModFile'>
+    const path = await downloadCurseforgeServerFile(direct, 1, 10, directory, {})
+    expect(basename(path)).toBe('Test Pack 1.2.3 Server_server_files.zip')
+    expect(await readFile(path, 'utf8')).toBe(content)
+  })
+
+  it('rejects a specific CurseForge file that is not a ZIP archive', async () => {
+    const notZip = {
+      id: 10, modId: 1, displayName: 'Test Pack', fileName: 'pack.jar', downloadUrl: url,
+      fileLength: Buffer.byteLength(content),
+      hashes: [{ algo: 1, value: createHash('sha1').update(content).digest('hex') }],
+    } as File
+    const direct = {
+      getMod: vi.fn().mockResolvedValue({ id: 1, name: 'Test Pack' } as Mod),
+      getModFile: vi.fn().mockResolvedValue(notZip),
+    } satisfies Pick<CurseforgeV1Client, 'getMod' | 'getModFile'>
+    await expect(downloadCurseforgeServerFile(direct, 1, 10, directory, {})).rejects.toThrow('not a ZIP archive')
+  })
+
+  it('rejects a specific CurseForge file belonging to another project', async () => {
+    const foreign = {
+      id: 10, modId: 2, displayName: 'Other Pack', fileName: 'serverfiles.zip', downloadUrl: url,
+      fileLength: Buffer.byteLength(content),
+      hashes: [{ algo: 1, value: createHash('sha1').update(content).digest('hex') }],
+    } as File
+    const direct = {
+      getMod: vi.fn().mockResolvedValue({ id: 1, name: 'Test Pack' } as Mod),
+      getModFile: vi.fn().mockResolvedValue(foreign),
+    } satisfies Pick<CurseforgeV1Client, 'getMod' | 'getModFile'>
+    await expect(downloadCurseforgeServerFile(direct, 1, 10, directory, {})).rejects.toThrow('mismatched modpack')
   })
 })
