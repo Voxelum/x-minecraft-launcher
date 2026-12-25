@@ -688,6 +688,12 @@ instanceUpdate:
   basic: Instelling update
   files: Bestand updates
   selectionHint: "Os ficheiros marcados aplícanse: instálanse os ficheiros novos e actualizados e execútanse as eliminacións marcadas. Os ficheiros desmarcados omítese e os existentes consérvanse."
+  hideKeptFiles: "Ocultar os ficheiros consecrvados"
+  showKeptFiles: "Mostrar os ficheiros consecrvados"
+  addFilesHint: "Ficheiros novos e actualizados a instalar"
+  backupFilesHint: "Ficheiros protexidos antes de seren sobrescritos ou eliminados"
+  removeFilesHint: "Ficheiros que se eliminarán da instancia"
+  keepFilesHint: "Ficheiros existentes que se manterán sen cambios"
   loaderChanged: De modloader van deze instantie is gewijzigd. De oude modloader is {modloader}, en de nieuwe modloader is {newModloader}.
   summary: Voeg {add} bestanden toe. Verwijder {remove} bestanden. Behoud {keep} bestanden.
   title: Instantie bijwerken

@@ -706,6 +706,12 @@ instanceUpdate:
   basic: Aktualisieren Sie Ihre Einstellungen
   files: Dateien aktualisieren
   selectionHint: "Aktivierte Dateien werden angewendet: Neue und aktualisierte Dateien werden installiert und aktivierte Löschungen werden ausgeführt. Deaktivierte Dateien werden übersprungen und bestehende Dateien behalten."
+  hideKeptFiles: "Behaltene Dateien ausblenden"
+  showKeptFiles: "Behaltene Dateien einblenden"
+  addFilesHint: "Neue und aktualisierte Dateien zum Installieren"
+  backupFilesHint: "Dateien, die gesichert werden, bevor sie überschrieben oder entfernt werden"
+  removeFilesHint: "Dateien, die aus der Instanz gelöscht werden"
+  keepFilesHint: "Bestehende Dateien, die unverändert bleiben"
   loaderChanged: |-
     Der Modloader dieser Instanz wurde geändert.
     Der alte Modloader ist {modloader} und der neue Modloader ist {newModloader}.

@@ -815,6 +815,12 @@ instanceUpdate:
   basic: 設定更新
   files: 檔案更新
   selectionHint: "勾選的檔案將被套用：安裝新增和更新的檔案，並執行勾選的移除。未勾選的檔案將被跳過，現有檔案予以保留。"
+  hideKeptFiles: "隱藏保留的檔案"
+  showKeptFiles: "顯示保留的檔案"
+  addFilesHint: "需要安裝的新增和更新的檔案"
+  backupFilesHint: "在被覆寫或刪除前會進行備份的檔案"
+  removeFilesHint: "將從執行個體中刪除的檔案"
+  keepFilesHint: "保持不變的現有檔案"
   loaderChanged: |-
     該實例嘅模組載入器已更改。
     以前嘅模組載入器是 {modloader}，現喺嘅模組載入器是 {newModloader}。

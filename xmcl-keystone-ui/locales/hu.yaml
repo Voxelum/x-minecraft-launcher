@@ -701,6 +701,12 @@ instanceUpdate:
   basic: Beállítás frissítése
   files: Fájl frissítések
   selectionHint: "A bejelölt fájlok alkalmazódnak: az új és frissített fájlok települnek, a bejelölt eltávolítások végrehajtódnak. A be nem jelölt fájlok kihagyódnak, a meglévő fájlok megmaradnak."
+  hideKeptFiles: "Megtartott fájlok elrejtése"
+  showKeptFiles: "Megtartott fájlok megjelenítése"
+  addFilesHint: "Telepítendő új és frissített fájlok"
+  backupFilesHint: "A felülírás vagy eltávolítás előtt mentett fájlok"
+  removeFilesHint: "A példányból eltávolítandó fájlok"
+  keepFilesHint: "Változatlanul hagyott meglévő fájlok"
   loaderChanged: |-
     Ennek a példánynak a modloadere megváltozott.
     A régi modloader {modloader}, az új modloader pedig {newModloader}.

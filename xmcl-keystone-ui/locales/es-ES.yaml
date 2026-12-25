@@ -800,6 +800,12 @@ instanceUpdate:
   basic: Actualización de Ajustes
   files: Actualización de Archivos
   selectionHint: "Los archivos marcados se aplican: se instalan los archivos nuevos y actualizados y se eliminan las eliminaciones marcadas. Los archivos desmarcados se omiten y los existentes se conservan."
+  hideKeptFiles: "Ocultar archivos conservados"
+  showKeptFiles: "Mostrar archivos conservados"
+  addFilesHint: "Archivos nuevos y actualizados por instalar"
+  backupFilesHint: "Archivos respaldados antes de sobrescribirse o eliminarse"
+  removeFilesHint: "Archivos que se eliminarán de la instancia"
+  keepFilesHint: "Archivos existentes que no se tocarán"
   noFiles: Sin cambios de archivos
   loaderChanged: |-
     Se ha cambiado el cargador de mods de esta instancia.

@@ -688,6 +688,12 @@ instanceUpdate:
   basic: Instellingen Update
   files: Bestand Updates
   selectionHint: "Aangevinkte bestanden worden toegepast: nieuwe en bijgewerkte bestanden worden geïnstalleerd en aangevinkte verwijderingen uitgevoerd. Niet-aangevinkte bestanden worden overgeslagen en bestaande bestanden behouden."
+  hideKeptFiles: "Behouden bestanden verbergen"
+  showKeptFiles: "Behouden bestanden tonen"
+  addFilesHint: "Nieuwe en bijgewerkte bestanden om te installeren"
+  backupFilesHint: "Bestanden met back-up voordat ze worden overschreven of verwijderd"
+  removeFilesHint: "Bestanden die uit de instantie worden verwijderd"
+  keepFilesHint: "Bestaande bestanden die ongewijzigd blijven"
   loaderChanged: De modloader van deze instance is gewijzigd. De oude modloader is {modloader}, en de nieuwe modloader is {newModloader}.
   summary: '{add} bestanden toegevoegd. {remove} bestanden verwijderd. {keep} bestanden behouden.'
   title: Instance Updaten

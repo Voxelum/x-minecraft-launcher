@@ -796,6 +796,12 @@ instanceUpdate:
   basic: Cập nhật cài đặt
   files: Cập nhật tệp
   selectionHint: "Các file được chọn sẽ được áp dụng: file mới và cập nhật được cài đặt, các thao tác xóa được chọn sẽ thực thi. File không được chọn sẽ được bỏ qua và file hiện có được giữ lại."
+  hideKeptFiles: "Ẩn các file được giữ lại"
+  showKeptFiles: "Hiện các file được giữ lại"
+  addFilesHint: "Tệp mới và cập nhật cần cài đặt"
+  backupFilesHint: "Tệp được sao lưu trước khi ghi đè hoặc xóa"
+  removeFilesHint: "Tệp sẽ bị xóa khỏi instance"
+  keepFilesHint: "Tệp hiện có sẽ được giữ nguyên"
   loaderChanged: Modloader của phiên bản này đã bị thay đổi. Modloader cũ là {modloader}, và modloader mới là {newModloader}.
   noFiles: Không có tệp thay đổi
   summary: Thêm {add} tệp. Xóa {remove} tệp. Giữ lại {keep} tệp.

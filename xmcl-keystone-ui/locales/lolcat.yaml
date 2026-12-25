@@ -688,6 +688,12 @@ instanceUpdate:
   basic: SETTING UPDAT
   files: FILE UPDATS
   selectionHint: "rawr chekced filz r applied: newz and updated filz r instawled and chekced removals r deletd. unchecked filz r skipped and existing filz r kept"
+  hideKeptFiles: "hide kept filz"
+  showKeptFiles: "show kept filz"
+  addFilesHint: "newz and updated filz to instaw"
+  backupFilesHint: "filz backed up before thay r overwrote or deletd"
+  removeFilesHint: "filz that r deletd from the instance"
+  keepFilesHint: "existing filz left untouched"
   loaderChanged: TEH MODLOADER OF THIS INSTANCE HAZ BEEN CHANGED. TEH OLD MODLOADER IS {modloader}, AN DA NEW MODLOADER IS {newModloader}.
   summary: ADD {add} FILEZ. REMOVE {remove} FILEZ. KEEP {keep} FILEZ.
   title: UPDAT INSTANCE

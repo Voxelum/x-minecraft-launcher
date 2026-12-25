@@ -688,6 +688,12 @@ instanceUpdate:
   basic: Ayar Güncellemesi
   files: Dosya Güncellemeleri
   selectionHint: "İşaretlenen dosyalar uygulanır: yeni ve güncellenen dosyalar yüklenir, işaretlenen silmeler yürütülür. İşareti kaldırılan dosyalar atlanır ve mevcut dosyalar korunur."
+  hideKeptFiles: "Korunan dosyaları gizle"
+  showKeptFiles: "Korunan dosyaları göster"
+  addFilesHint: "Yüklenecek yeni ve güncellenen dosyalar"
+  backupFilesHint: "Üzerine yazılmadan veya silinmeden önce yedeklenen dosyalar"
+  removeFilesHint: "Örnektten silinecek dosyalar"
+  keepFilesHint: "Dokunulmadan bırakılacak mevcut dosyalar"
   loaderChanged: Bu instance'ın mod yükleyicisi değiştirildi. Eski mod yükleyici {modloader} ve yeni mod yükleyici {newModloader}.
   summary: '{add} dosya ekle. {remove} dosya kaldır. {keep} dosyayı tut.'
   title: Instance'ı Güncelle

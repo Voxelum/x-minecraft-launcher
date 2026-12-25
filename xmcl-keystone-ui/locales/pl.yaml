@@ -688,6 +688,12 @@ instanceUpdate:
   basic: Aktualizacja ustawień
   files: Aktualizacje plików
   selectionHint: "Zaznaczone pliki są stosowane: nowe i zaktualizowane pliki są instalowane, a zaznaczone usunięcia są wykonywane. Niezaznaczone pliki są pomijane, a istniejące zachowane."
+  hideKeptFiles: "Ukryj zachowane pliki"
+  showKeptFiles: "Pokaż zachowane pliki"
+  addFilesHint: "Nowe i zaktualizowane pliki do zainstalowania"
+  backupFilesHint: "Pliki kopiowane zapasowo przed nadpisaniem lub usunięciem"
+  removeFilesHint: "Pliki, które zostaną usunięte z instancji"
+  keepFilesHint: "Istniejące pliki, które zostaną bez zmian"
   loaderChanged: |-
     Modloader tej instancji został zmieniony.
     Stary moduł ładujący to {modloader}, a nowy moduł ładujący to {newModloader}.

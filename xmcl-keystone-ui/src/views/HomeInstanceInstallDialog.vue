@@ -25,6 +25,7 @@
         <div v-if="!refreshing && upgrade" class="flex items-center gap-1.5 mr-3">
           <v-chip
             v-if="counts.add > 0"
+            v-shared-tooltip.bottom="t('instanceUpdate.addFilesHint')"
             size="small"
             variant="tonal"
             color="success"
@@ -35,6 +36,7 @@
           </v-chip>
           <v-chip
             v-if="counts.backup > 0"
+            v-shared-tooltip.bottom="t('instanceUpdate.backupFilesHint')"
             size="small"
             variant="tonal"
             color="warning"
@@ -46,6 +48,7 @@
           </v-chip>
           <v-chip
             v-if="counts.remove > 0"
+            v-shared-tooltip.bottom="t('instanceUpdate.removeFilesHint')"
             size="small"
             variant="tonal"
             color="error"
@@ -56,6 +59,7 @@
           </v-chip>
           <v-chip
             v-if="counts.keep > 0"
+            v-shared-tooltip.bottom="t('instanceUpdate.keepFilesHint')"
             size="small"
             variant="tonal"
             color="info"
@@ -214,19 +218,47 @@
             <h3 class="text-base font-medium">{{ t('instanceUpdate.files') }}</h3>
 
             <div class="ml-2 flex items-center gap-1">
-              <v-chip v-if="counts.add > 0" size="x-small" variant="tonal" color="success" label>
+              <v-chip
+                v-if="counts.add > 0"
+                v-shared-tooltip.bottom="t('instanceUpdate.addFilesHint')"
+                size="x-small"
+                variant="tonal"
+                color="success"
+                label
+              >
                 <v-icon start size="x-small">add</v-icon>
                 {{ counts.add }}
               </v-chip>
-              <v-chip v-if="counts.backup > 0" size="x-small" variant="tonal" color="warning" label>
+              <v-chip
+                v-if="counts.backup > 0"
+                v-shared-tooltip.bottom="t('instanceUpdate.backupFilesHint')"
+                size="x-small"
+                variant="tonal"
+                color="warning"
+                label
+              >
                 <v-icon start size="x-small">restore_page</v-icon>
                 {{ counts.backup }}
               </v-chip>
-              <v-chip v-if="counts.remove > 0" size="x-small" variant="tonal" color="error" label>
+              <v-chip
+                v-if="counts.remove > 0"
+                v-shared-tooltip.bottom="t('instanceUpdate.removeFilesHint')"
+                size="x-small"
+                variant="tonal"
+                color="error"
+                label
+              >
                 <v-icon start size="x-small">delete</v-icon>
                 {{ counts.remove }}
               </v-chip>
-              <v-chip v-if="counts.keep > 0" size="x-small" variant="tonal" color="info" label>
+              <v-chip
+                v-if="counts.keep > 0"
+                v-shared-tooltip.bottom="t('instanceUpdate.keepFilesHint')"
+                size="x-small"
+                variant="tonal"
+                color="info"
+                label
+              >
                 <v-icon start size="x-small">save</v-icon>
                 {{ counts.keep }}
               </v-chip>
@@ -235,6 +267,7 @@
             <v-spacer />
 
             <v-btn
+              v-shared-tooltip.bottom="() => filterKeep ? t('instanceUpdate.showKeptFiles') : t('instanceUpdate.hideKeptFiles')"
               :icon="filterKeep ? 'visibility_off' : 'visibility'"
               class="z-1"
               size="small"
@@ -348,6 +381,7 @@ import { kInstanceVersionInstall } from '@/composables/instanceVersionInstall'
 import { kInstances } from '@/composables/instances'
 import { kJavaContext } from '@/composables/java'
 import { useVuetifyColor } from '@/composables/vuetify'
+import { vSharedTooltip } from '@/directives/sharedTooltip'
 import { basename } from '@/util/basename'
 import { getFTBTemplateAndFile } from '@/util/ftb'
 import { injection } from '@/util/inject'

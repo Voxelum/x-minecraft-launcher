@@ -690,6 +690,12 @@ instanceUpdate:
   basic: 設定の更新
   files: ファイルのアップデート
   selectionHint: "チェックしたファイルは適用されます：新しいファイルと更新ファイルはインストールされ、チェックした削除は実行されます。チェックを外したファイルはスキップされ、既存のファイルは保持されます。"
+  hideKeptFiles: "保持されたファイルを非表示"
+  showKeptFiles: "保持されたファイルを表示"
+  addFilesHint: "インストールする新しいファイルと更新ファイル"
+  backupFilesHint: "上書きまたは削除前にバックアップされるファイル"
+  removeFilesHint: "インスタンスから削除されるファイル"
+  keepFilesHint: "変更されずに残る既存ファイル"
   loaderChanged: この起動構成のModloaderが変更されました。以前のModloaderは {modloader}, 現在のModloacerは {newModloader}です。
   summary: |-
     {add}ファイルを追加します。

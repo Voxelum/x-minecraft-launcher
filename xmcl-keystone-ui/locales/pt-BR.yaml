@@ -690,6 +690,12 @@ instanceUpdate:
   basic: Atualizar configurações
   files: Atualizar arquivos
   selectionHint: "Os arquivos marcados são aplicados: novos arquivos e atualizações são instalados e remoções marcadas são excluídas. Arquivos desmarcados são ignorados e os existentes são mantidos."
+  hideKeptFiles: "Ocultar arquivos mantidos"
+  showKeptFiles: "Mostrar arquivos mantidos"
+  addFilesHint: "Arquivos novos e atualizados a instalar"
+  backupFilesHint: "Arquivos salvos em backup antes de serem sobrescritos ou removidos"
+  removeFilesHint: "Arquivos que serão excluídos da instância"
+  keepFilesHint: "Arquivos existentes que serão mantidos intactos"
   loaderChanged: O modloader dessa instância foi alterado. O modload antigo era {modloader}, e o novo modloader é {newModloader}
   summary: |-
     Adicione os arquivos {add}.

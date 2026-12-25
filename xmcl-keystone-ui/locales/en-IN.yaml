@@ -796,6 +796,12 @@ instanceUpdate:
   basic: Setting Update
   files: File Updates
   selectionHint: "Checked files are applied: new and updated files are installed and checked removals are deleted. Unchecked files are skipped and existing files are kept."
+  hideKeptFiles: "Hide kept files"
+  showKeptFiles: "Show kept files"
+  addFilesHint: "New and updated files to install"
+  backupFilesHint: "Files backed up before they are overwritten or removed"
+  removeFilesHint: "Files that will be deleted from the instance"
+  keepFilesHint: "Existing files that will be left untouched"
   loaderChanged: The modloader of this instance has been changed. The old modloader is {modloader}, and the new modloader is {newModloader}.
   noFiles: No file changes
   summary: Add {add} files. Remove {remove} files. Keep {keep} files.
