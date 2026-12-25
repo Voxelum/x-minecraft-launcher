@@ -24,11 +24,28 @@ export function hasLinuxGameDisplay(env: NodeJS.ProcessEnv) {
   return Boolean(env.DISPLAY || (env.WAYLAND_DISPLAY && wantsNativeWayland(env)))
 }
 
-export function sanitizeLinuxGameEnvironment(env: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
+export type LinuxGameEnvironmentSanitizeOptions = {
+  /**
+   * True when XMCL injected the X11 display itself (recovered from the
+   * systemd user session) and the game should be forced onto X11: the
+   * Wayland variables are then removed so the game cannot pick a native
+   * Wayland path (#1869). When the game already inherited DISPLAY from the
+   * user's session, the session's Wayland variables are the user's choice
+   * and must be preserved — stripping them breaks LWJGL3/SDL3 stacks
+   * (e.g. GTNH via lwjgl3ify), whose X11-EGL fallback fails to create a
+   * context on some NVIDIA/Wayland configurations.
+   */
+  forceX11?: boolean
+}
+
+export function sanitizeLinuxGameEnvironment(
+  env: NodeJS.ProcessEnv,
+  options: LinuxGameEnvironmentSanitizeOptions = {},
+): NodeJS.ProcessEnv {
   let changed = false
   const next: NodeJS.ProcessEnv = { ...env }
 
-  if (next.DISPLAY && !wantsNativeWayland(next)) {
+  if (options.forceX11 && next.DISPLAY && !wantsNativeWayland(next)) {
     if ('WAYLAND_DISPLAY' in next) {
       delete next.WAYLAND_DISPLAY
       changed = true

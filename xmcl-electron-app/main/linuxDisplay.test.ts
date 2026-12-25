@@ -81,7 +81,7 @@ describe('linux display environment', () => {
     })).toEqual({ type: 'unavailable', reason: 'xwayland-missing' })
   })
 
-  test('strips Wayland and Flatpak Electron library env vars when launching on X11', () => {
+  test('strips Wayland and Flatpak Electron library env vars when XMCL forces X11', () => {
     const env = {
       DISPLAY: ':0',
       WAYLAND_DISPLAY: 'wayland-0',
@@ -89,11 +89,23 @@ describe('linux display environment', () => {
       FLATPAK_ID: 'app.xmcl.voxelum',
       LD_LIBRARY_PATH: '/app/opt/xmcl:/custom/lib',
     }
-    expect(sanitizeLinuxGameEnvironment(env)).toEqual({
+    expect(sanitizeLinuxGameEnvironment(env, { forceX11: true })).toEqual({
       DISPLAY: ':0',
       FLATPAK_ID: 'app.xmcl.voxelum',
       LD_LIBRARY_PATH: '/custom/lib',
     })
+  })
+
+  test('preserves session Wayland vars when the game already inherited a display', () => {
+    // GTNH/lwjgl3ify regression: stripping WAYLAND_DISPLAY/EGL_PLATFORM from
+    // a working inherited session breaks SDL3/EGL context creation (#1940).
+    const env = {
+      DISPLAY: ':0',
+      WAYLAND_DISPLAY: 'wayland-1',
+      EGL_PLATFORM: 'wayland',
+    }
+    expect(sanitizeLinuxGameEnvironment(env)).toBe(env)
+    expect(sanitizeLinuxGameEnvironment(env, { forceX11: false })).toBe(env)
   })
 
   test('deletes LD_LIBRARY_PATH completely when only Flatpak Electron path was present', () => {
@@ -115,6 +127,6 @@ describe('linux display environment', () => {
       EGL_PLATFORM: 'wayland',
       GLFW_PLATFORM: 'wayland',
     }
-    expect(sanitizeLinuxGameEnvironment(env)).toBe(env)
+    expect(sanitizeLinuxGameEnvironment(env, { forceX11: true })).toBe(env)
   })
 })

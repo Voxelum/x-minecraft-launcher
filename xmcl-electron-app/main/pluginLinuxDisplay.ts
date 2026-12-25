@@ -49,6 +49,7 @@ export const pluginLinuxDisplay: LauncherAppPlugin = async (app) => {
 
         const options = payload.options.extraExecOption
         let env = options?.env ?? process.env
+        let forceX11 = false
         if (!hasLinuxGameDisplay(env)) {
           const result = resolveLinuxDisplayEnvironment(env, await readSystemdUserEnvironment(), {
             xwaylandAvailable: hasXwayland(env),
@@ -63,9 +64,11 @@ export const pluginLinuxDisplay: LauncherAppPlugin = async (app) => {
             }, message)
           }
           env = result.env
+          // XMCL injected the display itself: force the game onto X11.
+          forceX11 = result.recovered
           logger.log(`Recovered DISPLAY=${env.DISPLAY} from the systemd user environment`)
         }
-        payload.options.extraExecOption = { ...options, env: sanitizeLinuxGameEnvironment(env) }
+        payload.options.extraExecOption = { ...options, env: sanitizeLinuxGameEnvironment(env, { forceX11 }) }
       },
     })
   })
