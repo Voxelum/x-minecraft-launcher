@@ -115,6 +115,99 @@ describe('installCurseforgeServerPack', () => {
   })
 })
 
+describe('updateServerInstance', () => {
+  const roots: string[] = []
+  afterEach(async () => {
+    await Promise.all(roots.splice(0).map(path => rm(path, { recursive: true, force: true })))
+  })
+
+  async function fixture(entries: Array<[string, string]> = [
+    ['pack/mods/new.jar', 'new mod'],
+    ['pack/start.sh', '#!/usr/bin/env bash'],
+  ]) {
+    const root = await mkdtemp(join(tmpdir(), 'xmcl-server-update-'))
+    roots.push(root)
+    const archive = join(root, 'server.zip')
+    const zip = new ZipFile()
+    for (const [name, content] of entries) {
+      zip.addBuffer(Buffer.from(content), name)
+    }
+    const writing = pipeline(zip.outputStream, createWriteStream(archive))
+    zip.end()
+    await writing
+    const instancePath = join(root, 'instances', 'Pack Server')
+    await mkdir(join(instancePath, 'mods'), { recursive: true })
+    const setInstanceModpackMetadata = vi.fn()
+    const inheritModpackVersion = vi.fn().mockResolvedValue(undefined)
+    const service: ModpackService = Object.create(ModpackService.prototype)
+    Reflect.set(service, 'warn', vi.fn())
+    Reflect.set(service, 'instanceService', {
+      getInstanceModpackMetadata: vi.fn().mockResolvedValue(undefined),
+      setInstanceModpackMetadata,
+      inheritModpackVersion,
+    })
+    return { root, instancePath, service, setInstanceModpackMetadata, inheritModpackVersion }
+  }
+
+  it('overwrites existing files and strips the wrapper folder', async () => {
+    const { root, instancePath, service } = await fixture()
+    // The instance already carries an older copy of one pack file plus a
+    // file the new pack drops: the exclusive-create flag used at creation
+    // would reject the former, and the latter is expected to stay.
+    await writeFile(join(instancePath, 'mods', 'new.jar'), 'stale')
+    await writeFile(join(instancePath, 'mods', 'dropped.jar'), 'keep')
+    await service.updateServerInstance(join(root, 'server.zip'), instancePath)
+    expect(await readFile(join(instancePath, 'mods', 'new.jar'), 'utf8')).toBe('new mod')
+    expect(await readFile(join(instancePath, 'start.sh'), 'utf8')).toBe('#!/usr/bin/env bash')
+    expect(await readFile(join(instancePath, 'mods', 'dropped.jar'), 'utf8')).toBe('keep')
+  })
+
+  it('rejects a pack containing reserved instance files', async () => {
+    const { root, instancePath, service } = await fixture([['instance.json', '{}']])
+    await expect(service.updateServerInstance(join(root, 'server.zip'), instancePath)).rejects.toThrow('reserved')
+  })
+
+  it('records the version shipped in the extracted manifest', async () => {
+    const { root, instancePath, service, setInstanceModpackMetadata, inheritModpackVersion } = await fixture([
+      ['mods/new.jar', 'new mod'],
+      ['modrinth.index.json', JSON.stringify({ formatVersion: 1, game: 'minecraft', versionId: '1.5.0', name: 'Pack', files: [] })],
+    ])
+    await service.updateServerInstance(join(root, 'server.zip'), instancePath)
+    expect(setInstanceModpackMetadata).toHaveBeenCalledWith(instancePath, expect.objectContaining({ modpackVersion: '1.5.0' }))
+    expect(inheritModpackVersion).not.toHaveBeenCalled()
+  })
+
+  it('falls back to the provided label, then to same-origin inheritance', async () => {
+    const { root, instancePath, service, setInstanceModpackMetadata, inheritModpackVersion } = await fixture([
+      ['mods/new.jar', 'new mod'],
+    ])
+    const archive = join(root, 'server.zip')
+    await service.updateServerInstance(archive, instancePath, { version: '2.21' })
+    expect(setInstanceModpackMetadata).toHaveBeenCalledWith(instancePath, expect.objectContaining({ modpackVersion: '2.21' }))
+    expect(inheritModpackVersion).not.toHaveBeenCalled()
+
+    setInstanceModpackMetadata.mockClear()
+    inheritModpackVersion.mockClear()
+    await service.updateServerInstance(archive, instancePath)
+    expect(setInstanceModpackMetadata).not.toHaveBeenCalled()
+    expect(inheritModpackVersion).toHaveBeenCalledWith(instancePath)
+  })
+
+  it('updates a Modrinth mrpack in place and records its versionId', async () => {
+    const { root, instancePath, service, setInstanceModpackMetadata, inheritModpackVersion } = await fixture([
+      ['modrinth.index.json', JSON.stringify({ formatVersion: 1, game: 'minecraft', versionId: '3.1.4', name: 'Pack', files: [] })],
+      ['overrides/config/override.cfg', 'merged'],
+    ])
+    // The mrpack branch reads download options from the app registry.
+    Reflect.set(service, 'app', { registry: { get: vi.fn().mockResolvedValue({}) } })
+    await service.updateServerInstance(join(root, 'server.zip'), instancePath, { modrinth: true })
+    // The overrides merge over the instance root, like the creation flow.
+    expect(await readFile(join(instancePath, 'config', 'override.cfg'), 'utf8')).toBe('merged')
+    expect(setInstanceModpackMetadata).toHaveBeenCalledWith(instancePath, expect.objectContaining({ modpackVersion: '3.1.4' }))
+    expect(inheritModpackVersion).not.toHaveBeenCalled()
+  })
+})
+
 describe('installModrinthServerPack', () => {
   const roots: string[] = []
   afterEach(async () => {

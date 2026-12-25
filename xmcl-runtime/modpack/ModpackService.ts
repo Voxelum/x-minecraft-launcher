@@ -242,29 +242,40 @@ async function findBundledInstanceIcon(instancePath: string): Promise<string | u
  * Technic) leave the recorded value untouched. The fallbackVersion argument
  * covers server packs whose manifest lacks a version field; the Modrinth API
  * version number is the fallback.
+ *
+ * @returns whether a version was recorded, or the stored value already
+ *   matched (nothing further to fall back to).
  */
 async function recordPackSourceVersion(
   instanceService: InstanceService,
   instancePath: string,
   manifest: unknown,
   fallbackVersion?: string,
-) {
+): Promise<boolean> {
   const version = getModpackSourceVersion(manifest) ?? fallbackVersion?.trim()
-  if (!version) return
+  if (!version) return false
   const previous = await instanceService.getInstanceModpackMetadata(instancePath)
-  if (previous?.modpackVersion === version) return
+  if (previous?.modpackVersion === version) return true
   await instanceService.setInstanceModpackMetadata(instancePath, {
     ...(previous ?? createDefaultModpackMetadata()),
     modpackVersion: version,
   })
+  return true
 }
 
 /**
  * Record the pack version of an extracted server pack. Server zips are
  * extracted in place, so a shipped manifest.json / modrinth.index.json
  * stays at the instance root and can be read straight from disk.
+ *
+ * @returns whether a version was recorded; `false` when no usable manifest
+ *   or version was found, letting callers apply their own fallback.
  */
-async function recordExtractedServerPackVersion(instanceService: InstanceService, instancePath: string) {
+async function recordExtractedServerPackVersion(
+  instanceService: InstanceService,
+  instancePath: string,
+  fallbackVersion?: string,
+): Promise<boolean> {
   for (const name of ['manifest.json', 'modrinth.index.json']) {
     const bytes = await readFile(join(instancePath, name)).catch(() => undefined)
     if (!bytes) continue
@@ -275,9 +286,11 @@ async function recordExtractedServerPackVersion(instanceService: InstanceService
       // A malformed manifest must not fail the install; keep scanning.
       continue
     }
-    await recordPackSourceVersion(instanceService, instancePath, manifest)
-    return
+    return recordPackSourceVersion(instanceService, instancePath, manifest, fallbackVersion)
   }
+  // No manifest shipped: the caller-provided label is the only source left
+  // before the same-origin inheritance fallback.
+  return recordPackSourceVersion(instanceService, instancePath, undefined, fallbackVersion)
 }
 
 /**
@@ -474,6 +487,56 @@ export class ModpackService extends AbstractService implements IModpackService {
     } catch (error) {
       await rm(path, { recursive: true, force: true })
       throw error
+    }
+  }
+
+  /**
+   * Update an existing dedicated server instance in place with a freshly
+   * downloaded server pack archive. A CurseForge server zip is extracted
+   * over the instance directory with the same wrapper and reserved-name
+   * safeguards as the creation flows; a Modrinth `.mrpack`
+   * (options.modrinth) goes through the creation flow's extractor, which
+   * downloads exactly the server-supported files and merges the overrides.
+   * Files the previous pack shipped but the new one drops stay on disk: the
+   * direct-extract path has no per-file diff tracking.
+   *
+   * Version recording follows the creation order: a manifest shipped in the
+   * pack wins, then the caller-provided label (CurseForge's API has no
+   * clean version field), then the same-origin inheritance fallback.
+   */
+  async updateServerInstance(
+    archive: string,
+    instancePath: string,
+    options?: { version?: string; modrinth?: boolean },
+  ): Promise<void> {
+    let recorded: boolean
+    if (options?.modrinth) {
+      const downloadOptions = await this.app.registry.get(kDownloadOptions)
+      const manifest = await extractModrinthServerPack(archive, instancePath, downloadOptions)
+      recorded = await recordPackSourceVersion(
+        this.instanceService,
+        instancePath,
+        manifest,
+        options.version,
+      ).catch((e) => {
+        this.warn(e)
+        return false
+      })
+    } else {
+      await extractServerPack(archive, instancePath, { overwrite: true })
+      recorded = await recordExtractedServerPackVersion(
+        this.instanceService,
+        instancePath,
+        options?.version,
+      ).catch((e) => {
+        this.warn(e)
+        return false
+      })
+    }
+    if (!recorded) {
+      await this.instanceService.inheritModpackVersion(instancePath).catch((e) => {
+        this.warn(e)
+      })
     }
   }
 

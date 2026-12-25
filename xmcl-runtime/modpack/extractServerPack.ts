@@ -5,7 +5,18 @@ import { dirname, join } from 'node:path'
 import { pipeline } from 'node:stream/promises'
 import { backupByteLimiter, readBoundedBackupEntries, validateBackupEntries } from '../backup/archiveValidation'
 
-export async function extractServerPack(archive: string, destination: string): Promise<void> {
+export async function extractServerPack(
+  archive: string,
+  destination: string,
+  options?: {
+    /**
+     * Allow replacing existing files at the destination. Creation flows keep
+     * the exclusive write flag so a stale directory is never silently mixed
+     * in; in-place server updates pass this to overwrite the previous pack.
+     */
+    overwrite?: boolean
+  },
+): Promise<void> {
   const zip = await open(archive)
   try {
     const entries = await readBoundedBackupEntries(zip)
@@ -24,7 +35,7 @@ export async function extractServerPack(archive: string, destination: string): P
       if (reserved.has(path.toLowerCase())) throw new Error(`Server pack contains reserved file: ${path}`)
       const output = join(destination, ...path.split('/'))
       await mkdir(dirname(output), { recursive: true })
-      await pipeline(await openEntryReadStream(zip, entry), backupByteLimiter(entry, budget), createWriteStream(output, { flags: 'wx' }))
+      await pipeline(await openEntryReadStream(zip, entry), backupByteLimiter(entry, budget), createWriteStream(output, { flags: options?.overwrite ? 'w' : 'wx' }))
     }
   } finally {
     zip.close()

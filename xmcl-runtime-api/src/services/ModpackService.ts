@@ -266,6 +266,12 @@ export interface ModpackService {
   installModrinthServerPack(projectId: string, versionId: string): Promise<string>
   /** Install a local server pack archive (zip) as a separate server instance. */
   installLocalServerPack(archive: string, options?: { name?: string }): Promise<string>
+  /**
+   * Update an existing server instance in place with a server pack archive.
+   * `modrinth` selects the .mrpack extractor (server-supported files plus
+   * overrides); plain zips are extracted with the creation-flow safeguards.
+   */
+  updateServerInstance(archive: string, instancePath: string, options?: { version?: string; modrinth?: boolean }): Promise<void>
   /** Download a server pack archive from a URL and install it as a separate server instance. */
   installServerPackFromUrl(url: string, options?: { name?: string }): Promise<string>
   /**
