@@ -811,6 +811,7 @@ instanceUpdate:
   preserveClientData: "保留个人客户端设置与地图数据 ({count})"
   basic: 设置更新
   files: 文件更新
+  selectionHint: "勾选的文件将被应用：安装新增和更新的文件，并执行勾选的移除。未勾选的文件将被跳过，现有文件予以保留。"
   loaderChanged: |-
     该实例的模组加载器已更改。
     以前的模组加载器是 {modloader}，现在的模组加载器是 {newModloader}。

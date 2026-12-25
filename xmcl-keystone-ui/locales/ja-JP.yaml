@@ -689,6 +689,7 @@ instanceUpdate:
   preserveClientData: "個人のクライアント設定とマップデータを保持 ({count})"
   basic: 設定の更新
   files: ファイルのアップデート
+  selectionHint: "チェックしたファイルは適用されます：新しいファイルと更新ファイルはインストールされ、チェックした削除は実行されます。チェックを外したファイルはスキップされ、既存のファイルは保持されます。"
   loaderChanged: この起動構成のModloaderが変更されました。以前のModloaderは {modloader}, 現在のModloacerは {newModloader}です。
   summary: |-
     {add}ファイルを追加します。

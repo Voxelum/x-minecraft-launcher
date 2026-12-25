@@ -687,6 +687,7 @@ instanceUpdate:
   preserveClientData: "Zachowaj osobiste ustawienia klienta i dane map ({count})"
   basic: Aktualizacja ustawień
   files: Aktualizacje plików
+  selectionHint: "Zaznaczone pliki są stosowane: nowe i zaktualizowane pliki są instalowane, a zaznaczone usunięcia są wykonywane. Niezaznaczone pliki są pomijane, a istniejące zachowane."
   loaderChanged: |-
     Modloader tej instancji został zmieniony.
     Stary moduł ładujący to {modloader}, a nowy moduł ładujący to {newModloader}.

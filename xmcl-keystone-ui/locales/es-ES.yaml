@@ -799,6 +799,7 @@ instanceUpdate:
   preserveClientData: "Conservar ajustes personales del cliente y datos de mapas ({count})"
   basic: Actualización de Ajustes
   files: Actualización de Archivos
+  selectionHint: "Los archivos marcados se aplican: se instalan los archivos nuevos y actualizados y se eliminan las eliminaciones marcadas. Los archivos desmarcados se omiten y los existentes se conservan."
   noFiles: Sin cambios de archivos
   loaderChanged: |-
     Se ha cambiado el cargador de mods de esta instancia.

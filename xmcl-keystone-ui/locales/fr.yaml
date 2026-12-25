@@ -724,6 +724,7 @@ instanceUpdate:
   preserveClientData: "Conserver les paramètres client personnels et les données de carte ({count})"
   basic: Mise à jour des Paramètres
   files: Mise à jour des Fichiers
+  selectionHint: "Les fichiers cochés sont appliqués : les fichiers nouveaux et mis à jour sont installés et les suppressions cochées sont supprimées. Les fichiers décochés sont ignorés et les fichiers existants sont conservés."
   loaderChanged: |-
     Le modloader de cette instance a été modifié.
     L'ancien modloader est {modloader} et le nouveau modloader est {newModloader}.

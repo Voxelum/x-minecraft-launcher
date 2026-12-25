@@ -687,6 +687,7 @@ instanceUpdate:
   preserveClientData: "Conservar os axustes persoais do cliente e os datos de mapas ({count})"
   basic: Instelling update
   files: Bestand updates
+  selectionHint: "Os ficheiros marcados aplícanse: instálanse os ficheiros novos e actualizados e execútanse as eliminacións marcadas. Os ficheiros desmarcados omítese e os existentes consérvanse."
   loaderChanged: De modloader van deze instantie is gewijzigd. De oude modloader is {modloader}, en de nieuwe modloader is {newModloader}.
   summary: Voeg {add} bestanden toe. Verwijder {remove} bestanden. Behoud {keep} bestanden.
   title: Instantie bijwerken

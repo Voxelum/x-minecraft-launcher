@@ -689,6 +689,7 @@ instanceUpdate:
   preserveClientData: "Preservar configurações pessoais do cliente e dados de mapa ({count})"
   basic: Atualizar configurações
   files: Atualizar arquivos
+  selectionHint: "Os arquivos marcados são aplicados: novos arquivos e atualizações são instalados e remoções marcadas são excluídas. Arquivos desmarcados são ignorados e os existentes são mantidos."
   loaderChanged: O modloader dessa instância foi alterado. O modload antigo era {modloader}, e o novo modloader é {newModloader}
   summary: |-
     Adicione os arquivos {add}.

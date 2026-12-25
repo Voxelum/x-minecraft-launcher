@@ -687,6 +687,7 @@ instanceUpdate:
   preserveClientData: "Persoonlijke clientinstellingen en kaartgegevens behouden ({count})"
   basic: Instellingen Update
   files: Bestand Updates
+  selectionHint: "Aangevinkte bestanden worden toegepast: nieuwe en bijgewerkte bestanden worden geïnstalleerd en aangevinkte verwijderingen uitgevoerd. Niet-aangevinkte bestanden worden overgeslagen en bestaande bestanden behouden."
   loaderChanged: De modloader van deze instance is gewijzigd. De oude modloader is {modloader}, en de nieuwe modloader is {newModloader}.
   summary: '{add} bestanden toegevoegd. {remove} bestanden verwijderd. {keep} bestanden behouden.'
   title: Instance Updaten

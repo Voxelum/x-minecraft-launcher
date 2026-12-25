@@ -243,6 +243,10 @@
           />
         </div>
 
+        <p class="mb-1 text-caption text-medium-emphasis">
+          {{ t('instanceUpdate.selectionHint') }}
+        </p>
+
         <v-checkbox
           v-if="clientDataPaths.length > 0"
           v-model="preserveClientData"
@@ -487,8 +491,12 @@ const tOperations = computed(
 const { getColorCode } = useVuetifyColor()
 const runtime = computed(() => upgrade.value?.edit?.runtime || ({} as Record<string, string>))
 
-const getVersionString = (oldVersion?: string, newVersion?: string) =>
-  oldVersion !== newVersion ? `${oldVersion} -> ${newVersion}` : newVersion
+const getVersionString = (oldVersion?: string, newVersion?: string) => {
+  // No runtime patch in the edit payload (e.g. server pack updates): show
+  // the current version alone instead of an "-> undefined" shift.
+  if (newVersion === undefined) return oldVersion
+  return oldVersion !== newVersion ? `${oldVersion} -> ${newVersion}` : newVersion
+}
 
 const cOperations = {
   add: 'success',

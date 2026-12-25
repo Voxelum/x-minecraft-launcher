@@ -814,6 +814,7 @@ instanceUpdate:
   preserveClientData: "保留個人用戶端設定同地圖資料 ({count})"
   basic: 設定更新
   files: 檔案更新
+  selectionHint: "勾選的檔案將被套用：安裝新增和更新的檔案，並執行勾選的移除。未勾選的檔案將被跳過，現有檔案予以保留。"
   loaderChanged: |-
     該實例嘅模組載入器已更改。
     以前嘅模組載入器是 {modloader}，現喺嘅模組載入器是 {newModloader}。

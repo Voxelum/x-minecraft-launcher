@@ -687,6 +687,7 @@ instanceUpdate:
   preserveClientData: "Kişisel istemci ayarlarını ve harita verilerini koru ({count})"
   basic: Ayar Güncellemesi
   files: Dosya Güncellemeleri
+  selectionHint: "İşaretlenen dosyalar uygulanır: yeni ve güncellenen dosyalar yüklenir, işaretlenen silmeler yürütülür. İşareti kaldırılan dosyalar atlanır ve mevcut dosyalar korunur."
   loaderChanged: Bu instance'ın mod yükleyicisi değiştirildi. Eski mod yükleyici {modloader} ve yeni mod yükleyici {newModloader}.
   summary: '{add} dosya ekle. {remove} dosya kaldır. {keep} dosyayı tut.'
   title: Instance'ı Güncelle

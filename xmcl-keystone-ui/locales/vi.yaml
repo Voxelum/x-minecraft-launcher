@@ -795,6 +795,7 @@ instanceUpdate:
   preserveClientData: "Giữ lại cài đặt máy khách cá nhân và dữ liệu bản đồ ({count})"
   basic: Cập nhật cài đặt
   files: Cập nhật tệp
+  selectionHint: "Các file được chọn sẽ được áp dụng: file mới và cập nhật được cài đặt, các thao tác xóa được chọn sẽ thực thi. File không được chọn sẽ được bỏ qua và file hiện có được giữ lại."
   loaderChanged: Modloader của phiên bản này đã bị thay đổi. Modloader cũ là {modloader}, và modloader mới là {newModloader}.
   noFiles: Không có tệp thay đổi
   summary: Thêm {add} tệp. Xóa {remove} tệp. Giữ lại {keep} tệp.

@@ -795,6 +795,7 @@ instanceUpdate:
   preserveClientData: "Preserve personal client settings & map data ({count})"
   basic: Setting Update
   files: File Updates
+  selectionHint: "Checked files are applied: new and updated files are installed and checked removals are deleted. Unchecked files are skipped and existing files are kept."
   loaderChanged: The modloader of this instance has been changed. The old modloader is {modloader}, and the new modloader is {newModloader}.
   noFiles: No file changes
   summary: Add {add} files. Remove {remove} files. Keep {keep} files.

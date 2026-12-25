@@ -795,6 +795,7 @@ instanceUpdate:
   preserveClientData: "Pertahankan pengaturan klien pribadi & data peta ({count})"
   basic: Pembaruan Pengaturan
   files: Pembaruan Berkas
+  selectionHint: "File yang dicentang diterapkan: file baru dan yang diperbarui dipasang, dan penghapusan yang dicentang dijalankan. File yang tidak dicentang dilewati dan file yang ada dipertahankan."
   loaderChanged: Modloader instansi ini telah diubah. Modloader lama adalah {modloader}, dan modloader baru adalah {newModloader}.
   noFiles: Tidak ada perubahan berkas
   summary: Tambah {add} berkas. Hapus {remove} berkas. Pertahankan {keep} berkas.
