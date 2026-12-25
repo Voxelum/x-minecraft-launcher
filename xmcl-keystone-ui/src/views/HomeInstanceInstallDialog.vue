@@ -4,6 +4,7 @@
     width="860"
     transition="dialog-transition"
     content-class="elevation-0"
+    :persistent="updating"
   >
     <v-card class="flex max-h-[90vh] flex-col overflow-hidden">
       <!-- Header -->
@@ -69,7 +70,7 @@
             {{ counts.keep }}
           </v-chip>
         </div>
-        <v-btn icon="close" variant="text" size="small" rounded="pill" @click="cancel" />
+        <v-btn icon="close" variant="text" size="small" rounded="pill" :disabled="updating" @click="cancel" />
       </div>
 
       <v-divider class="mx-4" />
@@ -354,10 +355,10 @@
           size="large"
           rounded="pill"
           class="font-semibold px-6"
-          :loading="refreshing"
-          :disabled="!upgrade"
+          :loading="refreshing || updating"
+          :disabled="!upgrade || updating"
           prepend-icon="file_download"
-          @click="confirm"
+          @click="onConfirmClick"
         >
           {{ t('instanceUpdate.update') }}
         </v-btn>
@@ -402,6 +403,10 @@ import { BuiltinImages } from '../constant'
 const selected = ref([] as string[])
 const preserveClientData = ref(true)
 const search = ref('')
+// Server in-place updates report no progress of their own, so the confirmation
+// window stays open and busy until updateServerInstance settles instead of
+// closing eagerly and leaving the user with no feedback.
+const updating = ref(false)
 // Use shallowRef so the underlying installation payload (which is sent over
 // Electron IPC and must be structured-cloneable) is not wrapped in a deep
 // reactive Proxy. A reactive Proxy throws "An object could not be cloned"
@@ -759,7 +764,12 @@ const confirm = async () => {
     return
   }
   const { edit: instance, installation } = up
-  isShown.value = false
+  // Server updates keep this window open until the update finishes (see
+  // onConfirmClick); every other flow closes immediately and lets the install
+  // task report progress where it runs.
+  if (!up.serverUpdate) {
+    isShown.value = false
+  }
   const selectedPath = selected.value
   const path = installation.path || instancePath.value
   try {
@@ -897,7 +907,26 @@ const confirm = async () => {
   }
 }
 
+async function onConfirmClick() {
+  if (!upgrade.value?.serverUpdate) {
+    await confirm()
+    return
+  }
+  updating.value = true
+  try {
+    await confirm()
+  } finally {
+    // Success and failure both end the busy window; the error itself keeps
+    // propagating to the caller's notifier.
+    updating.value = false
+    isShown.value = false
+  }
+}
+
 function cancel() {
+  if (updating.value) {
+    return
+  }
   isShown.value = false
 }
 
