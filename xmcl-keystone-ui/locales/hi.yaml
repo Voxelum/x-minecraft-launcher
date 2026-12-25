@@ -2783,6 +2783,7 @@ shared:
   keepSelected: चुना हुआ रखें
   manage: प्रबंधित करें
   more: "अधिक"
+  clearAll: "सभी साफ़ करें"
   name: नाम
   next: अगला
   'no': 'No'
@@ -3896,3 +3897,7 @@ importServerModpack:
   name: सर्वर मॉडपैक आयात करें
   fromFileSubtitle: "सर्वर .zip फ़ाइल चुनें"
   unsupportedSource: "यह स्रोत सर्वर पैक आयात का समर्थन नहीं करता।"
+
+notifier:
+  more: "{count} और सूचनाएँ"
+  clearAll: "सभी साफ़ करें"

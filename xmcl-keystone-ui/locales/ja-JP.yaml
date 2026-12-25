@@ -2766,6 +2766,7 @@ shared:
   keepSelected: 選択したままにする
   manage: 管理
   more: "その他"
+  clearAll: "すべて消去"
   name: 名前
   next: 次へ
   'no': いいえ
@@ -3944,3 +3945,7 @@ importServerModpack:
   name: サーバーMod パックをインポート
   fromFileSubtitle: "サーバー用 .zip ファイルを選択"
   unsupportedSource: "このソースはサーバーパックのインポートに対応していません。"
+
+notifier:
+  more: "{count}件の通知"
+  clearAll: "すべて消去"

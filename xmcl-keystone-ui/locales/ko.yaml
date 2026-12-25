@@ -2572,6 +2572,7 @@ shared:
   keepSelected: 선택된 것 유지
   manage: 관리
   more: "더 보기"
+  clearAll: "모두 지우기"
   name: 이름
   next: 다음
   'no': 아니오
@@ -3900,3 +3901,7 @@ importServerModpack:
   name: 서버 모드팩 가져오기
   fromFileSubtitle: "서버용 .zip 파일 선택"
   unsupportedSource: "이 소스는 서버 팩 가져오기를 지원하지 않습니다."
+
+notifier:
+  more: "알림 {count}개 더"
+  clearAll: "모두 지우기"

@@ -2677,6 +2677,7 @@ shared:
   keepSelected: KEEP SELECTED
   manage: MANAG
   more: "Moar"
+  clearAll: "CLEAR ALL LOLCAT"
   name: NAME
   next: NEXT
   'no': 'NO'
@@ -3896,3 +3897,7 @@ importServerModpack:
   name: IMPORT SERVR MODPACK
   fromFileSubtitle: "CHOOS A SERVR ZIP FILE"
   unsupportedSource: "DIS SOURCE DONTS SUPPORTS SERVR PACK IMPORT"
+
+notifier:
+  more: "{count} MOAR NOTIFZ"
+  clearAll: "CLEAR ALL LOLCAT"

@@ -2783,6 +2783,7 @@ shared:
   keepSelected: নির্বাচিত অংশ রাখুন
   manage: পরিচালনা করুন
   more: "আরও"
+  clearAll: "সব মুছুন"
   name: নাম
   next: পরবর্তী
   'no': না
@@ -3896,3 +3897,7 @@ importServerModpack:
   name: সার্ভার মডপ্যাক ইমপোর্ট করুন
   fromFileSubtitle: "সার্ভার .zip ফাইল বেছে নিন"
   unsupportedSource: "এই উৎসটি সার্ভার প্যাক ইমপোর্ট সমর্থন করে না।"
+
+notifier:
+  more: "আরও {count}টি বিজ্ঞপ্তি"
+  clearAll: "সব মুছুন"

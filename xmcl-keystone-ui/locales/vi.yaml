@@ -2783,6 +2783,7 @@ shared:
   keepSelected: Giữ phần đã chọn
   manage: Quản lý
   more: "Thêm"
+  clearAll: "Xóa tất cả"
   name: Tên
   next: Tiếp theo
   'no': Không
@@ -3896,3 +3897,7 @@ importServerModpack:
   name: Nhập modpack máy chủ
   fromFileSubtitle: "Chọn tệp .zip máy chủ"
   unsupportedSource: "Nguồn này không hỗ trợ nhập gói máy chủ."
+
+notifier:
+  more: "{count} thông báo nữa"
+  clearAll: "Xóa tất cả"

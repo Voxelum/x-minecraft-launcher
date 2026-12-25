@@ -2720,6 +2720,7 @@ shared:
   keepSelected: Mantieni selezionato
   manage: Gestisci Mod
   more: "Altro"
+  clearAll: "Cancella tutto"
   name: Nome
   next: Prossimo
   'no': 'No'
@@ -3949,3 +3950,7 @@ importServerModpack:
   name: Importa modpack server
   fromFileSubtitle: "Scegli un file .zip del server"
   unsupportedSource: "Questa origine non supporta l'importazione di pacchetti server."
+
+notifier:
+  more: "{count} notifiche in più"
+  clearAll: "Cancella tutto"

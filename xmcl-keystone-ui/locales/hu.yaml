@@ -2727,6 +2727,7 @@ shared:
   keepSelected: Tartsa kiválasztva
   manage: Modok kezelése
   more: "Továbbiak"
+  clearAll: "Összes törlése"
   name: Név
   next: Következő
   'no': Nem
@@ -3954,3 +3955,7 @@ importServerModpack:
   name: Szerver modpack importálása
   fromFileSubtitle: "Válassz ki egy szerver .zip fájlt"
   unsupportedSource: "Ez a forrás nem támogatja a szervercsomag-importot."
+
+notifier:
+  more: "még {count} értesítés"
+  clearAll: "Összes törlése"

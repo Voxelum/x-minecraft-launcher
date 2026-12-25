@@ -2781,6 +2781,7 @@ shared:
   keepSelected: الاحتفاظ بالمحدد
   manage: إدارة
   more: "المزيد"
+  clearAll: "مسح الكل"
   name: الاسم
   next: التالي
   'no': لا
@@ -3894,3 +3895,7 @@ importServerModpack:
   name: استيراد حزمة تعديلات الخادم
   fromFileSubtitle: "اختار ملف .zip للسيرفر"
   unsupportedSource: "المصدر مش بيدعم استيراد باكدجات السيرفر."
+
+notifier:
+  more: "{count} إشعارات أخرى"
+  clearAll: "مسح الكل"

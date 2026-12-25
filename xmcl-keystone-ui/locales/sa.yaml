@@ -2781,6 +2781,7 @@ shared:
   keepSelected: क्रीडासञ्चयः रक्षितः
   manage: प्रबन्धयतु
   more: "अधिकम्"
+  clearAll: "सर्वं शोधयतु"
   name: नाम
   next: अग्रिमम्
   'no': न
@@ -3894,3 +3895,7 @@ importServerModpack:
   name: सर्वरमॉडपैकम् आयातय
   fromFileSubtitle: "सर्वर-.zip-फ़ाइलम् चिनुत"
   unsupportedSource: "एतत् स्रोतः सर्वरप्याकआयातनं न समर्थयते।"
+
+notifier:
+  more: "अपि {count} सूचनाः"
+  clearAll: "सर्वं शोधयतु"

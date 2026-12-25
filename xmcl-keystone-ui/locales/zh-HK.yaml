@@ -2852,6 +2852,7 @@ shared:
   keepSelected: 保持選擇
   manage: 管理
   more: "更多"
+  clearAll: "全部清除"
   name: 名稱
   next: 下一步
   'no': 否
@@ -3971,3 +3972,7 @@ importServerModpack:
   name: 匯入伺服器模組包
   fromFileSubtitle: "選擇伺服器 .zip 檔案"
   unsupportedSource: "此來源不支援伺服器模組包匯入。"
+
+notifier:
+  more: "還有 {count} 則通知"
+  clearAll: "全部清除"

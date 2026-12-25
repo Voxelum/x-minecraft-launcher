@@ -2578,6 +2578,7 @@ shared:
   keepSelected: Seçileni Tut
   manage: Yönet
   more: "Daha fazla"
+  clearAll: "Tümünü temizle"
   name: İsim
   next: İleri
   'no': Hayır
@@ -3896,3 +3897,7 @@ importServerModpack:
   name: Sunucu mod paketi içe aktar
   fromFileSubtitle: "Sunucu .zip dosyası seçin"
   unsupportedSource: "Bu kaynak sunucu paketi içe aktarmayı desteklemiyor."
+
+notifier:
+  more: "{count} bildirim daha"
+  clearAll: "Tümünü temizle"

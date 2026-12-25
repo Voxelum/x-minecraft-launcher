@@ -2674,6 +2674,7 @@ shared:
   keepSelected: Geselecteerde Behouden
   manage: Beheren
   more: "Meer"
+  clearAll: "Alles wissen"
   name: Naam
   next: Volgende
   'no': Nee
@@ -3894,3 +3895,7 @@ importServerModpack:
   name: Servermodpack importeren
   fromFileSubtitle: "Kies een server-.zip-bestand"
   unsupportedSource: "Deze bron ondersteunt geen serverpack-import."
+
+notifier:
+  more: "{count} extra meldingen"
+  clearAll: "Alles wissen"

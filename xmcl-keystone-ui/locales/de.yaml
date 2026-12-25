@@ -2786,6 +2786,7 @@ shared:
   keepSelected: Ausgewählt behalten
   manage: Verwalten
   more: "Mehr"
+  clearAll: "Alle schließen"
   name: Name
   next: Nächste.
   'no': Nein.
@@ -4031,3 +4032,7 @@ importServerModpack:
   name: Server-Modpack importieren
   fromFileSubtitle: "Server-.zip-Datei auswählen"
   unsupportedSource: "Diese Quelle unterstützt keinen Server-Modpack-Import."
+
+notifier:
+  more: "{count} weitere Benachrichtigungen"
+  clearAll: "Alle schließen"

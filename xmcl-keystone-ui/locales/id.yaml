@@ -2783,6 +2783,7 @@ shared:
   keepSelected: Pertahankan yang Terpilih
   manage: Kelola
   more: "Lainnya"
+  clearAll: "Bersihkan semua"
   name: Nama
   next: Berikutnya
   'no': Tidak
@@ -3896,3 +3897,7 @@ importServerModpack:
   name: Impor modpack server
   fromFileSubtitle: "Pilih file .zip server"
   unsupportedSource: "Sumber ini tidak mendukung impor paket server."
+
+notifier:
+  more: "{count} notifikasi lagi"
+  clearAll: "Bersihkan semua"

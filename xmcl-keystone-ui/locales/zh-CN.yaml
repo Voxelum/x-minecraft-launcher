@@ -2891,6 +2891,7 @@ shared:
   keepSelected: 只留下勾选的 Mod
   manage: 配置
   more: 更多
+  clearAll: "全部清除"
   name: 名称
   next: 下一步
   'no': 否
@@ -4006,3 +4007,7 @@ importServerModpack:
   name: 导入服务器整合包
   fromFileSubtitle: "选择服务器 .zip 文件"
   unsupportedSource: "此来源不支持服务器整合包导入。"
+
+notifier:
+  more: "还有 {count} 条通知"
+  clearAll: "全部清除"

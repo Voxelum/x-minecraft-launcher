@@ -2879,6 +2879,7 @@ shared:
   keepSelected: Keep Selected
   manage: Manage
   more: More
+  clearAll: "Clear all"
   name: Name
   next: Next
   'no': 'No'
@@ -3919,3 +3920,7 @@ importServerModpack:
   name: Import Server Modpack
   fromFileSubtitle: "Choose a server .zip file"
   unsupportedSource: "This source does not support server pack import."
+
+notifier:
+  more: "{count} more notifications"
+  clearAll: "Clear all"

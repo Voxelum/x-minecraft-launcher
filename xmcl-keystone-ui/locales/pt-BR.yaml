@@ -2696,6 +2696,7 @@ shared:
   keepSelected: Manter seleção
   manage: Gerenciar
   more: "Mais"
+  clearAll: "Limpar tudo"
   name: Nome
   next: Próximo
   'no': Não
@@ -3925,3 +3926,7 @@ importServerModpack:
   name: Importar modpack de servidor
   fromFileSubtitle: "Escolha um arquivo .zip de servidor"
   unsupportedSource: "Esta fonte não suporta importação de pacotes de servidor."
+
+notifier:
+  more: "{count} notificações a mais"
+  clearAll: "Limpar tudo"

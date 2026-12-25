@@ -2783,6 +2783,7 @@ shared:
   keepSelected: தேர்ந்தெடுத்ததை வைத்திரு
   manage: நிர்வகி
   more: "மேலும்"
+  clearAll: "அனைத்தையும் அழி"
   name: பெயர்
   next: அடுத்தது
   'no': இல்லை
@@ -3896,3 +3897,7 @@ importServerModpack:
   name: சேவையக மாட்பேக்கை இறக்குமதி செய்
   fromFileSubtitle: "சர்வர் .zip கோப்பைத் தேர்ந்தெடுக்கவும்"
   unsupportedSource: "இந்த மூலம் சர்வர் தொகுப்பு இறக்குமதியை ஆதரிக்காது."
+
+notifier:
+  more: "மற்றும் {count} அறிவிப்புகள்"
+  clearAll: "அனைத்தையும் அழி"

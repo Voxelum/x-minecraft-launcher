@@ -2145,6 +2145,7 @@ shared:
   keepSelected: Сохранить выбранное
   manage: Управление
   more: "Ещё"
+  clearAll: "Очистить всё"
   name: Name
   next: Далее
   'no': Нет
@@ -3191,3 +3192,7 @@ importServerModpack:
   name: Импортировать серверную сборку модов
   fromFileSubtitle: "Выберите .zip-файл сервера"
   unsupportedSource: "Этот источник не поддерживает импорт серверных пакетов."
+
+notifier:
+  more: "{count} дополнительных уведомлений"
+  clearAll: "Очистить всё"
