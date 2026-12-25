@@ -176,6 +176,24 @@ describe('updateServerInstance', () => {
     expect(await readFile(join(instancePath, 'mods', 'dropped.jar'), 'utf8')).toBe('keep')
   })
 
+  it('backs up overwritten and removed files under .backups before touching the disk', async () => {
+    const { root, instancePath, service } = await fixture()
+    await writeFile(join(instancePath, 'mods', 'new.jar'), 'stale')
+    await writeFile(join(instancePath, 'mods', 'dropped.jar'), 'keep')
+    await service.updateServerInstance(join(root, 'server.zip'), instancePath, {
+      removePaths: ['mods/dropped.jar'],
+    })
+    const groups = await readdir(join(instancePath, '.backups'))
+    expect(groups).toHaveLength(1)
+    const backupDir = join(instancePath, '.backups', groups[0])
+    // Overwritten files keep their old content and removed files survive
+    // there, while the instance itself carries the new pack state.
+    expect(await readFile(join(backupDir, 'mods', 'new.jar'), 'utf8')).toBe('stale')
+    expect(await readFile(join(backupDir, 'mods', 'dropped.jar'), 'utf8')).toBe('keep')
+    expect(await readFile(join(instancePath, 'mods', 'new.jar'), 'utf8')).toBe('new mod')
+    expect(await readdir(join(instancePath, 'mods'))).toEqual(['new.jar'])
+  })
+
   it('rejects a pack containing reserved instance files', async () => {
     const { root, instancePath, service } = await fixture([['instance.json', '{}']])
     await expect(service.updateServerInstance(join(root, 'server.zip'), instancePath)).rejects.toThrow('reserved')

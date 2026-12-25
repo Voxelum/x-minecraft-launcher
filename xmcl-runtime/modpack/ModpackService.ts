@@ -60,7 +60,7 @@ import { AnyError } from '@xmcl/utils'
 import { fileTypeFromBuffer } from 'file-type'
 import filenamify from 'filenamify'
 import { ensureDir, readFile, readJson, stat, unlink } from 'fs-extra'
-import { rm } from 'node:fs/promises'
+import { copyFile, mkdir, rm } from 'node:fs/promises'
 import { open as openFile } from 'node:fs/promises'
 import { basename, dirname, extname, join, relative } from 'path'
 import { Entry, ZipFile as YauzlZipFile } from '@xmcl/yauzl'
@@ -573,6 +573,29 @@ export class ModpackService extends AbstractService implements IModpackService {
     instancePath: string,
     options?: { version?: string; modrinth?: boolean; removePaths?: string[]; excludePaths?: string[] },
   ): Promise<void> {
+    // The update window promises that overwritten and removed files are
+    // backed up before they change; mirror the client install flow, which
+    // keeps those copies under <instance>/.backups/<operation>, so the
+    // server in-place update honors the same promise.
+    const backupPaths = new Set(options?.removePaths ?? [])
+    const excludedPaths = new Set(options?.excludePaths ?? [])
+    for (const file of await listServerPackFiles(archive, { modrinth: options?.modrinth })) {
+      if (excludedPaths.has(file.path)) continue
+      const diskPath = join(instancePath, ...file.path.split('/'))
+      if (await stat(diskPath).then((info) => info.isFile()).catch(() => false)) {
+        backupPaths.add(file.path)
+      }
+    }
+    if (backupPaths.size > 0) {
+      const backupDir = join(instancePath, '.backups', randomUUID())
+      for (const path of backupPaths) {
+        const source = join(instancePath, ...path.split('/'))
+        const target = join(backupDir, ...path.split('/'))
+        if (!(await stat(source).then((info) => info.isFile()).catch(() => false))) continue
+        await mkdir(dirname(target), { recursive: true })
+        await copyFile(source, target)
+      }
+    }
     for (const path of options?.removePaths ?? []) {
       await rm(join(instancePath, ...path.split('/')), { force: true })
     }
