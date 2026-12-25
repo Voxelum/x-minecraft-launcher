@@ -121,6 +121,7 @@ export const trayPlugin: ControllerPlugin = function (this: ElectronController) 
       },
     ]
     const show = async () => {
+      this.app.deferredWindowOpen = false
       let window = this.mainWin
       if ((!window || window.isDestroyed()) && this.activatedManifest) {
         openingWindow ??= this.activate(this.activatedManifest).finally(() => { openingWindow = undefined })
@@ -221,7 +222,7 @@ export const trayPlugin: ControllerPlugin = function (this: ElectronController) 
     if (this.app.platform.os === 'windows') {
       tray.on('double-click', () => {
         const window = this.mainWin
-        if (window) {
+        if (window && !window.isDestroyed()) {
           if (window.isVisible()) {
             window.focus()
           } else {
@@ -230,6 +231,8 @@ export const trayPlugin: ControllerPlugin = function (this: ElectronController) 
               window.maximize()
             }
           }
+        } else {
+          this.requireFocus()
         }
       })
     }
@@ -242,6 +245,7 @@ export const trayPlugin: ControllerPlugin = function (this: ElectronController) 
         if (this.mainWin && !this.mainWin.isDestroyed()) {
           this.mainWin?.show()
         } else if (this.activatedManifest) {
+          this.app.deferredWindowOpen = false
           this.activate(this.activatedManifest, false)
         }
       })
