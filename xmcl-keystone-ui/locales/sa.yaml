@@ -2141,7 +2141,7 @@ server:
   installPack: 'सर्वर इंस्टॉल करें'
   versionsTab: संस्कराः
   upstreamStatusUpToDate: नवीकृतम्
-  upstreamStatusUpdateAvailable: "नवीकरणं {version}पर्यन्तं उपलब्धम्"
+  upstreamStatusUpdateAvailable: "नवीकरणं उपलब्धम्"
   viewVersions: संस्कराः पश्यतु
   command: 'सर्वर कमांड'
   sendCommand: 'भेजें'

@@ -1940,7 +1940,7 @@ server:
   installPack: 'Серверді орнату'
   versionsTab: Нұсқалар
   upstreamStatusUpToDate: Жаңартылған
-  upstreamStatusUpdateAvailable: "{version} дейінгі жаңарту қолжетімді"
+  upstreamStatusUpdateAvailable: "Жаңарту қолжетімді"
   viewVersions: Нұсқаларды көру
   command: 'Сервер пәрмені'
   sendCommand: 'Жіберу'

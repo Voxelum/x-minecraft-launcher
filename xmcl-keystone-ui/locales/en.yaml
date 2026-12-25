@@ -2213,7 +2213,7 @@ server:
   installPack: Install server
   versionsTab: Versions
   upstreamStatusUpToDate: Up to date
-  upstreamStatusUpdateAvailable: "Update to {version} available"
+  upstreamStatusUpdateAvailable: "Update available"
   viewVersions: View versions
   command: Server command
   sendCommand: Send

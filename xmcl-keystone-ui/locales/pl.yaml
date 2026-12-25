@@ -2069,7 +2069,7 @@ server:
   installPack: 'Zainstaluj serwer'
   versionsTab: Wersje
   upstreamStatusUpToDate: Aktualna
-  upstreamStatusUpdateAvailable: "Dostępna aktualizacja do {version}"
+  upstreamStatusUpdateAvailable: "Dostępna aktualizacja"
   viewVersions: Zobacz wersje
   command: 'Polecenie serwera'
   sendCommand: 'Wyślij'

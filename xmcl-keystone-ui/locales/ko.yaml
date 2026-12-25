@@ -1933,7 +1933,7 @@ server:
   installPack: '서버 설치'
   versionsTab: 버전
   upstreamStatusUpToDate: 최신 상태
-  upstreamStatusUpdateAvailable: "{version} 업데이트 가능"
+  upstreamStatusUpdateAvailable: "업데이트 가능"
   viewVersions: 버전 목록 보기
   command: '서버 명령'
   sendCommand: '전송'

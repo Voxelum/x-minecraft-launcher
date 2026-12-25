@@ -11,7 +11,19 @@
         <v-icon size="20" color="primary">
           {{ status === 'outdated' ? 'update' : 'check_circle' }}
         </v-icon>
-        <span class="min-w-0 truncate">{{ statusText }}</span>
+        <div class="min-w-0">
+          <div class="truncate">{{ statusText }}</div>
+          <!-- Mirror the Java update dialog: the pack version pair reads
+               current -> newest in mono, newest in the primary color. -->
+          <div
+            v-if="status === 'outdated' && installedVersionName"
+            class="mt-0.5 flex min-w-0 items-center gap-1 font-mono text-xs"
+          >
+            <span class="truncate text-medium-emphasis">{{ installedVersionName }}</span>
+            <v-icon aria-hidden="true" class="shrink-0" color="primary" size="14">arrow_forward</v-icon>
+            <span class="truncate text-primary">{{ latestVersionName }}</span>
+          </div>
+        </div>
       </div>
       <v-btn
         v-if="status === 'outdated'"
@@ -96,6 +108,23 @@ const status = computed<'uptodate' | 'outdated' | undefined>(() => {
 
 const statusText = computed(() => {
   if (status.value === 'uptodate') return t('server.upstreamStatusUpToDate')
-  return t('server.upstreamStatusUpdateAvailable', { version: latest.value?.name ?? '' })
+  return t('server.upstreamStatusUpdateAvailable')
 })
+
+// The installed pack version label, resolved from the same market data that
+// feeds `latest`; the arrow line stays hidden until it arrives.
+const installedVersionName = computed(() => {
+  const up = upstream.value
+  if (up?.type === 'curseforge-modpack') {
+    const files = curseforgeFiles.data.value?.data || []
+    const installed = files.find((f) => f.id.toString() === up.fileId.toString())
+    return installed?.displayName
+  }
+  if (up?.type === 'modrinth-modpack') {
+    const versions = modrinthVersions.data.value || []
+    return versions.find((v) => v.id === up.versionId)?.name
+  }
+  return undefined
+})
+const latestVersionName = computed(() => latest.value?.name)
 </script>

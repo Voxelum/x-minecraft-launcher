@@ -1955,7 +1955,7 @@ server:
   installPack: 'Instalar servidor'
   versionsTab: Versões
   upstreamStatusUpToDate: Atualizado
-  upstreamStatusUpdateAvailable: "Atualização para {version} disponível"
+  upstreamStatusUpdateAvailable: "Atualização disponível"
   viewVersions: Ver versões
   command: 'Comando do servidor'
   sendCommand: 'Enviar'

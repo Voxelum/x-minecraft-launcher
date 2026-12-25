@@ -1940,7 +1940,7 @@ server:
   installPack: 'Server installeren'
   versionsTab: Versies
   upstreamStatusUpToDate: Up-to-date
-  upstreamStatusUpdateAvailable: "Update naar {version} beschikbaar"
+  upstreamStatusUpdateAvailable: "Update beschikbaar"
   viewVersions: Versies weergeven
   command: 'Serveropdracht'
   sendCommand: 'Verzenden'

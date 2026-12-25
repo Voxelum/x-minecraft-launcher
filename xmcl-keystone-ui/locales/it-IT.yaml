@@ -1979,7 +1979,7 @@ server:
   installPack: 'Installa server'
   versionsTab: Versioni
   upstreamStatusUpToDate: Aggiornato
-  upstreamStatusUpdateAvailable: "Aggiornamento a {version} disponibile"
+  upstreamStatusUpdateAvailable: "Aggiornamento disponibile"
   viewVersions: Vedi versioni
   command: 'Comando del server'
   sendCommand: 'Invia'

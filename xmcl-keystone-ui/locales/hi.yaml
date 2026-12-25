@@ -2143,7 +2143,7 @@ server:
   installPack: 'सर्वर इंस्टॉल करें'
   versionsTab: संस्करण
   upstreamStatusUpToDate: अद्यतन
-  upstreamStatusUpdateAvailable: "{version} तक अद्यतन उपलब्ध"
+  upstreamStatusUpdateAvailable: "अद्यतन उपलब्ध"
   viewVersions: संस्करण देखें
   command: 'सर्वर कमांड'
   sendCommand: 'भेजें'

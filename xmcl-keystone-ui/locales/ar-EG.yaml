@@ -2141,7 +2141,7 @@ server:
   installPack: 'تثبيت الخادم'
   versionsTab: الإصدارات
   upstreamStatusUpToDate: محدّث
-  upstreamStatusUpdateAvailable: "تحديث إلى {version} متاح"
+  upstreamStatusUpdateAvailable: "تحديث متاح"
   viewVersions: عرض الإصدارات
   command: 'أمر الخادم'
   sendCommand: 'إرسال'

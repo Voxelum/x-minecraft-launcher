@@ -1942,7 +1942,7 @@ server:
   installPack: 'INSTALL SERVR'
   versionsTab: VERSHUNS
   upstreamStatusUpToDate: UP 2 DATE
-  upstreamStatusUpdateAvailable: "UPDATER 2 {version} AVAILABUL"
+  upstreamStatusUpdateAvailable: "UPDATER AVAILABUL"
   viewVersions: SEE VERSHUNS
   command: 'SERVR COMMAND'
   sendCommand: 'SEND'

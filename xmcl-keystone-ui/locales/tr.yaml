@@ -1942,7 +1942,7 @@ server:
   installPack: 'Sunucuyu kur'
   versionsTab: Sürümler
   upstreamStatusUpToDate: Güncel
-  upstreamStatusUpdateAvailable: "{version} sürümüne güncelleme mevcut"
+  upstreamStatusUpdateAvailable: "Güncelleme mevcut"
   viewVersions: Sürümleri görüntüle
   command: 'Sunucu komutu'
   sendCommand: 'Gönder'

@@ -2089,7 +2089,7 @@ server:
   installPack: 'Instalar servidor'
   versionsTab: Versiones
   upstreamStatusUpToDate: Al día
-  upstreamStatusUpdateAvailable: "Actualización a {version} disponible"
+  upstreamStatusUpdateAvailable: "Actualización disponible"
   viewVersions: Ver versiones
   command: 'Comando del servidor'
   sendCommand: 'Enviar'

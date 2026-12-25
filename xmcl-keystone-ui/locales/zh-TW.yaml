@@ -2075,7 +2075,7 @@ server:
   installPack: '安裝伺服端'
   versionsTab: 版本
   upstreamStatusUpToDate: 已是最新
-  upstreamStatusUpdateAvailable: "可更新至 {version}"
+  upstreamStatusUpdateAvailable: "有更新可用"
   viewVersions: 查看版本
   command: '伺服端指令'
   sendCommand: '傳送'

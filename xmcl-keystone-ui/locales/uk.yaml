@@ -2043,7 +2043,7 @@ server:
   installPack: 'Встановити сервер'
   versionsTab: Версії
   upstreamStatusUpToDate: Актуальна версія
-  upstreamStatusUpdateAvailable: "Доступне оновлення до {version}"
+  upstreamStatusUpdateAvailable: "Доступне оновлення"
   viewVersions: Переглянути версії
   command: 'Команда сервера'
   sendCommand: 'Надіслати'

@@ -2036,7 +2036,7 @@ server:
   installPack: 'Installer le serveur'
   versionsTab: Versions
   upstreamStatusUpToDate: À jour
-  upstreamStatusUpdateAvailable: "Mise à jour vers {version} disponible"
+  upstreamStatusUpdateAvailable: "Mise à jour disponible"
   viewVersions: Voir les versions
   command: 'Commande du serveur'
   sendCommand: 'Envoyer'

@@ -1985,7 +1985,7 @@ server:
   installPack: 'Szerver telepítése'
   versionsTab: Verziók
   upstreamStatusUpToDate: A legújabb
-  upstreamStatusUpdateAvailable: "Frissítés erre: {version} elérhető"
+  upstreamStatusUpdateAvailable: "Frissítés elérhető"
   viewVersions: Verziók megtekintése
   command: 'Szerverparancs'
   sendCommand: 'Küldés'

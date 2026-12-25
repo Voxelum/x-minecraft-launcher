@@ -2143,7 +2143,7 @@ server:
   installPack: 'Cài đặt máy chủ'
   versionsTab: Phiên bản
   upstreamStatusUpToDate: Đã cập nhật
-  upstreamStatusUpdateAvailable: "Có bản cập nhật lên {version}"
+  upstreamStatusUpdateAvailable: "Có bản cập nhật"
   viewVersions: Xem phiên bản
   command: 'Lệnh máy chủ'
   sendCommand: 'Gửi'

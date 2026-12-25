@@ -1942,7 +1942,7 @@ server:
   installPack: 'Instalar servidor'
   versionsTab: Versións
   upstreamStatusUpToDate: Ao día
-  upstreamStatusUpdateAvailable: "Actualización a {version} dispoñible"
+  upstreamStatusUpdateAvailable: "Actualización dispoñible"
   viewVersions: Ver versións
   command: 'Comando do servidor'
   sendCommand: 'Enviar'

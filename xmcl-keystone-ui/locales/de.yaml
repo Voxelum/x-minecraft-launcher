@@ -2018,7 +2018,7 @@ server:
   installPack: 'Server installieren'
   versionsTab: Versionen
   upstreamStatusUpToDate: Auf dem neuesten Stand
-  upstreamStatusUpdateAvailable: "Update auf {version} verfügbar"
+  upstreamStatusUpdateAvailable: "Update verfügbar"
   viewVersions: Versionen anzeigen
   command: 'Serverbefehl'
   sendCommand: 'Senden'

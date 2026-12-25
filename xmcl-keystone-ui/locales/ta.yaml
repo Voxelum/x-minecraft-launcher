@@ -2143,7 +2143,7 @@ server:
   installPack: 'சேவையகத்தை நிறுவு'
   versionsTab: பதிப்புகள்
   upstreamStatusUpToDate: புதுப்பித்துள்ளது
-  upstreamStatusUpdateAvailable: "{version} க்கு புதுப்பிப்பு உள்ளது"
+  upstreamStatusUpdateAvailable: "புதுப்பிப்பு உள்ளது"
   viewVersions: பதிப்புகளைக் காட்டு
   command: 'சேவையக கட்டளை'
   sendCommand: 'அனுப்பு'

@@ -1528,7 +1528,7 @@ server:
   installPack: 'Установить сервер'
   versionsTab: Версии
   upstreamStatusUpToDate: Актуальная версия
-  upstreamStatusUpdateAvailable: "Доступно обновление до {version}"
+  upstreamStatusUpdateAvailable: "Доступно обновление"
   viewVersions: Посмотреть версии
   command: 'Команда сервера'
   sendCommand: 'Отправить'

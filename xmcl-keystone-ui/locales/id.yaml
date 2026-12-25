@@ -2143,7 +2143,7 @@ server:
   installPack: 'Instal server'
   versionsTab: Versi
   upstreamStatusUpToDate: Sudah terbaru
-  upstreamStatusUpdateAvailable: "Pembaruan ke {version} tersedia"
+  upstreamStatusUpdateAvailable: "Pembaruan tersedia"
   viewVersions: Lihat versi
   command: 'Perintah server'
   sendCommand: 'Kirim'

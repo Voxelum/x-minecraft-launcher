@@ -2025,7 +2025,7 @@ server:
   installPack: 'サーバーをインストール'
   versionsTab: バージョン
   upstreamStatusUpToDate: 最新です
-  upstreamStatusUpdateAvailable: "{version} へのアップデート利用可能"
+  upstreamStatusUpdateAvailable: "アップデート利用可能"
   viewVersions: バージョン一覧
   command: 'サーバーコマンド'
   sendCommand: '送信'
