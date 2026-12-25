@@ -1,11 +1,12 @@
 import type { InstanceFile, ModrinthModpackManifest } from '@xmcl/instance'
 import { createHash } from 'node:crypto'
 import { createReadStream } from 'node:fs'
-import { open, openEntryReadStream, readEntry } from '@xmcl/unzip'
+import { open, readEntry, readEntryBuffered } from '@xmcl/unzip'
 import { readBoundedBackupEntries, validateBackupEntries } from '../backup/archiveValidation'
 import { parseManifestJson } from './utils/parseManifestJson'
 
 type ZipEntry = Awaited<ReturnType<typeof readBoundedBackupEntries>>[number]
+type UnzipZip = Awaited<ReturnType<typeof open>>
 
 /** SHA-1 of a file on disk, streamed so large jars never buffer whole. */
 export async function sha1OfFile(file: string): Promise<string> {
@@ -14,9 +15,15 @@ export async function sha1OfFile(file: string): Promise<string> {
   return digest.digest('hex')
 }
 
-async function hashEntryStream(stream: AsyncIterable<Buffer>): Promise<string> {
+/**
+ * SHA-1 of a zip entry. Positional read (`readEntryBuffered`) instead of the
+ * entry stream: STORE-method entries emit synchronously inside yauzl's
+ * openReadStream callback, which an async iterator attached afterwards would
+ * miss forever (hang), while pipeline-based consumers never notice.
+ */
+async function hashEntry(zip: UnzipZip, entry: ZipEntry): Promise<string> {
   const digest = createHash('sha1')
-  for await (const chunk of stream) digest.update(chunk)
+  digest.update(await readEntryBuffered(zip, entry))
   return digest.digest('hex')
 }
 
@@ -52,7 +59,7 @@ export async function listCurseforgeServerPackFiles(archive: string): Promise<In
       if (entry.fileName.endsWith('/')) continue
       const path = resolvePath(entry.fileName)
       if (reserved.has(path.toLowerCase())) continue
-      files.push({ path, hashes: { sha1: await hashEntryStream(await openEntryReadStream(zip, entry)) } })
+      files.push({ path, hashes: { sha1: await hashEntry(zip, entry) } })
     }
     return files
   } finally {
@@ -82,7 +89,7 @@ export async function listModrinthServerPackFiles(archive: string): Promise<Inst
     }
     const files: InstanceFile[] = []
     for (const [path, entry] of selected) {
-      files.push({ path, hashes: { sha1: await hashEntryStream(await openEntryReadStream(zip, entry)) } })
+      files.push({ path, hashes: { sha1: await hashEntry(zip, entry) } })
     }
     for (const file of manifest.files.filter(file => file.env?.server !== 'unsupported')) {
       if (file.hashes?.sha1) files.push({ path: file.path, hashes: { sha1: file.hashes.sha1.toLowerCase() } })
