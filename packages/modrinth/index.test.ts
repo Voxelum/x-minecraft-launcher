@@ -471,7 +471,7 @@ describe('ModrinthV2Client', () => {
       const mockPool = agent.get('https://api.modrinth.com')
       mockPool
         .intercept({
-          path: '/v2/project/123/members',
+          path: '/v3/project/123/members',
         })
         .reply(200, { data: 'hello' })
       const client = new ModrinthV2Client({ fetch })
@@ -481,7 +481,7 @@ describe('ModrinthV2Client', () => {
       const mockPool = agent.get('https://api.modrinth.com')
       mockPool
         .intercept({
-          path: '/v2/project/123/members',
+          path: '/v3/project/123/members',
         })
         .reply(404, { data: 'hello' })
       const client = new ModrinthV2Client({ fetch })
