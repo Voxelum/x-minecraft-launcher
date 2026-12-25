@@ -40,7 +40,10 @@ async function prepareClient(env: NodeJS.ProcessEnv) {
   return payload.options.extraExecOption
 }
 
-test('NVIDIA offload cannot restore the launcher variables removed from the game', async () => {
+test('keeps inherited session Wayland vars while merging NVIDIA offload env', async () => {
+  // GTNH/lwjgl3ify regression (#1940): a game that already inherited DISPLAY
+  // from the user's session must keep WAYLAND_DISPLAY/EGL_PLATFORM, otherwise
+  // SDL3/EGL context creation fails on NVIDIA/Wayland setups.
   const env = {
     DISPLAY: ':0', WAYLAND_DISPLAY: 'wayland-0', EGL_PLATFORM: 'wayland',
     FLATPAK_ID: 'app.xmcl.voxelum', LD_LIBRARY_PATH: '/app/opt/xmcl:',
@@ -48,10 +51,11 @@ test('NVIDIA offload cannot restore the launcher variables removed from the game
   for (const [key, value] of Object.entries(env)) vi.stubEnv(key, value)
   const options = await prepareClient({ ...env, __VK_LAYER_NV_optimus: 'custom' })
   expect(options).toMatchObject({ detached: true, env: {
-    DISPLAY: ':0', __NV_PRIME_RENDER_OFFLOAD: '1', __VK_LAYER_NV_optimus: 'custom',
+    DISPLAY: ':0', WAYLAND_DISPLAY: 'wayland-0', EGL_PLATFORM: 'wayland',
+    __NV_PRIME_RENDER_OFFLOAD: '1', __VK_LAYER_NV_optimus: 'custom',
   } })
+  expect('LD_LIBRARY_PATH' in options!.env!).toBe(false)
   for (const key of ['WAYLAND_DISPLAY', 'EGL_PLATFORM', 'LD_LIBRARY_PATH'] as const) {
-    expect(key in options!.env!).toBe(false)
     expect(process.env[key]).toBe(env[key])
   }
 })
@@ -67,6 +71,9 @@ test('Flatpak without X11 blocks by default but honors explicit native Wayland',
 
 test('cleans the recovered X11 environment and retains Xauthority and unrelated libraries', async () => {
   session.output = 'DISPLAY=:1\nXAUTHORITY=/run/user/1000/xauth\nWAYLAND_DISPLAY=wayland-0'
+  // The GPU plugin merges the host env; stripped variables must not come back.
+  vi.stubEnv('WAYLAND_DISPLAY', 'wayland-0')
+  vi.stubEnv('EGL_PLATFORM', 'wayland')
   const options = await prepareClient({
     EGL_PLATFORM: 'wayland', FLATPAK_ID: 'app.xmcl.voxelum', LD_LIBRARY_PATH: '/app/opt/xmcl/lib:/app/opt/xmcl-extra',
   })
