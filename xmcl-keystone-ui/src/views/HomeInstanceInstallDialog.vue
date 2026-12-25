@@ -204,7 +204,7 @@
             </v-text-field>
           </div>
 
-          <InstanceVersionShiftAlert :old-runtime="oldRuntime" :runtime="runtime" />
+          <InstanceVersionShiftAlert :old-runtime="oldRuntime" :runtime="shiftAlertRuntime" />
 
           <v-divider class="my-1" />
         </template>
@@ -707,6 +707,12 @@ const selectable = computed(() => {
   // }
   return true
 })
+
+// Without a runtime patch in the edit payload there is no "new" runtime to
+// compare against; comparing the target instance to itself keeps the shift
+// alert silent instead of claiming every loader was removed. Server pack
+// updates never patch the instance runtime, so they hit this path.
+const shiftAlertRuntime = computed(() => upgrade.value?.edit?.runtime ?? oldRuntime.value)
 
 const confirm = async () => {
   const up = upgrade.value
