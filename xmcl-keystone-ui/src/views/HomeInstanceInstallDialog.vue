@@ -112,7 +112,7 @@
           </ul>
         </v-alert>
 
-        <template v-if="upgrade && upgrade.edit">
+        <template v-if="upgrade && upgrade.edit && hasRuntimeSettings">
           <div class="flex items-center gap-2">
             <v-icon size="small" color="primary">tune</v-icon>
             <h3 class="text-base font-medium">{{ t('instanceUpdate.basic') }}</h3>
@@ -441,16 +441,6 @@ const { refresh, refreshing, error } = useRefreshable<InstanceInstallOptions>(as
   }
 })
 
-const { isShown } = useDialog(
-  InstanceInstallDialog,
-  (parm) => {
-    refresh(parm)
-  },
-  () => {
-    upgrade.value = undefined
-  },
-)
-
 const { openModpack, previewServerPackUpdate, updateServerInstance } = useService(ModpackServiceKey)
 const {
   applyInstanceInstallManifest,
@@ -491,6 +481,12 @@ const tOperations = computed(
 
 const { getColorCode } = useVuetifyColor()
 const runtime = computed(() => upgrade.value?.edit?.runtime || ({} as Record<string, string>))
+// The Setting Update block only renders version/loader fields (and the shift
+// alert reads the same patch); without any of them -- e.g. server-pack updates,
+// which never patch the runtime -- the section degenerates to a lone static
+// Minecraft label, so hide it entirely.
+const RUNTIME_SETTING_KEYS = ['minecraft', 'forge', 'neoForged', 'fabricLoader', 'quiltLoader', 'optifine'] as const
+const hasRuntimeSettings = computed(() => RUNTIME_SETTING_KEYS.some((key) => runtime.value[key]))
 
 const getVersionString = (oldVersion?: string, newVersion?: string) => {
   // No runtime patch in the edit payload (e.g. server pack updates): show
@@ -870,4 +866,18 @@ const confirm = async () => {
 function cancel() {
   isShown.value = false
 }
+
+// Registered last on purpose: opening the dialog refreshes synchronously, and
+// the refresh callback reaches consts declared throughout this setup (e.g.
+// packManifestVersion, the ModpackService handles). Registering earlier would
+// TDZ-crash when a hot reload re-mounts with the dialog already open.
+const { isShown } = useDialog(
+  InstanceInstallDialog,
+  (parm) => {
+    refresh(parm)
+  },
+  () => {
+    upgrade.value = undefined
+  },
+)
 </script>
