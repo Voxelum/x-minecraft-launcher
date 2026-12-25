@@ -206,46 +206,47 @@
 
           <InstanceVersionShiftAlert :old-runtime="oldRuntime" :runtime="shiftAlertRuntime" />
 
-          <v-divider class="my-1" />
         </template>
 
-        <div class="flex items-center gap-2">
-          <v-icon size="small" color="primary">folder_open</v-icon>
-          <h3 class="text-base font-medium">{{ t('instanceUpdate.files') }}</h3>
+        <div class="flex flex-col">
+          <div class="flex items-center gap-2">
+            <v-icon size="small" color="primary">folder_open</v-icon>
+            <h3 class="text-base font-medium">{{ t('instanceUpdate.files') }}</h3>
 
-          <div class="ml-2 flex items-center gap-1">
-            <v-chip v-if="counts.add > 0" size="x-small" variant="tonal" color="success" label>
-              <v-icon start size="x-small">add</v-icon>
-              {{ counts.add }}
-            </v-chip>
-            <v-chip v-if="counts.backup > 0" size="x-small" variant="tonal" color="warning" label>
-              <v-icon start size="x-small">restore_page</v-icon>
-              {{ counts.backup }}
-            </v-chip>
-            <v-chip v-if="counts.remove > 0" size="x-small" variant="tonal" color="error" label>
-              <v-icon start size="x-small">delete</v-icon>
-              {{ counts.remove }}
-            </v-chip>
-            <v-chip v-if="counts.keep > 0" size="x-small" variant="tonal" color="info" label>
-              <v-icon start size="x-small">save</v-icon>
-              {{ counts.keep }}
-            </v-chip>
+            <div class="ml-2 flex items-center gap-1">
+              <v-chip v-if="counts.add > 0" size="x-small" variant="tonal" color="success" label>
+                <v-icon start size="x-small">add</v-icon>
+                {{ counts.add }}
+              </v-chip>
+              <v-chip v-if="counts.backup > 0" size="x-small" variant="tonal" color="warning" label>
+                <v-icon start size="x-small">restore_page</v-icon>
+                {{ counts.backup }}
+              </v-chip>
+              <v-chip v-if="counts.remove > 0" size="x-small" variant="tonal" color="error" label>
+                <v-icon start size="x-small">delete</v-icon>
+                {{ counts.remove }}
+              </v-chip>
+              <v-chip v-if="counts.keep > 0" size="x-small" variant="tonal" color="info" label>
+                <v-icon start size="x-small">save</v-icon>
+                {{ counts.keep }}
+              </v-chip>
+            </div>
+
+            <v-spacer />
+
+            <v-btn
+              :icon="filterKeep ? 'visibility_off' : 'visibility'"
+              class="z-1"
+              size="small"
+              variant="text"
+              @click="filterKeep = !filterKeep"
+            />
           </div>
 
-          <v-spacer />
-
-          <v-btn
-            :icon="filterKeep ? 'visibility_off' : 'visibility'"
-            class="z-1"
-            size="small"
-            variant="text"
-            @click="filterKeep = !filterKeep"
-          />
+          <div class="mt-1 text-caption text-medium-emphasis">
+            {{ t('instanceUpdate.selectionHint') }}
+          </div>
         </div>
-
-        <p class="mb-1 text-caption text-medium-emphasis">
-          {{ t('instanceUpdate.selectionHint') }}
-        </p>
 
         <v-checkbox
           v-if="clientDataPaths.length > 0"
