@@ -26,7 +26,7 @@
           variant="text"
           @click="copyPreview"
         />
-        <v-btn icon="close" size="small" variant="text" @click="model = false" />
+        <v-btn icon="close" size="small" variant="text" rounded="pill" @click="model = false" />
       </v-toolbar>
 
       <div

@@ -135,7 +135,7 @@
 
           <v-spacer />
 
-          <v-btn icon variant="text" size="small" @click="perJavaDialogOpen = false">
+          <v-btn icon variant="text" size="small" rounded="pill" @click="perJavaDialogOpen = false">
             <v-icon>close</v-icon>
           </v-btn>
         </v-card-title>

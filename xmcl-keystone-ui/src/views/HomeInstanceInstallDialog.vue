@@ -69,7 +69,7 @@
             {{ counts.keep }}
           </v-chip>
         </div>
-        <v-btn icon="close" variant="text" size="small" @click="cancel" />
+        <v-btn icon="close" variant="text" size="small" rounded="pill" @click="cancel" />
       </div>
 
       <v-divider class="mx-4" />

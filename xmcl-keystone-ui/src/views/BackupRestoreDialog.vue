@@ -47,6 +47,7 @@
           icon
           variant="text"
           size="small"
+          rounded="pill"
           :aria-label="t('shared.close')"
           data-testid="backup-restore-close"
           @click="hide"

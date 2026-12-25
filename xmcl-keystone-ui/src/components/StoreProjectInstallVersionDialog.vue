@@ -44,6 +44,7 @@
           icon="close"
           variant="text"
           size="small"
+          rounded="pill"
           :aria-label="t('shared.close')"
           @click="$emit('update:modelValue', false)"
         />

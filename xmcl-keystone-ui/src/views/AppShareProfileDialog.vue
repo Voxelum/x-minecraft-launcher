@@ -30,6 +30,7 @@
           icon="close"
           variant="text"
           density="comfortable"
+          rounded="pill"
           @click="hide()"
         />
       </div>

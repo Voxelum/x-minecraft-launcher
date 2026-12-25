@@ -22,6 +22,7 @@
           icon="close"
           variant="text"
           size="small"
+          rounded="pill"
           :aria-label="t('shared.close')"
           data-gamepad-focusable
           @click="requestClose"

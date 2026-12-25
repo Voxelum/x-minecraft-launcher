@@ -35,6 +35,7 @@
           icon="refresh"
           variant="text"
           size="small"
+          rounded="pill"
           :loading="loading"
           :aria-label="t('shared.refresh')"
           :disabled="!!installingKey"
@@ -45,6 +46,7 @@
           :aria-label="t('shared.close')"
           variant="text"
           size="small"
+          rounded="pill"
           :disabled="!!installingKey"
           @click="emit('update:modelValue', false)"
         />
@@ -280,6 +282,7 @@
           :aria-label="t('shared.close')"
           variant="text"
           size="small"
+          rounded="pill"
           @click="closeLightbox"
         />
       </v-toolbar>

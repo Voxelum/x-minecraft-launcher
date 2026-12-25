@@ -12,6 +12,7 @@
         variant="text"
         density="comfortable"
         size="small"
+        rounded="pill"
         class="absolute right-3 top-3 z-1"
         @click="onCancel"
       />
