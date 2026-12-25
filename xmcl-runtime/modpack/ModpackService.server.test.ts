@@ -199,6 +199,16 @@ describe('updateServerInstance', () => {
     await expect(service.updateServerInstance(join(root, 'server.zip'), instancePath)).rejects.toThrow('reserved')
   })
 
+  it('keeps approved removals when the extraction fails', async () => {
+    const { root, instancePath, service } = await fixture([['instance.json', '{}']])
+    await writeFile(join(instancePath, 'mods', 'dropped.jar'), 'keep')
+    await expect(
+      service.updateServerInstance(join(root, 'server.zip'), instancePath, { removePaths: ['mods/dropped.jar'] }),
+    ).rejects.toThrow('reserved')
+    // Deferred deletion: a failed extraction leaves the old files in place.
+    expect(await readFile(join(instancePath, 'mods', 'dropped.jar'), 'utf8')).toBe('keep')
+  })
+
   it('records the version shipped in the extracted manifest', async () => {
     const { root, instancePath, service, setInstanceModpackMetadata, inheritModpackVersion } = await fixture([
       ['mods/new.jar', 'new mod'],

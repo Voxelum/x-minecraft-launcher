@@ -557,7 +557,8 @@ export class ModpackService extends AbstractService implements IModpackService {
    * downloads exactly the server-supported files and merges the overrides.
    *
    * Deletions are manifest-scoped: `removePaths` (the update window's
-   * approved removal candidates) are deleted before extraction, and only
+   * approved removal candidates) are deleted only after the extraction
+   * succeeded, mirroring the client install flow's deferred deletions; only
    * recorded pack files ever appear there -- runtime-generated configs and
    * manual additions are never touched. `excludePaths` skips pack entries
    * the user unchecked in the window.
@@ -596,9 +597,6 @@ export class ModpackService extends AbstractService implements IModpackService {
         await copyFile(source, target)
       }
     }
-    for (const path of options?.removePaths ?? []) {
-      await rm(join(instancePath, ...path.split('/')), { force: true })
-    }
     let extracted: ExtractedServerPackFile[]
     let recorded: boolean
     if (options?.modrinth) {
@@ -624,6 +622,13 @@ export class ModpackService extends AbstractService implements IModpackService {
         this.warn(e)
         return false
       })
+    }
+    // Mirror the client install flow's deferred deletions: approved removals
+    // only go away once the new pack is in place, so a failed extraction
+    // leaves the old files intact instead of half-updating the instance.
+    // Removal candidates never overlap pack entries, so the order is safe.
+    for (const path of options?.removePaths ?? []) {
+      await rm(join(instancePath, ...path.split('/')), { force: true })
     }
     if (!recorded) {
       await this.instanceService.inheritModpackVersion(instancePath).catch((e) => {
