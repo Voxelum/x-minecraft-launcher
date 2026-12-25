@@ -82,6 +82,7 @@ import { ZipTrackerEvents, writeZipFile } from '../util/zip'
 import { createCurseforgeHandler } from './utils/curseforgeHandler'
 import { exportOfflineModpack } from './utils/exportOffline'
 import { getModpackSourceVersion } from './utils/getModpackSourceVersion'
+import { versionLabelFromArchiveName } from './utils/versionLabelFromArchiveName'
 import { createMcbbsHandler } from './utils/mcbbsHandler'
 import { createMmcHandler } from './utils/mmcHandler'
 import { createModrinthHandler } from './utils/modrinthHandler'
@@ -279,6 +280,7 @@ async function recordExtractedServerPackVersion(
   instanceService: InstanceService,
   instancePath: string,
   fallbackVersion?: string,
+  archivePath?: string,
 ): Promise<boolean> {
   for (const name of ['manifest.json', 'modrinth.index.json']) {
     const bytes = await readFile(join(instancePath, name)).catch(() => undefined)
@@ -292,9 +294,16 @@ async function recordExtractedServerPackVersion(
     }
     return recordPackSourceVersion(instanceService, instancePath, manifest, fallbackVersion)
   }
-  // No manifest shipped: the caller-provided label is the only source left
-  // before the same-origin inheritance fallback.
-  return recordPackSourceVersion(instanceService, instancePath, undefined, fallbackVersion)
+  // No manifest shipped: the caller-provided label is next, and the archive
+  // basename's version-like token last, so label-less flows (local imports,
+  // dialog applies without a seeded version) record something truthful
+  // instead of keeping a stale label from an older pack release.
+  return recordPackSourceVersion(
+    instanceService,
+    instancePath,
+    undefined,
+    fallbackVersion?.trim() || versionLabelFromArchiveName(archivePath ?? ''),
+  )
 }
 
 /**
@@ -479,7 +488,7 @@ export class ModpackService extends AbstractService implements IModpackService {
       })
       // Record the pack version shipped in the extracted manifest, if any;
       // the caller-provided label is the fallback for packs that ship none.
-      await recordExtractedServerPackVersion(this.instanceService, path, version).catch((e) => {
+      await recordExtractedServerPackVersion(this.instanceService, path, version, archive).catch((e) => {
         this.warn(e)
       })
       await recordEmittedServerFiles(this.instanceService, path, extracted).catch((e) => {
@@ -529,7 +538,7 @@ export class ModpackService extends AbstractService implements IModpackService {
         ...(runtime ? { runtime } : {}),
       })
       // Record the pack version shipped in the extracted manifest, if any.
-      await recordExtractedServerPackVersion(this.instanceService, path).catch((e) => {
+      await recordExtractedServerPackVersion(this.instanceService, path, undefined, archive).catch((e) => {
         this.warn(e)
       })
       await recordEmittedServerFiles(this.instanceService, path, extracted).catch((e) => {
@@ -618,6 +627,7 @@ export class ModpackService extends AbstractService implements IModpackService {
         this.instanceService,
         instancePath,
         options?.version,
+        archive,
       ).catch((e) => {
         this.warn(e)
         return false

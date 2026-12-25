@@ -130,13 +130,16 @@ describe('updateServerInstance', () => {
     await Promise.all(roots.splice(0).map(path => rm(path, { recursive: true, force: true })))
   })
 
-  async function fixture(entries: Array<[string, string]> = [
-    ['pack/mods/new.jar', 'new mod'],
-    ['pack/start.sh', '#!/usr/bin/env bash'],
-  ]) {
+  async function fixture(
+    entries: Array<[string, string]> = [
+      ['pack/mods/new.jar', 'new mod'],
+      ['pack/start.sh', '#!/usr/bin/env bash'],
+    ],
+    archiveName = 'server.zip',
+  ) {
     const root = await mkdtemp(join(tmpdir(), 'xmcl-server-update-'))
     roots.push(root)
-    const archive = join(root, 'server.zip')
+    const archive = join(root, archiveName)
     const zip = new ZipFile()
     for (const [name, content] of entries) {
       zip.addBuffer(Buffer.from(content), name)
@@ -160,8 +163,18 @@ describe('updateServerInstance', () => {
       setInstanceModpackMetadata,
       inheritModpackVersion,
     })
-    return { root, instancePath, service, setInstanceModpackMetadata, inheritModpackVersion, getStored: () => stored }
+    return { root, instancePath, service, setInstanceModpackMetadata, inheritModpackVersion, getStored: () => stored, setStored: (metadata: Record<string, unknown>) => { stored = metadata } }
   }
+
+  it('replaces a stale recorded version with the archive-name label when the pack ships no manifest', async () => {
+    const { root, instancePath, service, getStored, setStored } = await fixture(
+      undefined,
+      'Break Out 2.21_server_files.zip',
+    )
+    setStored({ version: 0, modpackVersion: '1.8' })
+    await service.updateServerInstance(join(root, 'Break Out 2.21_server_files.zip'), instancePath)
+    expect(getStored()?.modpackVersion).toBe('2.21')
+  })
 
   it('overwrites existing files and strips the wrapper folder', async () => {
     const { root, instancePath, service } = await fixture()
