@@ -2141,6 +2141,10 @@ server:
   closeWhileStartingTitle: সার্ভার শুরু হচ্ছে
   closeWhileStartingBody: একটি ডেডিকেটেড সার্ভার শুরু হচ্ছে। আপনি এখন প্রস্থান করলে শুরু প্রক্রিয়াটি বাধাপ্রাপ্ত হবে এবং সার্ভারটি সম্ভবত শুরু হতে পারবে না।
   installPack: 'সার্ভার ইনস্টল করুন'
+  versionsTab: সংস্করণ
+  upstreamStatusUpToDate: হালনাগাদ
+  upstreamStatusUpdateAvailable: "{version} এ আপডেট উপলব্ধ"
+  viewVersions: সংস্করণ দেখুন
   command: 'সার্ভার কমান্ড'
   sendCommand: 'পাঠান'
   statusVersionHint: তালিকা পিং যে সংস্করণ জানায়
@@ -2994,6 +2998,7 @@ unresolvedFiles:
   via: '{source}-এর মাধ্যমে'
 upstream:
   downgrade: ডাউনগ্রেড
+  noServerFiles: এই সংস্করণের জন্য সার্ভার ফাইল নেই
   onlyShowCurrentVersion: শুধুমাত্র বর্তমান মাইনক্রাফ্ট সংস্করণ দেখান
   update: আপডেট
 user:

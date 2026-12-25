@@ -1940,6 +1940,10 @@ server:
   closeWhileStartingTitle: Sunucu başlatılıyor
   closeWhileStartingBody: Bir özel sunucu başlatılıyor. Şimdi çıkarsanız başlatma işlemi kesintiye uğrar ve sunucu başlatılamayabilir.
   installPack: 'Sunucuyu kur'
+  versionsTab: Sürümler
+  upstreamStatusUpToDate: Güncel
+  upstreamStatusUpdateAvailable: "{version} sürümüne güncelleme mevcut"
+  viewVersions: Sürümleri görüntüle
   command: 'Sunucu komutu'
   sendCommand: 'Gönder'
   statusVersionHint: Liste pinginin bildirdiği sürüm
@@ -2787,6 +2791,7 @@ unresolvedFiles:
   via: '{source} aracılığıyla'
 upstream:
   downgrade: Sürüm Düşür
+  noServerFiles: Bu sürüm için sunucu dosyası yok
   onlyShowCurrentVersion: Sadece Mevcut Minecraft Sürümünü Göster
   update: Güncelle
 user:

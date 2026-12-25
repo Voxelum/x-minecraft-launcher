@@ -1940,6 +1940,10 @@ server:
   closeWhileStartingTitle: SERVR STARTIN
   closeWhileStartingBody: DA SERVR STARTIN RITE NOW. IF U QUIT, DA STARTIN GOT INTERRUPTED AND DA SERVR MITE BOOT UP PROPLA.
   installPack: 'INSTALL SERVR'
+  versionsTab: VERSHUNS
+  upstreamStatusUpToDate: UP 2 DATE
+  upstreamStatusUpdateAvailable: "UPDATER 2 {version} AVAILABUL"
+  viewVersions: SEE VERSHUNS
   command: 'SERVR COMMAND'
   sendCommand: 'SEND'
   statusVersionHint: VERSION REPORTED BY THE SERVER-LIST PING
@@ -2885,6 +2889,7 @@ unresolvedFiles:
   via: VIA {source}
 upstream:
   downgrade: DOWNGRADE
+  noServerFiles: NO SERVR FILES FUR DISE VERSHUN
   onlyShowCurrentVersion: ONLY SHOW CURREN MINECWAFT VERSHUN
   update: UPDAT
 user:

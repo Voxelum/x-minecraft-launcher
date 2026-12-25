@@ -2067,6 +2067,10 @@ server:
   closeWhileStartingTitle: Serwer uruchamia się
   closeWhileStartingBody: Dedykowany serwer uruchamia się. Jeśli wyjdziesz teraz, uruchamianie zostanie przerwane i serwer może się nie uruchomić.
   installPack: 'Zainstaluj serwer'
+  versionsTab: Wersje
+  upstreamStatusUpToDate: Aktualna
+  upstreamStatusUpdateAvailable: "Dostępna aktualizacja do {version}"
+  viewVersions: Zobacz wersje
   command: 'Polecenie serwera'
   sendCommand: 'Wyślij'
   statusVersionHint: Wersja zgłoszona przez ping listy
@@ -3011,6 +3015,7 @@ unresolvedFiles:
   via: przez {source}
 upstream:
   downgrade: Obniżenie oceny
+  noServerFiles: Brak plików serwerowych dla tej wersji
   onlyShowCurrentVersion: Pokazuje tylko aktualną wersję Minecrafta
   update: Aktualizacja
 user:

@@ -2207,6 +2207,10 @@ server:
   closeWhileStartingTitle: 服务器正在启动
   closeWhileStartingBody: 专用服务器正在启动。如果现在退出，启动过程将被中断，服务器可能无法完成启动。
   installPack: '安装服务端'
+  versionsTab: 版本
+  upstreamStatusUpToDate: 已是最新
+  upstreamStatusUpdateAvailable: "可更新至 {version}"
+  viewVersions: 查看版本
   command: '服务端命令'
   sendCommand: '发送'
   statusVersionHint: 列表 ping 报告的版本
@@ -3107,6 +3111,7 @@ unresolvedFiles:
   via: 通过 {source}
 upstream:
   downgrade: 降级
+  noServerFiles: 此版本没有服务器文件
   onlyShowCurrentVersion: 只显示适合当前 Minecraft 的版本
   update: 更新
 user:

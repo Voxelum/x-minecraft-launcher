@@ -2141,6 +2141,10 @@ server:
   closeWhileStartingTitle: Máy chủ đang khởi động
   closeWhileStartingBody: Một máy chủ chuyên dụng đang khởi động. Nếu bạn thoát bây giờ, việc khởi động sẽ bị gián đoạn và máy chủ có thể không khởi động xong.
   installPack: 'Cài đặt máy chủ'
+  versionsTab: Phiên bản
+  upstreamStatusUpToDate: Đã cập nhật
+  upstreamStatusUpdateAvailable: "Có bản cập nhật lên {version}"
+  viewVersions: Xem phiên bản
   command: 'Lệnh máy chủ'
   sendCommand: 'Gửi'
   statusVersionHint: Phiên bản do ping danh sách báo cáo
@@ -2994,6 +2998,7 @@ unresolvedFiles:
   via: thông qua {source}
 upstream:
   downgrade: Hạ cấp
+  noServerFiles: Không có tệp máy chủ cho phiên bản này
   onlyShowCurrentVersion: Chỉ hiển thị phiên bản Minecraft hiện tại
   update: Cập nhật
 user:

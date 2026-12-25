@@ -1938,6 +1938,10 @@ server:
   closeWhileStartingTitle: Сервер іске қосылуда
   closeWhileStartingBody: Арнайы сервер іске қосылуда. Қазір шықсаңыз, іске қосу үзіліп, сервер толық іске қосылмауы мүмкін.
   installPack: 'Серверді орнату'
+  versionsTab: Нұсқалар
+  upstreamStatusUpToDate: Жаңартылған
+  upstreamStatusUpdateAvailable: "{version} дейінгі жаңарту қолжетімді"
+  viewVersions: Нұсқаларды көру
   command: 'Сервер пәрмені'
   sendCommand: 'Жіберу'
   statusVersionHint: Тізім пингі хабарлаған нұсқа
@@ -2882,6 +2886,7 @@ unresolvedFiles:
   via: '{source} арқылы'
 upstream:
   downgrade: Нұсқасын төмендету
+  noServerFiles: Бұл нұсқа үшін сервер файлдары жоқ
   onlyShowCurrentVersion: Тек ағымдағы Minecraft нұсқасын көрсету
   update: Жаңарту
 user:

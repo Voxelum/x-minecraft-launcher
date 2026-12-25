@@ -1983,6 +1983,10 @@ server:
   closeWhileStartingTitle: A szerver indul
   closeWhileStartingBody: Egy dedikált szerver indul. Ha kilépsz most, az indítás megszakad, és lehet, hogy a szerver nem indul el.
   installPack: 'Szerver telepítése'
+  versionsTab: Verziók
+  upstreamStatusUpToDate: A legújabb
+  upstreamStatusUpdateAvailable: "Frissítés erre: {version} elérhető"
+  viewVersions: Verziók megtekintése
   command: 'Szerverparancs'
   sendCommand: 'Küldés'
   statusVersionHint: A lista-ping által jelentett verzió
@@ -2939,6 +2943,7 @@ unresolvedFiles:
   via: '{source} révén'
 upstream:
   downgrade: Visszaváltás
+  noServerFiles: Ehhez a verzióhoz nincsenek szerverfájlok
   onlyShowCurrentVersion: Csak az aktuális Minecraft verzió megjelenítése
   update: Frissítés
 user:

@@ -2139,6 +2139,10 @@ server:
   closeWhileStartingTitle: वितरकः प्रारभ्यते
   closeWhileStartingBody: अद्यापि एकं वितरकं प्रारभ्यते। यदि अबं निर्गच्छसि, आरम्भः विच्छिद्यते; वितरकः संभवतः प्रारम्भं न समाप्नोति।
   installPack: 'सर्वर इंस्टॉल करें'
+  versionsTab: संस्कराः
+  upstreamStatusUpToDate: नवीकृतम्
+  upstreamStatusUpdateAvailable: "नवीकरणं {version}पर्यन्तं उपलब्धम्"
+  viewVersions: संस्कराः पश्यतु
   command: 'सर्वर कमांड'
   sendCommand: 'भेजें'
   statusVersionHint: सूचि-पिङ्गेन ज्ञातः संस्करणः
@@ -2992,6 +2996,7 @@ unresolvedFiles:
   via: '{source} द्वारा'
 upstream:
   downgrade: अपकर्षतु (Downgrade)
+  noServerFiles: अस्मिन् संस्करे वितरकसन्ततयः नासन्
   onlyShowCurrentVersion: केवलम् वर्तमानं माइनक्राफ्ट् संस्करणं दर्शयतु
   update: नवीकरोतु
 user:

@@ -2211,6 +2211,10 @@ server:
   closeWhileStartingTitle: Server is starting
   closeWhileStartingBody: A dedicated server is starting up. If you quit now, the launch will be interrupted and the server may not finish starting.
   installPack: Install server
+  versionsTab: Versions
+  upstreamStatusUpToDate: Up to date
+  upstreamStatusUpdateAvailable: "Update to {version} available"
+  viewVersions: View versions
   command: Server command
   sendCommand: Send
   statusVersionHint: Version reported by the server-list ping
@@ -3084,6 +3088,7 @@ unresolvedFiles:
   via: via {source}
 upstream:
   downgrade: Downgrade
+  noServerFiles: No server files for this version
   onlyShowCurrentVersion: Only Show Current Minecraft Version
   update: Update
 user:

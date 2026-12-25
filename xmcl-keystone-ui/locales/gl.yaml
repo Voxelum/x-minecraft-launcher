@@ -1940,6 +1940,10 @@ server:
   closeWhileStartingTitle: O servidor está a iniciar
   closeWhileStartingBody: Un servidor dedicado está a iniciarse. Se saíres agora, o lanzamento interrumperase e o servidor pode que non complete o inicio.
   installPack: 'Instalar servidor'
+  versionsTab: Versións
+  upstreamStatusUpToDate: Ao día
+  upstreamStatusUpdateAvailable: "Actualización a {version} dispoñible"
+  viewVersions: Ver versións
   command: 'Comando do servidor'
   sendCommand: 'Enviar'
   statusVersionHint: Versión informada polo ping da lista
@@ -2885,6 +2889,7 @@ unresolvedFiles:
   via: mediante {source}
 upstream:
   downgrade: Downgraden
+  noServerFiles: Sen ficheiros de servidor para esta versión
   onlyShowCurrentVersion: Toon Alleen Huidige Minecraft Versie
   update: Update
 user:

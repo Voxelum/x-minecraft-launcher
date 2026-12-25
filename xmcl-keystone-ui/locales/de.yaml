@@ -2016,6 +2016,10 @@ server:
   closeWhileStartingTitle: Server startet
   closeWhileStartingBody: Ein dedizierter Server startet gerade. Wenn du jetzt beendest, wird der Startvorgang unterbrochen und der Server startet möglicherweise nicht.
   installPack: 'Server installieren'
+  versionsTab: Versionen
+  upstreamStatusUpToDate: Auf dem neuesten Stand
+  upstreamStatusUpdateAvailable: "Update auf {version} verfügbar"
+  viewVersions: Versionen anzeigen
   command: 'Serverbefehl'
   sendCommand: 'Senden'
   statusVersionHint: Vom Serverliste-Ping gemeldete Version
@@ -3008,6 +3012,7 @@ unresolvedFiles:
   via: über {source}
 upstream:
   downgrade: Downgrade der Version
+  noServerFiles: Keine Serverdateien für diese Version
   onlyShowCurrentVersion: Nur die aktuelle Version von Minecraft anzeigen
   update: Update
 user:

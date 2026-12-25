@@ -2034,6 +2034,10 @@ server:
   closeWhileStartingTitle: Le serveur démarre
   closeWhileStartingBody: Un serveur dédié est en cours de démarrage. Si vous quittez maintenant, le lancement sera interrompu et le serveur pourrait ne pas démarrer.
   installPack: 'Installer le serveur'
+  versionsTab: Versions
+  upstreamStatusUpToDate: À jour
+  upstreamStatusUpdateAvailable: "Mise à jour vers {version} disponible"
+  viewVersions: Voir les versions
   command: 'Commande du serveur'
   sendCommand: 'Envoyer'
   statusVersionHint: Version rapportée par le ping de liste
@@ -3014,6 +3018,7 @@ unresolvedFiles:
   via: via {source}
 upstream:
   downgrade: Rétrograder
+  noServerFiles: Aucun fichier serveur pour cette version
   onlyShowCurrentVersion: Afficher uniquement la version actuelle de Minecraft
   update: Mettre à jour
 user:

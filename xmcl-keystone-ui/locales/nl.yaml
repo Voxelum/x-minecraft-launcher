@@ -1938,6 +1938,10 @@ server:
   closeWhileStartingTitle: Server start op
   closeWhileStartingBody: Er wordt nu een dedicated server gestart. Als u nu afsluit, wordt het starten onderbroken en start de server mogelijk niet op.
   installPack: 'Server installeren'
+  versionsTab: Versies
+  upstreamStatusUpToDate: Up-to-date
+  upstreamStatusUpdateAvailable: "Update naar {version} beschikbaar"
+  viewVersions: Versies weergeven
   command: 'Serveropdracht'
   sendCommand: 'Verzenden'
   statusVersionHint: Versie gemeld door de lijst-ping
@@ -2882,6 +2886,7 @@ unresolvedFiles:
   via: via {source}
 upstream:
   downgrade: Downgraden
+  noServerFiles: Geen serverbestanden voor deze versie
   onlyShowCurrentVersion: Alleen Huidige Minecraft Versie Tonen
   update: Updaten
 user:

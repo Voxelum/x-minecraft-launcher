@@ -2141,6 +2141,10 @@ server:
   closeWhileStartingTitle: सर्वर शुरू हो रहा है
   closeWhileStartingBody: एक डेडिकेटेड सर्वर शुरू हो रहा है। यदि आप अब बाहर निकलते हैं, तो लॉन्च बाधित हो जाएगा और सर्वर संभवतः शुरू नहीं हो पाएगा।
   installPack: 'सर्वर इंस्टॉल करें'
+  versionsTab: संस्करण
+  upstreamStatusUpToDate: अद्यतन
+  upstreamStatusUpdateAvailable: "{version} तक अद्यतन उपलब्ध"
+  viewVersions: संस्करण देखें
   command: 'सर्वर कमांड'
   sendCommand: 'भेजें'
   statusVersionHint: सूची पिंग द्वारा रिपोर्ट संस्करण
@@ -2994,6 +2998,7 @@ unresolvedFiles:
   via: '{source} के माध्यम से'
 upstream:
   downgrade: डाउनग्रेड
+  noServerFiles: इस संस्करण के लिए सर्वर फ़ाइलें नहीं हैं
   onlyShowCurrentVersion: केवल वर्तमान Minecraft संस्करण दिखाएँ
   update: अपडेट
 user:

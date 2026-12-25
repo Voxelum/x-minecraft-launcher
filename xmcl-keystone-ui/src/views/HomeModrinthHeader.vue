@@ -137,9 +137,19 @@ const items = computed(() => isServerInstance.value
   ? [...versionItems.value]
   : [...versionItems.value, ...playDataItems.value])
 
+// The version list exists only for markets that publish dedicated-server
+// files through the upstream APIs (Modrinth / CurseForge).
+const showUpstreamVersionsTab = computed(() => {
+  const up = instance.value.upstream
+  return up?.type === 'modrinth-modpack' || up?.type === 'curseforge-modpack'
+})
+
 const tabs = computed(() => isServerInstance.value
   ? [
       { id: 'server', to: '/server-instance', icon: 'dns', label: t('server.tabTitle') },
+      ...(showUpstreamVersionsTab.value
+        ? [{ id: 'upstream', to: '/server-upstream', icon: 'history', label: t('server.versionsTab') }]
+        : []),
       { id: 'settings', to: '/base-setting', icon: 'settings', label: t('baseSetting.serverTitle') },
       { id: 'mods', to: '/mods', icon: 'extension', label: t('mod.name', 2) },
     ]

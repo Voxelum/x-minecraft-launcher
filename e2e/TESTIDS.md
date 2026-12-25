@@ -6,7 +6,7 @@ This file is the contract between the launcher UI in `xmcl-keystone-ui/` and the
 
 If the anchor you need is not here, add a `data-testid="…"` attribute to the corresponding Vue component, then re-run `pnpm gen:testids`.
 
-**Total anchors:** 530 (in 380 Vue files)
+**Total anchors:** 532 (in 382 Vue files)
 
 | Test ID | Defined in |
 |---|---|
@@ -430,6 +430,8 @@ If the anchor you need is not here, add a `data-testid="…"` attribute to the c
 | `server-target-remote` | [`xmcl-keystone-ui/src/views/BaseSettingServerManage.vue#L27`](../xmcl-keystone-ui/src/views/BaseSettingServerManage.vue#L27) |
 | `server-target-selector` | [`xmcl-keystone-ui/src/views/BaseSetting.vue#L402`](../xmcl-keystone-ui/src/views/BaseSetting.vue#L402)<br>[`xmcl-keystone-ui/src/views/BaseSettingServerManage.vue#L6`](../xmcl-keystone-ui/src/views/BaseSettingServerManage.vue#L6) |
 | `server-target-together` | [`xmcl-keystone-ui/src/views/BaseSettingServerManage.vue#L23`](../xmcl-keystone-ui/src/views/BaseSettingServerManage.vue#L23) |
+| `server-upstream-card` | [`xmcl-keystone-ui/src/views/ServerInstanceUpstreamCard.vue#L2`](../xmcl-keystone-ui/src/views/ServerInstanceUpstreamCard.vue#L2) |
+| `server-upstream-card-open` | [`xmcl-keystone-ui/src/views/ServerInstanceUpstreamCard.vue#L13`](../xmcl-keystone-ui/src/views/ServerInstanceUpstreamCard.vue#L13) |
 | `server-upstream-update-row` | [`xmcl-keystone-ui/src/views/HomeFooterCard.vue#L92`](../xmcl-keystone-ui/src/views/HomeFooterCard.vue#L92) |
 | `server-worlds` | [`xmcl-keystone-ui/src/views/BaseSettingServerRun.vue#L111`](../xmcl-keystone-ui/src/views/BaseSettingServerRun.vue#L111) |
 | `setting-modrinth-layout` | [`xmcl-keystone-ui/src/views/SettingGlobalUI.vue#L14`](../xmcl-keystone-ui/src/views/SettingGlobalUI.vue#L14) |

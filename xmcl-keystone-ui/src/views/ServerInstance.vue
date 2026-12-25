@@ -462,6 +462,7 @@
 
         <div v-if="headerData" class="min-w-0 lg:flex-1">
           <HomeUpstreamHeader :value="headerData" />
+          <ServerInstanceUpstreamCard class="mt-3" />
         </div>
       </div>
     </div>
@@ -497,6 +498,7 @@ import { injection } from '@/util/inject'
 import { LaunchServiceKey, ServerStatusServiceKey } from '@xmcl/runtime-api'
 import type { Instance } from '@xmcl/instance'
 import HomeUpstreamHeader from './HomeUpstreamHeader.vue'
+import ServerInstanceUpstreamCard from './ServerInstanceUpstreamCard.vue'
 import { useGamepadAction } from '@/composables/gamepad'
 import { kTheme } from '@/composables/theme.js'
 

@@ -1526,6 +1526,10 @@ server:
   closeWhileStartingTitle: Сервер запускается
   closeWhileStartingBody: Выделенный сервер запускается. Если вы выйдете сейчас, запуск будет прерван и сервер может не запуститься.
   installPack: 'Установить сервер'
+  versionsTab: Версии
+  upstreamStatusUpToDate: Актуальная версия
+  upstreamStatusUpdateAvailable: "Доступно обновление до {version}"
+  viewVersions: Посмотреть версии
   command: 'Команда сервера'
   sendCommand: 'Отправить'
   statusVersionHint: Версия, сообщённая пингом списка
@@ -2285,6 +2289,7 @@ unresolvedFiles:
   via: 'через {source}'
 upstream:
   downgrade: Понизить версию
+  noServerFiles: Нет серверных файлов для этой версии
   onlyShowCurrentVersion: Показывать только текущую версию Minecraft
   update: Обновить
 user:

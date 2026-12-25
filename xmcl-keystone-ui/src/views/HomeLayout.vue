@@ -103,6 +103,10 @@ watch(path, (newPath, oldPath) => {
 // Routes that only exist for client instances; a server instance parked on
 // any of them is a transient mismatch until the sync below corrects it.
 const CLIENT_ONLY_ROUTES = ['/', '/resourcepacks', '/shaderpacks', '/save']
+// Routes that only exist for dedicated servers (the console and its upstream
+// version list); a client instance parked on any of them gets the correction
+// in the opposite direction.
+const SERVER_ONLY_ROUTES = ['/server-instance', '/server-upstream']
 
 // Keep the dedicated-server page in sync with the selected instance. Watch
 // the stable path/type fields explicitly: the instance list can refresh or
@@ -124,7 +128,7 @@ watch(
       CLIENT_ONLY_ROUTES.includes(route)
     ) {
       void router.replace('/server-instance')
-    } else if (route === '/server-instance' && instanceType !== 'serverInstance') {
+    } else if (SERVER_ONLY_ROUTES.includes(route) && instanceType !== 'serverInstance') {
       void router.replace('/')
     }
   },
@@ -144,7 +148,7 @@ watch(
     if (!selected || selected !== resolved) return
     const mismatch = instanceType === 'serverInstance'
       ? CLIENT_ONLY_ROUTES.includes(route)
-      : route === '/server-instance'
+      : SERVER_ONLY_ROUTES.includes(route)
     if (!mismatch) bootSettled.value = true
   },
   { immediate: true },
@@ -155,7 +159,7 @@ const pageVisible = computed(() => {
   if (bootSettled.value) return true
   const route = router.currentRoute.value.path
   if (instance.value.instanceType === 'serverInstance') return !CLIENT_ONLY_ROUTES.includes(route)
-  return route !== '/server-instance'
+  return !SERVER_ONLY_ROUTES.includes(route)
 })
 
 const { refreshIfStale } = useInstanceServerStatus(instance)

@@ -6,11 +6,15 @@ import { useDateString } from '@/composables/date'
 import { classifyRendererErrorReason, createFunnelContext, trackFunnelStep } from '@/funnelTelemetry'
 import { useDialog } from '@/composables/dialog'
 import { kInstance } from '@/composables/instance'
+import { kInstances } from '@/composables/instances'
 import { AddInstanceDialogKey } from '@/composables/instanceTemplates'
 import { InstanceInstallDialog } from '@/composables/instanceUpdate'
+import { instanceModpackVersionBus } from '@/composables/modpackVersionSuffix'
+import { useNotifier } from '@/composables/notifier'
 import { useSWRVModel } from '@/composables/swrv'
 import { kSWRVConfig } from '@/composables/swrvConfig'
 import { getCurseforgeFileGameVersions, getCursforgeFileModLoaders } from '@/util/curseforge'
+import { getErrorMessage } from '@/util/error'
 import { injection } from '@/util/inject'
 import { getSWRV } from '@/util/swrvGet'
 import { ModpackServiceKey } from '@xmcl/runtime-api'
@@ -25,6 +29,11 @@ const props = defineProps<{
 
 const { instance } = injection(kInstance)
 const upstream = computed(() => instance.value?.upstream as CurseforgeUpstream)
+const { selectedInstance } = injection(kInstances)
+const router = useRouter()
+const { notify } = useNotifier()
+const { t } = useI18n()
+const isServerTarget = computed(() => instance.value?.instanceType === 'serverInstance')
 
 const { data: project } = useSWRVModel(getCurseforgeProjectModel(computed(() => props.id)))
 const { getDateString } = useDateString()
@@ -47,6 +56,7 @@ const currentVersion = computed(() => {
     gameVersions: getCurseforgeFileGameVersions(ver),
     datePublished: (ver.fileDate),
     downloads: ver.downloadCount,
+    serverPackAvailable: isServerTarget.value ? !!ver.serverPackFileId : undefined,
     changelog: changelogsThrottled.value[ver.id] ?? '',
   })
   return result
@@ -76,6 +86,7 @@ const items = computed(() => {
       gameVersions: getCurseforgeFileGameVersions(d),
       datePublished: (d.fileDate),
       downloads: d.downloadCount,
+      serverPackAvailable: isServerTarget.value ? !!d.serverPackFileId : undefined,
       changelog: changelogsThrottled.value[d.id] || '',
     }))
   }
@@ -94,12 +105,21 @@ watch(computed(() => state.bottom), (reached) => {
 })
 
 const { show } = useDialog(InstanceInstallDialog)
-const { installModapckFromMarket } = useService(ModpackServiceKey)
+const {
+  installModapckFromMarket,
+  downloadCurseforgeServerPack,
+  installCurseforgeServerPack,
+  updateServerInstance,
+} = useService(ModpackServiceKey)
 const updating = ref(false)
 async function onUpdate(v: ProjectVersionProps) {
   updating.value = true
 
   try {
+    if (isServerTarget.value) {
+      await updateServerVersion(v)
+      return
+    }
     const instancePath = instance.value.path
     const [modpack] = await installModapckFromMarket({
       market: 1,
@@ -120,9 +140,49 @@ async function onUpdate(v: ProjectVersionProps) {
   }
 }
 
+// Dedicated servers update in place: plain CurseForge server zips carry no
+// manifest the import dialog could parse, so the runtime extracts the pack
+// over the instance directly; the display-name label feeds the version
+// suffix recording because the CurseForge API has no clean version field.
+async function updateServerVersion(v: ProjectVersionProps) {
+  try {
+    const modpack = await downloadCurseforgeServerPack(Number(props.id), Number(v.id))
+    await updateServerInstance(modpack, instance.value.path, {
+      version: serverPackVersionLabel(v.name),
+    })
+    instanceModpackVersionBus.emit(instance.value.path)
+  } catch (e) {
+    notify({ level: 'error', title: t('server.installPack'), body: getErrorMessage(e) })
+  }
+}
+
+function serverPackVersionLabel(displayName: string): string {
+  const projectName = project.value?.name
+  const name = displayName.trim()
+  if (projectName && name.toLowerCase().startsWith(projectName.toLowerCase())) {
+    return name.slice(projectName.length).trim() || name
+  }
+  return name
+}
+
 const { show: showAddInstanceDialog } = useDialog(AddInstanceDialogKey)
 const duplicating = ref(false)
 const onDuplicate = async (v: ProjectVersionProps) => {
+  if (isServerTarget.value) {
+    // Mirror the store's server install: create a separate server instance
+    // for this version instead of opening the client add-instance dialog.
+    duplicating.value = true
+    try {
+      const path = await installCurseforgeServerPack(Number(props.id), Number(v.id))
+      selectedInstance.value = path
+      await router.push('/server-instance')
+    } catch (e) {
+      notify({ level: 'error', title: t('server.installPack'), body: getErrorMessage(e) })
+    } finally {
+      duplicating.value = false
+    }
+    return
+  }
   duplicating.value = true
   const funnelContext = createFunnelContext('market_modpack', 'curseforge')
   const startedAt = Date.now()

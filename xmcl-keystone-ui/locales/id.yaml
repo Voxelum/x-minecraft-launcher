@@ -2141,6 +2141,10 @@ server:
   closeWhileStartingTitle: Server sedang dimulai
   closeWhileStartingBody: Server khusus sedang dimulai. Jika Anda keluar sekarang, proses peluncuran akan terputus dan server mungkin tidak selesai dimulai.
   installPack: 'Instal server'
+  versionsTab: Versi
+  upstreamStatusUpToDate: Sudah terbaru
+  upstreamStatusUpdateAvailable: "Pembaruan ke {version} tersedia"
+  viewVersions: Lihat versi
   command: 'Perintah server'
   sendCommand: 'Kirim'
   statusVersionHint: Versi yang dilaporkan ping daftar
@@ -2994,6 +2998,7 @@ unresolvedFiles:
   via: melalui {source}
 upstream:
   downgrade: Turunkan Versi
+  noServerFiles: Tidak ada berkas server untuk versi ini
   onlyShowCurrentVersion: Hanya Tampilkan Versi Minecraft Saat Ini
   update: Perbarui
 user:

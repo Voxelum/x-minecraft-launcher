@@ -2196,6 +2196,10 @@ server:
   closeWhileStartingTitle: 伺服器正在啟動
   closeWhileStartingBody: 专用伺服器正在啟動。如果現在離開，啟動過程將被中斷，伺服器可能無法完成啟動。
   installPack: '安裝伺服端'
+  versionsTab: 版本
+  upstreamStatusUpToDate: 已是最新
+  upstreamStatusUpdateAvailable: "可更新至 {version}"
+  viewVersions: 查看版本
   command: '伺服端指令'
   sendCommand: '傳送'
   statusVersionHint: 列表 ping 報告的版本
@@ -3077,6 +3081,7 @@ unresolvedFiles:
   via: 透過 {source}
 upstream:
   downgrade: 降級
+  noServerFiles: 此版本沒有伺服器檔案
   onlyShowCurrentVersion: 只顯示適合目前 Minecraft 嘅版本
   update: 更新
 user:

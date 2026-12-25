@@ -2023,6 +2023,10 @@ server:
   closeWhileStartingTitle: サーバーは起動中です
   closeWhileStartingBody: 専用サーバーが起動中です。今終了すると、起動処理が中断され、サーバーが起動を完了できない場合があります。
   installPack: 'サーバーをインストール'
+  versionsTab: バージョン
+  upstreamStatusUpToDate: 最新です
+  upstreamStatusUpdateAvailable: "{version} へのアップデート利用可能"
+  viewVersions: バージョン一覧
   command: 'サーバーコマンド'
   sendCommand: '送信'
   statusVersionHint: リスト ping が報告するバージョン
@@ -2975,6 +2979,7 @@ unresolvedFiles:
   via: '{source} 経由'
 upstream:
   downgrade: ダウングレード
+  noServerFiles: このバージョンのサーバーファイルはありません
   onlyShowCurrentVersion: 現在のMinecraftバージョンのみ表示
   update: アップデート
 user:

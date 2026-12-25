@@ -2139,6 +2139,10 @@ server:
   closeWhileStartingTitle: الخادم قيد البدء
   closeWhileStartingBody: لا يزال خادم مخصص قيد البدء. إذا خرجت الآن، فسيتم مقاطعة البدء وقد لا يكتمل تشغيل الخادم.
   installPack: 'تثبيت الخادم'
+  versionsTab: الإصدارات
+  upstreamStatusUpToDate: محدّث
+  upstreamStatusUpdateAvailable: "تحديث إلى {version} متاح"
+  viewVersions: عرض الإصدارات
   command: 'أمر الخادم'
   sendCommand: 'إرسال'
   statusVersionHint: الإصدار المبلّغ عنه من ping القائمة
@@ -2992,6 +2996,7 @@ unresolvedFiles:
   via: بواسطة {source}
 upstream:
   downgrade: تخفيض الإصدار
+  noServerFiles: لا توجد ملفات خادم لهذا الإصدار
   onlyShowCurrentVersion: عرض إصدار ماينكرافت الحالي بس
   update: تحديث
 user:

@@ -1977,6 +1977,10 @@ server:
   closeWhileStartingTitle: Il server si sta avviando
   closeWhileStartingBody: Un server dedicato si sta avviando. Se esci ora, l'avvio sarà interrotto e il server potrebbe non avviarsi.
   installPack: 'Installa server'
+  versionsTab: Versioni
+  upstreamStatusUpToDate: Aggiornato
+  upstreamStatusUpdateAvailable: "Aggiornamento a {version} disponibile"
+  viewVersions: Vedi versioni
   command: 'Comando del server'
   sendCommand: 'Invia'
   statusVersionHint: Versione segnalata dal ping della lista
@@ -2929,6 +2933,7 @@ unresolvedFiles:
   via: tramite {source}
 upstream:
   downgrade: Downgrade
+  noServerFiles: Nessun file server per questa versione
   onlyShowCurrentVersion: Mostra solo la versione corrente di Minecraft
   update: Aggiornare
 user:

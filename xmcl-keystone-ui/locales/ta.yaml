@@ -2141,6 +2141,10 @@ server:
   closeWhileStartingTitle: சேவையகம் தொடங்குகிறது
   closeWhileStartingBody: ஒரு டெடிகேட்டட் சேவையகம் தொடங்குகிறது. நீங்கள் இப்போது வெளியேறினால், தொடக்கம் தடைபட்டு சேவையகம் தொடங்க முடியாமல் போகலாம்.
   installPack: 'சேவையகத்தை நிறுவு'
+  versionsTab: பதிப்புகள்
+  upstreamStatusUpToDate: புதுப்பித்துள்ளது
+  upstreamStatusUpdateAvailable: "{version} க்கு புதுப்பிப்பு உள்ளது"
+  viewVersions: பதிப்புகளைக் காட்டு
   command: 'சேவையக கட்டளை'
   sendCommand: 'அனுப்பு'
   statusVersionHint: பட்டியல் பிங் தெரிவிக்கும் பதிப்பு
@@ -2994,6 +2998,7 @@ unresolvedFiles:
   via: '{source} வழியாக'
 upstream:
   downgrade: தரம் குறைத்தல்
+  noServerFiles: இந்த பதிப்புக்கு சர்வர் கோப்புகள் இல்லை
   onlyShowCurrentVersion: தற்போதைய மைன்கிராஃப்ட் பதிப்பை மட்டும் காட்டு
   update: புதுப்பி
 user:
