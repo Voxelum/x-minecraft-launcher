@@ -7,9 +7,9 @@
     :persistent="!!installingKey"
     @update:model-value="emit('update:modelValue', $event)"
   >
-    <v-card class="community-themes-dialog">
-      <v-toolbar density="compact" color="transparent">
-        <v-icon class="ml-4 mr-2">palette</v-icon>
+    <v-card class="community-themes-dialog pb-2">
+      <v-toolbar density="compact" color="transparent" class="pt-2 px-2">
+        <v-icon color="primary" class="ml-4 mr-2">palette</v-icon>
         <v-toolbar-title>{{ t('setting.communityThemes.title') }}</v-toolbar-title>
         <v-spacer />
         <v-btn
@@ -52,7 +52,7 @@
         />
       </v-toolbar>
 
-      <v-divider />
+      <v-divider class="mx-4" />
 
       <v-alert
         v-if="errorMessage"
@@ -120,13 +120,22 @@
           </div>
         </div>
 
-        <div v-if="loading && themes.length === 0" class="flex flex-col items-center justify-center py-12 gap-3">
+        <div
+          v-if="loading && themes.length === 0"
+          class="flex flex-col items-center justify-center py-12 gap-3"
+        >
           <v-progress-circular indeterminate color="primary" />
-          <div class="text-caption text-medium-emphasis">{{ t('setting.communityThemes.loading') }}</div>
+          <div class="text-caption text-medium-emphasis">
+            {{ t('setting.communityThemes.loading') }}
+          </div>
         </div>
 
         <div v-else-if="visibleThemes.length === 0" class="text-center py-12 text-medium-emphasis">
-          {{ themes.length === 0 ? t('setting.communityThemes.empty') : t('setting.communityThemes.noMatch') }}
+          {{
+            themes.length === 0
+              ? t('setting.communityThemes.empty')
+              : t('setting.communityThemes.noMatch')
+          }}
         </div>
 
         <div v-else class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -157,10 +166,7 @@
                   <v-icon size="18">zoom_in</v-icon>
                 </div>
               </div>
-              <div
-                v-if="getPreviewList(theme).length > 1"
-                class="flex gap-1.5 pa-2 bg-black/50"
-              >
+              <div v-if="getPreviewList(theme).length > 1" class="flex gap-1.5 pa-2 bg-black/50">
                 <button
                   v-for="(src, idx) in getPreviewList(theme)"
                   :key="src"
@@ -181,9 +187,14 @@
                 <span>{{ theme.author }}</span>
                 <span>·</span>
                 <span>{{ formatBytes(theme.bytes) }}</span>
-                <span v-if="downloadCounts[getKey(theme)] !== undefined" class="inline-flex items-center gap-1">
+                <span
+                  v-if="downloadCounts[getKey(theme)] !== undefined"
+                  class="inline-flex items-center gap-1"
+                >
                   <v-icon size="14">download</v-icon>
-                  {{ t('setting.communityThemes.downloads', { count: downloadCounts[getKey(theme)] }) }}
+                  {{
+                    t('setting.communityThemes.downloads', { count: downloadCounts[getKey(theme)] })
+                  }}
                 </span>
               </div>
 
@@ -192,16 +203,11 @@
               </div>
 
               <div class="flex flex-wrap gap-1 pt-1">
-                <v-chip
-                  v-for="tag in theme.tags"
-                  :key="tag"
-                  size="x-small"
-                  variant="outlined"
-                >
+                <v-chip v-for="tag in theme.tags" :key="tag" size="x-small" variant="outlined">
                   {{ tag }}
                 </v-chip>
                 <v-chip
-                  v-for="media in (theme.mediaTypes || [])"
+                  v-for="media in theme.mediaTypes || []"
                   :key="media"
                   size="x-small"
                   color="primary"
@@ -209,12 +215,7 @@
                 >
                   {{ media }}
                 </v-chip>
-                <v-chip
-                  v-if="theme.hasCustomCss"
-                  size="x-small"
-                  color="primary"
-                  variant="tonal"
-                >
+                <v-chip v-if="theme.hasCustomCss" size="x-small" color="primary" variant="tonal">
                   css
                 </v-chip>
               </div>
@@ -244,19 +245,38 @@
   </v-dialog>
 
   <v-dialog :model-value="!!pending" max-width="440" @update:model-value="pending = null">
-    <v-card v-if="pending" :title="t('setting.themeStore.loadConfirmTitle')">
+    <v-card v-if="pending" class="pt-1">
+      <v-card-title class="position-relative text-center text-base font-bold tracking-tight py-4">
+        <v-avatar size="32" color="primary" class="title-icon" variant="tonal">
+          <v-icon>palette</v-icon>
+        </v-avatar>
+        {{ t('setting.themeStore.loadConfirmTitle') }}
+      </v-card-title>
+
+      <v-divider class="mx-4" />
+
       <v-card-text>
-        <strong>{{ pending.name }} · {{ pending.version }}</strong>
+        <strong class="d-block text-center">{{ pending.name }} · {{ pending.version }}</strong>
+
         <p>{{ t('setting.themeStore.loadConfirmMessage') }}</p>
+
         <v-alert v-if="pending.hasCustomCss" type="warning" variant="tonal" class="mt-3">
           {{ t('setting.customCss.warning') }}
         </v-alert>
       </v-card-text>
+
+      <v-divider class="mx-4" />
+
       <v-card-actions>
         <v-spacer />
-        <v-btn @click="pending = null">{{ t('shared.cancel') }}</v-btn>
-        <v-btn color="primary" @click="onInstall(pending)">
-          {{ isInstalled(pending) ? t('setting.communityThemes.reapply') : t('setting.communityThemes.install') }}
+
+        <v-btn class="px-4" @click="pending = null">{{ t('shared.cancel') }}</v-btn>
+        <v-btn color="primary" variant="tonal" class="px-4" @click="onInstall(pending)">
+          {{
+            isInstalled(pending)
+              ? t('setting.communityThemes.reapply')
+              : t('setting.communityThemes.install')
+          }}
         </v-btn>
       </v-card-actions>
     </v-card>
@@ -266,13 +286,20 @@
     :model-value="lightbox !== null"
     max-width="1280"
     width="94vw"
-    @update:model-value="(v) => { if (!v) closeLightbox() }"
+    @update:model-value="
+      (v) => {
+        if (!v) closeLightbox()
+      }
+    "
   >
     <v-card v-if="lightbox" class="overflow-hidden">
-      <v-toolbar density="compact" color="transparent">
+      <v-toolbar density="compact" color="transparent" class="pt-2 px-2">
         <v-toolbar-title class="text-subtitle-1">
           {{ lightbox.theme.name }}
-          <span v-if="getPreviewList(lightbox.theme).length > 1" class="text-caption text-medium-emphasis ml-2">
+          <span
+            v-if="getPreviewList(lightbox.theme).length > 1"
+            class="text-caption text-medium-emphasis ml-2"
+          >
             {{ lightbox.index + 1 }} / {{ getPreviewList(lightbox.theme).length }}
           </span>
         </v-toolbar-title>
@@ -286,7 +313,7 @@
           @click="closeLightbox"
         />
       </v-toolbar>
-      <v-divider />
+      <v-divider class="mx-4" />
       <div class="lightbox-stage">
         <v-btn
           v-if="getPreviewList(lightbox.theme).length > 1"
@@ -336,7 +363,8 @@ const emit = defineEmits<{
 }>()
 
 const { t } = useI18n()
-const { exportTheme, getCommunityThemes, getCommunityThemeDownloads, installCommunityTheme } = useService(ThemeServiceKey)
+const { exportTheme, getCommunityThemes, getCommunityThemeDownloads, installCommunityTheme } =
+  useService(ThemeServiceKey)
 const { storedThemes, saveCurrentTheme, applyTheme, refreshStoredThemes } = injection(kTheme)
 const pending = ref<CommunityTheme | null>(null)
 const themes = ref<CommunityTheme[]>([])
@@ -354,16 +382,24 @@ const tags = computed(() => [...new Set(themes.value.flatMap((theme) => theme.ta
 
 const visibleThemes = computed(() => {
   const q = query.value?.trim().toLowerCase()
-  return themes.value.filter(theme => {
-    if (selectedTag.value && !theme.tags.includes(selectedTag.value)) return false
-    return !q || [theme.name, theme.author, theme.description, ...theme.tags].some(text => text.toLowerCase().includes(q))
-  }).sort((a, b) => {
-    if (sortBy.value === 'downloads') {
-      const diff = (downloadCounts.value[getKey(b)] ?? -1) - (downloadCounts.value[getKey(a)] ?? -1)
-      if (diff) return diff
-    }
-    return a.name.localeCompare(b.name) * (sortBy.value === 'descending' ? -1 : 1)
-  })
+  return themes.value
+    .filter((theme) => {
+      if (selectedTag.value && !theme.tags.includes(selectedTag.value)) return false
+      return (
+        !q ||
+        [theme.name, theme.author, theme.description, ...theme.tags].some((text) =>
+          text.toLowerCase().includes(q),
+        )
+      )
+    })
+    .sort((a, b) => {
+      if (sortBy.value === 'downloads') {
+        const diff =
+          (downloadCounts.value[getKey(b)] ?? -1) - (downloadCounts.value[getKey(a)] ?? -1)
+        if (diff) return diff
+      }
+      return a.name.localeCompare(b.name) * (sortBy.value === 'descending' ? -1 : 1)
+    })
 })
 
 function getKey(theme: CommunityTheme): string {
@@ -381,12 +417,18 @@ async function retryPreview(event: Event) {
   pendingPreviews.add(src)
   const current = request
   try {
-    const response = await fetch(`https://api.github.com/repos/Voxelum/theme-xmcl/contents/${src.slice(prefix.length)}?ref=main`, {
-      headers: { accept: 'application/vnd.github.raw+json' }, signal: AbortSignal.timeout(60_000), redirect: 'error',
-    })
+    const response = await fetch(
+      `https://api.github.com/repos/Voxelum/theme-xmcl/contents/${src.slice(prefix.length)}?ref=main`,
+      {
+        headers: { accept: 'application/vnd.github.raw+json' },
+        signal: AbortSignal.timeout(60_000),
+        redirect: 'error',
+      },
+    )
     if (!response.ok) return
     const image = await response.blob()
-    if (current === request) previews.value[src] = URL.createObjectURL(image.slice(0, image.size, 'image/png'))
+    if (current === request)
+      previews.value[src] = URL.createObjectURL(image.slice(0, image.size, 'image/png'))
   } catch {
     // The image alt text remains available when both hosts are unreachable.
   } finally {
@@ -401,7 +443,7 @@ function resetPreviews() {
 
 function getPreviewList(theme: CommunityTheme): string[] {
   const urls = theme.previewUrls?.length ? theme.previewUrls : [theme.previewUrl]
-  return urls.map(url => previews.value[url] || url)
+  return urls.map((url) => previews.value[url] || url)
 }
 
 function getActivePreviewIndex(theme: CommunityTheme): number {
@@ -462,9 +504,11 @@ async function loadCatalog() {
     activePreviews.value = {}
     if (!tags.value.includes(selectedTag.value)) selectedTag.value = ''
     downloadCounts.value = {}
-    getCommunityThemeDownloads().then(counts => {
-      if (current === request) downloadCounts.value = counts
-    }).catch(() => {})
+    getCommunityThemeDownloads()
+      .then((counts) => {
+        if (current === request) downloadCounts.value = counts
+      })
+      .catch(() => {})
   } catch {
     errorMessage.value = t('setting.communityThemes.loadFailed')
   } finally {
@@ -581,12 +625,18 @@ onBeforeUnmount(() => {
   display: block;
 }
 
+.title-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
 .lightbox-stage {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #0a0a0a;
   padding: 16px;
   min-height: 0;
 }
@@ -603,13 +653,15 @@ onBeforeUnmount(() => {
   top: 50%;
   transform: translateY(-50%);
   z-index: 2;
+  -webkit-backdrop-filter: blur(var(--surface-blur));
+  backdrop-filter: blur(var(--surface-blur));
 }
 
 .lightbox-nav-btn.left {
-  left: 16px;
+  left: 24px;
 }
 
 .lightbox-nav-btn.right {
-  right: 16px;
+  right: 24px;
 }
 </style>
