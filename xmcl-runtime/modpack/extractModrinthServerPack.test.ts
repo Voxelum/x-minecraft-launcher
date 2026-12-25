@@ -52,7 +52,7 @@ describe('extractModrinthServerPack', () => {
       'overrides/config/b.toml': 'base',
       'server-overrides/config/b.toml': 'server',
     })
-    const manifest = await extractModrinthServerPack(source, destination)
+    const { manifest } = await extractModrinthServerPack(source, destination)
     expect(manifest.dependencies['fabric-loader']).toBe('0.15.0')
     expect(await readFile(join(destination, 'mods', 'server.jar'), 'utf8')).toBe('server mod')
     await expect(readFile(join(destination, 'mods', 'client.jar'))).rejects.toThrow()

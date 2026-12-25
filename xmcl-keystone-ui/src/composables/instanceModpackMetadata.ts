@@ -19,6 +19,7 @@ export function useInstanceModpackMetadata() {
     emitPackwiz: false,
     emittedFiles: [],
     emittedServerFiles: [],
+    serverPackFiles: [],
     filesEnvironments: {},
     modrinth: {
       projectId: '',

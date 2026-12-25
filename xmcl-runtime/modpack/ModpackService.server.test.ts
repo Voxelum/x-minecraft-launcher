@@ -1,4 +1,5 @@
 import { createWriteStream } from 'node:fs'
+import { createHash } from 'node:crypto'
 import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -10,6 +11,8 @@ import { downloadModpackUrl } from './downloadModpackUrl'
 import { ModpackService } from './ModpackService'
 
 vi.mock('create-desktop-shortcuts/src/windows.vbs', () => ({ default: '' }))
+
+const sha1 = (content: string) => createHash('sha1').update(content).digest('hex')
 vi.mock('./downloadModpackUrl', () => ({ downloadModpackUrl: vi.fn() }))
 vi.mock('~/app', () => ({
   Inject: () => () => {},
@@ -103,8 +106,14 @@ describe('installCurseforgeServerPack', () => {
       runtime: { minecraft: '1.20.1', forge: '47.4.28' },
     }))
     expect(await readFile(join(path, 'manifest.json'), 'utf8')).toContain('serverPackCreatorVersion')
-    // A ServerPackCreator manifest carries no pack version; nothing is recorded.
-    expect(setInstanceModpackMetadata).not.toHaveBeenCalled()
+    // A ServerPackCreator manifest carries no pack version, so only the
+    // emitted-file manifest (the update diff baseline) is recorded.
+    expect(setInstanceModpackMetadata).toHaveBeenCalledWith(path, expect.objectContaining({
+      serverPackFiles: expect.arrayContaining([
+        expect.objectContaining({ path: 'server.jar' }),
+        expect.objectContaining({ path: 'mods/server.jar' }),
+      ]),
+    }))
   })
 
   it('removes a reserved server directory if registration fails', async () => {
@@ -137,16 +146,21 @@ describe('updateServerInstance', () => {
     await writing
     const instancePath = join(root, 'instances', 'Pack Server')
     await mkdir(join(instancePath, 'mods'), { recursive: true })
-    const setInstanceModpackMetadata = vi.fn()
+    // Stateful metadata mock: the version recording and the emitted-file
+    // manifest recording both read the previous value, like the real file.
+    let stored: Record<string, unknown> | undefined
+    const setInstanceModpackMetadata = vi.fn(async (_instancePath: string, metadata: Record<string, unknown>) => {
+      stored = metadata
+    })
     const inheritModpackVersion = vi.fn().mockResolvedValue(undefined)
     const service: ModpackService = Object.create(ModpackService.prototype)
     Reflect.set(service, 'warn', vi.fn())
     Reflect.set(service, 'instanceService', {
-      getInstanceModpackMetadata: vi.fn().mockResolvedValue(undefined),
+      getInstanceModpackMetadata: vi.fn(async () => stored),
       setInstanceModpackMetadata,
       inheritModpackVersion,
     })
-    return { root, instancePath, service, setInstanceModpackMetadata, inheritModpackVersion }
+    return { root, instancePath, service, setInstanceModpackMetadata, inheritModpackVersion, getStored: () => stored }
   }
 
   it('overwrites existing files and strips the wrapper folder', async () => {
@@ -189,8 +203,66 @@ describe('updateServerInstance', () => {
     setInstanceModpackMetadata.mockClear()
     inheritModpackVersion.mockClear()
     await service.updateServerInstance(archive, instancePath)
-    expect(setInstanceModpackMetadata).not.toHaveBeenCalled()
+    // No manifest version and no label: the recorded version survives and
+    // the emitted-file manifest is still rewritten for the next diff.
+    expect(setInstanceModpackMetadata).toHaveBeenCalledWith(instancePath, expect.objectContaining({
+      modpackVersion: '2.21',
+      serverPackFiles: expect.any(Array),
+    }))
     expect(inheritModpackVersion).toHaveBeenCalledWith(instancePath)
+  })
+
+  it('deletes approved removals, skips excluded entries and keeps untracked files', async () => {
+    const { root, instancePath, service, getStored } = await fixture()
+    await writeFile(join(instancePath, 'mods', 'dropped.jar'), 'stale')
+    await mkdir(join(instancePath, 'config'), { recursive: true })
+    await writeFile(join(instancePath, 'config', 'generated.cfg'), 'user edited')
+    // Seed the emitted manifest as the previous in-place update would have.
+    Reflect.set(service, 'instanceService', {
+      ...Reflect.get(service, 'instanceService'),
+      getInstanceModpackMetadata: vi.fn(async () => ({
+        serverPackFiles: [{ path: 'mods/dropped.jar', sha1: sha1('stale') }],
+      })),
+    })
+    await service.updateServerInstance(join(root, 'server.zip'), instancePath, {
+      removePaths: ['mods/dropped.jar'],
+      excludePaths: ['start.sh'],
+    })
+    expect(await readFile(join(instancePath, 'mods', 'new.jar'), 'utf8')).toBe('new mod')
+    await expect(readFile(join(instancePath, 'mods', 'dropped.jar'))).rejects.toThrow()
+    // Excluded pack entries are not written, and files the pack never
+    // shipped (runtime-generated configs) stay untouched.
+    await expect(readFile(join(instancePath, 'start.sh'))).rejects.toThrow()
+    expect(await readFile(join(instancePath, 'config', 'generated.cfg'), 'utf8')).toBe('user edited')
+    expect(getStored()?.serverPackFiles).toEqual([
+      { path: 'mods/new.jar', sha1: sha1('new mod') },
+    ])
+  })
+
+  it('previews removals, edited removals and adds without touching untracked files', async () => {
+    const { root, instancePath, service } = await fixture([['mods/new.jar', 'new mod']])
+    await writeFile(join(instancePath, 'mods', 'old.jar'), 'old')
+    await writeFile(join(instancePath, 'mods', 'edited.jar'), 'user edit')
+    await mkdir(join(instancePath, 'config'), { recursive: true })
+    await writeFile(join(instancePath, 'config', 'generated.cfg'), 'generated')
+    Reflect.set(service, 'instanceService', {
+      ...Reflect.get(service, 'instanceService'),
+      getInstanceModpackMetadata: vi.fn(async () => ({
+        serverPackFiles: [
+          { path: 'mods/old.jar', sha1: sha1('old') },
+          { path: 'mods/edited.jar', sha1: sha1('pristine') },
+        ],
+      })),
+    })
+    const { delta } = await service.previewServerPackUpdate(join(root, 'server.zip'), instancePath)
+    const operations = new Map(delta.map(update => [update.file.path, update.operation]))
+    expect(operations.get('mods/new.jar')).toBe('add')
+    // Pristine dropped file: safe to delete so the mod regenerates defaults.
+    expect(operations.get('mods/old.jar')).toBe('remove')
+    // User-edited dropped file: flagged, never silently deleted.
+    expect(operations.get('mods/edited.jar')).toBe('backup-remove')
+    // Files the pack never shipped never appear in the plan.
+    expect(operations.has('config/generated.cfg')).toBe(false)
   })
 
   it('updates a Modrinth mrpack in place and records its versionId', async () => {

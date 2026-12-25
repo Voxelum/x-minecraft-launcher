@@ -406,18 +406,23 @@ const { refresh, refreshing, error } = useRefreshable<InstanceInstallOptions>(as
 
   preserveClientData.value = true
   const upgradeValue = await getUpgradeValueFromParam(param)
-  const updateDelta = await previewInstanceFiles(upgradeValue.installation)
+  // Server-pack updates bring their own hash-based delta from the runtime;
+  // every other flow previews against the install file lists.
+  const updateDelta = upgradeValue.delta ?? await previewInstanceFiles(upgradeValue.installation)
   upgrade.value = {
     ...upgradeValue,
     delta: updateDelta,
   }
   if (selectable.value) {
     const selectedSet = new Set(upgradeValue.installation.files.map((f) => f.path))
-    if ('oldFiles' in upgradeValue.installation) {
+    // Server updates diff against the recorded emitted manifest: pristine
+    // removals are pre-selected (the pack no longer ships them, e.g. configs
+    // that must regenerate), user-edited ones (backup-remove) are not.
+    if ('oldFiles' in upgradeValue.installation && param.type !== 'server-pack') {
       for (const f of upgradeValue.installation.oldFiles) selectedSet.add(f.path)
     }
     for (const u of updateDelta) {
-      if (u.operation === 'remove' || u.operation === 'backup-remove') {
+      if (u.operation === 'remove' || (u.operation === 'backup-remove' && param.type !== 'server-pack')) {
         selectedSet.add(u.file.path)
       }
     }
@@ -441,7 +446,7 @@ const { isShown } = useDialog(
   },
 )
 
-const { openModpack } = useService(ModpackServiceKey)
+const { openModpack, previewServerPackUpdate, updateServerInstance } = useService(ModpackServiceKey)
 const {
   applyInstanceInstallManifest,
   getInstanceInstallManifest,
@@ -460,6 +465,11 @@ type UpgradeValueType = {
   edit?: EditInstanceOptions
   installation: InstallInstanceOptions
   delta: InstanceFileUpdate[]
+  /**
+   * Server in-place update context: confirm applies the window's selection
+   * through updateServerInstance instead of the install-manifest flow.
+   */
+  serverUpdate?: { archive: string; version?: string; modrinth?: boolean }
   incompatible?: Array<{ id: string; name: string }>
 }
 
@@ -565,8 +575,24 @@ const { all: javas } = injection(kJavaContext)
 
 async function getUpgradeValueFromParam(
   param: InstanceInstallOptions,
-): Promise<Omit<UpgradeValueType, 'delta'>> {
+): Promise<Omit<UpgradeValueType, 'delta'> & { delta?: InstanceFileUpdate[] }> {
   packManifestVersion.value = undefined
+  if (param.type === 'server-pack') {
+    // The runtime diffs the downloaded pack against the recorded emitted
+    // manifest (hash-comparing the disk), so the window shows exactly the
+    // files the launcher itself installed -- never generated or manual ones.
+    const plan = await previewServerPackUpdate(param.archive, param.instancePath, { modrinth: param.modrinth })
+    return markRaw({
+      edit: { upstream: param.upstream },
+      installation: {
+        path: param.instancePath,
+        oldFiles: plan.oldFiles,
+        files: plan.files,
+      },
+      delta: plan.delta,
+      serverUpdate: { archive: param.archive, version: param.version, modrinth: param.modrinth },
+    })
+  }
   if (param.type === 'ftb') {
     const oldManifest = param.oldManifest
     const newManifest = param.newManifest
@@ -692,25 +718,45 @@ const confirm = async () => {
   const selectedPath = selected.value
   const path = installation.path || instancePath.value
   try {
-    if (selectable.value) {
+    if (up.serverUpdate) {
+      // Server in-place update: the selection maps to removals to delete
+      // (pristine candidates pre-selected, edited ones opt-in) and pack
+      // entries to skip; anything outside the recorded manifest stays.
       const selectedSet = new Set(selectedPath)
-      if ('oldFiles' in installation) {
-        installation.oldFiles = installation.oldFiles.filter((f) => selectedSet.has(f.path))
-        installation.files = installation.files.filter((f) => selectedSet.has(f.path))
-      } else {
-        const excludePaths = up.delta
-          .filter((u) => u.operation !== 'keep' && !selectedSet.has(u.file.path))
-          .map((u) => u.file.path)
-        if (excludePaths.length > 0) {
-          installation.excludePaths = excludePaths
+      const removePaths = up.delta
+        .filter((u) => (u.operation === 'remove' || u.operation === 'backup-remove') && selectedSet.has(u.file.path))
+        .map((u) => u.file.path)
+      const excludePaths = up.delta
+        .filter((u) => (u.operation === 'add' || u.operation === 'backup-add') && !selectedSet.has(u.file.path))
+        .map((u) => u.file.path)
+      await updateServerInstance(up.serverUpdate.archive, path, {
+        version: up.serverUpdate.version,
+        modrinth: up.serverUpdate.modrinth,
+        removePaths,
+        excludePaths,
+      })
+      instanceModpackVersionBus.emit(path)
+    } else {
+      if (selectable.value) {
+        const selectedSet = new Set(selectedPath)
+        if ('oldFiles' in installation) {
+          installation.oldFiles = installation.oldFiles.filter((f) => selectedSet.has(f.path))
+          installation.files = installation.files.filter((f) => selectedSet.has(f.path))
+        } else {
+          const excludePaths = up.delta
+            .filter((u) => u.operation !== 'keep' && !selectedSet.has(u.file.path))
+            .map((u) => u.file.path)
+          if (excludePaths.length > 0) {
+            installation.excludePaths = excludePaths
+          }
         }
       }
-    }
-    if ('oldFiles' in installation) {
-      await setInstanceInstallManifest(installation)
-      await applyInstanceInstallManifest(installation.path, installation.id)
-    } else {
-      await installInstanceFiles(installation)
+      if ('oldFiles' in installation) {
+        await setInstanceInstallManifest(installation)
+        await applyInstanceInstallManifest(installation.path, installation.id)
+      } else {
+        await installInstanceFiles(installation)
+      }
     }
   } catch (e) {
     Object.assign(e as any, {

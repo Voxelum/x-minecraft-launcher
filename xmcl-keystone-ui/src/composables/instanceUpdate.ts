@@ -25,6 +25,18 @@ export type InstanceInstallOptions = {
   oldManifest: CachedFTBModpackVersionManifest
   upstream: InstanceUpstream
 } | {
+  type: 'server-pack'
+  /** Dedicated server instance updated in place. */
+  instancePath: string
+  /** Already-downloaded server pack archive (CurseForge zip or Modrinth mrpack). */
+  archive: string
+  /** Pack-version label recorded after a successful update. */
+  version?: string
+  /** The archive is a Modrinth `.mrpack`. */
+  modrinth?: boolean
+  /** Upstream the instance points at after the update. */
+  upstream: InstanceUpstream
+} | {
   type: 'updates'
   oldFiles: InstanceFile[]
   files: InstanceFile[]

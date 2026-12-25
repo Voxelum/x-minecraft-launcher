@@ -9,7 +9,6 @@ import { kInstance } from '@/composables/instance'
 import { kInstances } from '@/composables/instances'
 import { AddInstanceDialogKey } from '@/composables/instanceTemplates'
 import { InstanceInstallDialog } from '@/composables/instanceUpdate'
-import { instanceModpackVersionBus } from '@/composables/modpackVersionSuffix'
 import { useNotifier } from '@/composables/notifier'
 import { useSWRVModel } from '@/composables/swrv'
 import { kSWRVConfig } from '@/composables/swrvConfig'
@@ -190,7 +189,6 @@ const {
   downloadCurseforgeServerFile,
   installCurseforgeServerPack,
   installCurseforgeServerFile,
-  updateServerInstance,
 } = useService(ModpackServiceKey)
 const updating = ref(false)
 async function onUpdate(v: ProjectVersionProps) {
@@ -221,19 +219,24 @@ async function onUpdate(v: ProjectVersionProps) {
   }
 }
 
-// Dedicated servers update in place: plain CurseForge server zips carry no
-// manifest the import dialog could parse, so the runtime extracts the pack
-// over the instance directly; the display-name label feeds the version
-// suffix recording because the CurseForge API has no clean version field.
+// Dedicated servers update in place through the install window: it diffs
+// the downloaded pack against the recorded emitted-file manifest (the same
+// replace/keep/remove selection as client instances) and confirm applies it
+// via updateServerInstance, including upstream bookkeeping.
 async function updateServerVersion(v: ProjectVersionProps) {
   try {
     const modpack = v.isServerFile
       ? await downloadCurseforgeServerFile(Number(props.id), Number(v.id))
       : await downloadCurseforgeServerPack(Number(props.id), Number(v.id))
-    await updateServerInstance(modpack, instance.value.path, {
+    show({
+      type: 'server-pack',
+      instancePath: instance.value.path,
+      archive: modpack,
       version: v.versionLabel ?? serverPackVersionLabel(project.value?.name, v.name),
+      // Server-file rows track their parent release so the status card and
+      // version rows keep matching the release, not the extra upload.
+      upstream: { type: 'curseforge-modpack', modId: Number(props.id), fileId: Number(v.parentFileId ?? v.id) },
     })
-    instanceModpackVersionBus.emit(instance.value.path)
   } catch (e) {
     notify({ level: 'error', title: t('server.installPack'), body: getErrorMessage(e) })
   }

@@ -5,6 +5,7 @@ import { CurseforgeV1Client } from '@xmcl/curseforge'
 import {
   InstanceLockSchema,
   PartialRuntimeVersions,
+  computeFileUpdates,
   getCurseforgeModpackFromInstance,
   getModrinthModpackFromInstance,
   getPackwizModpackFromInstance,
@@ -13,6 +14,7 @@ import {
   type Instance,
   type InstanceData,
   type InstanceFile,
+  type InstanceFileUpdate,
   type MMCModpackManifest,
   type ModpackInstallProfile,
   type ModrinthModpackManifest,
@@ -87,9 +89,10 @@ import { createTechnicHandler } from './utils/technicHandler'
 import { remapModpackZipDownloads } from './utils/remapZipDownloads'
 import { downloadModpackUrl } from './downloadModpackUrl'
 import { downloadCurseforgeServerFile, downloadCurseforgeServerPack } from './downloadCurseforgeServerPack'
-import { extractServerPack } from './extractServerPack'
+import { extractServerPack, type ExtractedServerPackFile } from './extractServerPack'
 import { detectServerPackRuntime } from './detectServerPackRuntime'
 import { extractModrinthServerPack } from './extractModrinthServerPack'
+import { listServerPackFiles, sha1OfFile } from './serverPackFiles'
 import { parseManifestJson } from './utils/parseManifestJson'
 import { getArchiveFiles } from './utils/archiveFiles'
 import { deduplicateInstanceFiles } from '~/util/deduplicateInstanceFiles'
@@ -160,6 +163,7 @@ function createDefaultModpackMetadata() {
     emitPackwiz: false,
     emittedFiles: [],
     emittedServerFiles: [],
+    serverPackFiles: [],
     filesEnvironments: {},
     modrinth: {
       projectId: '',
@@ -294,6 +298,24 @@ async function recordExtractedServerPackVersion(
 }
 
 /**
+ * Record the files an in-place server pack install/update emitted, with the
+ * SHA-1 they were written with. The server update window diffs the new pack
+ * against this manifest (see {@link ModpackService.previewServerPackUpdate});
+ * files the pack never shipped are never candidates for deletion.
+ */
+async function recordEmittedServerFiles(
+  instanceService: InstanceService,
+  instancePath: string,
+  files: ExtractedServerPackFile[],
+): Promise<void> {
+  const previous = await instanceService.getInstanceModpackMetadata(instancePath)
+  await instanceService.setInstanceModpackMetadata(instancePath, {
+    ...(previous ?? createDefaultModpackMetadata()),
+    serverPackFiles: files.map(file => ({ path: file.path, sha1: file.sha1 })),
+  })
+}
+
+/**
  * Provide the abilities to import/export instance from/to modpack
  */
 @ExposeServiceKey(ModpackServiceKey)
@@ -361,7 +383,7 @@ export class ModpackService extends AbstractService implements IModpackService {
     // name in sync so duplicate installs stay human-differentiable.
     const name = syncServerInstanceName(requestedName, path)
     try {
-      const manifest = await extractModrinthServerPack(archive, path, options)
+      const { manifest, files: extracted } = await extractModrinthServerPack(archive, path, options)
       const { runtime } = getInstanceConfigFromModrinthModpack(manifest)
       // Server packs often bundle a mod loader without declaring it in the
       // manifest; detect it from the extracted files, like the CurseForge
@@ -386,6 +408,9 @@ export class ModpackService extends AbstractService implements IModpackService {
       // Record the pack version for the version suffix; the API version
       // number is the fallback when the manifest carries none.
       await recordPackSourceVersion(this.instanceService, path, manifest, version.version_number).catch((e) => {
+        this.warn(e)
+      })
+      await recordEmittedServerFiles(this.instanceService, path, extracted).catch((e) => {
         this.warn(e)
       })
       // Server packs often ship no manifest version; fall back to the
@@ -438,7 +463,7 @@ export class ModpackService extends AbstractService implements IModpackService {
     // name in sync so duplicate installs stay human-differentiable.
     const name = syncServerInstanceName(requestedName, path)
     try {
-      await extractServerPack(archive, path)
+      const { files: extracted } = await extractServerPack(archive, path)
       const minecraft = file.gameVersions.find(version => /^1\.\d+(?:\.\d+)?$/.test(version))
       const runtime = await detectServerPackRuntime(path, minecraft)
       const icon = project.logo?.thumbnailUrl
@@ -455,6 +480,9 @@ export class ModpackService extends AbstractService implements IModpackService {
       // Record the pack version shipped in the extracted manifest, if any;
       // the caller-provided label is the fallback for packs that ship none.
       await recordExtractedServerPackVersion(this.instanceService, path, version).catch((e) => {
+        this.warn(e)
+      })
+      await recordEmittedServerFiles(this.instanceService, path, extracted).catch((e) => {
         this.warn(e)
       })
       // Server zips often ship no manifest; fall back to the version
@@ -487,7 +515,7 @@ export class ModpackService extends AbstractService implements IModpackService {
     // name in sync so duplicate installs stay human-differentiable.
     const name = syncServerInstanceName(requestedName, path)
     try {
-      await extractServerPack(archive, path)
+      const { files: extracted } = await extractServerPack(archive, path)
       const runtime = await detectServerPackRuntime(path)
       // Adopt the pack's best bundled image as the instance icon; the
       // reference stays a portable relative path in `instance.json`, and a
@@ -502,6 +530,9 @@ export class ModpackService extends AbstractService implements IModpackService {
       })
       // Record the pack version shipped in the extracted manifest, if any.
       await recordExtractedServerPackVersion(this.instanceService, path).catch((e) => {
+        this.warn(e)
+      })
+      await recordEmittedServerFiles(this.instanceService, path, extracted).catch((e) => {
         this.warn(e)
       })
       // Server zips often ship no manifest; fall back to the version
@@ -524,22 +555,33 @@ export class ModpackService extends AbstractService implements IModpackService {
    * safeguards as the creation flows; a Modrinth `.mrpack`
    * (options.modrinth) goes through the creation flow's extractor, which
    * downloads exactly the server-supported files and merges the overrides.
-   * Files the previous pack shipped but the new one drops stay on disk: the
-   * direct-extract path has no per-file diff tracking.
+   *
+   * Deletions are manifest-scoped: `removePaths` (the update window's
+   * approved removal candidates) are deleted before extraction, and only
+   * recorded pack files ever appear there -- runtime-generated configs and
+   * manual additions are never touched. `excludePaths` skips pack entries
+   * the user unchecked in the window.
    *
    * Version recording follows the creation order: a manifest shipped in the
    * pack wins, then the caller-provided label (CurseForge's API has no
-   * clean version field), then the same-origin inheritance fallback.
+   * clean version field), then the same-origin inheritance fallback. The
+   * emitted-file manifest is rewritten afterwards so the next update diffs
+   * against the new pack.
    */
   async updateServerInstance(
     archive: string,
     instancePath: string,
-    options?: { version?: string; modrinth?: boolean },
+    options?: { version?: string; modrinth?: boolean; removePaths?: string[]; excludePaths?: string[] },
   ): Promise<void> {
+    for (const path of options?.removePaths ?? []) {
+      await rm(join(instancePath, ...path.split('/')), { force: true })
+    }
+    let extracted: ExtractedServerPackFile[]
     let recorded: boolean
     if (options?.modrinth) {
       const downloadOptions = await this.app.registry.get(kDownloadOptions)
-      const manifest = await extractModrinthServerPack(archive, instancePath, downloadOptions)
+      const { manifest, files } = await extractModrinthServerPack(archive, instancePath, downloadOptions, options.excludePaths)
+      extracted = files
       recorded = await recordPackSourceVersion(
         this.instanceService,
         instancePath,
@@ -550,7 +592,7 @@ export class ModpackService extends AbstractService implements IModpackService {
         return false
       })
     } else {
-      await extractServerPack(archive, instancePath, { overwrite: true })
+      extracted = (await extractServerPack(archive, instancePath, { overwrite: true, excludePaths: options?.excludePaths })).files
       recorded = await recordExtractedServerPackVersion(
         this.instanceService,
         instancePath,
@@ -565,6 +607,46 @@ export class ModpackService extends AbstractService implements IModpackService {
         this.warn(e)
       })
     }
+    await recordEmittedServerFiles(this.instanceService, instancePath, extracted).catch((e) => {
+      this.warn(e)
+    })
+  }
+
+  /**
+   * Diff a freshly downloaded server pack archive against the manifest of
+   * files the instance last emitted, for the server update window: adds,
+   * replacements, keeps and removal candidates. Because no install time is
+   * passed, the shared delta engine hash-compares the recorded SHA-1
+   * against the disk, so user-edited removals surface as `backup-remove`
+   * while pristine ones surface as `remove`. Files outside the recorded
+   * manifest (generated configs, manual additions) never appear.
+   */
+  async previewServerPackUpdate(
+    archive: string,
+    instancePath: string,
+    options?: { modrinth?: boolean },
+  ): Promise<{ oldFiles: InstanceFile[]; files: InstanceFile[]; delta: InstanceFileUpdate[] }> {
+    const files = await listServerPackFiles(archive, { modrinth: options?.modrinth })
+    const metadata = await this.instanceService.getInstanceModpackMetadata(instancePath)
+    const oldFiles: InstanceFile[] = (metadata?.serverPackFiles ?? []).map((file): InstanceFile => ({
+      path: file.path,
+      hashes: file.sha1 ? { sha1: file.sha1 } : {},
+    }))
+    const diskFs = {
+      getFile: async (filePath: string) => {
+        const info = await stat(filePath).catch(() => undefined)
+        if (!info || info.isDirectory()) return undefined
+        return { path: filePath, size: info.size, mtime: info.mtimeMs, ino: info.ino }
+      },
+      getSha1: async (_instancePath: string, file: { path: string; size: number; mtime: number }) => sha1OfFile(file.path),
+      // Server pack files carry SHA-1 only; the delta engine never asks
+      // for CRC-32 against them.
+      getCrc32: async (_instancePath: string, _file: { size: number; mtime: number }) => {
+        throw new Error('CRC-32 is not supported for server pack updates')
+      },
+    }
+    const delta = await computeFileUpdates(instancePath, oldFiles, files, undefined, diskFs)
+    return { oldFiles, files, delta }
   }
 
   /**
@@ -1741,6 +1823,7 @@ export class ModpackService extends AbstractService implements IModpackService {
           emitPackwiz: false,
           emittedFiles: options.files.map((file) => file.path),
           emittedServerFiles: [],
+          serverPackFiles: [],
           filesEnvironments: {},
           modrinth: {
             projectId: '',

@@ -63,6 +63,16 @@ export const InstanceModpackMetadataSchema = z.object({
   emittedFiles: z.array(z.string()).default([]),
   /** The server-folder files included in server exports and deployments. */
   emittedServerFiles: z.array(z.string()).default([]),
+  /**
+   * Files the last in-place server pack install/update emitted, with the
+   * SHA-1 they were extracted with. The server update window diffs the new
+   * pack against this manifest: files the previous pack shipped but the new
+   * one drops become removal candidates (user-edited copies are flagged),
+   * while files the pack never shipped (runtime-generated configs, manual
+   * additions) are never touched. Distinct from `emittedServerFiles`, which
+   * is the user's export/deployment selection.
+   */
+  serverPackFiles: z.array(z.object({ path: z.string(), sha1: z.string().optional() })).default([]),
   /** The files environment assignments. Key is the file path. */
   filesEnvironments: z
     .record(

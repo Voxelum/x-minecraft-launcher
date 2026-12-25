@@ -12,7 +12,6 @@ import { useMarkdown } from '@/composables/markdown'
 import { useModrinthHeaderData } from '@/composables/modrinth'
 import { getModrinthProjectModel } from '@/composables/modrinthProject'
 import { getModrinthVersionModel } from '@/composables/modrinthVersions'
-import { instanceModpackVersionBus } from '@/composables/modpackVersionSuffix'
 import { useNotifier } from '@/composables/notifier'
 import { useSWRVModel } from '@/composables/swrv'
 import { getErrorMessage } from '@/util/error'
@@ -102,7 +101,6 @@ const { show } = useDialog(InstanceInstallDialog)
 const {
   installModapckFromMarket,
   installModrinthServerPack,
-  updateServerInstance,
 } = useService(ModpackServiceKey)
 const updating = ref(false)
 async function onUpdate(v: ProjectVersionProps) {
@@ -133,17 +131,23 @@ async function onUpdate(v: ProjectVersionProps) {
   }
 }
 
-// Dedicated servers update in place through the runtime extractor: it
-// downloads exactly the server-supported files of the version and merges
-// the overrides over the instance, mirroring the creation flow.
+// Dedicated servers update in place through the install window: it diffs
+// the downloaded mrpack against the recorded emitted-file manifest (the same
+// replace/keep/remove selection as client instances) and confirm applies it
+// via updateServerInstance, including upstream bookkeeping.
 async function updateServerVersion(v: ProjectVersionProps) {
   try {
     const [modpack] = await installModapckFromMarket({
       market: 0,
       version: { versionId: v.id, icon: project.value?.icon_url },
     })
-    await updateServerInstance(modpack, instance.value.path, { modrinth: true })
-    instanceModpackVersionBus.emit(instance.value.path)
+    show({
+      type: 'server-pack',
+      instancePath: instance.value.path,
+      archive: modpack,
+      modrinth: true,
+      upstream: { type: 'modrinth-modpack', projectId: props.id, versionId: v.id },
+    })
   } catch (e) {
     notify({ level: 'error', title: t('server.installPack'), body: getErrorMessage(e) })
   }

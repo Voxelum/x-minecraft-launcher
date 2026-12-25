@@ -1,4 +1,4 @@
-import type { InstanceData, InstanceFile, ModpackInstallProfile, PartialRuntimeVersions, RuntimeVersions } from '@xmcl/instance'
+import type { InstanceData, InstanceFile, InstanceFileUpdate, ModpackInstallProfile, PartialRuntimeVersions, RuntimeVersions } from '@xmcl/instance'
 import type { ResourceMetadata, ResourceState } from '@xmcl/resource'
 import { Exception } from '../entities/exception'
 import type { InstallMarketOptions } from '../entities/market'
@@ -279,7 +279,21 @@ export interface ModpackService {
    * `modrinth` selects the .mrpack extractor (server-supported files plus
    * overrides); plain zips are extracted with the creation-flow safeguards.
    */
-  updateServerInstance(archive: string, instancePath: string, options?: { version?: string; modrinth?: boolean }): Promise<void>
+  updateServerInstance(
+    archive: string,
+    instancePath: string,
+    options?: { version?: string; modrinth?: boolean; removePaths?: string[]; excludePaths?: string[] },
+  ): Promise<void>
+  /**
+   * Diff a server pack archive against the instance's recorded emitted-file
+   * manifest for the server update window (add/replace/keep/remove
+   * candidates, with user-edited removals flagged as backup-remove).
+   */
+  previewServerPackUpdate(
+    archive: string,
+    instancePath: string,
+    options?: { modrinth?: boolean },
+  ): Promise<{ oldFiles: InstanceFile[]; files: InstanceFile[]; delta: InstanceFileUpdate[] }>
   /** Download a server pack archive from a URL and install it as a separate server instance. */
   installServerPackFromUrl(url: string, options?: { name?: string }): Promise<string>
   /**
