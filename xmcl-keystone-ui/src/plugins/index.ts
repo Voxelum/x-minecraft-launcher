@@ -1,0 +1,5 @@
+export { default as UserPluginSlot } from './UserPluginSlot.vue'
+export { default as UserPluginSidebarItems } from './UserPluginSidebarItems.vue'
+export { initUserPluginRuntime, getUserPluginRuntime, UserPluginRuntime, evaluateRendererPlugin } from './runtime'
+export { addSidebarItem, addSlotEntry, addStyle, clearPluginRegistrations, listSidebarItems, listSlotEntries } from './registry'
+export type * from './types'

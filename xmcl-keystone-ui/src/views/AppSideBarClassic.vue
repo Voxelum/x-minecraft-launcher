@@ -163,6 +163,12 @@
           />
         </AppSideBarItem>
       </div>
+
+      <UserPluginSidebarItems
+        variant="classic"
+        :tooltip-direction="tooltipDirection"
+      />
+      <UserPluginSlot name="app.sidebar.bottom" />
     </div>
   </div>
 
@@ -292,6 +298,11 @@
           :is-active-instance-running="isActiveInstanceRunning"
         />
       </v-btn>
+      <UserPluginSidebarItems
+        variant="classic"
+        horizontal
+        :tooltip-direction="tooltipDirection"
+      />
     </div>
   </div>
 
@@ -322,6 +333,7 @@ import { vRovingTabindex } from '@/directives/rovingTabindex'
 import { vSharedTooltip } from '@/directives/sharedTooltip'
 import { injection } from '@/util/inject'
 import { useEventListener } from '@vueuse/core'
+import { UserPluginSidebarItems, UserPluginSlot } from '@/plugins'
 import AppSideBarAccountMenu from './AppSideBarAccountMenu.vue'
 import AppSideBarInstances from './AppSideBarInstances.vue'
 import AppSideBarItem from './AppSideBarItem.vue'

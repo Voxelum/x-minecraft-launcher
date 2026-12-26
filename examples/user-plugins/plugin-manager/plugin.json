@@ -1,0 +1,10 @@
+{
+  "id": "plugin-manager",
+  "name": "Plugin Manager",
+  "version": "1.0.0",
+  "description": "List, enable, disable and reload user plugins. Written as a user plugin itself.",
+  "author": "XMCL",
+  "apiVersion": 1,
+  "main": "main.js",
+  "renderer": "renderer.js"
+}

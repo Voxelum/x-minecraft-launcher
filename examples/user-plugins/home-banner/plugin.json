@@ -1,0 +1,9 @@
+{
+  "id": "home-banner",
+  "name": "Home Banner",
+  "version": "1.0.0",
+  "description": "Adds a dismissible banner to the home page. A minimal, renderer-only user plugin.",
+  "author": "XMCL",
+  "apiVersion": 1,
+  "renderer": "renderer.js"
+}
