@@ -1,7 +1,7 @@
 import { describe, test, expect, vi, beforeEach } from 'vitest'
 import { z } from 'zod'
 import { defineCommand, CommandRegistry } from '@xmcl/runtime-api'
-import { runCli } from './cliDriver'
+import { normalizeLegacyShortcutArgv, runCli, shouldDeferWindow } from './cliDriver'
 import { BackendCommandHost } from './BackendCommandHost'
 
 function makeHost(commandHandler: (input: any) => any) {
@@ -133,5 +133,47 @@ describe('runCli', () => {
     const host = makeHost(() => undefined)
     const r = await runCli(host, { argv: ['xmcl', 'launch', '/inst/foo', '-z', 'x'] })
     expect(r.exitCode).toBe(2)
+  })
+
+  test('normalizes legacy shortcut argv (userId before instancePath) and defers window', async () => {
+    const handler = vi.fn(() => 4321)
+    const host = makeHost(handler)
+    const legacyWin = ['xmcl.exe', 'launch', 'user-uuid-123', 'D:\\XMCL\\instances\\MyPack']
+    const legacyUnix = ['xmcl', 'launch', 'user-uuid-123', '/home/user/.xmcl/instances/MyPack']
+
+    expect(normalizeLegacyShortcutArgv(legacyWin)).toEqual([
+      'xmcl.exe',
+      '--no-window',
+      'launch',
+      'D:\\XMCL\\instances\\MyPack',
+      '--user',
+      'user-uuid-123',
+    ])
+    expect(normalizeLegacyShortcutArgv(legacyUnix)).toEqual([
+      'xmcl',
+      '--no-window',
+      'launch',
+      '/home/user/.xmcl/instances/MyPack',
+      '--user',
+      'user-uuid-123',
+    ])
+    expect(normalizeLegacyShortcutArgv(['xmcl', 'launch', '/inst/a', '/inst/b'])).toEqual([
+      'xmcl',
+      'launch',
+      '/inst/a',
+      '/inst/b',
+    ])
+
+    expect(shouldDeferWindow(legacyWin, host.registry)).toBe(true)
+    expect(shouldDeferWindow(['xmcl.exe'], host.registry)).toBe(false)
+
+    const r = await runCli(host, { argv: legacyWin })
+    expect(r.handled).toBe(true)
+    expect(r.exitCode).toBe(0)
+    expect(r.parsed.globals.noWindow).toBe(true)
+    expect(handler).toHaveBeenCalledWith(expect.objectContaining({
+      instance: 'D:\\XMCL\\instances\\MyPack',
+      user: 'user-uuid-123',
+    }))
   })
 })

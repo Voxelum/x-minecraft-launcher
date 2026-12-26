@@ -437,11 +437,16 @@ const onCreateShortcut = async () => {
     filters: env.value?.os === 'windows' ? [
       {
         name: 'Shortcut',
-        extensions: ['lnk']
-      }
+        extensions: ['lnk'],
+      },
+    ] : env.value?.os === 'osx' ? [
+      {
+        name: 'Application',
+        extensions: ['app'],
+      },
     ] : [{
       name: 'Shortcut',
-      extensions: ['desktop']
+      extensions: ['desktop'],
     }],
     properties: ['createDirectory', 'showOverwriteConfirmation']
   })
