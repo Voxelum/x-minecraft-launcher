@@ -974,6 +974,9 @@ loginError:
   timeout: Hết thời gian đăng nhập. Vui lòng thử lại hoặc kiểm tra kết nối mạng của bạn.
   loginCanceled: Đăng nhập Microsoft đã bị hủy.
   xboxErrorGuideHint: Gặp sự cố khi đăng nhập? Tìm hiểu cách khắc phục sự cố đăng nhập Microsoft & Xbox.
+  readGuideFirstBanner: "HÃY ĐỌC HƯỚNG DẪN NÀY TRƯỚC KHI HỎI HỖ TRỢ!"
+  microsoftLoginHelpCard: "Không đăng nhập được Microsoft hoặc bị kẹt ở chế độ Demo? Hãy đọc hướng dẫn từng bước trước khi hỏi hỗ trợ."
+  demoReadGuideBanner: "CHẾ ĐỘ DEMO — HÃY ĐỌC HƯỚNG DẪN TRƯỚC KHI HỎI!"
   openLoginGuide: Cách khắc phục sự cố này
   openDiscordSupport: Vẫn cần trợ giúp? Tham gia Discord của chúng tôi
 logsCrashes:

@@ -974,6 +974,9 @@ loginError:
   timeout: Masuk habis waktu. Silakan coba lagi atau periksa jaringan Anda.
   loginCanceled: Proses masuk Microsoft dibatalkan.
   xboxErrorGuideHint: Mengalami masalah saat masuk? Pelajari cara memperbaiki masalah masuk Microsoft & Xbox.
+  readGuideFirstBanner: "BACA PANDUAN INI TERLEBIH DAHULU SEBELUM BERTANYA!"
+  microsoftLoginHelpCard: "Tidak bisa masuk ke Microsoft atau terjebak di mode Demo? Baca panduan langkah demi langkah sebelum meminta bantuan."
+  demoReadGuideBanner: "MODE DEMO — BACA PANDUAN TERLEBIH DAHULU SEBELUM BERTANYA!"
   openLoginGuide: Cara memperbaiki masalah ini
   openDiscordSupport: Masih butuh bantuan? Bergabunglah dengan Discord kami
 logsCrashes:

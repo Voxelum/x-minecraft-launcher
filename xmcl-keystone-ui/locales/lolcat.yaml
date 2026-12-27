@@ -872,6 +872,9 @@ loginError:
   loginXboxNoXboxProfile: DIS MICROSOFT AKKOUNT HAZ NO XBOX PROFILE YET. OPEN {url} IN BROWSER 2 MAEK ONE, DEN TRY AGAIN.
   loginXboxRegionLocked: XBOX LIVE IZ NOT AVAILABLE IN UR MICROSOFT AKKOUNT REGION. CHANGE COUNTRY/REGION IN MICROSOFT SETTINGS N TRY AGAIN.
   xboxErrorGuideHint: HAVIN TROUBLE SIGNIN IN? LEARN HOW 2 FIX MICROSOFT N XBOX LOGIN ISSUEZ.
+  readGuideFirstBanner: "READ DIS GUIDE FURST BEFOR ASKIN 4 HALP!"
+  microsoftLoginHelpCard: "Cant log in 2 Microsoft or stuck in Demo modez? Read teh step-by-step guide furst!"
+  demoReadGuideBanner: "DEMO MODE — READ TEH GUIDE FURST BEFOR ASKIN!"
   openLoginGuide: HOW 2 FIX DIS ISSUE
   openDiscordSupport: STILL NEED HALP? JOIN OUR DISCORD
 logsCrashes:
