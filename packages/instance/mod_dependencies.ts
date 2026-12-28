@@ -1,12 +1,20 @@
+import { parseVersion } from '@xmcl/semver'
 import type { FabricModMetadata, ForgeModMetadata, ForgeModTOMLData, LiteloaderModMetadata, QuiltModMetadata } from '@xmcl/mod-parser'
+
+/**
+ * A mod nested in the jar of another mod
+ */
+export type ForgeNestedModLike = Pick<ForgeModTOMLData, 'modid' | 'version' | 'provides'>
 
 export interface NeoforgeModMetadataLike extends ForgeModTOMLData {
   children: ForgeModTOMLData[]
+  nested?: ForgeNestedModLike[]
 }
 
 export interface ForgeModMetadataLike extends ForgeModMetadata {
   modid: string
   version: string
+  nested?: ForgeNestedModLike[]
 }
 
 export interface ModResourceLike {
@@ -239,7 +247,41 @@ export function getModDependencies(resource: ModResourceLike): Record<string, Mo
   return result
 }
 
-export function getModProvides(resource: ModResourceLike) {
+function isNewerVersion(version: string, current: string) {
+  try {
+    return parseVersion(version).compareTo(parseVersion(current)) > 0
+  } catch {
+    return false
+  }
+}
+
+/**
+ * Merge the mods provided by a mod file into the runtime. If several files provide the same mod,
+ * which is common for nested mods, the mod loader only loads the newest one.
+ */
+export function mergeModProvides(runtime: Record<string, string>, provides: Record<string, string>) {
+  for (const [id, version] of Object.entries(provides)) {
+    if (!runtime[id] || isNewerVersion(version, runtime[id])) {
+      runtime[id] = version
+    }
+  }
+}
+
+function mergeForgeNestedMods(runtime: Record<string, string>, nested: ForgeNestedModLike[] = []) {
+  for (const mod of nested) {
+    for (const id of [mod.modid, ...(mod.provides ?? [])]) {
+      mergeModProvides(runtime, { [id]: mod.version })
+    }
+  }
+}
+
+/**
+ * Get the ids and versions of the mods in a mod file.
+ *
+ * @param resource The mod file
+ * @param includeNested Whether to include the mods nested in the jar. Turn this off to tell which mod the file is.
+ */
+export function getModProvides(resource: ModResourceLike, includeNested = true) {
   const runtime: Record<string, string> = {}
   if (resource.metadata.forge) {
     const meta = resource.metadata.forge
@@ -263,6 +305,9 @@ export function getModProvides(resource: ModResourceLike) {
         }
       }
     }
+    if (includeNested) {
+      mergeForgeNestedMods(runtime, meta.nested)
+    }
 
     if (runtime.fabric_api && !runtime['fabric-api']) {
       runtime['fabric-api'] = runtime.fabric_api
@@ -279,17 +324,17 @@ export function getModProvides(resource: ModResourceLike) {
     for (const child of meta.children) {
       runtime[child.modid] = child.version
     }
+    if (includeNested) {
+      mergeForgeNestedMods(runtime, meta.nested)
+    }
   }
 
   if (resource.metadata.fabric) {
     const fabric = resource.metadata.fabric
     if (fabric instanceof Array) {
-      for (const mod of fabric) {
-        runtime[mod.id] = mod.version
-        if (mod.provides) {
-          for (const alias of mod.provides) {
-            runtime[alias] = mod.version
-          }
+      for (const mod of includeNested ? fabric : fabric.slice(0, 1)) {
+        for (const id of [mod.id, ...(mod.provides ?? [])]) {
+          mergeModProvides(runtime, { [id]: mod.version })
         }
       }
     } else {
