@@ -29,7 +29,7 @@
           <v-icon size="13" color="info">cloud_done</v-icon>
           <span>{{ t('dedicatedServer.valuePropWorld') }}</span>
         </span>
-        <span class="value-prop-chip" data-testid="dedicated-value-prop-ai">
+        <span v-if="aiVisible" class="value-prop-chip" data-testid="dedicated-value-prop-ai">
           <v-icon size="13" color="secondary">auto_awesome</v-icon>
           <span>{{ t('dedicatedServer.valuePropAiTroubleshooting', { count: effectiveAiEscalationsPerPeriod }) }}</span>
         </span>
@@ -261,6 +261,7 @@
 </template>
 
 <script lang="ts" setup>
+import { useAiVisible } from '@/composables/aiVisibility'
 import {
   DEFAULT_DEDICATED_EXAMPLE_WEEKLY_HOURS,
   DEFAULT_DEDICATED_PLAYER_TIER,
@@ -280,6 +281,7 @@ import {
 import type { DedicatedRentalOffer } from '@xmcl/runtime-api'
 import MultiplayerDedicatedRegionMap from './MultiplayerDedicatedRegionMap.vue'
 
+const aiVisible = useAiVisible()
 const props = defineProps<{
   offers: DedicatedRentalOffer[]
   recommendedRegionCode?: string

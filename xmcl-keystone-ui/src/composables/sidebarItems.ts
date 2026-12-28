@@ -1,3 +1,4 @@
+import { useAiVisible } from '@/composables/aiVisibility'
 import { useAgentChatEntry, useAgentChatStatus } from '@/composables/agentChat'
 import { kBigPicture } from '@/composables/bigPicture'
 import { useCommandPaletteVisible } from '@/composables/commandPalette'
@@ -125,6 +126,8 @@ export function useSidebarItemCatalog() {
   const { tasks } = injection(kTaskManager)
   const { onClick: onLaunchClick } = injection(kLaunchButton)
   const { isLaunching, isRunning } = injection(kInstanceLaunchCoordinator)
+  const aiVisible = useAiVisible()
+  const isItemAvailable = (id: SidebarItemId) => id !== 'agent' || aiVisible.value
   const { open: openAgent } = useAgentChatEntry()
   const agentChatStatus = useAgentChatStatus()
   const paletteVisible = useCommandPaletteVisible()
@@ -334,6 +337,7 @@ export function useSidebarItemCatalog() {
 
   return {
     catalog,
+    isItemAvailable,
     agentRunningInBackground,
     agentConfirmationPending,
     hasUpdateBadge,

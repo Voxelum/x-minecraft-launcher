@@ -2138,7 +2138,7 @@ agent:
 setting:
   aiAgentApiKeyDescription: Skonfiguruj dostawcę zgodnego z OpenAI, takiego jak OpenAI lub bramka dla Claude. Klucz jest przechowywany lokalnie na tym urządzeniu.
   aiAgentApiKeyPlaceholder: Wklej klucz API…
-  aiAgentEndpointPlaceholder: https://api.openai.com/v1/chat/completions
+  aiAgentEndpointPlaceholder: https://api.openai.com/v1
   aiAgentModelPlaceholder: gpt-5.6 lub claude-sonnet-4-5
   themeStore:
     name: Magazyn motywów
@@ -2484,8 +2484,10 @@ setting:
   aiAgentApiKeySaved: Zapisano
   aiAgentApiKeyStored: Klucz zapisany — zacznij pisać, aby zastąpić
   aiAgentBuiltin: Wbudowany
-  aiAgentEndpointDescription: Adres URL endpointu chat completions.
-  aiAgentModelDescription: Nazwa modelu do wysyłania w zapytaniach chat completions.
+  showAiFeatures: Pokaż funkcje AI
+  aiAgentProtocol: Protokół API
+  aiAgentEndpointDescription: Bazowy adres URL lub pełny adres punktu końcowego (/v1, /v1/responses, /v1/chat/completions)
+  aiAgentModelDescription: Nazwa modelu używanego w żądaniach
   appImageUpdateMode: Zarządzanie aktualizacjami AppImage
   appImageExternalMode: Zewnętrzny menedżer / ręczna wymiana (domyślnie)
   appImageSelfMode: Zarządzane przez XMCL (zarządzam tym AppImage)

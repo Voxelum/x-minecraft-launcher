@@ -2125,11 +2125,13 @@ setting:
   aiAgentApiKeyDescription: اضبط موفر متوافق مع OpenAI، زي OpenAI أو بوابة لـ Claude. المفتاح بيتحفظ محلياً على جهازك.
   aiAgentApiKeyPlaceholder: مفتاح API لموفر OpenAI أو Claude
   aiAgentEndpoint: نقطة اتصال (Endpoint) عميل الذكاء الاصطناعي
-  aiAgentEndpointDescription: عنوان URL لنقطة اتصال إكمال الدردشة (Chat completions).
-  aiAgentEndpointPlaceholder: https://api.openai.com/v1/chat/completions
+  showAiFeatures: إظهار ميزات الذكاء الاصطناعي
+  aiAgentProtocol: بروتوكول API
+  aiAgentEndpointDescription: عنوان URL الأساسي أو عنوان نقطة النهاية الكامل (/v1, /v1/responses, /v1/chat/completions)
+  aiAgentEndpointPlaceholder: https://api.openai.com/v1
   aiAgentModelPlaceholder: gpt-5.6 أو claude-sonnet-4-5
   aiAgentModel: موديل (Model) عميل الذكاء الاصطناعي
-  aiAgentModelDescription: اسم الموديل اللي بيتبعت في طلبات الدردشة.
+  aiAgentModelDescription: اسم النموذج للطلبات
   apiSets:
     auto: تلقائي (يتحدد حسب الشبكة)
     official: الرسمي (Mojang)

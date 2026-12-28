@@ -656,6 +656,8 @@ function buildOpenAIResponsesPayload(model: LlmModelConfig, context: LlmRequestC
       name: t.name,
       description: t.description,
       parameters: t.parameters,
+      // Responses otherwise normalizes schemas to strict mode, making optional tool inputs required.
+      strict: false,
     }))
   }
   return payload

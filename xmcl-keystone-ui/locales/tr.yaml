@@ -2220,11 +2220,13 @@ setting:
   aiAgentApiKeyDescription: OpenAI veya Claude için bir ağ geçidi gibi OpenAI uyumlu bir sağlayıcı yapılandırın. Anahtar bu cihazda yerel olarak saklanır.
   aiAgentApiKeyPlaceholder: OpenAI veya Claude sağlayıcısı API anahtarı
   aiAgentEndpoint: Yapay Zeka Temsilcisi Uç Noktası
-  aiAgentEndpointDescription: Sohbet tamamlama uç noktası URL'si.
-  aiAgentEndpointPlaceholder: https://api.openai.com/v1/chat/completions
+  showAiFeatures: Yapay zekâ özelliklerini göster
+  aiAgentProtocol: API protokolü
+  aiAgentEndpointDescription: Temel URL veya tam uç nokta URL’si (/v1, /v1/responses, /v1/chat/completions)
+  aiAgentEndpointPlaceholder: https://api.openai.com/v1
   aiAgentModelPlaceholder: gpt-5.6 veya claude-sonnet-4-5
   aiAgentModel: Yapay Zeka Temsilcisi Modeli
-  aiAgentModelDescription: Sohbet tamamlama isteklerinde gönderilecek model adı.
+  aiAgentModelDescription: İstekler için kullanılacak model adı
   useDesktopBackground: Mevcut masaüstü duvar kağıdını kullan
   customCss:
     advancedDescription: Başlatıcının mevcut stilini kendi CSS'nizle geçersiz kılın.

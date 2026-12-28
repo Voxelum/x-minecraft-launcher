@@ -2219,11 +2219,13 @@ setting:
   aiAgentApiKeyDescription: OpenAI 또는 Claude용 게이트웨이처럼 OpenAI와 호환되는 제공자를 설정합니다. 키는 이 기기에 로컬로 저장됩니다.
   aiAgentApiKeyPlaceholder: OpenAI 또는 Claude 제공자 API 키
   aiAgentEndpoint: AI 에이전트 엔드포인트
-  aiAgentEndpointDescription: 채팅 완성 엔드포인트 URL입니다.
-  aiAgentEndpointPlaceholder: https://api.openai.com/v1/chat/completions
+  showAiFeatures: AI 기능 표시
+  aiAgentProtocol: API 프로토콜
+  aiAgentEndpointDescription: 기본 URL 또는 전체 엔드포인트 URL (/v1, /v1/responses, /v1/chat/completions)
+  aiAgentEndpointPlaceholder: https://api.openai.com/v1
   aiAgentModelPlaceholder: gpt-5.6 또는 claude-sonnet-4-5
   aiAgentModel: AI 에이전트 모델
-  aiAgentModelDescription: 채팅 완성 요청 시 전송할 모델 이름입니다.
+  aiAgentModelDescription: 요청에 사용할 모델 이름
   useDesktopBackground: 현재 바탕화면 배경 이미지 사용
   customCss:
     advancedDescription: 사용자 지정 CSS로 런처의 현재 스타일을 덮어씁니다.

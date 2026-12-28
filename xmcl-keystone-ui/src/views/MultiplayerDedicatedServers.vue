@@ -403,6 +403,7 @@
             <span class="text-xs">{{ service.activeAllocation.lastError }}</span>
             <div class="flex items-center gap-1">
               <v-btn
+                v-if="aiVisible"
                 size="x-small"
                 variant="flat"
                 color="error"
@@ -522,6 +523,7 @@
 
 <script lang="ts" setup>
 import { useBigPicture } from '@/composables/bigPicture'
+import { useAiVisible } from '@/composables/aiVisibility'
 import AppCopyChip from '@/components/AppCopyChip.vue'
 import { useService } from '@/composables'
 import { useDedicatedPollingSuspended, useDedicatedServerBindings } from '@/composables/dedicatedServerBindings'
@@ -565,6 +567,7 @@ import MultiplayerDedicatedFundingShareDialog from './MultiplayerDedicatedFundin
 import MultiplayerDedicatedOfferCatalog from './MultiplayerDedicatedOfferCatalog.vue'
 import MultiplayerDedicatedSettingsDialog from './MultiplayerDedicatedSettingsDialog.vue'
 
+const aiVisible = useAiVisible()
 const props = defineProps<{
   bigPicturePanel?: boolean
   aiEscalationsPerPeriod?: number

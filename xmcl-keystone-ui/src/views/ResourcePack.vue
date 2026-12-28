@@ -39,7 +39,7 @@
     </template>
     <template #placeholder>
       <MarketEmptyPlaceholder>
-        <template #local-action>
+        <template v-if="aiVisible" #local-action>
           <v-btn
             color="primary"
             variant="tonal"
@@ -85,7 +85,7 @@
             @upgrade="upgrade"
           />
         </template>
-        <template #local-footer>
+        <template v-if="aiVisible" #local-footer>
           <div class="px-1">
             <AgentCreativeEntryCard
               compact
@@ -207,6 +207,7 @@
 </template>
 
 <script lang="ts" setup>
+import { useAiVisible } from '@/composables/aiVisibility'
 import Hint from '@/components/Hint.vue'
 import MarketBase from '@/components/MarketBase.vue'
 import MarketFilterPanel from '@/components/MarketFilterPanel.vue'
@@ -249,6 +250,7 @@ import { kModrinthAuthenticatedAPI } from '@/composables/modrinthAuthenticatedAP
 import { useModUpgrade } from '@/composables/modUpgrade'
 import ModGroupEntryItem from './ModGroupEntryItem.vue'
 
+const aiVisible = useAiVisible()
 const { runtime, path } = injection(kInstance)
 const { files, enabled, disabled, enable, disable, insert, revalidate } = injection(kInstanceResourcePacks)
 const searchModel = injection(kSearchModel)

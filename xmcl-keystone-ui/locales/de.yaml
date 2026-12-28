@@ -2088,7 +2088,7 @@ setting:
   aboutLauncherNotice: KEIN OFFIZIELLES MINECRAFT-PRODUKT. NICHT VON MOJANG ODER MICROSOFT GENEHMIGT ODER MIT IHNEN VERBUNDEN.
   aiAgentApiKeyDescription: Konfigurieren Sie einen OpenAI-kompatiblen Anbieter, z. B. OpenAI oder ein Gateway für Claude. Der Schlüssel wird lokal auf diesem Gerät gespeichert.
   aiAgentApiKeyPlaceholder: API-Schlüssel eingeben…
-  aiAgentEndpointPlaceholder: https://api.openai.com/v1/chat/completions
+  aiAgentEndpointPlaceholder: https://api.openai.com/v1
   aiAgentModelPlaceholder: gpt-5.6 oder claude-sonnet-4-5
   themeStore:
     name: Theme-Speicher
@@ -2445,8 +2445,10 @@ setting:
   aiAgentApiKeySaved: Gespeichert
   aiAgentApiKeyStored: Schlüssel gespeichert – tippen zum Ersetzen
   aiAgentBuiltin: Integriert
-  aiAgentEndpointDescription: Endpunkt-URL für Chat-Vervollständigungen.
-  aiAgentModelDescription: Modellname für Anfragen an die Chat-Vervollständigung.
+  showAiFeatures: KI-Funktionen anzeigen
+  aiAgentProtocol: API-Protokoll
+  aiAgentEndpointDescription: Basis-URL oder vollständige Endpunkt-URL (/v1, /v1/responses, /v1/chat/completions)
+  aiAgentModelDescription: Modellname für Anfragen
   useDesktopBackground: Aktuelles Desktop-Hintergrundbild verwenden
   appImageUpdateMode: AppImage-Update-Verwaltung
   appImageExternalMode: Externer Manager / manueller Austausch (Standard)

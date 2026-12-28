@@ -232,6 +232,29 @@ describe('executeOneShotToolCall', () => {
     expect(capturedBody.xmcl).toBeUndefined()
   })
 
+  test('switches a custom Chat Completions URL to Responses and reads streamed tool arguments', async () => {
+    const args = { version: '1.2.3', changelog: 'Updated' }
+    const result = await executeOneShotToolCall(createBaseOptions(), {
+      resolveProvider: async () => ({
+        mode: 'custom', endpoint: 'https://proxy.test/openai/v1/chat/completions/',
+        model: 'gpt-4.1', api: 'openai-responses', apiKey: 'test-key',
+      }),
+      fetch: async (input, init) => {
+        expect(String(input)).toBe('https://proxy.test/openai/v1/responses')
+        const body = JSON.parse(String(init?.body))
+        expect(body.input).toEqual([{ role: 'user', content: createBaseOptions().userPrompt }])
+        expect(body.messages).toBeUndefined()
+        expect(body.tools[0]).toMatchObject({ type: 'function', name: 'propose_modpack_release', strict: false })
+        return createSseResponse([
+          { type: 'response.output_item.added', item: { type: 'function_call', id: 'fc_1', call_id: 'call_1', name: 'propose_modpack_release' } },
+          { type: 'response.function_call_arguments.done', item_id: 'fc_1', arguments: JSON.stringify(args) },
+          { type: 'response.completed', response: {} },
+        ].map(event => `data: ${JSON.stringify(event)}\n\n`))
+      },
+    })
+    expect(result).toEqual(args)
+  })
+
   test('custom mode with Anthropic endpoint normalizes baseUrl and selects anthropic-messages', async () => {
     let capturedUrl = ''
     let capturedHeaders: Record<string, string> = {}

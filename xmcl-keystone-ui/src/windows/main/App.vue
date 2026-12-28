@@ -43,8 +43,8 @@
     </div>
     <AppContextMenu :class="{ 'workspace-side-panel-attached': hasAttachedWorkspacePanel }" />
     <AppNotifier />
-    <AgentBubbleOverlay v-if="!isBigPicture" />
-    <AppOmniDialog :agent-enabled="true" />
+    <AgentBubbleOverlay v-if="aiVisible && !isBigPicture" />
+    <AppOmniDialog :agent-enabled="aiVisible" />
     <AppAddInstanceDialog />
     <AppGameExitDialog />
     <AppUnauthenticatedWarningDialog />
@@ -92,6 +92,7 @@ import AppImageDialog from '@/components/AppImageDialog.vue'
 import InstanceScreenshots from '@/views/InstanceScreenshots.vue'
 import AppSharedTooltip from '@/components/AppSharedTooltip.vue'
 import { useAuthProfileImportNotification } from '@/composables/authProfileImport'
+import { useAiVisible } from '@/composables/aiVisibility'
 import { useAgentChatHotkey } from '@/composables/agentChat'
 import { kAgent, installAgentDevLauncher, useAgent } from '@/composables/agent'
 import { useAgentRendererBridge } from '@/composables/agent/rendererBridge'
@@ -222,7 +223,8 @@ provide(
 // Bind Ctrl/Cmd+Shift+C to open the command palette.
 useCommandPaletteHotkey()
 // Bind Ctrl/Cmd+Shift+A to open the agent chat panel.
-useAgentChatHotkey()
+const aiVisible = useAiVisible()
+useAgentChatHotkey(aiVisible)
 // Allow pasting a modpack or shared profile URL anywhere in the launcher.
 useModpackUrlPaste()
 // Unified window-focus clipboard handler (e.g. detect copied shared profile links).

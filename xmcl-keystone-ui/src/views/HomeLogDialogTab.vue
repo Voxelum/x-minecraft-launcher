@@ -51,10 +51,12 @@
         <LogView v-if="log" class="flex-1 min-h-0 select-text" :logs="logs" preload />
         <div v-else class="grid grid-cols-12 gap-4 p-4 flex-1 min-h-0 overflow-hidden">
           <pre
-            class="visible-scroll surface-rounded-item col-span-12 lg:col-span-8 overflow-auto p-4 m-0 text-xs leading-relaxed log-pre min-w-0 min-h-0 max-h-full"
+            :class="{ 'lg:col-span-8': aiVisible }"
+            class="visible-scroll surface-rounded-item col-span-12 overflow-auto p-4 m-0 text-xs leading-relaxed log-pre min-w-0 min-h-0 max-h-full"
             >{{ content }}</pre
           >
           <div
+            v-if="aiVisible"
             class="visible-scroll col-span-12 lg:col-span-4 min-w-0 min-h-0 max-h-full overflow-auto"
           >
             <AppCrashAIHint
@@ -71,6 +73,7 @@
 </template>
 
 <script lang="ts" setup>
+import { useAiVisible } from '@/composables/aiVisibility'
 import { parseLog } from '@/util/log'
 import LogView from '@/components/LogView.vue'
 import HomeLogDialogTabItem from './HomeLogDialogTabItem.vue'
@@ -83,6 +86,7 @@ import { getCrashPrompt, getCrashAgentPrompt, toVirtualInstancePath } from '@/ut
 import { injection } from '@/util/inject'
 import { vSharedTooltip } from '@/directives/sharedTooltip'
 
+const aiVisible = useAiVisible()
 const props = defineProps<{
   files: string[]
   log?: boolean

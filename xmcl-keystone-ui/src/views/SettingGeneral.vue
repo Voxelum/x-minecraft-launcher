@@ -192,144 +192,154 @@
 
     <v-divider class="my-3" />
 
-    <SettingItem
-      id="agent-settings"
-      :title="t('setting.aiAgentApiKey')"
-      :description="t('setting.aiAgentApiKeyDescription')"
-    >
-      <template #title>
-        <v-icon start size="small" color="primary">key</v-icon>
-        {{ t('setting.aiAgentApiKey') }}
-        <v-chip v-if="agentProviderMode === 'builtin'" size="x-small" class="ml-2">
-          {{ t('setting.aiAgentBuiltin') }}
-        </v-chip>
-        <v-chip v-else-if="agentConfigured && !isLocalAgent" size="x-small" color="success" class="ml-2">
-          <v-icon start size="x-small">check_circle</v-icon>
-          {{ t('setting.aiAgentApiKeySaved') }}
-        </v-chip>
-      </template>
-      <template #action>
-        <v-text-field
-          data-testid="agent-api-key"
-          :model-value="agentApiKey"
-          :type="showAgentApiKey ? 'text' : 'password'"
-          variant="outlined"
-          density="compact"
-          class="setting-item-input"
-          hide-details="auto"
-          :disabled="agentProviderMode === 'builtin'"
-          :error-messages="agentSettingsError"
-          :placeholder="
-            agentConfigured ? t('setting.aiAgentApiKeyStored') : t('setting.aiAgentApiKeyEmpty')
-          "
-          :loading="clearingAgentKey"
-          @update:model-value="updateAgentApiKey($event ?? '')"
-        >
-          <template #append-inner>
-            <!-- The stored key is never read back, so the toggle only has
-                   something to reveal while the user is typing a new one. -->
-            <v-btn
-              v-if="agentApiKey"
-              icon
-              variant="text"
-              size="small"
-              @click="showAgentApiKey = !showAgentApiKey"
-            >
-              <v-icon>{{ showAgentApiKey ? 'visibility_off' : 'visibility' }}</v-icon>
-            </v-btn>
-            <!-- Stands in for the built-in `clearable` affordance, which only
-                   appears while the field holds text and so could never reach a
-                   saved key (the field is empty once the key is stored). -->
-            <v-btn
-              v-if="agentProviderMode === 'custom' && (agentApiKey || agentConfigured)"
-              data-testid="agent-api-key-clear"
-              icon
-              variant="text"
-              size="small"
-              :disabled="clearingAgentKey"
-              :title="t('setting.aiAgentApiKeyClear')"
-              @click="onClearAgentApiKey"
-            >
-              <v-icon>close</v-icon>
-            </v-btn>
-          </template>
-        </v-text-field>
-      </template>
-    </SettingItem>
+    <SettingItemSwitcher
+      v-model="aiVisible"
+      :title="t('setting.showAiFeatures')"
+      icon="auto_awesome"
+    />
 
-    <v-divider class="my-3" />
+    <template v-if="aiVisible">
+      <v-divider class="my-3" />
 
-    <SettingItem
-      :title="t('setting.aiAgentModel')"
-      :description="t('setting.aiAgentModelDescription')"
-    >
-      <template #title>
-        <v-icon start size="small" color="primary">tune</v-icon>
-        {{ t('setting.aiAgentModel') }}
-      </template>
-      <template #action>
-        <v-text-field
-          v-model="agentModel"
-          variant="outlined"
-          density="compact"
-          class="setting-item-input"
-          hide-details
-          :placeholder="
-            agentProviderMode === 'custom'
-              ? t('setting.aiAgentModelPlaceholder')
-              : agentResolvedModel
-          "
-        />
-      </template>
-    </SettingItem>
-
-    <v-divider class="my-3" />
-
-    <SettingItem
-      :title="t('setting.aiAgentEndpoint')"
-      :description="t('setting.aiAgentEndpointDescription')"
-    >
-      <template #title>
-        <v-icon start size="small" color="primary">link</v-icon>
-        {{ t('setting.aiAgentEndpoint') }}
-      </template>
-      <template #action>
-        <v-text-field
-          v-model="agentEndpoint"
-          variant="outlined"
-          density="compact"
-          class="setting-item-input"
-          hide-details
-          :placeholder="
-            agentProviderMode === 'custom'
-              ? t('setting.aiAgentEndpointPlaceholder')
-              : agentResolvedEndpoint
-          "
-        />
-      </template>
-    </SettingItem>
-
-    <v-divider class="my-3" />
-
-    <SettingItem title="API Protocol">
+      <SettingItem
+        id="agent-settings"
+        :title="t('setting.aiAgentApiKey')"
+        :description="t('setting.aiAgentApiKeyDescription')"
+      >
         <template #title>
-          <v-icon start size="small" color="primary">api</v-icon>
-          API Protocol
+          <v-icon start size="small" color="primary">key</v-icon>
+          {{ t('setting.aiAgentApiKey') }}
+          <v-chip v-if="agentProviderMode === 'builtin'" size="x-small" class="ml-2">
+            {{ t('setting.aiAgentBuiltin') }}
+          </v-chip>
+          <v-chip v-else-if="agentConfigured && !isLocalAgent" size="x-small" color="success" class="ml-2">
+            <v-icon start size="x-small">check_circle</v-icon>
+            {{ t('setting.aiAgentApiKeySaved') }}
+          </v-chip>
         </template>
         <template #action>
-          <v-select
-            v-model="agentApi"
-            :items="agentApiItems"
-            item-title="title"
-            item-value="value"
+          <v-text-field
+            data-testid="agent-api-key"
+            :model-value="agentApiKey"
+            :type="showAgentApiKey ? 'text' : 'password'"
+            variant="outlined"
+            density="compact"
+            class="setting-item-input"
+            hide-details="auto"
+            :disabled="agentProviderMode === 'builtin'"
+            :error-messages="agentSettingsError"
+            :placeholder="
+              agentConfigured ? t('setting.aiAgentApiKeyStored') : t('setting.aiAgentApiKeyEmpty')
+            "
+            :loading="clearingAgentKey"
+            @update:model-value="updateAgentApiKey($event ?? '')"
+          >
+            <template #append-inner>
+              <!-- The stored key is never read back, so the toggle only has
+                     something to reveal while the user is typing a new one. -->
+              <v-btn
+                v-if="agentApiKey"
+                icon
+                variant="text"
+                size="small"
+                @click="showAgentApiKey = !showAgentApiKey"
+              >
+                <v-icon>{{ showAgentApiKey ? 'visibility_off' : 'visibility' }}</v-icon>
+              </v-btn>
+              <!-- Stands in for the built-in `clearable` affordance, which only
+                     appears while the field holds text and so could never reach a
+                     saved key (the field is empty once the key is stored). -->
+              <v-btn
+                v-if="agentProviderMode === 'custom' && (agentApiKey || agentConfigured)"
+                data-testid="agent-api-key-clear"
+                icon
+                variant="text"
+                size="small"
+                :disabled="clearingAgentKey"
+                :title="t('setting.aiAgentApiKeyClear')"
+                @click="onClearAgentApiKey"
+              >
+                <v-icon>close</v-icon>
+              </v-btn>
+            </template>
+          </v-text-field>
+        </template>
+      </SettingItem>
+
+      <v-divider class="my-3" />
+
+      <SettingItem
+        :title="t('setting.aiAgentModel')"
+        :description="t('setting.aiAgentModelDescription')"
+      >
+        <template #title>
+          <v-icon start size="small" color="primary">tune</v-icon>
+          {{ t('setting.aiAgentModel') }}
+        </template>
+        <template #action>
+          <v-text-field
+            v-model="agentModel"
             variant="outlined"
             density="compact"
             class="setting-item-input"
             hide-details
-            :disabled="agentProviderMode === 'builtin'"
+            :placeholder="
+              agentProviderMode === 'custom'
+                ? t('setting.aiAgentModelPlaceholder')
+                : agentResolvedModel
+            "
           />
         </template>
-    </SettingItem>
+      </SettingItem>
+
+      <v-divider class="my-3" />
+
+      <SettingItem
+        :title="t('setting.aiAgentEndpoint')"
+        :description="t('setting.aiAgentEndpointDescription')"
+      >
+        <template #title>
+          <v-icon start size="small" color="primary">link</v-icon>
+          {{ t('setting.aiAgentEndpoint') }}
+        </template>
+        <template #action>
+          <v-text-field
+            v-model="agentEndpoint"
+            variant="outlined"
+            density="compact"
+            class="setting-item-input"
+            hide-details
+            :placeholder="
+              agentProviderMode === 'custom'
+                ? t('setting.aiAgentEndpointPlaceholder')
+                : agentResolvedEndpoint
+            "
+          />
+        </template>
+      </SettingItem>
+
+      <v-divider class="my-3" />
+
+      <SettingItem :title="t('setting.aiAgentProtocol')">
+          <template #title>
+            <v-icon start size="small" color="primary">api</v-icon>
+            {{ t('setting.aiAgentProtocol') }}
+          </template>
+          <template #action>
+            <v-select
+              v-model="agentApi"
+              :items="agentApiItems"
+              item-title="title"
+              item-value="value"
+              variant="outlined"
+              density="compact"
+              class="setting-item-input"
+              hide-details
+              :disabled="agentProviderMode === 'builtin'"
+            />
+          </template>
+      </SettingItem>
+    </template>
   </SettingCard>
 </template>
 
@@ -356,6 +366,7 @@ import { useService } from '@/composables/service'
 import { injection } from '@/util/inject'
 import { formatShortcutDisplay } from '@/util/shortcut'
 import { useDialog } from '../composables/dialog'
+import { useAiVisible } from '@/composables/aiVisibility'
 import { useAgentSettings } from '../composables/agent/settings'
 import { useGameDirectory, useSettings } from '../composables/setting'
 import { useBigPicture } from '@/composables/bigPicture'
@@ -456,6 +467,7 @@ const {
   updateApiKey: updateAgentApiKey,
   clearApiKey: clearAgentApiKey,
 } = useAgentSettings()
+const aiVisible = useAiVisible()
 const isLocalAgent = computed(() => isLocalAgentEndpoint(agentEndpoint.value))
 const agentApiItems: Array<{ title: string; value: AgentProviderApi }> = [
   { title: 'OpenAI Chat Completions', value: 'openai-completions' },

@@ -2125,11 +2125,13 @@ setting:
   aiAgentApiKeyDescription: OpenAI-सुसङ्गतं प्रदातारं विन्यस्यताम्, यथा OpenAI अथवा Claude-कृते gateway। कुञ्जी अस्मिन् यन्त्रे स्थानिकरूपेण रक्ष्यते।
   aiAgentApiKeyPlaceholder: OpenAI अथवा Claude प्रदातुः API कुञ्जी
   aiAgentEndpoint: एआय (AI) प्रतिनिधि-अन्त्यबिन्दुः
-  aiAgentEndpointDescription: वार्तालापपूर्णतायाः अन्त्यबिन्दुः सङ्केतः।
-  aiAgentEndpointPlaceholder: https://api.openai.com/v1/chat/completions
+  showAiFeatures: कृत्रिमबुद्धेः सुविधाः दर्शयतु
+  aiAgentProtocol: API प्रोटोकॉलः
+  aiAgentEndpointDescription: मूल URL अथवा अन्त्यबिन्दोः पूर्णम् URL (/v1, /v1/responses, /v1/chat/completions)
+  aiAgentEndpointPlaceholder: https://api.openai.com/v1
   aiAgentModelPlaceholder: gpt-5.6 अथवा claude-sonnet-4-5
   aiAgentModel: एआय (AI) प्रतिनिधिप्रारूपम्
-  aiAgentModelDescription: वार्तालापप्रार्थनासु प्रेषणीयं प्रारूपनाम।
+  aiAgentModelDescription: अनुरोधानां कृते प्रतिरूपस्य नाम
   apiSets:
     auto: स्वयम् (जालेनाधृतम्)
     official: आधिकारिकम् (Mojang)

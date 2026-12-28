@@ -23,16 +23,13 @@ import type { AgentXmclAuthorization, AgentXmclAuthorizationRequest } from './pr
 
 /**
  * Normalize a custom provider endpoint to the base URL expected by `streamLlmCompletion`:
- * - `openai-completions`: strips trailing `/chat/completions`
- * - `openai-responses`: strips trailing `/responses`
+ * - OpenAI: strips either `/chat/completions` or `/responses` before applying the selected protocol
  * - `anthropic-messages`: strips trailing `/v1/messages`, `/messages`, or `/v1`
  * - `google-generative-ai`: strips trailing `/models/...:generateContent` or `:streamGenerateContent`
  */
 export function resolveCustomAgentBaseUrl(endpoint: string, api: AgentProviderApi = DEFAULT_AGENT_API): string {
   const trimmed = endpoint.trim().replace(/\/+$/, '')
   switch (api) {
-    case 'openai-responses':
-      return trimmed.replace(/\/responses$/i, '').replace(/\/+$/, '')
     case 'anthropic-messages':
       return trimmed
         .replace(/\/v1\/messages$/i, '')
@@ -43,6 +40,7 @@ export function resolveCustomAgentBaseUrl(endpoint: string, api: AgentProviderAp
       return trimmed
         .replace(/\/models\/[^/]+:(?:generatecontent|streamgeneratecontent)$/i, '')
         .replace(/\/+$/, '')
+    case 'openai-responses':
     case 'openai-completions':
     default:
       return normalizeAgentBaseUrl(trimmed)

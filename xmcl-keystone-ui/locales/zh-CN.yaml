@@ -2232,11 +2232,13 @@ setting:
   agentControlEndpoint: 端点
   agentControlEndpointOff: 未在监听
   aiAgentEndpoint: AI Agent Endpoint
-  aiAgentEndpointDescription: 聊天补全（chat completions）的 Endpoint 地址。
-  aiAgentEndpointPlaceholder: https://api.openai.com/v1/chat/completions
+  showAiFeatures: 显示 AI 功能
+  aiAgentProtocol: API 协议
+  aiAgentEndpointDescription: 填写基础地址或完整接口地址 (/v1, /v1/responses, /v1/chat/completions)
+  aiAgentEndpointPlaceholder: https://api.openai.com/v1
   aiAgentModelPlaceholder: gpt-5.6 或 claude-sonnet-4-5
   aiAgentModel: AI Agent 模型
-  aiAgentModelDescription: 请求聊天补全时使用的模型名。
+  aiAgentModelDescription: 请求使用的模型名称
   apiSets:
     auto: 自动 (根据网络决定)
     official: 官方 (Mojang)

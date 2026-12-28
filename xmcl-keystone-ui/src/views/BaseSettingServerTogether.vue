@@ -456,6 +456,7 @@
 
         <!-- Quick AI Diagnostics Strip -->
         <div
+          v-if="aiVisible"
           class="flex flex-wrap items-center gap-1.5"
           data-testid="together-quick-diagnostics"
         >
@@ -512,6 +513,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="text-xs">{{ activeService.activeAllocation.lastError }}</span>
             <v-btn
+              v-if="aiVisible"
               size="x-small"
               variant="flat"
               color="error"
@@ -1135,6 +1137,7 @@
 </template>
 
 <script setup lang="ts">
+import { useAiVisible } from '@/composables/aiVisibility'
 import AppCopyChip from '@/components/AppCopyChip.vue'
 import SettingCard from '@/components/SettingCard.vue'
 import { useService } from '@/composables'
@@ -1192,6 +1195,7 @@ import MultiplayerDedicatedCreateDialog from './MultiplayerDedicatedCreateDialog
 import MultiplayerDedicatedFundingShareDialog from './MultiplayerDedicatedFundingShareDialog.vue'
 import MultiplayerDedicatedOfferCatalog from './MultiplayerDedicatedOfferCatalog.vue'
 
+const aiVisible = useAiVisible()
 const emit = defineEmits<{
   (e: 'edit-local-mods'): void
 }>()

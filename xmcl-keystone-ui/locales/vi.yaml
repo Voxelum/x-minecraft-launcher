@@ -2127,11 +2127,13 @@ setting:
   aiAgentApiKeyDescription: Cấu hình một nhà cung cấp tương thích OpenAI, chẳng hạn OpenAI hoặc gateway cho Claude. Khóa được lưu trữ cục bộ trên thiết bị này.
   aiAgentApiKeyPlaceholder: Khóa API của nhà cung cấp OpenAI hoặc Claude
   aiAgentEndpoint: Máy chủ trợ lý AI (Endpoint)
-  aiAgentEndpointDescription: URL endpoint cho việc hoàn thành chat.
-  aiAgentEndpointPlaceholder: https://api.openai.com/v1/chat/completions
+  showAiFeatures: Hiển thị tính năng AI
+  aiAgentProtocol: Giao thức API
+  aiAgentEndpointDescription: URL cơ sở hoặc URL đầy đủ của điểm cuối (/v1, /v1/responses, /v1/chat/completions)
+  aiAgentEndpointPlaceholder: https://api.openai.com/v1
   aiAgentModelPlaceholder: gpt-5.6 hoặc claude-sonnet-4-5
   aiAgentModel: Mô hình trợ lý AI
-  aiAgentModelDescription: Tên mô hình gửi trong các yêu cầu hoàn thành chat.
+  aiAgentModelDescription: Tên mô hình dùng cho các yêu cầu
   apiSets:
     auto: Tự động (Xác định theo mạng)
     official: Chính thức (Mojang)

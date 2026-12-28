@@ -31,6 +31,7 @@
   </MarketItem>
 </template>
 <script setup lang="ts">
+import { useAiVisible } from '@/composables/aiVisibility'
 import MarketItem from '@/components/MarketItem.vue'
 import { useService } from '@/composables'
 import { useDialog } from '@/composables/dialog'
@@ -43,6 +44,7 @@ import { getTranslatedShaderPackLocale, isTranslatedShaderPackFileName } from '@
 import { BaseServiceKey, InstanceShaderPacksServiceKey } from '@xmcl/runtime-api'
 import { computed } from 'vue'
 
+const aiVisible = useAiVisible()
 const props = defineProps<{
   pack: ShaderPackProject
   selectionMode: boolean
@@ -90,22 +92,26 @@ const getContextMenuItems = () => {
       },
       icon: 'folder',
       section: 'action',
-    }, {
-      // AI 语言翻译：直接传入资源的绝对路径，避免渲染进程自行拼接共享目录
-      text: t('shaderPack.translate.menu'),
-      onClick: () => {
-        showLangTranslate({
-          instancePath: path.value,
-          packPath: file.path,
-          fileName,
-          packName: props.pack.title,
-          // 资源扫描器算好的 sha1，主进程用它复制元数据并写入来源标记
-          sourceHash: file.hash,
-        })
-      },
-      icon: 'translate',
-      section: 'action',
-    }, {
+    })
+    if (aiVisible.value) {
+      all.push({
+        // AI 语言翻译：直接传入资源的绝对路径，避免渲染进程自行拼接共享目录
+        text: t('shaderPack.translate.menu'),
+        onClick: () => {
+          showLangTranslate({
+            instancePath: path.value,
+            packPath: file.path,
+            fileName,
+            packName: props.pack.title,
+            // 资源扫描器算好的 sha1，主进程用它复制元数据并写入来源标记
+            sourceHash: file.hash,
+          })
+        },
+        icon: 'translate',
+        section: 'action',
+      })
+    }
+    all.push({
       text: t('delete.name', { name: props.pack.title }),
       onClick: () => {
         uninstall({ path: path.value, files: props.pack.installed.map(f => f.path) })

@@ -55,7 +55,7 @@
             {{ t('blueprint.mixedSources') }}
           </v-alert>
         </div>
-        <div v-else class="flex flex-1 flex-col items-center justify-center px-5 py-6 text-center">
+        <div v-else-if="aiVisible" class="flex flex-1 flex-col items-center justify-center px-5 py-6 text-center">
           <AgentCreativeEntryCard
             icon="architecture"
             :title="t('agent.createBlueprintTitle')"
@@ -484,6 +484,7 @@
 </template>
 
 <script lang="ts" setup>
+import { useAiVisible } from '@/composables/aiVisibility'
 import MarketBase from '@/components/MarketBase.vue'
 import MarketListHeader from '@/components/MarketListHeader.vue'
 import { useBlueprintMarketSearch } from '@/composables/blueprintMarketSearch'
@@ -510,6 +511,7 @@ import {
   InstanceBlueprintsServiceKey,
 } from '@xmcl/runtime-api'
 
+const aiVisible = useAiVisible()
 const savedPreviewSplitPercent = useLocalStorage('blueprintPreviewSplitPercent', 65, { writeDefaults: false, flush: 'sync' })
 function savePreviewSplitPercent(percent: number) {
   savedPreviewSplitPercent.value = percent

@@ -2192,11 +2192,13 @@ setting:
   agentControlEndpoint: 端點
   agentControlEndpointOff: 未在監聽
   aiAgentEndpoint: AI 助理終端點
-  aiAgentEndpointDescription: 對話補全（Chat completions）的終端點 URL。
-  aiAgentEndpointPlaceholder: https://api.openai.com/v1/chat/completions
+  showAiFeatures: 顯示 AI 功能
+  aiAgentProtocol: API 協定
+  aiAgentEndpointDescription: 輸入基本網址或完整端點網址 (/v1, /v1/responses, /v1/chat/completions)
+  aiAgentEndpointPlaceholder: https://api.openai.com/v1
   aiAgentModelPlaceholder: gpt-5.6 或 claude-sonnet-4-5
   aiAgentModel: AI 助理模型
-  aiAgentModelDescription: 在對話補全請求中發送嘅模型名稱。
+  aiAgentModelDescription: 請求使用的模型名稱
   apiSets:
     auto: 自動 (根據網絡決定)
     official: 官方 (Mojang)

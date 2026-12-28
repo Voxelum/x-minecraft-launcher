@@ -2010,7 +2010,7 @@ setting:
   aboutLauncherNotice: GEEN OFFICIEEL MINECRAFT-PRODUCT. NIET GOEDGEKEURD DOOR OF VERBONDEN MET MOJANG OF MICROSOFT.
   aiAgentApiKeyDescription: Configureer een OpenAI-compatibele provider, zoals OpenAI of een gateway voor Claude. De sleutel wordt lokaal op dit apparaat opgeslagen.
   aiAgentApiKeyPlaceholder: Voer API-sleutel in…
-  aiAgentEndpointPlaceholder: https://api.openai.com/v1/chat/completions
+  aiAgentEndpointPlaceholder: https://api.openai.com/v1
   aiAgentModelPlaceholder: gpt-5.6 of claude-sonnet-4-5
   themeStore:
     name: Thema-opslag
@@ -2351,8 +2351,10 @@ setting:
   aiAgentApiKeySaved: Opgeslagen
   aiAgentApiKeyStored: Sleutel opgeslagen — typ om te vervangen
   aiAgentBuiltin: Ingebouwd
-  aiAgentEndpointDescription: URL voor chat completions-eindpunt.
-  aiAgentModelDescription: Modelnaam om te verzenden in chat completion-verzoeken.
+  showAiFeatures: AI-functies tonen
+  aiAgentProtocol: API-protocol
+  aiAgentEndpointDescription: Basis-URL of volledige eindpunt-URL (/v1, /v1/responses, /v1/chat/completions)
+  aiAgentModelDescription: Modelnaam voor verzoeken
   useDesktopBackground: Huidige bureaubladachtergrond gebruiken
   devModeLabel: Ontwikkelaarsmodus
   livePreview: Live voorbeeld

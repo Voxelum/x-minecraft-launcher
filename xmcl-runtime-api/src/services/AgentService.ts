@@ -32,9 +32,9 @@ export const AGENT_MODEL_MAX_TOKENS = 16_384
 /** Provider id used for external OpenAI-compatible endpoints. */
 export const CUSTOM_AGENT_PROVIDER_ID = 'custom-openai'
 
-/** Strip the trailing `/chat/completions` and any trailing slashes to derive a base URL. */
+/** Remove either OpenAI endpoint suffix so switching protocols never nests the two paths. */
 export function normalizeAgentBaseUrl(endpoint: string) {
-  return endpoint.trim().replace(/\/chat\/completions\/?$/i, '').replace(/\/+$/, '')
+  return endpoint.trim().replace(/\/(?:chat\/completions|responses)\/*$/i, '').replace(/\/+$/, '')
 }
 
 /**
@@ -88,6 +88,11 @@ export function resolveAgentProviderRequestUrl(
 
   const basePath = url.pathname.replace(/\/+$/, '')
   if (isFullAgentEndpointPath(basePath, api)) {
+    // A saved full URL may still refer to the other OpenAI protocol after a selector change.
+    if ((api === 'openai-responses' || api === 'openai-completions') && /\/(?:chat\/completions|responses)$/i.test(basePath)) {
+      const suffix = api === 'openai-responses' ? '/responses' : '/chat/completions'
+      url.pathname = normalizeAgentBaseUrl(basePath) + suffix
+    }
     return url
   }
 

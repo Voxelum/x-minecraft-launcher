@@ -2049,7 +2049,7 @@ setting:
   aboutLauncherNotice: NON È UN PRODOTTO UFFICIALE MINECRAFT. NON APPROVATO DA O ASSOCIATO A MOJANG O MICROSOFT.
   aiAgentApiKeyDescription: Configura un provider compatibile con OpenAI, come OpenAI o un gateway per Claude. La chiave viene archiviata localmente su questo dispositivo.
   aiAgentApiKeyPlaceholder: Chiave API del provider OpenAI o Claude
-  aiAgentEndpointPlaceholder: https://api.openai.com/v1/chat/completions
+  aiAgentEndpointPlaceholder: https://api.openai.com/v1
   aiAgentModelPlaceholder: gpt-5.6 o claude-sonnet-4-5
   themeStore:
     name: Archivio temi
@@ -2384,9 +2384,11 @@ setting:
   useDesktopBackground: Usa lo sfondo corrente del desktop
   aiAgentApiKey: Chiave API dell'Agente IA
   aiAgentEndpoint: Endpoint dell'Agente IA
-  aiAgentEndpointDescription: URL dell'endpoint di completamento chat.
+  showAiFeatures: Mostra funzionalità IA
+  aiAgentProtocol: Protocollo API
+  aiAgentEndpointDescription: URL di base o URL completo dell’endpoint (/v1, /v1/responses, /v1/chat/completions)
   aiAgentModel: Modello dell'Agente IA
-  aiAgentModelDescription: Nome del modello da inviare nelle richieste di completamento chat.
+  aiAgentModelDescription: Nome del modello per le richieste
   customCss:
     advancedDescription: Sovrascrivi lo stile corrente del launcher con il tuo CSS personalizzato.
     assistantHint: Descrivi l'aspetto che desideri e scriverò il CSS per te.

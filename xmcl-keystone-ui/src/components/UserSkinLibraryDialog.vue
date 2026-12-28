@@ -310,6 +310,7 @@
 
             <div class="flex items-center gap-2">
               <v-btn
+                v-if="aiVisible"
                 color="primary"
                 variant="tonal"
                 size="default"
@@ -393,6 +394,7 @@
                 </div>
               </div>
               <AgentCreativeEntryCard
+                v-if="aiVisible"
                 icon="auto_awesome"
                 :title="t('agent.createSkinTitle')"
                 :description="t('agent.createSkinDesc')"
@@ -410,6 +412,7 @@
 </template>
 
 <script lang="ts" setup>
+import { useAiVisible } from '@/composables/aiVisibility'
 import AgentCreativeEntryCard from '@/components/AgentCreativeEntryCard.vue'
 import SkinView from '@/components/SkinView.vue'
 import UserSkinCard from '@/components/UserSkinCard.vue'
@@ -428,6 +431,7 @@ import {
   UserServiceKey,
 } from '@xmcl/runtime-api'
 
+const aiVisible = useAiVisible()
 const props = defineProps<{
   modelValue: boolean
   user: UserProfile

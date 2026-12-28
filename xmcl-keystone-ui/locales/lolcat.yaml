@@ -2012,7 +2012,7 @@ setting:
   aboutLauncherNotice: NOT AN OFFICIAL MINECRAFT PRODUCTZ. NOT APPROVED BY OR ASSOCIATED WIF MOJANG OR MICROSOFT.
   aiAgentApiKeyDescription: CONFIGUR AN OPENAI-COMPATIBL PROVIDR, SUCH AS OPENAI OR A GATEWAY FUR CLAUDE. TEH KEY IZ STORED LOCALY ON DIS DEVICE.
   aiAgentApiKeyPlaceholder: PASTE API KEY HERE…
-  aiAgentEndpointPlaceholder: https://api.openai.com/v1/chat/completions
+  aiAgentEndpointPlaceholder: https://api.openai.com/v1
   aiAgentModelPlaceholder: gpt-5.6 OR claude-sonnet-4-5
   themeStore:
     name: TEEM STOR
@@ -2353,8 +2353,10 @@ setting:
   aiAgentApiKeySaved: SAVED
   aiAgentApiKeyStored: KEY SAVED — TYPE 2 REPLACE
   aiAgentBuiltin: BUILT-IN
-  aiAgentEndpointDescription: CHAT COMPLETIONS ENDPOINT URL.
-  aiAgentModelDescription: MODEL NAEM 2 SEND IN CHAT COMPLETION REQUESTS.
+  showAiFeatures: Show AI stuffz
+  aiAgentProtocol: API protocol
+  aiAgentEndpointDescription: Base URL or full endpoint URL (/v1, /v1/responses, /v1/chat/completions)
+  aiAgentModelDescription: Model name fur requestz
   useDesktopBackground: USE CURRENT DESKTOP WALLPAPER
   devModeLabel: DEV
   livePreview: LIVE PREVIEW
