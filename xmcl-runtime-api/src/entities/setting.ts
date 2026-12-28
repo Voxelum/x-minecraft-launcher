@@ -88,7 +88,7 @@ export class Settings implements SettingSchema {
 
   diskFullError = false
 
-  databaseReady = false
+  databaseReady: boolean | null = null
 
   /**
    * Number of resource DB rows whose curseforge/modrinth metadata was

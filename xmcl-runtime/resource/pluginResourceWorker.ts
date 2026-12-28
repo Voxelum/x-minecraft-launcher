@@ -43,9 +43,9 @@ function isDatabaseLocked(error: unknown) {
   return code === 5 || code === 6 || message === 'database is locked' || message === 'database table is locked'
 }
 
-function loadDatabaseConfig(app: LauncherApp, dbPath: string): NodeSqliteDialectConfig {
+function loadDatabaseConfig(app: LauncherApp, dbPath: string, isReady: () => boolean): NodeSqliteDialectConfig {
   const onError: NodeSqliteDialectConfig['onError'] = (e) => {
-    if (e instanceof Error && ((e as any).code === 'ERR_SQLITE_ERROR' || e.name === 'SQLite3Error')) {
+    if (isReady() && e instanceof Error && ((e as any).code === 'ERR_SQLITE_ERROR' || e.name === 'SQLite3Error')) {
       const message = e.message.toLowerCase()
       if (
         message === 'unable to open database file' ||
@@ -127,7 +127,7 @@ export const pluginResourceWorker: LauncherAppPlugin = async (app) => {
         await rename(dbPath, bkPath).catch(() => {})
       }
     }
-    const config = loadDatabaseConfig(app, dbPath)
+    const config = loadDatabaseConfig(app, dbPath, () => databaseReady)
     const dialect = new NodeSqliteDialect(config)
     const database = new Kysely<Database>({
       dialect,
