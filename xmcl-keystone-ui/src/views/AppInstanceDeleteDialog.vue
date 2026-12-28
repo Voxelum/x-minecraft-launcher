@@ -154,11 +154,13 @@ const blocked = computed<'starting' | 'running' | undefined>(() => {
 const { moveToTrash } = useSettings()
 const { getInstanceSaves } = useService(InstanceSavesServiceKey)
 
-async function refreshSavesChoice(targetPath: string) {
+let inspection = 0
+async function refreshSavesChoice(targetPath: string, id: number) {
   const defaultAction: 'moveToShared' | 'delete' = moveToTrash.value ? 'delete' : 'moveToShared'
   savesChoice.value = { needed: false, count: 0, action: defaultAction }
   try {
     const saves = await getInstanceSaves(targetPath)
+    if (id !== inspection) return
     const local = saves.filter((s) => !s.linkTo)
     if (local.length > 0) {
       savesChoice.value = { needed: true, count: local.length, action: defaultAction }
@@ -207,8 +209,11 @@ function resolveTarget() {
   if (targetBedrock) {
     deleteFiles.value = true
   }
+  inspection++
   if (!targetBedrock && targetPath) {
-    void refreshSavesChoice(targetPath)
+    void refreshSavesChoice(targetPath, inspection)
+  } else {
+    savesChoice.value.needed = false
   }
 }
 
@@ -227,8 +232,8 @@ const { notify } = useNotifier()
 
 const doDelete = async () => {
   if (deleting.value) return
-  resolveTarget()
-  const instancePath = path.value || selectedInstance.value
+  // Confirm the displayed target without restarting inspection and losing the chosen action.
+  const instancePath = path.value
   if (!instancePath) {
     notify({
       title: t('instance.deleteFailed'),

@@ -530,17 +530,6 @@ onMounted(() => {
 })
 const { headerData } = useUpstreamData()
 
-// Gamepad: X toggles the server, mirroring the primary header button.
-useGamepadAction('X', {
-  label: () => (pid.value ? t('launch.stop') : t('launch.launch')),
-  handler: () => {
-    if (busy.value || serverPreparing.value) return
-    if (!pid.value && !eula.value) openEulaDialog(false, true)
-    else void toggleServer()
-  },
-  disabled: () => busy.value,
-})
-
 // A process ID only means the JVM was spawned. Do not expose server controls
 // until the server is confirmed ready: the log ready line only triggers the
 // Server List Ping probe below, which is the actual readiness gate.
@@ -648,9 +637,17 @@ const launchDisabled = computed(() =>
         !!pid.value && serverStopping.value,
 )
 
+useGamepadAction('X', {
+  label: () => serverInstallMode.value
+    ? t(serverInstalling.value || serverPreparing.value ? 'shared.installing' : 'shared.install')
+    : t(pid.value ? 'launch.stop' : 'launch.launch'),
+  handler: onLaunchToggleClick,
+  disabled: () => launchDisabled.value,
+})
+
 async function onLaunchToggleClick() {
   // The spawn window between click and pid resolution must not double-launch.
-  if (busy.value || serverPreparing.value) return
+  if (busy.value || launchDisabled.value) return
   if (serverInstallMode.value) {
     await installServerFiles()
     return
