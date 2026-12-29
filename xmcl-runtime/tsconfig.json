@@ -3,7 +3,6 @@
     "target": "ESNext",
     "module": "ESNext",
     "importHelpers": true,
-    "downlevelIteration": true,
     "resolveJsonModule": true,
     "lib": [
       "ESNext", "DOM",
@@ -11,11 +10,9 @@
     ],
     "strict": true,
     "moduleResolution": "Bundler",
-    "baseUrl": "./",
     "paths": {
       "~/*": ["./*"]
     },
-    "esModuleInterop": true,
     "emitDecoratorMetadata": true,
     "experimentalDecorators": true,
     "skipLibCheck": true,

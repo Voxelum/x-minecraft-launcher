@@ -1,12 +1,17 @@
-import { BufferAttribute, Texture, Vector2 } from 'three'
-import { DoubleSide, NearestFilter } from 'three/src/constants'
-import { Object3D } from 'three/src/core/Object3D'
-import { BoxGeometry } from 'three/src/geometries/BoxGeometry'
-import { BoxHelper } from 'three/src/helpers/BoxHelper'
-import { MeshBasicMaterial } from 'three/src/materials/MeshBasicMaterial'
-import { Color } from 'three/src/math/Color'
-import { Mesh } from 'three/src/objects/Mesh'
-import { CanvasTexture } from 'three/src/textures/CanvasTexture'
+import {
+  BoxGeometry,
+  BoxHelper,
+  BufferAttribute,
+  CanvasTexture,
+  Color,
+  DoubleSide,
+  Mesh,
+  MeshBasicMaterial,
+  NearestFilter,
+  Object3D,
+  Texture,
+  Vector2,
+} from 'three'
 import format, { CubeUVMapping, ModelTemplate } from './player-model'
 
 function convertLegacySkin(context: CanvasRenderingContext2D, width: number) {

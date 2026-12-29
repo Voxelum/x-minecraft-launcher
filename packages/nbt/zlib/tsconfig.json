@@ -7,10 +7,7 @@
     "lib": ["dom"],
     "experimentalDecorators": true,
     "declaration": true,
-    "downlevelIteration": true,
     "strict": true,
-    "moduleResolution": "node",
-    "esModuleInterop": true,
-    "allowSyntheticDefaultImports": true,
+    "moduleResolution": "bundler",
   },
 }
