@@ -1,6 +1,6 @@
 import type { AgentConversation, AgentConversationKey, AgentMessage, LegacyConversationImport } from '@xmcl/runtime-api'
 import { createHash, randomUUID } from 'crypto'
-import { appendFile, ensureDir, pathExists, readFile, rename, rm, stat, writeFile } from 'fs-extra'
+import { appendFile, copyFile, ensureDir, pathExists, readFile, rename, rm, stat, writeFile } from 'fs-extra'
 import { dirname, join } from 'path'
 
 type SessionRecord = {
@@ -28,6 +28,19 @@ const MAX_RECORDS = 200
 
 function keyId(key: AgentConversationKey) {
   return createHash('sha256').update(`${key.agentId}\0${key.scope}`).digest('hex')
+}
+
+async function moveFile(source: string, destination: string) {
+  try {
+    await rename(source, destination)
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== 'EXDEV') throw error
+    // AppX virtualization can redirect even sibling paths across volumes,
+    // so rename can fail with EXDEV inside one directory (see #1964).
+    // Copying is not atomic, but it keeps the completed write.
+    await copyFile(source, destination)
+    await rm(source, { force: true })
+  }
 }
 
 function maxMessages(key: AgentConversationKey) {
@@ -186,7 +199,7 @@ export class AgentHistoryStore {
       await ensureDir(dirname(file))
       const temp = `${file}.${process.pid}.tmp`
       await writeFile(temp, `${lines.join('\n')}\n`, 'utf8')
-      await rename(temp, file)
+      await moveFile(temp, file)
     })
   }
 
@@ -234,7 +247,7 @@ export class AgentHistoryStore {
       if (!await pathExists(source)) return
       const destination = this.archivePath(key, archiveId)
       await ensureDir(dirname(destination))
-      await rename(source, destination)
+      await moveFile(source, destination)
       archived = true
     })
     return archived
@@ -247,7 +260,7 @@ export class AgentHistoryStore {
       if (!await pathExists(source)) return
       const destination = this.path(key)
       await ensureDir(dirname(destination))
-      await rename(source, destination)
+      await moveFile(source, destination)
       restored = true
     })
     return restored
@@ -274,7 +287,7 @@ export class AgentHistoryStore {
       await ensureDir(dirname(file))
       const temp = `${file}.${process.pid}.tmp`
       await writeFile(temp, `${records.map(record => JSON.stringify(record)).join('\n')}\n`, 'utf8')
-      await rename(temp, file)
+      await moveFile(temp, file)
     })
   }
 
@@ -299,7 +312,7 @@ export class AgentHistoryStore {
     ]
     const temp = `${file}.${process.pid}.tmp`
     await writeFile(temp, `${lines.join('\n')}\n`, 'utf8')
-    await rename(temp, file).catch(async (error) => {
+    await moveFile(temp, file).catch(async (error) => {
       this.warn(`Failed to compact agent history ${file}: ${String(error)}`)
       await rm(temp, { force: true })
     })
