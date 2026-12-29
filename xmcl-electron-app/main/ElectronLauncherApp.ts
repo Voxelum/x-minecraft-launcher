@@ -17,6 +17,7 @@ import { definedPlugins } from './definedPlugins'
 import { isReplayableFetchBody, splitFetchBody } from './fetchBody'
 import { getOzonePlatform } from './ozonePlatform'
 import { resizeToServerIconBitmap } from './serverIconResize'
+import { relaunch } from './utils/relaunch'
 import { ElectronUpdater } from './utils/updater'
 import { getWindowsUtils } from './utils/windowsUtils'
 
@@ -351,8 +352,7 @@ export default class ElectronLauncherApp extends LauncherApp {
   }
 
   relaunch(args?: string[]) {
-    app.relaunch({ args })
-    app.exit(0)
+    relaunch(args)
   }
 
   protected async setup() {
