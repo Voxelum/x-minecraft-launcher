@@ -3,7 +3,7 @@
     <SettingItemSwitcher
       v-model="enabled"
       data-testid="agent-control-enabled"
-      :disabled="status?.enabledSource === 'env'"
+      :disabled="status?.enabledSource === 'env' || settling"
       :title="t('setting.agentControlEnabled')"
       :description="enabledDescription"
       icon="power_settings_new"
@@ -36,7 +36,7 @@
 </template>
 
 <script lang="ts" setup>
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { AgentControlServiceKey, type AgentControlStatus } from '@xmcl/runtime-api'
 import { useService } from '@/composables'
@@ -78,13 +78,53 @@ function onPort(value: number | string) {
 }
 
 async function refresh() {
+  // Out-of-order responses would resurrect a stale status; keep only the latest.
+  const seq = ++refreshSeq
   try {
-    status.value = await getStatus()
+    const next = await getStatus()
+    if (seq !== refreshSeq) return
+    status.value = next
   } catch {
+    if (seq !== refreshSeq) return
     status.value = undefined
   }
 }
 
+// The server needs a moment to stop/relisten after the switch flips. Disable
+// the switch until the actual state catches up so rapid clicks cannot queue
+// transitions and the card cannot show a stale listening state.
+const settling = ref(false)
+let settleTimer: ReturnType<typeof setInterval> | undefined
+let settleDeadline = 0
+let refreshSeq = 0
+
+function stopSettling() {
+  settling.value = false
+  if (settleTimer !== undefined) clearInterval(settleTimer)
+  settleTimer = undefined
+}
+
+async function settleTick() {
+  await refresh()
+  const expected = state.value?.agentControlEnabled ?? true
+  if (status.value?.listening === expected) {
+    stopSettling()
+    return
+  }
+  if (Date.now() >= settleDeadline) stopSettling()
+}
+
+watch(() => state.value?.agentControlEnabled, (enabled, previous) => {
+  if (previous === undefined || enabled === previous) return
+  if (status.value?.enabledSource === 'env') return
+  settling.value = true
+  settleDeadline = Date.now() + 8000
+  if (settleTimer !== undefined) clearInterval(settleTimer)
+  settleTimer = setInterval(() => void settleTick(), 400)
+  void settleTick()
+})
+
 onMounted(refresh)
 watch(() => [state.value?.agentControlEnabled, state.value?.agentControlPort], refresh)
+onUnmounted(stopSettling)
 </script>
