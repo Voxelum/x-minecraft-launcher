@@ -1,5 +1,7 @@
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'fs'
+import { tmpdir } from 'os'
 import { join } from 'path'
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import {
   createSandboxRunnerSpawn,
   createSandboxSpawn,
@@ -58,6 +60,14 @@ function createMockNativeChild(options: {
 }
 
 describe('sandbox utils', () => {
+  beforeEach(() => {
+    vi.stubEnv('HOME', '/xmcl-sandbox-test-home')
+  })
+
+  afterEach(() => {
+    vi.unstubAllEnvs()
+  })
+
   it('wraps SandboxChildNative with ChildProcess surface (pid, streams, unref/ref, kill, exit)', async () => {
     const { child, killMock, writeMock, closeMock } = createMockNativeChild({
       pid: 9876,
@@ -169,6 +179,38 @@ describe('sandbox utils', () => {
     expect(capturedCmd!.extraEnvironment).not.toHaveProperty('SECRET_HOST_TOKEN')
     expect(capturedCmd!.extraEnvironment).not.toHaveProperty('AWS_SECRET_ACCESS_KEY')
     expect(capturedCmd!.passthroughEnvironment).toContain('HOME')
+  })
+
+  it.runIf(process.platform === 'linux')('exposes only the MangoHUD config file as a read-only path', async () => {
+    const home = mkdtempSync(join(tmpdir(), 'xmcl-mangohud-'))
+    const config = join(home, '.config', 'MangoHud', 'MangoHud.conf')
+    const sibling = join(home, '.config', 'gh', 'config.yml')
+    mkdirSync(join(home, '.config', 'MangoHud'), { recursive: true })
+    mkdirSync(join(home, '.config', 'gh'), { recursive: true })
+    writeFileSync(config, 'fps=1\n')
+    writeFileSync(sibling, 'not whitelisted\n')
+    vi.stubEnv('HOME', home)
+
+    try {
+      let capturedCmd: SandboxCommandOptions | undefined
+      const spawn = vi.fn(async (cmd: SandboxCommandOptions) => {
+        capturedCmd = cmd
+        return createMockNativeChild().child
+      })
+      const run = createSandboxSpawn({ spawn }, {
+        gamePath: '/instances/my-mc',
+        resourcePath: '/data/xmcl',
+        javaPath: '/jre/bin/java',
+        readOnlyPaths: ['/jre'],
+      })
+      await run('/jre/bin/java', [], { env: {} })
+
+      expect(capturedCmd!.readOnlyPaths).toEqual(['/data/xmcl', '/jre', config])
+      expect(capturedCmd!.readOnlyPaths).not.toContain(sibling)
+      expect(capturedCmd!.readWritePaths).not.toContain(config)
+    } finally {
+      rmSync(home, { recursive: true, force: true })
+    }
   })
 
   it('uses the prepared Linux display instead of re-inheriting host or instance values', async () => {
