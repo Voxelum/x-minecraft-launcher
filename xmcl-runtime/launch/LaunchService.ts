@@ -2,7 +2,7 @@ import { supportsForgeZipIndex } from '@xmcl/instance'
 import { recoverRestore } from '~/infra/recoverRestore'
 import { getRestoreGate } from '~/infra/restoreGate'
 import { getDefaultJvmArgs, getResolvedVersionHeader, MinecraftFolder, type LaunchOption as ResolvedLaunchOptions, type ResolvedVersion, type ServerOptions, type ResolvedServerVersion, createMinecraftProcessWatcher, generateArguments, generateArgumentsServer, launch, launchServer } from '@xmcl/core'
-import { AUTHORITY_DEV, createPromiseSignal, type CreateLaunchShortcutOptions, type GameProcess, type LaunchService as ILaunchService, LaunchException, type LaunchOptions, LaunchServiceKey, isDemoUserProfile } from '@xmcl/runtime-api'
+import { AUTHORITY_DEV, createPromiseSignal, type CreateLaunchShortcutOptions, type GameProcess, type LaunchService as ILaunchService, LaunchException, type LaunchOptions, LaunchServiceKey, isDemoUserProfile, type SandboxSupport } from '@xmcl/runtime-api'
 import { offline } from '@xmcl/user'
 import { ChildProcess, spawn } from 'child_process'
 import createDesktopShortcut, { type ShortcutOptions } from 'create-desktop-shortcuts'
@@ -46,6 +46,7 @@ export class LaunchService extends AbstractService implements ILaunchService {
   private launchHistory: LaunchHistoryStore
 
   private middlewares: LaunchMiddleware[] = []
+  private sandboxSupportProvider?: (options: LaunchOptions) => Promise<SandboxSupport>
 
   constructor(@Inject(LauncherAppKey) app: LauncherApp,
     @Inject(kGameDataPath) private getPath: PathResolver,
@@ -60,6 +61,20 @@ export class LaunchService extends AbstractService implements ILaunchService {
 
   registerMiddleware(plugin: LaunchMiddleware) {
     this.middlewares.push(plugin)
+  }
+
+  /**
+   * Hosts with a process sandbox implementation register how to inspect
+   * whether the sandbox can be used for a launch, so the renderer can warn the
+   * user before falling back to an unsandboxed launch.
+   */
+  registerSandboxSupport(provider: (options: LaunchOptions) => Promise<SandboxSupport>) {
+    this.sandboxSupportProvider = provider
+  }
+
+  async checkSandboxSupport(options: LaunchOptions): Promise<SandboxSupport> {
+    if (!this.sandboxSupportProvider) return { available: true }
+    return this.sandboxSupportProvider(options)
   }
 
   getProcesses(): number[] {

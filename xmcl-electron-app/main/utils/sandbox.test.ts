@@ -1,7 +1,12 @@
 import { join } from 'path'
 import { describe, expect, it, vi } from 'vitest'
 import {
+  createSandboxRunnerSpawn,
   createSandboxSpawn,
+  decodeSandboxRunnerMeta,
+  encodeSandboxRunnerMeta,
+  getSandboxRunnerPrefixArgs,
+  SANDBOX_LAUNCH_META_ENV,
   SandboxChildNative,
   SandboxCommandOptions,
   SandboxEnvNative,
@@ -163,6 +168,7 @@ describe('sandbox utils', () => {
     })
     expect(capturedCmd!.extraEnvironment).not.toHaveProperty('SECRET_HOST_TOKEN')
     expect(capturedCmd!.extraEnvironment).not.toHaveProperty('AWS_SECRET_ACCESS_KEY')
+    expect(capturedCmd!.passthroughEnvironment).toContain('HOME')
   })
 
   it('uses the prepared Linux display instead of re-inheriting host or instance values', async () => {
@@ -220,4 +226,107 @@ describe('sandbox utils', () => {
     },
     60_000,
   )
+})
+
+describe('sandbox launch runner helpers', () => {
+  const meta = {
+    gamePath: '/game',
+    resourcePath: '/res',
+    javaPath: '/java/bin/java',
+    readOnlyPaths: ['/java'],
+    extraEnvironment: { MOD: '1' },
+    useLinuxGameEnvironment: true,
+  }
+
+  it('round-trips the runner metadata', () => {
+    expect(decodeSandboxRunnerMeta(encodeSandboxRunnerMeta(meta))).toEqual(meta)
+  })
+
+  it('builds the electron app entry prefix only for dev', () => {
+    expect(getSandboxRunnerPrefixArgs('/electron', '/app.js', true)).toEqual([
+      '/electron',
+      '/app.js',
+      '--xmcl-sandbox-launch-runner',
+    ])
+    expect(getSandboxRunnerPrefixArgs('/xmcl', undefined, false)).toEqual([
+      '/xmcl',
+      '--xmcl-sandbox-launch-runner',
+    ])
+  })
+
+  it('wraps the sandbox runner with the prepend command', () => {
+    const createProcess = vi.fn((..._args: any[]) => ({ pid: 1 }) as any)
+    const run = createSandboxRunnerSpawn(
+      meta,
+      2,
+      createProcess as any,
+      ['/electron', '--xmcl-sandbox-launch-runner'],
+    )
+    run('gamemoderun', ['mangohud', '/java/bin/java', '-Xmx1G'], {
+      env: { PATH: '/bin' },
+      cwd: '/game',
+    })
+
+    expect(createProcess).toHaveBeenCalledWith(
+      'gamemoderun',
+      ['mangohud', '/electron', '--xmcl-sandbox-launch-runner', '/java/bin/java', '-Xmx1G'],
+      expect.objectContaining({ shell: false, cwd: '/game' }),
+    )
+    const options = createProcess.mock.calls[0]![2] as any as { env: Record<string, string> }
+    const decoded = decodeSandboxRunnerMeta(options.env[SANDBOX_LAUNCH_META_ENV])
+    expect(decoded).toEqual(meta)
+  })
+
+  it('inserts the runner right after a single prepend command', () => {
+    const createProcess = vi.fn((..._args: any[]) => ({ pid: 1 }) as any)
+    const run = createSandboxRunnerSpawn(
+      meta,
+      1,
+      createProcess as any,
+      ['/electron', '--xmcl-sandbox-launch-runner'],
+    )
+    run('gamemoderun', ['/java/bin/java', '-Xmx1G'], { env: {} })
+
+    expect(createProcess.mock.calls[0]![1]).toEqual([
+      '/electron',
+      '--xmcl-sandbox-launch-runner',
+      '/java/bin/java',
+      '-Xmx1G',
+    ])
+  })
+
+  it('can run a prepend command as the sandboxed executable and inject java tmpdir after java', async () => {
+    const { child } = createMockNativeChild()
+    const spawn = vi.fn(async (_cmd: SandboxCommandOptions) => child)
+    const run = createSandboxSpawn({ spawn }, {
+      gamePath: '/game',
+      resourcePath: '/res',
+      javaPath: '/java/bin/java',
+      isJvm: false,
+      javaArgIndex: 1,
+    })
+    await run('gamemoderun', ['mangohud', '/java/bin/java', '-Xmx1G'], { env: {} })
+    const [cmd] = spawn.mock.calls[0]!
+    expect(cmd.executable).toBe('gamemoderun')
+    expect(cmd.isJvm).toBe(false)
+    expect(cmd.args).toEqual([
+      'mangohud',
+      '/java/bin/java',
+      `-Djava.io.tmpdir=${join('/game', '.sandbox-tmp')}`,
+      '-Xmx1G',
+    ])
+  })
+
+  it('passes dieWithParent to the native sandbox spawn when requested', async () => {
+    const { child } = createMockNativeChild()
+    const spawn = vi.fn(async (_cmd: SandboxCommandOptions) => child)
+    const run = createSandboxSpawn({ spawn }, {
+      gamePath: '/game',
+      resourcePath: '/res',
+      javaPath: '/java',
+      dieWithParent: true,
+    })
+    await run('/java', [], { env: {} })
+    expect(spawn.mock.calls[0]![0].dieWithParent).toBe(true)
+  })
 })

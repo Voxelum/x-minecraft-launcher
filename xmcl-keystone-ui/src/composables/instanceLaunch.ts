@@ -20,6 +20,7 @@ import { useGlobalSettings, useSettingsState } from './setting'
 import { javaVendors } from './java'
 import { useDialog } from './dialog'
 import { findJavaRuntimeUpdate, promptJavaUpdate } from './javaUpdate'
+import { promptSandboxFallback } from './sandboxFallback'
 import {
   javaUpdateGeneration,
   joinJavaPromptGroup,
@@ -79,7 +80,7 @@ export function useInstanceLaunch(
     completeJavaReplacement, migrateJavaReferences,
   } = useService(JavaServiceKey)
   const { getJavaRuntimes, install: installJava } = useService(VersionInstallServiceKey)
-  const { launch, kill, on, removeListener, getGameProcess, getGameProcesses } =
+  const { launch, kill, on, removeListener, getGameProcess, getGameProcesses, checkSandboxSupport } =
     useService(LaunchServiceKey)
   const { launch: launchBedrock } = useService(BedrockServiceKey)
   const {
@@ -101,6 +102,7 @@ export function useInstanceLaunch(
   const { getOrInstallAuthlibInjector } = useService(AuthlibInjectorServiceKey)
   const { getGameDataDirectory } = useService(BaseServiceKey)
   const { show: showJavaUpdatePrompt, hide: hideJavaUpdatePrompt } = useDialog('java-update')
+  const { show: showSandboxFallbackPrompt, hide: hideSandboxFallbackPrompt } = useDialog('sandbox-fallback')
 
   type LaunchStatus =
     | ''
@@ -109,6 +111,7 @@ export function useInstanceLaunch(
     | 'preparing-authlib'
     | 'checking-java-update'
     | 'confirming-java-update'
+    | 'confirming-sandbox-fallback'
     | 'updating-java'
     | 'assigning-memory'
     | 'checking-permission'
@@ -767,6 +770,29 @@ export function useInstanceLaunch(
             })
             if (!isRuntimeServiceError(e)) console.error(e)
           }
+        }
+      }
+
+      if (side === 'client' && !state.aborted) {
+        const sandboxSupport = await checkSandboxSupport(options)
+        if (!sandboxSupport.available) {
+          const allowUnsandboxed = await track(
+            action,
+            token,
+            (signal) => promptSandboxFallback(
+              showSandboxFallbackPrompt,
+              hideSandboxFallbackPrompt,
+              sandboxSupport.reason,
+              signal,
+            ),
+            'confirming-sandbox-fallback',
+            state,
+          )
+          if (!allowUnsandboxed) {
+            emitLaunchCancelled('confirming-sandbox-fallback')
+            return
+          }
+          options.allowUnsandboxed = true
         }
       }
 

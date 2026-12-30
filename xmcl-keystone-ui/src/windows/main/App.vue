@@ -171,6 +171,7 @@ const lazyDialogComponents = {
     () => import('@/views/AppModrinthVersionPublishDialog.vue'),
   ),
   'java-update': defineAsyncComponent(() => import('@/views/AppJavaUpdateDialog.vue')),
+  'sandbox-fallback': defineAsyncComponent(() => import('@/views/AppSandboxFallbackDialog.vue')),
   'shaderpack-lang-translate': defineAsyncComponent(
     () => import('@/views/ShaderPackLangTranslateDialog.vue'),
   ),

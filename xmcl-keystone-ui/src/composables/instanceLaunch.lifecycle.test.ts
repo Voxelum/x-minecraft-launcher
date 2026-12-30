@@ -5,13 +5,13 @@ const h = vi.hoisted(() => {
   const launchListeners = new Map<string, Set<(...args: any[]) => void>>()
   return {
     launchListeners,
-    refreshUser: vi.fn(), launch: vi.fn(), kill: vi.fn(), getGameProcess: vi.fn(), getGameProcesses: vi.fn(),
+    refreshUser: vi.fn(), launch: vi.fn(), kill: vi.fn(), getGameProcess: vi.fn(), getGameProcesses: vi.fn(), checkSandboxSupport: vi.fn(),
     auth: vi.fn(), permission: vi.fn(), generate: vi.fn(), getJavaState: vi.fn(),
     refreshLocalJava: vi.fn(), installJava: vi.fn(), getJavaRuntimes: vi.fn(),
     removeJava: vi.fn(), migrateJavaReferences: vi.fn(),
     setJavaSettings: vi.fn(), flushJavaUpdate: vi.fn(), completeJavaReplacement: vi.fn(),
     getGameDataDirectory: vi.fn(),
-    findJavaRuntimeUpdate: vi.fn(), promptJavaUpdate: vi.fn(),
+    findJavaRuntimeUpdate: vi.fn(), promptJavaUpdate: vi.fn(), promptSandboxFallback: vi.fn(),
     emit: (event: string, payload: any) => {
       for (const fn of Array.from(launchListeners.get(event) ?? [])) fn(payload)
     },
@@ -32,6 +32,7 @@ vi.mock('@/composables', () => ({ useService: (key: string) => ({
     }),
     getGameProcess: h.getGameProcess,
     getGameProcesses: h.getGameProcesses,
+    checkSandboxSupport: h.checkSandboxSupport,
   },
   bedrock: { launch: vi.fn() }, auth: { getOrInstallAuthlibInjector: h.auth },
   java: { getJavaState: h.getJavaState, refreshLocalJava: h.refreshLocalJava, removeJava: h.removeJava, migrateJavaReferences: h.migrateJavaReferences, setJavaSettings: h.setJavaSettings, flushJavaUpdate: h.flushJavaUpdate, completeJavaReplacement: h.completeJavaReplacement },
@@ -55,6 +56,7 @@ vi.mock('./javaUpdate', () => ({
   findJavaRuntimeUpdate: h.findJavaRuntimeUpdate,
   promptJavaUpdate: h.promptJavaUpdate,
 }))
+vi.mock('./sandboxFallback', () => ({ promptSandboxFallback: h.promptSandboxFallback }))
 vi.mock('swrv', () => ({ default: () => ({ data: vue.ref([]), mutate: vi.fn() }) }))
 import { useInstanceLaunch } from './instanceLaunch'
 import { setFunnelTelemetryEnabled } from '@/funnelTelemetry'
@@ -98,9 +100,11 @@ describe('real instance launch lifecycle', () => {
     h.getJavaRuntimes.mockResolvedValue([])
     h.findJavaRuntimeUpdate.mockResolvedValue(undefined)
     h.promptJavaUpdate.mockResolvedValue(false)
+    h.promptSandboxFallback.mockResolvedValue(true)
     h.launch.mockResolvedValue(42)
     h.getGameProcess.mockResolvedValue({ launchId: 'launch-42' })
     h.getGameProcesses.mockResolvedValue([])
+    h.checkSandboxSupport.mockResolvedValue({ available: true })
     h.kill.mockResolvedValue(undefined)
   })
   afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks() })
@@ -125,6 +129,29 @@ describe('real instance launch lifecycle', () => {
     await flush()
     expect(h.launch).toHaveBeenCalledTimes(1)
     expect(api.error.value).toBeUndefined()
+  })
+  it('prompts before launching unsandboxed when the sandbox is unavailable', async () => {
+    h.checkSandboxSupport.mockResolvedValueOnce({ available: false, reason: 'init-failed' })
+    h.promptSandboxFallback.mockResolvedValueOnce(false)
+    const api = setup()
+    const result = api.launch()
+    await flush()
+    expect(h.checkSandboxSupport).toHaveBeenCalled()
+    expect(h.promptSandboxFallback).toHaveBeenCalledWith(
+      expect.any(Function),
+      expect.any(Function),
+      'init-failed',
+      expect.any(AbortSignal),
+    )
+    await expect(result).resolves.toBeUndefined()
+    expect(h.launch).not.toHaveBeenCalled()
+  })
+  it('launches unsandboxed after the user confirms the fallback', async () => {
+    h.checkSandboxSupport.mockResolvedValueOnce({ available: false, reason: 'module-missing' })
+    h.promptSandboxFallback.mockResolvedValueOnce(true)
+    const api = setup()
+    await expect(api.launch()).resolves.toMatchObject({ pid: 42 })
+    expect(h.launch).toHaveBeenCalledWith(expect.objectContaining({ allowUnsandboxed: true }))
   })
   it('skip refresh continues independently without cancelling launch', async () => {
     h.refreshUser.mockReturnValueOnce(deferred().promise)

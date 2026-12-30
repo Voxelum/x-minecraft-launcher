@@ -130,6 +130,20 @@ export interface LaunchOptions {
    */
   prependCommand?: string
   /**
+   * Where the effective `prependCommand` came from. Instance-level prepend
+   * commands may be written by an imported MultiMC/Prism modpack and are not
+   * trusted, so they must run inside the process sandbox. Global settings and
+   * Java-profile prepend commands are user-authored and may run outside it.
+   * Defaults to `instance` when unknown, so an unknown prepend is sandboxed.
+   */
+  prependCommandSource?: 'instance' | 'settings'
+  /**
+   * Allow launching without the process sandbox when the sandbox cannot be
+   * used. Hosts must only set this after warning the user and receiving an
+   * explicit confirmation to continue without the sandbox.
+   */
+  allowUnsandboxed?: boolean
+  /**
    * Command to execute before launching Minecraft
    * This will be executed before the launch process starts
    */
@@ -164,11 +178,34 @@ export interface CreateLaunchShortcutOptions {
   icon?: string
 }
 
+/**
+ * Why the enabled process sandbox cannot be used for a launch.
+ */
+export type SandboxFallbackReason = 'module-missing' | 'init-failed' | 'unsupported-launch'
+
+export interface SandboxSupport {
+  /**
+   * `true` when the process sandbox is disabled in settings or can be used for
+   * this launch. `false` when the launcher has to fall back to an unsandboxed
+   * launch, which requires explicit user confirmation.
+   */
+  available: boolean
+  /** Present when `available` is `false`. */
+  reason?: SandboxFallbackReason
+}
+
 export interface LaunchService extends GenericEventEmitter<LaunchServiceEventMap> {
   /**
    * Generate useable launch arguments for current profile
    */
   generateArguments(options: LaunchOptions): Promise<string[]>
+  /**
+   * Check whether the process sandbox (when enabled in settings) can be used
+   * for the given launch options. When it returns `available: false`, the
+   * caller should warn the user and only continue with
+   * {@link LaunchOptions.allowUnsandboxed} after confirmation.
+   */
+  checkSandboxSupport(options: LaunchOptions): Promise<SandboxSupport>
   /**
    * Launch the current selected instance. This will return a boolean promise indicate whether launch is success.
    * @returns The process id. If the launch is failed, this will return undefined.
@@ -242,6 +279,13 @@ export type LaunchExceptions = {
 } | {
   type: 'launchLinuxDisplayUnavailable'
   reason: 'no-graphical-session' | 'xwayland-missing' | 'xwayland-not-running' | 'environment-missing' | 'sandbox-denied'
+} | {
+  /**
+   * The process sandbox is enabled but cannot be used for this launch. The
+   * launcher must only continue unsandboxed after the user confirms.
+   */
+  type: 'launchSandboxUnavailable'
+  reason: SandboxFallbackReason
 }
 
 export class LaunchException extends Exception<LaunchExceptions> {

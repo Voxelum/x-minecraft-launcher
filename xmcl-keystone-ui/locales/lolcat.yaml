@@ -797,6 +797,7 @@ launchPreExecuteCommandFailed:
   description: 'TEH PRE-EXECUTE COMMAND FAILED WITH AN OOPSIE: {error}. PLZ CHECK DA COMMAND AN TRY AGAIN.'
   title: PRE-EXECUTE COMMAND FAILED
 launchStatus:
+  confirmingSandboxFallback: 'Confirm tu sandboks mode...'
   assigningMemory: ASSIGNING MEMRY
   checkingJavaUpdate: LOOKIN FER JAVA UPDATES
   confirmingJavaUpdate: WAITIN FER U TO SAY YES TO JAVA UPDATE
@@ -3780,3 +3781,13 @@ forgeZip:
   enable: "Index ZIP resource packs"
   description: "Speed up resource scans on the next launch. Uses an in-memory index and a Java agent."
   unsupported: "Requires {loader} for Minecraft {versions}"
+
+sandboxFallback:
+  title: 'Proses sandboks not available'
+  description: 'Proses sandboks iz on, but dis launch cant run inside it.'
+  reasonModuleMissing: 'Proses sandboks not supportd on dis platform, or itz component not available.'
+  reasonInitFailed: 'Faild to start teh sandboks envirunment.'
+  reasonUnsupportedLaunch: 'Dis launch config not compatibul wit proces sandboks.'
+  question: 'Keep launchin witout teh sandboks?'
+  launch: 'Launch witout sandboks'
+  cancel: 'Nope'
