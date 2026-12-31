@@ -733,22 +733,28 @@ const {
   useMinecraftProtocol(computed(() => instance.value?.runtime.minecraft)),
 )
 const statusProbed = ref(false)
+// A dedicated server that is not running cannot answer a status ping:
+// deriving "offline" from the process state keeps the card honest while the
+// process is down without firing a localhost connection that can only be
+// refused (and flooding the log with ping attempts every poll tick).
+const serverStopped = computed(() => !pid.value)
+const effectiveOffline = computed(() => serverStopped.value || serverOffline.value)
 const statusChipColor = computed(() => {
-  if (!statusProbed.value) return 'secondary'
-  return serverOffline.value ? 'error' : 'success'
+  if (!statusProbed.value && !serverStopped.value) return 'secondary'
+  return effectiveOffline.value ? 'error' : 'success'
 })
 const statusChipText = computed(() => {
-  if (!statusProbed.value) return t('server.statusUnknown')
-  return serverOffline.value ? t('server.statusOffline') : t('server.statusOnline')
+  if (!statusProbed.value && !serverStopped.value) return t('server.statusUnknown')
+  return effectiveOffline.value ? t('server.statusOffline') : t('server.statusOnline')
 })
 const statusPlayersVisible = computed(
-  () => statusProbed.value && !serverOffline.value && serverStatusData.value.players.online >= 0,
+  () => statusProbed.value && !effectiveOffline.value && serverStatusData.value.players.online >= 0,
 )
 const statusVersionVisible = computed(
-  () => statusProbed.value && !serverOffline.value && !!serverStatusData.value.version.name,
+  () => statusProbed.value && !effectiveOffline.value && !!serverStatusData.value.version.name,
 )
 const statusLatencyVisible = computed(
-  () => statusProbed.value && !serverOffline.value && serverStatusData.value.ping >= 0,
+  () => statusProbed.value && !effectiveOffline.value && serverStatusData.value.ping >= 0,
 )
 // Latency doubles as a connection-quality readout: green for local/LAN
 // speeds, amber for acceptable internet ping, red for a struggling link.
@@ -802,6 +808,12 @@ const allocatedMemoryBytes = computed(() => {
   return memory ? memory * 1024 * 1024 : undefined
 })
 async function probeStatus() {
+  // A stopped process cannot be pinged: mark the card probed so the chip
+  // reflects the offline process state without a refused connection.
+  if (!pid.value) {
+    statusProbed.value = true
+    return
+  }
   try {
     await refreshServerStatus()
   } finally {
@@ -814,7 +826,10 @@ function pollServerStatus() {
   // floods the server console. The first ping of a booting server is
   // deferred to the ready-probe (see readyProbe); the `serverReady` watcher
   // refreshes this card as soon as the server confirms ready.
-  if (pid.value && !serverReady.value) return
+  // Never ping while the process is not attached either: a stopped
+  // dedicated server on localhost can only refuse, so the card reports
+  // offline from the process state instead of burning a connection.
+  if (!pid.value || !serverReady.value) return
   refreshServerStatusIfStale(30_000).catch(() => {})
 }
 let statusPollTimer: ReturnType<typeof setInterval> | undefined

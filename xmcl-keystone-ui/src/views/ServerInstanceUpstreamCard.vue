@@ -11,7 +11,7 @@
         <v-icon size="20" color="primary">
           {{ status === 'outdated' ? 'update' : 'check_circle' }}
         </v-icon>
-        <div class="min-w-0">
+        <div class="min-w-0 ml-2">
           <div class="truncate">{{ statusText }}</div>
           <!-- Mirror the Java update dialog: the pack version pair reads
                current -> newest in mono, newest in the primary color. -->
@@ -20,7 +20,9 @@
             class="mt-0.5 flex min-w-0 items-center gap-1 font-mono text-xs"
           >
             <span class="truncate text-medium-emphasis">{{ installedVersionName }}</span>
-            <v-icon aria-hidden="true" class="shrink-0" color="primary" size="14">arrow_forward</v-icon>
+            <v-icon aria-hidden="true" class="shrink-0" color="primary" size="14">
+              arrow_forward
+            </v-icon>
             <span class="truncate text-primary">{{ latestVersionName }}</span>
           </div>
         </div>
@@ -87,7 +89,8 @@ const latest = computed(() => {
     const versions = modrinthVersions.data.value || []
     let best: (typeof versions)[number] | undefined
     for (const v of versions) {
-      if (!best || new Date(v.date_published).getTime() > new Date(best.date_published).getTime()) best = v
+      if (!best || new Date(v.date_published).getTime() > new Date(best.date_published).getTime())
+        best = v
     }
     return best ? { id: best.id, name: best.name } : undefined
   }
