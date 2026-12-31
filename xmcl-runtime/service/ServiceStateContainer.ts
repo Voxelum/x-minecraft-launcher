@@ -51,7 +51,7 @@ export class ServiceStateContainer<T = any> implements ServiceStateContext {
 
   #revalidating: Promise<void> | undefined
   private semaphore = 0
-  #clients = new Map<Client, (type: string, payload: any) => void>()
+  #clients = new Map<Client, { handler: (type: string, payload: any) => void; refs: number }>()
   #state: SharedState<T> | undefined
   #signal = createPromiseSignal<SharedState<T>>()
   #disposer: () => void = () => { }
@@ -155,22 +155,34 @@ export class ServiceStateContainer<T = any> implements ServiceStateContext {
   }
 
   track(client: Client) {
-    if (this.#destroyed || untrackDestroyedClient(client) || this.#clients.has(client)) return
+    if (this.#destroyed || untrackDestroyedClient(client)) return
+    // A `Client` is shared by every renderer-side consumer of this
+    // container (app-level composables, pages, components). Track counts
+    // are reference-counted so one consumer untracking cannot drop the
+    // entry another consumer still relies on — that used to trigger the
+    // zero-client destroy below and orphan the live renderer proxy.
+    const existing = this.#clients.get(client)
+    if (existing) {
+      existing.refs += 1
+      return
+    }
     const handler = (type: string, payload: any) => {
       // EventEmitter can still call a listener removed during an in-progress emit.
-      if (this.#clients.get(client) !== handler || untrackDestroyedClient(client)) return
+      if (this.#clients.get(client)?.handler !== handler || untrackDestroyedClient(client)) return
       client.send('commit', this.id, type, payload)
     }
-    this.#clients.set(client, handler)
+    this.#clients.set(client, { handler, refs: 1 })
     this.#emitter.on('*', handler)
     trackClient(client, this)
   }
 
   untrack(client: Client) {
-    const handler = this.#clients.get(client)
-    if (!handler) return false
+    const entry = this.#clients.get(client)
+    if (!entry) return false
+    entry.refs -= 1
+    if (entry.refs > 0) return false
     this.#clients.delete(client)
-    this.#emitter.off('*', handler)
+    this.#emitter.off('*', entry.handler)
     untrackClient(client, this)
     if (this.#clients.size === 0 && !this.#static) {
       this.destroy()

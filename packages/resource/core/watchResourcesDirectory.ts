@@ -36,13 +36,26 @@ function createRevalidateFunction(
       throw e
     })
     const inos = entries.map((e) => e.ino)
+    // Snapshot rows are keyed by a path relative to `context.root` while
+    // `dir` is absolute, so the old absolute `like` pattern never matched
+    // and every lookup relied on the inode branch alone. Match on the
+    // domained prefix of the watched directory instead, and keep the inode
+    // branch as a fallback restricted to rows inside this directory: an
+    // inode reused or linked from another instance can neither enrich a
+    // foreign snapshot nor (via the leftover cleanup below) delete one.
+    const domainedPrefix = `${getDomainedPath(dir, context.root)}/`
     const records: Record<string, ResourceSnapshotTable> = await context.db
       .selectFrom('snapshots')
       .selectAll()
-      .where((eb) => eb.or([eb('domainedPath', 'like', `${dir}%`), eb('ino', 'in', inos)]))
+      .where((eb) => eb.or([eb('domainedPath', 'like', `${domainedPrefix}%`), eb('ino', 'in', inos)]))
       .execute()
       .then(
-        (all) => Object.fromEntries(all.map((r) => [r.domainedPath, r] as const)),
+        (all) =>
+          Object.fromEntries(
+            all
+              .filter((r) => r.domainedPath.startsWith(domainedPrefix))
+              .map((r) => [r.domainedPath, r] as const),
+          ),
         () => ({}),
       )
     const inoMap = Object.fromEntries(Object.values(records).map((e) => [e.ino, e] as const))
