@@ -32,41 +32,41 @@ HomeLaunchMultiInstanceDialog:
 SettingMigrationDialog:
   selectRootDirectory: Select Root Directory
 agent:
-  bubbleQuickReply: "Reply"
-  bubbleQuickReplyPlaceholder: "Quick reply… (Enter to send, Esc to close)"
-  bubbleQuickReplySend: "Send reply"
-  bubbleReply: "Open chat"
-  createSkinTitle: "Design a skin with AI"
-  createSkinDesc: "Describe the style you want or remix your current skin — supports Classic (4px) & Slim (3px) with 3D outer layers."
-  createSkinCta: "Design with AI"
-  createSkinPrompt: "Help me design a custom Minecraft player skin. Ask me what theme, arm model (Classic or Slim), colors, and outfit details I want."
-  createSkinChipNew: "New custom skin"
-  createSkinChipRemix: "Remix my skin"
-  createSkinRemixPrompt: "Load my current Minecraft skin so we can customize it together with new clothing or accessories on a separate layer."
-  createBlueprintTitle: "Build a blueprint with AI"
-  createBlueprintDesc: "Describe a house, tower, or scene and AI will generate a 3D voxel blueprint you can preview and export."
-  createBlueprintCta: "Create with AI"
-  createBlueprintPrompt: "Help me build a custom Minecraft voxel blueprint. Ask me what kind of structure, style, and size I want."
-  createBlueprintChipHouse: "Cozy cottage"
-  createBlueprintHousePrompt: "Build a cozy medieval timber-and-stone cottage blueprint with a pitched roof, lantern porch, and interior furniture."
-  createBlueprintChipTower: "Watchtower"
-  createBlueprintTowerPrompt: "Build a medieval stone watchtower blueprint with a spiral staircase, battlements, and glowing lanterns."
-  createResourcePackTitle: "Create models & textures with AI"
-  createResourcePackDesc: "Design custom 3D blocks, items, or retextures and export directly as an enabled resource pack."
-  createResourcePackCta: "Create with AI"
-  createResourcePackPrompt: "Help me create a custom Minecraft resource pack with 3D models or pixel textures. Ask me what item or block I want to design."
-  createResourcePackChipModel: "Custom 3D item"
-  createResourcePackModelPrompt: "Help me design a custom 3D Minecraft item or block model and export it as a resource pack for this instance."
-  createResourcePackChipRetexture: "Retexture vanilla"
-  createResourcePackRetexturePrompt: "Help me inspect and retexture an existing vanilla Minecraft block or item into a new resource pack."
-  createDatapackTitle: "Create data packs & structures with AI"
-  createDatapackDesc: "Generate custom items, interactive display blocks, or worldgen structures and activate them in your world."
-  createDatapackCta: "Create with AI"
-  createDatapackPrompt: "Help me create a custom Minecraft data pack or world structure for my save. Ask me what gameplay feature or structure I want."
-  createDatapackChipItem: "Custom item & recipe"
-  createDatapackItemPrompt: "Help me create a data pack with a custom-modeled item and crafting recipe for my world."
-  createDatapackChipStructure: "Worldgen structure"
-  createDatapackStructurePrompt: "Help me build a structure blueprint and package it as a naturally generating worldgen data pack for my world."
+  bubbleQuickReply: 'Reply'
+  bubbleQuickReplyPlaceholder: 'Quick reply… (Enter to send, Esc to close)'
+  bubbleQuickReplySend: 'Send reply'
+  bubbleReply: 'Open chat'
+  createSkinTitle: 'Design a skin with AI'
+  createSkinDesc: 'Describe the style you want or remix your current skin — supports Classic (4px) & Slim (3px) with 3D outer layers.'
+  createSkinCta: 'Design with AI'
+  createSkinPrompt: 'Help me design a custom Minecraft player skin. Ask me what theme, arm model (Classic or Slim), colors, and outfit details I want.'
+  createSkinChipNew: 'New custom skin'
+  createSkinChipRemix: 'Remix my skin'
+  createSkinRemixPrompt: 'Load my current Minecraft skin so we can customize it together with new clothing or accessories on a separate layer.'
+  createBlueprintTitle: 'Build a blueprint with AI'
+  createBlueprintDesc: 'Describe a house, tower, or scene and AI will generate a 3D voxel blueprint you can preview and export.'
+  createBlueprintCta: 'Create with AI'
+  createBlueprintPrompt: 'Help me build a custom Minecraft voxel blueprint. Ask me what kind of structure, style, and size I want.'
+  createBlueprintChipHouse: 'Cozy cottage'
+  createBlueprintHousePrompt: 'Build a cozy medieval timber-and-stone cottage blueprint with a pitched roof, lantern porch, and interior furniture.'
+  createBlueprintChipTower: 'Watchtower'
+  createBlueprintTowerPrompt: 'Build a medieval stone watchtower blueprint with a spiral staircase, battlements, and glowing lanterns.'
+  createResourcePackTitle: 'Create models & textures with AI'
+  createResourcePackDesc: 'Design custom 3D blocks, items, or retextures and export directly as an enabled resource pack.'
+  createResourcePackCta: 'Create with AI'
+  createResourcePackPrompt: 'Help me create a custom Minecraft resource pack with 3D models or pixel textures. Ask me what item or block I want to design.'
+  createResourcePackChipModel: 'Custom 3D item'
+  createResourcePackModelPrompt: 'Help me design a custom 3D Minecraft item or block model and export it as a resource pack for this instance.'
+  createResourcePackChipRetexture: 'Retexture vanilla'
+  createResourcePackRetexturePrompt: 'Help me inspect and retexture an existing vanilla Minecraft block or item into a new resource pack.'
+  createDatapackTitle: 'Create data packs & structures with AI'
+  createDatapackDesc: 'Generate custom items, interactive display blocks, or worldgen structures and activate them in your world.'
+  createDatapackCta: 'Create with AI'
+  createDatapackPrompt: 'Help me create a custom Minecraft data pack or world structure for my save. Ask me what gameplay feature or structure I want.'
+  createDatapackChipItem: 'Custom item & recipe'
+  createDatapackItemPrompt: 'Help me create a data pack with a custom-modeled item and crafting recipe for my world.'
+  createDatapackChipStructure: 'Worldgen structure'
+  createDatapackStructurePrompt: 'Help me build a structure blueprint and package it as a naturally generating worldgen data pack for my world.'
   accessRequiredHint: Subscribe to XMCL to use the built-in Agent, or configure your own AI provider in Settings.
   abort: Stop generation
   callingTool: calling {name}…
@@ -124,11 +124,11 @@ agent:
     resourcepack: resource pack
     shader: shader pack
   marketResultCount: '{count} results'
-  preview3dBlock: "Block"
-  preview3dGui: "GUI"
-  preview3dThirdPerson: "3rd"
-  preview3dFirstPerson: "1st"
-  aiBalanceInsufficient: "Your XMCL Together balance is insufficient for extra AI troubleshooting. Please top up your balance in Multiplayer → Billing."
+  preview3dBlock: 'Block'
+  preview3dGui: 'GUI'
+  preview3dThirdPerson: '3rd'
+  preview3dFirstPerson: '1st'
+  aiBalanceInsufficient: 'Your XMCL Together balance is insufficient for extra AI troubleshooting. Please top up your balance in Multiplayer → Billing.'
 ago:
   day: '{duration} day ago | {duration} days ago'
   hour: '{duration} hour ago | {duration} hours ago'
@@ -316,7 +316,7 @@ baseSetting:
     stopped: Stopped
     vanilla: Vanilla
     starting: Starting
-  serverTitle: "Server Settings"
+  serverTitle: 'Server Settings'
   title: Instance Settings
 browseApp:
   createShortcut: Create Shortcut
@@ -792,16 +792,16 @@ instanceTemplate:
   ftb: This is a FTB modpack
   preview: Modpack Preview
 instanceUpdate:
-  preserveClientData: "Preserve personal client settings & map data ({count})"
+  preserveClientData: 'Preserve personal client settings & map data ({count})'
   basic: Setting Update
   files: File Updates
-  selectionHint: "Checked files are applied: new and updated files are installed and checked removals are deleted. Unchecked files are skipped and existing files are kept."
-  hideKeptFiles: "Hide kept files"
-  showKeptFiles: "Show kept files"
-  addFilesHint: "New and updated files to install"
-  backupFilesHint: "Files backed up before they are overwritten or removed"
-  removeFilesHint: "Files that will be deleted from the instance"
-  keepFilesHint: "Existing files that will be left untouched"
+  selectionHint: 'Checked files are applied: new and updated files are installed and checked removals are deleted. Unchecked files are skipped and existing files are kept.'
+  hideKeptFiles: 'Hide kept files'
+  showKeptFiles: 'Show kept files'
+  addFilesHint: 'New and updated files to install'
+  backupFilesHint: 'Files backed up before they are overwritten or removed'
+  removeFilesHint: 'Files that will be deleted from the instance'
+  keepFilesHint: 'Existing files that will be left untouched'
   loaderChanged: The modloader of this instance has been changed. The old modloader is {modloader}, and the new modloader is {newModloader}.
   noFiles: No file changes
   summary: Add {add} files. Remove {remove} files. Keep {keep} files.
@@ -1096,10 +1096,10 @@ minecraftVersion:
 mod:
   disableMultiSelect: Disable Multi-select
   enableMultiSelect: Enable Multi-select
-  lockVersion: "Lock version"
-  unlockVersion: "Unlock version"
-  versionLockedTooltip: "Version is locked and will be skipped during bulk updates"
-  lockedSkippedHint: "Skipped {count} version-locked mod(s)"
+  lockVersion: 'Lock version'
+  unlockVersion: 'Unlock version'
+  versionLockedTooltip: 'Version is locked and will be skipped during bulk updates'
+  lockedSkippedHint: 'Skipped {count} version-locked mod(s)'
   collapseAllGroups: Collapse all groups
   acceptVersion: Accept {version}
   applyGroupRules: Apply saved grouping rules
@@ -1183,16 +1183,16 @@ modFilter:
   hasUpdateOnly: Only show mods with updates
   incompatibleOnly: Only show incompatible or missing dependencies missing mods
   unusedOnly: Only show unused libraries mods
-  vendor: "Source"
-  vendorCurseforge: "Only show mods from CurseForge"
-  vendorCurseforgeOnly: "Only show mods exclusively from CurseForge (not on Modrinth)"
-  vendorCurseforgeOnlyLabel: "CurseForge Only"
-  vendorLocal: "Only show local or unknown-source mods"
-  vendorLocalLabel: "Local"
-  vendorModrinth: "Only show mods from Modrinth"
+  vendor: 'Source'
+  vendorCurseforge: 'Only show mods from CurseForge'
+  vendorCurseforgeOnly: 'Only show mods exclusively from CurseForge (not on Modrinth)'
+  vendorCurseforgeOnlyLabel: 'CurseForge Only'
+  vendorLocal: 'Only show local or unknown-source mods'
+  vendorLocalLabel: 'Local'
+  vendorModrinth: 'Only show mods from Modrinth'
 modInstall:
-  updateModLoader: "Also update Mod Loader"
-  updateModLoaderCustomVersion: "Skipped because this instance uses a custom version"
+  updateModLoader: 'Also update Mod Loader'
+  updateModLoaderCustomVersion: 'Skipped because this instance uses a custom version'
   archived: '{name} has been archived. {name} will not receive any further updates unless the author decides to unarchive the project.'
   autoUpgrade:
     description: You have changed the Minecraft version. Would you like to automatically update compatible mods to versions that match Minecraft {version}?
@@ -1268,7 +1268,7 @@ modpack:
   name: Modpack | Modpacks
   overrides: Overrides
   selectDefaultFiles: Select default files
-  autoSelectServerCompatible: "Auto-select server-compatible files"
+  autoSelectServerCompatible: 'Auto-select server-compatible files'
   selectAllFiles: Select all files
   deselectAllFiles: Deselect all files
   bindProject: Bind project
@@ -1360,8 +1360,8 @@ modpackImportConfirm:
   description: Detect you drop a file into the launcher. Are you trying to import a modpack?
   title: Are you trying to import a modpack?
 modpackUpdateOrCreate:
-  pickTarget: "Or update an existing instance in-place with this modpack:"
-  selectInstance: "Select instance to update"
+  pickTarget: 'Or update an existing instance in-place with this modpack:'
+  selectInstance: 'Select instance to update'
   createNew: Create new
   description: An instance "{name}" for this modpack already exists. Do you want to update it or create a new one?
   title: Instance already exists
@@ -1470,7 +1470,7 @@ modrinth:
   downloads: Downloads
   environments:
     all: All
-    curseforgeHint: "Only affects Modrinth results: CurseForge does not expose client/server side information."
+    curseforgeHint: 'Only affects Modrinth results: CurseForge does not expose client/server side information.'
     default: Default
     name: Environment
     optional: Optional
@@ -1535,7 +1535,7 @@ multiplayer:
   billing: Billing
   billingDescription: Manage relay access, your Together Home plan, and payments.
   billingError: Together billing could not be loaded. Try again in a moment.
-  topUpBelowMinimum: "Minimum top-up amount is $5.00."
+  topUpBelowMinimum: 'Minimum top-up amount is $5.00.'
   billingSignInRequired: Sign in to your XMCL Account to manage Together billing.
   buyTogether: Buy Together
   cancelTogether: Cancel plan
@@ -1642,24 +1642,24 @@ multiplayer:
   billingServersCount: '{count} active'
   billingServersMonthlySpend: '{amount} / month base + hourly runtime billing'
   billingServersNone: No active cloud servers yet.
-  billingAiTroubleshootingTitle: "AI Troubleshooting"
-  billingAiTroubleshootingRemaining: "{remaining} / {included} free issues left"
-  billingAiTroubleshootingHint: "Unlimited turns per issue. Extra issues are billed from your balance."
-  p2pQuickDiagLabel: "Quick AI Diagnostics:"
+  billingAiTroubleshootingTitle: 'AI Troubleshooting'
+  billingAiTroubleshootingRemaining: '{remaining} / {included} free issues left'
+  billingAiTroubleshootingHint: 'Unlimited turns per issue. Extra issues are billed from your balance.'
+  p2pQuickDiagLabel: 'Quick AI Diagnostics:'
   p2pDiagCantConnect: "P2P Won't Connect"
   p2pDiagFriendCantJoin: "Friend Can't Join"
-  p2pDiagHighPingRelay: "High Ping / Relay"
-  billingSourceWaffo: "Waffo Auto-Renew"
-  billingSourceWallet: "Wallet"
-  cancelsAtPeriodEnd: "Cancels at period end"
-  reactivateTogether: "Reactivate"
-  subscribeAutoRenew: "Subscribe ({price}/mo Auto-Renew)"
-  autoRenewMethodsHint: "Card, Apple Pay, or Google Pay. Cancel anytime."
-  oneTimePassLabel: "One-Time Pass"
-  passOptionLabel: "{months} mo · {price}"
-  buyOneTimePassCta: "Buy Pass ({price})"
-  oneTimePassMethodsHint: "Supports WeChat Pay & Card — no $5 wallet minimum."
-  payFromWallet: "Pay from wallet ({price})"
+  p2pDiagHighPingRelay: 'High Ping / Relay'
+  billingSourceWaffo: 'Waffo Auto-Renew'
+  billingSourceWallet: 'Wallet'
+  cancelsAtPeriodEnd: 'Cancels at period end'
+  reactivateTogether: 'Reactivate'
+  subscribeAutoRenew: 'Subscribe ({price}/mo Auto-Renew)'
+  autoRenewMethodsHint: 'Card, Apple Pay, or Google Pay. Cancel anytime.'
+  oneTimePassLabel: 'One-Time Pass'
+  passOptionLabel: '{months} mo · {price}'
+  buyOneTimePassCta: 'Buy Pass ({price})'
+  oneTimePassMethodsHint: 'Supports WeChat Pay & Card — no $5 wallet minimum.'
+  payFromWallet: 'Pay from wallet ({price})'
 myStuff: My Stuff
 natType:
   blocked: Blocked
@@ -1831,7 +1831,7 @@ save:
   linkSharedHint: Link this instance's saves folder to the global shared folder so all instances share the same worlds. Existing saves are merged into the shared folder.
   launchOnStartupUnsupported: Requires Minecraft 1.20+. This instance runs {version}.
   pinnedHeader: 'pinned: {name}'
-  launchTargetHint: "Launches straight into this world"
+  launchTargetHint: 'Launches straight into this world'
   launchClient: 'Unpin'
   pinWorld: Launch into this world on startup
   unpinWorld: Stop launching into this world
@@ -2069,15 +2069,15 @@ server:
   expectedVersions: Supported Versions
   export: Export Server
   exportNoFilesHint: No server files found. Install the server once to generate the required files.
-  exportStandaloneHint: "No custom server overrides yet — exporting will bundle {count} server-compatible files from this instance."
+  exportStandaloneHint: 'No custom server overrides yet — exporting will bundle {count} server-compatible files from this instance.'
   exportOption: Server Export Options
   exportSSHAuthenticationFailed: All authentication methods failed. Please check username/password or private key.
   exportSSHOptions: SSH Options
   exportSSHPrivateKeyPath: SSH Private Key Path
   exportSSHRemotePath: Remote Server Path
   exportToFolder: Export To Folder
-  exportToZip: "Export Server Zip"
-  syncMods: "Sync Mods"
+  exportToZip: 'Export Server Zip'
+  syncMods: 'Sync Mods'
   filterVersion: Filter server responded Minecraft version
   host: Host
   hostHint: The host (with port) of the server
@@ -2220,7 +2220,7 @@ server:
   installPack: Install server
   versionsTab: Versions
   upstreamStatusUpToDate: Up to date
-  upstreamStatusUpdateAvailable: "Update available"
+  upstreamStatusUpdateAvailable: 'Update available'
   viewVersions: View versions
   command: Server command
   sendCommand: Send
@@ -2235,7 +2235,7 @@ server:
   usageCpu: CPU {percent}
   uptime: Uptime {uptime}
   usageTitle: Server Usage
-  usageMemory: "{used} of {total} memory"
+  usageMemory: '{used} of {total} memory'
   iconTitle: Server Icon
   iconHint: Shown as the in-game server list icon. Seeded as server-icon.png on the next launch. Falls back to the instance icon when empty.
   iconPick: Pick image…
@@ -2245,8 +2245,8 @@ server:
   statusOnline: Online
   statusOffline: Offline
   statusUnknown: Not checked yet
-  statusPlayers: "{online}/{max} players"
-  statusLatency: "{ms} ms"
+  statusPlayers: '{online}/{max} players'
+  statusLatency: '{ms} ms'
   statusRefresh: Refresh status
   processExited: 'Server process exited ({status}).'
   packVersionsHint: The server is installed and ready to start.
@@ -2278,7 +2278,7 @@ setting:
   multiplayerTransport: Together transport
   multiplayerTransportDescription: Choose the WebRTC implementation used by Together. Changing transport disconnects active peers.
   about: About
-  aboutHint: "Check for updates, license information, and contributor credits."
+  aboutHint: 'Check for updates, license information, and contributor credits.'
   aboutBmclDescription: BMCL API provides convenient downloads for users in Chinese Mainland.
   aboutContributors: 🧑‍💻 Contributors 🧑‍💻
   aboutDenoDescription: XMCL leverages Deno Deploy's hassle-free platform for serverless JavaScript applications.
@@ -2413,7 +2413,7 @@ setting:
   exportSettings: Export Settings
   exportSettingsHint: Save your current settings to a file.
   general: General
-  generalHint: "Launcher language, storage location, deletion behavior, sandboxing, and developer options."
+  generalHint: 'Launcher language, storage location, deletion behavior, sandboxing, and developer options.'
   githubRelease: Github Release
   globalJava: Preferred Java
   globalJavaHint: In auto mode this Java is tried first, and only falls back to auto-detection when it is not compatible with the game version.
@@ -2426,8 +2426,8 @@ setting:
     activeDescription: This instance is using a custom theme. You can delete it to use the global theme.
     description: Enable a custom theme for this instance. This will create a copy of the current global theme.
     name: Instance Theme
-  java: "Java"
-  javaHint: "Default Java runtime, memory allocation, and JVM arguments."
+  java: 'Java'
+  javaHint: 'Default Java runtime, memory allocation, and JVM arguments.'
   javaInstaller:
     noCompatibleBuilds: No compatible Java builds found.
     retry: Retry
@@ -2484,8 +2484,8 @@ setting:
   migrateFromOther: Import from other launcher
   minecraftOptions: Minecraft Options
   name: Global Setting | Global Settings
-  network: "Network"
-  networkHint: "Download mirrors, proxy settings, and concurrent task limits."
+  network: 'Network'
+  networkHint: 'Download mirrors, proxy settings, and concurrent task limits.'
   newsPosition: Move News Section
   officialWebsite: Official Website
   particleMode:
@@ -2495,8 +2495,8 @@ setting:
     remove: Remove
     repulse: Repulse
   particleModeDescription: Select the particle click behavior.
-  privacyPresence: "Privacy & Presence"
-  privacyPresenceDescription: "Control what information leaves your machine: telemetry, streaming privacy, and Discord Rich Presence."
+  privacyPresence: 'Privacy & Presence'
+  privacyPresenceDescription: 'Control what information leaves your machine: telemetry, streaming privacy, and Discord Rich Presence.'
   quickLaunchSettings: Quick Launch
   replaceNative: Replace Native Libraries
   replaceNativeDescription: Replace native libraries with ones matching your device's architecture. Needed on ARM devices for Minecraft versions older than 1.19, whose bundled natives lack ARM support.
@@ -2569,8 +2569,8 @@ setting:
   sidebarDragNotchHint: Drag to move freely or drop near an edge to dock.
   sidebarSectionTop: Top Section
   sidebarSectionBottom: Bottom Section
-  sidebarSectionEmpty: "No items in this section."
-  sidebarSectionEmptyTools: "No extra tools enabled yet. Turn them on in the {tab} tab."
+  sidebarSectionEmpty: 'No items in this section.'
+  sidebarSectionEmptyTools: 'No extra tools enabled yet. Turn them on in the {tab} tab.'
   sidebarMoveUp: Move Up
   sidebarMoveDown: Move Down
   sidebarSwapSection: Move to Other Section
@@ -2644,25 +2644,25 @@ setting:
   useProxy: HTTP Proxy
   useProxyDescription: The proxy server address for the http request.
   viewBackgroundMusic: View Musics
-  themeExportZip: "Export .zip"
+  themeExportZip: 'Export .zip'
   communityThemes:
-    title: "Community Themes"
-    description: "Browse, download, and apply themes created by the XMCL community."
-    browse: "Browse Themes"
-    submit: "Submit Theme"
-    searchPlaceholder: "Search themes by name, author, or tag…"
-    allTags: "All"
-    loading: "Loading community themes…"
-    empty: "No community themes available yet."
-    noMatch: "No themes match your filter."
-    downloads: "{count} downloads"
-    install: "Install & Apply"
-    reapply: "Re-apply Theme"
-    loadFailed: "Failed to load community themes."
-    installFailed: "Failed to install theme."
-    sortDownloads: "Most Downloaded"
-    sortAscending: "A–Z"
-    sortDescending: "Z–A"
+    title: 'Community Themes'
+    description: 'Browse, download, and apply themes created by the XMCL community.'
+    browse: 'Browse Themes'
+    submit: 'Submit Theme'
+    searchPlaceholder: 'Search themes by name, author, or tag…'
+    allTags: 'All'
+    loading: 'Loading community themes…'
+    empty: 'No community themes available yet.'
+    noMatch: 'No themes match your filter.'
+    downloads: '{count} downloads'
+    install: 'Install & Apply'
+    reapply: 'Re-apply Theme'
+    loadFailed: 'Failed to load community themes.'
+    installFailed: 'Failed to install theme.'
+    sortDownloads: 'Most Downloaded'
+    sortAscending: 'A–Z'
+    sortDescending: 'Z–A'
 settingLabel:
   global: Global
   globalHint: This setting will follow the global setting.
@@ -2880,7 +2880,7 @@ shared:
   keepSelected: Keep Selected
   manage: Manage
   more: More
-  clearAll: "Clear all"
+  clearAll: 'Clear all'
   name: Name
   next: Next
   'no': 'No'
@@ -3008,15 +3008,15 @@ tutorial:
     searchDescription: Filter and search worlds in the current instance by name.
     searchTitle: Search Saves & Worlds
   settings:
-    agentControlDescription: "Enable the MCP server, set its port and endpoint, and connect an AI provider."
+    agentControlDescription: 'Enable the MCP server, set its port and endpoint, and connect an AI provider.'
     appearanceDescription: Customize theme, background wallpapers, accent colors, and layout style.
-    backupDescription: "Create a backup of your settings and instances, or restore one from a file."
-    generalDescription: "Set the launcher language, data directory, deletion behavior, process sandbox, and developer options."
+    backupDescription: 'Create a backup of your settings and instances, or restore one from a file.'
+    generalDescription: 'Set the launcher language, data directory, deletion behavior, process sandbox, and developer options.'
     globalDescription: Set default game resolution, environment variables and launch arguments.
     javaDescription: Set default Java runtime, preferred Java vendor, memory allocation and JVM launch arguments. Here you can also install Java from different vendors.
     navDescription: Switch between different tabs.
     networkDescription: Configure download mirrors, proxy settings, and concurrent task limits.
-    privacyPresenceDescription: "Manage telemetry, streaming mode, and Discord Rich Presence in one place."
+    privacyPresenceDescription: 'Manage telemetry, streaming mode, and Discord Rich Presence in one place.'
   shaderpack:
     detailDescription: Shader author details, resolution requirements, profile presets, and shader options.
     detailTitle: Shader Pack Details
@@ -3102,11 +3102,11 @@ upstream:
   serverFile: Server file
   update: Update
 user:
-  demo: "Demo"
-  demoHint: "Purchase Minecraft to play the full version with this Microsoft account. Until then, the game will launch in Demo mode."
-  demoSubtitle: "Please purchase Minecraft"
-  demoLoginBody: "This Microsoft account does not own Minecraft. The game will launch in Demo mode. Refresh your account after purchasing to unlock the full version."
-  demoLoginTitle: "Signed in with Demo Account"
+  demo: 'Demo'
+  demoHint: 'Purchase Minecraft to play the full version with this Microsoft account. Until then, the game will launch in Demo mode.'
+  demoSubtitle: 'Please purchase Minecraft'
+  demoLoginBody: 'This Microsoft account does not own Minecraft. The game will launch in Demo mode. Refresh your account after purchasing to unlock the full version.'
+  demoLoginTitle: 'Signed in with Demo Account'
   accessToken: Access Token
   authMode: Auth Service
   authService: Authorize Service
@@ -3593,335 +3593,334 @@ shareProfile:
   overwriteWithCurrent: 'Update from "{name}"'
   listFailed: 'Failed to load your shared profiles.'
 dedicatedServer:
-  remoteModsCount: "{count} CDN mods"
-  bundleSize: "Lean bundle {size}"
-  syncModpack: "Deploy Modpack"
-  syncDone: "Synced: {remote} CDN mods (downloaded by server) · {bundled} bundled files ({size})."
-  syncError: "Failed to deploy modpack to server."
-  tabTitle: "Play via Server"
-  title: "Servers"
-  previewBadge: "Preview"
-  description: "Provision a cloud server when your group plays, then stop to snapshot the world and pause hourly billing."
-  availableOffers: "Available plans"
-  regionLabel: "Server region"
-  nearestBadge: "Nearest"
-  autoSelectedNearest: "Auto-selected nearest region"
-  switchToNearest: "Switch to nearest ({region})"
-  regionMapHint: "Pick a region close to your players for the lowest latency."
-  comingSoon: "Coming soon"
-  regionUnavailableHint: "This region is being provisioned and will open soon."
-  myServers: "My servers"
-  railSummaryTitle: "Servers summary"
-  railActiveCount: "Running"
-  railRunningRatio: "{running} / {total}"
-  railMonthlyBase: "Monthly base"
-  railRunningHourly: "Current rate"
-  railTopUpOrBilling: "Top up / Billing"
-  perMonth: "/ month"
-  perHourShort: "/hr"
-  hourlyRate: "+ {hourly} / running hour · {hours}h cold-start minimum"
-  weeklyValuePitch: "Play {hours} hrs/week — only ~{price}/mo"
-  valuePropEyebrow: "Pay As You Play"
-  valuePropTitle: "Pay only for the hours you actually play"
-  valuePropDescription: "Unlike traditional monthly server hosts that charge 24/7 even when nobody is online, a low monthly fee keeps your world safely saved and hourly billing only runs while friends play — making a few hours a week remarkably affordable."
-  valuePropStart: "Start on demand"
-  valuePropPause: "Auto-pause & stop billing"
-  valuePropWorld: "World safely saved"
-  weeklySavings: "Save ~{savings}/mo vs. typical monthly hosts"
-  tierPitchCamp: "Vanilla & light-to-medium modpacks for casual friend groups"
-  tierPitchLodge: "Balanced performance for mainstream modpacks"
-  tierPitchVillage: "Heavy modpacks & larger groups with generous headroom"
-  tierRecommendedBadge: "Most popular"
-  lodgeBrandTitle: "Together Lodge"
-  lodgeBrandSubtitle: "Pay-as-you-play dedicated cloud server with saved worlds & one-click modpack deployment."
-  expectedPlayersLabel: "Expected players"
-  expectedPlayersHint: "Pick your group size — specs scale automatically."
-  expectedPlayersRange: "{range} players"
-  playerTierCampShort: "Vanilla & light mods"
-  playerTierLodgeShort: "Modded & standard"
-  playerTierVillageShort: "Heavy modpacks"
-  viewDistanceReady: "Up to {chunks}-chunk view"
-  maxPlayersReady: "Up to {count} max slots"
-  selectLodgeCta: "Configure Together Lodge"
-  cpuLabel: "CPU"
-  memoryLabel: "RAM"
-  storageQuota: "{size} GiB world storage"
-  selectPlan: "Select plan"
-  createDialogTitle: "Configure your server"
-  nameLabel: "Server name"
-  namePlaceholder: "Server name (optional)"
-  subdomainLabel: "Server domain"
-  subdomainPlaceholder: "your-server"
-  subdomainDialogHint: "Friends can join with this address as soon as the server is online."
-  subdomainEdit: "Edit domain"
-  subdomainSet: "Set domain"
-  subdomainSave: "Save"
-  subdomainCancel: "Cancel"
-  subdomainTaken: "This subdomain is already taken (first-come, first-served). Please choose another one."
-  subdomainReserved: "This subdomain is reserved. Please choose another one."
-  subdomainInvalid: "Subdomain must be 3–32 characters using lowercase letters, numbers, or hyphens."
-  subdomainUpdateError: "Failed to update server domain."
-  connectionAddressLabel: "Server address / IP"
-  addressPendingHint: "No custom domain set yet — an IP will appear once started, or set a fixed domain now."
-  directIpShort: "Direct IP:"
-  create: "Create server"
-  start: "Start server"
-  stop: "Stop & save"
-  generation: "Gen {count}"
-  address: "Server address"
-  lastSaved: "Last world snapshot: {size} · {time}"
-  noSnapshotYet: "Fresh world will be created on first start."
-  signInTitle: "Sign in to XMCL Together"
-  signInRequired: "Sign in with your XMCL account to manage cloud servers."
-  goToTogether: "Go to Together"
-  deployInstanceTitle: "Deploy this instance on XMCL Together"
+  remoteModsCount: '{count} CDN mods'
+  bundleSize: 'Lean bundle {size}'
+  syncModpack: 'Deploy Modpack'
+  syncDone: 'Synced: {remote} CDN mods (downloaded by server) · {bundled} bundled files ({size}).'
+  syncError: 'Failed to deploy modpack to server.'
+  tabTitle: 'Play via Server'
+  title: 'Servers'
+  previewBadge: 'Preview'
+  description: 'Provision a cloud server when your group plays, then stop to snapshot the world and pause hourly billing.'
+  availableOffers: 'Available plans'
+  regionLabel: 'Server region'
+  nearestBadge: 'Nearest'
+  autoSelectedNearest: 'Auto-selected nearest region'
+  switchToNearest: 'Switch to nearest ({region})'
+  regionMapHint: 'Pick a region close to your players for the lowest latency.'
+  comingSoon: 'Coming soon'
+  regionUnavailableHint: 'This region is being provisioned and will open soon.'
+  myServers: 'My servers'
+  railSummaryTitle: 'Servers summary'
+  railActiveCount: 'Running'
+  railRunningRatio: '{running} / {total}'
+  railMonthlyBase: 'Monthly base'
+  railRunningHourly: 'Current rate'
+  railTopUpOrBilling: 'Top up / Billing'
+  perMonth: '/ month'
+  perHourShort: '/hr'
+  hourlyRate: '+ {hourly} / running hour · {hours}h cold-start minimum'
+  weeklyValuePitch: 'Play {hours} hrs/week — only ~{price}/mo'
+  valuePropEyebrow: 'Pay As You Play'
+  valuePropTitle: 'Pay only for the hours you actually play'
+  valuePropDescription: 'Unlike traditional monthly server hosts that charge 24/7 even when nobody is online, a low monthly fee keeps your world safely saved and hourly billing only runs while friends play — making a few hours a week remarkably affordable.'
+  valuePropStart: 'Start on demand'
+  valuePropPause: 'Auto-pause & stop billing'
+  valuePropWorld: 'World safely saved'
+  weeklySavings: 'Save ~{savings}/mo vs. typical monthly hosts'
+  tierPitchCamp: 'Vanilla & light-to-medium modpacks for casual friend groups'
+  tierPitchLodge: 'Balanced performance for mainstream modpacks'
+  tierPitchVillage: 'Heavy modpacks & larger groups with generous headroom'
+  tierRecommendedBadge: 'Most popular'
+  lodgeBrandTitle: 'Together Lodge'
+  lodgeBrandSubtitle: 'Pay-as-you-play dedicated cloud server with saved worlds & one-click modpack deployment.'
+  expectedPlayersLabel: 'Expected players'
+  expectedPlayersHint: 'Pick your group size — specs scale automatically.'
+  expectedPlayersRange: '{range} players'
+  playerTierCampShort: 'Vanilla & light mods'
+  playerTierLodgeShort: 'Modded & standard'
+  playerTierVillageShort: 'Heavy modpacks'
+  viewDistanceReady: 'Up to {chunks}-chunk view'
+  maxPlayersReady: 'Up to {count} max slots'
+  selectLodgeCta: 'Configure Together Lodge'
+  cpuLabel: 'CPU'
+  memoryLabel: 'RAM'
+  storageQuota: '{size} GiB world storage'
+  selectPlan: 'Select plan'
+  createDialogTitle: 'Configure your server'
+  nameLabel: 'Server name'
+  namePlaceholder: 'Server name (optional)'
+  subdomainLabel: 'Server domain'
+  subdomainPlaceholder: 'your-server'
+  subdomainDialogHint: 'Friends can join with this address as soon as the server is online.'
+  subdomainEdit: 'Edit domain'
+  subdomainSet: 'Set domain'
+  subdomainSave: 'Save'
+  subdomainCancel: 'Cancel'
+  subdomainTaken: 'This subdomain is already taken (first-come, first-served). Please choose another one.'
+  subdomainReserved: 'This subdomain is reserved. Please choose another one.'
+  subdomainInvalid: 'Subdomain must be 3–32 characters using lowercase letters, numbers, or hyphens.'
+  subdomainUpdateError: 'Failed to update server domain.'
+  connectionAddressLabel: 'Server address / IP'
+  addressPendingHint: 'No custom domain set yet — an IP will appear once started, or set a fixed domain now.'
+  directIpShort: 'Direct IP:'
+  create: 'Create server'
+  start: 'Start server'
+  stop: 'Stop & save'
+  generation: 'Gen {count}'
+  address: 'Server address'
+  lastSaved: 'Last world snapshot: {size} · {time}'
+  noSnapshotYet: 'Fresh world will be created on first start.'
+  signInTitle: 'Sign in to XMCL Together'
+  signInRequired: 'Sign in with your XMCL account to manage cloud servers.'
+  goToTogether: 'Go to Together'
+  deployInstanceTitle: 'Deploy this instance on XMCL Together'
   deployInstanceDescription: "Choose a plan to create a dedicated cloud server and deploy this instance's modpack directly."
-  linkExistingServer: "Or link an existing unassigned server:"
-  linkExistingServerAction: "Link server"
-  unbindInstance: "Unlink from instance"
-  selectServer: "Select server"
-  manageInTogether: "Manage in Together"
-  configureInInstance: "Configure in instance"
-  unavailable: "Cloud servers are not enabled on this API environment."
-  loadError: "Failed to load servers."
-  createError: "Failed to create server."
-  startError: "Failed to start server."
-  startRateLimited: "Too many server start attempts. Please wait a few minutes before trying again."
-  stopError: "Failed to stop server."
+  linkExistingServer: 'Or link an existing unassigned server:'
+  linkExistingServerAction: 'Link server'
+  unbindInstance: 'Unlink from instance'
+  selectServer: 'Select server'
+  manageInTogether: 'Manage in Together'
+  configureInInstance: 'Configure in instance'
+  unavailable: 'Cloud servers are not enabled on this API environment.'
+  loadError: 'Failed to load servers.'
+  createError: 'Failed to create server.'
+  startError: 'Failed to start server.'
+  startRateLimited: 'Too many server start attempts. Please wait a few minutes before trying again.'
+  stopError: 'Failed to stop server.'
   stage:
-    idle: "Paused"
-    creating: "Provisioning VM"
-    bootstrapping: "Installing runtime"
-    enrolled: "Starting Minecraft"
-    ready: "Online"
-    stopping: "Stopping & saving"
-    saved: "Releasing VM"
-    releasing: "Settling billing"
-    released: "Paused"
-    failed: "Needs attention"
+    idle: 'Paused'
+    creating: 'Provisioning VM'
+    bootstrapping: 'Installing runtime'
+    enrolled: 'Starting Minecraft'
+    ready: 'Online'
+    stopping: 'Stopping & saving'
+    saved: 'Releasing VM'
+    releasing: 'Settling billing'
+    released: 'Paused'
+    failed: 'Needs attention'
   stageHint:
-    idle: "World is archived in cloud storage. Hourly billing is paused."
-    creating: "Allocating a cloud VM in the selected region…"
-    bootstrapping: "Installing the hardened runtime and verifying the server agent…"
-    enrolled: "Loading server files and restoring the latest world snapshot…"
-    ready: "Your server is online. Copy the address below to join in Minecraft."
-    stopping: "Gracefully shutting down Minecraft and uploading a verified world snapshot…"
-    saved: "World snapshot verified. Releasing the cloud VM…"
-    releasing: "Confirming VM release and settling runtime billing…"
-    released: "World is archived in cloud storage. Hourly billing is paused."
-    failed: "Startup did not complete. Pre-readiness reservations are refunded automatically."
-  console: "Console"
-  consoleTitle: "Live Console"
-  onlineCount: "{count} online"
-  onlinePlayersLabel: "Online players:"
-  consoleLoading: "Loading server logs…"
-  consoleEmpty: "No console output yet."
-  consoleQuickCommands: "Quick:"
-  consoleCommandPlaceholder: "Enter command (e.g. /op <player>, /whitelist add <player>, /say …)"
-  consoleSend: "Send"
-  consoleLoadError: "Failed to load console logs."
-  consoleCommandSent: "Sent command: {command}"
-  consoleCommandError: "Failed to send command."
-  inspectLogs: "Inspect logs"
-  settings: "Settings"
-  settingsTitle: "Server Settings"
-  settingsNextStartHint: "Gameplay property changes will apply the next time the server starts."
-  settingsSave: "Save settings"
-  settingsSaveError: "Failed to save server settings."
-  idleAutoStopLabel: "Idle auto-stop (minutes)"
-  idleAutoStopHint: "Automatically stop and save the world after being empty. Set 0 to disable."
-  idleAutoStopOff: "Off"
-  idleAutoStopPreset: "{minutes}m"
-  motdLabel: "MOTD"
-  motdPlaceholder: "A Minecraft Server"
-  maxPlayersLabel: "Max players"
-  viewDistanceLabel: "View distance"
-  difficultyLabel: "Difficulty"
-  gamemodeLabel: "Game mode"
-  onlineModeLabel: "Online mode"
-  pvpLabel: "PvP"
-  whitelistLabel: "Whitelist"
+    idle: 'World is archived in cloud storage. Hourly billing is paused.'
+    creating: 'Allocating a cloud VM in the selected region…'
+    bootstrapping: 'Installing the hardened runtime and verifying the server agent…'
+    enrolled: 'Loading server files and restoring the latest world snapshot…'
+    ready: 'Your server is online. Copy the address below to join in Minecraft.'
+    stopping: 'Gracefully shutting down Minecraft and uploading a verified world snapshot…'
+    saved: 'World snapshot verified. Releasing the cloud VM…'
+    releasing: 'Confirming VM release and settling runtime billing…'
+    released: 'World is archived in cloud storage. Hourly billing is paused.'
+    failed: 'Startup did not complete. Pre-readiness reservations are refunded automatically.'
+  console: 'Console'
+  consoleTitle: 'Live Console'
+  onlineCount: '{count} online'
+  onlinePlayersLabel: 'Online players:'
+  consoleLoading: 'Loading server logs…'
+  consoleEmpty: 'No console output yet.'
+  consoleQuickCommands: 'Quick:'
+  consoleCommandPlaceholder: 'Enter command (e.g. /op <player>, /whitelist add <player>, /say …)'
+  consoleSend: 'Send'
+  consoleLoadError: 'Failed to load console logs.'
+  consoleCommandSent: 'Sent command: {command}'
+  consoleCommandError: 'Failed to send command.'
+  inspectLogs: 'Inspect logs'
+  settings: 'Settings'
+  settingsTitle: 'Server Settings'
+  settingsNextStartHint: 'Gameplay property changes will apply the next time the server starts.'
+  settingsSave: 'Save settings'
+  settingsSaveError: 'Failed to save server settings.'
+  idleAutoStopLabel: 'Idle auto-stop (minutes)'
+  idleAutoStopHint: 'Automatically stop and save the world after being empty. Set 0 to disable.'
+  idleAutoStopOff: 'Off'
+  idleAutoStopPreset: '{minutes}m'
+  motdLabel: 'MOTD'
+  motdPlaceholder: 'A Minecraft Server'
+  maxPlayersLabel: 'Max players'
+  viewDistanceLabel: 'View distance'
+  difficultyLabel: 'Difficulty'
+  gamemodeLabel: 'Game mode'
+  onlineModeLabel: 'Online mode'
+  pvpLabel: 'PvP'
+  whitelistLabel: 'Whitelist'
   difficulty:
-    peaceful: "Peaceful"
-    easy: "Easy"
-    normal: "Normal"
-    hard: "Hard"
+    peaceful: 'Peaceful'
+    easy: 'Easy'
+    normal: 'Normal'
+    hard: 'Hard'
   gamemode:
-    survival: "Survival"
-    creative: "Creative"
-    adventure: "Adventure"
-    spectator: "Spectator"
-  downloadWorld: "Download world"
-  downloadWorldError: "Failed to generate world download link."
-  downloadWorldRateLimited: "Too many world download requests. Please wait a few minutes before trying again."
-  resetWorld: "Reset world"
-  resetWorldConfirmTitle: "Reset server world?"
-  resetWorldConfirmBody: "This will clear the archived world snapshot for \"{name}\". A brand new world will be generated on next start."
-  resetWorldConfirmAction: "Reset world"
-  resetWorldError: "Failed to reset server world."
-  cancelServer: "Cancel server"
-  cancelServerConfirmTitle: "Cancel this server?"
-  cancelServerConfirmBody: "This will permanently cancel \"{name}\" and stop recurring base billing."
-  cancelServerConfirmAction: "Cancel server"
-  cancelServerError: "Failed to cancel server."
-  skippedClientMods: "Automatically excluded {count} client-only mods: {mods}"
-  moreActions: "More actions"
-  progressStartingTitle: "Starting cloud server"
-  progressStoppingTitle: "Stopping & archiving world"
-  elapsedLabel: "Elapsed {time}"
-  stepProvisionHost: "Provision host"
-  stepProvisionHostSub: "Allocating container & IP"
-  stepSyncFiles: "Sync files"
-  stepSyncFilesSub: "Modpack & world archive"
-  stepBootMinecraft: "Start Minecraft"
-  stepBootMinecraftSub: "Loading mods & chunks"
-  stepBindDomain: "Bind domain"
-  stepBindDomainSub: "Updating DNS record"
-  stepSaveWorld: "Save world"
-  stepSaveWorldSub: "Flushing chunks & uploading"
-  stepVerifyArchive: "Verify archive"
-  stepVerifyArchiveSub: "Checking SHA-256 integrity"
-  stepReleaseHost: "Release host"
-  stepReleaseHostSub: "Deleting cloud container"
-  stepSettleBilling: "Settle billing"
-  stepSettleBillingSub: "Pausing hourly charges"
-  showDirectIp: "Backup IP"
-  hideDirectIp: "Hide IP"
-  addToServersList: "Add to server list"
-  inServersList: "In server list"
-  playAndJoin: "Play & Join"
-  metricPlan: "Plan"
-  metricPlayers: "Players"
-  noPlayersOnline: "No players online"
-  metricOffline: "Server paused"
-  metricSession: "Session uptime"
-  metricPausedBilling: "No hourly charge while paused"
-  metricEstimatedCost: "Est. {amount} (incl. 1h min)"
-  metricAutoStop: "Idle auto-stop"
-  idleCountdown: "Stops in {time}"
-  idleDisabledSub: "Manual stop only"
-  idleActivePlayersSub: "Paused while players online"
-  idleEmptySub: "Empty server auto-archive"
-  idleStandbySub: "Auto-saves when empty"
-  consoleLiveBadge: "Live"
-  consoleAutoScroll: "Toggle auto-scroll"
-  modpackCardTitle: "Modpack & World Archive"
-  cloudRuntimeLabel: "Deployed on server"
-  localInstanceLabel: "Local instance"
-  notDeployedYet: "Not deployed yet"
-  localModsCount: "{count} enabled mods"
+    survival: 'Survival'
+    creative: 'Creative'
+    adventure: 'Adventure'
+    spectator: 'Spectator'
+  downloadWorld: 'Download world'
+  downloadWorldError: 'Failed to generate world download link.'
+  downloadWorldRateLimited: 'Too many world download requests. Please wait a few minutes before trying again.'
+  resetWorld: 'Reset world'
+  resetWorldConfirmTitle: 'Reset server world?'
+  resetWorldConfirmBody: 'This will clear the archived world snapshot for "{name}". A brand new world will be generated on next start.'
+  resetWorldConfirmAction: 'Reset world'
+  resetWorldError: 'Failed to reset server world.'
+  cancelServer: 'Cancel server'
+  cancelServerConfirmTitle: 'Cancel this server?'
+  cancelServerConfirmBody: 'This will permanently cancel "{name}" and stop recurring base billing.'
+  cancelServerConfirmAction: 'Cancel server'
+  cancelServerError: 'Failed to cancel server.'
+  skippedClientMods: 'Automatically excluded {count} client-only mods: {mods}'
+  moreActions: 'More actions'
+  progressStartingTitle: 'Starting cloud server'
+  progressStoppingTitle: 'Stopping & archiving world'
+  elapsedLabel: 'Elapsed {time}'
+  stepProvisionHost: 'Provision host'
+  stepProvisionHostSub: 'Allocating container & IP'
+  stepSyncFiles: 'Sync files'
+  stepSyncFilesSub: 'Modpack & world archive'
+  stepBootMinecraft: 'Start Minecraft'
+  stepBootMinecraftSub: 'Loading mods & chunks'
+  stepBindDomain: 'Bind domain'
+  stepBindDomainSub: 'Updating DNS record'
+  stepSaveWorld: 'Save world'
+  stepSaveWorldSub: 'Flushing chunks & uploading'
+  stepVerifyArchive: 'Verify archive'
+  stepVerifyArchiveSub: 'Checking SHA-256 integrity'
+  stepReleaseHost: 'Release host'
+  stepReleaseHostSub: 'Deleting cloud container'
+  stepSettleBilling: 'Settle billing'
+  stepSettleBillingSub: 'Pausing hourly charges'
+  showDirectIp: 'Backup IP'
+  hideDirectIp: 'Hide IP'
+  addToServersList: 'Add to server list'
+  inServersList: 'In server list'
+  playAndJoin: 'Play & Join'
+  metricPlan: 'Plan'
+  metricPlayers: 'Players'
+  noPlayersOnline: 'No players online'
+  metricOffline: 'Server paused'
+  metricSession: 'Session uptime'
+  metricPausedBilling: 'No hourly charge while paused'
+  metricEstimatedCost: 'Est. {amount} (incl. 1h min)'
+  metricAutoStop: 'Idle auto-stop'
+  idleCountdown: 'Stops in {time}'
+  idleDisabledSub: 'Manual stop only'
+  idleActivePlayersSub: 'Paused while players online'
+  idleEmptySub: 'Empty server auto-archive'
+  idleStandbySub: 'Auto-saves when empty'
+  consoleLiveBadge: 'Live'
+  consoleAutoScroll: 'Toggle auto-scroll'
+  modpackCardTitle: 'Modpack & World Archive'
+  cloudRuntimeLabel: 'Deployed on server'
+  localInstanceLabel: 'Local instance'
+  notDeployedYet: 'Not deployed yet'
+  localModsCount: '{count} enabled mods'
   deployBeforeStartHint: "Deploy this instance's modpack before starting so cloud mods match your client."
-  runtimeMismatchHint: "Cloud runtime ({cloud}) differs from local instance ({local}). Redeploy to sync."
-  syncStopFirstHint: "Stop the server before redeploying modpack changes."
-  worldArchiveTitle: "Cloud World Archive"
-  settingsSaved: "Server settings saved."
-  valuePropAiTroubleshooting: "{count} free AI troubleshooting issues / mo · unlimited turns per issue · extra billed from balance"
-  quickDiagLabel: "Quick AI Diagnostics:"
+  runtimeMismatchHint: 'Cloud runtime ({cloud}) differs from local instance ({local}). Redeploy to sync.'
+  syncStopFirstHint: 'Stop the server before redeploying modpack changes.'
+  worldArchiveTitle: 'Cloud World Archive'
+  settingsSaved: 'Server settings saved.'
+  valuePropAiTroubleshooting: '{count} free AI troubleshooting issues / mo · unlimited turns per issue · extra billed from balance'
+  quickDiagLabel: 'Quick AI Diagnostics:'
   quickDiagStartFailed: "Won't Start"
-  quickDiagCrash: "Server Crashed"
-  quickDiagLagConnection: "Lag / Connection"
-  quickDiagDiagnoseError: "Diagnose with AI"
-  insufficientBalanceError: "Insufficient balance to start this server. Please add funds first."
-  topUpNow: "Top up now"
-  starterPackWaitingTitle: "Waiting for Waffo payment..."
-  starterPackWaitingHint: "Complete checkout in your browser. Your server will be created automatically once payment settles."
-  starterPackReopenCheckout: "Re-open Checkout"
-  starterPackModeHint: "Paying via one-step Waffo Starter Pack"
-  walletModeHint: "Paying from wallet balance ({balance})"
-  useWalletBalance: "Pay from wallet"
-  useStarterPack: "Use Starter Pack"
-  starterPackTitle: "One-Step Starter Pack"
-  starterPackRecommendedBadge: "Recommended"
-  starterPackDescription: "Includes your first month base fee plus runtime credit so you can start playing immediately."
-  starterPackTotalShort: "Total {total}"
-  hoursShort: "hrs"
-  payAndCreateServer: "Pay {total} & Create Server"
-  starterPackFailed: "Starter Pack payment or server provisioning failed. Please try again."
-  friendPoolLabel: "Server Friend Pool"
-  friendPoolShort: "Friend Pool"
-  friendContributionsTotal: "{amount} from {count} chip-ins"
-  shareChipInLink: "Share Chip-In Link"
-  copyChipInLink: "Copy Chip-In Link"
-  rotateChipInLink: "Rotate Link"
-  disableChipInLink: "Disable Link"
-  enableChipInLink: "Enable Chip-In Link"
-  fundingShareTitle: "Friend Chip-In Link"
-  fundingShareDescription: "Share this link with friends so they can chip in runtime credit directly to this server."
-  fundingShareDisabledHint: "Chip-in link is currently disabled. Enable it to generate a shareable link for your friends."
-  gracePeriodBanner: "Low balance grace period — server will auto-stop in {countdown}. Add funds or share the chip-in link to keep playing."
-  pastDueBanner: "This server is past due. Add funds to your wallet to restore full access."
-  advancedBadge: "Advanced"
-  localNudgeTitle: "Local server ready? Move it to XMCL Together in one click"
-  localNudgeDescription: "Bring your selected server mods, configs, and world straight to the cloud—pay only while playing, no port forwarding needed."
-  localNudgeDescriptionWithAssets: "Ready to migrate: {assets}. Keep your exact setup in the cloud—pay only while playing, no port forwarding needed."
-  localNudgeAction: "Move to XMCL Together"
-  migrationModsShort: "{count} server mods"
-  migrationConfigsShort: "{count} config files"
-  migrationLocalWorldShort: "Local server world"
-  migrationCardTitle: "Local server setup ready to migrate"
-  migrationReadyBadge: "Auto-carry over"
-  migrationModsLabel: "Mods & Runtime"
-  migrationModsSelected: "Using {count} local selected server mods"
-  migrationModsAuto: "Auto-syncing {count} mods (client-only skipped)"
-  migrationConfigsLabel: "Configs & Settings"
-  migrationConfigsSummary: "{count} config files + local server.properties"
-  migrationEulaLabel: "Minecraft EULA"
-  migrationEulaAccepted: "Accepted locally (applied automatically)"
-  migrationEulaAuto: "Applied automatically on cloud launch"
-  migrationIncludeWorldLabel: "Upload local world archive"
-  localServerWorldChoice: "Local server world (server/world · {size})"
-  localSaveWorldChoice: "Instance save: {name} ({size})"
-  linkExistingAndMigrateAction: "Bind & Migrate Now"
-  createDialogMigrationNotice: "Will auto-migrate after creation: {summary}"
-  migrationStepModpack: "Step {step}/{total}: Packing & syncing server mods and configs..."
-  migrationStepWorld: "Step {step}/{total}: Archiving & uploading local world..."
-  migrationComplete: "Local mods & configs migrated! Click Start Server when ready to play."
-  migrationCompleteWithWorld: "Local mods, configs, and world uploaded! Click Start Server to play."
-  startNow: "Start Server"
-  usingLocalModSelection: "Syncing with your {count} locally selected server mods"
-  editLocalModSelection: "Edit Mod Selection"
-  uploadWorld: "Upload Local World"
-  uploadWorldDialogTitle: "Upload Local World to Cloud"
+  quickDiagCrash: 'Server Crashed'
+  quickDiagLagConnection: 'Lag / Connection'
+  quickDiagDiagnoseError: 'Diagnose with AI'
+  insufficientBalanceError: 'Insufficient balance to start this server. Please add funds first.'
+  topUpNow: 'Top up now'
+  starterPackWaitingTitle: 'Waiting for Waffo payment...'
+  starterPackWaitingHint: 'Complete checkout in your browser. Your server will be created automatically once payment settles.'
+  starterPackReopenCheckout: 'Re-open Checkout'
+  starterPackModeHint: 'Paying via one-step Waffo Starter Pack'
+  walletModeHint: 'Paying from wallet balance ({balance})'
+  useWalletBalance: 'Pay from wallet'
+  useStarterPack: 'Use Starter Pack'
+  starterPackTitle: 'One-Step Starter Pack'
+  starterPackRecommendedBadge: 'Recommended'
+  starterPackDescription: 'Includes your first month base fee plus runtime credit so you can start playing immediately.'
+  starterPackTotalShort: 'Total {total}'
+  hoursShort: 'hrs'
+  payAndCreateServer: 'Pay {total} & Create Server'
+  starterPackFailed: 'Starter Pack payment or server provisioning failed. Please try again.'
+  friendPoolLabel: 'Server Friend Pool'
+  friendPoolShort: 'Friend Pool'
+  friendContributionsTotal: '{amount} from {count} chip-ins'
+  shareChipInLink: 'Share Chip-In Link'
+  copyChipInLink: 'Copy Chip-In Link'
+  rotateChipInLink: 'Rotate Link'
+  disableChipInLink: 'Disable Link'
+  enableChipInLink: 'Enable Chip-In Link'
+  fundingShareTitle: 'Friend Chip-In Link'
+  fundingShareDescription: 'Share this link with friends so they can chip in runtime credit directly to this server.'
+  fundingShareDisabledHint: 'Chip-in link is currently disabled. Enable it to generate a shareable link for your friends.'
+  gracePeriodBanner: 'Low balance grace period — server will auto-stop in {countdown}. Add funds or share the chip-in link to keep playing.'
+  pastDueBanner: 'This server is past due. Add funds to your wallet to restore full access.'
+  advancedBadge: 'Advanced'
+  localNudgeTitle: 'Local server ready? Move it to XMCL Together in one click'
+  localNudgeDescription: 'Bring your selected server mods, configs, and world straight to the cloud—pay only while playing, no port forwarding needed.'
+  localNudgeDescriptionWithAssets: 'Ready to migrate: {assets}. Keep your exact setup in the cloud—pay only while playing, no port forwarding needed.'
+  localNudgeAction: 'Move to XMCL Together'
+  migrationModsShort: '{count} server mods'
+  migrationConfigsShort: '{count} config files'
+  migrationLocalWorldShort: 'Local server world'
+  migrationCardTitle: 'Local server setup ready to migrate'
+  migrationReadyBadge: 'Auto-carry over'
+  migrationModsLabel: 'Mods & Runtime'
+  migrationModsSelected: 'Using {count} local selected server mods'
+  migrationModsAuto: 'Auto-syncing {count} mods (client-only skipped)'
+  migrationConfigsLabel: 'Configs & Settings'
+  migrationConfigsSummary: '{count} config files + local server.properties'
+  migrationEulaLabel: 'Minecraft EULA'
+  migrationEulaAccepted: 'Accepted locally (applied automatically)'
+  migrationEulaAuto: 'Applied automatically on cloud launch'
+  migrationIncludeWorldLabel: 'Upload local world archive'
+  localServerWorldChoice: 'Local server world (server/world · {size})'
+  localSaveWorldChoice: 'Instance save: {name} ({size})'
+  linkExistingAndMigrateAction: 'Bind & Migrate Now'
+  createDialogMigrationNotice: 'Will auto-migrate after creation: {summary}'
+  migrationStepModpack: 'Step {step}/{total}: Packing & syncing server mods and configs...'
+  migrationStepWorld: 'Step {step}/{total}: Archiving & uploading local world...'
+  migrationComplete: 'Local mods & configs migrated! Click Start Server when ready to play.'
+  migrationCompleteWithWorld: 'Local mods, configs, and world uploaded! Click Start Server to play.'
+  startNow: 'Start Server'
+  usingLocalModSelection: 'Syncing with your {count} locally selected server mods'
+  editLocalModSelection: 'Edit Mod Selection'
+  uploadWorld: 'Upload Local World'
+  uploadWorldDialogTitle: 'Upload Local World to Cloud'
   uploadWorldDialogDescription: "Choose a local server world or instance save to archive (.tar.gz) and upload as this server's cloud world."
-  selectLocalWorldLabel: "Local world source"
-  uploadWorldOverwriteWarning: "Uploading will replace the current cloud world snapshot on next start."
-  uploadWorldConfirm: "Archive & Upload"
-  uploadWorldSuccess: "Local world uploaded ({size}). Start the server to play in this world."
-  uploadWorldError: "Failed to upload local world archive. Please try again."
-  uploadWorldRequiresStopped: "Stop the server before uploading a local world archive."
+  selectLocalWorldLabel: 'Local world source'
+  uploadWorldOverwriteWarning: 'Uploading will replace the current cloud world snapshot on next start.'
+  uploadWorldConfirm: 'Archive & Upload'
+  uploadWorldSuccess: 'Local world uploaded ({size}). Start the server to play in this world.'
+  uploadWorldError: 'Failed to upload local world archive. Please try again.'
+  uploadWorldRequiresStopped: 'Stop the server before uploading a local world archive.'
   uploadWorldExceedsQuota: "The archived world exceeds this server's storage quota."
-  uploadWorldRateLimited: "Too many world upload attempts. Please wait a bit before trying again."
+  uploadWorldRateLimited: 'Too many world upload attempts. Please wait a bit before trying again.'
 versionCompatibility:
-  button: "Upgrade Minecraft Version"
-  title: "Check Target MC Version Compatibility"
-  targetVersion: "Target Minecraft Version"
-  check: "Check"
-  checking: "Checking compatibility..."
-  includeDisabled: "Include disabled items"
-  loaderAvailable: "{loader} {version} supports {minecraft}"
-  loaderUnavailable: "{loader} is not yet available for {minecraft}"
-  packCaveat: "Compatibility is based on game versions declared on Modrinth / CurseForge. Some resource packs or shaders without minor version tags may still work."
-  empty: "No items match this filter."
-  hint: "Select a target Minecraft version and click Check to preview compatibility."
-  applyVersion: "Apply to Version Settings"
+  button: 'Upgrade Minecraft Version'
+  title: 'Check Target MC Version Compatibility'
+  targetVersion: 'Target Minecraft Version'
+  check: 'Check'
+  checking: 'Checking compatibility...'
+  includeDisabled: 'Include disabled items'
+  loaderAvailable: '{loader} {version} supports {minecraft}'
+  loaderUnavailable: '{loader} is not yet available for {minecraft}'
+  packCaveat: 'Compatibility is based on game versions declared on Modrinth / CurseForge. Some resource packs or shaders without minor version tags may still work.'
+  empty: 'No items match this filter.'
+  hint: 'Select a target Minecraft version and click Check to preview compatibility.'
+  applyVersion: 'Apply to Version Settings'
   status:
-    all: "All"
-    compatible: "Compatible"
-    upgradable: "Update Available"
-    incompatible: "Incompatible"
-    unknown: "Unknown Source"
+    all: 'All'
+    compatible: 'Compatible'
+    upgradable: 'Update Available'
+    incompatible: 'Incompatible'
+    unknown: 'Unknown Source'
 
 forgeZip:
-  enable: "Index ZIP resource packs"
-  description: "Speed up resource scans on the next launch. Uses an in-memory index and a Java agent."
-  unsupported: "Requires {loader} for Minecraft {versions}"
-
+  enable: 'Index ZIP resource packs'
+  description: 'Speed up resource scans on the next launch. Uses an in-memory index and a Java agent.'
+  unsupported: 'Requires {loader} for Minecraft {versions}'
 
 importServerModpack:
   name: Import Server Modpack
-  fromFileSubtitle: "Choose a server .zip file"
-  unsupportedSource: "This source does not support server pack import."
+  fromFileSubtitle: 'Choose a server .zip file'
+  unsupportedSource: 'This source does not support server pack import.'
 
 notifier:
-  more: "{count} more notifications"
-  clearAll: "Clear all"
+  more: '{count} more notifications'
+  clearAll: 'Clear all'

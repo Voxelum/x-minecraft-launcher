@@ -199,7 +199,7 @@ backup:
   interval24h: 24시간마다
   keepCount: 최근 {count}개 백업 유지
 baseSetting:
-  serverTitle: "서버 설정"
+  serverTitle: '서버 설정'
   title: 인스턴스 설정
   info:
     address: 주소
@@ -675,16 +675,16 @@ instanceTemplate:
   ftb: 이것은 FTB 모드팩입니다
   preview: 모드팩 미리보기
 instanceUpdate:
-  preserveClientData: "개인 클라이언트 설정 및 지도 데이터 유지 ({count})"
+  preserveClientData: '개인 클라이언트 설정 및 지도 데이터 유지 ({count})'
   basic: 설정 업데이트
   files: 파일 업데이트
-  selectionHint: "선택한 파일은 적용됩니다: 새 파일과 업데이트된 파일은 설치되고 선택한 삭제 항목은 삭제됩니다. 선택하지 않은 파일은 건너뛰고 기존 파일은 유지됩니다."
-  hideKeptFiles: "유지된 파일 숨기기"
-  showKeptFiles: "유지된 파일 표시"
-  addFilesHint: "설치할 새 파일 및 업데이트된 파일"
-  backupFilesHint: "덮어쓰거나 삭제하기 전에 백업되는 파일"
-  removeFilesHint: "인스턴스에서 삭제될 파일"
-  keepFilesHint: "변경되지 않을 기존 파일"
+  selectionHint: '선택한 파일은 적용됩니다: 새 파일과 업데이트된 파일은 설치되고 선택한 삭제 항목은 삭제됩니다. 선택하지 않은 파일은 건너뛰고 기존 파일은 유지됩니다.'
+  hideKeptFiles: '유지된 파일 숨기기'
+  showKeptFiles: '유지된 파일 표시'
+  addFilesHint: '설치할 새 파일 및 업데이트된 파일'
+  backupFilesHint: '덮어쓰거나 삭제하기 전에 백업되는 파일'
+  removeFilesHint: '인스턴스에서 삭제될 파일'
+  keepFilesHint: '변경되지 않을 기존 파일'
   loaderChanged: 이 인스턴스의 모드 로더가 변경되었습니다. 이전 모드 로더는 {modloader} 이고, 새로운 모드 로더는 {newModloader} 입니다.
   summary: '{add} 개 파일 추가. {remove} 개 파일 제거. {keep} 개 파일 유지.'
   title: 인스턴스 업데이트
@@ -925,10 +925,10 @@ minecraftVersion:
 mod:
   disableMultiSelect: 다중 선택 해제
   enableMultiSelect: 다중 선택 사용
-  lockVersion: "버전 고정"
-  unlockVersion: "버전 고정 해제"
-  versionLockedTooltip: "버전이 고정되어 일괄 업데이트 시 건너뜁니다"
-  lockedSkippedHint: "버전이 고정된 모드 {count}개를 건너뛰었습니다"
+  lockVersion: '버전 고정'
+  unlockVersion: '버전 고정 해제'
+  versionLockedTooltip: '버전이 고정되어 일괄 업데이트 시 건너뜁니다'
+  lockedSkippedHint: '버전이 고정된 모드 {count}개를 건너뛰었습니다'
   collapseAllGroups: 모든 그룹 접기
   acceptVersion: '{version} 적용'
   applyGroupRules: 저장된 그룹 규칙 적용
@@ -1002,16 +1002,16 @@ modFilter:
   hasUpdateOnly: 업데이트가 있는 모드만 표시
   incompatibleOnly: 호환 불가/의존성 누락 모드만 표시
   unusedOnly: 사용되지 않는 라이브러리 모드만 표시
-  vendor: "출처"
-  vendorCurseforge: "CurseForge 모드만 표시"
-  vendorCurseforgeOnly: "CurseForge에만 있는 모드만 표시 (Modrinth 제외)"
-  vendorCurseforgeOnlyLabel: "CurseForge 전용"
-  vendorLocal: "로컬 또는 출처 불명 모드만 표시"
-  vendorLocalLabel: "로컬"
-  vendorModrinth: "Modrinth 모드만 표시"
+  vendor: '출처'
+  vendorCurseforge: 'CurseForge 모드만 표시'
+  vendorCurseforgeOnly: 'CurseForge에만 있는 모드만 표시 (Modrinth 제외)'
+  vendorCurseforgeOnlyLabel: 'CurseForge 전용'
+  vendorLocal: '로컬 또는 출처 불명 모드만 표시'
+  vendorLocalLabel: '로컬'
+  vendorModrinth: 'Modrinth 모드만 표시'
 modInstall:
-  updateModLoader: "모드 로더도 함께 업데이트"
-  updateModLoaderCustomVersion: "사용자 지정 버전을 사용 중이므로 건너뜁니다"
+  updateModLoader: '모드 로더도 함께 업데이트'
+  updateModLoaderCustomVersion: '사용자 지정 버전을 사용 중이므로 건너뜁니다'
   archived: '{name}이(가) 보관되었습니다. 제작자가 프로젝트를 보관 해제하기로 결정하지 않는 한 {name}은(는) 더 이상 업데이트를 받지 않습니다.'
   autoUpgrade:
     description: Minecraft 버전을 변경했습니다. 호환되는 모드를 자동으로 Minecraft {version}에 맞는 버전으로 업데이트하시겠습니까?
@@ -1089,7 +1089,7 @@ modpack:
   modpackVersionHint: '시맨틱 버전 문자열 (예: 1.0.0). +를 사용하여 패치/마이너 증가'
   modrinthProject: Modrinth 프로젝트
   selectDefaultFiles: 기본 파일 선택
-  autoSelectServerCompatible: "서버 호환 파일 자동 선택"
+  autoSelectServerCompatible: '서버 호환 파일 자동 선택'
   selectAllFiles: 모든 파일 선택
   deselectAllFiles: 모든 파일 선택 해제
   bindProject: 프로젝트 연결
@@ -1179,8 +1179,8 @@ modpackImportConfirm:
   description: 런처에 파일을 드롭한 것을 감지했습니다. 모드팩을 가져오려는 중인가요?
   title: 모드팩을 가져오려는 중인가요?
 modpackUpdateOrCreate:
-  pickTarget: "또는 이 모드팩으로 기존 인스턴스를 바로 업데이트:"
-  selectInstance: "업데이트할 인스턴스 선택"
+  pickTarget: '또는 이 모드팩으로 기존 인스턴스를 바로 업데이트:'
+  selectInstance: '업데이트할 인스턴스 선택'
   createNew: 새로 만들기
   description: 이 모드팩의 인스턴스 "{name}"이(가) 이미 존재합니다. 업데이트하시겠습니까, 아니면 새로 만드시겠습니까?
   title: 인스턴스가 이미 존재합니다
@@ -1294,7 +1294,7 @@ modrinth:
     required: 필수
     unsupported: 미지원
     all: 전체
-    curseforgeHint: "Modrinth 결과에만 적용됩니다. CurseForge는 client/server 정보를 제공하지 않습니다."
+    curseforgeHint: 'Modrinth 결과에만 적용됩니다. CurseForge는 client/server 정보를 제공하지 않습니다.'
   externalResources: 외부 리소스
   featuredVersions: 추천 버전
   followedProjects: 팔로우한 프로젝트
@@ -1365,7 +1365,7 @@ multiplayer:
   billing: 결제
   billingDescription: 릴레이 액세스, Together Home 플랜 및 결제를 관리합니다.
   billingError: Together 결제를 불러오지 못했습니다. 잠시 후 다시 시도하세요.
-  topUpBelowMinimum: "최소 충전 금액은 $5.00입니다."
+  topUpBelowMinimum: '최소 충전 금액은 $5.00입니다.'
   buyTogether: Together 구매
   cancelTogether: 플랜 취소
   checkout: Waffo 결제 열기
@@ -1451,33 +1451,33 @@ multiplayer:
   relayAllowanceSummary: 이번 주기에 {total} 중 {remaining} 남음
   relayServiceAvailable: XMCL Together 릴레이 서비스 사용 가능
   waitingForMaster: 방장이 다시 연결되기를 기다리는 중
-  togetherTagline: "친구들과 Minecraft 플레이"
-  p2pSettingsSubtitle: "WebRTC 전송, 릴레이 및 로컬 포트 포워딩"
-  subscriptionsTitle: "구독"
-  notSubscribed: "구독 안 함"
-  openP2p: "P2P 열기"
-  openServers: "서버 열기"
-  billingServersCount: "{count}개 활성"
-  billingServersMonthlySpend: "월 기본 {amount} + 실행 시간당 과금"
-  billingServersNone: "활성 클라우드 서버가 아직 없습니다."
-  billingAiTroubleshootingTitle: "AI 문제 해결"
-  billingAiTroubleshootingRemaining: "무료 {remaining} / {included}건 남음"
-  billingAiTroubleshootingHint: "문제당 대화 턴 무제한. 초과 시 잔액에서 사용량만큼 차감됩니다."
-  p2pQuickDiagLabel: "빠른 AI 진단:"
-  p2pDiagCantConnect: "P2P 연결 안 됨"
-  p2pDiagFriendCantJoin: "친구가 방에 못 들어옴"
-  p2pDiagHighPingRelay: "높은 핑 / 릴레이 오류"
-  billingSourceWaffo: "Waffo Auto-Renew"
-  billingSourceWallet: "Wallet"
-  cancelsAtPeriodEnd: "Cancels at period end"
-  reactivateTogether: "Reactivate"
-  subscribeAutoRenew: "Subscribe ({price}/mo Auto-Renew)"
-  autoRenewMethodsHint: "Card, Apple Pay, or Google Pay. Cancel anytime."
-  oneTimePassLabel: "One-Time Pass"
-  passOptionLabel: "{months} mo · {price}"
-  buyOneTimePassCta: "Buy Pass ({price})"
-  oneTimePassMethodsHint: "Supports WeChat Pay & Card — no $5 wallet minimum."
-  payFromWallet: "Pay from wallet ({price})"
+  togetherTagline: '친구들과 Minecraft 플레이'
+  p2pSettingsSubtitle: 'WebRTC 전송, 릴레이 및 로컬 포트 포워딩'
+  subscriptionsTitle: '구독'
+  notSubscribed: '구독 안 함'
+  openP2p: 'P2P 열기'
+  openServers: '서버 열기'
+  billingServersCount: '{count}개 활성'
+  billingServersMonthlySpend: '월 기본 {amount} + 실행 시간당 과금'
+  billingServersNone: '활성 클라우드 서버가 아직 없습니다.'
+  billingAiTroubleshootingTitle: 'AI 문제 해결'
+  billingAiTroubleshootingRemaining: '무료 {remaining} / {included}건 남음'
+  billingAiTroubleshootingHint: '문제당 대화 턴 무제한. 초과 시 잔액에서 사용량만큼 차감됩니다.'
+  p2pQuickDiagLabel: '빠른 AI 진단:'
+  p2pDiagCantConnect: 'P2P 연결 안 됨'
+  p2pDiagFriendCantJoin: '친구가 방에 못 들어옴'
+  p2pDiagHighPingRelay: '높은 핑 / 릴레이 오류'
+  billingSourceWaffo: 'Waffo Auto-Renew'
+  billingSourceWallet: 'Wallet'
+  cancelsAtPeriodEnd: 'Cancels at period end'
+  reactivateTogether: 'Reactivate'
+  subscribeAutoRenew: 'Subscribe ({price}/mo Auto-Renew)'
+  autoRenewMethodsHint: 'Card, Apple Pay, or Google Pay. Cancel anytime.'
+  oneTimePassLabel: 'One-Time Pass'
+  passOptionLabel: '{months} mo · {price}'
+  buyOneTimePassCta: 'Buy Pass ({price})'
+  oneTimePassMethodsHint: 'Supports WeChat Pay & Card — no $5 wallet minimum.'
+  payFromWallet: 'Pay from wallet ({price})'
 myStuff: 내 자료
 natType:
   blocked: 차단됨
@@ -1594,7 +1594,7 @@ save:
   independent: 인스턴스가 독립적인 저장된 월드 폴더를 사용함
   launchOnStartupUnsupported: Minecraft 1.20+가 필요합니다. 이 인스턴스는 {version}입니다.
   pinnedHeader: '고정됨: {name}'
-  launchTargetHint: "시작 시 이 월드로 바로 들어갑니다"
+  launchTargetHint: '시작 시 이 월드로 바로 들어갑니다'
   launchClient: '고정 해제'
   pinWorld: 시작 시 이 월드로 바로 들어가기
   unpinWorld: 시작 시 이 월드로 들어가지 않기
@@ -1789,15 +1789,15 @@ server:
   expectedVersions: 지원되는 버전
   export: 서버 내보내기
   exportNoFilesHint: 서버 파일을 찾을 수 없습니다. 일부 파일을 생성하려면 로컬에서 서버를 한 번 실행해 보세요.
-  exportStandaloneHint: "아직 사용자 지정 서버 덮어쓰기 파일이 없습니다 — 내보내기 시 이 인스턴스의 서버 호환 파일 {count}개가 포함됩니다."
+  exportStandaloneHint: '아직 사용자 지정 서버 덮어쓰기 파일이 없습니다 — 내보내기 시 이 인스턴스의 서버 호환 파일 {count}개가 포함됩니다.'
   exportOption: 서버 내보내기 옵션
   exportSSHAuthenticationFailed: 모든 인증 방법이 실패했습니다. 사용자 이름/비밀번호 또는 개인 키를 확인하세요.
   exportSSHOptions: SSH 옵션
   exportSSHPrivateKeyPath: SSH 개인 키 경로
   exportSSHRemotePath: 원격 서버 경로
   exportToFolder: 폴더로 내보내기
-  exportToZip: "서버 ZIP 내보내기"
-  syncMods: "모드 동기화"
+  exportToZip: '서버 ZIP 내보내기'
+  syncMods: '모드 동기화'
   filterVersion: 서버가 응답한 마인크래프트 버전 필터
   host: 호스트
   hostHint: 서버의 호스트(포트 포함)
@@ -1930,8 +1930,8 @@ server:
   version: 서버가 요구하는 버전
   versionHint: 핑을 보낼 마인크래프트 버전
   worldPreserve: 대상 서버 월드 보존
-  targetTogether: "XMCL Together"
-  targetTogetherHint: "XMCL Together 관리형 클라우드 서버 — 이 인스턴스의 모드팩을 배포하고 실행 중일 때만 요금을 지불합니다."
+  targetTogether: 'XMCL Together'
+  targetTogetherHint: 'XMCL Together 관리형 클라우드 서버 — 이 인스턴스의 모드팩을 배포하고 실행 중일 때만 요금을 지불합니다.'
   closeWhileRunningTitle: 서버가 계속 실행 중입니다
   closeWhileRunningBody: 전용 서버가 계속 실행 중입니다. 지금 종료하면 서버가 백그라운드에서 계속 실행되며, 런처를 다시 열어도 관리할 수 없게 됩니다. 시스템 작업 관리자 등을 통해 수동으로 중지해야 합니다.
   closeWhileRunningQuit: 그래도 종료
@@ -1940,7 +1940,7 @@ server:
   installPack: '서버 설치'
   versionsTab: 버전
   upstreamStatusUpToDate: 최신 상태
-  upstreamStatusUpdateAvailable: "업데이트 가능"
+  upstreamStatusUpdateAvailable: '업데이트 가능'
   viewVersions: 버전 목록 보기
   command: '서버 명령'
   sendCommand: '전송'
@@ -1966,7 +1966,7 @@ server:
   statusOffline: 오프라인
   statusUnknown: 아직 확인하지 않음
   statusPlayers: 플레이어 {online}/{max}명
-  statusLatency: "{ms} ms"
+  statusLatency: '{ms} ms'
   statusRefresh: 상태 새로 고침
   processExited: '서버 프로세스가 종료되었습니다 ({status}).'
   packVersionsHint: '서버가 설치되어 시작할 준비가 되었습니다.'
@@ -2002,7 +2002,7 @@ setting:
     loadConfirmMessage: 저장된 테마를 불러오면 현재 테마가 교체됩니다. 필요하면 백업하세요.
     loadTheme: 테마 불러오기
   about: 정보
-  aboutHint: "업데이트 확인, 라이선스 정보, 기여자 크레딧."
+  aboutHint: '업데이트 확인, 라이선스 정보, 기여자 크레딧.'
   aboutBmclDescription: BMCL API는 중국 본토의 사용자를 위한 편리한 다운로드를 제공합니다.
   aboutContributors: 🧑‍💻 기여자 🧑‍💻
   aboutDenoDescription: XMCL은 서버리스 JavaScript 애플리케이션을 위해 Deno Deploy의 간편한 플랫폼을 활용합니다.
@@ -2092,7 +2092,7 @@ setting:
   exportSettings: 설정 내보내기
   exportSettingsHint: 현재 설정을 파일로 저장.
   general: 일반
-  generalHint: "런처 언어, 저장 위치, 삭제 동작, 샌드박스, 개발자 옵션."
+  generalHint: '런처 언어, 저장 위치, 삭제 동작, 샌드박스, 개발자 옵션.'
   githubRelease: Github 릴리스
   globalJava: 선호하는 Java
   globalJavaHint: 자동 모드에서 이 Java를 먼저 시도하고, 게임 버전과 호환되지 않을 때만 자동 감지로 대체합니다.
@@ -2109,8 +2109,8 @@ setting:
       이 인스턴스에 대한 맞춤 테마를 활성화합니다.
       그러면 현재 전역 테마의 복사본이 생성됩니다.
     name: 인스턴스 테마
-  java: "Java"
-  javaHint: "기본 Java 런타임, 메모리 할당, JVM 인자."
+  java: 'Java'
+  javaHint: '기본 Java 런타임, 메모리 할당, JVM 인자.'
   javaInstaller:
     noCompatibleBuilds: 호환되는 Java 빌드를 찾을 수 없습니다.
     retry: 다시 시도
@@ -2166,8 +2166,8 @@ setting:
   migrateFromOther: 다른 런처에서 가져오기
   minecraftOptions: Minecraft 옵션
   name: 전체 설정
-  network: "네트워크"
-  networkHint: "다운로드 미러, 프록시 설정, 동시 작업 제한."
+  network: '네트워크'
+  networkHint: '다운로드 미러, 프록시 설정, 동시 작업 제한.'
   newsPosition: 뉴스 섹션 이동
   officialWebsite: 공식 웹사이트
   particleMode:
@@ -2177,8 +2177,8 @@ setting:
     remove: 제거
     repulse: 밀어내기
   particleModeDescription: 파티클 클릭 동작 선택.
-  privacyPresence: "개인정보 및 프레즌스"
-  privacyPresenceDescription: "기기에서 외부로 나가는 정보를 제어합니다: 텔레메트리, 스트리밍 개인정보, Discord Rich Presence."
+  privacyPresence: '개인정보 및 프레즌스'
+  privacyPresenceDescription: '기기에서 외부로 나가는 정보를 제어합니다: 텔레메트리, 스트리밍 개인정보, Discord Rich Presence.'
   quickLaunchSettings: 빠른 실행
   replaceNative: 시스템 라이브러리
   replaceNativeDescription: '기기의 아키텍처에 맞는 네이티브 라이브러리로 교체합니다. ARM 기기에서만 필요하며, ARM을 지원하지 않는 네이티브를 포함한 1.19 이전 마인크래프트 버전이 대상입니다.'
@@ -2245,8 +2245,8 @@ setting:
   sidebarDragNotchHint: 드래그하여 자유롭게 이동하거나 가장자리 근처에 놓아 도킹하세요.
   sidebarSectionTop: 상단 섹션
   sidebarSectionBottom: 하단 섹션
-  sidebarSectionEmpty: "이 섹션에 항목이 없습니다."
-  sidebarSectionEmptyTools: "추가 도구가 아직 활성화되지 않았습니다. {tab} 탭에서 활성화하세요."
+  sidebarSectionEmpty: '이 섹션에 항목이 없습니다.'
+  sidebarSectionEmptyTools: '추가 도구가 아직 활성화되지 않았습니다. {tab} 탭에서 활성화하세요.'
   sidebarMoveUp: 위로 이동
   sidebarMoveDown: 아래로 이동
   sidebarSwapSection: 다른 섹션으로 이동
@@ -2367,25 +2367,25 @@ setting:
   appImageAutoInstall: 종료 시 다운로드한 업데이트 설치
   appImageExternalUpdateHint: 앱 관리자로 설치한 경우 해당 관리자에서 업데이트하고 외부 모드를 유지하세요. 그렇지 않으면 기존 경로의 AppImage를 직접 교체하세요. 외부 모드에서 XMCL은 업데이트를 다운로드하거나 설치하지 않으며 앱 관리자 기록이나 데스크톱 항목도 변경하지 않습니다.
   appImageSelfUpdateHint: 앱 관리자가 아닌 사용자가 직접 관리하는 AppImage에만 자체 관리를 선택하세요. 내장 업데이트에는 파일 이름에 버전 번호가 없는 AppImage의 절대 경로가 필요합니다 (예를 들어 xmcl.AppImage). 이름에 0.73.0과 같은 버전이 포함되어 있다면 XMCL을 종료하고 파일 이름을 직접 변경한 다음 데스크톱 항목이 해당 고정 경로를 가리키도록 수정하고 다시 실행하세요. 그때까지 업데이트는 수동으로 해야 합니다. XMCL이 파일 이름을 대신 변경하지 않습니다. 모드를 변경한 후 업데이트를 다시 확인하세요.
-  themeExportZip: ".zip 내보내기"
+  themeExportZip: '.zip 내보내기'
   communityThemes:
-    title: "커뮤니티 테마"
-    description: "XMCL 커뮤니티가 만든 테마를 둘러보고 다운로드하여 적용하세요."
-    browse: "테마 찾아보기"
-    submit: "테마 제출"
-    searchPlaceholder: "이름, 작성자 또는 태그로 검색…"
-    allTags: "전체"
-    loading: "테마 불러오는 중…"
-    empty: "사용 가능한 커뮤니티 테마가 아직 없습니다."
-    noMatch: "필터와 일치하는 테마가 없습니다."
-    downloads: "다운로드 {count}회"
-    install: "설치 및 적용"
-    reapply: "다시 적용"
-    loadFailed: "테마를 불러오지 못했습니다."
-    installFailed: "테마를 설치하지 못했습니다."
-    sortDownloads: "다운로드순"
-    sortAscending: "A–Z"
-    sortDescending: "Z–A"
+    title: '커뮤니티 테마'
+    description: 'XMCL 커뮤니티가 만든 테마를 둘러보고 다운로드하여 적용하세요.'
+    browse: '테마 찾아보기'
+    submit: '테마 제출'
+    searchPlaceholder: '이름, 작성자 또는 태그로 검색…'
+    allTags: '전체'
+    loading: '테마 불러오는 중…'
+    empty: '사용 가능한 커뮤니티 테마가 아직 없습니다.'
+    noMatch: '필터와 일치하는 테마가 없습니다.'
+    downloads: '다운로드 {count}회'
+    install: '설치 및 적용'
+    reapply: '다시 적용'
+    loadFailed: '테마를 불러오지 못했습니다.'
+    installFailed: '테마를 설치하지 못했습니다.'
+    sortDownloads: '다운로드순'
+    sortAscending: 'A–Z'
+    sortDescending: 'Z–A'
 settingLabel:
   global: 전체
   globalHint: 이 설정은 모든 인스턴스에 적용됩니다.
@@ -2539,15 +2539,15 @@ shaderPack:
   noPacksInstalled: 설치된 셰이더 팩이 없습니다.
   'off': 끄기
   translate:
-    badge: "번역됨"
-    dirInstance: "이 인스턴스"
-    dirShared: "이 인스턴스와 공유 폴더"
-    shareLinkedHint: "이 인스턴스는 이미 shaderpacks 폴더를 공유 중이므로 복사본이 해당 폴더에 직접 저장됩니다."
-    shareLocalHint: "선택 해제 — 복사본이 이 인스턴스의 shaderpacks 폴더에만 저장됩니다."
-    shareNotLinkedHint: "선택 — 다른 인스턴스에서도 사용할 수 있도록 공유 폴더에 추가 복사본을 만듭니다. 이 인스턴스 목록에도 계속 표시됩니다."
-    shareTitle: "번역된 셰이더 팩 공유 폴더에 공유"
-    writtenTo: "{dir}에 {count}개의 새 번역으로 {file} 생성됨"
-    disclosure: "시작하면 셰이더 팩의 누락된 언어 항목이 설정된 AI 제공업체로 전송됩니다. 원본은 변경되지 않습니다. 게임에서 번역된 ZIP을 선택해 사용하세요. 다시 번역하면 같은 이름의 복사본을 덮어씁니다."
+    badge: '번역됨'
+    dirInstance: '이 인스턴스'
+    dirShared: '이 인스턴스와 공유 폴더'
+    shareLinkedHint: '이 인스턴스는 이미 shaderpacks 폴더를 공유 중이므로 복사본이 해당 폴더에 직접 저장됩니다.'
+    shareLocalHint: '선택 해제 — 복사본이 이 인스턴스의 shaderpacks 폴더에만 저장됩니다.'
+    shareNotLinkedHint: '선택 — 다른 인스턴스에서도 사용할 수 있도록 공유 폴더에 추가 복사본을 만듭니다. 이 인스턴스 목록에도 계속 표시됩니다.'
+    shareTitle: '번역된 셰이더 팩 공유 폴더에 공유'
+    writtenTo: '{dir}에 {count}개의 새 번역으로 {file} 생성됨'
+    disclosure: '시작하면 셰이더 팩의 누락된 언어 항목이 설정된 AI 제공업체로 전송됩니다. 원본은 변경되지 않습니다. 게임에서 번역된 ZIP을 선택해 사용하세요. 다시 번역하면 같은 이름의 복사본을 덮어씁니다.'
 shared:
   clear: 지우기
   open: '열기'
@@ -2572,8 +2572,8 @@ shared:
   installed: 설치됨
   keepSelected: 선택된 것 유지
   manage: 관리
-  more: "더 보기"
-  clearAll: "모두 지우기"
+  more: '더 보기'
+  clearAll: '모두 지우기'
   name: 이름
   next: 다음
   'no': 아니오
@@ -2583,7 +2583,7 @@ shared:
   refresh: 새로고침
   remove: 제거
   search: 찾다
-  select: "선택"
+  select: '선택'
   server: 서버
   showInFolder: 폴더에서 보기
   skipForNow: 지금은 건너뛰기
@@ -2762,13 +2762,13 @@ tutorial:
   settings:
     javaDescription: 기본 Java 런타임, 선호하는 Java 제공업체, 메모리 할당 및 JVM 실행 인수를 설정합니다. 여기에서 다양한 제공업체의 Java를 설치할 수도 있습니다.
     navDescription: 일반, 모양, 전역 게임 설정, 네트워크 설정 간을 전환합니다.
-    generalDescription: "언어, 데이터 디렉터리, 삭제 동작, 프로세스 샌드박스, 개발자 옵션을 구성합니다."
-    agentControlDescription: "MCP 서버를 활성화하고 포트와 엔드포인트를 설정한 뒤 AI 공급자를 연결합니다."
+    generalDescription: '언어, 데이터 디렉터리, 삭제 동작, 프로세스 샌드박스, 개발자 옵션을 구성합니다.'
+    agentControlDescription: 'MCP 서버를 활성화하고 포트와 엔드포인트를 설정한 뒤 AI 공급자를 연결합니다.'
     appearanceDescription: 테마, 배경 화면, 테마 색상 및 레이아웃 스타일을 사용자 정의합니다.
-    backupDescription: "설정과 인스턴스의 백업을 만들거나 파일에서 복원합니다."
+    backupDescription: '설정과 인스턴스의 백업을 만들거나 파일에서 복원합니다.'
     globalDescription: 기본 Java 런타임, 메모리 할당량 및 JVM 인수를 설정합니다.
     networkDescription: 다운로드 미러, 프록시 설정 및 동시 작업 제한을 구성합니다.
-    privacyPresenceDescription: "텔레메트리, 스트리밍 모드, Discord Rich Presence를 한곳에서 관리하세요."
+    privacyPresenceDescription: '텔레메트리, 스트리밍 모드, Discord Rich Presence를 한곳에서 관리하세요.'
   shaderpack:
     searchTitle: 셰이더팩 검색
     searchDescription: Modrinth, CurseForge 또는 로컬 캐시에서 셰이더를 검색합니다.
@@ -2800,11 +2800,11 @@ upstream:
   serverFile: 서버 파일
   update: 업데이트
 user:
-  demo: "체험판"
-  demoHint: "이 Microsoft 계정으로 정식 버전을 플레이하려면 Minecraft를 구매해야 합니다. 그전까지는 체험판 모드로 실행됩니다."
-  demoSubtitle: "Minecraft를 구매해 주세요"
-  demoLoginBody: "이 Microsoft 계정은 Minecraft를 보유하고 있지 않습니다. 게임이 체험판 모드로 실행됩니다. 구매 후 계정을 새로고침하면 정식 버전을 사용할 수 있습니다."
-  demoLoginTitle: "체험판 계정으로 로그인됨"
+  demo: '체험판'
+  demoHint: '이 Microsoft 계정으로 정식 버전을 플레이하려면 Minecraft를 구매해야 합니다. 그전까지는 체험판 모드로 실행됩니다.'
+  demoSubtitle: 'Minecraft를 구매해 주세요'
+  demoLoginBody: '이 Microsoft 계정은 Minecraft를 보유하고 있지 않습니다. 게임이 체험판 모드로 실행됩니다. 구매 후 계정을 새로고침하면 정식 버전을 사용할 수 있습니다.'
+  demoLoginTitle: '체험판 계정으로 로그인됨'
   accessToken: 액세스 토큰
   authMode: 인증 서비스
   authService: 인증 서비스
@@ -2936,41 +2936,41 @@ migrateMinecraft:
 reinstall:
   name: '{version} 재설치'
 agent:
-  bubbleQuickReply: "답장"
-  bubbleQuickReplyPlaceholder: "빠른 답장… (Enter 전송, Esc 닫기)"
-  bubbleQuickReplySend: "답장 보내기"
-  bubbleReply: "채팅 열기"
-  createSkinTitle: "AI로 스킨 디자인하기"
-  createSkinDesc: "원하는 스타일을 설명하거나 현재 스킨을 리믹스하세요. Classic(4px) 및 Slim(3px) 3D 외층을 지원합니다."
-  createSkinCta: "AI로 디자인"
-  createSkinPrompt: "나만의 Minecraft 플레이어 스킨을 디자인해 주세요. 원하는 테마, 팔 모델(Classic 또는 Slim), 색상, 의상 디테일을 먼저 물어봐 주세요."
-  createSkinChipNew: "새 커스텀 스킨"
-  createSkinChipRemix: "내 스킨 리믹스"
-  createSkinRemixPrompt: "현재 내 Minecraft 스킨을 불러와서 별도 레이어에 새 의상이나 액세서리를 함께 꾸며 주세요."
-  createBlueprintTitle: "AI로 설계도 만들기"
-  createBlueprintDesc: "집, 탑 또는 장면을 설명하면 AI가 3D 미리보기 및 내보내기가 가능한 복셀 설계도를 생성합니다."
-  createBlueprintCta: "AI로 만들기"
-  createBlueprintPrompt: "Minecraft 복셀 건축 설계도를 만들고 싶어요. 원하는 건물 종류, 스타일, 크기를 먼저 물어봐 주세요."
-  createBlueprintChipHouse: "아늑한 오두막"
-  createBlueprintHousePrompt: "박공지붕, 랜턴 현관, 실내 가구가 있는 아늑한 중세 목재·석재 오두막 설계도를 만들어 주세요."
-  createBlueprintChipTower: "돌 감시탑"
-  createBlueprintTowerPrompt: "나선형 계단, 성가퀴, 빛나는 랜턴이 있는 중세 돌 감시탑 설계도를 만들어 주세요."
-  createResourcePackTitle: "AI로 모델 및 리소스 팩 만들기"
-  createResourcePackDesc: "커스텀 3D 블록, 아이템 또는 리텍스처를 디자인하고 활성화된 리소스 팩으로 바로 내보냅니다."
-  createResourcePackCta: "AI로 만들기"
-  createResourcePackPrompt: "3D 모델이나 픽셀 텍스처가 포함된 커스텀 Minecraft 리소스 팩을 만들고 싶어요. 어떤 아이템이나 블록을 디자인할지 물어봐 주세요."
-  createResourcePackChipModel: "커스텀 3D 아이템"
-  createResourcePackModelPrompt: "커스텀 3D Minecraft 아이템 또는 블록 모델을 디자인하고 이 인스턴스의 리소스 팩으로 내보내 주세요."
-  createResourcePackChipRetexture: "바닐라 리텍스처"
-  createResourcePackRetexturePrompt: "기존 바닐라 Minecraft 블록이나 아이템을 확인해 새 텍스처로 다시 그려 리소스 팩으로 만들어 주세요."
-  createDatapackTitle: "AI로 데이터 팩 및 구조물 만들기"
-  createDatapackDesc: "커스텀 아이템, 상호작용 블록 또는 자연 생성 구조물을 만들어 월드에 바로 적용합니다."
-  createDatapackCta: "AI로 만들기"
-  createDatapackPrompt: "내 월드를 위한 커스텀 Minecraft 데이터 팩이나 월드 구조물을 만들고 싶어요. 어떤 기능이나 구조물을 원하는지 물어봐 주세요."
-  createDatapackChipItem: "커스텀 아이템과 조합법"
-  createDatapackItemPrompt: "커스텀 모델 아이템과 조합법이 포함된 데이터 팩을 내 월드용으로 만들어 주세요."
-  createDatapackChipStructure: "자연 생성 구조물"
-  createDatapackStructurePrompt: "건축 설계도를 만들고 월드에 자연 생성되는 데이터 팩 구조물로 패키징해 주세요."
+  bubbleQuickReply: '답장'
+  bubbleQuickReplyPlaceholder: '빠른 답장… (Enter 전송, Esc 닫기)'
+  bubbleQuickReplySend: '답장 보내기'
+  bubbleReply: '채팅 열기'
+  createSkinTitle: 'AI로 스킨 디자인하기'
+  createSkinDesc: '원하는 스타일을 설명하거나 현재 스킨을 리믹스하세요. Classic(4px) 및 Slim(3px) 3D 외층을 지원합니다.'
+  createSkinCta: 'AI로 디자인'
+  createSkinPrompt: '나만의 Minecraft 플레이어 스킨을 디자인해 주세요. 원하는 테마, 팔 모델(Classic 또는 Slim), 색상, 의상 디테일을 먼저 물어봐 주세요.'
+  createSkinChipNew: '새 커스텀 스킨'
+  createSkinChipRemix: '내 스킨 리믹스'
+  createSkinRemixPrompt: '현재 내 Minecraft 스킨을 불러와서 별도 레이어에 새 의상이나 액세서리를 함께 꾸며 주세요.'
+  createBlueprintTitle: 'AI로 설계도 만들기'
+  createBlueprintDesc: '집, 탑 또는 장면을 설명하면 AI가 3D 미리보기 및 내보내기가 가능한 복셀 설계도를 생성합니다.'
+  createBlueprintCta: 'AI로 만들기'
+  createBlueprintPrompt: 'Minecraft 복셀 건축 설계도를 만들고 싶어요. 원하는 건물 종류, 스타일, 크기를 먼저 물어봐 주세요.'
+  createBlueprintChipHouse: '아늑한 오두막'
+  createBlueprintHousePrompt: '박공지붕, 랜턴 현관, 실내 가구가 있는 아늑한 중세 목재·석재 오두막 설계도를 만들어 주세요.'
+  createBlueprintChipTower: '돌 감시탑'
+  createBlueprintTowerPrompt: '나선형 계단, 성가퀴, 빛나는 랜턴이 있는 중세 돌 감시탑 설계도를 만들어 주세요.'
+  createResourcePackTitle: 'AI로 모델 및 리소스 팩 만들기'
+  createResourcePackDesc: '커스텀 3D 블록, 아이템 또는 리텍스처를 디자인하고 활성화된 리소스 팩으로 바로 내보냅니다.'
+  createResourcePackCta: 'AI로 만들기'
+  createResourcePackPrompt: '3D 모델이나 픽셀 텍스처가 포함된 커스텀 Minecraft 리소스 팩을 만들고 싶어요. 어떤 아이템이나 블록을 디자인할지 물어봐 주세요.'
+  createResourcePackChipModel: '커스텀 3D 아이템'
+  createResourcePackModelPrompt: '커스텀 3D Minecraft 아이템 또는 블록 모델을 디자인하고 이 인스턴스의 리소스 팩으로 내보내 주세요.'
+  createResourcePackChipRetexture: '바닐라 리텍스처'
+  createResourcePackRetexturePrompt: '기존 바닐라 Minecraft 블록이나 아이템을 확인해 새 텍스처로 다시 그려 리소스 팩으로 만들어 주세요.'
+  createDatapackTitle: 'AI로 데이터 팩 및 구조물 만들기'
+  createDatapackDesc: '커스텀 아이템, 상호작용 블록 또는 자연 생성 구조물을 만들어 월드에 바로 적용합니다.'
+  createDatapackCta: 'AI로 만들기'
+  createDatapackPrompt: '내 월드를 위한 커스텀 Minecraft 데이터 팩이나 월드 구조물을 만들고 싶어요. 어떤 기능이나 구조물을 원하는지 물어봐 주세요.'
+  createDatapackChipItem: '커스텀 아이템과 조합법'
+  createDatapackItemPrompt: '커스텀 모델 아이템과 조합법이 포함된 데이터 팩을 내 월드용으로 만들어 주세요.'
+  createDatapackChipStructure: '자연 생성 구조물'
+  createDatapackStructurePrompt: '건축 설계도를 만들고 월드에 자연 생성되는 데이터 팩 구조물로 패키징해 주세요.'
   accessRequiredHint: 기본 제공 에이전트를 사용하려면 XMCL을 구독하거나 설정에서 자체 AI 제공자를 구성하세요.
   subscribeXmcl: XMCL 구독
   callingTool: '{name} 호출 중…'
@@ -3028,11 +3028,11 @@ agent:
     resourcepack: 리소스 팩
     shader: 셰이더 팩
   marketResultCount: '{count}개 결과'
-  preview3dBlock: "블록"
-  preview3dGui: "GUI"
-  preview3dThirdPerson: "3인칭"
-  preview3dFirstPerson: "1인칭"
-  aiBalanceInsufficient: "추가 AI 문제 해결을 위한 XMCL Together 잔액이 부족합니다. 멀티플레이 → 결제에서 충전해 주세요."
+  preview3dBlock: '블록'
+  preview3dGui: 'GUI'
+  preview3dThirdPerson: '3인칭'
+  preview3dFirstPerson: '1인칭'
+  aiBalanceInsufficient: '추가 AI 문제 해결을 위한 XMCL Together 잔액이 부족합니다. 멀티플레이 → 결제에서 충전해 주세요.'
 difficulty:
   easy: 쉬움
   hard: 어려움
@@ -3574,335 +3574,334 @@ shareProfile:
   overwriteWithCurrent: '"{name}"으로 덮어쓰기 업데이트'
   listFailed: '공유 프로필 목록을 불러오지 못했습니다.'
 dedicatedServer:
-  remoteModsCount: "CDN 모드 {count}개"
-  bundleSize: "경량 번들 {size}"
-  syncModpack: "모드팩 배포"
-  syncDone: "동기화됨: 서버 직접 다운로드 모드 {remote}개 · 번들 파일 {bundled}개 ({size})."
-  syncError: "전용 서버에 모드팩을 배포하지 못했습니다."
-  tabTitle: "전용 서버"
-  title: "전용 서버"
-  previewBadge: "미리보기"
-  description: "플레이할 때 전용 클라우드 VM을 생성하고, 중지하면 월드를 스냅샷으로 저장한 뒤 시간당 과금을 일시 중지합니다."
-  availableOffers: "이용 가능한 전용 플랜"
-  perMonth: "/ 월"
-  perHourShort: "/시간"
-  hourlyRate: "+ {hourly} / 실행 시간 · 최소 {hours}시간 과금"
-  weeklyValuePitch: "주 {hours}시간 플레이 시 월 약 {price}"
-  valuePropEyebrow: "플레이한 만큼만 결제"
-  valuePropTitle: "실제로 플레이한 시간만 결제하세요"
-  valuePropDescription: "아무도 접속하지 않아도 24시간 요금이 부과되는 일반 월정액 서버 호스트와 달리, 저렴한 월 기본료로 월드를 안전하게 보관하고 친구들과 플레이할 때만 시간당 요금이 부과되어 주 몇 시간 플레이할 때 훨씬 경제적입니다."
-  valuePropStart: "원할 때 즉시 시작"
-  valuePropPause: "무인 시 자동 일시정지 및 과금 중단"
-  valuePropWorld: "월드 안전 보관"
-  weeklySavings: "일반 월정액 서버 대비 월 약 {savings} 절약"
-  tierPitchCamp: "바닐라 및 가벼운~중간 모드팩을 즐기는 소규모 친구 그룹에 적합"
-  tierPitchLodge: "일반적인 인기 모드팩에 균형 잡힌 성능 제공"
-  tierPitchVillage: "대형 모드팩과 다인원 그룹을 위한 넉넉한 여유 성능"
-  tierRecommendedBadge: "가장 인기"
-  lodgeBrandTitle: "Together Lodge"
-  lodgeBrandSubtitle: "Pay-as-you-play dedicated cloud server with saved worlds & one-click modpack deployment."
-  expectedPlayersLabel: "Expected players"
-  expectedPlayersHint: "Pick your group size — specs scale automatically."
-  expectedPlayersRange: "{range} players"
-  playerTierCampShort: "Vanilla & light mods"
-  playerTierLodgeShort: "Modded & standard"
-  playerTierVillageShort: "Heavy modpacks"
-  viewDistanceReady: "Up to {chunks}-chunk view"
-  maxPlayersReady: "Up to {count} max slots"
-  selectLodgeCta: "Configure Together Lodge"
-  namePlaceholder: "서버 이름 (선택 사항)"
-  create: "서버 만들기"
-  start: "서버 시작"
-  stop: "중지 및 저장"
-  generation: "{count}세대"
-  address: "서버 주소"
-  lastSaved: "최근 월드 스냅샷: {size} · {time}"
-  noSnapshotYet: "첫 시작 시 새 월드가 생성됩니다."
-  signInRequired: "전용 서버를 관리하려면 XMCL 계정으로 로그인하세요."
-  unavailable: "이 API 환경에서는 전용 서버가 활성화되지 않았습니다."
-  loadError: "전용 서버 목록을 불러오지 못했습니다."
-  createError: "전용 서버를 생성하지 못했습니다."
-  startError: "전용 서버를 시작하지 못했습니다."
-  startRateLimited: "서버 시작 시도가 너무 많습니다. 몇 분 후에 다시 시도해 주세요."
-  stopError: "전용 서버를 중지하지 못했습니다."
+  remoteModsCount: 'CDN 모드 {count}개'
+  bundleSize: '경량 번들 {size}'
+  syncModpack: '모드팩 배포'
+  syncDone: '동기화됨: 서버 직접 다운로드 모드 {remote}개 · 번들 파일 {bundled}개 ({size}).'
+  syncError: '전용 서버에 모드팩을 배포하지 못했습니다.'
+  tabTitle: '전용 서버'
+  title: '전용 서버'
+  previewBadge: '미리보기'
+  description: '플레이할 때 전용 클라우드 VM을 생성하고, 중지하면 월드를 스냅샷으로 저장한 뒤 시간당 과금을 일시 중지합니다.'
+  availableOffers: '이용 가능한 전용 플랜'
+  perMonth: '/ 월'
+  perHourShort: '/시간'
+  hourlyRate: '+ {hourly} / 실행 시간 · 최소 {hours}시간 과금'
+  weeklyValuePitch: '주 {hours}시간 플레이 시 월 약 {price}'
+  valuePropEyebrow: '플레이한 만큼만 결제'
+  valuePropTitle: '실제로 플레이한 시간만 결제하세요'
+  valuePropDescription: '아무도 접속하지 않아도 24시간 요금이 부과되는 일반 월정액 서버 호스트와 달리, 저렴한 월 기본료로 월드를 안전하게 보관하고 친구들과 플레이할 때만 시간당 요금이 부과되어 주 몇 시간 플레이할 때 훨씬 경제적입니다.'
+  valuePropStart: '원할 때 즉시 시작'
+  valuePropPause: '무인 시 자동 일시정지 및 과금 중단'
+  valuePropWorld: '월드 안전 보관'
+  weeklySavings: '일반 월정액 서버 대비 월 약 {savings} 절약'
+  tierPitchCamp: '바닐라 및 가벼운~중간 모드팩을 즐기는 소규모 친구 그룹에 적합'
+  tierPitchLodge: '일반적인 인기 모드팩에 균형 잡힌 성능 제공'
+  tierPitchVillage: '대형 모드팩과 다인원 그룹을 위한 넉넉한 여유 성능'
+  tierRecommendedBadge: '가장 인기'
+  lodgeBrandTitle: 'Together Lodge'
+  lodgeBrandSubtitle: 'Pay-as-you-play dedicated cloud server with saved worlds & one-click modpack deployment.'
+  expectedPlayersLabel: 'Expected players'
+  expectedPlayersHint: 'Pick your group size — specs scale automatically.'
+  expectedPlayersRange: '{range} players'
+  playerTierCampShort: 'Vanilla & light mods'
+  playerTierLodgeShort: 'Modded & standard'
+  playerTierVillageShort: 'Heavy modpacks'
+  viewDistanceReady: 'Up to {chunks}-chunk view'
+  maxPlayersReady: 'Up to {count} max slots'
+  selectLodgeCta: 'Configure Together Lodge'
+  namePlaceholder: '서버 이름 (선택 사항)'
+  create: '서버 만들기'
+  start: '서버 시작'
+  stop: '중지 및 저장'
+  generation: '{count}세대'
+  address: '서버 주소'
+  lastSaved: '최근 월드 스냅샷: {size} · {time}'
+  noSnapshotYet: '첫 시작 시 새 월드가 생성됩니다.'
+  signInRequired: '전용 서버를 관리하려면 XMCL 계정으로 로그인하세요.'
+  unavailable: '이 API 환경에서는 전용 서버가 활성화되지 않았습니다.'
+  loadError: '전용 서버 목록을 불러오지 못했습니다.'
+  createError: '전용 서버를 생성하지 못했습니다.'
+  startError: '전용 서버를 시작하지 못했습니다.'
+  startRateLimited: '서버 시작 시도가 너무 많습니다. 몇 분 후에 다시 시도해 주세요.'
+  stopError: '전용 서버를 중지하지 못했습니다.'
   stage:
-    idle: "일시 중지됨"
-    creating: "VM 생성 중"
-    bootstrapping: "런타임 설치 중"
-    enrolled: "Minecraft 시작 중"
-    ready: "온라인"
-    stopping: "중지 및 저장 중"
-    saved: "VM 해제 중"
-    releasing: "요금 정산 중"
-    released: "일시 중지됨"
-    failed: "확인 필요"
+    idle: '일시 중지됨'
+    creating: 'VM 생성 중'
+    bootstrapping: '런타임 설치 중'
+    enrolled: 'Minecraft 시작 중'
+    ready: '온라인'
+    stopping: '중지 및 저장 중'
+    saved: 'VM 해제 중'
+    releasing: '요금 정산 중'
+    released: '일시 중지됨'
+    failed: '확인 필요'
   stageHint:
-    idle: "월드가 클라우드에 안전하게 보관되어 있습니다. 시간당 요금은 일시 중지되었습니다."
-    creating: "선택한 리전에 전용 클라우드 VM을 할당하고 있습니다…"
-    bootstrapping: "강화된 런타임을 설치하고 서버 에이전트를 검증하고 있습니다…"
-    enrolled: "서버 파일을 불러오고 최신 월드 스냅샷을 복원하고 있습니다…"
-    ready: "전용 서버가 온라인 상태입니다. 아래 주소를 복사해 Minecraft에서 접속하세요."
-    stopping: "Minecraft를 안전하게 종료하고 검증된 월드 스냅샷을 업로드하고 있습니다…"
-    saved: "월드 스냅샷이 검증되었습니다. 클라우드 VM을 해제하고 있습니다…"
-    releasing: "VM 해제를 확인하고 실행 요금을 정산하고 있습니다…"
-    released: "월드가 클라우드에 안전하게 보관되어 있습니다. 시간당 요금은 일시 중지되었습니다."
-    failed: "시작이 완료되지 않았습니다. 준비 전 예약 금액은 자동으로 전액 환불됩니다."
-  regionLabel: "서버 리전"
-  nearestBadge: "가장 가까움"
-  autoSelectedNearest: "가장 가까운 리전이 자동 선택됨"
-  switchToNearest: "가장 가까운 리전으로 전환 ({region})"
-  regionMapHint: "가장 낮은 지연 시간을 위해 플레이어와 가까운 리전을 선택하세요."
-  comingSoon: "곧 출시"
-  regionUnavailableHint: "이 리전은 현재 프로비저닝 중이며 곧 열립니다."
-  myServers: "내 서버"
-  railSummaryTitle: "서버 요약"
-  railActiveCount: "실행 중"
-  railRunningRatio: "{running} / {total}"
-  railMonthlyBase: "월 기본 요금"
-  railRunningHourly: "현재 시간당 요금"
-  railTopUpOrBilling: "충전 / 결제"
-  cpuLabel: "CPU"
-  memoryLabel: "RAM"
-  storageQuota: "{size} GiB 월드 저장 공간"
-  selectPlan: "플랜 선택"
-  createDialogTitle: "서버 구성"
-  nameLabel: "서버 이름"
-  subdomainLabel: "서버 도메인"
-  subdomainPlaceholder: "your-server"
-  subdomainDialogHint: "서버가 온라인 상태가 되면 친구들이 이 주소로 바로 접속할 수 있습니다."
-  subdomainEdit: "도메인 편집"
-  subdomainSet: "도메인 설정"
-  subdomainSave: "저장"
-  subdomainCancel: "취소"
-  subdomainTaken: "이 서브도메인은 이미 사용 중입니다(선착순). 다른 이름을 선택해 주세요."
-  subdomainReserved: "이 서브도메인은 예약되어 있습니다. 다른 이름을 선택해 주세요."
-  subdomainInvalid: "서브도메인은 소문자, 숫자 또는 하이픈을 사용한 3~32자여야 합니다."
-  subdomainUpdateError: "서버 도메인 업데이트에 실패했습니다."
-  connectionAddressLabel: "서버 주소 / IP"
-  addressPendingHint: "사용자 지정 도메인이 아직 없습니다 — 시작하면 IP가 표시되거나 지금 고정 도메인을 설정할 수 있습니다."
-  directIpShort: "직접 IP:"
-  signInTitle: "XMCL Together에 로그인"
-  goToTogether: "Together로 이동"
-  deployInstanceTitle: "이 인스턴스를 XMCL Together에 배포"
-  deployInstanceDescription: "요금제를 선택하여 전용 클라우드 서버를 생성하고 이 인스턴스의 모드팩을 바로 배포하세요."
-  linkExistingServer: "또는 할당되지 않은 기존 서버 연결:"
-  linkExistingServerAction: "서버 연결"
-  unbindInstance: "인스턴스 연결 해제"
-  selectServer: "서버 선택"
-  manageInTogether: "Together에서 관리"
-  configureInInstance: "인스턴스에서 구성"
-  console: "콘솔"
-  consoleTitle: "실시간 콘솔"
-  onlineCount: "{count}명 온라인"
-  onlinePlayersLabel: "접속 중인 플레이어:"
-  consoleLoading: "서버 로그를 불러오는 중…"
-  consoleEmpty: "아직 콘솔 출력이 없습니다."
-  consoleQuickCommands: "빠른 명령:"
-  consoleCommandPlaceholder: "명령어 입력 (예: /op <플레이어>, /whitelist add <플레이어>, /say …)"
-  consoleSend: "전송"
-  consoleLoadError: "콘솔 로그를 불러오지 못했습니다."
-  consoleCommandSent: "명령어 전송됨: {command}"
-  consoleCommandError: "명령어를 전송하지 못했습니다."
-  inspectLogs: "로그 확인"
-  settings: "설정"
-  settingsTitle: "서버 설정"
-  settingsNextStartHint: "게임플레이 속성 변경 사항은 다음 서버 시작 시 적용됩니다."
-  settingsSave: "설정 저장"
-  settingsSaveError: "서버 설정을 저장하지 못했습니다."
-  idleAutoStopLabel: "유휴 자동 중지 (분)"
-  idleAutoStopHint: "접속자가 없으면 자동으로 서버를 중지하고 월드를 저장합니다. 0으로 설정하면 비활성화됩니다."
-  idleAutoStopOff: "끄기"
-  idleAutoStopPreset: "{minutes}분"
-  motdLabel: "MOTD"
-  motdPlaceholder: "Minecraft 서버"
-  maxPlayersLabel: "최대 플레이어 수"
-  viewDistanceLabel: "시야 거리"
-  difficultyLabel: "난이도"
-  gamemodeLabel: "게임 모드"
-  onlineModeLabel: "온라인 모드"
-  pvpLabel: "PvP"
-  whitelistLabel: "화이트리스트"
+    idle: '월드가 클라우드에 안전하게 보관되어 있습니다. 시간당 요금은 일시 중지되었습니다.'
+    creating: '선택한 리전에 전용 클라우드 VM을 할당하고 있습니다…'
+    bootstrapping: '강화된 런타임을 설치하고 서버 에이전트를 검증하고 있습니다…'
+    enrolled: '서버 파일을 불러오고 최신 월드 스냅샷을 복원하고 있습니다…'
+    ready: '전용 서버가 온라인 상태입니다. 아래 주소를 복사해 Minecraft에서 접속하세요.'
+    stopping: 'Minecraft를 안전하게 종료하고 검증된 월드 스냅샷을 업로드하고 있습니다…'
+    saved: '월드 스냅샷이 검증되었습니다. 클라우드 VM을 해제하고 있습니다…'
+    releasing: 'VM 해제를 확인하고 실행 요금을 정산하고 있습니다…'
+    released: '월드가 클라우드에 안전하게 보관되어 있습니다. 시간당 요금은 일시 중지되었습니다.'
+    failed: '시작이 완료되지 않았습니다. 준비 전 예약 금액은 자동으로 전액 환불됩니다.'
+  regionLabel: '서버 리전'
+  nearestBadge: '가장 가까움'
+  autoSelectedNearest: '가장 가까운 리전이 자동 선택됨'
+  switchToNearest: '가장 가까운 리전으로 전환 ({region})'
+  regionMapHint: '가장 낮은 지연 시간을 위해 플레이어와 가까운 리전을 선택하세요.'
+  comingSoon: '곧 출시'
+  regionUnavailableHint: '이 리전은 현재 프로비저닝 중이며 곧 열립니다.'
+  myServers: '내 서버'
+  railSummaryTitle: '서버 요약'
+  railActiveCount: '실행 중'
+  railRunningRatio: '{running} / {total}'
+  railMonthlyBase: '월 기본 요금'
+  railRunningHourly: '현재 시간당 요금'
+  railTopUpOrBilling: '충전 / 결제'
+  cpuLabel: 'CPU'
+  memoryLabel: 'RAM'
+  storageQuota: '{size} GiB 월드 저장 공간'
+  selectPlan: '플랜 선택'
+  createDialogTitle: '서버 구성'
+  nameLabel: '서버 이름'
+  subdomainLabel: '서버 도메인'
+  subdomainPlaceholder: 'your-server'
+  subdomainDialogHint: '서버가 온라인 상태가 되면 친구들이 이 주소로 바로 접속할 수 있습니다.'
+  subdomainEdit: '도메인 편집'
+  subdomainSet: '도메인 설정'
+  subdomainSave: '저장'
+  subdomainCancel: '취소'
+  subdomainTaken: '이 서브도메인은 이미 사용 중입니다(선착순). 다른 이름을 선택해 주세요.'
+  subdomainReserved: '이 서브도메인은 예약되어 있습니다. 다른 이름을 선택해 주세요.'
+  subdomainInvalid: '서브도메인은 소문자, 숫자 또는 하이픈을 사용한 3~32자여야 합니다.'
+  subdomainUpdateError: '서버 도메인 업데이트에 실패했습니다.'
+  connectionAddressLabel: '서버 주소 / IP'
+  addressPendingHint: '사용자 지정 도메인이 아직 없습니다 — 시작하면 IP가 표시되거나 지금 고정 도메인을 설정할 수 있습니다.'
+  directIpShort: '직접 IP:'
+  signInTitle: 'XMCL Together에 로그인'
+  goToTogether: 'Together로 이동'
+  deployInstanceTitle: '이 인스턴스를 XMCL Together에 배포'
+  deployInstanceDescription: '요금제를 선택하여 전용 클라우드 서버를 생성하고 이 인스턴스의 모드팩을 바로 배포하세요.'
+  linkExistingServer: '또는 할당되지 않은 기존 서버 연결:'
+  linkExistingServerAction: '서버 연결'
+  unbindInstance: '인스턴스 연결 해제'
+  selectServer: '서버 선택'
+  manageInTogether: 'Together에서 관리'
+  configureInInstance: '인스턴스에서 구성'
+  console: '콘솔'
+  consoleTitle: '실시간 콘솔'
+  onlineCount: '{count}명 온라인'
+  onlinePlayersLabel: '접속 중인 플레이어:'
+  consoleLoading: '서버 로그를 불러오는 중…'
+  consoleEmpty: '아직 콘솔 출력이 없습니다.'
+  consoleQuickCommands: '빠른 명령:'
+  consoleCommandPlaceholder: '명령어 입력 (예: /op <플레이어>, /whitelist add <플레이어>, /say …)'
+  consoleSend: '전송'
+  consoleLoadError: '콘솔 로그를 불러오지 못했습니다.'
+  consoleCommandSent: '명령어 전송됨: {command}'
+  consoleCommandError: '명령어를 전송하지 못했습니다.'
+  inspectLogs: '로그 확인'
+  settings: '설정'
+  settingsTitle: '서버 설정'
+  settingsNextStartHint: '게임플레이 속성 변경 사항은 다음 서버 시작 시 적용됩니다.'
+  settingsSave: '설정 저장'
+  settingsSaveError: '서버 설정을 저장하지 못했습니다.'
+  idleAutoStopLabel: '유휴 자동 중지 (분)'
+  idleAutoStopHint: '접속자가 없으면 자동으로 서버를 중지하고 월드를 저장합니다. 0으로 설정하면 비활성화됩니다.'
+  idleAutoStopOff: '끄기'
+  idleAutoStopPreset: '{minutes}분'
+  motdLabel: 'MOTD'
+  motdPlaceholder: 'Minecraft 서버'
+  maxPlayersLabel: '최대 플레이어 수'
+  viewDistanceLabel: '시야 거리'
+  difficultyLabel: '난이도'
+  gamemodeLabel: '게임 모드'
+  onlineModeLabel: '온라인 모드'
+  pvpLabel: 'PvP'
+  whitelistLabel: '화이트리스트'
   difficulty:
-    peaceful: "평화로움"
-    easy: "쉬움"
-    normal: "보통"
-    hard: "어려움"
+    peaceful: '평화로움'
+    easy: '쉬움'
+    normal: '보통'
+    hard: '어려움'
   gamemode:
-    survival: "서바이벌"
-    creative: "크리에이티브"
-    adventure: "모험"
-    spectator: "관전"
-  downloadWorld: "월드 다운로드"
-  downloadWorldError: "월드 다운로드 링크를 생성하지 못했습니다."
-  downloadWorldRateLimited: "월드 다운로드 요청이 너무 많습니다. 몇 분 후에 다시 시도해 주세요."
-  resetWorld: "월드 초기화"
-  resetWorldConfirmTitle: "서버 월드를 초기화할까요?"
-  resetWorldConfirmBody: "\"{name}\"의 보관된 월드 스냅샷이 삭제됩니다. 다음 시작 시 새 월드가 생성됩니다."
-  resetWorldConfirmAction: "월드 초기화"
-  resetWorldError: "서버 월드를 초기화하지 못했습니다."
-  cancelServer: "서버 해지"
-  cancelServerConfirmTitle: "이 서버를 해지할까요?"
-  cancelServerConfirmBody: "\"{name}\"이(가) 영구적으로 해지되며 정기 기본 요금 청구가 중단됩니다."
-  cancelServerConfirmAction: "서버 해지"
-  cancelServerError: "서버를 해지하지 못했습니다."
-  skippedClientMods: "클라이언트 전용 모드 {count}개를 자동으로 제외했습니다: {mods}"
-  moreActions: "추가 작업"
-  progressStartingTitle: "클라우드 서버 시작 중"
-  progressStoppingTitle: "서버 중지 및 월드 아카이브 중"
-  elapsedLabel: "경과 시간 {time}"
-  stepProvisionHost: "호스트 프로비저닝"
-  stepProvisionHostSub: "컨테이너 및 IP 할당 중"
-  stepSyncFiles: "파일 동기화"
-  stepSyncFilesSub: "모드팩 및 월드 아카이브"
-  stepBootMinecraft: "Minecraft 시작"
-  stepBootMinecraftSub: "모드 및 청크 불러오는 중"
-  stepBindDomain: "도메인 연결"
-  stepBindDomainSub: "DNS 레코드 업데이트 중"
-  stepSaveWorld: "월드 저장"
-  stepSaveWorldSub: "청크 저장 및 업로드 중"
-  stepVerifyArchive: "아카이브 검증"
-  stepVerifyArchiveSub: "SHA-256 무결성 확인 중"
-  stepReleaseHost: "호스트 해제"
-  stepReleaseHostSub: "클라우드 컨테이너 삭제 중"
-  stepSettleBilling: "요금 정산"
-  stepSettleBillingSub: "시간당 과금 일시 중지 중"
-  showDirectIp: "예비 IP"
-  hideDirectIp: "IP 숨기기"
-  addToServersList: "서버 목록에 추가"
-  inServersList: "서버 목록에 있음"
-  playAndJoin: "실행 및 접속"
-  metricPlan: "요금제"
-  metricPlayers: "플레이어"
-  noPlayersOnline: "접속 중인 플레이어 없음"
-  metricOffline: "서버 일시 중지됨"
-  metricSession: "세션 가동 시간"
-  metricPausedBilling: "일시 중지 중 시간당 요금 없음"
-  metricEstimatedCost: "예상 {amount} (최소 1시간 포함)"
-  metricAutoStop: "유휴 자동 중지"
-  idleCountdown: "{time} 후 중지"
-  idleDisabledSub: "수동 중지 전용"
-  idleActivePlayersSub: "플레이어 접속 중 일시 중지됨"
-  idleEmptySub: "빈 서버 자동 아카이브"
-  idleStandbySub: "비어 있을 때 자동 저장"
-  consoleLiveBadge: "실시간"
-  consoleAutoScroll: "자동 스크롤 전환"
-  modpackCardTitle: "모드팩 및 월드 아카이브"
-  cloudRuntimeLabel: "서버에 배포됨"
-  localInstanceLabel: "로컬 인스턴스"
-  notDeployedYet: "아직 배포되지 않음"
-  localModsCount: "활성화된 모드 {count}개"
-  deployBeforeStartHint: "클라우드 모드가 클라이언트와 일치하도록 시작 전에 이 인스턴스의 모드팩을 배포하세요."
-  runtimeMismatchHint: "클라우드 런타임({cloud})이 로컬 인스턴스({local})와 다릅니다. 동기화하려면 다시 배포하세요."
-  syncStopFirstHint: "모드팩 변경 사항을 다시 배포하기 전에 서버를 중지하세요."
-  worldArchiveTitle: "클라우드 월드 아카이브"
-  settingsSaved: "서버 설정이 저장되었습니다."
-  valuePropAiTroubleshooting: "월 {count}건 무료 AI 문제 해결 · 건당 턴 무제한 · 초과 시 잔액에서 차감"
-  quickDiagLabel: "빠른 AI 진단:"
-  quickDiagStartFailed: "시작 실패"
-  quickDiagCrash: "서버 충돌"
-  quickDiagLagConnection: "렉 / 연결 문제"
-  quickDiagDiagnoseError: "AI로 진단"
-  insufficientBalanceError: "Insufficient balance to start this server. Please add funds first."
-  topUpNow: "Top up now"
-  starterPackWaitingTitle: "Waiting for Waffo payment..."
-  starterPackWaitingHint: "Complete checkout in your browser. Your server will be created automatically once payment settles."
-  starterPackReopenCheckout: "Re-open Checkout"
-  starterPackModeHint: "Paying via one-step Waffo Starter Pack"
-  walletModeHint: "Paying from wallet balance ({balance})"
-  useWalletBalance: "Pay from wallet"
-  useStarterPack: "Use Starter Pack"
-  starterPackTitle: "One-Step Starter Pack"
-  starterPackRecommendedBadge: "Recommended"
-  starterPackDescription: "Includes your first month base fee plus runtime credit so you can start playing immediately."
-  starterPackTotalShort: "Total {total}"
-  hoursShort: "hrs"
-  payAndCreateServer: "Pay {total} & Create Server"
-  starterPackFailed: "Starter Pack payment or server provisioning failed. Please try again."
-  friendPoolLabel: "Server Friend Pool"
-  friendPoolShort: "Friend Pool"
-  friendContributionsTotal: "{amount} from {count} chip-ins"
-  shareChipInLink: "Share Chip-In Link"
-  copyChipInLink: "Copy Chip-In Link"
-  rotateChipInLink: "Rotate Link"
-  disableChipInLink: "Disable Link"
-  enableChipInLink: "Enable Chip-In Link"
-  fundingShareTitle: "Friend Chip-In Link"
-  fundingShareDescription: "Share this link with friends so they can chip in runtime credit directly to this server."
-  fundingShareDisabledHint: "Chip-in link is currently disabled. Enable it to generate a shareable link for your friends."
-  gracePeriodBanner: "Low balance grace period — server will auto-stop in {countdown}. Add funds or share the chip-in link to keep playing."
-  pastDueBanner: "This server is past due. Add funds to your wallet to restore full access."
-  advancedBadge: "고급"
-  localNudgeTitle: "로컬 서버가 준비됐나요? 원클릭으로 XMCL Together로 이전하세요"
-  localNudgeDescription: "선택한 서버 모드, 설정, 월드를 그대로 클라우드로 옮길 수 있습니다. 포트 포워딩 없이 플레이한 시간만 과금됩니다."
-  localNudgeDescriptionWithAssets: "이전 준비 완료: {assets}. 다시 설정할 필요 없이 그대로 클라우드로 옮겨 친구와 함께하세요."
-  localNudgeAction: "XMCL Together로 이전"
-  migrationModsShort: "서버 모드 {count}개"
-  migrationConfigsShort: "설정 파일 {count}개"
-  migrationLocalWorldShort: "로컬 서버 월드"
-  migrationCardTitle: "로컬 서버 구성을 그대로 이전할 수 있습니다"
-  migrationReadyBadge: "자동 이어받기"
-  migrationModsLabel: "모드 및 런타임"
-  migrationModsSelected: "로컬에서 선택한 서버 모드 {count}개 유지"
-  migrationModsAuto: "모드 {count}개 자동 동기화(클라이언트 전용 제외)"
-  migrationConfigsLabel: "설정 및 속성"
-  migrationConfigsSummary: "설정 파일 {count}개 + 로컬 server.properties"
-  migrationEulaLabel: "Minecraft EULA"
-  migrationEulaAccepted: "로컬에서 동의함(자동 적용)"
-  migrationEulaAuto: "클라우드 시작 시 자동 적용"
-  migrationIncludeWorldLabel: "로컬 월드 아카이브 업로드"
-  localServerWorldChoice: "로컬 서버 월드 (server/world · {size})"
-  localSaveWorldChoice: "인스턴스 세이브: {name} ({size})"
-  linkExistingAndMigrateAction: "연결 및 바로 이전"
-  createDialogMigrationNotice: "생성 후 자동 이전됩니다: {summary}"
-  migrationStepModpack: "{step}/{total}단계: 서버 모드 및 설정 동기화 중..."
-  migrationStepWorld: "{step}/{total}단계: 로컬 월드 압축 및 업로드 중..."
-  migrationComplete: "로컬 모드와 설정 이전 완료! 서버 시작을 눌러 플레이하세요."
-  migrationCompleteWithWorld: "모드, 설정, 월드가 모두 업로드되었습니다! 서버 시작을 눌러 이어서 플레이하세요."
-  startNow: "지금 시작"
-  usingLocalModSelection: "로컬에서 선택한 {count}개 서버 모드 목록으로 동기화 중"
-  editLocalModSelection: "모드 선택 편집"
-  uploadWorld: "로컬 월드 업로드"
-  uploadWorldDialogTitle: "로컬 월드를 클라우드에 업로드"
-  uploadWorldDialogDescription: "로컬 서버 월드 또는 인스턴스 세이브를 선택하면 .tar.gz로 압축해 클라우드 월드로 업로드합니다."
-  selectLocalWorldLabel: "로컬 월드 선택"
-  uploadWorldOverwriteWarning: "업로드하면 다음 시작 시 기존 클라우드 월드를 덮어씁니다."
-  uploadWorldConfirm: "압축 및 업로드"
-  uploadWorldSuccess: "로컬 월드 업로드 완료 ({size}). 서버를 시작해 플레이하세요."
-  uploadWorldError: "로컬 월드 업로드에 실패했습니다. 다시 시도해 주세요."
-  uploadWorldRequiresStopped: "로컬 월드를 업로드하려면 먼저 서버를 중지하세요."
-  uploadWorldExceedsQuota: "압축된 월드 크기가 서버 저장 용량 한도를 초과합니다."
-  uploadWorldRateLimited: "월드 업로드 요청이 너무 많습니다. 잠시 후 다시 시도하세요."
+    survival: '서바이벌'
+    creative: '크리에이티브'
+    adventure: '모험'
+    spectator: '관전'
+  downloadWorld: '월드 다운로드'
+  downloadWorldError: '월드 다운로드 링크를 생성하지 못했습니다.'
+  downloadWorldRateLimited: '월드 다운로드 요청이 너무 많습니다. 몇 분 후에 다시 시도해 주세요.'
+  resetWorld: '월드 초기화'
+  resetWorldConfirmTitle: '서버 월드를 초기화할까요?'
+  resetWorldConfirmBody: '"{name}"의 보관된 월드 스냅샷이 삭제됩니다. 다음 시작 시 새 월드가 생성됩니다.'
+  resetWorldConfirmAction: '월드 초기화'
+  resetWorldError: '서버 월드를 초기화하지 못했습니다.'
+  cancelServer: '서버 해지'
+  cancelServerConfirmTitle: '이 서버를 해지할까요?'
+  cancelServerConfirmBody: '"{name}"이(가) 영구적으로 해지되며 정기 기본 요금 청구가 중단됩니다.'
+  cancelServerConfirmAction: '서버 해지'
+  cancelServerError: '서버를 해지하지 못했습니다.'
+  skippedClientMods: '클라이언트 전용 모드 {count}개를 자동으로 제외했습니다: {mods}'
+  moreActions: '추가 작업'
+  progressStartingTitle: '클라우드 서버 시작 중'
+  progressStoppingTitle: '서버 중지 및 월드 아카이브 중'
+  elapsedLabel: '경과 시간 {time}'
+  stepProvisionHost: '호스트 프로비저닝'
+  stepProvisionHostSub: '컨테이너 및 IP 할당 중'
+  stepSyncFiles: '파일 동기화'
+  stepSyncFilesSub: '모드팩 및 월드 아카이브'
+  stepBootMinecraft: 'Minecraft 시작'
+  stepBootMinecraftSub: '모드 및 청크 불러오는 중'
+  stepBindDomain: '도메인 연결'
+  stepBindDomainSub: 'DNS 레코드 업데이트 중'
+  stepSaveWorld: '월드 저장'
+  stepSaveWorldSub: '청크 저장 및 업로드 중'
+  stepVerifyArchive: '아카이브 검증'
+  stepVerifyArchiveSub: 'SHA-256 무결성 확인 중'
+  stepReleaseHost: '호스트 해제'
+  stepReleaseHostSub: '클라우드 컨테이너 삭제 중'
+  stepSettleBilling: '요금 정산'
+  stepSettleBillingSub: '시간당 과금 일시 중지 중'
+  showDirectIp: '예비 IP'
+  hideDirectIp: 'IP 숨기기'
+  addToServersList: '서버 목록에 추가'
+  inServersList: '서버 목록에 있음'
+  playAndJoin: '실행 및 접속'
+  metricPlan: '요금제'
+  metricPlayers: '플레이어'
+  noPlayersOnline: '접속 중인 플레이어 없음'
+  metricOffline: '서버 일시 중지됨'
+  metricSession: '세션 가동 시간'
+  metricPausedBilling: '일시 중지 중 시간당 요금 없음'
+  metricEstimatedCost: '예상 {amount} (최소 1시간 포함)'
+  metricAutoStop: '유휴 자동 중지'
+  idleCountdown: '{time} 후 중지'
+  idleDisabledSub: '수동 중지 전용'
+  idleActivePlayersSub: '플레이어 접속 중 일시 중지됨'
+  idleEmptySub: '빈 서버 자동 아카이브'
+  idleStandbySub: '비어 있을 때 자동 저장'
+  consoleLiveBadge: '실시간'
+  consoleAutoScroll: '자동 스크롤 전환'
+  modpackCardTitle: '모드팩 및 월드 아카이브'
+  cloudRuntimeLabel: '서버에 배포됨'
+  localInstanceLabel: '로컬 인스턴스'
+  notDeployedYet: '아직 배포되지 않음'
+  localModsCount: '활성화된 모드 {count}개'
+  deployBeforeStartHint: '클라우드 모드가 클라이언트와 일치하도록 시작 전에 이 인스턴스의 모드팩을 배포하세요.'
+  runtimeMismatchHint: '클라우드 런타임({cloud})이 로컬 인스턴스({local})와 다릅니다. 동기화하려면 다시 배포하세요.'
+  syncStopFirstHint: '모드팩 변경 사항을 다시 배포하기 전에 서버를 중지하세요.'
+  worldArchiveTitle: '클라우드 월드 아카이브'
+  settingsSaved: '서버 설정이 저장되었습니다.'
+  valuePropAiTroubleshooting: '월 {count}건 무료 AI 문제 해결 · 건당 턴 무제한 · 초과 시 잔액에서 차감'
+  quickDiagLabel: '빠른 AI 진단:'
+  quickDiagStartFailed: '시작 실패'
+  quickDiagCrash: '서버 충돌'
+  quickDiagLagConnection: '렉 / 연결 문제'
+  quickDiagDiagnoseError: 'AI로 진단'
+  insufficientBalanceError: 'Insufficient balance to start this server. Please add funds first.'
+  topUpNow: 'Top up now'
+  starterPackWaitingTitle: 'Waiting for Waffo payment...'
+  starterPackWaitingHint: 'Complete checkout in your browser. Your server will be created automatically once payment settles.'
+  starterPackReopenCheckout: 'Re-open Checkout'
+  starterPackModeHint: 'Paying via one-step Waffo Starter Pack'
+  walletModeHint: 'Paying from wallet balance ({balance})'
+  useWalletBalance: 'Pay from wallet'
+  useStarterPack: 'Use Starter Pack'
+  starterPackTitle: 'One-Step Starter Pack'
+  starterPackRecommendedBadge: 'Recommended'
+  starterPackDescription: 'Includes your first month base fee plus runtime credit so you can start playing immediately.'
+  starterPackTotalShort: 'Total {total}'
+  hoursShort: 'hrs'
+  payAndCreateServer: 'Pay {total} & Create Server'
+  starterPackFailed: 'Starter Pack payment or server provisioning failed. Please try again.'
+  friendPoolLabel: 'Server Friend Pool'
+  friendPoolShort: 'Friend Pool'
+  friendContributionsTotal: '{amount} from {count} chip-ins'
+  shareChipInLink: 'Share Chip-In Link'
+  copyChipInLink: 'Copy Chip-In Link'
+  rotateChipInLink: 'Rotate Link'
+  disableChipInLink: 'Disable Link'
+  enableChipInLink: 'Enable Chip-In Link'
+  fundingShareTitle: 'Friend Chip-In Link'
+  fundingShareDescription: 'Share this link with friends so they can chip in runtime credit directly to this server.'
+  fundingShareDisabledHint: 'Chip-in link is currently disabled. Enable it to generate a shareable link for your friends.'
+  gracePeriodBanner: 'Low balance grace period — server will auto-stop in {countdown}. Add funds or share the chip-in link to keep playing.'
+  pastDueBanner: 'This server is past due. Add funds to your wallet to restore full access.'
+  advancedBadge: '고급'
+  localNudgeTitle: '로컬 서버가 준비됐나요? 원클릭으로 XMCL Together로 이전하세요'
+  localNudgeDescription: '선택한 서버 모드, 설정, 월드를 그대로 클라우드로 옮길 수 있습니다. 포트 포워딩 없이 플레이한 시간만 과금됩니다.'
+  localNudgeDescriptionWithAssets: '이전 준비 완료: {assets}. 다시 설정할 필요 없이 그대로 클라우드로 옮겨 친구와 함께하세요.'
+  localNudgeAction: 'XMCL Together로 이전'
+  migrationModsShort: '서버 모드 {count}개'
+  migrationConfigsShort: '설정 파일 {count}개'
+  migrationLocalWorldShort: '로컬 서버 월드'
+  migrationCardTitle: '로컬 서버 구성을 그대로 이전할 수 있습니다'
+  migrationReadyBadge: '자동 이어받기'
+  migrationModsLabel: '모드 및 런타임'
+  migrationModsSelected: '로컬에서 선택한 서버 모드 {count}개 유지'
+  migrationModsAuto: '모드 {count}개 자동 동기화(클라이언트 전용 제외)'
+  migrationConfigsLabel: '설정 및 속성'
+  migrationConfigsSummary: '설정 파일 {count}개 + 로컬 server.properties'
+  migrationEulaLabel: 'Minecraft EULA'
+  migrationEulaAccepted: '로컬에서 동의함(자동 적용)'
+  migrationEulaAuto: '클라우드 시작 시 자동 적용'
+  migrationIncludeWorldLabel: '로컬 월드 아카이브 업로드'
+  localServerWorldChoice: '로컬 서버 월드 (server/world · {size})'
+  localSaveWorldChoice: '인스턴스 세이브: {name} ({size})'
+  linkExistingAndMigrateAction: '연결 및 바로 이전'
+  createDialogMigrationNotice: '생성 후 자동 이전됩니다: {summary}'
+  migrationStepModpack: '{step}/{total}단계: 서버 모드 및 설정 동기화 중...'
+  migrationStepWorld: '{step}/{total}단계: 로컬 월드 압축 및 업로드 중...'
+  migrationComplete: '로컬 모드와 설정 이전 완료! 서버 시작을 눌러 플레이하세요.'
+  migrationCompleteWithWorld: '모드, 설정, 월드가 모두 업로드되었습니다! 서버 시작을 눌러 이어서 플레이하세요.'
+  startNow: '지금 시작'
+  usingLocalModSelection: '로컬에서 선택한 {count}개 서버 모드 목록으로 동기화 중'
+  editLocalModSelection: '모드 선택 편집'
+  uploadWorld: '로컬 월드 업로드'
+  uploadWorldDialogTitle: '로컬 월드를 클라우드에 업로드'
+  uploadWorldDialogDescription: '로컬 서버 월드 또는 인스턴스 세이브를 선택하면 .tar.gz로 압축해 클라우드 월드로 업로드합니다.'
+  selectLocalWorldLabel: '로컬 월드 선택'
+  uploadWorldOverwriteWarning: '업로드하면 다음 시작 시 기존 클라우드 월드를 덮어씁니다.'
+  uploadWorldConfirm: '압축 및 업로드'
+  uploadWorldSuccess: '로컬 월드 업로드 완료 ({size}). 서버를 시작해 플레이하세요.'
+  uploadWorldError: '로컬 월드 업로드에 실패했습니다. 다시 시도해 주세요.'
+  uploadWorldRequiresStopped: '로컬 월드를 업로드하려면 먼저 서버를 중지하세요.'
+  uploadWorldExceedsQuota: '압축된 월드 크기가 서버 저장 용량 한도를 초과합니다.'
+  uploadWorldRateLimited: '월드 업로드 요청이 너무 많습니다. 잠시 후 다시 시도하세요.'
 versionCompatibility:
-  button: "Minecraft 버전 업그레이드"
-  title: "대상 MC 버전 호환성 확인"
-  targetVersion: "대상 Minecraft 버전"
-  check: "확인"
-  checking: "호환성 확인 중..."
-  includeDisabled: "비활성화된 항목 포함"
-  loaderAvailable: "{loader} {version}은(는) {minecraft}을(를) 지원합니다"
-  loaderUnavailable: "{loader}은(는) 아직 {minecraft}을(를) 지원하지 않습니다"
-  packCaveat: "호환성은 Modrinth / CurseForge에 표시된 게임 버전을 기준으로 합니다. 마이너 버전이 표시되지 않은 리소스 팩이나 셰이더도 실제로는 작동할 수 있습니다."
-  empty: "필터와 일치하는 항목이 없습니다."
-  hint: "대상 Minecraft 버전을 선택하고 확인을 클릭해 호환성을 미리 보세요."
-  applyVersion: "버전 설정에 적용"
+  button: 'Minecraft 버전 업그레이드'
+  title: '대상 MC 버전 호환성 확인'
+  targetVersion: '대상 Minecraft 버전'
+  check: '확인'
+  checking: '호환성 확인 중...'
+  includeDisabled: '비활성화된 항목 포함'
+  loaderAvailable: '{loader} {version}은(는) {minecraft}을(를) 지원합니다'
+  loaderUnavailable: '{loader}은(는) 아직 {minecraft}을(를) 지원하지 않습니다'
+  packCaveat: '호환성은 Modrinth / CurseForge에 표시된 게임 버전을 기준으로 합니다. 마이너 버전이 표시되지 않은 리소스 팩이나 셰이더도 실제로는 작동할 수 있습니다.'
+  empty: '필터와 일치하는 항목이 없습니다.'
+  hint: '대상 Minecraft 버전을 선택하고 확인을 클릭해 호환성을 미리 보세요.'
+  applyVersion: '버전 설정에 적용'
   status:
-    all: "전체"
-    compatible: "호환됨"
-    upgradable: "업데이트 가능"
-    incompatible: "호환 불가"
-    unknown: "알 수 없는 출처"
+    all: '전체'
+    compatible: '호환됨'
+    upgradable: '업데이트 가능'
+    incompatible: '호환 불가'
+    unknown: '알 수 없는 출처'
 
 forgeZip:
-  enable: "ZIP 리소스 팩 색인 생성"
-  description: "다음 실행 시 Java 에이전트가 메모리에 색인을 만들어 리소스 검색 속도를 높입니다."
-  unsupported: "필요한 환경은 {loader} 및 Minecraft {versions}"
-
+  enable: 'ZIP 리소스 팩 색인 생성'
+  description: '다음 실행 시 Java 에이전트가 메모리에 색인을 만들어 리소스 검색 속도를 높입니다.'
+  unsupported: '필요한 환경은 {loader} 및 Minecraft {versions}'
 
 importServerModpack:
   name: 서버 모드팩 가져오기
-  fromFileSubtitle: "서버용 .zip 파일 선택"
-  unsupportedSource: "이 소스는 서버 팩 가져오기를 지원하지 않습니다."
+  fromFileSubtitle: '서버용 .zip 파일 선택'
+  unsupportedSource: '이 소스는 서버 팩 가져오기를 지원하지 않습니다.'
 
 notifier:
-  more: "알림 {count}개 더"
-  clearAll: "모두 지우기"
+  more: '알림 {count}개 더'
+  clearAll: '모두 지우기'

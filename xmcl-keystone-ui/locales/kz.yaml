@@ -199,7 +199,7 @@ backup:
   interval24h: Әр 24 сағат сайын
   keepCount: Соңғы {count} көшірмені сақтау
 baseSetting:
-  serverTitle: "Сервер баптаулары"
+  serverTitle: 'Сервер баптаулары'
   title: Жеке жағдай баптаулары
   info:
     address: Мекенжай
@@ -684,16 +684,16 @@ instanceTemplate:
   ftb: Бұл FTB мод-пагы
   preview: Мод-пак алдын-ала қарауы
 instanceUpdate:
-  preserveClientData: "Жеке клиент баптауларын және карта деректерін сақтау ({count})"
+  preserveClientData: 'Жеке клиент баптауларын және карта деректерін сақтау ({count})'
   basic: Баптаулар жаңартуы
   files: Файл жаңартулары
-  selectionHint: "Белгіленген файлдар қолданылады: жаңа және жаңартылған файлдар орнатылады, белгіленген жоюлар орындалады. Белгіленбеген файлдар өткізіледі және бар файлдар сақталады."
-  hideKeptFiles: "Сақталған файлдарды жасыру"
-  showKeptFiles: "Сақталған файлдарды көрсету"
-  addFilesHint: "Орнатылатын жаңа және жаңартылған файлдар"
-  backupFilesHint: "Өзгертілместен немесе жойылмастан бұрын сақтық көшірмесі жасалатын файлдар"
-  removeFilesHint: "Экземплярдан жойылатын файлдар"
-  keepFilesHint: "Өзгеріссіз қалатын бар файлдар"
+  selectionHint: 'Белгіленген файлдар қолданылады: жаңа және жаңартылған файлдар орнатылады, белгіленген жоюлар орындалады. Белгіленбеген файлдар өткізіледі және бар файлдар сақталады.'
+  hideKeptFiles: 'Сақталған файлдарды жасыру'
+  showKeptFiles: 'Сақталған файлдарды көрсету'
+  addFilesHint: 'Орнатылатын жаңа және жаңартылған файлдар'
+  backupFilesHint: 'Өзгертілместен немесе жойылмастан бұрын сақтық көшірмесі жасалатын файлдар'
+  removeFilesHint: 'Экземплярдан жойылатын файлдар'
+  keepFilesHint: 'Өзгеріссіз қалатын бар файлдар'
   loaderChanged: Бұл жеке жағдайдың мод жүктегіші өзгерді. Ескі мод жүктегіші {modloader}, ал жаңасы {newModloader}.
   summary: '{add} файл қосылды. {remove} файл жойылды. {keep} файл сақталды.'
   title: Инстансты жаңарту
@@ -934,10 +934,10 @@ minecraftVersion:
 mod:
   disableMultiSelect: Көп таңдауды өшіру
   enableMultiSelect: Көп таңдауды қосу
-  lockVersion: "Нұсқаны бекіту"
-  unlockVersion: "Бекітуді алып тастау"
-  versionLockedTooltip: "Нұсқа бекітілген және жаппай жаңарту кезінде өткізіп жіберіледі"
-  lockedSkippedHint: "Бекітілген {count} мод өткізіп жіберілді"
+  lockVersion: 'Нұсқаны бекіту'
+  unlockVersion: 'Бекітуді алып тастау'
+  versionLockedTooltip: 'Нұсқа бекітілген және жаппай жаңарту кезінде өткізіп жіберіледі'
+  lockedSkippedHint: 'Бекітілген {count} мод өткізіп жіберілді'
   collapseAllGroups: Барлық топтарды жию
   acceptVersion: '{version} нұсқасын қабылдау'
   applyGroupRules: Сақталған топтастыру ережелерін қолдану
@@ -1011,16 +1011,16 @@ modFilter:
   hasUpdateOnly: Тек жаңартуы бар модтарды көрсету
   incompatibleOnly: Тек үйлесімсіз немесе жетіспейтін тәуелділіктері бар модтарды көрсету
   unusedOnly: Тек қолданылмаған кітапхана модтарын көрсету
-  vendor: "Дереккөз"
-  vendorCurseforge: "Тек CurseForge модтарын көрсету"
-  vendorCurseforgeOnly: "Тек CurseForge-та ғана бар модтарды көрсету (Modrinth-те жоқ)"
-  vendorCurseforgeOnlyLabel: "Тек CurseForge"
-  vendorLocal: "Тек жергілікті немесе белгісіз дереккөзді модтарды көрсету"
-  vendorLocalLabel: "Жергілікті"
-  vendorModrinth: "Тек Modrinth модтарын көрсету"
+  vendor: 'Дереккөз'
+  vendorCurseforge: 'Тек CurseForge модтарын көрсету'
+  vendorCurseforgeOnly: 'Тек CurseForge-та ғана бар модтарды көрсету (Modrinth-те жоқ)'
+  vendorCurseforgeOnlyLabel: 'Тек CurseForge'
+  vendorLocal: 'Тек жергілікті немесе белгісіз дереккөзді модтарды көрсету'
+  vendorLocalLabel: 'Жергілікті'
+  vendorModrinth: 'Тек Modrinth модтарын көрсету'
 modInstall:
-  updateModLoader: "Mod Loader-ді де жаңарту"
-  updateModLoaderCustomVersion: "Пайдаланушы нұсқасы қолданылғандықтан өткізіп жіберілді"
+  updateModLoader: 'Mod Loader-ді де жаңарту'
+  updateModLoaderCustomVersion: 'Пайдаланушы нұсқасы қолданылғандықтан өткізіп жіберілді'
   archived: '{name} мұрағатталған. Автор жобаны мұрағаттан шығармайынша, {name} енді келешектегі жаңартуларды алмайды.'
   autoUpgrade:
     description: Сіз Minecraft нұсқасын өзгерттіңіз. Minecraft {version} нұсқасына сәйкес келетін нұсқаларға үйлесімді модтарды автоматты түрде жаңартқыңыз келе ме?
@@ -1098,7 +1098,7 @@ modpack:
   modpackVersionHint: Семантикалық нұсқа жолы (мысалы, 1.0.0). Патчты/кіші нұсқаны арттыру үшін + пайдаланыңыз
   modrinthProject: Modrinth жобасы
   selectDefaultFiles: Әдепкі файлдарды таңдау
-  autoSelectServerCompatible: "Серверге үйлесімді файлдарды автоматты таңдау"
+  autoSelectServerCompatible: 'Серверге үйлесімді файлдарды автоматты таңдау'
   selectAllFiles: Барлық файлдарды таңдау
   deselectAllFiles: Барлық файлдарды таңдаудан алып тастау
   bindProject: Жобаны байланыстыру
@@ -1188,8 +1188,8 @@ modpackImportConfirm:
   description: Сіз launcher-ға файл апарғаныңыз анықталды. Сіз мод-пак импорттағыңыз келе ме?
   title: Сіз мод-пак импорттағыңыз келе ме?
 modpackUpdateOrCreate:
-  pickTarget: "Немесе осы модпакпен бар дананы тікелей жаңартыңыз:"
-  selectInstance: "Жаңартылатын дананы таңдаңыз"
+  pickTarget: 'Немесе осы модпакпен бар дананы тікелей жаңартыңыз:'
+  selectInstance: 'Жаңартылатын дананы таңдаңыз'
   createNew: Жаңасын жасау
   description: Осы модпакқа арналған "{name}" данасы бұрыннан бар. Оны жаңартқыңыз келе ме, әлде жаңасын жасайсыз ба?
   title: Дана әлдеқашан бар
@@ -1299,7 +1299,7 @@ modrinth:
   downloads: Жүктеп алулар
   environments:
     all: Барлығы
-    curseforgeHint: "Тек Modrinth нәтижелеріне әсер етеді: CurseForge client/server ақпаратын ұсынымайды."
+    curseforgeHint: 'Тек Modrinth нәтижелеріне әсер етеді: CurseForge client/server ақпаратын ұсынымайды.'
     default: Әдепкі
     name: Орта
     optional: Міндетті емес
@@ -1374,7 +1374,7 @@ multiplayer:
   billing: Төлемдер
   billingDescription: Реле қатынасын, Together Home жоспарын және төлемдерді басқарыңыз.
   billingError: Together төлемдері жүктелмеді. Біраздан кейін қайталап көріңіз.
-  topUpBelowMinimum: "Ең төменгі толықтыру сомасы — $5.00."
+  topUpBelowMinimum: 'Ең төменгі толықтыру сомасы — $5.00.'
   buyTogether: Together сатып алу
   cancelTogether: Жоспардан бас тарту
   checkout: Waffo төлем бетін ашу
@@ -1458,33 +1458,33 @@ multiplayer:
   relayAllowanceSummary: Осы кезеңде {total} ішінен {remaining} қалды
   relayServiceAvailable: XMCL Together ретранслятор қызметі қолжетімді
   waitingForMaster: Бөлме қожайынының қайта қосылуын күтуде
-  togetherTagline: "Достарыңызбен Minecraft ойнаңыз"
-  p2pSettingsSubtitle: "WebRTC тасымалдау, ретрансляция және жергілікті порт бағыттау"
-  subscriptionsTitle: "Жазылымдар"
-  notSubscribed: "Жазылым жоқ"
-  openP2p: "P2P ашу"
-  openServers: "Серверлерді ашу"
-  billingServersCount: "{count} белсенді"
-  billingServersMonthlySpend: "{amount} / ай негізгі + сағаттық жұмыс ақысы"
-  billingServersNone: "Әзірге белсенді бұлтты серверлер жоқ."
-  billingAiTroubleshootingTitle: "ЖИ диагностикасы"
-  billingAiTroubleshootingRemaining: "{remaining} / {included} тегін қалды"
-  billingAiTroubleshootingHint: "Әр мәселе бойынша шексіз хабарлама. Қосымша жағдайлар баланстан алынады."
-  p2pQuickDiagLabel: "Жылдам ЖИ диагностикасы:"
-  p2pDiagCantConnect: "P2P қосылмайды"
-  p2pDiagFriendCantJoin: "Досым кіре алмайды"
-  p2pDiagHighPingRelay: "Жоғары пинг / Реле"
-  billingSourceWaffo: "Waffo Auto-Renew"
-  billingSourceWallet: "Wallet"
-  cancelsAtPeriodEnd: "Cancels at period end"
-  reactivateTogether: "Reactivate"
-  subscribeAutoRenew: "Subscribe ({price}/mo Auto-Renew)"
-  autoRenewMethodsHint: "Card, Apple Pay, or Google Pay. Cancel anytime."
-  oneTimePassLabel: "One-Time Pass"
-  passOptionLabel: "{months} mo · {price}"
-  buyOneTimePassCta: "Buy Pass ({price})"
-  oneTimePassMethodsHint: "Supports WeChat Pay & Card — no $5 wallet minimum."
-  payFromWallet: "Pay from wallet ({price})"
+  togetherTagline: 'Достарыңызбен Minecraft ойнаңыз'
+  p2pSettingsSubtitle: 'WebRTC тасымалдау, ретрансляция және жергілікті порт бағыттау'
+  subscriptionsTitle: 'Жазылымдар'
+  notSubscribed: 'Жазылым жоқ'
+  openP2p: 'P2P ашу'
+  openServers: 'Серверлерді ашу'
+  billingServersCount: '{count} белсенді'
+  billingServersMonthlySpend: '{amount} / ай негізгі + сағаттық жұмыс ақысы'
+  billingServersNone: 'Әзірге белсенді бұлтты серверлер жоқ.'
+  billingAiTroubleshootingTitle: 'ЖИ диагностикасы'
+  billingAiTroubleshootingRemaining: '{remaining} / {included} тегін қалды'
+  billingAiTroubleshootingHint: 'Әр мәселе бойынша шексіз хабарлама. Қосымша жағдайлар баланстан алынады.'
+  p2pQuickDiagLabel: 'Жылдам ЖИ диагностикасы:'
+  p2pDiagCantConnect: 'P2P қосылмайды'
+  p2pDiagFriendCantJoin: 'Досым кіре алмайды'
+  p2pDiagHighPingRelay: 'Жоғары пинг / Реле'
+  billingSourceWaffo: 'Waffo Auto-Renew'
+  billingSourceWallet: 'Wallet'
+  cancelsAtPeriodEnd: 'Cancels at period end'
+  reactivateTogether: 'Reactivate'
+  subscribeAutoRenew: 'Subscribe ({price}/mo Auto-Renew)'
+  autoRenewMethodsHint: 'Card, Apple Pay, or Google Pay. Cancel anytime.'
+  oneTimePassLabel: 'One-Time Pass'
+  passOptionLabel: '{months} mo · {price}'
+  buyOneTimePassCta: 'Buy Pass ({price})'
+  oneTimePassMethodsHint: 'Supports WeChat Pay & Card — no $5 wallet minimum.'
+  payFromWallet: 'Pay from wallet ({price})'
 myStuff: Менің заттарым
 natType:
   blocked: Блокталған
@@ -1605,7 +1605,7 @@ save:
   independent: Жеке жағдай тәуелді сақталған ойындар қалтасын қолданады
   launchOnStartupUnsupported: Minecraft 1.20+ қажет. Бұл дана {version} нұсқасын қолданады.
   pinnedHeader: 'бекітілген: {name}'
-  launchTargetHint: "Осы әлемге тікелей кіреді"
+  launchTargetHint: 'Осы әлемге тікелей кіреді'
   launchClient: 'Бекітуді алып тастау'
   pinWorld: Іске қосылғанда осы әлемге кір
   unpinWorld: Іске қосылғанда осы әлемге кірмеу
@@ -1796,15 +1796,15 @@ server:
   expectedVersions: Қолдау көрсетілетін нұсқалар
   export: Серверді экспорттау
   exportNoFilesHint: Сервер файлдары табылмады. Кейбір файлдарды генерациялау үшін серверді жергіліктіде бір рет іске қосыңыз.
-  exportStandaloneHint: "Әзірге арнайы сервер файлдары жоқ — экспорт осы данадан серверге үйлесімді {count} файлды біріктіреді."
+  exportStandaloneHint: 'Әзірге арнайы сервер файлдары жоқ — экспорт осы данадан серверге үйлесімді {count} файлды біріктіреді.'
   exportOption: Сервер экспорттау опциялары
   exportSSHAuthenticationFailed: Барлық аутентификация әдістері сәтсіз аяқталды. Пайдаланушы аты/құпиясөзді немесе жеке кілтті тексеріңіз.
   exportSSHOptions: SSH опциялары
   exportSSHPrivateKeyPath: SSH жеке кілт жолы
   exportSSHRemotePath: Қашықтағы сервер жолы
   exportToFolder: Қалтаға экспорттау
-  exportToZip: "Сервер ZIP экспорттау"
-  syncMods: "Модтарды синхрондау"
+  exportToZip: 'Сервер ZIP экспорттау'
+  syncMods: 'Модтарды синхрондау'
   filterVersion: Серверден жауап берген Minecraft нұсқасын сүзгілеу
   host: Хост
   hostHint: Сервердің хосты (портымен бірге)
@@ -1937,8 +1937,8 @@ server:
   version: Сервер қажет ететін нұсқа
   versionHint: Ping жасау үшін Minecraft нұсқасы
   worldPreserve: Сервердегі әлемді сақтау
-  targetTogether: "XMCL Together"
-  targetTogetherHint: "XMCL Together арқылы басқарылатын бұлтты сервер — осы дананың модпагын орналастырып, тек жұмыс істеген кезде төлеңіз."
+  targetTogether: 'XMCL Together'
+  targetTogetherHint: 'XMCL Together арқылы басқарылатын бұлтты сервер — осы дананың модпагын орналастырып, тек жұмыс істеген кезде төлеңіз.'
   closeWhileRunningTitle: Сервер әлі жұмыс істеп тұр
   closeWhileRunningBody: Арнайы сервер әлі жұмыс істеп тұр. Қазір шықсаңыз, ол фондында жұмыс істеп қалады, ал Launcher қайта ашқанда оны басқара алмайды. Оны қолмен тоқтату керек, мысалы жүйе диспетчері арқылы.
   closeWhileRunningQuit: Бәрібір шығу
@@ -1947,7 +1947,7 @@ server:
   installPack: 'Серверді орнату'
   versionsTab: Нұсқалар
   upstreamStatusUpToDate: Жаңартылған
-  upstreamStatusUpdateAvailable: "Жаңарту қолжетімді"
+  upstreamStatusUpdateAvailable: 'Жаңарту қолжетімді'
   viewVersions: Нұсқаларды көру
   command: 'Сервер пәрмені'
   sendCommand: 'Жіберу'
@@ -1962,7 +1962,7 @@ server:
   usageCpu: ЦП {percent}
   uptime: Жұмыс уақыты {uptime}
   usageTitle: Сервер Жүктемесі
-  usageMemory: "{total} жедел жадының {used} бөлігі"
+  usageMemory: '{total} жедел жадының {used} бөлігі'
   iconTitle: Сервер белгіші
   iconHint: Ойын ішіндегі сервер тізімінде белгіші ретінде көрсетіледі. Келесі іске қосуда server-icon.png ретінде жасалады. Бос болса инстанс белгіші алынады.
   iconPick: Сурет таңдау…
@@ -1972,8 +1972,8 @@ server:
   statusOnline: Желіде
   statusOffline: Желіде емес
   statusUnknown: Әзірге тексерілмеген
-  statusPlayers: "{online}/{max} ойыншы"
-  statusLatency: "{ms} ms"
+  statusPlayers: '{online}/{max} ойыншы'
+  statusLatency: '{ms} ms'
   statusRefresh: Күйді жаңарту
   processExited: 'Сервер процесі аяқталды ({status}).'
   packVersionsHint: 'Сервер орнатылды және іске қосуға дайын.'
@@ -1995,41 +1995,41 @@ serverStatus:
   refuse: Сервер бас тартты!
   timeout: Серверге қосылу уақыты аяқталды!
 agent:
-  bubbleQuickReply: "Жауап беру"
-  bubbleQuickReplyPlaceholder: "Жылдам жауап… (Жіберу: Enter, Жабу: Esc)"
-  bubbleQuickReplySend: "Жауап жіберу"
-  bubbleReply: "Чатты ашу"
-  createSkinTitle: "ЖИ көмегімен скин жасау"
-  createSkinDesc: "Қалаған стильді сипаттаңыз немесе ағымдағы скинді өзгертіңіз — Classic (4px), Slim (3px) және 3D қабаттар қолдауымен."
-  createSkinCta: "ЖИ-мен жасау"
-  createSkinPrompt: "Маған арнайы Minecraft ойыншы скинін жасауға көмектес. Тақырыбы, қол үлгісі (Classic немесе Slim), түстері мен киімі туралы сұра."
-  createSkinChipNew: "Жаңа скин"
-  createSkinChipRemix: "Скинімді өзгерту"
-  createSkinRemixPrompt: "Ағымдағы Minecraft скинімді жүктеп, бөлек қабатқа жаңа киім немесе аксессуарлар қосайық."
-  createBlueprintTitle: "ЖИ-мен сызба салу"
-  createBlueprintDesc: "Үй, мұнара немесе көріністі сипаттаңыз — ЖИ 3D воксель сызбасын жасап береді."
-  createBlueprintCta: "ЖИ-мен жасау"
-  createBlueprintPrompt: "Маған Minecraft воксель құрылыс сызбасын жасауға көмектес. Қандай ғимарат, стиль және өлшем керек екенін сұра."
-  createBlueprintChipHouse: "Жайлы үйшік"
-  createBlueprintHousePrompt: "Еңіс шатырлы, шамды кіреберісі және жиһазы бар ортағасырлық ағаш-тас үйшік сызбасын жаса."
-  createBlueprintChipTower: "Күзет мұнарасы"
-  createBlueprintTowerPrompt: "Бұрандалы баспалдағы, қорған тістері және шамдары бар ортағасырлық тас күзет мұнарасының сызбасын жаса."
-  createResourcePackTitle: "ЖИ-мен модель мен текстура жасау"
-  createResourcePackDesc: "Арнайы 3D блоктар, заттар немесе текстуралар жасап, бірден қосылған ресурстар бумасы ретінде экспорттаңыз."
-  createResourcePackCta: "ЖИ-мен жасау"
-  createResourcePackPrompt: "3D модельдері немесе пиксель текстуралары бар Minecraft ресурстар бумасын жасауға көмектес. Не жасағым келетінін сұра."
-  createResourcePackChipModel: "Арнайы 3D зат"
-  createResourcePackModelPrompt: "Арнайы 3D Minecraft заты немесе блок моделін жасап, осы жинаққа ресурстар бумасы ретінде экспортта."
-  createResourcePackChipRetexture: "Ваниланы қайта салу"
-  createResourcePackRetexturePrompt: "Қолданыстағы ванила Minecraft блогы немесе затының текстурасын жаңа ресурстар бумасында қайта салуға көмектес."
-  createDatapackTitle: "ЖИ-мен деректер бумасы мен құрылымдар"
-  createDatapackDesc: "Арнайы заттар, интерактивті блоктар немесе әлемде табиғи пайда болатын құрылымдар жасап, сақтауыңызда қосыңыз."
-  createDatapackCta: "ЖИ-мен жасау"
-  createDatapackPrompt: "Менің Minecraft әлеміме арнайы деректер бумасы немесе құрылым жасауға көмектес. Қандай мүмкіндік керек екенін сұра."
-  createDatapackChipItem: "Зат пен рецепт"
-  createDatapackItemPrompt: "Әлеміме 3D модельді заты және жасау рецепті бар деректер бумасын жаса."
-  createDatapackChipStructure: "Табиғи құрылым"
-  createDatapackStructurePrompt: "Құрылым сызбасын жасап, әлемімде табиғи түрде генерацияланатын деректер бумасына ора."
+  bubbleQuickReply: 'Жауап беру'
+  bubbleQuickReplyPlaceholder: 'Жылдам жауап… (Жіберу: Enter, Жабу: Esc)'
+  bubbleQuickReplySend: 'Жауап жіберу'
+  bubbleReply: 'Чатты ашу'
+  createSkinTitle: 'ЖИ көмегімен скин жасау'
+  createSkinDesc: 'Қалаған стильді сипаттаңыз немесе ағымдағы скинді өзгертіңіз — Classic (4px), Slim (3px) және 3D қабаттар қолдауымен.'
+  createSkinCta: 'ЖИ-мен жасау'
+  createSkinPrompt: 'Маған арнайы Minecraft ойыншы скинін жасауға көмектес. Тақырыбы, қол үлгісі (Classic немесе Slim), түстері мен киімі туралы сұра.'
+  createSkinChipNew: 'Жаңа скин'
+  createSkinChipRemix: 'Скинімді өзгерту'
+  createSkinRemixPrompt: 'Ағымдағы Minecraft скинімді жүктеп, бөлек қабатқа жаңа киім немесе аксессуарлар қосайық.'
+  createBlueprintTitle: 'ЖИ-мен сызба салу'
+  createBlueprintDesc: 'Үй, мұнара немесе көріністі сипаттаңыз — ЖИ 3D воксель сызбасын жасап береді.'
+  createBlueprintCta: 'ЖИ-мен жасау'
+  createBlueprintPrompt: 'Маған Minecraft воксель құрылыс сызбасын жасауға көмектес. Қандай ғимарат, стиль және өлшем керек екенін сұра.'
+  createBlueprintChipHouse: 'Жайлы үйшік'
+  createBlueprintHousePrompt: 'Еңіс шатырлы, шамды кіреберісі және жиһазы бар ортағасырлық ағаш-тас үйшік сызбасын жаса.'
+  createBlueprintChipTower: 'Күзет мұнарасы'
+  createBlueprintTowerPrompt: 'Бұрандалы баспалдағы, қорған тістері және шамдары бар ортағасырлық тас күзет мұнарасының сызбасын жаса.'
+  createResourcePackTitle: 'ЖИ-мен модель мен текстура жасау'
+  createResourcePackDesc: 'Арнайы 3D блоктар, заттар немесе текстуралар жасап, бірден қосылған ресурстар бумасы ретінде экспорттаңыз.'
+  createResourcePackCta: 'ЖИ-мен жасау'
+  createResourcePackPrompt: '3D модельдері немесе пиксель текстуралары бар Minecraft ресурстар бумасын жасауға көмектес. Не жасағым келетінін сұра.'
+  createResourcePackChipModel: 'Арнайы 3D зат'
+  createResourcePackModelPrompt: 'Арнайы 3D Minecraft заты немесе блок моделін жасап, осы жинаққа ресурстар бумасы ретінде экспортта.'
+  createResourcePackChipRetexture: 'Ваниланы қайта салу'
+  createResourcePackRetexturePrompt: 'Қолданыстағы ванила Minecraft блогы немесе затының текстурасын жаңа ресурстар бумасында қайта салуға көмектес.'
+  createDatapackTitle: 'ЖИ-мен деректер бумасы мен құрылымдар'
+  createDatapackDesc: 'Арнайы заттар, интерактивті блоктар немесе әлемде табиғи пайда болатын құрылымдар жасап, сақтауыңызда қосыңыз.'
+  createDatapackCta: 'ЖИ-мен жасау'
+  createDatapackPrompt: 'Менің Minecraft әлеміме арнайы деректер бумасы немесе құрылым жасауға көмектес. Қандай мүмкіндік керек екенін сұра.'
+  createDatapackChipItem: 'Зат пен рецепт'
+  createDatapackItemPrompt: 'Әлеміме 3D модельді заты және жасау рецепті бар деректер бумасын жаса.'
+  createDatapackChipStructure: 'Табиғи құрылым'
+  createDatapackStructurePrompt: 'Құрылым сызбасын жасап, әлемімде табиғи түрде генерацияланатын деректер бумасына ора.'
   accessRequiredHint: Кірістірілген агентті пайдалану үшін XMCL қызметіне жазылыңыз немесе баптауларда өз ЖИ провайдеріңізді реттеңіз.
   subscribeXmcl: XMCL қызметіне жазылу
   notConfiguredHint: Баптаулар → Жалпы → ЖИ агенті бөлімінде API кілтін, модельді және OpenAI-мен үйлесімді соңғы нүктені орнатыңыз. Мысалы, OpenAI немесе Claude-пен үйлесімді шлюзді қолданыңыз.
@@ -2087,11 +2087,11 @@ agent:
     resourcepack: ресурстар жинағы
     shader: шейдерлер жинағы
   marketResultCount: '{count} нәтиже'
-  preview3dBlock: "Блок"
-  preview3dGui: "GUI"
-  preview3dThirdPerson: "3-жақ"
-  preview3dFirstPerson: "1-жақ"
-  aiBalanceInsufficient: "Қосымша ЖИ диагностикасы үшін XMCL Together балансы жеткіліксіз. Көпойыншы → Төлем бөлімінен толтырыңыз."
+  preview3dBlock: 'Блок'
+  preview3dGui: 'GUI'
+  preview3dThirdPerson: '3-жақ'
+  preview3dFirstPerson: '1-жақ'
+  aiBalanceInsufficient: 'Қосымша ЖИ диагностикасы үшін XMCL Together балансы жеткіліксіз. Көпойыншы → Төлем бөлімінен толтырыңыз.'
 setting:
   aboutLauncherNotice: РЕСМИ MINECRAFT ӨНІМІ ЕМЕС. MOJANG НЕМЕСЕ MICROSOFT МАҚҰЛДАМАҒАН ЖӘНЕ ОЛАРМЕН БАЙЛАНЫСЫ ЖОҚ.
   aiAgentApiKeyDescription: OpenAI-мен үйлесімді провайдерді баптаңыз, мысалы OpenAI немесе Claude үшін шлюз. Кілт осы құрылғыда жергілікті сақталады.
@@ -2111,7 +2111,7 @@ setting:
     loadConfirmMessage: Сақталған тақырыпты жүктеу ағымдағы тақырыпты алмастырады. Қажет болса, сақтық көшірме жасаңыз.
     loadTheme: Тақырыпты жүктеу
   about: Туралы
-  aboutHint: "Жаңартуларды тексеру, лицензия ақпараты және үлес қосушылар."
+  aboutHint: 'Жаңартуларды тексеру, лицензия ақпараты және үлес қосушылар.'
   aboutBmclDescription: BMCL API қытай материктік пайдаланушылар үшін ыңғайлы жүктемелерді ұсынады.
   aboutContributors: 🧑‍💻 Ымдастырушылар 🧑‍💻
   aboutDenoDescription: XMCL серверсіз JavaScript қосымшалары үшін Deno Deploy-ның қиындықсыз платформасын пайдаланады.
@@ -2200,7 +2200,7 @@ setting:
   exportSettings: Баптауларды экспорттау
   exportSettingsHint: Ағымдағы баптауларыңызды файлға сақтаңыз.
   general: Жалпы
-  generalHint: "Лаунчер тілі, сақтау орны, жою мінез-құлқы, sandbox және әзірлеуші параметрлері."
+  generalHint: 'Лаунчер тілі, сақтау орны, жою мінез-құлқы, sandbox және әзірлеуші параметрлері.'
   githubRelease: Github шығарылымы
   globalJava: Таңдаулы Java
   globalJavaHint: Автоматты режимде алдымен осы Java қолданылады, ол ойын нұсқасымен үйлеспеген жағдайда ғана автоанықтауға оралады.
@@ -2213,8 +2213,8 @@ setting:
     activeDescription: Бұл жеке жағдай арнайы тақырыпты қолдануда. Сіз оны жойып, глобалды тақырыпты қолдана аласыз.
     description: Бұл жеке жағдай үшін арнайы тақырыпты қосыңыз. Бұл ағымдағы глобалды тақырыптың көшірмесін жасайды.
     name: Жеке жағдай тақырыбы
-  java: "Java"
-  javaHint: "Әдепкі Java орындалу уақыты, жады бөлу және JVM аргументтері."
+  java: 'Java'
+  javaHint: 'Әдепкі Java орындалу уақыты, жады бөлу және JVM аргументтері.'
   javaInstaller:
     noCompatibleBuilds: Үйлесімді Java жинақтары табылмады.
     retry: Қайталап көру
@@ -2269,8 +2269,8 @@ setting:
   migrateFromOther: Басқа іске қосқыштан импорттау
   minecraftOptions: Minecraft опциялары
   name: Глобалды баптау | Глобалды баптаулар
-  network: "Желі"
-  networkHint: "Жүктеу айналары, proxy баптаулары және қатарлы тапсырмалар шегі."
+  network: 'Желі'
+  networkHint: 'Жүктеу айналары, proxy баптаулары және қатарлы тапсырмалар шегі.'
   newsPosition: Жаңалықтар бөлімін жылжыту
   officialWebsite: Ресми веб-сайт
   particleMode:
@@ -2280,8 +2280,8 @@ setting:
     remove: Жою
     repulse: Тебу
   particleModeDescription: Бөлшекті басу мінез-құлқын таңдаңыз.
-  privacyPresence: "Құпиялық және қатысу"
-  privacyPresenceDescription: "Компьютеріңізден қандай ақпарат кететінін бақылаңыз: телеметрия, стриминг құпиялылығы және Discord Rich Presence."
+  privacyPresence: 'Құпиялық және қатысу'
+  privacyPresenceDescription: 'Компьютеріңізден қандай ақпарат кететінін бақылаңыз: телеметрия, стриминг құпиялылығы және Discord Rich Presence.'
   quickLaunchSettings: Жылдам іске қосу
   replaceNative: Түпнұсқалы кітапханаларды алмастыру
   replaceNativeDescription: Құрылғыңыздың архитектурасына сәйкес native кітапханаларды ауыстырады. ARM құрылғыларында ғана және ARM-ді қолдамайтын native кітапханалары бар 1.19-дан ескі Minecraft нұсқалары үшін қажет.
@@ -2346,8 +2346,8 @@ setting:
   sidebarDragNotchHint: Еркін жылжыту үшін сүйреңіз немесе бекіту үшін жиекке жақын тастаңыз.
   sidebarSectionTop: Жоғарғы бөлім
   sidebarSectionBottom: Төменгі бөлім
-  sidebarSectionEmpty: "Бұл бөлімде элементтер жоқ."
-  sidebarSectionEmptyTools: "Қосымша құралдар әлі қосылмаған. Оларды {tab} қойындысында қосыңыз."
+  sidebarSectionEmpty: 'Бұл бөлімде элементтер жоқ.'
+  sidebarSectionEmptyTools: 'Қосымша құралдар әлі қосылмаған. Оларды {tab} қойындысында қосыңыз.'
   sidebarMoveUp: Жоғары жылжыту
   sidebarMoveDown: Төмен жылжыту
   sidebarSwapSection: Басқа бөлімге ауыстыру
@@ -2468,25 +2468,25 @@ setting:
   appImageAutoInstall: Шығу кезінде жүктелген жаңартуларды орнату
   appImageExternalUpdateHint: Қолданба менеджері арқылы орнатылса, сол жерде жаңартып, сыртқы режимді сақтаңыз. Әйтпесе, AppImage файлын қазіргі жолында өзіңіз ауыстырыңыз. Сыртқы режимде XMCL жаңартуларды жүктемейді немесе орнатпайды және қолданба менеджерінің жазбаларын не жұмыс үстеліндегі таңбашаларды өзгертпейді.
   appImageSelfUpdateHint: Өзіндік басқаруды қолданба менеджері емес, өзіңіз басқаратын AppImage үшін ғана таңдаңыз. Кірістірілген жаңартулар үшін AppImage файлының абсолютті жолы қажет және файл атауында нұсқа нөмірі болмауы тиіс (мысалы, xmcl.AppImage). Атауында 0.73.0 сияқты нұсқа болса, XMCL-ді жауып, файлдың атын өзіңіз өзгертіңіз, жұмыс үстеліндегі таңбашаңызды сол тұрақты жолға жаңартыңыз да, қолданбаны қайта іске қосыңыз. Оған дейін жаңартулар қолмен орындалады. XMCL файлдардың атын сіз үшін өзгертпейді. Режимді өзгерткеннен кейін жаңартуларды қайта тексеріңіз.
-  themeExportZip: ".zip пішімінде экспорттау"
+  themeExportZip: '.zip пішімінде экспорттау'
   communityThemes:
-    title: "Қауымдастық тақырыптары"
-    description: "XMCL қауымдастығы жасаған тақырыптарды қарап, жүктеп алып, қолданыңыз."
-    browse: "Тақырыптарды қарау"
-    submit: "Тақырып жіберу"
-    searchPlaceholder: "Атауы, авторы немесе тег бойынша іздеу…"
-    allTags: "Барлығы"
-    loading: "Тақырыптар жүктелуде…"
-    empty: "Әзірге тақырыптар жоқ."
-    noMatch: "Сүзгіге сәйкес тақырып табылмады."
-    downloads: "{count} рет жүктелді"
-    install: "Орнату және қолдану"
-    reapply: "Қайта қолдану"
-    loadFailed: "Тақырыптарды жүктеу мүмкін болмады."
-    installFailed: "Тақырыпты орнату мүмкін болмады."
-    sortDownloads: "Ең көп жүктелген"
-    sortAscending: "A–Z"
-    sortDescending: "Z–A"
+    title: 'Қауымдастық тақырыптары'
+    description: 'XMCL қауымдастығы жасаған тақырыптарды қарап, жүктеп алып, қолданыңыз.'
+    browse: 'Тақырыптарды қарау'
+    submit: 'Тақырып жіберу'
+    searchPlaceholder: 'Атауы, авторы немесе тег бойынша іздеу…'
+    allTags: 'Барлығы'
+    loading: 'Тақырыптар жүктелуде…'
+    empty: 'Әзірге тақырыптар жоқ.'
+    noMatch: 'Сүзгіге сәйкес тақырып табылмады.'
+    downloads: '{count} рет жүктелді'
+    install: 'Орнату және қолдану'
+    reapply: 'Қайта қолдану'
+    loadFailed: 'Тақырыптарды жүктеу мүмкін болмады.'
+    installFailed: 'Тақырыпты орнату мүмкін болмады.'
+    sortDownloads: 'Ең көп жүктелген'
+    sortAscending: 'A–Z'
+    sortDescending: 'Z–A'
 settingLabel:
   global: Глобалды
   globalHint: Бұл баптау глобалды баптауға ереді.
@@ -2640,15 +2640,15 @@ shaderPack:
   noLocalPacksFound: Іздеуге сәйкес жергілікті шейдерлер жинағы табылмады.
   noPacksInstalled: Сізде ешқандай шейдерлер жинағы орнатылмаған.
   translate:
-    badge: "Аударылған"
-    dirInstance: "осы дана"
-    dirShared: "осы дана және ортақ қалта"
-    shareLinkedHint: "Бұл дана shaderpacks қалтасын бұрыннан ортақ пайдаланады; көшірме тікелей сонда жазылады."
-    shareLocalHint: "Белгіленбесе — көшірме тек осы дананың shaderpacks қалтасында сақталады."
-    shareNotLinkedHint: "Белгіленсе — басқа даналар үшін ортақ қалтада қосымша көшірме жасалады; бұл данада да көрінеді."
-    shareTitle: "Аударылған шейдер бумасын ортақ қалтада бөлісу"
-    writtenTo: "{dir} ішінде {count} жаңа аудармамен {file} жасалды"
-    disclosure: "Бастаған кезде шейдер бумасының жетіспейтін тіл жолдары бапталған AI провайдеріне жіберіледі. Түпнұсқа өзгермейді. Пайдалану үшін ойында аударылған ZIP файлын таңдаңыз. Қайта аудару сол аттас көшірмені үстінен жазады."
+    badge: 'Аударылған'
+    dirInstance: 'осы дана'
+    dirShared: 'осы дана және ортақ қалта'
+    shareLinkedHint: 'Бұл дана shaderpacks қалтасын бұрыннан ортақ пайдаланады; көшірме тікелей сонда жазылады.'
+    shareLocalHint: 'Белгіленбесе — көшірме тек осы дананың shaderpacks қалтасында сақталады.'
+    shareNotLinkedHint: 'Белгіленсе — басқа даналар үшін ортақ қалтада қосымша көшірме жасалады; бұл данада да көрінеді.'
+    shareTitle: 'Аударылған шейдер бумасын ортақ қалтада бөлісу'
+    writtenTo: '{dir} ішінде {count} жаңа аудармамен {file} жасалды'
+    disclosure: 'Бастаған кезде шейдер бумасының жетіспейтін тіл жолдары бапталған AI провайдеріне жіберіледі. Түпнұсқа өзгермейді. Пайдалану үшін ойында аударылған ZIP файлын таңдаңыз. Қайта аудару сол аттас көшірмені үстінен жазады.'
 shared:
   clear: Тазалау
   open: 'Ашу'
@@ -2675,8 +2675,8 @@ shared:
   installed: Орнатылған
   keepSelected: Таңдалғанды сақтау
   manage: Басқару
-  more: "Көбірек"
-  clearAll: "Барлығын тазалау"
+  more: 'Көбірек'
+  clearAll: 'Барлығын тазалау'
   name: Атау
   next: Келесі
   'no': Жоқ
@@ -2686,7 +2686,7 @@ shared:
   refresh: Жаңарту
   remove: Жою
   search: Search
-  select: "Таңдау"
+  select: 'Таңдау'
   server: Сервер
   skipForNow: Қазір өткізіп жіберу
   upgrade: Жаңарту
@@ -2862,13 +2862,13 @@ tutorial:
   settings:
     javaDescription: Әдепкі Java ортасын, таңдаулы Java жеткізушісін, жад бөлуді және JVM іске қосу аргументтерін баптаңыз. Мұнда әртүрлі жеткізушілерден Java орнатуға да болады.
     navDescription: Жалпы, Сыртқы көрініс, Ойын параметрлері және Желі арасында ауысыңыз.
-    generalDescription: "Лаунчер тілін, деректер каталогын, жою мінез-құлқын, процесс sandbox-ын және әзірлеуші параметрлерін реттеңіз."
+    generalDescription: 'Лаунчер тілін, деректер каталогын, жою мінез-құлқын, процесс sandbox-ын және әзірлеуші параметрлерін реттеңіз.'
     agentControlDescription: "MCP серверін қосып, порт пен endpoint'ті баптап, AI қамтамасыз етушісін қосыңыз."
     appearanceDescription: Тақырыпты, тұсқағаздарды, түстерді және интерфейс стилін баптаңыз.
-    backupDescription: "Баптаулар мен жеке жағдайлардың резервтік көшірмесін жасаңыз немесе файлдан қалпына келтіріңіз."
+    backupDescription: 'Баптаулар мен жеке жағдайлардың резервтік көшірмесін жасаңыз немесе файлдан қалпына келтіріңіз.'
     globalDescription: Әдепкі Java нұсқасын, жад көлемін және JVM параметрлерін көрсетіңіз.
     networkDescription: Жүктеу айналарын, прокси параметрлерін және бір мезгілдегі тапсырмалар шегін баптаңыз.
-    privacyPresenceDescription: "Телеметрияны, стриминг режимін және Discord Rich Presence-ті бір жерде басқарыңыз."
+    privacyPresenceDescription: 'Телеметрияны, стриминг режимін және Discord Rich Presence-ті бір жерде басқарыңыз.'
   shaderpack:
     searchTitle: Шейдерпактарды іздеу
     searchDescription: Modrinth, CurseForge немесе жергілікті кэштен шейдерлерді іздеңіз.
@@ -2900,11 +2900,11 @@ upstream:
   serverFile: Сервер файлы
   update: Жаңарту
 user:
-  demo: "Демо"
-  demoHint: "Осы Microsoft тіркелгісімен толық нұсқаны ойнау үшін Minecraft сатып алыңыз. Оған дейін ойын Демо режимінде іске қосылады."
-  demoSubtitle: "Minecraft сатып алыңыз"
-  demoLoginBody: "Бұл Microsoft тіркелгісінде Minecraft сатып алынбаған. Ойын Демо режимінде іске қосылады. Сатып алғаннан кейін толық нұсқаны ашу үшін тіркелгіні жаңартыңыз."
-  demoLoginTitle: "Демо тіркелгімен кірдіңіз"
+  demo: 'Демо'
+  demoHint: 'Осы Microsoft тіркелгісімен толық нұсқаны ойнау үшін Minecraft сатып алыңыз. Оған дейін ойын Демо режимінде іске қосылады.'
+  demoSubtitle: 'Minecraft сатып алыңыз'
+  demoLoginBody: 'Бұл Microsoft тіркелгісінде Minecraft сатып алынбаған. Ойын Демо режимінде іске қосылады. Сатып алғаннан кейін толық нұсқаны ашу үшін тіркелгіні жаңартыңыз.'
+  demoLoginTitle: 'Демо тіркелгімен кірдіңіз'
   accessToken: Кіру токені
   authMode: Аутентификация қызметі
   authService: Авторизация қызметі
@@ -3568,335 +3568,334 @@ shareProfile:
   overwriteWithCurrent: '«{name}» арқылы жаңарту'
   listFailed: 'Ортақ профильдеріңізді жүктеу сәтсіз аяқталды.'
 dedicatedServer:
-  remoteModsCount: "{count} CDN мод"
-  bundleSize: "Жеңіл бума {size}"
-  syncModpack: "Модпакті орнату"
-  syncDone: "Синхрондалды: {remote} CDN мод (сервер жүктейді) · {bundled} бума файлдары ({size})."
-  syncError: "Модпакті арнайы серверге орнату сәтсіз аяқталды."
-  tabTitle: "Арнайы серверлер"
-  title: "Арнайы серверлер"
-  previewBadge: "Алдын ала қарау"
-  description: "Ойын кезінде арнайы бұлттық VM іске қосып, тоқтатқанда әлемді сақтап сағаттық төлемді кідіртіңіз."
-  availableOffers: "Қолжетімді арнайы тарифтер"
-  perMonth: "/ ай"
-  perHourShort: "/сағ"
-  hourlyRate: "+ {hourly} / жұмыс сағаты · іске қосуға кемі {hours} сағ"
-  weeklyValuePitch: "Аптасына {hours} сағ ойнаңыз — айына небәрі ~{price}"
-  valuePropEyebrow: "Ойнаған уақытқа ғана төлеу"
-  valuePropTitle: "Тек нақты ойнаған сағаттарыңыз үшін төлеңіз"
-  valuePropDescription: "Ешкім онлайн болмаса да 24/7 ақы алатын әдеттегі айлық сервер хосттарынан айырмашылығы, төмен айлық базалық төлем әлеміңізді қауіпсіз сақтайды, ал сағаттық есептеу тек ойын кезінде жүреді — аптасына бірнеше сағат ойнағанда әлдеқайда тиімді."
-  valuePropStart: "Қалаған кезде іске қосу"
-  valuePropPause: "Автокідірту және есептеуді тоқтату"
-  valuePropWorld: "Әлем қауіпсіз сақталады"
-  weeklySavings: "Әдеттегі айлық хосттармен салыстырғанда айына ~{savings} үнем"
-  tierPitchCamp: "Достар тобына арналған Vanilla және жеңіл–орташа модпактар"
-  tierPitchLodge: "Танымал модпактар үшін теңдестірілген өнімділік"
-  tierPitchVillage: "Ауыр модпактар мен үлкен топтар үшін мол қуат қоры"
-  tierRecommendedBadge: "Ең танымал"
-  lodgeBrandTitle: "Together Lodge"
-  lodgeBrandSubtitle: "Pay-as-you-play dedicated cloud server with saved worlds & one-click modpack deployment."
-  expectedPlayersLabel: "Expected players"
-  expectedPlayersHint: "Pick your group size — specs scale automatically."
-  expectedPlayersRange: "{range} players"
-  playerTierCampShort: "Vanilla & light mods"
-  playerTierLodgeShort: "Modded & standard"
-  playerTierVillageShort: "Heavy modpacks"
-  viewDistanceReady: "Up to {chunks}-chunk view"
-  maxPlayersReady: "Up to {count} max slots"
-  selectLodgeCta: "Configure Together Lodge"
-  namePlaceholder: "Сервер атауы (міндетті емес)"
-  create: "Сервер жасау"
-  start: "Серверді қосу"
-  stop: "Тоқтату және сақтау"
-  generation: "{count}-буын"
-  address: "Сервер мекенжайы"
-  lastSaved: "Соңғы әлем көшірмесі: {size} · {time}"
-  noSnapshotYet: "Алғашқы іске қосуда жаңа әлем жасалады."
-  signInRequired: "Арнайы серверлерді басқару үшін XMCL аккаунтына кіріңіз."
-  unavailable: "Бұл API ортасында арнайы серверлер қосылмаған."
-  loadError: "Арнайы серверлерді жүктеу сәтсіз аяқталды."
-  createError: "Арнайы серверді жасау сәтсіз аяқталды."
-  startError: "Арнайы серверді қосу сәтсіз аяқталды."
-  startRateLimited: "Серверді іске қосу әрекеттері тым көп. Бірнеше минут күтіп, қайта көріңіз."
-  stopError: "Арнайы серверді тоқтату сәтсіз аяқталды."
+  remoteModsCount: '{count} CDN мод'
+  bundleSize: 'Жеңіл бума {size}'
+  syncModpack: 'Модпакті орнату'
+  syncDone: 'Синхрондалды: {remote} CDN мод (сервер жүктейді) · {bundled} бума файлдары ({size}).'
+  syncError: 'Модпакті арнайы серверге орнату сәтсіз аяқталды.'
+  tabTitle: 'Арнайы серверлер'
+  title: 'Арнайы серверлер'
+  previewBadge: 'Алдын ала қарау'
+  description: 'Ойын кезінде арнайы бұлттық VM іске қосып, тоқтатқанда әлемді сақтап сағаттық төлемді кідіртіңіз.'
+  availableOffers: 'Қолжетімді арнайы тарифтер'
+  perMonth: '/ ай'
+  perHourShort: '/сағ'
+  hourlyRate: '+ {hourly} / жұмыс сағаты · іске қосуға кемі {hours} сағ'
+  weeklyValuePitch: 'Аптасына {hours} сағ ойнаңыз — айына небәрі ~{price}'
+  valuePropEyebrow: 'Ойнаған уақытқа ғана төлеу'
+  valuePropTitle: 'Тек нақты ойнаған сағаттарыңыз үшін төлеңіз'
+  valuePropDescription: 'Ешкім онлайн болмаса да 24/7 ақы алатын әдеттегі айлық сервер хосттарынан айырмашылығы, төмен айлық базалық төлем әлеміңізді қауіпсіз сақтайды, ал сағаттық есептеу тек ойын кезінде жүреді — аптасына бірнеше сағат ойнағанда әлдеқайда тиімді.'
+  valuePropStart: 'Қалаған кезде іске қосу'
+  valuePropPause: 'Автокідірту және есептеуді тоқтату'
+  valuePropWorld: 'Әлем қауіпсіз сақталады'
+  weeklySavings: 'Әдеттегі айлық хосттармен салыстырғанда айына ~{savings} үнем'
+  tierPitchCamp: 'Достар тобына арналған Vanilla және жеңіл–орташа модпактар'
+  tierPitchLodge: 'Танымал модпактар үшін теңдестірілген өнімділік'
+  tierPitchVillage: 'Ауыр модпактар мен үлкен топтар үшін мол қуат қоры'
+  tierRecommendedBadge: 'Ең танымал'
+  lodgeBrandTitle: 'Together Lodge'
+  lodgeBrandSubtitle: 'Pay-as-you-play dedicated cloud server with saved worlds & one-click modpack deployment.'
+  expectedPlayersLabel: 'Expected players'
+  expectedPlayersHint: 'Pick your group size — specs scale automatically.'
+  expectedPlayersRange: '{range} players'
+  playerTierCampShort: 'Vanilla & light mods'
+  playerTierLodgeShort: 'Modded & standard'
+  playerTierVillageShort: 'Heavy modpacks'
+  viewDistanceReady: 'Up to {chunks}-chunk view'
+  maxPlayersReady: 'Up to {count} max slots'
+  selectLodgeCta: 'Configure Together Lodge'
+  namePlaceholder: 'Сервер атауы (міндетті емес)'
+  create: 'Сервер жасау'
+  start: 'Серверді қосу'
+  stop: 'Тоқтату және сақтау'
+  generation: '{count}-буын'
+  address: 'Сервер мекенжайы'
+  lastSaved: 'Соңғы әлем көшірмесі: {size} · {time}'
+  noSnapshotYet: 'Алғашқы іске қосуда жаңа әлем жасалады.'
+  signInRequired: 'Арнайы серверлерді басқару үшін XMCL аккаунтына кіріңіз.'
+  unavailable: 'Бұл API ортасында арнайы серверлер қосылмаған.'
+  loadError: 'Арнайы серверлерді жүктеу сәтсіз аяқталды.'
+  createError: 'Арнайы серверді жасау сәтсіз аяқталды.'
+  startError: 'Арнайы серверді қосу сәтсіз аяқталды.'
+  startRateLimited: 'Серверді іске қосу әрекеттері тым көп. Бірнеше минут күтіп, қайта көріңіз.'
+  stopError: 'Арнайы серверді тоқтату сәтсіз аяқталды.'
   stage:
-    idle: "Кідіртілген"
-    creating: "VM жасалуда"
-    bootstrapping: "Орта орнатылуда"
-    enrolled: "Minecraft қосылуда"
-    ready: "Желіде"
-    stopping: "Тоқтату және сақтау"
-    saved: "VM босатылуда"
-    releasing: "Есеп айырысу"
-    released: "Кідіртілген"
-    failed: "Назар қажет"
+    idle: 'Кідіртілген'
+    creating: 'VM жасалуда'
+    bootstrapping: 'Орта орнатылуда'
+    enrolled: 'Minecraft қосылуда'
+    ready: 'Желіде'
+    stopping: 'Тоқтату және сақтау'
+    saved: 'VM босатылуда'
+    releasing: 'Есеп айырысу'
+    released: 'Кідіртілген'
+    failed: 'Назар қажет'
   stageHint:
-    idle: "Әлем бұлтта қауіпсіз сақталған. Сағаттық төлем кідіртілген."
-    creating: "Таңдалған аймақта арнайы бұлттық VM бөлінуде…"
-    bootstrapping: "Қорғалған орта мен сервер агенті орнатылып тексерілуде…"
-    enrolled: "Сервер файлдары жүктеліп, соңғы әлем көшірмесі қалпына келтірілуде…"
-    ready: "Арнайы серверіңіз желіде. Minecraft-та қосылу үшін төмендегі мекенжайды көшіріңіз."
-    stopping: "Minecraft қауіпсіз тоқтатылып, тексерілген әлем көшірмесі жүктелуде…"
-    saved: "Әлем көшірмесі расталды. Бұлттық VM босатылуда…"
-    releasing: "VM босатылуы расталып, жұмыс уақыты есептелуде…"
-    released: "Әлем бұлтта қауіпсіз сақталған. Сағаттық төлем кідіртілген."
-    failed: "Іске қосу аяқталмады. Алдын ала сақталған сома автоматты түрде қайтарылады."
-  regionLabel: "Сервер аймағы"
-  nearestBadge: "Ең жақын"
-  autoSelectedNearest: "Ең жақын аймақ автоматты түрде таңдалды"
-  switchToNearest: "Ең жақынға ауысу ({region})"
-  regionMapHint: "Ең төмен кідіріс үшін ойыншыларыңызға жақын аймақты таңдаңыз."
-  comingSoon: "Жақында"
-  regionUnavailableHint: "Бұл аймақ дайындалуда және жақында ашылады."
-  myServers: "Менің серверлерім"
-  railSummaryTitle: "Серверлер жиынтығы"
-  railActiveCount: "Іске қосулы"
-  railRunningRatio: "{running} / {total}"
-  railMonthlyBase: "Айлық негізгі"
-  railRunningHourly: "Ағымдағы тариф"
-  railTopUpOrBilling: "Толтыру / Төлем"
-  cpuLabel: "CPU"
-  memoryLabel: "ЖЖҚ"
-  storageQuota: "{size} ГиБ әлем жады"
-  selectPlan: "Тариф таңдау"
-  createDialogTitle: "Серверді баптау"
-  nameLabel: "Сервер атауы"
-  subdomainLabel: "Сервер домені"
-  subdomainPlaceholder: "your-server"
-  subdomainDialogHint: "Сервер онлайн болған бойда достарыңыз осы мекенжай арқылы қосыла алады."
-  subdomainEdit: "Доменді өңдеу"
-  subdomainSet: "Домен орнату"
-  subdomainSave: "Сақтау"
-  subdomainCancel: "Бас тарту"
-  subdomainTaken: "Бұл қосалқы домен бос емес. Басқасын таңдаңыз."
-  subdomainReserved: "Бұл қосалқы домен резервтелген. Басқасын таңдаңыз."
-  subdomainInvalid: "Қосалқы домен 3–32 таңбадан (кіші әріптер, сандар немесе дефис) тұруы керек."
-  subdomainUpdateError: "Сервер доменін жаңарту сәтсіз аяқталды."
-  connectionAddressLabel: "Сервер мекенжайы / IP"
-  addressPendingHint: "Арнайы домен әлі орнатылмаған — іске қосқанда IP шығады немесе қазір тұрақты домен орнатыңыз."
-  directIpShort: "Тікелей IP:"
-  signInTitle: "XMCL Together жүйесіне кіру"
-  goToTogether: "Together-ге өту"
-  deployInstanceTitle: "Бұл дананы XMCL Together жүйесіне орналастыру"
-  deployInstanceDescription: "Бөлінген бұлтты сервер құру және осы дананың модпагын тікелей орналастыру үшін тариф таңдаңыз."
-  linkExistingServer: "Немесе бос тұрған қолданыстағы серверді байланыстырыңыз:"
-  linkExistingServerAction: "Серверді байланыстыру"
-  unbindInstance: "Данадан ажырату"
-  selectServer: "Сервер таңдау"
-  manageInTogether: "Together-де басқару"
-  configureInInstance: "Данада баптау"
-  console: "Консоль"
-  consoleTitle: "Тікелей консоль"
-  onlineCount: "{count} онлайн"
-  onlinePlayersLabel: "Онлайн ойыншылар:"
-  consoleLoading: "Сервер журналдары жүктелуде…"
-  consoleEmpty: "Әзірге консоль шығысы жоқ."
-  consoleQuickCommands: "Жылдам:"
-  consoleCommandPlaceholder: "Пәрмен енгізіңіз (мыс. /op <ойыншы>, /whitelist add <ойыншы>, /say …)"
-  consoleSend: "Жіберу"
-  consoleLoadError: "Консоль журналдарын жүктеу сәтсіз аяқталды."
-  consoleCommandSent: "Пәрмен жіберілді: {command}"
-  consoleCommandError: "Пәрменді жіберу сәтсіз аяқталды."
-  inspectLogs: "Журналдарды қарау"
-  settings: "Баптаулар"
-  settingsTitle: "Сервер баптаулары"
-  settingsNextStartHint: "Ойын параметрлеріндегі өзгерістер сервер келесі рет іске қосылғанда қолданылады."
-  settingsSave: "Баптауларды сақтау"
-  settingsSaveError: "Сервер баптауларын сақтау сәтсіз аяқталды."
-  idleAutoStopLabel: "Бос тұрғанда авто-тоқтату (минут)"
-  idleAutoStopHint: "Ойыншылар болмағанда серверді автоматты түрде тоқтатып, әлемді сақтау. Өшіру үшін 0 қойыңыз."
-  idleAutoStopOff: "Өшірулі"
-  idleAutoStopPreset: "{minutes} мин"
-  motdLabel: "MOTD"
-  motdPlaceholder: "Minecraft сервері"
-  maxPlayersLabel: "Макс. ойыншы саны"
-  viewDistanceLabel: "Көру қашықтығы"
-  difficultyLabel: "Қиындық"
-  gamemodeLabel: "Ойын режимі"
-  onlineModeLabel: "Онлайн режимі"
-  pvpLabel: "PvP"
-  whitelistLabel: "Ақ тізім"
+    idle: 'Әлем бұлтта қауіпсіз сақталған. Сағаттық төлем кідіртілген.'
+    creating: 'Таңдалған аймақта арнайы бұлттық VM бөлінуде…'
+    bootstrapping: 'Қорғалған орта мен сервер агенті орнатылып тексерілуде…'
+    enrolled: 'Сервер файлдары жүктеліп, соңғы әлем көшірмесі қалпына келтірілуде…'
+    ready: 'Арнайы серверіңіз желіде. Minecraft-та қосылу үшін төмендегі мекенжайды көшіріңіз.'
+    stopping: 'Minecraft қауіпсіз тоқтатылып, тексерілген әлем көшірмесі жүктелуде…'
+    saved: 'Әлем көшірмесі расталды. Бұлттық VM босатылуда…'
+    releasing: 'VM босатылуы расталып, жұмыс уақыты есептелуде…'
+    released: 'Әлем бұлтта қауіпсіз сақталған. Сағаттық төлем кідіртілген.'
+    failed: 'Іске қосу аяқталмады. Алдын ала сақталған сома автоматты түрде қайтарылады.'
+  regionLabel: 'Сервер аймағы'
+  nearestBadge: 'Ең жақын'
+  autoSelectedNearest: 'Ең жақын аймақ автоматты түрде таңдалды'
+  switchToNearest: 'Ең жақынға ауысу ({region})'
+  regionMapHint: 'Ең төмен кідіріс үшін ойыншыларыңызға жақын аймақты таңдаңыз.'
+  comingSoon: 'Жақында'
+  regionUnavailableHint: 'Бұл аймақ дайындалуда және жақында ашылады.'
+  myServers: 'Менің серверлерім'
+  railSummaryTitle: 'Серверлер жиынтығы'
+  railActiveCount: 'Іске қосулы'
+  railRunningRatio: '{running} / {total}'
+  railMonthlyBase: 'Айлық негізгі'
+  railRunningHourly: 'Ағымдағы тариф'
+  railTopUpOrBilling: 'Толтыру / Төлем'
+  cpuLabel: 'CPU'
+  memoryLabel: 'ЖЖҚ'
+  storageQuota: '{size} ГиБ әлем жады'
+  selectPlan: 'Тариф таңдау'
+  createDialogTitle: 'Серверді баптау'
+  nameLabel: 'Сервер атауы'
+  subdomainLabel: 'Сервер домені'
+  subdomainPlaceholder: 'your-server'
+  subdomainDialogHint: 'Сервер онлайн болған бойда достарыңыз осы мекенжай арқылы қосыла алады.'
+  subdomainEdit: 'Доменді өңдеу'
+  subdomainSet: 'Домен орнату'
+  subdomainSave: 'Сақтау'
+  subdomainCancel: 'Бас тарту'
+  subdomainTaken: 'Бұл қосалқы домен бос емес. Басқасын таңдаңыз.'
+  subdomainReserved: 'Бұл қосалқы домен резервтелген. Басқасын таңдаңыз.'
+  subdomainInvalid: 'Қосалқы домен 3–32 таңбадан (кіші әріптер, сандар немесе дефис) тұруы керек.'
+  subdomainUpdateError: 'Сервер доменін жаңарту сәтсіз аяқталды.'
+  connectionAddressLabel: 'Сервер мекенжайы / IP'
+  addressPendingHint: 'Арнайы домен әлі орнатылмаған — іске қосқанда IP шығады немесе қазір тұрақты домен орнатыңыз.'
+  directIpShort: 'Тікелей IP:'
+  signInTitle: 'XMCL Together жүйесіне кіру'
+  goToTogether: 'Together-ге өту'
+  deployInstanceTitle: 'Бұл дананы XMCL Together жүйесіне орналастыру'
+  deployInstanceDescription: 'Бөлінген бұлтты сервер құру және осы дананың модпагын тікелей орналастыру үшін тариф таңдаңыз.'
+  linkExistingServer: 'Немесе бос тұрған қолданыстағы серверді байланыстырыңыз:'
+  linkExistingServerAction: 'Серверді байланыстыру'
+  unbindInstance: 'Данадан ажырату'
+  selectServer: 'Сервер таңдау'
+  manageInTogether: 'Together-де басқару'
+  configureInInstance: 'Данада баптау'
+  console: 'Консоль'
+  consoleTitle: 'Тікелей консоль'
+  onlineCount: '{count} онлайн'
+  onlinePlayersLabel: 'Онлайн ойыншылар:'
+  consoleLoading: 'Сервер журналдары жүктелуде…'
+  consoleEmpty: 'Әзірге консоль шығысы жоқ.'
+  consoleQuickCommands: 'Жылдам:'
+  consoleCommandPlaceholder: 'Пәрмен енгізіңіз (мыс. /op <ойыншы>, /whitelist add <ойыншы>, /say …)'
+  consoleSend: 'Жіберу'
+  consoleLoadError: 'Консоль журналдарын жүктеу сәтсіз аяқталды.'
+  consoleCommandSent: 'Пәрмен жіберілді: {command}'
+  consoleCommandError: 'Пәрменді жіберу сәтсіз аяқталды.'
+  inspectLogs: 'Журналдарды қарау'
+  settings: 'Баптаулар'
+  settingsTitle: 'Сервер баптаулары'
+  settingsNextStartHint: 'Ойын параметрлеріндегі өзгерістер сервер келесі рет іске қосылғанда қолданылады.'
+  settingsSave: 'Баптауларды сақтау'
+  settingsSaveError: 'Сервер баптауларын сақтау сәтсіз аяқталды.'
+  idleAutoStopLabel: 'Бос тұрғанда авто-тоқтату (минут)'
+  idleAutoStopHint: 'Ойыншылар болмағанда серверді автоматты түрде тоқтатып, әлемді сақтау. Өшіру үшін 0 қойыңыз.'
+  idleAutoStopOff: 'Өшірулі'
+  idleAutoStopPreset: '{minutes} мин'
+  motdLabel: 'MOTD'
+  motdPlaceholder: 'Minecraft сервері'
+  maxPlayersLabel: 'Макс. ойыншы саны'
+  viewDistanceLabel: 'Көру қашықтығы'
+  difficultyLabel: 'Қиындық'
+  gamemodeLabel: 'Ойын режимі'
+  onlineModeLabel: 'Онлайн режимі'
+  pvpLabel: 'PvP'
+  whitelistLabel: 'Ақ тізім'
   difficulty:
-    peaceful: "Бейбіт"
-    easy: "Оңай"
-    normal: "Қалыпты"
-    hard: "Қиын"
+    peaceful: 'Бейбіт'
+    easy: 'Оңай'
+    normal: 'Қалыпты'
+    hard: 'Қиын'
   gamemode:
-    survival: "Тірі қалу"
-    creative: "Шығармашылық"
-    adventure: "Шытырман оқиға"
-    spectator: "Бақылаушы"
-  downloadWorld: "Әлемді жүктеп алу"
-  downloadWorldError: "Әлемді жүктеп алу сілтемесін жасау сәтсіз аяқталды."
-  downloadWorldRateLimited: "Әлемді жүктеу сұраулары тым көп. Бірнеше минут күтіп, қайта көріңіз."
-  resetWorld: "Әлемді қалпына келтіру"
-  resetWorldConfirmTitle: "Сервер әлемін қалпына келтіру керек пе?"
-  resetWorldConfirmBody: "Бұл \"{name}\" үшін мұрағатталған әлем көшірмесін өшіреді. Келесі іске қосуда жаңа әлем жасалады."
-  resetWorldConfirmAction: "Әлемді қалпына келтіру"
-  resetWorldError: "Сервер әлемін қалпына келтіру сәтсіз аяқталды."
-  cancelServer: "Серверден бас тарту"
-  cancelServerConfirmTitle: "Бұл серверден бас тарту керек пе?"
-  cancelServerConfirmBody: "Бұл \"{name}\" серверін біржола өшіреді және тұрақты базалық төлемді тоқтатады."
-  cancelServerConfirmAction: "Серверден бас тарту"
-  cancelServerError: "Серверден бас тарту сәтсіз аяқталды."
-  skippedClientMods: "Тек клиентке арналған {count} мод автоматты түрде алынып тасталды: {mods}"
-  moreActions: "Қосымша әрекеттер"
-  progressStartingTitle: "Бұлтты сервер іске қосылуда"
-  progressStoppingTitle: "Тоқтату және әлемді мұрағаттау"
-  elapsedLabel: "Өткен уақыт: {time}"
-  stepProvisionHost: "Хост бөлу"
-  stepProvisionHostSub: "Контейнер мен IP бөлінуде"
-  stepSyncFiles: "Файлдарды синхрондау"
-  stepSyncFilesSub: "Модпак және әлем мұрағаты"
-  stepBootMinecraft: "Minecraft іске қосу"
-  stepBootMinecraftSub: "Модтар мен чанктар жүктелуде"
-  stepBindDomain: "Доменді байлау"
-  stepBindDomainSub: "DNS жазбасын жаңарту"
-  stepSaveWorld: "Әлемді сақтау"
-  stepSaveWorldSub: "Чанктарды жазу және жүктеу"
-  stepVerifyArchive: "Мұрағатты тексеру"
-  stepVerifyArchiveSub: "SHA-256 тұтастығын тексеру"
-  stepReleaseHost: "Хостты босату"
-  stepReleaseHostSub: "Бұлтты контейнерді жою"
-  stepSettleBilling: "Есеп айырысу"
-  stepSettleBillingSub: "Сағаттық ақыны тоқтату"
-  showDirectIp: "Қосалқы IP"
-  hideDirectIp: "IP жасыру"
-  addToServersList: "Серверлер тізіміне қосу"
-  inServersList: "Серверлер тізімінде"
-  playAndJoin: "Ойнау және қосылу"
-  metricPlan: "Тариф"
-  metricPlayers: "Ойыншылар"
-  noPlayersOnline: "Онлайн ойыншылар жоқ"
-  metricOffline: "Сервер кідіртілген"
-  metricSession: "Сессия уақыты"
-  metricPausedBilling: "Кідіріс кезінде сағаттық ақы жоқ"
-  metricEstimatedCost: "Шамамен {amount} (кемі 1 сағ. қоса)"
-  metricAutoStop: "Бос тұрғанда автотоқтату"
-  idleCountdown: "{time} кейін тоқтайды"
-  idleDisabledSub: "Тек қолмен тоқтату"
-  idleActivePlayersSub: "Ойыншылар онлайн кезде кідіртілген"
-  idleEmptySub: "Бос серверді автомұрағаттау"
-  idleStandbySub: "Бос кезде автосақтау"
-  consoleLiveBadge: "Тікелей"
-  consoleAutoScroll: "Автоайналдыруды ауыстыру"
-  modpackCardTitle: "Модпак және әлем мұрағаты"
-  cloudRuntimeLabel: "Серверде орналастырылған"
-  localInstanceLabel: "Жергілікті дана"
-  notDeployedYet: "Әлі орналастырылмаған"
-  localModsCount: "{count} қосылған мод"
-  deployBeforeStartHint: "Бұлттағы модтар клиентпен сәйкес болуы үшін іске қоспас бұрын осы дананың модпагін орналастырыңыз."
-  runtimeMismatchHint: "Бұлтты орта ({cloud}) жергілікті данадан ({local}) өзгеше. Синхрондау үшін қайта орналастырыңыз."
-  syncStopFirstHint: "Модпак өзгерістерін қайта орналастырмас бұрын серверді тоқтатыңыз."
-  worldArchiveTitle: "Бұлтты әлем мұрағаты"
-  settingsSaved: "Сервер баптаулары сақталды."
-  valuePropAiTroubleshooting: "Айына {count} тегін ЖИ диагностикасы · әр мәселеге шексіз хабарлама · қосымшасы баланстан"
-  quickDiagLabel: "Жылдам ЖИ диагностикасы:"
-  quickDiagStartFailed: "Іске қосылмайды"
-  quickDiagCrash: "Сервер істен шықты"
-  quickDiagLagConnection: "Лаг / Қосылу"
-  quickDiagDiagnoseError: "ЖИ арқылы тексеру"
-  insufficientBalanceError: "Insufficient balance to start this server. Please add funds first."
-  topUpNow: "Top up now"
-  starterPackWaitingTitle: "Waiting for Waffo payment..."
-  starterPackWaitingHint: "Complete checkout in your browser. Your server will be created automatically once payment settles."
-  starterPackReopenCheckout: "Re-open Checkout"
-  starterPackModeHint: "Paying via one-step Waffo Starter Pack"
-  walletModeHint: "Paying from wallet balance ({balance})"
-  useWalletBalance: "Pay from wallet"
-  useStarterPack: "Use Starter Pack"
-  starterPackTitle: "One-Step Starter Pack"
-  starterPackRecommendedBadge: "Recommended"
-  starterPackDescription: "Includes your first month base fee plus runtime credit so you can start playing immediately."
-  starterPackTotalShort: "Total {total}"
-  hoursShort: "hrs"
-  payAndCreateServer: "Pay {total} & Create Server"
-  starterPackFailed: "Starter Pack payment or server provisioning failed. Please try again."
-  friendPoolLabel: "Server Friend Pool"
-  friendPoolShort: "Friend Pool"
-  friendContributionsTotal: "{amount} from {count} chip-ins"
-  shareChipInLink: "Share Chip-In Link"
-  copyChipInLink: "Copy Chip-In Link"
-  rotateChipInLink: "Rotate Link"
-  disableChipInLink: "Disable Link"
-  enableChipInLink: "Enable Chip-In Link"
-  fundingShareTitle: "Friend Chip-In Link"
-  fundingShareDescription: "Share this link with friends so they can chip in runtime credit directly to this server."
-  fundingShareDisabledHint: "Chip-in link is currently disabled. Enable it to generate a shareable link for your friends."
-  gracePeriodBanner: "Low balance grace period — server will auto-stop in {countdown}. Add funds or share the chip-in link to keep playing."
-  pastDueBanner: "This server is past due. Add funds to your wallet to restore full access."
-  advancedBadge: "Advanced"
-  localNudgeTitle: "Local server ready? Move it to XMCL Together in one click"
-  localNudgeDescription: "Bring your selected server mods, configs, and world straight to the cloud—pay only while playing, no port forwarding needed."
-  localNudgeDescriptionWithAssets: "Ready to migrate: {assets}. Keep your exact setup in the cloud—pay only while playing, no port forwarding needed."
-  localNudgeAction: "Move to XMCL Together"
-  migrationModsShort: "{count} server mods"
-  migrationConfigsShort: "{count} config files"
-  migrationLocalWorldShort: "Local server world"
-  migrationCardTitle: "Local server setup ready to migrate"
-  migrationReadyBadge: "Auto-carry over"
-  migrationModsLabel: "Mods & Runtime"
-  migrationModsSelected: "Using {count} local selected server mods"
-  migrationModsAuto: "Auto-syncing {count} mods (client-only skipped)"
-  migrationConfigsLabel: "Configs & Settings"
-  migrationConfigsSummary: "{count} config files + local server.properties"
-  migrationEulaLabel: "Minecraft EULA"
-  migrationEulaAccepted: "Accepted locally (applied automatically)"
-  migrationEulaAuto: "Applied automatically on cloud launch"
-  migrationIncludeWorldLabel: "Upload local world archive"
-  localServerWorldChoice: "Local server world (server/world · {size})"
-  localSaveWorldChoice: "Instance save: {name} ({size})"
-  linkExistingAndMigrateAction: "Bind & Migrate Now"
-  createDialogMigrationNotice: "Will auto-migrate after creation: {summary}"
-  migrationStepModpack: "Step {step}/{total}: Packing & syncing server mods and configs..."
-  migrationStepWorld: "Step {step}/{total}: Archiving & uploading local world..."
-  migrationComplete: "Local mods & configs migrated! Click Start Server when ready to play."
-  migrationCompleteWithWorld: "Local mods, configs, and world uploaded! Click Start Server to play."
-  startNow: "Start Server"
-  usingLocalModSelection: "Syncing with your {count} locally selected server mods"
-  editLocalModSelection: "Edit Mod Selection"
-  uploadWorld: "Upload Local World"
-  uploadWorldDialogTitle: "Upload Local World to Cloud"
+    survival: 'Тірі қалу'
+    creative: 'Шығармашылық'
+    adventure: 'Шытырман оқиға'
+    spectator: 'Бақылаушы'
+  downloadWorld: 'Әлемді жүктеп алу'
+  downloadWorldError: 'Әлемді жүктеп алу сілтемесін жасау сәтсіз аяқталды.'
+  downloadWorldRateLimited: 'Әлемді жүктеу сұраулары тым көп. Бірнеше минут күтіп, қайта көріңіз.'
+  resetWorld: 'Әлемді қалпына келтіру'
+  resetWorldConfirmTitle: 'Сервер әлемін қалпына келтіру керек пе?'
+  resetWorldConfirmBody: 'Бұл "{name}" үшін мұрағатталған әлем көшірмесін өшіреді. Келесі іске қосуда жаңа әлем жасалады.'
+  resetWorldConfirmAction: 'Әлемді қалпына келтіру'
+  resetWorldError: 'Сервер әлемін қалпына келтіру сәтсіз аяқталды.'
+  cancelServer: 'Серверден бас тарту'
+  cancelServerConfirmTitle: 'Бұл серверден бас тарту керек пе?'
+  cancelServerConfirmBody: 'Бұл "{name}" серверін біржола өшіреді және тұрақты базалық төлемді тоқтатады.'
+  cancelServerConfirmAction: 'Серверден бас тарту'
+  cancelServerError: 'Серверден бас тарту сәтсіз аяқталды.'
+  skippedClientMods: 'Тек клиентке арналған {count} мод автоматты түрде алынып тасталды: {mods}'
+  moreActions: 'Қосымша әрекеттер'
+  progressStartingTitle: 'Бұлтты сервер іске қосылуда'
+  progressStoppingTitle: 'Тоқтату және әлемді мұрағаттау'
+  elapsedLabel: 'Өткен уақыт: {time}'
+  stepProvisionHost: 'Хост бөлу'
+  stepProvisionHostSub: 'Контейнер мен IP бөлінуде'
+  stepSyncFiles: 'Файлдарды синхрондау'
+  stepSyncFilesSub: 'Модпак және әлем мұрағаты'
+  stepBootMinecraft: 'Minecraft іске қосу'
+  stepBootMinecraftSub: 'Модтар мен чанктар жүктелуде'
+  stepBindDomain: 'Доменді байлау'
+  stepBindDomainSub: 'DNS жазбасын жаңарту'
+  stepSaveWorld: 'Әлемді сақтау'
+  stepSaveWorldSub: 'Чанктарды жазу және жүктеу'
+  stepVerifyArchive: 'Мұрағатты тексеру'
+  stepVerifyArchiveSub: 'SHA-256 тұтастығын тексеру'
+  stepReleaseHost: 'Хостты босату'
+  stepReleaseHostSub: 'Бұлтты контейнерді жою'
+  stepSettleBilling: 'Есеп айырысу'
+  stepSettleBillingSub: 'Сағаттық ақыны тоқтату'
+  showDirectIp: 'Қосалқы IP'
+  hideDirectIp: 'IP жасыру'
+  addToServersList: 'Серверлер тізіміне қосу'
+  inServersList: 'Серверлер тізімінде'
+  playAndJoin: 'Ойнау және қосылу'
+  metricPlan: 'Тариф'
+  metricPlayers: 'Ойыншылар'
+  noPlayersOnline: 'Онлайн ойыншылар жоқ'
+  metricOffline: 'Сервер кідіртілген'
+  metricSession: 'Сессия уақыты'
+  metricPausedBilling: 'Кідіріс кезінде сағаттық ақы жоқ'
+  metricEstimatedCost: 'Шамамен {amount} (кемі 1 сағ. қоса)'
+  metricAutoStop: 'Бос тұрғанда автотоқтату'
+  idleCountdown: '{time} кейін тоқтайды'
+  idleDisabledSub: 'Тек қолмен тоқтату'
+  idleActivePlayersSub: 'Ойыншылар онлайн кезде кідіртілген'
+  idleEmptySub: 'Бос серверді автомұрағаттау'
+  idleStandbySub: 'Бос кезде автосақтау'
+  consoleLiveBadge: 'Тікелей'
+  consoleAutoScroll: 'Автоайналдыруды ауыстыру'
+  modpackCardTitle: 'Модпак және әлем мұрағаты'
+  cloudRuntimeLabel: 'Серверде орналастырылған'
+  localInstanceLabel: 'Жергілікті дана'
+  notDeployedYet: 'Әлі орналастырылмаған'
+  localModsCount: '{count} қосылған мод'
+  deployBeforeStartHint: 'Бұлттағы модтар клиентпен сәйкес болуы үшін іске қоспас бұрын осы дананың модпагін орналастырыңыз.'
+  runtimeMismatchHint: 'Бұлтты орта ({cloud}) жергілікті данадан ({local}) өзгеше. Синхрондау үшін қайта орналастырыңыз.'
+  syncStopFirstHint: 'Модпак өзгерістерін қайта орналастырмас бұрын серверді тоқтатыңыз.'
+  worldArchiveTitle: 'Бұлтты әлем мұрағаты'
+  settingsSaved: 'Сервер баптаулары сақталды.'
+  valuePropAiTroubleshooting: 'Айына {count} тегін ЖИ диагностикасы · әр мәселеге шексіз хабарлама · қосымшасы баланстан'
+  quickDiagLabel: 'Жылдам ЖИ диагностикасы:'
+  quickDiagStartFailed: 'Іске қосылмайды'
+  quickDiagCrash: 'Сервер істен шықты'
+  quickDiagLagConnection: 'Лаг / Қосылу'
+  quickDiagDiagnoseError: 'ЖИ арқылы тексеру'
+  insufficientBalanceError: 'Insufficient balance to start this server. Please add funds first.'
+  topUpNow: 'Top up now'
+  starterPackWaitingTitle: 'Waiting for Waffo payment...'
+  starterPackWaitingHint: 'Complete checkout in your browser. Your server will be created automatically once payment settles.'
+  starterPackReopenCheckout: 'Re-open Checkout'
+  starterPackModeHint: 'Paying via one-step Waffo Starter Pack'
+  walletModeHint: 'Paying from wallet balance ({balance})'
+  useWalletBalance: 'Pay from wallet'
+  useStarterPack: 'Use Starter Pack'
+  starterPackTitle: 'One-Step Starter Pack'
+  starterPackRecommendedBadge: 'Recommended'
+  starterPackDescription: 'Includes your first month base fee plus runtime credit so you can start playing immediately.'
+  starterPackTotalShort: 'Total {total}'
+  hoursShort: 'hrs'
+  payAndCreateServer: 'Pay {total} & Create Server'
+  starterPackFailed: 'Starter Pack payment or server provisioning failed. Please try again.'
+  friendPoolLabel: 'Server Friend Pool'
+  friendPoolShort: 'Friend Pool'
+  friendContributionsTotal: '{amount} from {count} chip-ins'
+  shareChipInLink: 'Share Chip-In Link'
+  copyChipInLink: 'Copy Chip-In Link'
+  rotateChipInLink: 'Rotate Link'
+  disableChipInLink: 'Disable Link'
+  enableChipInLink: 'Enable Chip-In Link'
+  fundingShareTitle: 'Friend Chip-In Link'
+  fundingShareDescription: 'Share this link with friends so they can chip in runtime credit directly to this server.'
+  fundingShareDisabledHint: 'Chip-in link is currently disabled. Enable it to generate a shareable link for your friends.'
+  gracePeriodBanner: 'Low balance grace period — server will auto-stop in {countdown}. Add funds or share the chip-in link to keep playing.'
+  pastDueBanner: 'This server is past due. Add funds to your wallet to restore full access.'
+  advancedBadge: 'Advanced'
+  localNudgeTitle: 'Local server ready? Move it to XMCL Together in one click'
+  localNudgeDescription: 'Bring your selected server mods, configs, and world straight to the cloud—pay only while playing, no port forwarding needed.'
+  localNudgeDescriptionWithAssets: 'Ready to migrate: {assets}. Keep your exact setup in the cloud—pay only while playing, no port forwarding needed.'
+  localNudgeAction: 'Move to XMCL Together'
+  migrationModsShort: '{count} server mods'
+  migrationConfigsShort: '{count} config files'
+  migrationLocalWorldShort: 'Local server world'
+  migrationCardTitle: 'Local server setup ready to migrate'
+  migrationReadyBadge: 'Auto-carry over'
+  migrationModsLabel: 'Mods & Runtime'
+  migrationModsSelected: 'Using {count} local selected server mods'
+  migrationModsAuto: 'Auto-syncing {count} mods (client-only skipped)'
+  migrationConfigsLabel: 'Configs & Settings'
+  migrationConfigsSummary: '{count} config files + local server.properties'
+  migrationEulaLabel: 'Minecraft EULA'
+  migrationEulaAccepted: 'Accepted locally (applied automatically)'
+  migrationEulaAuto: 'Applied automatically on cloud launch'
+  migrationIncludeWorldLabel: 'Upload local world archive'
+  localServerWorldChoice: 'Local server world (server/world · {size})'
+  localSaveWorldChoice: 'Instance save: {name} ({size})'
+  linkExistingAndMigrateAction: 'Bind & Migrate Now'
+  createDialogMigrationNotice: 'Will auto-migrate after creation: {summary}'
+  migrationStepModpack: 'Step {step}/{total}: Packing & syncing server mods and configs...'
+  migrationStepWorld: 'Step {step}/{total}: Archiving & uploading local world...'
+  migrationComplete: 'Local mods & configs migrated! Click Start Server when ready to play.'
+  migrationCompleteWithWorld: 'Local mods, configs, and world uploaded! Click Start Server to play.'
+  startNow: 'Start Server'
+  usingLocalModSelection: 'Syncing with your {count} locally selected server mods'
+  editLocalModSelection: 'Edit Mod Selection'
+  uploadWorld: 'Upload Local World'
+  uploadWorldDialogTitle: 'Upload Local World to Cloud'
   uploadWorldDialogDescription: "Choose a local server world or instance save to archive (.tar.gz) and upload as this server's cloud world."
-  selectLocalWorldLabel: "Local world source"
-  uploadWorldOverwriteWarning: "Uploading will replace the current cloud world snapshot on next start."
-  uploadWorldConfirm: "Archive & Upload"
-  uploadWorldSuccess: "Local world uploaded ({size}). Start the server to play in this world."
-  uploadWorldError: "Failed to upload local world archive. Please try again."
-  uploadWorldRequiresStopped: "Stop the server before uploading a local world archive."
+  selectLocalWorldLabel: 'Local world source'
+  uploadWorldOverwriteWarning: 'Uploading will replace the current cloud world snapshot on next start.'
+  uploadWorldConfirm: 'Archive & Upload'
+  uploadWorldSuccess: 'Local world uploaded ({size}). Start the server to play in this world.'
+  uploadWorldError: 'Failed to upload local world archive. Please try again.'
+  uploadWorldRequiresStopped: 'Stop the server before uploading a local world archive.'
   uploadWorldExceedsQuota: "The archived world exceeds this server's storage quota."
-  uploadWorldRateLimited: "Too many world upload attempts. Please wait a bit before trying again."
+  uploadWorldRateLimited: 'Too many world upload attempts. Please wait a bit before trying again.'
 versionCompatibility:
-  button: "Minecraft нұсқасын жаңарту"
-  title: "Мақсатты MC нұсқасымен үйлесімділікті тексеру"
-  targetVersion: "Мақсатты Minecraft нұсқасы"
-  check: "Тексеру"
-  checking: "Үйлесімділік тексерілуде..."
-  includeDisabled: "Өшірілген элементтерді қосу"
-  loaderAvailable: "{loader} {version} {minecraft} нұсқасын қолдайды"
-  loaderUnavailable: "{loader} әлі {minecraft} үшін қолжетімді емес"
-  packCaveat: "Үйлесімділік Modrinth / CurseForge жүйесіндегі ойын нұсқаларына негізделген. Кіші нұсқасы көрсетілмеген кейбір ресурстар немесе шейдерлер әлі де жұмыс істеуі мүмкін."
-  empty: "Бұл сүзгіге сәйкес элементтер жоқ."
-  hint: "Мақсатты Minecraft нұсқасын таңдап, үйлесімділікті көру үшін «Тексеру» батырмасын басыңыз."
-  applyVersion: "Нұсқа баптауларына қолдану"
+  button: 'Minecraft нұсқасын жаңарту'
+  title: 'Мақсатты MC нұсқасымен үйлесімділікті тексеру'
+  targetVersion: 'Мақсатты Minecraft нұсқасы'
+  check: 'Тексеру'
+  checking: 'Үйлесімділік тексерілуде...'
+  includeDisabled: 'Өшірілген элементтерді қосу'
+  loaderAvailable: '{loader} {version} {minecraft} нұсқасын қолдайды'
+  loaderUnavailable: '{loader} әлі {minecraft} үшін қолжетімді емес'
+  packCaveat: 'Үйлесімділік Modrinth / CurseForge жүйесіндегі ойын нұсқаларына негізделген. Кіші нұсқасы көрсетілмеген кейбір ресурстар немесе шейдерлер әлі де жұмыс істеуі мүмкін.'
+  empty: 'Бұл сүзгіге сәйкес элементтер жоқ.'
+  hint: 'Мақсатты Minecraft нұсқасын таңдап, үйлесімділікті көру үшін «Тексеру» батырмасын басыңыз.'
+  applyVersion: 'Нұсқа баптауларына қолдану'
   status:
-    all: "Барлығы"
-    compatible: "Үйлесімді"
-    upgradable: "Жаңарту бар"
-    incompatible: "Үйлесімсіз"
-    unknown: "Белгісіз дереккөз"
+    all: 'Барлығы'
+    compatible: 'Үйлесімді'
+    upgradable: 'Жаңарту бар'
+    incompatible: 'Үйлесімсіз'
+    unknown: 'Белгісіз дереккөз'
 
 forgeZip:
-  enable: "ZIP ресурс бумаларын индекстеу"
-  description: "Келесі іске қосуда Java агенті жадта индекс жасап, ресурстарды іздеуді жылдамдатады."
-  unsupported: "Қажет нұсқалар – {loader} және Minecraft {versions}"
-
+  enable: 'ZIP ресурс бумаларын индекстеу'
+  description: 'Келесі іске қосуда Java агенті жадта индекс жасап, ресурстарды іздеуді жылдамдатады.'
+  unsupported: 'Қажет нұсқалар – {loader} және Minecraft {versions}'
 
 importServerModpack:
   name: Сервер модпакын импорттау
-  fromFileSubtitle: "Сервер .zip файлын таңдаңыз"
-  unsupportedSource: "Бұл көз сервер пакетін импорттауды қолдамайды."
+  fromFileSubtitle: 'Сервер .zip файлын таңдаңыз'
+  unsupportedSource: 'Бұл көз сервер пакетін импорттауды қолдамайды.'
 
 notifier:
-  more: "тағы {count} хабарлама"
-  clearAll: "Барлығын тазалау"
+  more: 'тағы {count} хабарлама'
+  clearAll: 'Барлығын тазалау'

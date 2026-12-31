@@ -199,7 +199,7 @@ backup:
   interval24h: EVERY 24 HOURS
   keepCount: KEEP LAST {count} BACKUPS
 baseSetting:
-  serverTitle: "Servr settinz"
+  serverTitle: 'Servr settinz'
   title: BASE SETTINGZ
   info:
     address: ADDWESS
@@ -684,16 +684,16 @@ instanceTemplate:
   ftb: THIS IS A FTB MODPACK
   preview: MODPACK PREVUE
 instanceUpdate:
-  preserveClientData: "Keep ur client settingz & map dataz ({count})"
+  preserveClientData: 'Keep ur client settingz & map dataz ({count})'
   basic: SETTING UPDAT
   files: FILE UPDATS
-  selectionHint: "rawr chekced filz r applied: newz and updated filz r instawled and chekced removals r deletd. unchecked filz r skipped and existing filz r kept"
-  hideKeptFiles: "hide kept filz"
-  showKeptFiles: "show kept filz"
-  addFilesHint: "newz and updated filz to instaw"
-  backupFilesHint: "filz backed up before thay r overwrote or deletd"
-  removeFilesHint: "filz that r deletd from the instance"
-  keepFilesHint: "existing filz left untouched"
+  selectionHint: 'rawr chekced filz r applied: newz and updated filz r instawled and chekced removals r deletd. unchecked filz r skipped and existing filz r kept'
+  hideKeptFiles: 'hide kept filz'
+  showKeptFiles: 'show kept filz'
+  addFilesHint: 'newz and updated filz to instaw'
+  backupFilesHint: 'filz backed up before thay r overwrote or deletd'
+  removeFilesHint: 'filz that r deletd from the instance'
+  keepFilesHint: 'existing filz left untouched'
   loaderChanged: TEH MODLOADER OF THIS INSTANCE HAZ BEEN CHANGED. TEH OLD MODLOADER IS {modloader}, AN DA NEW MODLOADER IS {newModloader}.
   summary: ADD {add} FILEZ. REMOVE {remove} FILEZ. KEEP {keep} FILEZ.
   title: UPDAT INSTANCE
@@ -934,10 +934,10 @@ minecraftVersion:
 mod:
   disableMultiSelect: DISABLE MULTI-PICK
   enableMultiSelect: ENABLE MULTI-PICK
-  lockVersion: "Lock vershun"
-  unlockVersion: "Unlock vershun"
-  versionLockedTooltip: "Vershun iz lockd n will be skippd in big updatez"
-  lockedSkippedHint: "Skippd {count} lockd mod(z)"
+  lockVersion: 'Lock vershun'
+  unlockVersion: 'Unlock vershun'
+  versionLockedTooltip: 'Vershun iz lockd n will be skippd in big updatez'
+  lockedSkippedHint: 'Skippd {count} lockd mod(z)'
   collapseAllGroups: COLLAPSE ALL GROUPZ
   acceptVersion: ACCEPT {version}
   applyGroupRules: APPLY SAVED GROUPING RULEZ
@@ -1011,16 +1011,16 @@ modFilter:
   hasUpdateOnly: ONLY SHOW MODZ WITH UPDATS
   incompatibleOnly: ONLY SHOW INCOMPATIBLE OR MISSING DEPENDENCIEZ MISSING MODZ
   unusedOnly: ONLY SHOW UNUSED LIBRAWRIES MODZ
-  vendor: "Sorce"
-  vendorCurseforge: "ONLY SHOW MODZ FRUM CURSEFORGE"
-  vendorCurseforgeOnly: "ONLY SHOW CURSEFORGE-ONLY MODZ (NOT ON MODRINTH)"
-  vendorCurseforgeOnlyLabel: "CurseForge Only"
-  vendorLocal: "ONLY SHOW LOKAL OR MYSTRY MODZ"
-  vendorLocalLabel: "Lokal"
-  vendorModrinth: "ONLY SHOW MODZ FRUM MODRINTH"
+  vendor: 'Sorce'
+  vendorCurseforge: 'ONLY SHOW MODZ FRUM CURSEFORGE'
+  vendorCurseforgeOnly: 'ONLY SHOW CURSEFORGE-ONLY MODZ (NOT ON MODRINTH)'
+  vendorCurseforgeOnlyLabel: 'CurseForge Only'
+  vendorLocal: 'ONLY SHOW LOKAL OR MYSTRY MODZ'
+  vendorLocalLabel: 'Lokal'
+  vendorModrinth: 'ONLY SHOW MODZ FRUM MODRINTH'
 modInstall:
-  updateModLoader: "Also update Mod Loadr"
-  updateModLoaderCustomVersion: "Skippd cuz dis instance uses custom vershun"
+  updateModLoader: 'Also update Mod Loadr'
+  updateModLoaderCustomVersion: 'Skippd cuz dis instance uses custom vershun'
   archived: '{name} HAZ BEEN ARCHIVED. {name} WILL NOT RECEIV ANY FURTHER UPDATS UNLESS DA AUTHOR DECIDES TO UNARCHIVE DA PROJECT.'
   autoUpgrade:
     description: U HAZ CHANGED DA MINECWAFT VERSHUN. WOULD U LIKE TO AUTOMATICALLY UPDAT COMPATIBLE MODZ TO VERSHUNS THAT MATCH MINECWAFT {version}?
@@ -1170,7 +1170,7 @@ modpack:
   collapseAll: COLLAPSE ALL FOLDERZ
   modpackVersionHint: SEMANTIC VERSIUN (E.G. 1.0.0). USE + 2 BUMP
   selectDefaultFiles: SELECT DEFAULT FILEZ
-  autoSelectServerCompatible: "Auto-pik servr-frendly filez"
+  autoSelectServerCompatible: 'Auto-pik servr-frendly filez'
   selectAllFiles: SELECT ALL FILEZ
   deselectAllFiles: DESELECT ALL FILEZ
   publishCategories: CATEGORIES (COMMA SEPARATED)
@@ -1188,8 +1188,8 @@ modpackImportConfirm:
   description: DETECT U DROP A FILE INTO DA LAWNCHER. ARE U TRYING TO IMPORT A MODPACK?
   title: ARE U TRYING TO IMPORT A MODPACK?
 modpackUpdateOrCreate:
-  pickTarget: "Or update an existin instance in-place wif dis modpack:"
-  selectInstance: "Pick instance to update"
+  pickTarget: 'Or update an existin instance in-place wif dis modpack:'
+  selectInstance: 'Pick instance to update'
   createNew: MAEK NOO WAN
   description: AN INSTANCE "{name}" FUR DIS MODPAK ALREADY HAZ. U WANTS UPDAT IT OR MAEK NOO WAN?
   title: INSTANCE ALREADY HAZ
@@ -1299,7 +1299,7 @@ modrinth:
   downloads: DOWNLODS
   environments:
     all: EVERYTIN
-    curseforgeHint: "r0x0r 3ff3c7z M0dr1nth r35ult5: Cur53f0rg3 d035 n07 3xp053 cl13nt/53rv3r 5ide 1nf0!"
+    curseforgeHint: 'r0x0r 3ff3c7z M0dr1nth r35ult5: Cur53f0rg3 d035 n07 3xp053 cl13nt/53rv3r 5ide 1nf0!'
     default: DEFAULT
     name: ENVIRONMENT
     optional: OPSHUNAL
@@ -1374,7 +1374,7 @@ multiplayer:
   billing: BILLZ
   billingDescription: MANAGE RELAY ACCESS, UR TOGETHER HOME PLAN, AND PAYZ.
   billingError: TOGETHER BILLZ CUD NOT LOAD. TRY AGAIN IN A LIL MOMENT.
-  topUpBelowMinimum: "Min top-up iz $5.00, kthx."
+  topUpBelowMinimum: 'Min top-up iz $5.00, kthx.'
   buyTogether: BUY TOGETHER
   cancelTogether: CANCEL PLAN
   checkout: OPEN WAFFO CHECKOUT
@@ -1460,33 +1460,33 @@ multiplayer:
   relayAllowanceSummary: '{remaining} LEFT OF {total} DIS PERIOD'
   relayServiceAvailable: XMCL TOGETHR RELAY SERVICE AVAILABLE
   waitingForMaster: WAITIN 4 ROOM MASTR 2 RECONNECT
-  togetherTagline: "Play Minecraft wif frenz"
-  p2pSettingsSubtitle: "WebRTC tubes, relay, an local portz"
-  subscriptionsTitle: "Subskripshunz"
-  notSubscribed: "Not subskribd"
-  openP2p: "Open P2P"
-  openServers: "Open Servurz"
-  billingServersCount: "{count} aktiv"
-  billingServersMonthlySpend: "{amount} / monf base + hourly runz billin"
-  billingServersNone: "No aktiv cloud servurz yet."
-  billingAiTroubleshootingTitle: "AI Fixin"
-  billingAiTroubleshootingRemaining: "{remaining} / {included} free fixins left"
-  billingAiTroubleshootingHint: "Unlimted turns per issue. Extra issues use ur moneys."
-  p2pQuickDiagLabel: "Quick AI Fixin:"
-  p2pDiagCantConnect: "P2P Wont Connect"
-  p2pDiagFriendCantJoin: "Fren Cant Join"
-  p2pDiagHighPingRelay: "High Ping / Relay"
-  billingSourceWaffo: "Waffo Auto-Renew"
-  billingSourceWallet: "Wallet"
-  cancelsAtPeriodEnd: "Cancels at period end"
-  reactivateTogether: "Reactivate"
-  subscribeAutoRenew: "Subscribe ({price}/mo Auto-Renew)"
-  autoRenewMethodsHint: "Card, Apple Pay, or Google Pay. Cancel anytime."
-  oneTimePassLabel: "One-Time Pass"
-  passOptionLabel: "{months} mo · {price}"
-  buyOneTimePassCta: "Buy Pass ({price})"
-  oneTimePassMethodsHint: "Supports WeChat Pay & Card — no $5 wallet minimum."
-  payFromWallet: "Pay from wallet ({price})"
+  togetherTagline: 'Play Minecraft wif frenz'
+  p2pSettingsSubtitle: 'WebRTC tubes, relay, an local portz'
+  subscriptionsTitle: 'Subskripshunz'
+  notSubscribed: 'Not subskribd'
+  openP2p: 'Open P2P'
+  openServers: 'Open Servurz'
+  billingServersCount: '{count} aktiv'
+  billingServersMonthlySpend: '{amount} / monf base + hourly runz billin'
+  billingServersNone: 'No aktiv cloud servurz yet.'
+  billingAiTroubleshootingTitle: 'AI Fixin'
+  billingAiTroubleshootingRemaining: '{remaining} / {included} free fixins left'
+  billingAiTroubleshootingHint: 'Unlimted turns per issue. Extra issues use ur moneys.'
+  p2pQuickDiagLabel: 'Quick AI Fixin:'
+  p2pDiagCantConnect: 'P2P Wont Connect'
+  p2pDiagFriendCantJoin: 'Fren Cant Join'
+  p2pDiagHighPingRelay: 'High Ping / Relay'
+  billingSourceWaffo: 'Waffo Auto-Renew'
+  billingSourceWallet: 'Wallet'
+  cancelsAtPeriodEnd: 'Cancels at period end'
+  reactivateTogether: 'Reactivate'
+  subscribeAutoRenew: 'Subscribe ({price}/mo Auto-Renew)'
+  autoRenewMethodsHint: 'Card, Apple Pay, or Google Pay. Cancel anytime.'
+  oneTimePassLabel: 'One-Time Pass'
+  passOptionLabel: '{months} mo · {price}'
+  buyOneTimePassCta: 'Buy Pass ({price})'
+  oneTimePassMethodsHint: 'Supports WeChat Pay & Card — no $5 wallet minimum.'
+  payFromWallet: 'Pay from wallet ({price})'
 myStuff: MAH STUFF
 natType:
   blocked: BLOCKED
@@ -1607,7 +1607,7 @@ save:
   independent: INSTANCE USE INDEPENDENT SAVES FOLDR
   launchOnStartupUnsupported: Needz Minecraft 1.20+. Dis instance runz {version}.
   pinnedHeader: 'pinned: {name}'
-  launchTargetHint: "Goez strate into dis world"
+  launchTargetHint: 'Goez strate into dis world'
   launchClient: 'Unpin'
   pinWorld: Go strate into dis world on startup
   unpinWorld: Stop goin strate into dis world
@@ -1798,15 +1798,15 @@ server:
   expectedVersions: SUPPORTED VERSHUNS
   export: EXPORT SERVR
   exportNoFilesHint: NO SERVR FILEZ FOUND. U CAN RUN SERVR ON LOCAL ONCE TO GENERATE SOME FILEZ.
-  exportStandaloneHint: "No custom servr filez yet — exportin will pack {count} servr-frendly filez from dis instance."
+  exportStandaloneHint: 'No custom servr filez yet — exportin will pack {count} servr-frendly filez from dis instance.'
   exportOption: SERVER EXPORT OPSHUNS
   exportSSHAuthenticationFailed: ALL AUTHENTICASHUN METHODS FAILED. PLZ CHECK USERNAME/PASSWORD OR PRIVATE KEY.
   exportSSHOptions: SSH OPSHUNS
   exportSSHPrivateKeyPath: SSH PRIVAT KEY PATH
   exportSSHRemotePath: REMOTE SERVR PATH
   exportToFolder: EXPORT TO FOLDR
-  exportToZip: "Export Servr Zip"
-  syncMods: "Sync Modz"
+  exportToZip: 'Export Servr Zip'
+  syncMods: 'Sync Modz'
   filterVersion: FILTR SERVR RESPONDED MINECWAFT VERSHUN
   host: HOST
   hostHint: TEH HOST (WITH PORT) OF DA SERVR
@@ -1939,8 +1939,8 @@ server:
   version: SERVER REQUIRES VERSHUN
   versionHint: TEH MINECWAFT VERSHUN TO PING
   worldPreserve: KEEP TARGET WORLD
-  targetTogether: "XMCL Together"
-  targetTogetherHint: "Cloud servur via XMCL Together — deploy dis modpack an pay only wen runnin."
+  targetTogether: 'XMCL Together'
+  targetTogetherHint: 'Cloud servur via XMCL Together — deploy dis modpack an pay only wen runnin.'
   closeWhileRunningTitle: SERVR STOOL RUNNIN
   closeWhileRunningBody: DA SERVR STOOL RUNNIN. IF U QUIT NOW, IT KEEPS RUNNIN IN DA BACKGROUND, AND DA LAUNCHER CANT MANAGE IT NO MOAR AFTER RESTART. U HAZ TO STOP IT URSELF, LYKE WIF DA COMPUTAH TASK MANAGR.
   closeWhileRunningQuit: QUIT ANYWAY
@@ -1949,7 +1949,7 @@ server:
   installPack: 'INSTALL SERVR'
   versionsTab: VERSHUNS
   upstreamStatusUpToDate: UP 2 DATE
-  upstreamStatusUpdateAvailable: "UPDATER AVAILABUL"
+  upstreamStatusUpdateAvailable: 'UPDATER AVAILABUL'
   viewVersions: SEE VERSHUNS
   command: 'SERVR COMMAND'
   sendCommand: 'SEND'
@@ -1964,7 +1964,7 @@ server:
   usageCpu: CPU {percent}
   uptime: UPTIME {uptime}
   usageTitle: SERVER USAGE
-  usageMemory: "{used} OF {total} MEMORY"
+  usageMemory: '{used} OF {total} MEMORY'
   iconTitle: SERVER ICON
   iconHint: SHOWN AS THE IN-GAME SERVER LIST ICON. SEEDED AS SERVER-ICON.PNG ON THE NEXT LAUNCH. FALLS BACK TO THE INSTANCE ICON WHEN EMPTY.
   iconPick: PICK IMAGE…
@@ -1974,8 +1974,8 @@ server:
   statusOnline: ONLINE
   statusOffline: OFFLINE
   statusUnknown: NOT CHECKED YET
-  statusPlayers: "{online}/{max} PLAYERS"
-  statusLatency: "{ms} ms"
+  statusPlayers: '{online}/{max} PLAYERS'
+  statusLatency: '{ms} ms'
   statusRefresh: REFRESH STATUS
   processExited: 'SERVR PROCESS DUN ({status}).'
   packVersionsHint: 'SERVR IS INSTALLD AND REDY TO START.'
@@ -1997,41 +1997,41 @@ serverStatus:
   refuse: SERVER REFUSED!
   timeout: CONNECT SERVR TIMEOUT!
 agent:
-  bubbleQuickReply: "Reply"
-  bubbleQuickReplyPlaceholder: "Quick meow reply… (Enter 2 send, Esc 2 close)"
-  bubbleQuickReplySend: "Send reply"
-  bubbleReply: "Open Meow Chat"
-  createSkinTitle: "Draw Skin wif AI"
-  createSkinDesc: "Tell AI wut look u want or remix ur skin — Classic (4px) & Slim (3px) wif 3D layerz!"
-  createSkinCta: "Draw wif AI"
-  createSkinPrompt: "Halp me design a custom Minecraft skin! Ask me bout theme, arm size (Classic or Slim), colorz, n outfit."
-  createSkinChipNew: "Brand new skin"
-  createSkinChipRemix: "Remix mah skin"
-  createSkinRemixPrompt: "Load mah current Minecraft skin so we can add fancy hatz or jacketz on a new layer."
-  createBlueprintTitle: "Build Blueprint wif AI"
-  createBlueprintDesc: "Tell AI bout a house or tower n it makes a 3D voxel blueprint u can preview n export."
-  createBlueprintCta: "Build wif AI"
-  createBlueprintPrompt: "Halp me build a custom Minecraft voxel blueprint! Ask me wut building, style, n size I want."
-  createBlueprintChipHouse: "Cozy cottage"
-  createBlueprintHousePrompt: "Build a cozy medieval wood-n-stone cottage blueprint wif sloped roof, lantern porch, n furniture."
-  createBlueprintChipTower: "Stone tower"
-  createBlueprintTowerPrompt: "Build a medieval stone watchtower blueprint wif spiral stairz, battlements, n shiny lanternz."
-  createResourcePackTitle: "Make Modelz & Texturez wif AI"
-  createResourcePackDesc: "Design custom 3D blokz, itemz, or retexturez n export right into an enabled resource pack."
-  createResourcePackCta: "Make wif AI"
-  createResourcePackPrompt: "Halp me make a custom Minecraft resource pack wif 3D modelz or pixel texturez! Ask wut I wanna design."
-  createResourcePackChipModel: "Custom 3D item"
-  createResourcePackModelPrompt: "Halp me design a custom 3D Minecraft item or blok model n export it as a resource pack."
-  createResourcePackChipRetexture: "Retexture vanilla"
-  createResourcePackRetexturePrompt: "Halp me inspect n repaint a vanilla Minecraft blok or item into a shiny new resource pack."
-  createDatapackTitle: "Make Data Packz & Structurez wif AI"
-  createDatapackDesc: "Make custom itemz, interactive blokz, or worldgen structurez n turn em on in ur world."
-  createDatapackCta: "Make wif AI"
-  createDatapackPrompt: "Halp me make a custom Minecraft data pack or world structure for mah save! Ask me wut I wanna add."
-  createDatapackChipItem: "Custom item & recipe"
-  createDatapackItemPrompt: "Halp me make a data pack wif a custom 3D item n crafting recipe for mah world."
-  createDatapackChipStructure: "Worldgen structure"
-  createDatapackStructurePrompt: "Halp me build a structure blueprint n pack it as a naturally spawning worldgen data pack."
+  bubbleQuickReply: 'Reply'
+  bubbleQuickReplyPlaceholder: 'Quick meow reply… (Enter 2 send, Esc 2 close)'
+  bubbleQuickReplySend: 'Send reply'
+  bubbleReply: 'Open Meow Chat'
+  createSkinTitle: 'Draw Skin wif AI'
+  createSkinDesc: 'Tell AI wut look u want or remix ur skin — Classic (4px) & Slim (3px) wif 3D layerz!'
+  createSkinCta: 'Draw wif AI'
+  createSkinPrompt: 'Halp me design a custom Minecraft skin! Ask me bout theme, arm size (Classic or Slim), colorz, n outfit.'
+  createSkinChipNew: 'Brand new skin'
+  createSkinChipRemix: 'Remix mah skin'
+  createSkinRemixPrompt: 'Load mah current Minecraft skin so we can add fancy hatz or jacketz on a new layer.'
+  createBlueprintTitle: 'Build Blueprint wif AI'
+  createBlueprintDesc: 'Tell AI bout a house or tower n it makes a 3D voxel blueprint u can preview n export.'
+  createBlueprintCta: 'Build wif AI'
+  createBlueprintPrompt: 'Halp me build a custom Minecraft voxel blueprint! Ask me wut building, style, n size I want.'
+  createBlueprintChipHouse: 'Cozy cottage'
+  createBlueprintHousePrompt: 'Build a cozy medieval wood-n-stone cottage blueprint wif sloped roof, lantern porch, n furniture.'
+  createBlueprintChipTower: 'Stone tower'
+  createBlueprintTowerPrompt: 'Build a medieval stone watchtower blueprint wif spiral stairz, battlements, n shiny lanternz.'
+  createResourcePackTitle: 'Make Modelz & Texturez wif AI'
+  createResourcePackDesc: 'Design custom 3D blokz, itemz, or retexturez n export right into an enabled resource pack.'
+  createResourcePackCta: 'Make wif AI'
+  createResourcePackPrompt: 'Halp me make a custom Minecraft resource pack wif 3D modelz or pixel texturez! Ask wut I wanna design.'
+  createResourcePackChipModel: 'Custom 3D item'
+  createResourcePackModelPrompt: 'Halp me design a custom 3D Minecraft item or blok model n export it as a resource pack.'
+  createResourcePackChipRetexture: 'Retexture vanilla'
+  createResourcePackRetexturePrompt: 'Halp me inspect n repaint a vanilla Minecraft blok or item into a shiny new resource pack.'
+  createDatapackTitle: 'Make Data Packz & Structurez wif AI'
+  createDatapackDesc: 'Make custom itemz, interactive blokz, or worldgen structurez n turn em on in ur world.'
+  createDatapackCta: 'Make wif AI'
+  createDatapackPrompt: 'Halp me make a custom Minecraft data pack or world structure for mah save! Ask me wut I wanna add.'
+  createDatapackChipItem: 'Custom item & recipe'
+  createDatapackItemPrompt: 'Halp me make a data pack wif a custom 3D item n crafting recipe for mah world.'
+  createDatapackChipStructure: 'Worldgen structure'
+  createDatapackStructurePrompt: 'Halp me build a structure blueprint n pack it as a naturally spawning worldgen data pack.'
   accessRequiredHint: GIT XMCL SUBSCRIPSHUN OR SET UP UR OWN AI PROVIDER IN SETTINGS.
   subscribeXmcl: SUBSCRIBE 2 XMCL
   notConfiguredHint: SET AN API KEY, MODEL AN OPENAI-COMPATIBL ENDPOINT IN SETTINGZ → GENERAL → AI AGENT. FUR EXAMPL, USE OPENAI OR A CLAUDE-COMPATIBL GATEWAY.
@@ -2071,10 +2071,10 @@ agent:
     resourcepack: RESORSEPACK
     shader: SHADRPACK
   marketResultCount: '{count} RESULTZ'
-  preview3dBlock: "Blok"
-  preview3dGui: "GUI"
-  preview3dThirdPerson: "3rd"
-  preview3dFirstPerson: "1st"
+  preview3dBlock: 'Blok'
+  preview3dGui: 'GUI'
+  preview3dThirdPerson: '3rd'
+  preview3dFirstPerson: '1st'
   passiveGameStarted: GAEM STARTED
   passiveGameStartedSummary: MINECWAFT {minecraft} · {version} · PID {pid}
   passiveModDiagnosis: MOD KOMPATIBILITY REPORT
@@ -2093,7 +2093,7 @@ agent:
   suggestion2: MY MODZ R CRASHIN — FIND WHY N HALP ME FIX IT
   suggestion3: 'MAEK A MODPACK: FIND MODZ I WANT N PUT IN DIS GAEM'
   toggleHint: 2 TOGGLE
-  aiBalanceInsufficient: "Ur XMCL Togethr moneys iz too low for moar AI fixin. Plz add moneys in Multiplayr → Billin."
+  aiBalanceInsufficient: 'Ur XMCL Togethr moneys iz too low for moar AI fixin. Plz add moneys in Multiplayr → Billin.'
 setting:
   aboutLauncherNotice: NOT AN OFFICIAL MINECRAFT PRODUCTZ. NOT APPROVED BY OR ASSOCIATED WIF MOJANG OR MICROSOFT.
   aiAgentApiKeyDescription: CONFIGUR AN OPENAI-COMPATIBL PROVIDR, SUCH AS OPENAI OR A GATEWAY FUR CLAUDE. TEH KEY IZ STORED LOCALY ON DIS DEVICE.
@@ -2113,7 +2113,7 @@ setting:
     loadConfirmMessage: LOADING SAVED TEEM WILL REPLACE CURRENT TEEM. BACKUP IF U NEED.
     loadTheme: LOAD TEEM
   about: ABOUT
-  aboutHint: "CHECK UPDTAZ, LICENSE INFOZ N CONTRIBUTORZ."
+  aboutHint: 'CHECK UPDTAZ, LICENSE INFOZ N CONTRIBUTORZ.'
   aboutBmclDescription: BMCL API PROVIDEZ CONVENEENT DOWNLODZ FUR USRZ IN CHINEEZ MAINLUND.
   aboutContributors: 🧑‍💻 CONTRUBUTORS 🧑‍💻
   aboutDenoDescription: XMCL LEVERAGEZ DENO DEPLOY'S HASSEL-FRU PLATFURM FUR SERVERLUS JAVASCRIPT APPLICASHUNZ.
@@ -2202,7 +2202,7 @@ setting:
   exportSettings: EXPORT SETTINGZ
   exportSettingsHint: SAVE UR CURREN SETTINGZ TO A FILE.
   general: GENERAL
-  generalHint: "LANGUAJE, STORAGE SPOT, TRASH BEHAVIOR, SANDBOX N DEVZ OPTX."
+  generalHint: 'LANGUAJE, STORAGE SPOT, TRASH BEHAVIOR, SANDBOX N DEVZ OPTX.'
   githubRelease: GITHUB RELEASE
   globalJava: FAVRIT JAVA
   globalJavaHint: IN AUTO MOAD DIS JAVA GETZ TRIDE FURST, AN ONLY FALLZ BAK TO AUTO-DETEKSHUN WHEN IT NO CAN PLAY NICE WIF TEH GAEM VERZHUN.
@@ -2215,8 +2215,8 @@ setting:
     activeDescription: THIS INSTANCE IS USING A CUSTOM THEEM. U CAN DELET IT TO USE DA GLOBAL THEEM.
     description: ENABL A CUSTOM THEEM FUR THIS INSTANCE. THIS WILL MAKE A COPY OF DA CURREN GLOBAL THEEM.
     name: INSTANCE THEEM
-  java: "JAVA"
-  javaHint: "DEFAULT JAVA RUNTIME, MEM ZALLOC, N JVM ARGZ."
+  java: 'JAVA'
+  javaHint: 'DEFAULT JAVA RUNTIME, MEM ZALLOC, N JVM ARGZ.'
   javaInstaller:
     noCompatibleBuilds: CANT FIND ANY JAVA BUILDZ DAT FIT.
     retry: TRY AGAINZ
@@ -2271,8 +2271,8 @@ setting:
   migrateFromOther: IMPORT FROM OTHR LAUNCHER
   minecraftOptions: MINECWAFT OPSHUNS
   name: GLOBAL SETTING | GLOBAL SETTINGZ
-  network: "NETWORK"
-  networkHint: "DOWNLOAD MIRRORS, PROXY SETTINZ, N TASK LIMITZ."
+  network: 'NETWORK'
+  networkHint: 'DOWNLOAD MIRRORS, PROXY SETTINZ, N TASK LIMITZ.'
   newsPosition: NEWS POSISHUN
   officialWebsite: OFFISHUL WEBSITE
   particleMode:
@@ -2282,8 +2282,8 @@ setting:
     remove: REMOVE
     repulse: REPULSE
   particleModeDescription: PICK DA PARTICLE CLICK BEHAVIOR.
-  privacyPresence: "PRIVATAY N PRESENCE"
-  privacyPresenceDescription: "KTRL QUELLE INFOZ SORTINT DE VOTRE MACHINEZ: TELEMETRY, STREAM PRIVACY, N DISCORD RICH PRESENCE."
+  privacyPresence: 'PRIVATAY N PRESENCE'
+  privacyPresenceDescription: 'KTRL QUELLE INFOZ SORTINT DE VOTRE MACHINEZ: TELEMETRY, STREAM PRIVACY, N DISCORD RICH PRESENCE.'
   quickLaunchSettings: QUICK LAUNCH
   replaceNative: REPLACE NATIVE LIBRAWRIES
   replaceNativeDescription: REPLACE NATIVE LIBRAWRIES WIT OHN THAT MATCH UR DEVICE'S ARCH. ONLY NEEDED ON ARM DEVICES FOR MINECRAFT VERSIONS OLDER THAN 1.19, WICH BUNDLED NAWTIVES LACK ARM SUPPORT.
@@ -2348,8 +2348,8 @@ setting:
   sidebarDragNotchHint: DRAG 2 MOOV FREELY OR DROP NEAR AN EDGE 2 DOCK.
   sidebarSectionTop: TOP SECSHUN
   sidebarSectionBottom: BOTTOM SECSHUN
-  sidebarSectionEmpty: "no items in dis section."
-  sidebarSectionEmptyTools: "no extra tools enabled yet. turn dem on in da {tab} tab."
+  sidebarSectionEmpty: 'no items in dis section.'
+  sidebarSectionEmptyTools: 'no extra tools enabled yet. turn dem on in da {tab} tab.'
   sidebarMoveUp: MOOV UP
   sidebarMoveDown: MOOV DOWN
   sidebarSwapSection: MOOV 2 OTHER SECSHUN
@@ -2470,25 +2470,25 @@ setting:
   appImageAutoInstall: PUT IN DOWNLODED UPDATES WEN BAI BAI
   appImageExternalUpdateHint: IF APP MANAGR PUT IT IN, UPDATE THR N KEEP OUTSYD MODE. ELSE SWAP APPIMAGE URSELF AT SAME PATH. IN OUTSYD MODE XMCL NO LEECH OR INSTALL UPDATES, N NO CHANGE APP MANAGR RECORDS OR DESKTOP ENTRIES.
   appImageSelfUpdateHint: ONLY PIK SELF-BOSS FOR APPIMAGE U MANAGE URSELF, NOT APP MANAGR. IN-HOUS UPDATES WUNTS ABSOLOOT APPIMAGE PATH WID NO VERSHUN NUMBR IN FILE NAEM (LIEK XMCL.APPIMAGE). IF NAEM HAS VERSHUN LIEK 0.73.0, QUIT XMCL, RENAEM FILE URSELF, UPDATE UR DESKTOP ENTRY TO DAT STAY-PUT PATH, DEN START AGIN. TIL DEN, UPDATE BY PAW. XMCL WONT RENAEM FILES FOR U. AFTUR CHANGIN MODES, CHECK FOR UPDATES AGIN.
-  themeExportZip: "Save az .zip"
+  themeExportZip: 'Save az .zip'
   communityThemes:
-    title: "Kitteh Themez"
-    description: "Look at, grab an use themez made by XMCL kittehs."
-    browse: "See themez"
-    submit: "Send mah theme"
-    searchPlaceholder: "Find by name, kitteh or tag…"
-    allTags: "All teh thingz"
-    loading: "Gettin themez…"
-    empty: "No themez yet. Sad kitteh."
-    noMatch: "No themez match dat."
-    downloads: "{count} downloadz"
-    install: "Install an use"
-    reapply: "Use dis theme again"
-    loadFailed: "Cant get themez."
-    installFailed: "Cant install dis theme."
-    sortDownloads: "Most downloadz"
-    sortAscending: "A–Z"
-    sortDescending: "Z–A"
+    title: 'Kitteh Themez'
+    description: 'Look at, grab an use themez made by XMCL kittehs.'
+    browse: 'See themez'
+    submit: 'Send mah theme'
+    searchPlaceholder: 'Find by name, kitteh or tag…'
+    allTags: 'All teh thingz'
+    loading: 'Gettin themez…'
+    empty: 'No themez yet. Sad kitteh.'
+    noMatch: 'No themez match dat.'
+    downloads: '{count} downloadz'
+    install: 'Install an use'
+    reapply: 'Use dis theme again'
+    loadFailed: 'Cant get themez.'
+    installFailed: 'Cant install dis theme.'
+    sortDownloads: 'Most downloadz'
+    sortAscending: 'A–Z'
+    sortDescending: 'Z–A'
 settingLabel:
   global: GLOBAL
   globalHint: THIS SETTING WILL FOLLOW DA GLOBAL SETTING.
@@ -2642,15 +2642,15 @@ shaderPack:
   noLocalPacksFound: NO LOCAL SHADR PACKS FOUND MATCHIN SEARCH.
   noPacksInstalled: U DONT HAZ ANY SHADR PACKS INSTALLED.
   translate:
-    badge: "Tranzlated"
-    dirInstance: "dis instance"
-    dirShared: "dis instance an teh shared foldr"
-    shareLinkedHint: "Dis instance alredi sharez itz shaderpacks foldr; teh copy goez strait dere."
+    badge: 'Tranzlated'
+    dirInstance: 'dis instance'
+    dirShared: 'dis instance an teh shared foldr'
+    shareLinkedHint: 'Dis instance alredi sharez itz shaderpacks foldr; teh copy goez strait dere.'
     shareLocalHint: "Unchekd — teh copy iz saved only in dis instance's shaderpacks foldr."
-    shareNotLinkedHint: "Chekd — an extra copy iz made in teh shared foldr fur othr instancez; dis instance stil listz it."
-    shareTitle: "Share teh tranzlated shader pak"
-    writtenTo: "Made {file} in {dir} wif {count} new tranzlashunz"
-    disclosure: "Startin sendz missin shader-pak lang entriez to ur configured AI providr. Original stayz untouchd. Pick teh tranzlated ZIP in game to uze it. Tranzlatin again overwrites teh copy wif teh same name."
+    shareNotLinkedHint: 'Chekd — an extra copy iz made in teh shared foldr fur othr instancez; dis instance stil listz it.'
+    shareTitle: 'Share teh tranzlated shader pak'
+    writtenTo: 'Made {file} in {dir} wif {count} new tranzlashunz'
+    disclosure: 'Startin sendz missin shader-pak lang entriez to ur configured AI providr. Original stayz untouchd. Pick teh tranzlated ZIP in game to uze it. Tranzlatin again overwrites teh copy wif teh same name.'
 shared:
   clear: CLER
   open: 'OPEN'
@@ -2677,8 +2677,8 @@ shared:
   installed: INSTALLED
   keepSelected: KEEP SELECTED
   manage: MANAG
-  more: "Moar"
-  clearAll: "CLEAR ALL LOLCAT"
+  more: 'Moar'
+  clearAll: 'CLEAR ALL LOLCAT'
   name: NAME
   next: NEXT
   'no': 'NO'
@@ -2688,7 +2688,7 @@ shared:
   refresh: REFRESH
   remove: REMOVE
   search: SEARCH
-  select: "Pick"
+  select: 'Pick'
   server: SERVR
   skipForNow: SKIP FUR NAO
   upgrade: UPGRAYDD
@@ -2859,13 +2859,13 @@ tutorial:
   settings:
     javaDescription: SET DEFAULT JAVA RUNTIMEZ, PREFERRED JAVA VENDOR, MEMORYZ AN JVM LAUNCH ARGZ. HERE U CAN ALSO INSTALL JAVA FRUM DIFFRENT VENDORZ.
     navDescription: SWITCH GENRAL, LOOKS, GAME OPTS N NETWERK.
-    generalDescription: "SETZ LANGUAJE, DATA FOLDER, TRASH BEHAVIOR, SANDBOX N DEVZ OPTX."
-    agentControlDescription: "ENABLE DA MCP SERVERZ, SETZ PORT N ENDPOINT, CONNECT AI PROVIDER."
+    generalDescription: 'SETZ LANGUAJE, DATA FOLDER, TRASH BEHAVIOR, SANDBOX N DEVZ OPTX.'
+    agentControlDescription: 'ENABLE DA MCP SERVERZ, SETZ PORT N ENDPOINT, CONNECT AI PROVIDER.'
     appearanceDescription: THEMES, PURR-TY WALLPAPERS N COLORS.
-    backupDescription: "MAKE A BACKUPZ OF YOR SETTINZ N INSTANCES, OR RESTOR FROM A FILE."
+    backupDescription: 'MAKE A BACKUPZ OF YOR SETTINZ N INSTANCES, OR RESTOR FROM A FILE.'
     globalDescription: JAVA VERSION, RAM ALLOCASHUN N JVM ARGS.
     networkDescription: DOWNLOAD MIRRORS, PROXIES N LIMITS.
-    privacyPresenceDescription: "GESTIONNEZ TELEMETRY, STREAM MOD N DISCORD RICH PRESENCE ICI."
+    privacyPresenceDescription: 'GESTIONNEZ TELEMETRY, STREAM MOD N DISCORD RICH PRESENCE ICI.'
   shaderpack:
     searchTitle: FIND SHINIES (SHADERS)
     searchDescription: SEARCH SHADERS ON MODRINTH, CURSEFORGE OR CACHE.
@@ -2903,11 +2903,11 @@ upstream:
   serverFile: SERVR FILE
   update: UPDAT
 user:
-  demo: "DEMO"
-  demoHint: "BUY MINECRAFT TO PLAY FULL VERSHUN WIF DIS MICROSOFT ACCNT. UNTIL DEN GAEM LAUNCHEZ IN DEMO MOAD."
-  demoSubtitle: "PLZ BUY MINECRAFT"
-  demoLoginBody: "DIS MICROSOFT ACCNT HAZ NO MINECRAFT. GAEM WILL LAUNCH IN DEMO MOAD. REFRESH ACCNT AFTR BUYIN TO UNLOCK FULL VERSHUN."
-  demoLoginTitle: "LOGD IN WIF DEMO ACCNT"
+  demo: 'DEMO'
+  demoHint: 'BUY MINECRAFT TO PLAY FULL VERSHUN WIF DIS MICROSOFT ACCNT. UNTIL DEN GAEM LAUNCHEZ IN DEMO MOAD.'
+  demoSubtitle: 'PLZ BUY MINECRAFT'
+  demoLoginBody: 'DIS MICROSOFT ACCNT HAZ NO MINECRAFT. GAEM WILL LAUNCH IN DEMO MOAD. REFRESH ACCNT AFTR BUYIN TO UNLOCK FULL VERSHUN.'
+  demoLoginTitle: 'LOGD IN WIF DEMO ACCNT'
   accessToken: ACCESS TOKEN
   authMode: AUTH SERVIC
   authService: AUTHORIZE SERVIC
@@ -3570,335 +3570,334 @@ shareProfile:
   overwriteWithCurrent: 'UPDATE FROM "{name}"'
   listFailed: 'NO CAN LOAD UR SHARED PROFILEZ.'
 dedicatedServer:
-  remoteModsCount: "{count} CDN modz"
-  bundleSize: "Tiny bundul {size}"
-  syncModpack: "Deploy Modpak"
-  syncDone: "Synkd: {remote} CDN modz (survur fetches) · {bundled} bunduld filez ({size})."
-  syncError: "Cud not deploy modpak to dedikated survur."
-  tabTitle: "Dedikated Survurs"
-  title: "Dedikated Survurs"
-  previewBadge: "Sneak Peek"
-  description: "Spin up ur own cloud VM when frens play, then stahp to save teh wurld an pause hourly coinz."
-  availableOffers: "Availabul dedikated planz"
-  perMonth: "/ munth"
-  perHourShort: "/hr"
-  hourlyRate: "+ {hourly} / runnin hr · {hours}h min per start"
-  weeklyValuePitch: "Play {hours} hrs/wk — only ~{price}/mo"
-  valuePropEyebrow: "Pay Wen U Play"
-  valuePropTitle: "Pay only 4 teh hourz u actually playz"
-  valuePropDescription: "Unlike boring monthly server hostz dat charge 24/7 even wen nobodiez online, tiny monthly fee keepz ur world safez an hourly coinz only tick while frenz play — super cheep 4 a few hourz a week!"
-  valuePropStart: "Start wen u wantz"
-  valuePropPause: "Auto-nap & stop billin"
-  valuePropWorld: "World kept safez"
-  weeklySavings: "Save ~{savings}/mo vs typical monthly hostz"
-  tierPitchCamp: "Vanilla & lite-to-medium modpackz 4 chill fren squadz"
-  tierPitchLodge: "Balanced zoomies 4 mainstream modpackz"
-  tierPitchVillage: "Chonky modpackz & big squadz wif plenty of headroom"
-  tierRecommendedBadge: "Most popular"
-  lodgeBrandTitle: "Together Lodge"
-  lodgeBrandSubtitle: "Pay-as-you-play dedicated cloud server with saved worlds & one-click modpack deployment."
-  expectedPlayersLabel: "Expected players"
-  expectedPlayersHint: "Pick your group size — specs scale automatically."
-  expectedPlayersRange: "{range} players"
-  playerTierCampShort: "Vanilla & light mods"
-  playerTierLodgeShort: "Modded & standard"
-  playerTierVillageShort: "Heavy modpacks"
-  viewDistanceReady: "Up to {chunks}-chunk view"
-  maxPlayersReady: "Up to {count} max slots"
-  selectLodgeCta: "Configure Together Lodge"
-  namePlaceholder: "Survur naym (opshunal)"
-  create: "Maek survur"
-  start: "Start survur"
-  stop: "Stahp & saev"
-  generation: "Gen {count}"
-  address: "Survur addrezz"
-  lastSaved: "Last wurld snap: {size} · {time}"
-  noSnapshotYet: "Brand new wurld maed on furst start."
-  signInRequired: "Sign in wif ur XMCL akkownt to run dedikated survurs."
-  unavailable: "Dedikated survurs r not turnd on in dis API place."
-  loadError: "Cud not load dedikated survurs."
-  createError: "Cud not maek dedikated survur."
-  startError: "Cud not start dedikated survur."
-  startRateLimited: "2 many servr startz! Wait a few minz n try again."
-  stopError: "Cud not stahp dedikated survur."
+  remoteModsCount: '{count} CDN modz'
+  bundleSize: 'Tiny bundul {size}'
+  syncModpack: 'Deploy Modpak'
+  syncDone: 'Synkd: {remote} CDN modz (survur fetches) · {bundled} bunduld filez ({size}).'
+  syncError: 'Cud not deploy modpak to dedikated survur.'
+  tabTitle: 'Dedikated Survurs'
+  title: 'Dedikated Survurs'
+  previewBadge: 'Sneak Peek'
+  description: 'Spin up ur own cloud VM when frens play, then stahp to save teh wurld an pause hourly coinz.'
+  availableOffers: 'Availabul dedikated planz'
+  perMonth: '/ munth'
+  perHourShort: '/hr'
+  hourlyRate: '+ {hourly} / runnin hr · {hours}h min per start'
+  weeklyValuePitch: 'Play {hours} hrs/wk — only ~{price}/mo'
+  valuePropEyebrow: 'Pay Wen U Play'
+  valuePropTitle: 'Pay only 4 teh hourz u actually playz'
+  valuePropDescription: 'Unlike boring monthly server hostz dat charge 24/7 even wen nobodiez online, tiny monthly fee keepz ur world safez an hourly coinz only tick while frenz play — super cheep 4 a few hourz a week!'
+  valuePropStart: 'Start wen u wantz'
+  valuePropPause: 'Auto-nap & stop billin'
+  valuePropWorld: 'World kept safez'
+  weeklySavings: 'Save ~{savings}/mo vs typical monthly hostz'
+  tierPitchCamp: 'Vanilla & lite-to-medium modpackz 4 chill fren squadz'
+  tierPitchLodge: 'Balanced zoomies 4 mainstream modpackz'
+  tierPitchVillage: 'Chonky modpackz & big squadz wif plenty of headroom'
+  tierRecommendedBadge: 'Most popular'
+  lodgeBrandTitle: 'Together Lodge'
+  lodgeBrandSubtitle: 'Pay-as-you-play dedicated cloud server with saved worlds & one-click modpack deployment.'
+  expectedPlayersLabel: 'Expected players'
+  expectedPlayersHint: 'Pick your group size — specs scale automatically.'
+  expectedPlayersRange: '{range} players'
+  playerTierCampShort: 'Vanilla & light mods'
+  playerTierLodgeShort: 'Modded & standard'
+  playerTierVillageShort: 'Heavy modpacks'
+  viewDistanceReady: 'Up to {chunks}-chunk view'
+  maxPlayersReady: 'Up to {count} max slots'
+  selectLodgeCta: 'Configure Together Lodge'
+  namePlaceholder: 'Survur naym (opshunal)'
+  create: 'Maek survur'
+  start: 'Start survur'
+  stop: 'Stahp & saev'
+  generation: 'Gen {count}'
+  address: 'Survur addrezz'
+  lastSaved: 'Last wurld snap: {size} · {time}'
+  noSnapshotYet: 'Brand new wurld maed on furst start.'
+  signInRequired: 'Sign in wif ur XMCL akkownt to run dedikated survurs.'
+  unavailable: 'Dedikated survurs r not turnd on in dis API place.'
+  loadError: 'Cud not load dedikated survurs.'
+  createError: 'Cud not maek dedikated survur.'
+  startError: 'Cud not start dedikated survur.'
+  startRateLimited: '2 many servr startz! Wait a few minz n try again.'
+  stopError: 'Cud not stahp dedikated survur.'
   stage:
-    idle: "Nappin"
-    creating: "Summonin VM"
-    bootstrapping: "Installin stuff"
-    enrolled: "Bootin Minecraft"
-    ready: "Onlien"
-    stopping: "Stahpin & saevin"
-    saved: "Lettin VM go"
-    releasing: "Countin coinz"
-    released: "Nappin"
-    failed: "Needz halp"
+    idle: 'Nappin'
+    creating: 'Summonin VM'
+    bootstrapping: 'Installin stuff'
+    enrolled: 'Bootin Minecraft'
+    ready: 'Onlien'
+    stopping: 'Stahpin & saevin'
+    saved: 'Lettin VM go'
+    releasing: 'Countin coinz'
+    released: 'Nappin'
+    failed: 'Needz halp'
   stageHint:
-    idle: "Wurld is safe in teh cloudz. Hourly coinz r paused."
-    creating: "Fetchin a fresh dedikated cloud VM…"
-    bootstrapping: "Settin up safe runtime an checkin survur agent…"
-    enrolled: "Loadin survur filez an restorin latest wurld…"
-    ready: "Ur dedikated survur is onlien! Copy teh addrezz below to join."
-    stopping: "Tuckin Minecraft in an uploadin verified wurld save…"
-    saved: "Wurld save checked! Releasin cloud VM…"
-    releasing: "Makin sure VM is gone an settlin coinz…"
-    released: "Wurld is safe in teh cloudz. Hourly coinz r paused."
-    failed: "Start did not finish. Unused coin holdz come back automatikally."
-  regionLabel: "Servur rejun"
-  nearestBadge: "Clozest"
-  autoSelectedNearest: "Auto-pikd clozest rejun"
-  switchToNearest: "Switch to clozest ({region})"
-  regionMapHint: "Pik a rejun cloze to ur frenz for lowzest lag."
-  comingSoon: "Comin soon"
-  regionUnavailableHint: "Dis rejun iz bein built an will open soon."
-  myServers: "Mah servurz"
-  railSummaryTitle: "Servurz summaree"
-  railActiveCount: "Runnin"
-  railRunningRatio: "{running} / {total}"
-  railMonthlyBase: "Monf base"
-  railRunningHourly: "Current rate"
-  railTopUpOrBilling: "Top up / Billin"
-  cpuLabel: "CPU"
-  memoryLabel: "RAM"
-  storageQuota: "{size} GiB wurld storaj"
-  selectPlan: "Pik plan"
-  createDialogTitle: "Set up ur servur"
-  nameLabel: "Servur name"
-  subdomainLabel: "Servur domain"
-  subdomainPlaceholder: "ur-servur"
-  subdomainDialogHint: "Frenz can join wif dis addres as soon as servur iz online."
-  subdomainEdit: "Edit domain"
-  subdomainSet: "Set domain"
-  subdomainSave: "Save"
-  subdomainCancel: "Cancel"
-  subdomainTaken: "Dis subdomain iz alredy takn. Plz pik anothr one."
-  subdomainReserved: "Dis subdomain iz reservd. Plz pik anothr one."
-  subdomainInvalid: "Subdomain must be 3–32 charz usin lowerkase letterz, numberz, or hyphenz."
-  subdomainUpdateError: "Faild to updt servur domain."
-  connectionAddressLabel: "Servur addres / IP"
-  addressPendingHint: "No custom domain yet — IP will show up wen startd, or set a domain now."
-  directIpShort: "Direkt IP:"
-  signInTitle: "Sign in to XMCL Together"
-  goToTogether: "Go to Together"
-  deployInstanceTitle: "Deploy dis instance on XMCL Togethr"
-  deployInstanceDescription: "Pick a plan 2 make a cloud servr an deploy dis instance modpack rite away."
-  linkExistingServer: "Or link an unuzed servr u haz:"
-  linkExistingServerAction: "Link servr"
-  unbindInstance: "Unlink frum instance"
-  selectServer: "Pik servur"
-  manageInTogether: "Manaj in Together"
-  configureInInstance: "Set up in instans"
-  console: "Konzole"
-  consoleTitle: "Live Konzole"
-  onlineCount: "{count} kittehs online"
-  onlinePlayersLabel: "Online kittehs:"
-  consoleLoading: "Loadin servr logs…"
-  consoleEmpty: "No konzole outputz yet."
-  consoleQuickCommands: "Quik:"
-  consoleCommandPlaceholder: "Type comandz (e.g. /op <kitteh>, /whitelist add <kitteh>, /say …)"
-  consoleSend: "Sendz"
-  consoleLoadError: "Faild to load konzole logs."
-  consoleCommandSent: "Sent comandz: {command}"
-  consoleCommandError: "Faild to send comandz."
-  inspectLogs: "Check logz"
-  settings: "Settinz"
-  settingsTitle: "Servr settinz"
-  settingsNextStartHint: "Gameplay chanjes will apply nex time servr startz."
-  settingsSave: "Save settinz"
-  settingsSaveError: "Faild to save servr settinz."
-  idleAutoStopLabel: "Nap auto-stop (minutz)"
-  idleAutoStopHint: "Auto-stop an save wurld wen nobuddy iz playin. Set 0 to turn off."
-  idleAutoStopOff: "Off"
-  idleAutoStopPreset: "{minutes}m"
-  motdLabel: "MOTD"
-  motdPlaceholder: "A Minecraft Servr"
-  maxPlayersLabel: "Max kittehs"
-  viewDistanceLabel: "Seein distanz"
-  difficultyLabel: "Hardness"
-  gamemodeLabel: "Game modez"
-  onlineModeLabel: "Online modez"
-  pvpLabel: "PvP"
-  whitelistLabel: "Frend list"
+    idle: 'Wurld is safe in teh cloudz. Hourly coinz r paused.'
+    creating: 'Fetchin a fresh dedikated cloud VM…'
+    bootstrapping: 'Settin up safe runtime an checkin survur agent…'
+    enrolled: 'Loadin survur filez an restorin latest wurld…'
+    ready: 'Ur dedikated survur is onlien! Copy teh addrezz below to join.'
+    stopping: 'Tuckin Minecraft in an uploadin verified wurld save…'
+    saved: 'Wurld save checked! Releasin cloud VM…'
+    releasing: 'Makin sure VM is gone an settlin coinz…'
+    released: 'Wurld is safe in teh cloudz. Hourly coinz r paused.'
+    failed: 'Start did not finish. Unused coin holdz come back automatikally.'
+  regionLabel: 'Servur rejun'
+  nearestBadge: 'Clozest'
+  autoSelectedNearest: 'Auto-pikd clozest rejun'
+  switchToNearest: 'Switch to clozest ({region})'
+  regionMapHint: 'Pik a rejun cloze to ur frenz for lowzest lag.'
+  comingSoon: 'Comin soon'
+  regionUnavailableHint: 'Dis rejun iz bein built an will open soon.'
+  myServers: 'Mah servurz'
+  railSummaryTitle: 'Servurz summaree'
+  railActiveCount: 'Runnin'
+  railRunningRatio: '{running} / {total}'
+  railMonthlyBase: 'Monf base'
+  railRunningHourly: 'Current rate'
+  railTopUpOrBilling: 'Top up / Billin'
+  cpuLabel: 'CPU'
+  memoryLabel: 'RAM'
+  storageQuota: '{size} GiB wurld storaj'
+  selectPlan: 'Pik plan'
+  createDialogTitle: 'Set up ur servur'
+  nameLabel: 'Servur name'
+  subdomainLabel: 'Servur domain'
+  subdomainPlaceholder: 'ur-servur'
+  subdomainDialogHint: 'Frenz can join wif dis addres as soon as servur iz online.'
+  subdomainEdit: 'Edit domain'
+  subdomainSet: 'Set domain'
+  subdomainSave: 'Save'
+  subdomainCancel: 'Cancel'
+  subdomainTaken: 'Dis subdomain iz alredy takn. Plz pik anothr one.'
+  subdomainReserved: 'Dis subdomain iz reservd. Plz pik anothr one.'
+  subdomainInvalid: 'Subdomain must be 3–32 charz usin lowerkase letterz, numberz, or hyphenz.'
+  subdomainUpdateError: 'Faild to updt servur domain.'
+  connectionAddressLabel: 'Servur addres / IP'
+  addressPendingHint: 'No custom domain yet — IP will show up wen startd, or set a domain now.'
+  directIpShort: 'Direkt IP:'
+  signInTitle: 'Sign in to XMCL Together'
+  goToTogether: 'Go to Together'
+  deployInstanceTitle: 'Deploy dis instance on XMCL Togethr'
+  deployInstanceDescription: 'Pick a plan 2 make a cloud servr an deploy dis instance modpack rite away.'
+  linkExistingServer: 'Or link an unuzed servr u haz:'
+  linkExistingServerAction: 'Link servr'
+  unbindInstance: 'Unlink frum instance'
+  selectServer: 'Pik servur'
+  manageInTogether: 'Manaj in Together'
+  configureInInstance: 'Set up in instans'
+  console: 'Konzole'
+  consoleTitle: 'Live Konzole'
+  onlineCount: '{count} kittehs online'
+  onlinePlayersLabel: 'Online kittehs:'
+  consoleLoading: 'Loadin servr logs…'
+  consoleEmpty: 'No konzole outputz yet.'
+  consoleQuickCommands: 'Quik:'
+  consoleCommandPlaceholder: 'Type comandz (e.g. /op <kitteh>, /whitelist add <kitteh>, /say …)'
+  consoleSend: 'Sendz'
+  consoleLoadError: 'Faild to load konzole logs.'
+  consoleCommandSent: 'Sent comandz: {command}'
+  consoleCommandError: 'Faild to send comandz.'
+  inspectLogs: 'Check logz'
+  settings: 'Settinz'
+  settingsTitle: 'Servr settinz'
+  settingsNextStartHint: 'Gameplay chanjes will apply nex time servr startz.'
+  settingsSave: 'Save settinz'
+  settingsSaveError: 'Faild to save servr settinz.'
+  idleAutoStopLabel: 'Nap auto-stop (minutz)'
+  idleAutoStopHint: 'Auto-stop an save wurld wen nobuddy iz playin. Set 0 to turn off.'
+  idleAutoStopOff: 'Off'
+  idleAutoStopPreset: '{minutes}m'
+  motdLabel: 'MOTD'
+  motdPlaceholder: 'A Minecraft Servr'
+  maxPlayersLabel: 'Max kittehs'
+  viewDistanceLabel: 'Seein distanz'
+  difficultyLabel: 'Hardness'
+  gamemodeLabel: 'Game modez'
+  onlineModeLabel: 'Online modez'
+  pvpLabel: 'PvP'
+  whitelistLabel: 'Frend list'
   difficulty:
-    peaceful: "Peaceful"
-    easy: "Eazy"
-    normal: "Normal"
-    hard: "Hard"
+    peaceful: 'Peaceful'
+    easy: 'Eazy'
+    normal: 'Normal'
+    hard: 'Hard'
   gamemode:
-    survival: "Survivl"
-    creative: "Creativ"
-    adventure: "Adventur"
-    spectator: "Watchin"
-  downloadWorld: "Download wurld"
-  downloadWorldError: "Faild to make wurld download link."
-  downloadWorldRateLimited: "2 many world downloadz! Wait a few minz n try again."
-  resetWorld: "Reset wurld"
-  resetWorldConfirmTitle: "Reset servr wurld?"
-  resetWorldConfirmBody: "Dis will clear teh saved wurld snapshot for \"{name}\". A brand new wurld will be made nex start."
-  resetWorldConfirmAction: "Reset wurld"
-  resetWorldError: "Faild to reset servr wurld."
-  cancelServer: "Cancel servr"
-  cancelServerConfirmTitle: "Cancel dis servr?"
-  cancelServerConfirmBody: "Dis will forevr cancel \"{name}\" an stop monthly base billin."
-  cancelServerConfirmAction: "Cancel servr"
-  cancelServerError: "Faild to cancel servr."
-  skippedClientMods: "Auto-skipped {count} client-only modz: {mods}"
-  moreActions: "Moar actionz"
-  progressStartingTitle: "Startin cloud servur"
-  progressStoppingTitle: "Stoppin & archivin wurld"
-  elapsedLabel: "Elapsd {time}"
-  stepProvisionHost: "Gib host"
-  stepProvisionHostSub: "Makin containr & IP"
-  stepSyncFiles: "Sync filez"
-  stepSyncFilesSub: "Modpak & wurld archive"
-  stepBootMinecraft: "Start Mincraft"
-  stepBootMinecraftSub: "Loadin modz & chunkz"
-  stepBindDomain: "Bind domayn"
-  stepBindDomainSub: "Updatin DNS recrd"
-  stepSaveWorld: "Save wurld"
-  stepSaveWorldSub: "Flushin chunkz & uploadin"
-  stepVerifyArchive: "Chek archive"
-  stepVerifyArchiveSub: "Chekin SHA-256 gudness"
-  stepReleaseHost: "Let host go"
-  stepReleaseHostSub: "Nommin cloud containr"
-  stepSettleBilling: "Settl billin"
-  stepSettleBillingSub: "Pausin hourlee coinz"
-  showDirectIp: "Backup IP"
-  hideDirectIp: "Hide IP"
-  addToServersList: "Add 2 servur list"
-  inServersList: "In servur list"
-  playAndJoin: "Play & Join"
-  metricPlan: "Plan"
-  metricPlayers: "Playrz"
-  noPlayersOnline: "No playrz onlien"
-  metricOffline: "Servur napz"
-  metricSession: "Seshun uptiem"
-  metricPausedBilling: "No hourlee coinz while nappin"
-  metricEstimatedCost: "Est. {amount} (incl. 1h min)"
-  metricAutoStop: "Idl auto-stop"
-  idleCountdown: "Stopz in {time}"
-  idleDisabledSub: "Manual stop onlee"
-  idleActivePlayersSub: "Pawsed while playrz onlien"
-  idleEmptySub: "Emptee servur auto-archive"
-  idleStandbySub: "Auto-savez when emptee"
-  consoleLiveBadge: "Liev"
-  consoleAutoScroll: "Toggl auto-scroll"
-  modpackCardTitle: "Modpak & Wurld Archive"
-  cloudRuntimeLabel: "Deployd on servur"
-  localInstanceLabel: "Lokal instanz"
-  notDeployedYet: "Not deployd yet"
-  localModsCount: "{count} enabld modz"
+    survival: 'Survivl'
+    creative: 'Creativ'
+    adventure: 'Adventur'
+    spectator: 'Watchin'
+  downloadWorld: 'Download wurld'
+  downloadWorldError: 'Faild to make wurld download link.'
+  downloadWorldRateLimited: '2 many world downloadz! Wait a few minz n try again.'
+  resetWorld: 'Reset wurld'
+  resetWorldConfirmTitle: 'Reset servr wurld?'
+  resetWorldConfirmBody: 'Dis will clear teh saved wurld snapshot for "{name}". A brand new wurld will be made nex start.'
+  resetWorldConfirmAction: 'Reset wurld'
+  resetWorldError: 'Faild to reset servr wurld.'
+  cancelServer: 'Cancel servr'
+  cancelServerConfirmTitle: 'Cancel dis servr?'
+  cancelServerConfirmBody: 'Dis will forevr cancel "{name}" an stop monthly base billin.'
+  cancelServerConfirmAction: 'Cancel servr'
+  cancelServerError: 'Faild to cancel servr.'
+  skippedClientMods: 'Auto-skipped {count} client-only modz: {mods}'
+  moreActions: 'Moar actionz'
+  progressStartingTitle: 'Startin cloud servur'
+  progressStoppingTitle: 'Stoppin & archivin wurld'
+  elapsedLabel: 'Elapsd {time}'
+  stepProvisionHost: 'Gib host'
+  stepProvisionHostSub: 'Makin containr & IP'
+  stepSyncFiles: 'Sync filez'
+  stepSyncFilesSub: 'Modpak & wurld archive'
+  stepBootMinecraft: 'Start Mincraft'
+  stepBootMinecraftSub: 'Loadin modz & chunkz'
+  stepBindDomain: 'Bind domayn'
+  stepBindDomainSub: 'Updatin DNS recrd'
+  stepSaveWorld: 'Save wurld'
+  stepSaveWorldSub: 'Flushin chunkz & uploadin'
+  stepVerifyArchive: 'Chek archive'
+  stepVerifyArchiveSub: 'Chekin SHA-256 gudness'
+  stepReleaseHost: 'Let host go'
+  stepReleaseHostSub: 'Nommin cloud containr'
+  stepSettleBilling: 'Settl billin'
+  stepSettleBillingSub: 'Pausin hourlee coinz'
+  showDirectIp: 'Backup IP'
+  hideDirectIp: 'Hide IP'
+  addToServersList: 'Add 2 servur list'
+  inServersList: 'In servur list'
+  playAndJoin: 'Play & Join'
+  metricPlan: 'Plan'
+  metricPlayers: 'Playrz'
+  noPlayersOnline: 'No playrz onlien'
+  metricOffline: 'Servur napz'
+  metricSession: 'Seshun uptiem'
+  metricPausedBilling: 'No hourlee coinz while nappin'
+  metricEstimatedCost: 'Est. {amount} (incl. 1h min)'
+  metricAutoStop: 'Idl auto-stop'
+  idleCountdown: 'Stopz in {time}'
+  idleDisabledSub: 'Manual stop onlee'
+  idleActivePlayersSub: 'Pawsed while playrz onlien'
+  idleEmptySub: 'Emptee servur auto-archive'
+  idleStandbySub: 'Auto-savez when emptee'
+  consoleLiveBadge: 'Liev'
+  consoleAutoScroll: 'Toggl auto-scroll'
+  modpackCardTitle: 'Modpak & Wurld Archive'
+  cloudRuntimeLabel: 'Deployd on servur'
+  localInstanceLabel: 'Lokal instanz'
+  notDeployedYet: 'Not deployd yet'
+  localModsCount: '{count} enabld modz'
   deployBeforeStartHint: "Deploy dis instanz's modpak b4 startin so cloud modz match ur client."
-  runtimeMismatchHint: "Cloud runtiem ({cloud}) iz diffrent frum lokal instanz ({local}). Redeploy 2 sync."
-  syncStopFirstHint: "Stop teh servur b4 redeployin modpak changez."
-  worldArchiveTitle: "Cloud Wurld Archive"
-  settingsSaved: "Servur settingz savd."
-  valuePropAiTroubleshooting: "{count} free AI fixin issues / mo · unlimted turns per issue · extra from moneys"
-  quickDiagLabel: "Quick AI Fixin:"
-  quickDiagStartFailed: "Wont Start"
-  quickDiagCrash: "Servr Ded"
-  quickDiagLagConnection: "Lag / No Connect"
-  quickDiagDiagnoseError: "Fix wif AI"
-  insufficientBalanceError: "Insufficient balance to start this server. Please add funds first."
-  topUpNow: "Top up now"
-  starterPackWaitingTitle: "Waiting for Waffo payment..."
-  starterPackWaitingHint: "Complete checkout in your browser. Your server will be created automatically once payment settles."
-  starterPackReopenCheckout: "Re-open Checkout"
-  starterPackModeHint: "Paying via one-step Waffo Starter Pack"
-  walletModeHint: "Paying from wallet balance ({balance})"
-  useWalletBalance: "Pay from wallet"
-  useStarterPack: "Use Starter Pack"
-  starterPackTitle: "One-Step Starter Pack"
-  starterPackRecommendedBadge: "Recommended"
-  starterPackDescription: "Includes your first month base fee plus runtime credit so you can start playing immediately."
-  starterPackTotalShort: "Total {total}"
-  hoursShort: "hrs"
-  payAndCreateServer: "Pay {total} & Create Server"
-  starterPackFailed: "Starter Pack payment or server provisioning failed. Please try again."
-  friendPoolLabel: "Server Friend Pool"
-  friendPoolShort: "Friend Pool"
-  friendContributionsTotal: "{amount} from {count} chip-ins"
-  shareChipInLink: "Share Chip-In Link"
-  copyChipInLink: "Copy Chip-In Link"
-  rotateChipInLink: "Rotate Link"
-  disableChipInLink: "Disable Link"
-  enableChipInLink: "Enable Chip-In Link"
-  fundingShareTitle: "Friend Chip-In Link"
-  fundingShareDescription: "Share this link with friends so they can chip in runtime credit directly to this server."
-  fundingShareDisabledHint: "Chip-in link is currently disabled. Enable it to generate a shareable link for your friends."
-  gracePeriodBanner: "Low balance grace period — server will auto-stop in {countdown}. Add funds or share the chip-in link to keep playing."
-  pastDueBanner: "This server is past due. Add funds to your wallet to restore full access."
-  advancedBadge: "Advanced"
-  localNudgeTitle: "Local server ready? Move it to XMCL Together in one click"
-  localNudgeDescription: "Bring your selected server mods, configs, and world straight to the cloud—pay only while playing, no port forwarding needed."
-  localNudgeDescriptionWithAssets: "Ready to migrate: {assets}. Keep your exact setup in the cloud—pay only while playing, no port forwarding needed."
-  localNudgeAction: "Move to XMCL Together"
-  migrationModsShort: "{count} server mods"
-  migrationConfigsShort: "{count} config files"
-  migrationLocalWorldShort: "Local server world"
-  migrationCardTitle: "Local server setup ready to migrate"
-  migrationReadyBadge: "Auto-carry over"
-  migrationModsLabel: "Mods & Runtime"
-  migrationModsSelected: "Using {count} local selected server mods"
-  migrationModsAuto: "Auto-syncing {count} mods (client-only skipped)"
-  migrationConfigsLabel: "Configs & Settings"
-  migrationConfigsSummary: "{count} config files + local server.properties"
-  migrationEulaLabel: "Minecraft EULA"
-  migrationEulaAccepted: "Accepted locally (applied automatically)"
-  migrationEulaAuto: "Applied automatically on cloud launch"
-  migrationIncludeWorldLabel: "Upload local world archive"
-  localServerWorldChoice: "Local server world (server/world · {size})"
-  localSaveWorldChoice: "Instance save: {name} ({size})"
-  linkExistingAndMigrateAction: "Bind & Migrate Now"
-  createDialogMigrationNotice: "Will auto-migrate after creation: {summary}"
-  migrationStepModpack: "Step {step}/{total}: Packing & syncing server mods and configs..."
-  migrationStepWorld: "Step {step}/{total}: Archiving & uploading local world..."
-  migrationComplete: "Local mods & configs migrated! Click Start Server when ready to play."
-  migrationCompleteWithWorld: "Local mods, configs, and world uploaded! Click Start Server to play."
-  startNow: "Start Server"
-  usingLocalModSelection: "Syncing with your {count} locally selected server mods"
-  editLocalModSelection: "Edit Mod Selection"
-  uploadWorld: "Upload Local World"
-  uploadWorldDialogTitle: "Upload Local World to Cloud"
+  runtimeMismatchHint: 'Cloud runtiem ({cloud}) iz diffrent frum lokal instanz ({local}). Redeploy 2 sync.'
+  syncStopFirstHint: 'Stop teh servur b4 redeployin modpak changez.'
+  worldArchiveTitle: 'Cloud Wurld Archive'
+  settingsSaved: 'Servur settingz savd.'
+  valuePropAiTroubleshooting: '{count} free AI fixin issues / mo · unlimted turns per issue · extra from moneys'
+  quickDiagLabel: 'Quick AI Fixin:'
+  quickDiagStartFailed: 'Wont Start'
+  quickDiagCrash: 'Servr Ded'
+  quickDiagLagConnection: 'Lag / No Connect'
+  quickDiagDiagnoseError: 'Fix wif AI'
+  insufficientBalanceError: 'Insufficient balance to start this server. Please add funds first.'
+  topUpNow: 'Top up now'
+  starterPackWaitingTitle: 'Waiting for Waffo payment...'
+  starterPackWaitingHint: 'Complete checkout in your browser. Your server will be created automatically once payment settles.'
+  starterPackReopenCheckout: 'Re-open Checkout'
+  starterPackModeHint: 'Paying via one-step Waffo Starter Pack'
+  walletModeHint: 'Paying from wallet balance ({balance})'
+  useWalletBalance: 'Pay from wallet'
+  useStarterPack: 'Use Starter Pack'
+  starterPackTitle: 'One-Step Starter Pack'
+  starterPackRecommendedBadge: 'Recommended'
+  starterPackDescription: 'Includes your first month base fee plus runtime credit so you can start playing immediately.'
+  starterPackTotalShort: 'Total {total}'
+  hoursShort: 'hrs'
+  payAndCreateServer: 'Pay {total} & Create Server'
+  starterPackFailed: 'Starter Pack payment or server provisioning failed. Please try again.'
+  friendPoolLabel: 'Server Friend Pool'
+  friendPoolShort: 'Friend Pool'
+  friendContributionsTotal: '{amount} from {count} chip-ins'
+  shareChipInLink: 'Share Chip-In Link'
+  copyChipInLink: 'Copy Chip-In Link'
+  rotateChipInLink: 'Rotate Link'
+  disableChipInLink: 'Disable Link'
+  enableChipInLink: 'Enable Chip-In Link'
+  fundingShareTitle: 'Friend Chip-In Link'
+  fundingShareDescription: 'Share this link with friends so they can chip in runtime credit directly to this server.'
+  fundingShareDisabledHint: 'Chip-in link is currently disabled. Enable it to generate a shareable link for your friends.'
+  gracePeriodBanner: 'Low balance grace period — server will auto-stop in {countdown}. Add funds or share the chip-in link to keep playing.'
+  pastDueBanner: 'This server is past due. Add funds to your wallet to restore full access.'
+  advancedBadge: 'Advanced'
+  localNudgeTitle: 'Local server ready? Move it to XMCL Together in one click'
+  localNudgeDescription: 'Bring your selected server mods, configs, and world straight to the cloud—pay only while playing, no port forwarding needed.'
+  localNudgeDescriptionWithAssets: 'Ready to migrate: {assets}. Keep your exact setup in the cloud—pay only while playing, no port forwarding needed.'
+  localNudgeAction: 'Move to XMCL Together'
+  migrationModsShort: '{count} server mods'
+  migrationConfigsShort: '{count} config files'
+  migrationLocalWorldShort: 'Local server world'
+  migrationCardTitle: 'Local server setup ready to migrate'
+  migrationReadyBadge: 'Auto-carry over'
+  migrationModsLabel: 'Mods & Runtime'
+  migrationModsSelected: 'Using {count} local selected server mods'
+  migrationModsAuto: 'Auto-syncing {count} mods (client-only skipped)'
+  migrationConfigsLabel: 'Configs & Settings'
+  migrationConfigsSummary: '{count} config files + local server.properties'
+  migrationEulaLabel: 'Minecraft EULA'
+  migrationEulaAccepted: 'Accepted locally (applied automatically)'
+  migrationEulaAuto: 'Applied automatically on cloud launch'
+  migrationIncludeWorldLabel: 'Upload local world archive'
+  localServerWorldChoice: 'Local server world (server/world · {size})'
+  localSaveWorldChoice: 'Instance save: {name} ({size})'
+  linkExistingAndMigrateAction: 'Bind & Migrate Now'
+  createDialogMigrationNotice: 'Will auto-migrate after creation: {summary}'
+  migrationStepModpack: 'Step {step}/{total}: Packing & syncing server mods and configs...'
+  migrationStepWorld: 'Step {step}/{total}: Archiving & uploading local world...'
+  migrationComplete: 'Local mods & configs migrated! Click Start Server when ready to play.'
+  migrationCompleteWithWorld: 'Local mods, configs, and world uploaded! Click Start Server to play.'
+  startNow: 'Start Server'
+  usingLocalModSelection: 'Syncing with your {count} locally selected server mods'
+  editLocalModSelection: 'Edit Mod Selection'
+  uploadWorld: 'Upload Local World'
+  uploadWorldDialogTitle: 'Upload Local World to Cloud'
   uploadWorldDialogDescription: "Choose a local server world or instance save to archive (.tar.gz) and upload as this server's cloud world."
-  selectLocalWorldLabel: "Local world source"
-  uploadWorldOverwriteWarning: "Uploading will replace the current cloud world snapshot on next start."
-  uploadWorldConfirm: "Archive & Upload"
-  uploadWorldSuccess: "Local world uploaded ({size}). Start the server to play in this world."
-  uploadWorldError: "Failed to upload local world archive. Please try again."
-  uploadWorldRequiresStopped: "Stop the server before uploading a local world archive."
+  selectLocalWorldLabel: 'Local world source'
+  uploadWorldOverwriteWarning: 'Uploading will replace the current cloud world snapshot on next start.'
+  uploadWorldConfirm: 'Archive & Upload'
+  uploadWorldSuccess: 'Local world uploaded ({size}). Start the server to play in this world.'
+  uploadWorldError: 'Failed to upload local world archive. Please try again.'
+  uploadWorldRequiresStopped: 'Stop the server before uploading a local world archive.'
   uploadWorldExceedsQuota: "The archived world exceeds this server's storage quota."
-  uploadWorldRateLimited: "Too many world upload attempts. Please wait a bit before trying again."
+  uploadWorldRateLimited: 'Too many world upload attempts. Please wait a bit before trying again.'
 versionCompatibility:
-  button: "Upgrade Minecraft Vershun"
-  title: "Check Target MC Vershun Compatibilitiez"
-  targetVersion: "Target Minecraft Vershun"
-  check: "Check"
-  checking: "Checkin compatibilitiez..."
-  includeDisabled: "Include snoozd stuffz"
-  loaderAvailable: "{loader} {version} haz support fur {minecraft}"
-  loaderUnavailable: "{loader} not reddy fur {minecraft} yet"
-  packCaveat: "Compatibilitiez based on Modrinth / CurseForge tags. Sum packs/shaderz mite still werk."
-  empty: "Nothin matchz dis filter."
-  hint: "Pick a target Minecraft vershun n click Check to see wat werkz."
-  applyVersion: "Apply to Vershun Settingz"
+  button: 'Upgrade Minecraft Vershun'
+  title: 'Check Target MC Vershun Compatibilitiez'
+  targetVersion: 'Target Minecraft Vershun'
+  check: 'Check'
+  checking: 'Checkin compatibilitiez...'
+  includeDisabled: 'Include snoozd stuffz'
+  loaderAvailable: '{loader} {version} haz support fur {minecraft}'
+  loaderUnavailable: '{loader} not reddy fur {minecraft} yet'
+  packCaveat: 'Compatibilitiez based on Modrinth / CurseForge tags. Sum packs/shaderz mite still werk.'
+  empty: 'Nothin matchz dis filter.'
+  hint: 'Pick a target Minecraft vershun n click Check to see wat werkz.'
+  applyVersion: 'Apply to Vershun Settingz'
   status:
-    all: "All"
-    compatible: "Werkz"
-    upgradable: "Update Redy"
-    incompatible: "No Werk"
-    unknown: "Mystery Sauce"
+    all: 'All'
+    compatible: 'Werkz'
+    upgradable: 'Update Redy'
+    incompatible: 'No Werk'
+    unknown: 'Mystery Sauce'
 
 forgeZip:
-  enable: "Index ZIP resource packs"
-  description: "Speed up resource scans on the next launch. Uses an in-memory index and a Java agent."
-  unsupported: "Requires {loader} for Minecraft {versions}"
-
+  enable: 'Index ZIP resource packs'
+  description: 'Speed up resource scans on the next launch. Uses an in-memory index and a Java agent.'
+  unsupported: 'Requires {loader} for Minecraft {versions}'
 
 importServerModpack:
   name: IMPORT SERVR MODPACK
-  fromFileSubtitle: "CHOOS A SERVR ZIP FILE"
-  unsupportedSource: "DIS SOURCE DONTS SUPPORTS SERVR PACK IMPORT"
+  fromFileSubtitle: 'CHOOS A SERVR ZIP FILE'
+  unsupportedSource: 'DIS SOURCE DONTS SUPPORTS SERVR PACK IMPORT'
 
 notifier:
-  more: "{count} MOAR NOTIFZ"
-  clearAll: "CLEAR ALL LOLCAT"
+  more: '{count} MOAR NOTIFZ'
+  clearAll: 'CLEAR ALL LOLCAT'

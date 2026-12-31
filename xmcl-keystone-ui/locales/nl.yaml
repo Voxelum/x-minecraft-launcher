@@ -199,7 +199,7 @@ backup:
   interval24h: Elke 24 uur
   keepCount: Laatste {count} back-ups bewaren
 baseSetting:
-  serverTitle: "Serverinstellingen"
+  serverTitle: 'Serverinstellingen'
   title: Basisinstellingen
   info:
     address: Adres
@@ -684,16 +684,16 @@ instanceTemplate:
   ftb: Dit is een FTB modpack
   preview: Modpack Voorbeeld
 instanceUpdate:
-  preserveClientData: "Persoonlijke clientinstellingen en kaartgegevens behouden ({count})"
+  preserveClientData: 'Persoonlijke clientinstellingen en kaartgegevens behouden ({count})'
   basic: Instellingen Update
   files: Bestand Updates
-  selectionHint: "Aangevinkte bestanden worden toegepast: nieuwe en bijgewerkte bestanden worden geïnstalleerd en aangevinkte verwijderingen uitgevoerd. Niet-aangevinkte bestanden worden overgeslagen en bestaande bestanden behouden."
-  hideKeptFiles: "Behouden bestanden verbergen"
-  showKeptFiles: "Behouden bestanden tonen"
-  addFilesHint: "Nieuwe en bijgewerkte bestanden om te installeren"
-  backupFilesHint: "Bestanden met back-up voordat ze worden overschreven of verwijderd"
-  removeFilesHint: "Bestanden die uit de instantie worden verwijderd"
-  keepFilesHint: "Bestaande bestanden die ongewijzigd blijven"
+  selectionHint: 'Aangevinkte bestanden worden toegepast: nieuwe en bijgewerkte bestanden worden geïnstalleerd en aangevinkte verwijderingen uitgevoerd. Niet-aangevinkte bestanden worden overgeslagen en bestaande bestanden behouden.'
+  hideKeptFiles: 'Behouden bestanden verbergen'
+  showKeptFiles: 'Behouden bestanden tonen'
+  addFilesHint: 'Nieuwe en bijgewerkte bestanden om te installeren'
+  backupFilesHint: 'Bestanden met back-up voordat ze worden overschreven of verwijderd'
+  removeFilesHint: 'Bestanden die uit de instantie worden verwijderd'
+  keepFilesHint: 'Bestaande bestanden die ongewijzigd blijven'
   loaderChanged: De modloader van deze instance is gewijzigd. De oude modloader is {modloader}, en de nieuwe modloader is {newModloader}.
   summary: '{add} bestanden toegevoegd. {remove} bestanden verwijderd. {keep} bestanden behouden.'
   title: Instance Updaten
@@ -934,10 +934,10 @@ minecraftVersion:
 mod:
   disableMultiSelect: Multi-selectie uitschakelen
   enableMultiSelect: Multi-selectie inschakelen
-  lockVersion: "Versie vergrendelen"
-  unlockVersion: "Versie ontgrendelen"
-  versionLockedTooltip: "Versie is vergrendeld en wordt overgeslagen bij bulkupdates"
-  lockedSkippedHint: "{count} vergrendelde mod(s) overgeslagen"
+  lockVersion: 'Versie vergrendelen'
+  unlockVersion: 'Versie ontgrendelen'
+  versionLockedTooltip: 'Versie is vergrendeld en wordt overgeslagen bij bulkupdates'
+  lockedSkippedHint: '{count} vergrendelde mod(s) overgeslagen'
   collapseAllGroups: Alle groepen inklappen
   acceptVersion: Accepteer {version}
   applyGroupRules: Opgeslagen groeperingsregels toepassen
@@ -1011,16 +1011,16 @@ modFilter:
   hasUpdateOnly: Toon alleen mods met updates
   incompatibleOnly: Toon alleen incompatibele of mods met missende afhankelijkheden
   unusedOnly: Toon alleen ongebruikte bibliotheek mods
-  vendor: "Bron"
-  vendorCurseforge: "Alleen mods van CurseForge tonen"
-  vendorCurseforgeOnly: "Alleen mods tonen die uitsluitend van CurseForge komen (niet op Modrinth)"
-  vendorCurseforgeOnlyLabel: "Alleen CurseForge"
-  vendorLocal: "Alleen lokale mods of mods van onbekende bron tonen"
-  vendorLocalLabel: "Lokaal"
-  vendorModrinth: "Alleen mods van Modrinth tonen"
+  vendor: 'Bron'
+  vendorCurseforge: 'Alleen mods van CurseForge tonen'
+  vendorCurseforgeOnly: 'Alleen mods tonen die uitsluitend van CurseForge komen (niet op Modrinth)'
+  vendorCurseforgeOnlyLabel: 'Alleen CurseForge'
+  vendorLocal: 'Alleen lokale mods of mods van onbekende bron tonen'
+  vendorLocalLabel: 'Lokaal'
+  vendorModrinth: 'Alleen mods van Modrinth tonen'
 modInstall:
-  updateModLoader: "Mod Loader ook bijwerken"
-  updateModLoaderCustomVersion: "Overgeslagen omdat deze instantie een aangepaste versie gebruikt"
+  updateModLoader: 'Mod Loader ook bijwerken'
+  updateModLoaderCustomVersion: 'Overgeslagen omdat deze instantie een aangepaste versie gebruikt'
   archived: '{name} is gearchiveerd. {name} zal geen verdere updates ontvangen, tenzij de auteur besluit het project te dearchiveren.'
   autoUpgrade:
     description: U heeft de Minecraft-versie gewijzigd. Wilt u automatisch compatibele mods upgraden naar versies die overeenkomen met Minecraft {version}?
@@ -1170,7 +1170,7 @@ modpack:
   collapseAll: Alle mappen inklappen
   modpackVersionHint: Semantisch versienummer (bijv. 1.0.0). Gebruik + om patch/minor te verhogen
   selectDefaultFiles: Standaardbestanden selecteren
-  autoSelectServerCompatible: "Server-compatibele bestanden automatisch selecteren"
+  autoSelectServerCompatible: 'Server-compatibele bestanden automatisch selecteren'
   selectAllFiles: Alle bestanden selecteren
   deselectAllFiles: Alle bestanden deselecteren
   publishCategories: Categorieën (door komma's gescheiden)
@@ -1188,8 +1188,8 @@ modpackImportConfirm:
   description: U heeft een bestand in de launcher gesleept. Probeert u een modpack te importeren?
   title: Probeert u een modpack te importeren?
 modpackUpdateOrCreate:
-  pickTarget: "Of werk een bestaande instantie direct bij met dit modpack:"
-  selectInstance: "Selecteer instantie om bij te werken"
+  pickTarget: 'Of werk een bestaande instantie direct bij met dit modpack:'
+  selectInstance: 'Selecteer instantie om bij te werken'
   createNew: Nieuwe maken
   description: Er bestaat al een instantie "{name}" voor dit modpack. Wil je deze bijwerken of een nieuwe maken?
   title: Instantie bestaat al
@@ -1298,7 +1298,7 @@ modrinth:
   downloads: Downloads
   environments:
     all: Alle
-    curseforgeHint: "Heeft alleen effect op Modrinth-resultaten: CurseForge biedt geen client/server-info."
+    curseforgeHint: 'Heeft alleen effect op Modrinth-resultaten: CurseForge biedt geen client/server-info.'
     default: Standaard
     name: Omgeving
     optional: Optioneel
@@ -1374,7 +1374,7 @@ multiplayer:
   billing: Facturering
   billingDescription: Beheer relaytoegang, je Together Home-abonnement en betalingen.
   billingError: De facturering van Together kon niet worden geladen. Probeer het zo opnieuw.
-  topUpBelowMinimum: "Het minimale opwaardeerbedrag is $5,00."
+  topUpBelowMinimum: 'Het minimale opwaardeerbedrag is $5,00.'
   buyTogether: Together kopen
   cancelTogether: Abonnement opzeggen
   checkout: Waffo-betaling openen
@@ -1458,33 +1458,33 @@ multiplayer:
   relayAllowanceSummary: '{remaining} van {total} resterend deze periode'
   relayServiceAvailable: XMCL Together relais-dienst beschikbaar
   waitingForMaster: Wachten tot de kamermaster opnieuw verbindt
-  togetherTagline: "Speel Minecraft met vrienden"
-  p2pSettingsSubtitle: "WebRTC-transport, relay en lokale port forwarding"
-  subscriptionsTitle: "Abonnementen"
-  notSubscribed: "Niet geabonneerd"
-  openP2p: "Open P2P"
-  openServers: "Open servers"
-  billingServersCount: "{count} actief"
-  billingServersMonthlySpend: "{amount} / maand basis + uurtarief tijdens gebruik"
-  billingServersNone: "Nog geen actieve cloudservers."
-  billingAiTroubleshootingTitle: "AI-probleemoplossing"
-  billingAiTroubleshootingRemaining: "{remaining} / {included} gratis gevallen over"
-  billingAiTroubleshootingHint: "Onbeperkte beurten per probleem. Extra gevallen worden van je saldo afgeschreven."
-  p2pQuickDiagLabel: "Snelle AI-diagnose:"
-  p2pDiagCantConnect: "P2P verbindt niet"
-  p2pDiagFriendCantJoin: "Vriend kan niet meedoen"
-  p2pDiagHighPingRelay: "Hoge ping / Relay"
-  billingSourceWaffo: "Waffo Auto-Renew"
-  billingSourceWallet: "Wallet"
-  cancelsAtPeriodEnd: "Cancels at period end"
-  reactivateTogether: "Reactivate"
-  subscribeAutoRenew: "Subscribe ({price}/mo Auto-Renew)"
-  autoRenewMethodsHint: "Card, Apple Pay, or Google Pay. Cancel anytime."
-  oneTimePassLabel: "One-Time Pass"
-  passOptionLabel: "{months} mo · {price}"
-  buyOneTimePassCta: "Buy Pass ({price})"
-  oneTimePassMethodsHint: "Supports WeChat Pay & Card — no $5 wallet minimum."
-  payFromWallet: "Pay from wallet ({price})"
+  togetherTagline: 'Speel Minecraft met vrienden'
+  p2pSettingsSubtitle: 'WebRTC-transport, relay en lokale port forwarding'
+  subscriptionsTitle: 'Abonnementen'
+  notSubscribed: 'Niet geabonneerd'
+  openP2p: 'Open P2P'
+  openServers: 'Open servers'
+  billingServersCount: '{count} actief'
+  billingServersMonthlySpend: '{amount} / maand basis + uurtarief tijdens gebruik'
+  billingServersNone: 'Nog geen actieve cloudservers.'
+  billingAiTroubleshootingTitle: 'AI-probleemoplossing'
+  billingAiTroubleshootingRemaining: '{remaining} / {included} gratis gevallen over'
+  billingAiTroubleshootingHint: 'Onbeperkte beurten per probleem. Extra gevallen worden van je saldo afgeschreven.'
+  p2pQuickDiagLabel: 'Snelle AI-diagnose:'
+  p2pDiagCantConnect: 'P2P verbindt niet'
+  p2pDiagFriendCantJoin: 'Vriend kan niet meedoen'
+  p2pDiagHighPingRelay: 'Hoge ping / Relay'
+  billingSourceWaffo: 'Waffo Auto-Renew'
+  billingSourceWallet: 'Wallet'
+  cancelsAtPeriodEnd: 'Cancels at period end'
+  reactivateTogether: 'Reactivate'
+  subscribeAutoRenew: 'Subscribe ({price}/mo Auto-Renew)'
+  autoRenewMethodsHint: 'Card, Apple Pay, or Google Pay. Cancel anytime.'
+  oneTimePassLabel: 'One-Time Pass'
+  passOptionLabel: '{months} mo · {price}'
+  buyOneTimePassCta: 'Buy Pass ({price})'
+  oneTimePassMethodsHint: 'Supports WeChat Pay & Card — no $5 wallet minimum.'
+  payFromWallet: 'Pay from wallet ({price})'
 myStuff: Mijn Spullen
 natType:
   blocked: Geblokkeerd
@@ -1605,7 +1605,7 @@ save:
   independent: Instance gebruikt onafhankelijke saves map
   launchOnStartupUnsupported: Vereist Minecraft 1.20+. Deze instantie gebruikt {version}.
   pinnedHeader: 'vastgezet: {name}'
-  launchTargetHint: "Start direct in deze wereld"
+  launchTargetHint: 'Start direct in deze wereld'
   launchClient: 'Losmaken'
   pinWorld: Start direct in deze wereld
   unpinWorld: Niet meer direct in deze wereld starten
@@ -1796,15 +1796,15 @@ server:
   expectedVersions: Ondersteunde Versies
   export: Server Exporteren
   exportNoFilesHint: Geen serverbestanden gevonden. U kunt de server een keer lokaal uitvoeren om enkele bestanden te genereren.
-  exportStandaloneHint: "Nog geen aangepaste serverbestanden — bij het exporteren worden {count} server-compatibele bestanden van deze instantie gebundeld."
+  exportStandaloneHint: 'Nog geen aangepaste serverbestanden — bij het exporteren worden {count} server-compatibele bestanden van deze instantie gebundeld.'
   exportOption: Server Export Opties
   exportSSHAuthenticationFailed: Alle authenticatiemethoden mislukt. Controleer gebruikersnaam/wachtwoord of private key.
   exportSSHOptions: SSH Opties
   exportSSHPrivateKeyPath: Pad naar SSH-privésleutel
   exportSSHRemotePath: Remote Server Pad
   exportToFolder: Exporteren Naar Map
-  exportToZip: "Server-ZIP exporteren"
-  syncMods: "Mods synchroniseren"
+  exportToZip: 'Server-ZIP exporteren'
+  syncMods: 'Mods synchroniseren'
   filterVersion: Filter server reageerde Minecraft versie
   host: Host
   hostHint: De host (met poort) van de server
@@ -1937,8 +1937,8 @@ server:
   version: Server Vereist Versie
   versionHint: De Minecraft Versie Om Te Pingen
   worldPreserve: Doelwereld behouden
-  targetTogether: "XMCL Together"
-  targetTogetherHint: "Beheerde cloudserver via XMCL Together — implementeer het modpack van deze instantie en betaal alleen tijdens gebruik."
+  targetTogether: 'XMCL Together'
+  targetTogetherHint: 'Beheerde cloudserver via XMCL Together — implementeer het modpack van deze instantie en betaal alleen tijdens gebruik.'
   closeWhileRunningTitle: Server is nog steeds actief
   closeWhileRunningBody: Er draait nog een dedicated server. Als u nu afsluit, blijft de server op de achtergrond draaien en de launcher kan hem na heropening niet meer beheren. U moet hem handmatig stoppen, bijvoorbeeld via de taakmanager van uw systeem.
   closeWhileRunningQuit: Toch afsluiten
@@ -1947,7 +1947,7 @@ server:
   installPack: 'Server installeren'
   versionsTab: Versies
   upstreamStatusUpToDate: Up-to-date
-  upstreamStatusUpdateAvailable: "Update beschikbaar"
+  upstreamStatusUpdateAvailable: 'Update beschikbaar'
   viewVersions: Versies weergeven
   command: 'Serveropdracht'
   sendCommand: 'Verzenden'
@@ -1962,7 +1962,7 @@ server:
   usageCpu: CPU {percent}
   uptime: Looptijd {uptime}
   usageTitle: Servergebruik
-  usageMemory: "{used} van {total} geheugen"
+  usageMemory: '{used} van {total} geheugen'
   iconTitle: Serverpictogram
   iconHint: Weergegeven als pictogram in de serverslijst in het spel. Gemaakt als server-icon.png bij de volgende start. Bij leeg wordt het instance-pictogram gebruikt.
   iconPick: Afbeelding kiezen…
@@ -1972,8 +1972,8 @@ server:
   statusOnline: Online
   statusOffline: Offline
   statusUnknown: Nog niet gecontroleerd
-  statusPlayers: "{online}/{max} spelers"
-  statusLatency: "{ms} ms"
+  statusPlayers: '{online}/{max} spelers'
+  statusLatency: '{ms} ms'
   statusRefresh: Status vernieuwen
   processExited: 'Serverproces beëindigd ({status}).'
   packVersionsHint: 'De server is geïnstalleerd en klaar om te starten.'
@@ -1995,41 +1995,41 @@ serverStatus:
   refuse: Server weigert!
   timeout: Verbinden met server timeout!
 agent:
-  bubbleQuickReply: "Reageer"
-  bubbleQuickReplyPlaceholder: "Snel antwoord… (Enter om te verzenden, Esc om te sluiten)"
-  bubbleQuickReplySend: "Antwoord verzenden"
-  bubbleReply: "Open chat"
-  createSkinTitle: "Ontwerp een skin met AI"
-  createSkinDesc: "Beschrijf je stijl of bewerk je huidige skin — ondersteunt Classic (4px) & Slim (3px) met 3D-lagen."
-  createSkinCta: "Ontwerp met AI"
-  createSkinPrompt: "Help me een eigen Minecraft-skin te ontwerpen. Vraag me naar het thema, armmodel (Classic of Slim), kleuren en outfit."
-  createSkinChipNew: "Nieuwe skin"
-  createSkinChipRemix: "Bewerk mijn skin"
-  createSkinRemixPrompt: "Laad mijn huidige Minecraft-skin zodat we op een aparte laag kleding of accessoires kunnen toevoegen."
-  createBlueprintTitle: "Bouw een blauwdruk met AI"
-  createBlueprintDesc: "Beschrijf een huis, toren of scène en AI maakt een 3D-voxelblauwdruk om te bekijken en exporteren."
-  createBlueprintCta: "Maak met AI"
-  createBlueprintPrompt: "Help me een eigen Minecraft-voxelblauwdruk te bouwen. Vraag me naar het type bouwwerk, de stijl en grootte."
-  createBlueprintChipHouse: "Gezellig huisje"
-  createBlueprintHousePrompt: "Bouw een blauwdruk van een gezellig middeleeuws hout-en-stenen huisje met puntdak, lantaarnveranda en meubels."
-  createBlueprintChipTower: "Wachttoren"
-  createBlueprintTowerPrompt: "Bouw een blauwdruk van een middeleeuwse stenen wachttoren met wenteltrap, kantelen en gloeiende lantaarns."
-  createResourcePackTitle: "Maak modellen & textures met AI"
-  createResourcePackDesc: "Ontwerp eigen 3D-blokken, items of textures en exporteer direct als ingeschakeld bronpakket."
-  createResourcePackCta: "Maak met AI"
-  createResourcePackPrompt: "Help me een Minecraft-bronpakket met 3D-modellen of pixeltextures te maken. Vraag me wat ik wil ontwerpen."
-  createResourcePackChipModel: "Eigen 3D-item"
-  createResourcePackModelPrompt: "Help me een eigen 3D-Minecraft-item of blokmodel te ontwerpen en als bronpakket te exporteren."
-  createResourcePackChipRetexture: "Vanilla hertekenen"
-  createResourcePackRetexturePrompt: "Help me een bestaand vanilla Minecraft-blok of item te bekijken en opnieuw te tekenen als nieuw bronpakket."
-  createDatapackTitle: "Maak datapacks & structuren met AI"
-  createDatapackDesc: "Genereer eigen items, interactieve blokken of wereldstructuren en activeer ze direct in je wereld."
-  createDatapackCta: "Maak met AI"
-  createDatapackPrompt: "Help me een Minecraft-datapack of wereldstructuur voor mijn wereld te maken. Vraag me wat ik wil toevoegen."
-  createDatapackChipItem: "Item & recept"
-  createDatapackItemPrompt: "Help me een datapack te maken met een eigen 3D-item en crafting-recept voor mijn wereld."
-  createDatapackChipStructure: "Wereldstructuur"
-  createDatapackStructurePrompt: "Help me een bouwblauwdruk te maken en die te verpakken als natuurlijk genererende structuur in een datapack."
+  bubbleQuickReply: 'Reageer'
+  bubbleQuickReplyPlaceholder: 'Snel antwoord… (Enter om te verzenden, Esc om te sluiten)'
+  bubbleQuickReplySend: 'Antwoord verzenden'
+  bubbleReply: 'Open chat'
+  createSkinTitle: 'Ontwerp een skin met AI'
+  createSkinDesc: 'Beschrijf je stijl of bewerk je huidige skin — ondersteunt Classic (4px) & Slim (3px) met 3D-lagen.'
+  createSkinCta: 'Ontwerp met AI'
+  createSkinPrompt: 'Help me een eigen Minecraft-skin te ontwerpen. Vraag me naar het thema, armmodel (Classic of Slim), kleuren en outfit.'
+  createSkinChipNew: 'Nieuwe skin'
+  createSkinChipRemix: 'Bewerk mijn skin'
+  createSkinRemixPrompt: 'Laad mijn huidige Minecraft-skin zodat we op een aparte laag kleding of accessoires kunnen toevoegen.'
+  createBlueprintTitle: 'Bouw een blauwdruk met AI'
+  createBlueprintDesc: 'Beschrijf een huis, toren of scène en AI maakt een 3D-voxelblauwdruk om te bekijken en exporteren.'
+  createBlueprintCta: 'Maak met AI'
+  createBlueprintPrompt: 'Help me een eigen Minecraft-voxelblauwdruk te bouwen. Vraag me naar het type bouwwerk, de stijl en grootte.'
+  createBlueprintChipHouse: 'Gezellig huisje'
+  createBlueprintHousePrompt: 'Bouw een blauwdruk van een gezellig middeleeuws hout-en-stenen huisje met puntdak, lantaarnveranda en meubels.'
+  createBlueprintChipTower: 'Wachttoren'
+  createBlueprintTowerPrompt: 'Bouw een blauwdruk van een middeleeuwse stenen wachttoren met wenteltrap, kantelen en gloeiende lantaarns.'
+  createResourcePackTitle: 'Maak modellen & textures met AI'
+  createResourcePackDesc: 'Ontwerp eigen 3D-blokken, items of textures en exporteer direct als ingeschakeld bronpakket.'
+  createResourcePackCta: 'Maak met AI'
+  createResourcePackPrompt: 'Help me een Minecraft-bronpakket met 3D-modellen of pixeltextures te maken. Vraag me wat ik wil ontwerpen.'
+  createResourcePackChipModel: 'Eigen 3D-item'
+  createResourcePackModelPrompt: 'Help me een eigen 3D-Minecraft-item of blokmodel te ontwerpen en als bronpakket te exporteren.'
+  createResourcePackChipRetexture: 'Vanilla hertekenen'
+  createResourcePackRetexturePrompt: 'Help me een bestaand vanilla Minecraft-blok of item te bekijken en opnieuw te tekenen als nieuw bronpakket.'
+  createDatapackTitle: 'Maak datapacks & structuren met AI'
+  createDatapackDesc: 'Genereer eigen items, interactieve blokken of wereldstructuren en activeer ze direct in je wereld.'
+  createDatapackCta: 'Maak met AI'
+  createDatapackPrompt: 'Help me een Minecraft-datapack of wereldstructuur voor mijn wereld te maken. Vraag me wat ik wil toevoegen.'
+  createDatapackChipItem: 'Item & recept'
+  createDatapackItemPrompt: 'Help me een datapack te maken met een eigen 3D-item en crafting-recept voor mijn wereld.'
+  createDatapackChipStructure: 'Wereldstructuur'
+  createDatapackStructurePrompt: 'Help me een bouwblauwdruk te maken en die te verpakken als natuurlijk genererende structuur in een datapack.'
   accessRequiredHint: Neem een XMCL-abonnement of configureer je eigen AI-provider in de instellingen.
   subscribeXmcl: Abonneren op XMCL
   notConfiguredHint: Stel een API-sleutel, model en OpenAI-compatibel endpoint in via Instellingen → Algemeen → AI-agent. Gebruik bijvoorbeeld OpenAI of een Claude-compatibele gateway.
@@ -2069,10 +2069,10 @@ agent:
     resourcepack: resourcepack
     shader: shaderpack
   marketResultCount: '{count} resultaten'
-  preview3dBlock: "Blok"
-  preview3dGui: "GUI"
-  preview3dThirdPerson: "3e pers."
-  preview3dFirstPerson: "1e pers."
+  preview3dBlock: 'Blok'
+  preview3dGui: 'GUI'
+  preview3dThirdPerson: '3e pers.'
+  preview3dFirstPerson: '1e pers.'
   passiveGameStarted: Spel gestart
   passiveGameStartedSummary: Minecraft {minecraft} · {version} · PID {pid}
   passiveModDiagnosis: Mod-compatibiliteitsrapport
@@ -2091,7 +2091,7 @@ agent:
   suggestion2: Mijn mods crashen — zoek de oorzaak en vertel me hoe ik het kan oplossen
   suggestion3: 'Bouw een modpack: zoek mods voor een gewenste functie en installeer ze in deze instantie'
   toggleHint: om te schakelen
-  aiBalanceInsufficient: "Je XMCL Together-saldo is onvoldoende voor extra AI-probleemoplossing. Waardeer op bij Multiplayer → Facturering."
+  aiBalanceInsufficient: 'Je XMCL Together-saldo is onvoldoende voor extra AI-probleemoplossing. Waardeer op bij Multiplayer → Facturering.'
 setting:
   aboutLauncherNotice: GEEN OFFICIEEL MINECRAFT-PRODUCT. NIET GOEDGEKEURD DOOR OF VERBONDEN MET MOJANG OF MICROSOFT.
   aiAgentApiKeyDescription: Configureer een OpenAI-compatibele provider, zoals OpenAI of een gateway voor Claude. De sleutel wordt lokaal op dit apparaat opgeslagen.
@@ -2111,7 +2111,7 @@ setting:
     loadConfirmMessage: Het laden van een opgeslagen thema vervangt het huidige thema. Maak indien nodig een back-up.
     loadTheme: Thema laden
   about: Over
-  aboutHint: "Updates controleren, licentie-informatie en contributors."
+  aboutHint: 'Updates controleren, licentie-informatie en contributors.'
   aboutBmclDescription: BMCL API biedt handige downloads voor gebruikers in Chinees Vasteland.
   aboutContributors: 🧑‍💻 Bijdragers 🧑‍💻
   aboutDenoDescription: XMCL maakt gebruik van het probleemloze platform van Deno Deploy voor serverloze JavaScript-toepassingen.
@@ -2200,7 +2200,7 @@ setting:
   exportSettings: Instellingen exporteren
   exportSettingsHint: Sla uw huidige instellingen op naar een bestand.
   general: Algemeen
-  generalHint: "Taal, opslaglocatie, verwijdergedrag, sandbox en ontwikkelaarsopties."
+  generalHint: 'Taal, opslaglocatie, verwijdergedrag, sandbox en ontwikkelaarsopties.'
   githubRelease: Github Release
   globalJava: Voorkeurs-Java
   globalJavaHint: In de automatische modus wordt eerst deze Java geprobeerd en wordt alleen teruggevallen op automatische detectie als deze niet compatibel is met de spelversie.
@@ -2213,8 +2213,8 @@ setting:
     activeDescription: Deze instance gebruikt een aangepast thema. U kunt het verwijderen om het globale thema te gebruiken.
     description: Schakel een aangepast thema in voor deze instance. Dit zal een kopie maken van het huidige globale thema.
     name: Instance Thema
-  java: "Java"
-  javaHint: "Standaard Java-runtime, geheugentoewijzing en JVM-argumenten."
+  java: 'Java'
+  javaHint: 'Standaard Java-runtime, geheugentoewijzing en JVM-argumenten.'
   javaInstaller:
     noCompatibleBuilds: Geen compatibele Java-builds gevonden.
     retry: Opnieuw proberen
@@ -2269,8 +2269,8 @@ setting:
   migrateFromOther: Importeren van andere launcher
   minecraftOptions: Minecraft Opties
   name: Globale Instelling | Globale Instellingen
-  network: "Netwerk"
-  networkHint: "Downloadservers, proxy-instellingen en limiet voor gelijktijdige taken."
+  network: 'Netwerk'
+  networkHint: 'Downloadservers, proxy-instellingen en limiet voor gelijktijdige taken.'
   newsPosition: Nieuwspositie
   officialWebsite: Officiële Website
   particleMode:
@@ -2280,8 +2280,8 @@ setting:
     remove: Verwijderen
     repulse: Afstoten
   particleModeDescription: Selecteer het deeltjes klikgedrag.
-  privacyPresence: "Privacy en aanwezigheid"
-  privacyPresenceDescription: "Beheer welke informatie je computer verlaat: telemetry, streamingprivacy en Discord Rich Presence."
+  privacyPresence: 'Privacy en aanwezigheid'
+  privacyPresenceDescription: 'Beheer welke informatie je computer verlaat: telemetry, streamingprivacy en Discord Rich Presence.'
   quickLaunchSettings: Snel Starten
   replaceNative: Vervang Native Bibliotheken
   replaceNativeDescription: Vervang native libraries door exemplaren die passen bij de architectuur van uw apparaat. Alleen nodig op ARM-apparaten en alleen voor Minecraft-versies ouder dan 1.19, waarvan de bijgeleverde natives geen ARM-ondersteuning hebben.
@@ -2346,8 +2346,8 @@ setting:
   sidebarDragNotchHint: Sleep om vrij te verplaatsen of zet bij een rand neer om vast te zetten.
   sidebarSectionTop: Bovenste sectie
   sidebarSectionBottom: Onderste sectie
-  sidebarSectionEmpty: "Geen items in dit onderdeel."
-  sidebarSectionEmptyTools: "Nog geen extra tools ingeschakeld. Schakel ze in op het tabblad {tab}."
+  sidebarSectionEmpty: 'Geen items in dit onderdeel.'
+  sidebarSectionEmptyTools: 'Nog geen extra tools ingeschakeld. Schakel ze in op het tabblad {tab}.'
   sidebarMoveUp: Omhoog verplaatsen
   sidebarMoveDown: Omlaag verplaatsen
   sidebarSwapSection: Naar andere sectie verplaatsen
@@ -2468,25 +2468,25 @@ setting:
   appImageAutoInstall: Gedownloade updates installeren bij afsluiten
   appImageExternalUpdateHint: Als de toepassing via een appbeheerder is geïnstalleerd, werk deze dan daar bij en behoud de externe modus. Vervang anders zelf de AppImage op het bestaande pad. In de externe modus downloadt of installeert XMCL geen updates en wijzigt het geen gegevens van de appbeheerder of bureaubladvermeldingen.
   appImageSelfUpdateHint: Kies alleen voor zelfbeheer bij een AppImage die u zelf beheert en niet door een appbeheerder laat beheren. Ingebouwde updates vereisen een absoluut AppImage-pad zonder versienummer in de bestandsnaam (bijvoorbeeld xmcl.AppImage). Als de naam een versie zoals 0.73.0 bevat, sluit XMCL dan af, hernoem het bestand zelf, pas uw bureaubladvermelding aan naar dat vaste pad en start de toepassing opnieuw. Tot die tijd blijven updates handmatig. XMCL hernoemt geen bestanden voor u. Controleer na het wijzigen van de modus opnieuw op updates.
-  themeExportZip: "Exporteren als .zip"
+  themeExportZip: 'Exporteren als .zip'
   communityThemes:
-    title: "Communitythema’s"
-    description: "Bekijk, download en gebruik thema’s van de XMCL-community."
-    browse: "Thema’s bekijken"
-    submit: "Thema indienen"
-    searchPlaceholder: "Zoeken op naam, maker of tag…"
-    allTags: "Alle"
-    loading: "Thema’s laden…"
-    empty: "Er zijn nog geen communitythema’s."
-    noMatch: "Geen thema’s voldoen aan het filter."
-    downloads: "{count} downloads"
-    install: "Installeren en toepassen"
-    reapply: "Thema opnieuw toepassen"
-    loadFailed: "Kan de thema’s niet laden."
-    installFailed: "Kan het thema niet installeren."
-    sortDownloads: "Meest gedownload"
-    sortAscending: "A–Z"
-    sortDescending: "Z–A"
+    title: 'Communitythema’s'
+    description: 'Bekijk, download en gebruik thema’s van de XMCL-community.'
+    browse: 'Thema’s bekijken'
+    submit: 'Thema indienen'
+    searchPlaceholder: 'Zoeken op naam, maker of tag…'
+    allTags: 'Alle'
+    loading: 'Thema’s laden…'
+    empty: 'Er zijn nog geen communitythema’s.'
+    noMatch: 'Geen thema’s voldoen aan het filter.'
+    downloads: '{count} downloads'
+    install: 'Installeren en toepassen'
+    reapply: 'Thema opnieuw toepassen'
+    loadFailed: 'Kan de thema’s niet laden.'
+    installFailed: 'Kan het thema niet installeren.'
+    sortDownloads: 'Meest gedownload'
+    sortAscending: 'A–Z'
+    sortDescending: 'Z–A'
 settingLabel:
   global: Globaal
   globalHint: Deze instelling volgt de globale instelling.
@@ -2640,15 +2640,15 @@ shaderPack:
   noLocalPacksFound: Geen lokale shaderpacks gevonden die overeenkomen met je zoekopdracht.
   noPacksInstalled: Je hebt geen shaderpacks geïnstalleerd.
   translate:
-    badge: "Vertaald"
-    dirInstance: "deze instantie"
-    dirShared: "deze instantie en de gedeelde map"
-    shareLinkedHint: "Deze instantie deelt haar shaderpacks-map al; de kopie wordt daar direct opgeslagen."
-    shareLocalHint: "Uitgevinkt — de kopie wordt alleen in de shaderpacks-map van deze instantie opgeslagen."
-    shareNotLinkedHint: "Aangevinkt — er wordt een extra kopie gemaakt in de gedeelde map voor andere instanties; deze instantie blijft hem ook tonen."
-    shareTitle: "Vertaald shaderpakket delen"
-    writtenTo: "{file} aangemaakt in {dir} met {count} nieuwe vertalingen"
-    disclosure: "Bij het starten worden ontbrekende taalregels van het shaderpakket naar je geconfigureerde AI-provider gestuurd. Het origineel blijft ongewijzigd. Selecteer het vertaalde ZIP-bestand in het spel om het te gebruiken. Opnieuw vertalen overschrijft de kopie met dezelfde naam."
+    badge: 'Vertaald'
+    dirInstance: 'deze instantie'
+    dirShared: 'deze instantie en de gedeelde map'
+    shareLinkedHint: 'Deze instantie deelt haar shaderpacks-map al; de kopie wordt daar direct opgeslagen.'
+    shareLocalHint: 'Uitgevinkt — de kopie wordt alleen in de shaderpacks-map van deze instantie opgeslagen.'
+    shareNotLinkedHint: 'Aangevinkt — er wordt een extra kopie gemaakt in de gedeelde map voor andere instanties; deze instantie blijft hem ook tonen.'
+    shareTitle: 'Vertaald shaderpakket delen'
+    writtenTo: '{file} aangemaakt in {dir} met {count} nieuwe vertalingen'
+    disclosure: 'Bij het starten worden ontbrekende taalregels van het shaderpakket naar je geconfigureerde AI-provider gestuurd. Het origineel blijft ongewijzigd. Selecteer het vertaalde ZIP-bestand in het spel om het te gebruiken. Opnieuw vertalen overschrijft de kopie met dezelfde naam.'
 shared:
   clear: Wissen
   open: 'Openen'
@@ -2674,8 +2674,8 @@ shared:
   installed: Geïnstalleerd
   keepSelected: Geselecteerde Behouden
   manage: Beheren
-  more: "Meer"
-  clearAll: "Alles wissen"
+  more: 'Meer'
+  clearAll: 'Alles wissen'
   name: Naam
   next: Volgende
   'no': Nee
@@ -2685,7 +2685,7 @@ shared:
   refresh: Vernieuwen
   remove: Verwijderen
   search: Zoekopdracht
-  select: "Selecteren"
+  select: 'Selecteren'
   server: Server
   showInFolder: In map tonen
   skipForNow: Nu Overslaan
@@ -2862,13 +2862,13 @@ tutorial:
   settings:
     javaDescription: Stel de standaard Java-runtime, voorkeurs-Java-leverancier, geheugentoewijzing en JVM-opstartargumenten in. Hier kun je ook Java van verschillende leveranciers installeren.
     navDescription: Schakel tussen Algemeen, Uiterlijk, Globale spelinstellingen en Netwerk.
-    generalDescription: "Stel taal, gegevensmap, verwijdergedrag, proces-sandbox en ontwikkelaarsopties in."
-    agentControlDescription: "Schakel de MCP-server in, stel poort en endpoint in en verbind een AI-provider."
+    generalDescription: 'Stel taal, gegevensmap, verwijdergedrag, proces-sandbox en ontwikkelaarsopties in.'
+    agentControlDescription: 'Schakel de MCP-server in, stel poort en endpoint in en verbind een AI-provider.'
     appearanceDescription: Pas thema, achtergronden, accentkleuren en interfacestijl aan.
-    backupDescription: "Maak een back-up van je instellingen en instanties, of herstel een back-up uit een bestand."
+    backupDescription: 'Maak een back-up van je instellingen en instanties, of herstel een back-up uit een bestand.'
     globalDescription: Kies standaard Java-runtime, geheugentoewijzing en JVM-argumenten.
     networkDescription: Stel download-mirrors, proxies en limieten voor gelijktijdige taken in.
-    privacyPresenceDescription: "Beheer telemetry, streammodus en Discord Rich Presence op één plek."
+    privacyPresenceDescription: 'Beheer telemetry, streammodus en Discord Rich Presence op één plek.'
   shaderpack:
     searchTitle: Shaderpakketten zoeken
     searchDescription: Zoek shaders op Modrinth, CurseForge of in lokale cache.
@@ -2900,11 +2900,11 @@ upstream:
   serverFile: Serverbestand
   update: Updaten
 user:
-  demo: "Demo"
-  demoHint: "Koop Minecraft om de volledige versie met dit Microsoft-account te spelen. Tot die tijd start het spel in de demo-modus."
-  demoSubtitle: "Koop Minecraft"
-  demoLoginBody: "Dit Microsoft-account bezit geen Minecraft. Het spel start in de demo-modus. Vernieuw je account na aankoop om de volledige versie te ontgrendelen."
-  demoLoginTitle: "Aangemeld met Demo-account"
+  demo: 'Demo'
+  demoHint: 'Koop Minecraft om de volledige versie met dit Microsoft-account te spelen. Tot die tijd start het spel in de demo-modus.'
+  demoSubtitle: 'Koop Minecraft'
+  demoLoginBody: 'Dit Microsoft-account bezit geen Minecraft. Het spel start in de demo-modus. Vernieuw je account na aankoop om de volledige versie te ontgrendelen.'
+  demoLoginTitle: 'Aangemeld met Demo-account'
   accessToken: Access Token
   authMode: Auth Service
   authService: Autoriseer Service
@@ -3568,335 +3568,334 @@ shareProfile:
   overwriteWithCurrent: 'Bijwerken vanaf "{name}"'
   listFailed: 'Kan je gedeelde profielen niet laden.'
 dedicatedServer:
-  remoteModsCount: "{count} CDN-mods"
-  bundleSize: "Compact pakket {size}"
-  syncModpack: "Modpack implementeren"
-  syncDone: "Gesynchroniseerd: {remote} CDN-mods (door server gedownload) · {bundled} gebundelde bestanden ({size})."
-  syncError: "Kan modpack niet implementeren op dedicated server."
-  tabTitle: "Dedicated servers"
-  title: "Dedicated servers"
-  previewBadge: "Voorbeeld"
-  description: "Start een dedicated cloud-VM wanneer je groep speelt en stop om de wereld op te slaan en uurlijkse kosten te pauzeren."
-  availableOffers: "Beschikbare dedicated abonnementen"
-  perMonth: "/ maand"
-  perHourShort: "/uur"
-  hourlyRate: "+ {hourly} / actief uur · minimaal {hours} uur per start"
-  weeklyValuePitch: "Speel {hours} uur/week — slechts ~{price}/mnd"
-  valuePropEyebrow: "Betaal naar speeltijd"
-  valuePropTitle: "Betaal alleen voor de uren dat je echt speelt"
-  valuePropDescription: "In tegenstelling tot traditionele maandelijkse serverhosts die 24/7 rekenen ook als niemand online is, bewaart een laag maandbedrag je wereld veilig en loopt het uurtarief alleen tijdens het spelen — veel voordeliger bij een paar uur per week."
-  valuePropStart: "Start wanneer je wilt"
-  valuePropPause: "Auto-pauze en stop facturatie"
-  valuePropWorld: "Wereld veilig opgeslagen"
-  weeklySavings: "Bespaar ~{savings}/mnd t.o.v. typische maandhosts"
-  tierPitchCamp: "Vanilla en lichte tot middelzware modpacks voor vriendengroepen"
-  tierPitchLodge: "Gebalanceerde prestaties voor gangbare modpacks"
-  tierPitchVillage: "Zware modpacks en grotere groepen met ruime marge"
-  tierRecommendedBadge: "Meest gekozen"
-  lodgeBrandTitle: "Together Lodge"
-  lodgeBrandSubtitle: "Pay-as-you-play dedicated cloud server with saved worlds & one-click modpack deployment."
-  expectedPlayersLabel: "Expected players"
-  expectedPlayersHint: "Pick your group size — specs scale automatically."
-  expectedPlayersRange: "{range} players"
-  playerTierCampShort: "Vanilla & light mods"
-  playerTierLodgeShort: "Modded & standard"
-  playerTierVillageShort: "Heavy modpacks"
-  viewDistanceReady: "Up to {chunks}-chunk view"
-  maxPlayersReady: "Up to {count} max slots"
-  selectLodgeCta: "Configure Together Lodge"
-  namePlaceholder: "Servernaam (optioneel)"
-  create: "Server maken"
-  start: "Server starten"
-  stop: "Stoppen en opslaan"
-  generation: "Gen {count}"
-  address: "Serveradres"
-  lastSaved: "Laatste wereldsave: {size} · {time}"
-  noSnapshotYet: "Bij de eerste start wordt een nieuwe wereld aangemaakt."
-  signInRequired: "Meld je aan met je XMCL-account om dedicated servers te beheren."
-  unavailable: "Dedicated servers zijn niet ingeschakeld in deze API-omgeving."
-  loadError: "Kan dedicated servers niet laden."
-  createError: "Kan dedicated server niet aanmaken."
-  startError: "Kan dedicated server niet starten."
-  startRateLimited: "Te veel pogingen om de server te starten. Wacht een paar minuten voordat je het opnieuw probeert."
-  stopError: "Kan dedicated server niet stoppen."
+  remoteModsCount: '{count} CDN-mods'
+  bundleSize: 'Compact pakket {size}'
+  syncModpack: 'Modpack implementeren'
+  syncDone: 'Gesynchroniseerd: {remote} CDN-mods (door server gedownload) · {bundled} gebundelde bestanden ({size}).'
+  syncError: 'Kan modpack niet implementeren op dedicated server.'
+  tabTitle: 'Dedicated servers'
+  title: 'Dedicated servers'
+  previewBadge: 'Voorbeeld'
+  description: 'Start een dedicated cloud-VM wanneer je groep speelt en stop om de wereld op te slaan en uurlijkse kosten te pauzeren.'
+  availableOffers: 'Beschikbare dedicated abonnementen'
+  perMonth: '/ maand'
+  perHourShort: '/uur'
+  hourlyRate: '+ {hourly} / actief uur · minimaal {hours} uur per start'
+  weeklyValuePitch: 'Speel {hours} uur/week — slechts ~{price}/mnd'
+  valuePropEyebrow: 'Betaal naar speeltijd'
+  valuePropTitle: 'Betaal alleen voor de uren dat je echt speelt'
+  valuePropDescription: 'In tegenstelling tot traditionele maandelijkse serverhosts die 24/7 rekenen ook als niemand online is, bewaart een laag maandbedrag je wereld veilig en loopt het uurtarief alleen tijdens het spelen — veel voordeliger bij een paar uur per week.'
+  valuePropStart: 'Start wanneer je wilt'
+  valuePropPause: 'Auto-pauze en stop facturatie'
+  valuePropWorld: 'Wereld veilig opgeslagen'
+  weeklySavings: 'Bespaar ~{savings}/mnd t.o.v. typische maandhosts'
+  tierPitchCamp: 'Vanilla en lichte tot middelzware modpacks voor vriendengroepen'
+  tierPitchLodge: 'Gebalanceerde prestaties voor gangbare modpacks'
+  tierPitchVillage: 'Zware modpacks en grotere groepen met ruime marge'
+  tierRecommendedBadge: 'Meest gekozen'
+  lodgeBrandTitle: 'Together Lodge'
+  lodgeBrandSubtitle: 'Pay-as-you-play dedicated cloud server with saved worlds & one-click modpack deployment.'
+  expectedPlayersLabel: 'Expected players'
+  expectedPlayersHint: 'Pick your group size — specs scale automatically.'
+  expectedPlayersRange: '{range} players'
+  playerTierCampShort: 'Vanilla & light mods'
+  playerTierLodgeShort: 'Modded & standard'
+  playerTierVillageShort: 'Heavy modpacks'
+  viewDistanceReady: 'Up to {chunks}-chunk view'
+  maxPlayersReady: 'Up to {count} max slots'
+  selectLodgeCta: 'Configure Together Lodge'
+  namePlaceholder: 'Servernaam (optioneel)'
+  create: 'Server maken'
+  start: 'Server starten'
+  stop: 'Stoppen en opslaan'
+  generation: 'Gen {count}'
+  address: 'Serveradres'
+  lastSaved: 'Laatste wereldsave: {size} · {time}'
+  noSnapshotYet: 'Bij de eerste start wordt een nieuwe wereld aangemaakt.'
+  signInRequired: 'Meld je aan met je XMCL-account om dedicated servers te beheren.'
+  unavailable: 'Dedicated servers zijn niet ingeschakeld in deze API-omgeving.'
+  loadError: 'Kan dedicated servers niet laden.'
+  createError: 'Kan dedicated server niet aanmaken.'
+  startError: 'Kan dedicated server niet starten.'
+  startRateLimited: 'Te veel pogingen om de server te starten. Wacht een paar minuten voordat je het opnieuw probeert.'
+  stopError: 'Kan dedicated server niet stoppen.'
   stage:
-    idle: "Gepauzeerd"
-    creating: "VM aanmaken"
-    bootstrapping: "Runtime installeren"
-    enrolled: "Minecraft starten"
-    ready: "Online"
-    stopping: "Stoppen en opslaan"
-    saved: "VM vrijgeven"
-    releasing: "Kosten afronden"
-    released: "Gepauzeerd"
-    failed: "Aandacht vereist"
+    idle: 'Gepauzeerd'
+    creating: 'VM aanmaken'
+    bootstrapping: 'Runtime installeren'
+    enrolled: 'Minecraft starten'
+    ready: 'Online'
+    stopping: 'Stoppen en opslaan'
+    saved: 'VM vrijgeven'
+    releasing: 'Kosten afronden'
+    released: 'Gepauzeerd'
+    failed: 'Aandacht vereist'
   stageHint:
-    idle: "De wereld is veilig gearchiveerd in de cloud. Uurlijkse facturering is gepauzeerd."
-    creating: "Een dedicated cloud-VM wordt toegewezen in de gekozen regio…"
-    bootstrapping: "De beveiligde runtime en server-agent worden geïnstalleerd…"
-    enrolled: "Serverbestanden worden geladen en de nieuwste wereldsave wordt hersteld…"
-    ready: "Je dedicated server is online. Kopieer het adres hieronder om mee te doen in Minecraft."
-    stopping: "Minecraft wordt netjes afgesloten en een geverifieerde snapshot wordt geüpload…"
-    saved: "Wereldsave geverifieerd. Cloud-VM wordt vrijgegeven…"
-    releasing: "Vrijgave van de VM bevestigen en looptijd afrekenen…"
-    released: "De wereld is veilig gearchiveerd in de cloud. Uurlijkse facturering is gepauzeerd."
-    failed: "Opstarten is niet voltooid. Vooraf gereserveerde bedragen worden automatisch teruggestort."
-  regionLabel: "Serverregio"
-  nearestBadge: "Dichtstbijzijnd"
-  autoSelectedNearest: "Dichtstbijzijnde regio automatisch geselecteerd"
-  switchToNearest: "Wissel naar dichtstbijzijnde ({region})"
-  regionMapHint: "Kies een regio dicht bij je spelers voor de laagste latentie."
-  comingSoon: "Binnenkort"
-  regionUnavailableHint: "Deze regio wordt ingericht en opent binnenkort."
-  myServers: "Mijn servers"
-  railSummaryTitle: "Serveroverzicht"
-  railActiveCount: "Actief"
-  railRunningRatio: "{running} / {total}"
-  railMonthlyBase: "Maandbasis"
-  railRunningHourly: "Huidig tarief"
-  railTopUpOrBilling: "Opwaarderen / Facturering"
-  cpuLabel: "CPU"
-  memoryLabel: "RAM"
-  storageQuota: "{size} GiB wereldopslag"
-  selectPlan: "Kies abonnement"
-  createDialogTitle: "Configureer je server"
-  nameLabel: "Servernaam"
-  subdomainLabel: "Serverdomein"
-  subdomainPlaceholder: "jouw-server"
-  subdomainDialogHint: "Vrienden kunnen met dit adres deelnemen zodra de server online is."
-  subdomainEdit: "Domein bewerken"
-  subdomainSet: "Domein instellen"
-  subdomainSave: "Opslaan"
-  subdomainCancel: "Annuleren"
-  subdomainTaken: "Dit subdomein is al bezet (wie het eerst komt, wie het eerst maalt). Kies een ander."
-  subdomainReserved: "Dit subdomein is gereserveerd. Kies een ander."
-  subdomainInvalid: "Subdomein moet 3–32 tekens bevatten met kleine letters, cijfers of koppeltekens."
-  subdomainUpdateError: "Serverdomein bijwerken mislukt."
-  connectionAddressLabel: "Serveradres / IP"
-  addressPendingHint: "Nog geen eigen domein ingesteld — een IP verschijnt na het starten, of stel nu een vast domein in."
-  directIpShort: "Direct IP:"
-  signInTitle: "Inloggen bij XMCL Together"
-  goToTogether: "Ga naar Together"
-  deployInstanceTitle: "Deze instantie implementeren op XMCL Together"
-  deployInstanceDescription: "Kies een pakket om een dedicated cloudserver te maken en het modpack van deze instantie direct te implementeren."
-  linkExistingServer: "Of koppel een bestaande niet-toegewezen server:"
-  linkExistingServerAction: "Server koppelen"
-  unbindInstance: "Loskoppelen van instantie"
-  selectServer: "Selecteer server"
-  manageInTogether: "Beheren in Together"
-  configureInInstance: "Configureren in instantie"
-  console: "Console"
-  consoleTitle: "Live console"
-  onlineCount: "{count} online"
-  onlinePlayersLabel: "Online spelers:"
-  consoleLoading: "Serverlogs laden…"
-  consoleEmpty: "Nog geen console-uitvoer."
-  consoleQuickCommands: "Snel:"
-  consoleCommandPlaceholder: "Voer een opdracht in (bijv. /op <speler>, /whitelist add <speler>, /say …)"
-  consoleSend: "Verzenden"
-  consoleLoadError: "Kon consolelogs niet laden."
-  consoleCommandSent: "Opdracht verzonden: {command}"
-  consoleCommandError: "Kon opdracht niet verzenden."
-  inspectLogs: "Logs bekijken"
-  settings: "Instellingen"
-  settingsTitle: "Serverinstellingen"
-  settingsNextStartHint: "Wijzigingen aan speleigenschappen worden toegepast bij de volgende start van de server."
-  settingsSave: "Instellingen opslaan"
-  settingsSaveError: "Kon serverinstellingen niet opslaan."
-  idleAutoStopLabel: "Automatisch stoppen bij inactiviteit (minuten)"
-  idleAutoStopHint: "Stop de server automatisch en sla de wereld op wanneer deze leeg is. Stel in op 0 om uit te schakelen."
-  idleAutoStopOff: "Uit"
-  idleAutoStopPreset: "{minutes} min"
-  motdLabel: "MOTD"
-  motdPlaceholder: "Een Minecraft-server"
-  maxPlayersLabel: "Max. spelers"
-  viewDistanceLabel: "Zichtafstand"
-  difficultyLabel: "Moeilijkheidsgraad"
-  gamemodeLabel: "Spelmodus"
-  onlineModeLabel: "Onlinemodus"
-  pvpLabel: "PvP"
-  whitelistLabel: "Whitelist"
+    idle: 'De wereld is veilig gearchiveerd in de cloud. Uurlijkse facturering is gepauzeerd.'
+    creating: 'Een dedicated cloud-VM wordt toegewezen in de gekozen regio…'
+    bootstrapping: 'De beveiligde runtime en server-agent worden geïnstalleerd…'
+    enrolled: 'Serverbestanden worden geladen en de nieuwste wereldsave wordt hersteld…'
+    ready: 'Je dedicated server is online. Kopieer het adres hieronder om mee te doen in Minecraft.'
+    stopping: 'Minecraft wordt netjes afgesloten en een geverifieerde snapshot wordt geüpload…'
+    saved: 'Wereldsave geverifieerd. Cloud-VM wordt vrijgegeven…'
+    releasing: 'Vrijgave van de VM bevestigen en looptijd afrekenen…'
+    released: 'De wereld is veilig gearchiveerd in de cloud. Uurlijkse facturering is gepauzeerd.'
+    failed: 'Opstarten is niet voltooid. Vooraf gereserveerde bedragen worden automatisch teruggestort.'
+  regionLabel: 'Serverregio'
+  nearestBadge: 'Dichtstbijzijnd'
+  autoSelectedNearest: 'Dichtstbijzijnde regio automatisch geselecteerd'
+  switchToNearest: 'Wissel naar dichtstbijzijnde ({region})'
+  regionMapHint: 'Kies een regio dicht bij je spelers voor de laagste latentie.'
+  comingSoon: 'Binnenkort'
+  regionUnavailableHint: 'Deze regio wordt ingericht en opent binnenkort.'
+  myServers: 'Mijn servers'
+  railSummaryTitle: 'Serveroverzicht'
+  railActiveCount: 'Actief'
+  railRunningRatio: '{running} / {total}'
+  railMonthlyBase: 'Maandbasis'
+  railRunningHourly: 'Huidig tarief'
+  railTopUpOrBilling: 'Opwaarderen / Facturering'
+  cpuLabel: 'CPU'
+  memoryLabel: 'RAM'
+  storageQuota: '{size} GiB wereldopslag'
+  selectPlan: 'Kies abonnement'
+  createDialogTitle: 'Configureer je server'
+  nameLabel: 'Servernaam'
+  subdomainLabel: 'Serverdomein'
+  subdomainPlaceholder: 'jouw-server'
+  subdomainDialogHint: 'Vrienden kunnen met dit adres deelnemen zodra de server online is.'
+  subdomainEdit: 'Domein bewerken'
+  subdomainSet: 'Domein instellen'
+  subdomainSave: 'Opslaan'
+  subdomainCancel: 'Annuleren'
+  subdomainTaken: 'Dit subdomein is al bezet (wie het eerst komt, wie het eerst maalt). Kies een ander.'
+  subdomainReserved: 'Dit subdomein is gereserveerd. Kies een ander.'
+  subdomainInvalid: 'Subdomein moet 3–32 tekens bevatten met kleine letters, cijfers of koppeltekens.'
+  subdomainUpdateError: 'Serverdomein bijwerken mislukt.'
+  connectionAddressLabel: 'Serveradres / IP'
+  addressPendingHint: 'Nog geen eigen domein ingesteld — een IP verschijnt na het starten, of stel nu een vast domein in.'
+  directIpShort: 'Direct IP:'
+  signInTitle: 'Inloggen bij XMCL Together'
+  goToTogether: 'Ga naar Together'
+  deployInstanceTitle: 'Deze instantie implementeren op XMCL Together'
+  deployInstanceDescription: 'Kies een pakket om een dedicated cloudserver te maken en het modpack van deze instantie direct te implementeren.'
+  linkExistingServer: 'Of koppel een bestaande niet-toegewezen server:'
+  linkExistingServerAction: 'Server koppelen'
+  unbindInstance: 'Loskoppelen van instantie'
+  selectServer: 'Selecteer server'
+  manageInTogether: 'Beheren in Together'
+  configureInInstance: 'Configureren in instantie'
+  console: 'Console'
+  consoleTitle: 'Live console'
+  onlineCount: '{count} online'
+  onlinePlayersLabel: 'Online spelers:'
+  consoleLoading: 'Serverlogs laden…'
+  consoleEmpty: 'Nog geen console-uitvoer.'
+  consoleQuickCommands: 'Snel:'
+  consoleCommandPlaceholder: 'Voer een opdracht in (bijv. /op <speler>, /whitelist add <speler>, /say …)'
+  consoleSend: 'Verzenden'
+  consoleLoadError: 'Kon consolelogs niet laden.'
+  consoleCommandSent: 'Opdracht verzonden: {command}'
+  consoleCommandError: 'Kon opdracht niet verzenden.'
+  inspectLogs: 'Logs bekijken'
+  settings: 'Instellingen'
+  settingsTitle: 'Serverinstellingen'
+  settingsNextStartHint: 'Wijzigingen aan speleigenschappen worden toegepast bij de volgende start van de server.'
+  settingsSave: 'Instellingen opslaan'
+  settingsSaveError: 'Kon serverinstellingen niet opslaan.'
+  idleAutoStopLabel: 'Automatisch stoppen bij inactiviteit (minuten)'
+  idleAutoStopHint: 'Stop de server automatisch en sla de wereld op wanneer deze leeg is. Stel in op 0 om uit te schakelen.'
+  idleAutoStopOff: 'Uit'
+  idleAutoStopPreset: '{minutes} min'
+  motdLabel: 'MOTD'
+  motdPlaceholder: 'Een Minecraft-server'
+  maxPlayersLabel: 'Max. spelers'
+  viewDistanceLabel: 'Zichtafstand'
+  difficultyLabel: 'Moeilijkheidsgraad'
+  gamemodeLabel: 'Spelmodus'
+  onlineModeLabel: 'Onlinemodus'
+  pvpLabel: 'PvP'
+  whitelistLabel: 'Whitelist'
   difficulty:
-    peaceful: "Vredig"
-    easy: "Makkelijk"
-    normal: "Normaal"
-    hard: "Moeilijk"
+    peaceful: 'Vredig'
+    easy: 'Makkelijk'
+    normal: 'Normaal'
+    hard: 'Moeilijk'
   gamemode:
-    survival: "Overleven"
-    creative: "Creatief"
-    adventure: "Avontuur"
-    spectator: "Toeschouwer"
-  downloadWorld: "Wereld downloaden"
-  downloadWorldError: "Kon downloadlink voor wereld niet genereren."
-  downloadWorldRateLimited: "Te veel verzoeken om de wereld te downloaden. Wacht een paar minuten voordat je het opnieuw probeert."
-  resetWorld: "Wereld resetten"
-  resetWorldConfirmTitle: "Serverwereld resetten?"
-  resetWorldConfirmBody: "Dit verwijdert de gearchiveerde wereldsnapshots voor \"{name}\". Bij de volgende start wordt een nieuwe wereld aangemaakt."
-  resetWorldConfirmAction: "Wereld resetten"
-  resetWorldError: "Kon serverwereld niet resetten."
-  cancelServer: "Server opzeggen"
-  cancelServerConfirmTitle: "Deze server opzeggen?"
-  cancelServerConfirmBody: "Dit zegt \"{name}\" definitief op en stopt de terugkerende basiskosten."
-  cancelServerConfirmAction: "Server opzeggen"
-  cancelServerError: "Kon server niet opzeggen."
-  skippedClientMods: "Automatisch {count} alleen-client mods uitgesloten: {mods}"
-  moreActions: "Meer acties"
-  progressStartingTitle: "Cloudserver starten"
-  progressStoppingTitle: "Stoppen en wereld archiveren"
-  elapsedLabel: "Verstreken {time}"
-  stepProvisionHost: "Host inrichten"
-  stepProvisionHostSub: "Container en IP toewijzen"
-  stepSyncFiles: "Bestanden synchroniseren"
-  stepSyncFilesSub: "Modpack en wereldarchief"
-  stepBootMinecraft: "Minecraft starten"
-  stepBootMinecraftSub: "Mods en chunks laden"
-  stepBindDomain: "Domein koppelen"
-  stepBindDomainSub: "DNS-record bijwerken"
-  stepSaveWorld: "Wereld opslaan"
-  stepSaveWorldSub: "Chunks wegschrijven en uploaden"
-  stepVerifyArchive: "Archief controleren"
-  stepVerifyArchiveSub: "SHA-256-integriteit controleren"
-  stepReleaseHost: "Host vrijgeven"
-  stepReleaseHostSub: "Cloudcontainer verwijderen"
-  stepSettleBilling: "Facturering afronden"
-  stepSettleBillingSub: "Uurtarief pauzeren"
-  showDirectIp: "Reserve-IP"
-  hideDirectIp: "IP verbergen"
-  addToServersList: "Toevoegen aan serverlijst"
-  inServersList: "In serverlijst"
-  playAndJoin: "Spelen en deelnemen"
-  metricPlan: "Abonnement"
-  metricPlayers: "Spelers"
-  noPlayersOnline: "Geen spelers online"
-  metricOffline: "Server gepauzeerd"
-  metricSession: "Sessieduur"
-  metricPausedBilling: "Geen uurtarief tijdens pauze"
-  metricEstimatedCost: "Schatting {amount} (incl. 1u min.)"
-  metricAutoStop: "Automatisch stoppen bij inactiviteit"
-  idleCountdown: "Stopt over {time}"
-  idleDisabledSub: "Alleen handmatig stoppen"
-  idleActivePlayersSub: "Gepauzeerd zolang spelers online zijn"
-  idleEmptySub: "Lege server automatisch archiveren"
-  idleStandbySub: "Automatisch opslaan wanneer leeg"
-  consoleLiveBadge: "Live"
-  consoleAutoScroll: "Automatisch scrollen in-/uitschakelen"
-  modpackCardTitle: "Modpack en wereldarchief"
-  cloudRuntimeLabel: "Uitgerold op server"
-  localInstanceLabel: "Lokale instantie"
-  notDeployedYet: "Nog niet uitgerold"
-  localModsCount: "{count} ingeschakelde mods"
-  deployBeforeStartHint: "Rol het modpack van deze instantie uit vóór het starten zodat de cloudmods overeenkomen met je client."
-  runtimeMismatchHint: "Cloudomgeving ({cloud}) verschilt van de lokale instantie ({local}). Rol opnieuw uit om te synchroniseren."
-  syncStopFirstHint: "Stop de server voordat je wijzigingen in het modpack opnieuw uitrolt."
-  worldArchiveTitle: "Cloud-wereldarchief"
-  settingsSaved: "Serverinstellingen opgeslagen."
-  valuePropAiTroubleshooting: "{count} gratis AI-diagnoses / mnd · onbeperkte beurten per probleem · extra via saldo"
-  quickDiagLabel: "Snelle AI-diagnose:"
-  quickDiagStartFailed: "Start niet"
-  quickDiagCrash: "Server gecrasht"
-  quickDiagLagConnection: "Lag / Verbinding"
-  quickDiagDiagnoseError: "Diagnose met AI"
-  insufficientBalanceError: "Insufficient balance to start this server. Please add funds first."
-  topUpNow: "Top up now"
-  starterPackWaitingTitle: "Waiting for Waffo payment..."
-  starterPackWaitingHint: "Complete checkout in your browser. Your server will be created automatically once payment settles."
-  starterPackReopenCheckout: "Re-open Checkout"
-  starterPackModeHint: "Paying via one-step Waffo Starter Pack"
-  walletModeHint: "Paying from wallet balance ({balance})"
-  useWalletBalance: "Pay from wallet"
-  useStarterPack: "Use Starter Pack"
-  starterPackTitle: "One-Step Starter Pack"
-  starterPackRecommendedBadge: "Recommended"
-  starterPackDescription: "Includes your first month base fee plus runtime credit so you can start playing immediately."
-  starterPackTotalShort: "Total {total}"
-  hoursShort: "hrs"
-  payAndCreateServer: "Pay {total} & Create Server"
-  starterPackFailed: "Starter Pack payment or server provisioning failed. Please try again."
-  friendPoolLabel: "Server Friend Pool"
-  friendPoolShort: "Friend Pool"
-  friendContributionsTotal: "{amount} from {count} chip-ins"
-  shareChipInLink: "Share Chip-In Link"
-  copyChipInLink: "Copy Chip-In Link"
-  rotateChipInLink: "Rotate Link"
-  disableChipInLink: "Disable Link"
-  enableChipInLink: "Enable Chip-In Link"
-  fundingShareTitle: "Friend Chip-In Link"
-  fundingShareDescription: "Share this link with friends so they can chip in runtime credit directly to this server."
-  fundingShareDisabledHint: "Chip-in link is currently disabled. Enable it to generate a shareable link for your friends."
-  gracePeriodBanner: "Low balance grace period — server will auto-stop in {countdown}. Add funds or share the chip-in link to keep playing."
-  pastDueBanner: "This server is past due. Add funds to your wallet to restore full access."
-  advancedBadge: "Advanced"
-  localNudgeTitle: "Local server ready? Move it to XMCL Together in one click"
-  localNudgeDescription: "Bring your selected server mods, configs, and world straight to the cloud—pay only while playing, no port forwarding needed."
-  localNudgeDescriptionWithAssets: "Ready to migrate: {assets}. Keep your exact setup in the cloud—pay only while playing, no port forwarding needed."
-  localNudgeAction: "Move to XMCL Together"
-  migrationModsShort: "{count} server mods"
-  migrationConfigsShort: "{count} config files"
-  migrationLocalWorldShort: "Local server world"
-  migrationCardTitle: "Local server setup ready to migrate"
-  migrationReadyBadge: "Auto-carry over"
-  migrationModsLabel: "Mods & Runtime"
-  migrationModsSelected: "Using {count} local selected server mods"
-  migrationModsAuto: "Auto-syncing {count} mods (client-only skipped)"
-  migrationConfigsLabel: "Configs & Settings"
-  migrationConfigsSummary: "{count} config files + local server.properties"
-  migrationEulaLabel: "Minecraft EULA"
-  migrationEulaAccepted: "Accepted locally (applied automatically)"
-  migrationEulaAuto: "Applied automatically on cloud launch"
-  migrationIncludeWorldLabel: "Upload local world archive"
-  localServerWorldChoice: "Local server world (server/world · {size})"
-  localSaveWorldChoice: "Instance save: {name} ({size})"
-  linkExistingAndMigrateAction: "Bind & Migrate Now"
-  createDialogMigrationNotice: "Will auto-migrate after creation: {summary}"
-  migrationStepModpack: "Step {step}/{total}: Packing & syncing server mods and configs..."
-  migrationStepWorld: "Step {step}/{total}: Archiving & uploading local world..."
-  migrationComplete: "Local mods & configs migrated! Click Start Server when ready to play."
-  migrationCompleteWithWorld: "Local mods, configs, and world uploaded! Click Start Server to play."
-  startNow: "Start Server"
-  usingLocalModSelection: "Syncing with your {count} locally selected server mods"
-  editLocalModSelection: "Edit Mod Selection"
-  uploadWorld: "Upload Local World"
-  uploadWorldDialogTitle: "Upload Local World to Cloud"
+    survival: 'Overleven'
+    creative: 'Creatief'
+    adventure: 'Avontuur'
+    spectator: 'Toeschouwer'
+  downloadWorld: 'Wereld downloaden'
+  downloadWorldError: 'Kon downloadlink voor wereld niet genereren.'
+  downloadWorldRateLimited: 'Te veel verzoeken om de wereld te downloaden. Wacht een paar minuten voordat je het opnieuw probeert.'
+  resetWorld: 'Wereld resetten'
+  resetWorldConfirmTitle: 'Serverwereld resetten?'
+  resetWorldConfirmBody: 'Dit verwijdert de gearchiveerde wereldsnapshots voor "{name}". Bij de volgende start wordt een nieuwe wereld aangemaakt.'
+  resetWorldConfirmAction: 'Wereld resetten'
+  resetWorldError: 'Kon serverwereld niet resetten.'
+  cancelServer: 'Server opzeggen'
+  cancelServerConfirmTitle: 'Deze server opzeggen?'
+  cancelServerConfirmBody: 'Dit zegt "{name}" definitief op en stopt de terugkerende basiskosten.'
+  cancelServerConfirmAction: 'Server opzeggen'
+  cancelServerError: 'Kon server niet opzeggen.'
+  skippedClientMods: 'Automatisch {count} alleen-client mods uitgesloten: {mods}'
+  moreActions: 'Meer acties'
+  progressStartingTitle: 'Cloudserver starten'
+  progressStoppingTitle: 'Stoppen en wereld archiveren'
+  elapsedLabel: 'Verstreken {time}'
+  stepProvisionHost: 'Host inrichten'
+  stepProvisionHostSub: 'Container en IP toewijzen'
+  stepSyncFiles: 'Bestanden synchroniseren'
+  stepSyncFilesSub: 'Modpack en wereldarchief'
+  stepBootMinecraft: 'Minecraft starten'
+  stepBootMinecraftSub: 'Mods en chunks laden'
+  stepBindDomain: 'Domein koppelen'
+  stepBindDomainSub: 'DNS-record bijwerken'
+  stepSaveWorld: 'Wereld opslaan'
+  stepSaveWorldSub: 'Chunks wegschrijven en uploaden'
+  stepVerifyArchive: 'Archief controleren'
+  stepVerifyArchiveSub: 'SHA-256-integriteit controleren'
+  stepReleaseHost: 'Host vrijgeven'
+  stepReleaseHostSub: 'Cloudcontainer verwijderen'
+  stepSettleBilling: 'Facturering afronden'
+  stepSettleBillingSub: 'Uurtarief pauzeren'
+  showDirectIp: 'Reserve-IP'
+  hideDirectIp: 'IP verbergen'
+  addToServersList: 'Toevoegen aan serverlijst'
+  inServersList: 'In serverlijst'
+  playAndJoin: 'Spelen en deelnemen'
+  metricPlan: 'Abonnement'
+  metricPlayers: 'Spelers'
+  noPlayersOnline: 'Geen spelers online'
+  metricOffline: 'Server gepauzeerd'
+  metricSession: 'Sessieduur'
+  metricPausedBilling: 'Geen uurtarief tijdens pauze'
+  metricEstimatedCost: 'Schatting {amount} (incl. 1u min.)'
+  metricAutoStop: 'Automatisch stoppen bij inactiviteit'
+  idleCountdown: 'Stopt over {time}'
+  idleDisabledSub: 'Alleen handmatig stoppen'
+  idleActivePlayersSub: 'Gepauzeerd zolang spelers online zijn'
+  idleEmptySub: 'Lege server automatisch archiveren'
+  idleStandbySub: 'Automatisch opslaan wanneer leeg'
+  consoleLiveBadge: 'Live'
+  consoleAutoScroll: 'Automatisch scrollen in-/uitschakelen'
+  modpackCardTitle: 'Modpack en wereldarchief'
+  cloudRuntimeLabel: 'Uitgerold op server'
+  localInstanceLabel: 'Lokale instantie'
+  notDeployedYet: 'Nog niet uitgerold'
+  localModsCount: '{count} ingeschakelde mods'
+  deployBeforeStartHint: 'Rol het modpack van deze instantie uit vóór het starten zodat de cloudmods overeenkomen met je client.'
+  runtimeMismatchHint: 'Cloudomgeving ({cloud}) verschilt van de lokale instantie ({local}). Rol opnieuw uit om te synchroniseren.'
+  syncStopFirstHint: 'Stop de server voordat je wijzigingen in het modpack opnieuw uitrolt.'
+  worldArchiveTitle: 'Cloud-wereldarchief'
+  settingsSaved: 'Serverinstellingen opgeslagen.'
+  valuePropAiTroubleshooting: '{count} gratis AI-diagnoses / mnd · onbeperkte beurten per probleem · extra via saldo'
+  quickDiagLabel: 'Snelle AI-diagnose:'
+  quickDiagStartFailed: 'Start niet'
+  quickDiagCrash: 'Server gecrasht'
+  quickDiagLagConnection: 'Lag / Verbinding'
+  quickDiagDiagnoseError: 'Diagnose met AI'
+  insufficientBalanceError: 'Insufficient balance to start this server. Please add funds first.'
+  topUpNow: 'Top up now'
+  starterPackWaitingTitle: 'Waiting for Waffo payment...'
+  starterPackWaitingHint: 'Complete checkout in your browser. Your server will be created automatically once payment settles.'
+  starterPackReopenCheckout: 'Re-open Checkout'
+  starterPackModeHint: 'Paying via one-step Waffo Starter Pack'
+  walletModeHint: 'Paying from wallet balance ({balance})'
+  useWalletBalance: 'Pay from wallet'
+  useStarterPack: 'Use Starter Pack'
+  starterPackTitle: 'One-Step Starter Pack'
+  starterPackRecommendedBadge: 'Recommended'
+  starterPackDescription: 'Includes your first month base fee plus runtime credit so you can start playing immediately.'
+  starterPackTotalShort: 'Total {total}'
+  hoursShort: 'hrs'
+  payAndCreateServer: 'Pay {total} & Create Server'
+  starterPackFailed: 'Starter Pack payment or server provisioning failed. Please try again.'
+  friendPoolLabel: 'Server Friend Pool'
+  friendPoolShort: 'Friend Pool'
+  friendContributionsTotal: '{amount} from {count} chip-ins'
+  shareChipInLink: 'Share Chip-In Link'
+  copyChipInLink: 'Copy Chip-In Link'
+  rotateChipInLink: 'Rotate Link'
+  disableChipInLink: 'Disable Link'
+  enableChipInLink: 'Enable Chip-In Link'
+  fundingShareTitle: 'Friend Chip-In Link'
+  fundingShareDescription: 'Share this link with friends so they can chip in runtime credit directly to this server.'
+  fundingShareDisabledHint: 'Chip-in link is currently disabled. Enable it to generate a shareable link for your friends.'
+  gracePeriodBanner: 'Low balance grace period — server will auto-stop in {countdown}. Add funds or share the chip-in link to keep playing.'
+  pastDueBanner: 'This server is past due. Add funds to your wallet to restore full access.'
+  advancedBadge: 'Advanced'
+  localNudgeTitle: 'Local server ready? Move it to XMCL Together in one click'
+  localNudgeDescription: 'Bring your selected server mods, configs, and world straight to the cloud—pay only while playing, no port forwarding needed.'
+  localNudgeDescriptionWithAssets: 'Ready to migrate: {assets}. Keep your exact setup in the cloud—pay only while playing, no port forwarding needed.'
+  localNudgeAction: 'Move to XMCL Together'
+  migrationModsShort: '{count} server mods'
+  migrationConfigsShort: '{count} config files'
+  migrationLocalWorldShort: 'Local server world'
+  migrationCardTitle: 'Local server setup ready to migrate'
+  migrationReadyBadge: 'Auto-carry over'
+  migrationModsLabel: 'Mods & Runtime'
+  migrationModsSelected: 'Using {count} local selected server mods'
+  migrationModsAuto: 'Auto-syncing {count} mods (client-only skipped)'
+  migrationConfigsLabel: 'Configs & Settings'
+  migrationConfigsSummary: '{count} config files + local server.properties'
+  migrationEulaLabel: 'Minecraft EULA'
+  migrationEulaAccepted: 'Accepted locally (applied automatically)'
+  migrationEulaAuto: 'Applied automatically on cloud launch'
+  migrationIncludeWorldLabel: 'Upload local world archive'
+  localServerWorldChoice: 'Local server world (server/world · {size})'
+  localSaveWorldChoice: 'Instance save: {name} ({size})'
+  linkExistingAndMigrateAction: 'Bind & Migrate Now'
+  createDialogMigrationNotice: 'Will auto-migrate after creation: {summary}'
+  migrationStepModpack: 'Step {step}/{total}: Packing & syncing server mods and configs...'
+  migrationStepWorld: 'Step {step}/{total}: Archiving & uploading local world...'
+  migrationComplete: 'Local mods & configs migrated! Click Start Server when ready to play.'
+  migrationCompleteWithWorld: 'Local mods, configs, and world uploaded! Click Start Server to play.'
+  startNow: 'Start Server'
+  usingLocalModSelection: 'Syncing with your {count} locally selected server mods'
+  editLocalModSelection: 'Edit Mod Selection'
+  uploadWorld: 'Upload Local World'
+  uploadWorldDialogTitle: 'Upload Local World to Cloud'
   uploadWorldDialogDescription: "Choose a local server world or instance save to archive (.tar.gz) and upload as this server's cloud world."
-  selectLocalWorldLabel: "Local world source"
-  uploadWorldOverwriteWarning: "Uploading will replace the current cloud world snapshot on next start."
-  uploadWorldConfirm: "Archive & Upload"
-  uploadWorldSuccess: "Local world uploaded ({size}). Start the server to play in this world."
-  uploadWorldError: "Failed to upload local world archive. Please try again."
-  uploadWorldRequiresStopped: "Stop the server before uploading a local world archive."
+  selectLocalWorldLabel: 'Local world source'
+  uploadWorldOverwriteWarning: 'Uploading will replace the current cloud world snapshot on next start.'
+  uploadWorldConfirm: 'Archive & Upload'
+  uploadWorldSuccess: 'Local world uploaded ({size}). Start the server to play in this world.'
+  uploadWorldError: 'Failed to upload local world archive. Please try again.'
+  uploadWorldRequiresStopped: 'Stop the server before uploading a local world archive.'
   uploadWorldExceedsQuota: "The archived world exceeds this server's storage quota."
-  uploadWorldRateLimited: "Too many world upload attempts. Please wait a bit before trying again."
+  uploadWorldRateLimited: 'Too many world upload attempts. Please wait a bit before trying again.'
 versionCompatibility:
-  button: "Minecraft-versie bijwerken"
-  title: "Compatibiliteit met doel-MC-versie controleren"
-  targetVersion: "Doel-Minecraft-versie"
-  check: "Controleren"
-  checking: "Compatibiliteit controleren..."
-  includeDisabled: "Uitgeschakelde items opnemen"
-  loaderAvailable: "{loader} {version} ondersteunt {minecraft}"
-  loaderUnavailable: "{loader} is nog niet beschikbaar voor {minecraft}"
-  packCaveat: "Compatibiliteit is gebaseerd op spelversies op Modrinth / CurseForge. Sommige bronpakketten of shaders zonder subversietag werken mogelijk toch."
-  empty: "Geen items komen overeen met dit filter."
-  hint: "Selecteer een doel-Minecraft-versie en klik op Controleren om de compatibiliteit te bekijken."
-  applyVersion: "Toepassen op versie-instellingen"
+  button: 'Minecraft-versie bijwerken'
+  title: 'Compatibiliteit met doel-MC-versie controleren'
+  targetVersion: 'Doel-Minecraft-versie'
+  check: 'Controleren'
+  checking: 'Compatibiliteit controleren...'
+  includeDisabled: 'Uitgeschakelde items opnemen'
+  loaderAvailable: '{loader} {version} ondersteunt {minecraft}'
+  loaderUnavailable: '{loader} is nog niet beschikbaar voor {minecraft}'
+  packCaveat: 'Compatibiliteit is gebaseerd op spelversies op Modrinth / CurseForge. Sommige bronpakketten of shaders zonder subversietag werken mogelijk toch.'
+  empty: 'Geen items komen overeen met dit filter.'
+  hint: 'Selecteer een doel-Minecraft-versie en klik op Controleren om de compatibiliteit te bekijken.'
+  applyVersion: 'Toepassen op versie-instellingen'
   status:
-    all: "Alle"
-    compatible: "Compatibel"
-    upgradable: "Update beschikbaar"
-    incompatible: "Incompatibel"
-    unknown: "Onbekende bron"
+    all: 'Alle'
+    compatible: 'Compatibel'
+    upgradable: 'Update beschikbaar'
+    incompatible: 'Incompatibel'
+    unknown: 'Onbekende bron'
 
 forgeZip:
-  enable: "ZIP-bronpakketten indexeren"
-  description: "Bij de volgende start maakt een Java-agent een index in het geheugen om bronnen sneller te vinden."
-  unsupported: "Vereist {loader} voor Minecraft {versions}"
-
+  enable: 'ZIP-bronpakketten indexeren'
+  description: 'Bij de volgende start maakt een Java-agent een index in het geheugen om bronnen sneller te vinden.'
+  unsupported: 'Vereist {loader} voor Minecraft {versions}'
 
 importServerModpack:
   name: Servermodpack importeren
-  fromFileSubtitle: "Kies een server-.zip-bestand"
-  unsupportedSource: "Deze bron ondersteunt geen serverpack-import."
+  fromFileSubtitle: 'Kies een server-.zip-bestand'
+  unsupportedSource: 'Deze bron ondersteunt geen serverpack-import.'
 
 notifier:
-  more: "{count} extra meldingen"
-  clearAll: "Alles wissen"
+  more: '{count} extra meldingen'
+  clearAll: 'Alles wissen'

@@ -201,7 +201,7 @@ backup:
   interval24h: Ogni 24 ore
   keepCount: Conserva gli ultimi {count} backup
 baseSetting:
-  serverTitle: "Impostazioni del server"
+  serverTitle: 'Impostazioni del server'
   title: Impostazioni di base
   info:
     address: Indirizzo
@@ -675,13 +675,15 @@ instanceInstallSkip:
     Se confermi che i file correnti sono validi, puoi saltare il controllo di convalida.
 instanceSetting:
   disableAuthlibInjector: Disabilita l'iniezione di authlib
-  disableAuthlibInjectorDescription: Impedisce a XMCL di installare il plugin authlib-injector da cui dipendono i server di skin di terzi per mostrare le skin in gioco.
+  disableAuthlibInjectorDescription:
+    Impedisce a XMCL di installare il plugin authlib-injector da cui dipendono i server di skin di terzi per mostrare le skin in gioco.
     Se si utilizza un sistema di skin di terze parti. L'iniezione di authlib può
-      aiutarti a visualizzare la pelle nel gioco.
+    aiutarti a visualizzare la pelle nel gioco.
   disableElyByAuthlib: Disabilita la sostituzione di authlib di ely.by
-  disableElyByAuthlibDescription: Disattiva la sostituzione di authlib di ely.by, che mostra le skin su qualsiasi server.
+  disableElyByAuthlibDescription:
+    Disattiva la sostituzione di authlib di ely.by, che mostra le skin su qualsiasi server.
     Ely.by ha una sostituzione di authlib unica per visualizzare la skin
-      universalmente in qualsiasi server.
+    universalmente in qualsiasi server.
   fastLaunch: Lancio Turbo
   fastLaunchHint: Ignora lo stato dell'utente e i problemi non risolti esistenti.
   hideLauncher: Nascondi il launcher dopo l'avvio
@@ -695,16 +697,16 @@ instanceTemplate:
   ftb: Questo è un modpack FTB
   preview: Anteprima modpack
 instanceUpdate:
-  preserveClientData: "Mantieni impostazioni personali del client e dati delle mappe ({count})"
+  preserveClientData: 'Mantieni impostazioni personali del client e dati delle mappe ({count})'
   basic: Aggiornamento impostazioni
   files: Aggiornamento file
-  selectionHint: "I file selezionati vengono applicati: i nuovi file e gli aggiornamenti vengono installati e le rimozioni selezionate eliminate. I file deselezionati vengono ignorati e quelli esistenti mantenuti."
-  hideKeptFiles: "Nascondi i file mantenuti"
-  showKeptFiles: "Mostra i file mantenuti"
-  addFilesHint: "File nuovi e aggiornati da installare"
-  backupFilesHint: "File salvati in backup prima di essere sovrascritti o rimossi"
+  selectionHint: 'I file selezionati vengono applicati: i nuovi file e gli aggiornamenti vengono installati e le rimozioni selezionate eliminate. I file deselezionati vengono ignorati e quelli esistenti mantenuti.'
+  hideKeptFiles: 'Nascondi i file mantenuti'
+  showKeptFiles: 'Mostra i file mantenuti'
+  addFilesHint: 'File nuovi e aggiornati da installare'
+  backupFilesHint: 'File salvati in backup prima di essere sovrascritti o rimossi'
   removeFilesHint: "File che verranno eliminati dall'istanza"
-  keepFilesHint: "File esistenti che resteranno immutati"
+  keepFilesHint: 'File esistenti che resteranno immutati'
   loaderChanged: Il modloader di questa istanza è stato modificato. Il vecchio modloader è {modloader}, e il nuovo modloader è {newModloader}.
   summary: |-
     Aggiungi {add} file.
@@ -958,10 +960,10 @@ minecraftVersion:
 mod:
   disableMultiSelect: Disattiva selezione multipla
   enableMultiSelect: Attiva selezione multipla
-  lockVersion: "Blocca versione"
-  unlockVersion: "Sblocca versione"
-  versionLockedTooltip: "La versione è bloccata e verrà saltata negli aggiornamenti di massa"
-  lockedSkippedHint: "Saltati {count} mod con versione bloccata"
+  lockVersion: 'Blocca versione'
+  unlockVersion: 'Sblocca versione'
+  versionLockedTooltip: 'La versione è bloccata e verrà saltata negli aggiornamenti di massa'
+  lockedSkippedHint: 'Saltati {count} mod con versione bloccata'
   collapseAllGroups: Comprimi tutti i gruppi
   acceptVersion: Accetta {version}
   applyGroupRules: Applicare le regole di raggruppamento salvate
@@ -1042,16 +1044,16 @@ modFilter:
   hasUpdateOnly: Solo lo spettacolo ha mod di aggiornamento
   incompatibleOnly: Mostra solo mod incompatibili
   unusedOnly: Mostra solo mod biblioteche inutilizzate
-  vendor: "Origine"
-  vendorCurseforge: "Mostra solo mod da CurseForge"
-  vendorCurseforgeOnly: "Mostra solo mod esclusivamente da CurseForge (non su Modrinth)"
-  vendorCurseforgeOnlyLabel: "Solo CurseForge"
-  vendorLocal: "Mostra solo mod locali o di origine sconosciuta"
-  vendorLocalLabel: "Locale"
-  vendorModrinth: "Mostra solo mod da Modrinth"
+  vendor: 'Origine'
+  vendorCurseforge: 'Mostra solo mod da CurseForge'
+  vendorCurseforgeOnly: 'Mostra solo mod esclusivamente da CurseForge (non su Modrinth)'
+  vendorCurseforgeOnlyLabel: 'Solo CurseForge'
+  vendorLocal: 'Mostra solo mod locali o di origine sconosciuta'
+  vendorLocalLabel: 'Locale'
+  vendorModrinth: 'Mostra solo mod da Modrinth'
 modInstall:
-  updateModLoader: "Aggiorna anche il Mod Loader"
-  updateModLoaderCustomVersion: "Saltato perché questa istanza usa una versione personalizzata"
+  updateModLoader: 'Aggiorna anche il Mod Loader'
+  updateModLoaderCustomVersion: 'Saltato perché questa istanza usa una versione personalizzata'
   archived: |-
     {name} è stato archiviato.
     {name} non riceverà ulteriori aggiornamenti a meno che l'autore non decida di annullare l'archiviazione del progetto.
@@ -1131,7 +1133,7 @@ modpack:
   modpackVersionHint: Versione semantica (es. 1.0.0). Usa + per incrementare patch/minor
   modrinthProject: Progetto Modrinth
   selectDefaultFiles: Seleziona file predefiniti
-  autoSelectServerCompatible: "Seleziona automaticamente i file compatibili con il server"
+  autoSelectServerCompatible: 'Seleziona automaticamente i file compatibili con il server'
   selectAllFiles: Seleziona tutti i file
   deselectAllFiles: Deseleziona tutti i file
   bindProject: Collega progetto
@@ -1224,7 +1226,7 @@ modpackImportConfirm:
   title: Stai cercando di importare un modpack?
 modpackUpdateOrCreate:
   pickTarget: "Oppure aggiorna un'istanza esistente direttamente con questo modpack:"
-  selectInstance: "Seleziona istanza da aggiornare"
+  selectInstance: 'Seleziona istanza da aggiornare'
   createNew: Crea nuova
   description: Esiste già un'istanza "{name}" per questo modpack. Vuoi aggiornarla o crearne una nuova?
   title: L'istanza esiste già
@@ -1338,7 +1340,7 @@ modrinth:
     required: Richiesto
     unsupported: Non supportato
     all: Tutti
-    curseforgeHint: "Riguarda solo i risultati Modrinth: CurseForge non espone informazioni client/server."
+    curseforgeHint: 'Riguarda solo i risultati Modrinth: CurseForge non espone informazioni client/server.'
   externalResources: Risorse esterne
   featuredVersions: Versioni in primo piano
   followedProjects: Seguiti progetti
@@ -1497,33 +1499,33 @@ multiplayer:
   relayAllowanceSummary: '{remaining} rimanenti di {total} per questo periodo'
   relayServiceAvailable: Servizio relay XMCL Together disponibile
   waitingForMaster: In attesa che il master della stanza si riconnetta
-  togetherTagline: "Gioca a Minecraft con gli amici"
-  p2pSettingsSubtitle: "Trasporto WebRTC, relay e port forwarding locale"
-  subscriptionsTitle: "Abbonamenti"
-  notSubscribed: "Non abbonato"
-  openP2p: "Apri P2P"
-  openServers: "Apri server"
-  billingServersCount: "{count} attivi"
-  billingServersMonthlySpend: "{amount} / mese base + fatturazione oraria di esecuzione"
-  billingServersNone: "Nessun server cloud attivo al momento."
-  billingAiTroubleshootingTitle: "Diagnostica IA"
-  billingAiTroubleshootingRemaining: "{remaining} / {included} casi gratuiti rimasti"
-  billingAiTroubleshootingHint: "Turni illimitati per caso. I casi extra vengono addebitati dal saldo."
-  p2pQuickDiagLabel: "Diagnostica IA rapida:"
-  p2pDiagCantConnect: "P2P non si connette"
-  p2pDiagFriendCantJoin: "Amico non riesce a entrare"
-  p2pDiagHighPingRelay: "Ping alto / Relay"
-  billingSourceWaffo: "Waffo Auto-Renew"
-  billingSourceWallet: "Wallet"
-  cancelsAtPeriodEnd: "Cancels at period end"
-  reactivateTogether: "Reactivate"
-  subscribeAutoRenew: "Subscribe ({price}/mo Auto-Renew)"
-  autoRenewMethodsHint: "Card, Apple Pay, or Google Pay. Cancel anytime."
-  oneTimePassLabel: "One-Time Pass"
-  passOptionLabel: "{months} mo · {price}"
-  buyOneTimePassCta: "Buy Pass ({price})"
-  oneTimePassMethodsHint: "Supports WeChat Pay & Card — no $5 wallet minimum."
-  payFromWallet: "Pay from wallet ({price})"
+  togetherTagline: 'Gioca a Minecraft con gli amici'
+  p2pSettingsSubtitle: 'Trasporto WebRTC, relay e port forwarding locale'
+  subscriptionsTitle: 'Abbonamenti'
+  notSubscribed: 'Non abbonato'
+  openP2p: 'Apri P2P'
+  openServers: 'Apri server'
+  billingServersCount: '{count} attivi'
+  billingServersMonthlySpend: '{amount} / mese base + fatturazione oraria di esecuzione'
+  billingServersNone: 'Nessun server cloud attivo al momento.'
+  billingAiTroubleshootingTitle: 'Diagnostica IA'
+  billingAiTroubleshootingRemaining: '{remaining} / {included} casi gratuiti rimasti'
+  billingAiTroubleshootingHint: 'Turni illimitati per caso. I casi extra vengono addebitati dal saldo.'
+  p2pQuickDiagLabel: 'Diagnostica IA rapida:'
+  p2pDiagCantConnect: 'P2P non si connette'
+  p2pDiagFriendCantJoin: 'Amico non riesce a entrare'
+  p2pDiagHighPingRelay: 'Ping alto / Relay'
+  billingSourceWaffo: 'Waffo Auto-Renew'
+  billingSourceWallet: 'Wallet'
+  cancelsAtPeriodEnd: 'Cancels at period end'
+  reactivateTogether: 'Reactivate'
+  subscribeAutoRenew: 'Subscribe ({price}/mo Auto-Renew)'
+  autoRenewMethodsHint: 'Card, Apple Pay, or Google Pay. Cancel anytime.'
+  oneTimePassLabel: 'One-Time Pass'
+  passOptionLabel: '{months} mo · {price}'
+  buyOneTimePassCta: 'Buy Pass ({price})'
+  oneTimePassMethodsHint: 'Supports WeChat Pay & Card — no $5 wallet minimum.'
+  payFromWallet: 'Pay from wallet ({price})'
 myStuff: Le mie cose
 natType:
   blocked: Bloccato
@@ -1642,7 +1644,7 @@ save:
   independent: L'istanza utilizza una cartella di salvataggio indipendente
   launchOnStartupUnsupported: Richiede Minecraft 1.20+. Questa istanza usa {version}.
   pinnedHeader: 'fissato: {name}'
-  launchTargetHint: "Avvia direttamente in questo mondo"
+  launchTargetHint: 'Avvia direttamente in questo mondo'
   launchClient: 'Rimuovi'
   pinWorld: Avvia direttamente in questo mondo
   unpinWorld: Non avviare più in questo mondo
@@ -1835,15 +1837,15 @@ server:
   expectedVersions: Versioni supportate
   export: Server di esportazione
   exportNoFilesHint: Nessun file di server trovati. È possibile eseguire un server su un locale per generare alcuni file.
-  exportStandaloneHint: "Nessun file server personalizzato ancora — l’esportazione includerà {count} file compatibili con il server di questa istanza."
+  exportStandaloneHint: 'Nessun file server personalizzato ancora — l’esportazione includerà {count} file compatibili con il server di questa istanza.'
   exportOption: Opzioni di esportazione del server
   exportSSHAuthenticationFailed: Tutti i metodi di autenticazione non sono riusciti. Si prega di controllare il nome utente/password o la chiave privata.
   exportSSHOptions: Opzioni SSH
   exportSSHPrivateKeyPath: Percorso chiave privata SSH
   exportSSHRemotePath: Percorso del server remoto
   exportToFolder: Esportazione in cartella
-  exportToZip: "Esporta ZIP server"
-  syncMods: "Sincronizza mod"
+  exportToZip: 'Esporta ZIP server'
+  syncMods: 'Sincronizza mod'
   filterVersion: Filtra la versione di Minecraft rispondente del server
   host: Host
   hostHint: L'host (con porta) del server
@@ -1976,8 +1978,8 @@ server:
   version: Versione richiesta dal server
   versionHint: La versione di Minecraft di cui eseguire il ping
   worldPreserve: Conserva mondo di destinazione
-  targetTogether: "XMCL Together"
-  targetTogetherHint: "Server cloud gestito tramite XMCL Together — distribuisci il modpack di questa istanza e paga solo mentre è in esecuzione."
+  targetTogether: 'XMCL Together'
+  targetTogetherHint: 'Server cloud gestito tramite XMCL Together — distribuisci il modpack di questa istanza e paga solo mentre è in esecuzione.'
   closeWhileRunningTitle: Il server è ancora in esecuzione
   closeWhileRunningBody: Un server dedicato è ancora in esecuzione. Se esci ora, continuerà a funzionare in background e il launcher non potrà più gestirlo dopo la riapertura. Dovrai fermarlo manualmente, ad esempio con il gestore delle attività del sistema.
   closeWhileRunningQuit: Esci comunque
@@ -1986,7 +1988,7 @@ server:
   installPack: 'Installa server'
   versionsTab: Versioni
   upstreamStatusUpToDate: Aggiornato
-  upstreamStatusUpdateAvailable: "Aggiornamento disponibile"
+  upstreamStatusUpdateAvailable: 'Aggiornamento disponibile'
   viewVersions: Vedi versioni
   command: 'Comando del server'
   sendCommand: 'Invia'
@@ -2001,7 +2003,7 @@ server:
   usageCpu: CPU {percent}
   uptime: Tempo di attività {uptime}
   usageTitle: Utilizzo Del Server
-  usageMemory: "{used} di {total} di memoria"
+  usageMemory: '{used} di {total} di memoria'
   iconTitle: Icona del server
   iconHint: Mostrata come icona nella lista server in gioco. Creata come server-icon.png al prossimo avvio. Se vuota, usa l'icona dell'istanza.
   iconPick: Scegli immagine…
@@ -2011,14 +2013,14 @@ server:
   statusOnline: Online
   statusOffline: Offline
   statusUnknown: Non controllato
-  statusPlayers: "{online}/{max} giocatori"
-  statusLatency: "{ms} ms"
+  statusPlayers: '{online}/{max} giocatori'
+  statusLatency: '{ms} ms'
   statusRefresh: Aggiorna stato
   processExited: 'Il processo del server è terminato ({status}).'
-  packVersionsHint: 'Il server è installato e pronto per l''avvio.'
+  packVersionsHint: "Il server è installato e pronto per l'avvio."
   packBundledHint: 'I file del server non sono ancora installati. Usa Installa per scaricarli, oppure avvia il server per installarli al primo avvio.'
-  packLoaderHint: 'Questo pacchetto richiede un loader di mod. Seleziona le versioni di Minecraft e del loader richieste; il loader verrà installato all''avvio del server.'
-  packLoaderIncomplete: 'L''installazione del server è stata interrotta o non è riuscita. Usa Installa per riprovare con la stessa versione.'
+  packLoaderHint: "Questo pacchetto richiede un loader di mod. Seleziona le versioni di Minecraft e del loader richieste; il loader verrà installato all'avvio del server."
+  packLoaderIncomplete: "L'installazione del server è stata interrotta o non è riuscita. Usa Installa per riprovare con la stessa versione."
   copyAddress: 'Copia indirizzo'
   difficulty: 'Difficoltà'
   failedToStart: 'Il server si è chiuso in modo imprevisto. Controlla il log sopra e la cartella crash-reports per i dettagli.'
@@ -2034,41 +2036,41 @@ serverStatus:
   refuse: Server rufiutato!
   timeout: Tmeout della conessione del server!
 agent:
-  bubbleQuickReply: "Rispondi"
-  bubbleQuickReplyPlaceholder: "Risposta rapida… (Invio per inviare, Esc per chiudere)"
-  bubbleQuickReplySend: "Invia risposta"
-  bubbleReply: "Apri chat"
-  createSkinTitle: "Crea una skin con l’IA"
-  createSkinDesc: "Descrivi lo stile che vuoi o modifica la tua skin attuale — supporta Classic (4px) e Slim (3px) con livelli 3D."
-  createSkinCta: "Crea con IA"
-  createSkinPrompt: "Aiutami a creare una skin Minecraft personalizzata. Chiedimi tema, modello delle braccia (Classic o Slim), colori e abiti."
-  createSkinChipNew: "Nuova skin"
-  createSkinChipRemix: "Modifica la mia skin"
-  createSkinRemixPrompt: "Carica la mia skin Minecraft attuale per personalizzarla insieme con nuovi vestiti o accessori su un livello separato."
-  createBlueprintTitle: "Costruisci un progetto con l’IA"
-  createBlueprintDesc: "Descrivi una casa, una torre o una scena e l’IA genererà un progetto voxel 3D pronto da esportare."
-  createBlueprintCta: "Crea con IA"
-  createBlueprintPrompt: "Aiutami a costruire un progetto voxel Minecraft personalizzato. Chiedimi che struttura, stile e dimensione voglio."
-  createBlueprintChipHouse: "Cottage accogliente"
-  createBlueprintHousePrompt: "Costruisci il progetto di un accogliente cottage medievale in legno e pietra con tetto spiovente, portico con lanterne e mobili."
-  createBlueprintChipTower: "Torre di guardia"
-  createBlueprintTowerPrompt: "Costruisci il progetto di una torre di guardia medievale in pietra con scala a chiocciola, merli e lanterne."
-  createResourcePackTitle: "Crea modelli e texture con l’IA"
-  createResourcePackDesc: "Progetta blocchi o oggetti 3D o nuove texture ed esportali direttamente come pacchetto di risorse attivo."
-  createResourcePackCta: "Crea con IA"
-  createResourcePackPrompt: "Aiutami a creare un pacchetto di risorse Minecraft con modelli 3D o texture pixel. Chiedimi cosa voglio progettare."
-  createResourcePackChipModel: "Oggetto 3D"
-  createResourcePackModelPrompt: "Aiutami a progettare un modello 3D personalizzato di oggetto o blocco Minecraft ed esportarlo come pacchetto di risorse."
-  createResourcePackChipRetexture: "Ritexturizza vanilla"
-  createResourcePackRetexturePrompt: "Aiutami a ispezionare e ridisegnare la texture di un blocco o oggetto vanilla in un nuovo pacchetto di risorse."
-  createDatapackTitle: "Crea datapack e strutture con l’IA"
-  createDatapackDesc: "Genera oggetti personalizzati, blocchi interattivi o strutture di generazione del mondo per il tuo salvataggio."
-  createDatapackCta: "Crea con IA"
-  createDatapackPrompt: "Aiutami a creare un datapack o una struttura Minecraft per il mio mondo. Chiedimi quale funzione o struttura desidero."
-  createDatapackChipItem: "Oggetto e ricetta"
-  createDatapackItemPrompt: "Aiutami a creare un datapack con un oggetto 3D personalizzato e ricetta di crafting per il mio mondo."
-  createDatapackChipStructure: "Struttura naturale"
-  createDatapackStructurePrompt: "Aiutami a costruire un progetto di struttura e confezionarlo come datapack a generazione naturale per il mio mondo."
+  bubbleQuickReply: 'Rispondi'
+  bubbleQuickReplyPlaceholder: 'Risposta rapida… (Invio per inviare, Esc per chiudere)'
+  bubbleQuickReplySend: 'Invia risposta'
+  bubbleReply: 'Apri chat'
+  createSkinTitle: 'Crea una skin con l’IA'
+  createSkinDesc: 'Descrivi lo stile che vuoi o modifica la tua skin attuale — supporta Classic (4px) e Slim (3px) con livelli 3D.'
+  createSkinCta: 'Crea con IA'
+  createSkinPrompt: 'Aiutami a creare una skin Minecraft personalizzata. Chiedimi tema, modello delle braccia (Classic o Slim), colori e abiti.'
+  createSkinChipNew: 'Nuova skin'
+  createSkinChipRemix: 'Modifica la mia skin'
+  createSkinRemixPrompt: 'Carica la mia skin Minecraft attuale per personalizzarla insieme con nuovi vestiti o accessori su un livello separato.'
+  createBlueprintTitle: 'Costruisci un progetto con l’IA'
+  createBlueprintDesc: 'Descrivi una casa, una torre o una scena e l’IA genererà un progetto voxel 3D pronto da esportare.'
+  createBlueprintCta: 'Crea con IA'
+  createBlueprintPrompt: 'Aiutami a costruire un progetto voxel Minecraft personalizzato. Chiedimi che struttura, stile e dimensione voglio.'
+  createBlueprintChipHouse: 'Cottage accogliente'
+  createBlueprintHousePrompt: 'Costruisci il progetto di un accogliente cottage medievale in legno e pietra con tetto spiovente, portico con lanterne e mobili.'
+  createBlueprintChipTower: 'Torre di guardia'
+  createBlueprintTowerPrompt: 'Costruisci il progetto di una torre di guardia medievale in pietra con scala a chiocciola, merli e lanterne.'
+  createResourcePackTitle: 'Crea modelli e texture con l’IA'
+  createResourcePackDesc: 'Progetta blocchi o oggetti 3D o nuove texture ed esportali direttamente come pacchetto di risorse attivo.'
+  createResourcePackCta: 'Crea con IA'
+  createResourcePackPrompt: 'Aiutami a creare un pacchetto di risorse Minecraft con modelli 3D o texture pixel. Chiedimi cosa voglio progettare.'
+  createResourcePackChipModel: 'Oggetto 3D'
+  createResourcePackModelPrompt: 'Aiutami a progettare un modello 3D personalizzato di oggetto o blocco Minecraft ed esportarlo come pacchetto di risorse.'
+  createResourcePackChipRetexture: 'Ritexturizza vanilla'
+  createResourcePackRetexturePrompt: 'Aiutami a ispezionare e ridisegnare la texture di un blocco o oggetto vanilla in un nuovo pacchetto di risorse.'
+  createDatapackTitle: 'Crea datapack e strutture con l’IA'
+  createDatapackDesc: 'Genera oggetti personalizzati, blocchi interattivi o strutture di generazione del mondo per il tuo salvataggio.'
+  createDatapackCta: 'Crea con IA'
+  createDatapackPrompt: 'Aiutami a creare un datapack o una struttura Minecraft per il mio mondo. Chiedimi quale funzione o struttura desidero.'
+  createDatapackChipItem: 'Oggetto e ricetta'
+  createDatapackItemPrompt: 'Aiutami a creare un datapack con un oggetto 3D personalizzato e ricetta di crafting per il mio mondo.'
+  createDatapackChipStructure: 'Struttura naturale'
+  createDatapackStructurePrompt: 'Aiutami a costruire un progetto di struttura e confezionarlo come datapack a generazione naturale per il mio mondo.'
   accessRequiredHint: Abbonati a XMCL per usare l’agente integrato, oppure configura il tuo provider IA nelle impostazioni.
   subscribeXmcl: Abbonati a XMCL
   notConfiguredHint: Configura una chiave API, un modello e un endpoint compatibile con OpenAI in Impostazioni → Generale → Agente IA. Ad esempio, usa OpenAI o un gateway compatibile con Claude.
@@ -2109,10 +2111,10 @@ agent:
     resourcepack: pacchetto di risorse
     shader: pacchetto shader
   marketResultCount: '{count} risultati'
-  preview3dBlock: "Blocco"
-  preview3dGui: "GUI"
-  preview3dThirdPerson: "3ª pers."
-  preview3dFirstPerson: "1ª pers."
+  preview3dBlock: 'Blocco'
+  preview3dGui: 'GUI'
+  preview3dThirdPerson: '3ª pers.'
+  preview3dFirstPerson: '1ª pers.'
   callingTool: chiamata a {name}…
   disabledPlaceholder: Agente disabilitato
   emptyHint: Chiedi all'agente di ispezionare l'istanza, attivare/disattivare mod, leggere i log o diagnosticare un crash.
@@ -2130,7 +2132,7 @@ agent:
   thinking: sto pensando…
   title: Agente XMCL
   toggleHint: per attivare/disattivare
-  aiBalanceInsufficient: "Il saldo XMCL Together non è sufficiente per ulteriore risoluzione problemi IA. Ricarica in Multigiocatore → Fatturazione."
+  aiBalanceInsufficient: 'Il saldo XMCL Together non è sufficiente per ulteriore risoluzione problemi IA. Ricarica in Multigiocatore → Fatturazione.'
 setting:
   aboutLauncherNotice: NON È UN PRODOTTO UFFICIALE MINECRAFT. NON APPROVATO DA O ASSOCIATO A MOJANG O MICROSOFT.
   aiAgentApiKeyDescription: Configura un provider compatibile con OpenAI, come OpenAI o un gateway per Claude. La chiave viene archiviata localmente su questo dispositivo.
@@ -2150,7 +2152,7 @@ setting:
     loadConfirmMessage: Caricare un tema salvato sostituirà il tema attuale. Fai un backup se necessario.
     loadTheme: Carica tema
   about: Di
-  aboutHint: "Controlla gli aggiornamenti, informazioni sulla licenza e contributori."
+  aboutHint: 'Controlla gli aggiornamenti, informazioni sulla licenza e contributori.'
   aboutBmclDescription: L'API BMCL fornisce download convenienti per gli utenti nella Cina continentale.
   aboutContributors: 🧑‍💻 Collaboratori 🧑‍💻
   aboutDenoDescription: XMCL sfrutta la piattaforma semplice di Deno Deploy per applicazioni JavaScript senza server.
@@ -2239,7 +2241,7 @@ setting:
   exportSettings: Esporta impostazioni
   exportSettingsHint: Salva le impostazioni correnti in un file.
   general: Generale
-  generalHint: "Lingua, posizione di archiviazione, comportamento di eliminazione, sandbox e opzioni sviluppatore."
+  generalHint: 'Lingua, posizione di archiviazione, comportamento di eliminazione, sandbox e opzioni sviluppatore.'
   githubRelease: Rilascio Github
   globalJava: Java preferito
   globalJavaHint: In modalità automatica viene provato prima questo Java e si ricorre al rilevamento automatico solo quando non è compatibile con la versione del gioco.
@@ -2256,8 +2258,8 @@ setting:
       Abilita un tema personalizzato per questa istanza.
       Questo creerà una copia del tema globale corrente.
     name: Tema dell'istanza
-  java: "Java"
-  javaHint: "Runtime Java predefinito, allocazione della memoria e argomenti JVM."
+  java: 'Java'
+  javaHint: 'Runtime Java predefinito, allocazione della memoria e argomenti JVM.'
   javaInstaller:
     noCompatibleBuilds: Nessuna build compatibile di Java trovata.
     retry: Riprova
@@ -2279,7 +2281,7 @@ setting:
   expandNewInstances: 'Apri le nuove istanze nella vista espansa'
   expandNewInstancesDescription: 'Le nuove istanze si aprono con la dashboard espansa. Il layout delle istanze esistenti non cambia.'
   modrinthLayout: 'Vista istanza in stile Modrinth'
-  modrinthLayoutDescription: 'Mostra le istanze con un''intestazione e una barra delle schede in stile app Modrinth invece del layout predefinito.'
+  modrinthLayoutDescription: "Mostra le istanze con un'intestazione e una barra delle schede in stile app Modrinth invece del layout predefinito."
   modrinthLayoutOverview: 'Panoramica'
   linuxEnableDedicatedGPUOptimization: Assegnazione di un processore grafico dedicato
   linuxEnableDedicatedGPUOptimizationDescription: Questa opzione assegna una GPU dedicata al processo di Minecraft.
@@ -2312,8 +2314,8 @@ setting:
   migrateFromOther: Importa da un altro launcher
   minecraftOptions: Opzioni Minecraft
   name: Impostazioni globali | Impostazioni globali
-  network: "Rete"
-  networkHint: "Mirror di download, impostazioni proxy e limite di attività simultanee."
+  network: 'Rete'
+  networkHint: 'Mirror di download, impostazioni proxy e limite di attività simultanee.'
   newsPosition: Sposta sezione notizie
   officialWebsite: Sito ufficiale
   particleMode:
@@ -2323,8 +2325,8 @@ setting:
     remove: Rimuovi
     repulse: Ripulsa
   particleModeDescription: Seleziona il comportamento del clic della particella.
-  privacyPresence: "Privacy e presenza"
-  privacyPresenceDescription: "Controlla quali informazioni lasciano il tuo computer: telemetria, privacy in streaming e Discord Rich Presence."
+  privacyPresence: 'Privacy e presenza'
+  privacyPresenceDescription: 'Controlla quali informazioni lasciano il tuo computer: telemetria, privacy in streaming e Discord Rich Presence.'
   quickLaunchSettings: Avvio rapido
   replaceNative: Sostituisci librerie native
   replaceNativeDescription: Sostituisci le librerie native con altre compatibili con l'architettura del tuo dispositivo. Necessario solo su dispositivi ARM e solo per versioni di Minecraft anteriori alla 1.19, le cui native incluse non supportano ARM.
@@ -2391,8 +2393,8 @@ setting:
   sidebarDragNotchHint: Trascina per spostare liberamente o rilascia vicino a un bordo per ancorare.
   sidebarSectionTop: Sezione superiore
   sidebarSectionBottom: Sezione inferiore
-  sidebarSectionEmpty: "Nessun elemento in questa sezione."
-  sidebarSectionEmptyTools: "Nessuno strumento extra ancora attivo. Attivali nella scheda {tab}."
+  sidebarSectionEmpty: 'Nessun elemento in questa sezione.'
+  sidebarSectionEmptyTools: 'Nessuno strumento extra ancora attivo. Attivali nella scheda {tab}.'
   sidebarMoveUp: Sposta su
   sidebarMoveDown: Sposta giù
   sidebarSwapSection: Sposta nell'altra sezione
@@ -2511,25 +2513,25 @@ setting:
   appImageAutoInstall: Installa gli aggiornamenti scaricati alla chiusura
   appImageExternalUpdateHint: Se installato tramite un gestore di applicazioni, aggiorna da lì e mantieni la modalità esterna. Altrimenti sostituisci tu stesso l'AppImage nel percorso attuale. In modalità esterna XMCL non scarica né installa aggiornamenti e non modifica i dati del gestore di applicazioni o le voci del desktop.
   appImageSelfUpdateHint: Scegli la gestione autonoma solo per un'AppImage che gestisci tu stesso, non tramite un gestore di applicazioni. Gli aggiornamenti integrati richiedono un percorso assoluto dell'AppImage senza numero di versione nel nome del file (per esempio xmcl.AppImage). Se il nome contiene una versione come 0.73.0, chiudi XMCL, rinomina tu stesso il file, aggiorna la tua voce del desktop con quel percorso stabile e riavvia l'applicazione. Fino ad allora gli aggiornamenti rimangono manuali. XMCL non rinominerà i file al posto tuo. Dopo aver cambiato modalità, controlla di nuovo gli aggiornamenti.
-  themeExportZip: "Esporta .zip"
+  themeExportZip: 'Esporta .zip'
   communityThemes:
-    title: "Temi della community"
-    description: "Esplora, scarica e applica i temi creati dalla community XMCL."
-    browse: "Sfoglia temi"
-    submit: "Invia tema"
-    searchPlaceholder: "Cerca per nome, autore o tag…"
-    allTags: "Tutti"
-    loading: "Caricamento temi…"
-    empty: "Nessun tema disponibile al momento."
-    noMatch: "Nessun tema corrisponde al filtro."
-    downloads: "{count} download"
-    install: "Installa e applica"
-    reapply: "Riapplica tema"
-    loadFailed: "Impossibile caricare i temi."
-    installFailed: "Impossibile installare il tema."
-    sortDownloads: "Più scaricati"
-    sortAscending: "A–Z"
-    sortDescending: "Z–A"
+    title: 'Temi della community'
+    description: 'Esplora, scarica e applica i temi creati dalla community XMCL.'
+    browse: 'Sfoglia temi'
+    submit: 'Invia tema'
+    searchPlaceholder: 'Cerca per nome, autore o tag…'
+    allTags: 'Tutti'
+    loading: 'Caricamento temi…'
+    empty: 'Nessun tema disponibile al momento.'
+    noMatch: 'Nessun tema corrisponde al filtro.'
+    downloads: '{count} download'
+    install: 'Installa e applica'
+    reapply: 'Riapplica tema'
+    loadFailed: 'Impossibile caricare i temi.'
+    installFailed: 'Impossibile installare il tema.'
+    sortDownloads: 'Più scaricati'
+    sortAscending: 'A–Z'
+    sortDescending: 'Z–A'
 settingLabel:
   global: Globale
   globalHint: Questa impostazione seguirà le impostazioni globali.
@@ -2686,14 +2688,14 @@ shaderPack:
   noLocalPacksFound: Nessun pacchetto shader locale trovato corrispondente alla ricerca.
   noPacksInstalled: Non hai alcun pacchetto shader installato.
   translate:
-    badge: "Tradotto"
-    dirInstance: "questa istanza"
-    dirShared: "questa istanza e la cartella condivisa"
-    shareLinkedHint: "Questa istanza condivide già la cartella shaderpacks; la copia viene salvata direttamente lì."
-    shareLocalHint: "Deselezionato — la copia viene salvata solo nella cartella shaderpacks di questa istanza."
-    shareNotLinkedHint: "Selezionato — viene creata una copia aggiuntiva nella cartella condivisa per le altre istanze; questa istanza la elenca comunque."
-    shareTitle: "Condividi il pacchetto shader tradotto"
-    writtenTo: "Creato {file} in {dir} con {count} nuove traduzioni"
+    badge: 'Tradotto'
+    dirInstance: 'questa istanza'
+    dirShared: 'questa istanza e la cartella condivisa'
+    shareLinkedHint: 'Questa istanza condivide già la cartella shaderpacks; la copia viene salvata direttamente lì.'
+    shareLocalHint: 'Deselezionato — la copia viene salvata solo nella cartella shaderpacks di questa istanza.'
+    shareNotLinkedHint: 'Selezionato — viene creata una copia aggiuntiva nella cartella condivisa per le altre istanze; questa istanza la elenca comunque.'
+    shareTitle: 'Condividi il pacchetto shader tradotto'
+    writtenTo: 'Creato {file} in {dir} con {count} nuove traduzioni'
     disclosure: "L'avvio invia le voci di lingua mancanti del pacchetto shader al provider IA configurato. L'originale rimane invariato. Seleziona lo ZIP tradotto nel gioco per usarlo. Tradurre di nuovo sovrascrive la copia con lo stesso nome."
 shared:
   clear: Svuota
@@ -2720,8 +2722,8 @@ shared:
   installed: Installato
   keepSelected: Mantieni selezionato
   manage: Gestisci Mod
-  more: "Altro"
-  clearAll: "Cancella tutto"
+  more: 'Altro'
+  clearAll: 'Cancella tutto'
   name: Nome
   next: Prossimo
   'no': 'No'
@@ -2731,7 +2733,7 @@ shared:
   refresh: Aggiorna
   remove: Rimuovi
   search: Ricerca
-  select: "Seleziona"
+  select: 'Seleziona'
   server: Server
   showInFolder: Mostra nella cartella
   skipForNow: Salta per ora
@@ -2909,13 +2911,13 @@ tutorial:
   settings:
     javaDescription: Imposta il runtime Java predefinito, il fornitore Java preferito, la memoria allocata e gli argomenti di avvio della JVM. Qui puoi anche installare Java da diversi fornitori.
     navDescription: Passa tra Generale, Aspetto, Impostazioni globali di gioco e Rete.
-    generalDescription: "Imposta lingua, cartella dati, comportamento di eliminazione, sandbox dei processi e opzioni sviluppatore."
-    agentControlDescription: "Attiva il server MCP, imposta porta ed endpoint e collega un provider IA."
+    generalDescription: 'Imposta lingua, cartella dati, comportamento di eliminazione, sandbox dei processi e opzioni sviluppatore.'
+    agentControlDescription: 'Attiva il server MCP, imposta porta ed endpoint e collega un provider IA.'
     appearanceDescription: Personalizza il tema, gli sfondi, i colori d'accento e il layout grafico.
-    backupDescription: "Crea un backup delle impostazioni e delle istanze, o ripristinalo da un file."
+    backupDescription: 'Crea un backup delle impostazioni e delle istanze, o ripristinalo da un file.'
     globalDescription: Imposta la versione Java predefinita, la memoria allocata e gli argomenti JVM.
     networkDescription: Configura i mirror di download, i proxy e i limiti delle attività simultanee.
-    privacyPresenceDescription: "Gestisci telemetria, modalità streaming e Discord Rich Presence in un unico posto."
+    privacyPresenceDescription: 'Gestisci telemetria, modalità streaming e Discord Rich Presence in un unico posto.'
   shaderpack:
     searchTitle: Cerca pacchetti shader
     searchDescription: Cerca shader su Modrinth, CurseForge o nella cache locale.
@@ -2947,11 +2949,11 @@ upstream:
   serverFile: File server
   update: Aggiornare
 user:
-  demo: "Demo"
-  demoHint: "Acquista Minecraft per giocare alla versione completa con questo account Microsoft. Fino ad allora, il gioco si avvierà in modalità Demo."
-  demoSubtitle: "Acquista Minecraft"
+  demo: 'Demo'
+  demoHint: 'Acquista Minecraft per giocare alla versione completa con questo account Microsoft. Fino ad allora, il gioco si avvierà in modalità Demo.'
+  demoSubtitle: 'Acquista Minecraft'
   demoLoginBody: "Questo account Microsoft non possiede Minecraft. Il gioco si avvierà in modalità Demo. Aggiorna il tuo account dopo l'acquisto per sbloccare la versione completa."
-  demoLoginTitle: "Accesso effettuato con account Demo"
+  demoLoginTitle: 'Accesso effettuato con account Demo'
   accessToken: Token d'accesso
   authMode: Servizio Autenticazione
   authService: Servizio di autorizzazione
@@ -3623,335 +3625,334 @@ shareProfile:
   overwriteWithCurrent: 'Aggiorna da "{name}"'
   listFailed: 'Impossibile caricare i tuoi profili condivisi.'
 dedicatedServer:
-  remoteModsCount: "{count} mod CDN"
-  bundleSize: "Pacchetto leggero {size}"
-  syncModpack: "Distribuisci modpack"
-  syncDone: "Sincronizzato: {remote} mod CDN (scaricate dal server) · {bundled} file inclusi ({size})."
-  syncError: "Impossibile distribuire il modpack sul server dedicato."
-  tabTitle: "Server dedicati"
-  title: "Server dedicati"
-  previewBadge: "Anteprima"
-  description: "Avvia una VM cloud dedicata quando giochi con il gruppo, poi arrestala per salvare il mondo e mettere in pausa la tariffa oraria."
-  availableOffers: "Piani dedicati disponibili"
-  perMonth: "/ mese"
-  perHourShort: "/ora"
-  hourlyRate: "+ {hourly} / ora attiva · minimo {hours} h per avvio"
-  weeklyValuePitch: "Gioca {hours} h/settimana — solo ~{price}/mese"
-  valuePropEyebrow: "Paga quanto giochi"
-  valuePropTitle: "Paga solo le ore in cui giochi davvero"
-  valuePropDescription: "A differenza dei classici host mensili che fanno pagare 24/7 anche a server vuoto, una piccola quota mensile conserva al sicuro il tuo mondo e la tariffa oraria scorre solo mentre giocate — molto più conveniente per poche ore a settimana."
-  valuePropStart: "Avvio su richiesta"
-  valuePropPause: "Pausa automatica e stop addebiti"
-  valuePropWorld: "Mondo salvato al sicuro"
-  weeklySavings: "Risparmia ~{savings}/mese rispetto ai tipici host mensili"
-  tierPitchCamp: "Vanilla e modpack leggeri o medi per gruppi di amici"
-  tierPitchLodge: "Prestazioni bilanciate per i modpack più diffusi"
-  tierPitchVillage: "Modpack pesanti e gruppi numerosi con ampio margine"
-  tierRecommendedBadge: "Più popolare"
-  lodgeBrandTitle: "Together Lodge"
-  lodgeBrandSubtitle: "Pay-as-you-play dedicated cloud server with saved worlds & one-click modpack deployment."
-  expectedPlayersLabel: "Expected players"
-  expectedPlayersHint: "Pick your group size — specs scale automatically."
-  expectedPlayersRange: "{range} players"
-  playerTierCampShort: "Vanilla & light mods"
-  playerTierLodgeShort: "Modded & standard"
-  playerTierVillageShort: "Heavy modpacks"
-  viewDistanceReady: "Up to {chunks}-chunk view"
-  maxPlayersReady: "Up to {count} max slots"
-  selectLodgeCta: "Configure Together Lodge"
-  namePlaceholder: "Nome server (opzionale)"
-  create: "Crea server"
-  start: "Avvia server"
-  stop: "Arresta e salva"
-  generation: "Gen {count}"
-  address: "Indirizzo server"
-  lastSaved: "Ultimo snapshot del mondo: {size} · {time}"
-  noSnapshotYet: "Un nuovo mondo verrà creato al primo avvio."
-  signInRequired: "Accedi con il tuo account XMCL per gestire i server dedicati."
-  unavailable: "I server dedicati non sono abilitati in questo ambiente API."
-  loadError: "Impossibile caricare i server dedicati."
-  createError: "Impossibile creare il server dedicato."
-  startError: "Impossibile avviare il server dedicato."
-  startRateLimited: "Troppi tentativi di avvio del server. Attendi qualche minuto prima di riprovare."
-  stopError: "Impossibile arrestare il server dedicato."
+  remoteModsCount: '{count} mod CDN'
+  bundleSize: 'Pacchetto leggero {size}'
+  syncModpack: 'Distribuisci modpack'
+  syncDone: 'Sincronizzato: {remote} mod CDN (scaricate dal server) · {bundled} file inclusi ({size}).'
+  syncError: 'Impossibile distribuire il modpack sul server dedicato.'
+  tabTitle: 'Server dedicati'
+  title: 'Server dedicati'
+  previewBadge: 'Anteprima'
+  description: 'Avvia una VM cloud dedicata quando giochi con il gruppo, poi arrestala per salvare il mondo e mettere in pausa la tariffa oraria.'
+  availableOffers: 'Piani dedicati disponibili'
+  perMonth: '/ mese'
+  perHourShort: '/ora'
+  hourlyRate: '+ {hourly} / ora attiva · minimo {hours} h per avvio'
+  weeklyValuePitch: 'Gioca {hours} h/settimana — solo ~{price}/mese'
+  valuePropEyebrow: 'Paga quanto giochi'
+  valuePropTitle: 'Paga solo le ore in cui giochi davvero'
+  valuePropDescription: 'A differenza dei classici host mensili che fanno pagare 24/7 anche a server vuoto, una piccola quota mensile conserva al sicuro il tuo mondo e la tariffa oraria scorre solo mentre giocate — molto più conveniente per poche ore a settimana.'
+  valuePropStart: 'Avvio su richiesta'
+  valuePropPause: 'Pausa automatica e stop addebiti'
+  valuePropWorld: 'Mondo salvato al sicuro'
+  weeklySavings: 'Risparmia ~{savings}/mese rispetto ai tipici host mensili'
+  tierPitchCamp: 'Vanilla e modpack leggeri o medi per gruppi di amici'
+  tierPitchLodge: 'Prestazioni bilanciate per i modpack più diffusi'
+  tierPitchVillage: 'Modpack pesanti e gruppi numerosi con ampio margine'
+  tierRecommendedBadge: 'Più popolare'
+  lodgeBrandTitle: 'Together Lodge'
+  lodgeBrandSubtitle: 'Pay-as-you-play dedicated cloud server with saved worlds & one-click modpack deployment.'
+  expectedPlayersLabel: 'Expected players'
+  expectedPlayersHint: 'Pick your group size — specs scale automatically.'
+  expectedPlayersRange: '{range} players'
+  playerTierCampShort: 'Vanilla & light mods'
+  playerTierLodgeShort: 'Modded & standard'
+  playerTierVillageShort: 'Heavy modpacks'
+  viewDistanceReady: 'Up to {chunks}-chunk view'
+  maxPlayersReady: 'Up to {count} max slots'
+  selectLodgeCta: 'Configure Together Lodge'
+  namePlaceholder: 'Nome server (opzionale)'
+  create: 'Crea server'
+  start: 'Avvia server'
+  stop: 'Arresta e salva'
+  generation: 'Gen {count}'
+  address: 'Indirizzo server'
+  lastSaved: 'Ultimo snapshot del mondo: {size} · {time}'
+  noSnapshotYet: 'Un nuovo mondo verrà creato al primo avvio.'
+  signInRequired: 'Accedi con il tuo account XMCL per gestire i server dedicati.'
+  unavailable: 'I server dedicati non sono abilitati in questo ambiente API.'
+  loadError: 'Impossibile caricare i server dedicati.'
+  createError: 'Impossibile creare il server dedicato.'
+  startError: 'Impossibile avviare il server dedicato.'
+  startRateLimited: 'Troppi tentativi di avvio del server. Attendi qualche minuto prima di riprovare.'
+  stopError: 'Impossibile arrestare il server dedicato.'
   stage:
-    idle: "In pausa"
-    creating: "Creazione VM"
-    bootstrapping: "Installazione runtime"
-    enrolled: "Avvio Minecraft"
-    ready: "Online"
-    stopping: "Arresto e salvataggio"
-    saved: "Rilascio VM"
-    releasing: "Conteggio finale"
-    released: "In pausa"
-    failed: "Richiede attenzione"
+    idle: 'In pausa'
+    creating: 'Creazione VM'
+    bootstrapping: 'Installazione runtime'
+    enrolled: 'Avvio Minecraft'
+    ready: 'Online'
+    stopping: 'Arresto e salvataggio'
+    saved: 'Rilascio VM'
+    releasing: 'Conteggio finale'
+    released: 'In pausa'
+    failed: 'Richiede attenzione'
   stageHint:
-    idle: "Il mondo è archiviato nel cloud. La fatturazione oraria è in pausa."
-    creating: "Allocazione di una VM cloud dedicata nella regione selezionata…"
-    bootstrapping: "Installazione del runtime protetto e verifica dell’agente…"
-    enrolled: "Caricamento dei file del server e ripristino dell’ultimo snapshot…"
-    ready: "Il server dedicato è online. Copia l’indirizzo qui sotto per accedere in Minecraft."
-    stopping: "Arresto sicuro di Minecraft e caricamento dello snapshot verificato…"
-    saved: "Snapshot verificato. Rilascio della VM cloud…"
-    releasing: "Conferma del rilascio della VM e chiusura della fatturazione…"
-    released: "Il mondo è archiviato nel cloud. La fatturazione oraria è in pausa."
-    failed: "Avvio non completato. Le prenotazioni preliminari vengono rimborsate automaticamente."
-  regionLabel: "Regione del server"
-  nearestBadge: "Più vicina"
-  autoSelectedNearest: "Regione più vicina selezionata automaticamente"
-  switchToNearest: "Passa alla più vicina ({region})"
-  regionMapHint: "Scegli una regione vicina ai tuoi giocatori per la latenza più bassa."
-  comingSoon: "In arrivo"
-  regionUnavailableHint: "Questa regione è in fase di preparazione e aprirà presto."
-  myServers: "I miei server"
-  railSummaryTitle: "Riepilogo server"
-  railActiveCount: "In esecuzione"
-  railRunningRatio: "{running} / {total}"
-  railMonthlyBase: "Base mensile"
-  railRunningHourly: "Tariffa attuale"
-  railTopUpOrBilling: "Ricarica / Fatturazione"
-  cpuLabel: "CPU"
-  memoryLabel: "RAM"
-  storageQuota: "{size} GiB di spazio per il mondo"
-  selectPlan: "Seleziona piano"
-  createDialogTitle: "Configura il tuo server"
-  nameLabel: "Nome del server"
-  subdomainLabel: "Dominio del server"
-  subdomainPlaceholder: "tuo-server"
-  subdomainDialogHint: "Gli amici possono unirsi con questo indirizzo appena il server è online."
-  subdomainEdit: "Modifica dominio"
-  subdomainSet: "Imposta dominio"
-  subdomainSave: "Salva"
-  subdomainCancel: "Annulla"
-  subdomainTaken: "Questo sottodominio è già occupato (in ordine di arrivo). Scegline un altro."
-  subdomainReserved: "Questo sottodominio è riservato. Scegline un altro."
-  subdomainInvalid: "Il sottodominio deve contenere 3–32 caratteri con lettere minuscole, numeri o trattini."
-  subdomainUpdateError: "Impossibile aggiornare il dominio del server."
-  connectionAddressLabel: "Indirizzo server / IP"
-  addressPendingHint: "Nessun dominio personalizzato impostato — apparirà un IP all’avvio, oppure imposta ora un dominio fisso."
-  directIpShort: "IP diretto:"
-  signInTitle: "Accedi a XMCL Together"
-  goToTogether: "Vai a Together"
-  deployInstanceTitle: "Distribuisci questa istanza su XMCL Together"
-  deployInstanceDescription: "Scegli un piano per creare un server cloud dedicato e distribuire direttamente il modpack di questa istanza."
-  linkExistingServer: "Oppure collega un server esistente non assegnato:"
-  linkExistingServerAction: "Collega server"
+    idle: 'Il mondo è archiviato nel cloud. La fatturazione oraria è in pausa.'
+    creating: 'Allocazione di una VM cloud dedicata nella regione selezionata…'
+    bootstrapping: 'Installazione del runtime protetto e verifica dell’agente…'
+    enrolled: 'Caricamento dei file del server e ripristino dell’ultimo snapshot…'
+    ready: 'Il server dedicato è online. Copia l’indirizzo qui sotto per accedere in Minecraft.'
+    stopping: 'Arresto sicuro di Minecraft e caricamento dello snapshot verificato…'
+    saved: 'Snapshot verificato. Rilascio della VM cloud…'
+    releasing: 'Conferma del rilascio della VM e chiusura della fatturazione…'
+    released: 'Il mondo è archiviato nel cloud. La fatturazione oraria è in pausa.'
+    failed: 'Avvio non completato. Le prenotazioni preliminari vengono rimborsate automaticamente.'
+  regionLabel: 'Regione del server'
+  nearestBadge: 'Più vicina'
+  autoSelectedNearest: 'Regione più vicina selezionata automaticamente'
+  switchToNearest: 'Passa alla più vicina ({region})'
+  regionMapHint: 'Scegli una regione vicina ai tuoi giocatori per la latenza più bassa.'
+  comingSoon: 'In arrivo'
+  regionUnavailableHint: 'Questa regione è in fase di preparazione e aprirà presto.'
+  myServers: 'I miei server'
+  railSummaryTitle: 'Riepilogo server'
+  railActiveCount: 'In esecuzione'
+  railRunningRatio: '{running} / {total}'
+  railMonthlyBase: 'Base mensile'
+  railRunningHourly: 'Tariffa attuale'
+  railTopUpOrBilling: 'Ricarica / Fatturazione'
+  cpuLabel: 'CPU'
+  memoryLabel: 'RAM'
+  storageQuota: '{size} GiB di spazio per il mondo'
+  selectPlan: 'Seleziona piano'
+  createDialogTitle: 'Configura il tuo server'
+  nameLabel: 'Nome del server'
+  subdomainLabel: 'Dominio del server'
+  subdomainPlaceholder: 'tuo-server'
+  subdomainDialogHint: 'Gli amici possono unirsi con questo indirizzo appena il server è online.'
+  subdomainEdit: 'Modifica dominio'
+  subdomainSet: 'Imposta dominio'
+  subdomainSave: 'Salva'
+  subdomainCancel: 'Annulla'
+  subdomainTaken: 'Questo sottodominio è già occupato (in ordine di arrivo). Scegline un altro.'
+  subdomainReserved: 'Questo sottodominio è riservato. Scegline un altro.'
+  subdomainInvalid: 'Il sottodominio deve contenere 3–32 caratteri con lettere minuscole, numeri o trattini.'
+  subdomainUpdateError: 'Impossibile aggiornare il dominio del server.'
+  connectionAddressLabel: 'Indirizzo server / IP'
+  addressPendingHint: 'Nessun dominio personalizzato impostato — apparirà un IP all’avvio, oppure imposta ora un dominio fisso.'
+  directIpShort: 'IP diretto:'
+  signInTitle: 'Accedi a XMCL Together'
+  goToTogether: 'Vai a Together'
+  deployInstanceTitle: 'Distribuisci questa istanza su XMCL Together'
+  deployInstanceDescription: 'Scegli un piano per creare un server cloud dedicato e distribuire direttamente il modpack di questa istanza.'
+  linkExistingServer: 'Oppure collega un server esistente non assegnato:'
+  linkExistingServerAction: 'Collega server'
   unbindInstance: "Scollega dall'istanza"
-  selectServer: "Seleziona server"
-  manageInTogether: "Gestisci in Together"
-  configureInInstance: "Configura nell’istanza"
-  console: "Console"
-  consoleTitle: "Console live"
-  onlineCount: "{count} online"
-  onlinePlayersLabel: "Giocatori online:"
-  consoleLoading: "Caricamento dei log del server…"
-  consoleEmpty: "Nessun output della console al momento."
-  consoleQuickCommands: "Rapidi:"
-  consoleCommandPlaceholder: "Inserisci un comando (es. /op <giocatore>, /whitelist add <giocatore>, /say …)"
-  consoleSend: "Invia"
-  consoleLoadError: "Impossibile caricare i log della console."
-  consoleCommandSent: "Comando inviato: {command}"
-  consoleCommandError: "Impossibile inviare il comando."
-  inspectLogs: "Ispeziona log"
-  settings: "Impostazioni"
-  settingsTitle: "Impostazioni del server"
-  settingsNextStartHint: "Le modifiche alle proprietà di gioco verranno applicate al prossimo avvio del server."
-  settingsSave: "Salva impostazioni"
-  settingsSaveError: "Impossibile salvare le impostazioni del server."
-  idleAutoStopLabel: "Arresto automatico per inattività (minuti)"
-  idleAutoStopHint: "Arresta automaticamente il server e salva il mondo quando è vuoto. Imposta 0 per disattivare."
-  idleAutoStopOff: "Disattivato"
-  idleAutoStopPreset: "{minutes} min"
-  motdLabel: "MOTD"
-  motdPlaceholder: "Un server Minecraft"
-  maxPlayersLabel: "Giocatori max"
-  viewDistanceLabel: "Distanza di rendering"
-  difficultyLabel: "Difficoltà"
-  gamemodeLabel: "Modalità di gioco"
-  onlineModeLabel: "Modalità online"
-  pvpLabel: "PvP"
-  whitelistLabel: "Whitelist"
+  selectServer: 'Seleziona server'
+  manageInTogether: 'Gestisci in Together'
+  configureInInstance: 'Configura nell’istanza'
+  console: 'Console'
+  consoleTitle: 'Console live'
+  onlineCount: '{count} online'
+  onlinePlayersLabel: 'Giocatori online:'
+  consoleLoading: 'Caricamento dei log del server…'
+  consoleEmpty: 'Nessun output della console al momento.'
+  consoleQuickCommands: 'Rapidi:'
+  consoleCommandPlaceholder: 'Inserisci un comando (es. /op <giocatore>, /whitelist add <giocatore>, /say …)'
+  consoleSend: 'Invia'
+  consoleLoadError: 'Impossibile caricare i log della console.'
+  consoleCommandSent: 'Comando inviato: {command}'
+  consoleCommandError: 'Impossibile inviare il comando.'
+  inspectLogs: 'Ispeziona log'
+  settings: 'Impostazioni'
+  settingsTitle: 'Impostazioni del server'
+  settingsNextStartHint: 'Le modifiche alle proprietà di gioco verranno applicate al prossimo avvio del server.'
+  settingsSave: 'Salva impostazioni'
+  settingsSaveError: 'Impossibile salvare le impostazioni del server.'
+  idleAutoStopLabel: 'Arresto automatico per inattività (minuti)'
+  idleAutoStopHint: 'Arresta automaticamente il server e salva il mondo quando è vuoto. Imposta 0 per disattivare.'
+  idleAutoStopOff: 'Disattivato'
+  idleAutoStopPreset: '{minutes} min'
+  motdLabel: 'MOTD'
+  motdPlaceholder: 'Un server Minecraft'
+  maxPlayersLabel: 'Giocatori max'
+  viewDistanceLabel: 'Distanza di rendering'
+  difficultyLabel: 'Difficoltà'
+  gamemodeLabel: 'Modalità di gioco'
+  onlineModeLabel: 'Modalità online'
+  pvpLabel: 'PvP'
+  whitelistLabel: 'Whitelist'
   difficulty:
-    peaceful: "Pacifica"
-    easy: "Facile"
-    normal: "Normale"
-    hard: "Difficile"
+    peaceful: 'Pacifica'
+    easy: 'Facile'
+    normal: 'Normale'
+    hard: 'Difficile'
   gamemode:
-    survival: "Sopravvivenza"
-    creative: "Creativa"
-    adventure: "Avventura"
-    spectator: "Spettatore"
-  downloadWorld: "Scarica mondo"
-  downloadWorldError: "Impossibile generare il link di download del mondo."
-  downloadWorldRateLimited: "Troppe richieste di download del mondo. Attendi qualche minuto prima di riprovare."
-  resetWorld: "Ripristina mondo"
-  resetWorldConfirmTitle: "Ripristinare il mondo del server?"
-  resetWorldConfirmBody: "Questo eliminerà lo snapshot archiviato del mondo per \"{name}\". Al prossimo avvio verrà generato un nuovo mondo."
-  resetWorldConfirmAction: "Ripristina mondo"
-  resetWorldError: "Impossibile ripristinare il mondo del server."
-  cancelServer: "Annulla server"
-  cancelServerConfirmTitle: "Annullare questo server?"
-  cancelServerConfirmBody: "Questo annullerà definitivamente \"{name}\" e interromperà la fatturazione base ricorrente."
-  cancelServerConfirmAction: "Annulla server"
-  cancelServerError: "Impossibile annullare il server."
-  skippedClientMods: "Escluse automaticamente {count} mod solo client: {mods}"
-  moreActions: "Altre azioni"
-  progressStartingTitle: "Avvio del server cloud"
-  progressStoppingTitle: "Arresto e archiviazione del mondo"
-  elapsedLabel: "Trascorso {time}"
-  stepProvisionHost: "Provisioning host"
-  stepProvisionHostSub: "Allocazione container e IP"
-  stepSyncFiles: "Sincronizza file"
-  stepSyncFilesSub: "Modpack e archivio del mondo"
-  stepBootMinecraft: "Avvia Minecraft"
-  stepBootMinecraftSub: "Caricamento mod e chunk"
-  stepBindDomain: "Collega dominio"
-  stepBindDomainSub: "Aggiornamento record DNS"
-  stepSaveWorld: "Salva mondo"
-  stepSaveWorldSub: "Scrittura chunk e caricamento"
-  stepVerifyArchive: "Verifica archivio"
-  stepVerifyArchiveSub: "Controllo integrità SHA-256"
-  stepReleaseHost: "Rilascia host"
-  stepReleaseHostSub: "Eliminazione container cloud"
-  stepSettleBilling: "Chiudi fatturazione"
-  stepSettleBillingSub: "Sospensione tariffa oraria"
-  showDirectIp: "IP di riserva"
-  hideDirectIp: "Nascondi IP"
-  addToServersList: "Aggiungi alla lista server"
-  inServersList: "Nella lista server"
-  playAndJoin: "Gioca e unisciti"
-  metricPlan: "Piano"
-  metricPlayers: "Giocatori"
-  noPlayersOnline: "Nessun giocatore online"
-  metricOffline: "Server in pausa"
-  metricSession: "Durata sessione"
-  metricPausedBilling: "Nessun costo orario in pausa"
-  metricEstimatedCost: "Stima {amount} (min. 1 h incl.)"
-  metricAutoStop: "Arresto auto. per inattività"
-  idleCountdown: "Arresto tra {time}"
-  idleDisabledSub: "Solo arresto manuale"
-  idleActivePlayersSub: "In pausa con giocatori online"
-  idleEmptySub: "Archiviazione auto. a server vuoto"
-  idleStandbySub: "Salvataggio auto. quando è vuoto"
-  consoleLiveBadge: "Live"
-  consoleAutoScroll: "Attiva/disattiva scorrimento auto."
-  modpackCardTitle: "Modpack e archivio del mondo"
-  cloudRuntimeLabel: "Distribuito sul server"
-  localInstanceLabel: "Istanza locale"
-  notDeployedYet: "Non ancora distribuito"
-  localModsCount: "{count} mod attive"
-  deployBeforeStartHint: "Distribuisci il modpack di questa istanza prima di avviare affinché le mod cloud corrispondano al client."
+    survival: 'Sopravvivenza'
+    creative: 'Creativa'
+    adventure: 'Avventura'
+    spectator: 'Spettatore'
+  downloadWorld: 'Scarica mondo'
+  downloadWorldError: 'Impossibile generare il link di download del mondo.'
+  downloadWorldRateLimited: 'Troppe richieste di download del mondo. Attendi qualche minuto prima di riprovare.'
+  resetWorld: 'Ripristina mondo'
+  resetWorldConfirmTitle: 'Ripristinare il mondo del server?'
+  resetWorldConfirmBody: 'Questo eliminerà lo snapshot archiviato del mondo per "{name}". Al prossimo avvio verrà generato un nuovo mondo.'
+  resetWorldConfirmAction: 'Ripristina mondo'
+  resetWorldError: 'Impossibile ripristinare il mondo del server.'
+  cancelServer: 'Annulla server'
+  cancelServerConfirmTitle: 'Annullare questo server?'
+  cancelServerConfirmBody: 'Questo annullerà definitivamente "{name}" e interromperà la fatturazione base ricorrente.'
+  cancelServerConfirmAction: 'Annulla server'
+  cancelServerError: 'Impossibile annullare il server.'
+  skippedClientMods: 'Escluse automaticamente {count} mod solo client: {mods}'
+  moreActions: 'Altre azioni'
+  progressStartingTitle: 'Avvio del server cloud'
+  progressStoppingTitle: 'Arresto e archiviazione del mondo'
+  elapsedLabel: 'Trascorso {time}'
+  stepProvisionHost: 'Provisioning host'
+  stepProvisionHostSub: 'Allocazione container e IP'
+  stepSyncFiles: 'Sincronizza file'
+  stepSyncFilesSub: 'Modpack e archivio del mondo'
+  stepBootMinecraft: 'Avvia Minecraft'
+  stepBootMinecraftSub: 'Caricamento mod e chunk'
+  stepBindDomain: 'Collega dominio'
+  stepBindDomainSub: 'Aggiornamento record DNS'
+  stepSaveWorld: 'Salva mondo'
+  stepSaveWorldSub: 'Scrittura chunk e caricamento'
+  stepVerifyArchive: 'Verifica archivio'
+  stepVerifyArchiveSub: 'Controllo integrità SHA-256'
+  stepReleaseHost: 'Rilascia host'
+  stepReleaseHostSub: 'Eliminazione container cloud'
+  stepSettleBilling: 'Chiudi fatturazione'
+  stepSettleBillingSub: 'Sospensione tariffa oraria'
+  showDirectIp: 'IP di riserva'
+  hideDirectIp: 'Nascondi IP'
+  addToServersList: 'Aggiungi alla lista server'
+  inServersList: 'Nella lista server'
+  playAndJoin: 'Gioca e unisciti'
+  metricPlan: 'Piano'
+  metricPlayers: 'Giocatori'
+  noPlayersOnline: 'Nessun giocatore online'
+  metricOffline: 'Server in pausa'
+  metricSession: 'Durata sessione'
+  metricPausedBilling: 'Nessun costo orario in pausa'
+  metricEstimatedCost: 'Stima {amount} (min. 1 h incl.)'
+  metricAutoStop: 'Arresto auto. per inattività'
+  idleCountdown: 'Arresto tra {time}'
+  idleDisabledSub: 'Solo arresto manuale'
+  idleActivePlayersSub: 'In pausa con giocatori online'
+  idleEmptySub: 'Archiviazione auto. a server vuoto'
+  idleStandbySub: 'Salvataggio auto. quando è vuoto'
+  consoleLiveBadge: 'Live'
+  consoleAutoScroll: 'Attiva/disattiva scorrimento auto.'
+  modpackCardTitle: 'Modpack e archivio del mondo'
+  cloudRuntimeLabel: 'Distribuito sul server'
+  localInstanceLabel: 'Istanza locale'
+  notDeployedYet: 'Non ancora distribuito'
+  localModsCount: '{count} mod attive'
+  deployBeforeStartHint: 'Distribuisci il modpack di questa istanza prima di avviare affinché le mod cloud corrispondano al client.'
   runtimeMismatchHint: "L'ambiente cloud ({cloud}) differisce dall'istanza locale ({local}). Ridistribuisci per sincronizzare."
-  syncStopFirstHint: "Arresta il server prima di ridistribuire le modifiche del modpack."
-  worldArchiveTitle: "Archivio mondo cloud"
-  settingsSaved: "Impostazioni del server salvate."
-  valuePropAiTroubleshooting: "{count} diagnosi IA gratuite / mese · turni illimitati per caso · extra addebitati dal saldo"
-  quickDiagLabel: "Diagnostica IA rapida:"
-  quickDiagStartFailed: "Non si avvia"
-  quickDiagCrash: "Server bloccato"
-  quickDiagLagConnection: "Lag / Connessione"
-  quickDiagDiagnoseError: "Diagnostica con IA"
-  insufficientBalanceError: "Insufficient balance to start this server. Please add funds first."
-  topUpNow: "Top up now"
-  starterPackWaitingTitle: "Waiting for Waffo payment..."
-  starterPackWaitingHint: "Complete checkout in your browser. Your server will be created automatically once payment settles."
-  starterPackReopenCheckout: "Re-open Checkout"
-  starterPackModeHint: "Paying via one-step Waffo Starter Pack"
-  walletModeHint: "Paying from wallet balance ({balance})"
-  useWalletBalance: "Pay from wallet"
-  useStarterPack: "Use Starter Pack"
-  starterPackTitle: "One-Step Starter Pack"
-  starterPackRecommendedBadge: "Recommended"
-  starterPackDescription: "Includes your first month base fee plus runtime credit so you can start playing immediately."
-  starterPackTotalShort: "Total {total}"
-  hoursShort: "hrs"
-  payAndCreateServer: "Pay {total} & Create Server"
-  starterPackFailed: "Starter Pack payment or server provisioning failed. Please try again."
-  friendPoolLabel: "Server Friend Pool"
-  friendPoolShort: "Friend Pool"
-  friendContributionsTotal: "{amount} from {count} chip-ins"
-  shareChipInLink: "Share Chip-In Link"
-  copyChipInLink: "Copy Chip-In Link"
-  rotateChipInLink: "Rotate Link"
-  disableChipInLink: "Disable Link"
-  enableChipInLink: "Enable Chip-In Link"
-  fundingShareTitle: "Friend Chip-In Link"
-  fundingShareDescription: "Share this link with friends so they can chip in runtime credit directly to this server."
-  fundingShareDisabledHint: "Chip-in link is currently disabled. Enable it to generate a shareable link for your friends."
-  gracePeriodBanner: "Low balance grace period — server will auto-stop in {countdown}. Add funds or share the chip-in link to keep playing."
-  pastDueBanner: "This server is past due. Add funds to your wallet to restore full access."
-  advancedBadge: "Advanced"
-  localNudgeTitle: "Local server ready? Move it to XMCL Together in one click"
-  localNudgeDescription: "Bring your selected server mods, configs, and world straight to the cloud—pay only while playing, no port forwarding needed."
-  localNudgeDescriptionWithAssets: "Ready to migrate: {assets}. Keep your exact setup in the cloud—pay only while playing, no port forwarding needed."
-  localNudgeAction: "Move to XMCL Together"
-  migrationModsShort: "{count} server mods"
-  migrationConfigsShort: "{count} config files"
-  migrationLocalWorldShort: "Local server world"
-  migrationCardTitle: "Local server setup ready to migrate"
-  migrationReadyBadge: "Auto-carry over"
-  migrationModsLabel: "Mods & Runtime"
-  migrationModsSelected: "Using {count} local selected server mods"
-  migrationModsAuto: "Auto-syncing {count} mods (client-only skipped)"
-  migrationConfigsLabel: "Configs & Settings"
-  migrationConfigsSummary: "{count} config files + local server.properties"
-  migrationEulaLabel: "Minecraft EULA"
-  migrationEulaAccepted: "Accepted locally (applied automatically)"
-  migrationEulaAuto: "Applied automatically on cloud launch"
-  migrationIncludeWorldLabel: "Upload local world archive"
-  localServerWorldChoice: "Local server world (server/world · {size})"
-  localSaveWorldChoice: "Instance save: {name} ({size})"
-  linkExistingAndMigrateAction: "Bind & Migrate Now"
-  createDialogMigrationNotice: "Will auto-migrate after creation: {summary}"
-  migrationStepModpack: "Step {step}/{total}: Packing & syncing server mods and configs..."
-  migrationStepWorld: "Step {step}/{total}: Archiving & uploading local world..."
-  migrationComplete: "Local mods & configs migrated! Click Start Server when ready to play."
-  migrationCompleteWithWorld: "Local mods, configs, and world uploaded! Click Start Server to play."
-  startNow: "Start Server"
-  usingLocalModSelection: "Syncing with your {count} locally selected server mods"
-  editLocalModSelection: "Edit Mod Selection"
-  uploadWorld: "Upload Local World"
-  uploadWorldDialogTitle: "Upload Local World to Cloud"
+  syncStopFirstHint: 'Arresta il server prima di ridistribuire le modifiche del modpack.'
+  worldArchiveTitle: 'Archivio mondo cloud'
+  settingsSaved: 'Impostazioni del server salvate.'
+  valuePropAiTroubleshooting: '{count} diagnosi IA gratuite / mese · turni illimitati per caso · extra addebitati dal saldo'
+  quickDiagLabel: 'Diagnostica IA rapida:'
+  quickDiagStartFailed: 'Non si avvia'
+  quickDiagCrash: 'Server bloccato'
+  quickDiagLagConnection: 'Lag / Connessione'
+  quickDiagDiagnoseError: 'Diagnostica con IA'
+  insufficientBalanceError: 'Insufficient balance to start this server. Please add funds first.'
+  topUpNow: 'Top up now'
+  starterPackWaitingTitle: 'Waiting for Waffo payment...'
+  starterPackWaitingHint: 'Complete checkout in your browser. Your server will be created automatically once payment settles.'
+  starterPackReopenCheckout: 'Re-open Checkout'
+  starterPackModeHint: 'Paying via one-step Waffo Starter Pack'
+  walletModeHint: 'Paying from wallet balance ({balance})'
+  useWalletBalance: 'Pay from wallet'
+  useStarterPack: 'Use Starter Pack'
+  starterPackTitle: 'One-Step Starter Pack'
+  starterPackRecommendedBadge: 'Recommended'
+  starterPackDescription: 'Includes your first month base fee plus runtime credit so you can start playing immediately.'
+  starterPackTotalShort: 'Total {total}'
+  hoursShort: 'hrs'
+  payAndCreateServer: 'Pay {total} & Create Server'
+  starterPackFailed: 'Starter Pack payment or server provisioning failed. Please try again.'
+  friendPoolLabel: 'Server Friend Pool'
+  friendPoolShort: 'Friend Pool'
+  friendContributionsTotal: '{amount} from {count} chip-ins'
+  shareChipInLink: 'Share Chip-In Link'
+  copyChipInLink: 'Copy Chip-In Link'
+  rotateChipInLink: 'Rotate Link'
+  disableChipInLink: 'Disable Link'
+  enableChipInLink: 'Enable Chip-In Link'
+  fundingShareTitle: 'Friend Chip-In Link'
+  fundingShareDescription: 'Share this link with friends so they can chip in runtime credit directly to this server.'
+  fundingShareDisabledHint: 'Chip-in link is currently disabled. Enable it to generate a shareable link for your friends.'
+  gracePeriodBanner: 'Low balance grace period — server will auto-stop in {countdown}. Add funds or share the chip-in link to keep playing.'
+  pastDueBanner: 'This server is past due. Add funds to your wallet to restore full access.'
+  advancedBadge: 'Advanced'
+  localNudgeTitle: 'Local server ready? Move it to XMCL Together in one click'
+  localNudgeDescription: 'Bring your selected server mods, configs, and world straight to the cloud—pay only while playing, no port forwarding needed.'
+  localNudgeDescriptionWithAssets: 'Ready to migrate: {assets}. Keep your exact setup in the cloud—pay only while playing, no port forwarding needed.'
+  localNudgeAction: 'Move to XMCL Together'
+  migrationModsShort: '{count} server mods'
+  migrationConfigsShort: '{count} config files'
+  migrationLocalWorldShort: 'Local server world'
+  migrationCardTitle: 'Local server setup ready to migrate'
+  migrationReadyBadge: 'Auto-carry over'
+  migrationModsLabel: 'Mods & Runtime'
+  migrationModsSelected: 'Using {count} local selected server mods'
+  migrationModsAuto: 'Auto-syncing {count} mods (client-only skipped)'
+  migrationConfigsLabel: 'Configs & Settings'
+  migrationConfigsSummary: '{count} config files + local server.properties'
+  migrationEulaLabel: 'Minecraft EULA'
+  migrationEulaAccepted: 'Accepted locally (applied automatically)'
+  migrationEulaAuto: 'Applied automatically on cloud launch'
+  migrationIncludeWorldLabel: 'Upload local world archive'
+  localServerWorldChoice: 'Local server world (server/world · {size})'
+  localSaveWorldChoice: 'Instance save: {name} ({size})'
+  linkExistingAndMigrateAction: 'Bind & Migrate Now'
+  createDialogMigrationNotice: 'Will auto-migrate after creation: {summary}'
+  migrationStepModpack: 'Step {step}/{total}: Packing & syncing server mods and configs...'
+  migrationStepWorld: 'Step {step}/{total}: Archiving & uploading local world...'
+  migrationComplete: 'Local mods & configs migrated! Click Start Server when ready to play.'
+  migrationCompleteWithWorld: 'Local mods, configs, and world uploaded! Click Start Server to play.'
+  startNow: 'Start Server'
+  usingLocalModSelection: 'Syncing with your {count} locally selected server mods'
+  editLocalModSelection: 'Edit Mod Selection'
+  uploadWorld: 'Upload Local World'
+  uploadWorldDialogTitle: 'Upload Local World to Cloud'
   uploadWorldDialogDescription: "Choose a local server world or instance save to archive (.tar.gz) and upload as this server's cloud world."
-  selectLocalWorldLabel: "Local world source"
-  uploadWorldOverwriteWarning: "Uploading will replace the current cloud world snapshot on next start."
-  uploadWorldConfirm: "Archive & Upload"
-  uploadWorldSuccess: "Local world uploaded ({size}). Start the server to play in this world."
-  uploadWorldError: "Failed to upload local world archive. Please try again."
-  uploadWorldRequiresStopped: "Stop the server before uploading a local world archive."
+  selectLocalWorldLabel: 'Local world source'
+  uploadWorldOverwriteWarning: 'Uploading will replace the current cloud world snapshot on next start.'
+  uploadWorldConfirm: 'Archive & Upload'
+  uploadWorldSuccess: 'Local world uploaded ({size}). Start the server to play in this world.'
+  uploadWorldError: 'Failed to upload local world archive. Please try again.'
+  uploadWorldRequiresStopped: 'Stop the server before uploading a local world archive.'
   uploadWorldExceedsQuota: "The archived world exceeds this server's storage quota."
-  uploadWorldRateLimited: "Too many world upload attempts. Please wait a bit before trying again."
+  uploadWorldRateLimited: 'Too many world upload attempts. Please wait a bit before trying again.'
 versionCompatibility:
-  button: "Aggiorna versione di Minecraft"
-  title: "Verifica compatibilità versione MC di destinazione"
-  targetVersion: "Versione Minecraft di destinazione"
-  check: "Verifica"
-  checking: "Verifica compatibilità in corso..."
-  includeDisabled: "Includi elementi disattivati"
-  loaderAvailable: "{loader} {version} supporta {minecraft}"
-  loaderUnavailable: "{loader} non è ancora disponibile per {minecraft}"
-  packCaveat: "La compatibilità si basa sulle versioni dichiarate su Modrinth / CurseForge. Alcuni pacchetti di risorse o shader senza tag di versione minore potrebbero comunque funzionare."
-  empty: "Nessun elemento corrisponde a questo filtro."
-  hint: "Seleziona una versione Minecraft di destinazione e fai clic su Verifica per visualizzare la compatibilità."
-  applyVersion: "Applica alle impostazioni versione"
+  button: 'Aggiorna versione di Minecraft'
+  title: 'Verifica compatibilità versione MC di destinazione'
+  targetVersion: 'Versione Minecraft di destinazione'
+  check: 'Verifica'
+  checking: 'Verifica compatibilità in corso...'
+  includeDisabled: 'Includi elementi disattivati'
+  loaderAvailable: '{loader} {version} supporta {minecraft}'
+  loaderUnavailable: '{loader} non è ancora disponibile per {minecraft}'
+  packCaveat: 'La compatibilità si basa sulle versioni dichiarate su Modrinth / CurseForge. Alcuni pacchetti di risorse o shader senza tag di versione minore potrebbero comunque funzionare.'
+  empty: 'Nessun elemento corrisponde a questo filtro.'
+  hint: 'Seleziona una versione Minecraft di destinazione e fai clic su Verifica per visualizzare la compatibilità.'
+  applyVersion: 'Applica alle impostazioni versione'
   status:
-    all: "Tutti"
-    compatible: "Compatibile"
-    upgradable: "Aggiornamento disponibile"
-    incompatible: "Incompatibile"
-    unknown: "Origine sconosciuta"
+    all: 'Tutti'
+    compatible: 'Compatibile'
+    upgradable: 'Aggiornamento disponibile'
+    incompatible: 'Incompatibile'
+    unknown: 'Origine sconosciuta'
 
 forgeZip:
-  enable: "Indicizza i pacchetti di risorse ZIP"
-  description: "Al prossimo avvio un agente Java creerà un indice in memoria per velocizzare la ricerca delle risorse."
-  unsupported: "Richiede {loader} per Minecraft {versions}"
-
+  enable: 'Indicizza i pacchetti di risorse ZIP'
+  description: 'Al prossimo avvio un agente Java creerà un indice in memoria per velocizzare la ricerca delle risorse.'
+  unsupported: 'Richiede {loader} per Minecraft {versions}'
 
 importServerModpack:
   name: Importa modpack server
-  fromFileSubtitle: "Scegli un file .zip del server"
+  fromFileSubtitle: 'Scegli un file .zip del server'
   unsupportedSource: "Questa origine non supporta l'importazione di pacchetti server."
 
 notifier:
-  more: "{count} notifiche in più"
-  clearAll: "Cancella tutto"
+  more: '{count} notifiche in più'
+  clearAll: 'Cancella tutto'

@@ -199,7 +199,7 @@ backup:
   interval24h: Her 24 saatte bir
   keepCount: Son {count} yedeği sakla
 baseSetting:
-  serverTitle: "Sunucu ayarları"
+  serverTitle: 'Sunucu ayarları'
   title: Instance Ayarları
   info:
     address: Adres
@@ -684,16 +684,16 @@ instanceTemplate:
   ftb: Bu bir FTB mod paketidir
   preview: Mod Paketi Önizlemesi
 instanceUpdate:
-  preserveClientData: "Kişisel istemci ayarlarını ve harita verilerini koru ({count})"
+  preserveClientData: 'Kişisel istemci ayarlarını ve harita verilerini koru ({count})'
   basic: Ayar Güncellemesi
   files: Dosya Güncellemeleri
-  selectionHint: "İşaretlenen dosyalar uygulanır: yeni ve güncellenen dosyalar yüklenir, işaretlenen silmeler yürütülür. İşareti kaldırılan dosyalar atlanır ve mevcut dosyalar korunur."
-  hideKeptFiles: "Korunan dosyaları gizle"
-  showKeptFiles: "Korunan dosyaları göster"
-  addFilesHint: "Yüklenecek yeni ve güncellenen dosyalar"
-  backupFilesHint: "Üzerine yazılmadan veya silinmeden önce yedeklenen dosyalar"
-  removeFilesHint: "Örnektten silinecek dosyalar"
-  keepFilesHint: "Dokunulmadan bırakılacak mevcut dosyalar"
+  selectionHint: 'İşaretlenen dosyalar uygulanır: yeni ve güncellenen dosyalar yüklenir, işaretlenen silmeler yürütülür. İşareti kaldırılan dosyalar atlanır ve mevcut dosyalar korunur.'
+  hideKeptFiles: 'Korunan dosyaları gizle'
+  showKeptFiles: 'Korunan dosyaları göster'
+  addFilesHint: 'Yüklenecek yeni ve güncellenen dosyalar'
+  backupFilesHint: 'Üzerine yazılmadan veya silinmeden önce yedeklenen dosyalar'
+  removeFilesHint: 'Örnektten silinecek dosyalar'
+  keepFilesHint: 'Dokunulmadan bırakılacak mevcut dosyalar'
   loaderChanged: Bu instance'ın mod yükleyicisi değiştirildi. Eski mod yükleyici {modloader} ve yeni mod yükleyici {newModloader}.
   summary: '{add} dosya ekle. {remove} dosya kaldır. {keep} dosyayı tut.'
   title: Instance'ı Güncelle
@@ -934,10 +934,10 @@ minecraftVersion:
 mod:
   disableMultiSelect: Çoklu seçimi devre dışı bırak
   enableMultiSelect: Çoklu seçimi etkinleştir
-  lockVersion: "Sürümü kilitle"
-  unlockVersion: "Sürüm kilidini kaldır"
-  versionLockedTooltip: "Sürüm kilitli ve toplu güncellemelerde atlanacak"
-  lockedSkippedHint: "Sürümü kilitli {count} mod atlandı"
+  lockVersion: 'Sürümü kilitle'
+  unlockVersion: 'Sürüm kilidini kaldır'
+  versionLockedTooltip: 'Sürüm kilitli ve toplu güncellemelerde atlanacak'
+  lockedSkippedHint: 'Sürümü kilitli {count} mod atlandı'
   collapseAllGroups: Tüm grupları daralt
   acceptVersion: Kabul Et {version}
   applyGroupRules: Kaydedilen gruplama kurallarını uygula
@@ -1011,16 +1011,16 @@ modFilter:
   hasUpdateOnly: Sadece güncellemesi olan modları göster
   incompatibleOnly: Sadece uyumsuz veya eksik bağımlılıkları olan modları göster
   unusedOnly: Sadece kullanılmayan kütüphane modlarını göster
-  vendor: "Kaynak"
-  vendorCurseforge: "Yalnızca CurseForge modlarını göster"
-  vendorCurseforgeOnly: "Yalnızca CurseForge kaynaklı modları göster (Modrinth üzerinde yok)"
-  vendorCurseforgeOnlyLabel: "Yalnızca CurseForge"
-  vendorLocal: "Yalnızca yerel veya kaynağı bilinmeyen modları göster"
-  vendorLocalLabel: "Yerel"
-  vendorModrinth: "Yalnızca Modrinth modlarını göster"
+  vendor: 'Kaynak'
+  vendorCurseforge: 'Yalnızca CurseForge modlarını göster'
+  vendorCurseforgeOnly: 'Yalnızca CurseForge kaynaklı modları göster (Modrinth üzerinde yok)'
+  vendorCurseforgeOnlyLabel: 'Yalnızca CurseForge'
+  vendorLocal: 'Yalnızca yerel veya kaynağı bilinmeyen modları göster'
+  vendorLocalLabel: 'Yerel'
+  vendorModrinth: 'Yalnızca Modrinth modlarını göster'
 modInstall:
   updateModLoader: "Mod Loader'ı da güncelle"
-  updateModLoaderCustomVersion: "Bu örnek özel bir sürüm kullandığı için atlandı"
+  updateModLoaderCustomVersion: 'Bu örnek özel bir sürüm kullandığı için atlandı'
   archived: '{name} arşivlendi. {name}, yazar projeyi arşivden çıkarmaya karar vermedikçe daha fazla güncelleme almayacaktır.'
   autoUpgrade:
     description: Minecraft sürümünü değiştirdiniz. Uyumlu modları Minecraft {version} ile eşleşen sürümlere otomatik olarak güncellemek ister misiniz?
@@ -1098,7 +1098,7 @@ modpack:
   modpackVersionHint: Anlamsal sürüm dizesi (örn. 1.0.0). Yama/küçük sürümü artırmak için + kullanın
   modrinthProject: Modrinth projesi
   selectDefaultFiles: Varsayılan dosyaları seç
-  autoSelectServerCompatible: "Sunucu uyumlu dosyaları otomatik seç"
+  autoSelectServerCompatible: 'Sunucu uyumlu dosyaları otomatik seç'
   selectAllFiles: Tüm dosyaları seç
   deselectAllFiles: Tüm dosyaların seçimini kaldır
   bindProject: Projeyi bağla
@@ -1188,8 +1188,8 @@ modpackImportConfirm:
   description: Başlatıcıya bir dosya bıraktığınız algılandı. Bir mod paketini içe aktarmaya mı çalışıyorsunuz?
   title: Bir mod paketini içe aktarmaya mı çalışıyorsunuz?
 modpackUpdateOrCreate:
-  pickTarget: "Veya mevcut bir örneği bu mod paketiyle yerinde güncelleyin:"
-  selectInstance: "Güncellenecek örneği seçin"
+  pickTarget: 'Veya mevcut bir örneği bu mod paketiyle yerinde güncelleyin:'
+  selectInstance: 'Güncellenecek örneği seçin'
   createNew: Yeni oluştur
   description: Bu modpaket için "{name}" adlı bir örnek zaten mevcut. Güncellemek mi yoksa yeni bir tane oluşturmak mı istersiniz?
   title: Örnek zaten mevcut
@@ -1299,7 +1299,7 @@ modrinth:
   downloads: İndirmeler
   environments:
     all: Hepsi
-    curseforgeHint: "Yalnızca Modrinth sonuçlarını etkiler: CurseForge client/sunucu bilgisi sunmaz."
+    curseforgeHint: 'Yalnızca Modrinth sonuçlarını etkiler: CurseForge client/sunucu bilgisi sunmaz.'
     default: Varsayılan
     name: Ortam
     optional: İsteğe Bağlı
@@ -1374,7 +1374,7 @@ multiplayer:
   billing: Faturalandırma
   billingDescription: Aktarma erişimini, Together Home planını ve ödemelerini yönet.
   billingError: Together faturalandırması yüklenemedi. Biraz sonra tekrar dene.
-  topUpBelowMinimum: "Minimum bakiye yükleme tutarı 5,00 $ tutarındadır."
+  topUpBelowMinimum: 'Minimum bakiye yükleme tutarı 5,00 $ tutarındadır.'
   buyTogether: Together satın al
   cancelTogether: Planı iptal et
   checkout: Waffo ödeme sayfasını aç
@@ -1460,33 +1460,33 @@ multiplayer:
   relayAllowanceSummary: Bu dönemde {total} üzerinden {remaining} kaldı
   relayServiceAvailable: XMCL Together röle hizmeti kullanılabilir
   waitingForMaster: Oda yöneticisinin yeniden bağlanması bekleniyor
-  togetherTagline: "Arkadaşlarınla Minecraft oyna"
-  p2pSettingsSubtitle: "WebRTC aktarımı, röle ve yerel port yönlendirme"
-  subscriptionsTitle: "Abonelikler"
-  notSubscribed: "Abone değil"
-  openP2p: "P2P’yi Aç"
-  openServers: "Sunucuları Aç"
-  billingServersCount: "{count} etkin"
-  billingServersMonthlySpend: "{amount} / ay taban + saatlik çalışma faturalandırması"
-  billingServersNone: "Henüz etkin bulut sunucusu yok."
-  billingAiTroubleshootingTitle: "YZ Sorun Giderme"
-  billingAiTroubleshootingRemaining: "{remaining} / {included} ücretsiz hak kaldı"
-  billingAiTroubleshootingHint: "Sorun başına sınırsız tur. Ek sorunlar bakiyenizden ücretlendirilir."
-  p2pQuickDiagLabel: "Hızlı YZ Tanılama:"
-  p2pDiagCantConnect: "P2P Bağlanmıyor"
-  p2pDiagFriendCantJoin: "Arkadaş Katılamıyor"
-  p2pDiagHighPingRelay: "Yüksek Ping / Aktarıcı"
-  billingSourceWaffo: "Waffo Auto-Renew"
-  billingSourceWallet: "Wallet"
-  cancelsAtPeriodEnd: "Cancels at period end"
-  reactivateTogether: "Reactivate"
-  subscribeAutoRenew: "Subscribe ({price}/mo Auto-Renew)"
-  autoRenewMethodsHint: "Card, Apple Pay, or Google Pay. Cancel anytime."
-  oneTimePassLabel: "One-Time Pass"
-  passOptionLabel: "{months} mo · {price}"
-  buyOneTimePassCta: "Buy Pass ({price})"
-  oneTimePassMethodsHint: "Supports WeChat Pay & Card — no $5 wallet minimum."
-  payFromWallet: "Pay from wallet ({price})"
+  togetherTagline: 'Arkadaşlarınla Minecraft oyna'
+  p2pSettingsSubtitle: 'WebRTC aktarımı, röle ve yerel port yönlendirme'
+  subscriptionsTitle: 'Abonelikler'
+  notSubscribed: 'Abone değil'
+  openP2p: 'P2P’yi Aç'
+  openServers: 'Sunucuları Aç'
+  billingServersCount: '{count} etkin'
+  billingServersMonthlySpend: '{amount} / ay taban + saatlik çalışma faturalandırması'
+  billingServersNone: 'Henüz etkin bulut sunucusu yok.'
+  billingAiTroubleshootingTitle: 'YZ Sorun Giderme'
+  billingAiTroubleshootingRemaining: '{remaining} / {included} ücretsiz hak kaldı'
+  billingAiTroubleshootingHint: 'Sorun başına sınırsız tur. Ek sorunlar bakiyenizden ücretlendirilir.'
+  p2pQuickDiagLabel: 'Hızlı YZ Tanılama:'
+  p2pDiagCantConnect: 'P2P Bağlanmıyor'
+  p2pDiagFriendCantJoin: 'Arkadaş Katılamıyor'
+  p2pDiagHighPingRelay: 'Yüksek Ping / Aktarıcı'
+  billingSourceWaffo: 'Waffo Auto-Renew'
+  billingSourceWallet: 'Wallet'
+  cancelsAtPeriodEnd: 'Cancels at period end'
+  reactivateTogether: 'Reactivate'
+  subscribeAutoRenew: 'Subscribe ({price}/mo Auto-Renew)'
+  autoRenewMethodsHint: 'Card, Apple Pay, or Google Pay. Cancel anytime.'
+  oneTimePassLabel: 'One-Time Pass'
+  passOptionLabel: '{months} mo · {price}'
+  buyOneTimePassCta: 'Buy Pass ({price})'
+  oneTimePassMethodsHint: 'Supports WeChat Pay & Card — no $5 wallet minimum.'
+  payFromWallet: 'Pay from wallet ({price})'
 myStuff: Eşyalarım
 natType:
   blocked: Engellendi
@@ -1605,7 +1605,7 @@ save:
   independent: Instance bağımsız kayıtlar klasörü kullanır
   launchOnStartupUnsupported: Minecraft 1.20+ gerektirir. Bu örnek {version} kullanıyor.
   pinnedHeader: 'sabitlendi: {name}'
-  launchTargetHint: "Doğrudan bu dünyada başlar"
+  launchTargetHint: 'Doğrudan bu dünyada başlar'
   launchClient: 'Sabitlemeyi kaldır'
   pinWorld: Başlangıçta bu dünyaya gir
   unpinWorld: Başlangıçta bu dünyaya girme
@@ -1798,15 +1798,15 @@ server:
   expectedVersions: Desteklenen Sürümler
   export: Sunucuyu Dışa Aktar
   exportNoFilesHint: Sunucu dosyası bulunamadı. Bazı dosyalar oluşturmak için sunucuyu yerel olarak bir kez çalıştırabilirsiniz.
-  exportStandaloneHint: "Henüz özel sunucu dosyası yok — dışa aktarma bu örnekteki {count} sunucu uyumlu dosyayı paketleyecek."
+  exportStandaloneHint: 'Henüz özel sunucu dosyası yok — dışa aktarma bu örnekteki {count} sunucu uyumlu dosyayı paketleyecek.'
   exportOption: Sunucu Dışa Aktarma Seçenekleri
   exportSSHAuthenticationFailed: Tüm kimlik doğrulama yöntemleri başarısız oldu. Lütfen kullanıcı adı/şifre veya özel anahtarı kontrol edin.
   exportSSHOptions: SSH Seçenekleri
   exportSSHPrivateKeyPath: SSH Özel Anahtar Yolu
   exportSSHRemotePath: Uzak Sunucu Yolu
   exportToFolder: Klasöre Dışa Aktar
-  exportToZip: "Sunucu ZIP Dışa Aktar"
-  syncMods: "Modları Eşitle"
+  exportToZip: 'Sunucu ZIP Dışa Aktar'
+  syncMods: 'Modları Eşitle'
   filterVersion: Sunucunun yanıt verdiği Minecraft sürümünü filtrele
   host: Ana Bilgisayar
   hostHint: Sunucunun ana bilgisayarı (port ile)
@@ -1939,8 +1939,8 @@ server:
   version: Sunucu Sürümü Gerektiriyor
   versionHint: Ping Atılacak Minecraft Sürümü
   worldPreserve: Hedef dünyayı koru
-  targetTogether: "XMCL Together"
-  targetTogetherHint: "XMCL Together üzerinden yönetilen bulut sunucusu — bu örneğin mod paketini dağıt ve yalnızca çalışırken öde."
+  targetTogether: 'XMCL Together'
+  targetTogetherHint: 'XMCL Together üzerinden yönetilen bulut sunucusu — bu örneğin mod paketini dağıt ve yalnızca çalışırken öde.'
   closeWhileRunningTitle: Sunucu hâlâ çalışıyor
   closeWhileRunningBody: Hâlâ bir özel sunucu çalışıyor. Şimdi çıkarsanız arka planda çalışmaya devam edecek ve Başlatıcı yeniden açıldıktan sonra onu yönetemeyeceksiniz. Elle durdurmanız gerekecek, örneğin sisteminizdeki görev yöneticisiyle.
   closeWhileRunningQuit: Yine de çık
@@ -1949,7 +1949,7 @@ server:
   installPack: 'Sunucuyu kur'
   versionsTab: Sürümler
   upstreamStatusUpToDate: Güncel
-  upstreamStatusUpdateAvailable: "Güncelleme mevcut"
+  upstreamStatusUpdateAvailable: 'Güncelleme mevcut'
   viewVersions: Sürümleri görüntüle
   command: 'Sunucu komutu'
   sendCommand: 'Gönder'
@@ -1964,7 +1964,7 @@ server:
   usageCpu: CPU {percent}
   uptime: Çalışma süresi {uptime}
   usageTitle: Sunucu Kullanımı
-  usageMemory: "{total} belleğin {used} kadarı"
+  usageMemory: '{total} belleğin {used} kadarı'
   iconTitle: Sunucu simgesi
   iconHint: Oyun içi sunucu listesinde simge olarak gösterilir. Sonraki başlatmada server-icon.png olarak oluşturulur. Boşsa instance simgesi kullanılır.
   iconPick: Görsel seç…
@@ -1974,8 +1974,8 @@ server:
   statusOnline: Çevrimiçi
   statusOffline: Çevrimdışı
   statusUnknown: Henüz kontrol edilmedi
-  statusPlayers: "{online}/{max} oyuncu"
-  statusLatency: "{ms} ms"
+  statusPlayers: '{online}/{max} oyuncu'
+  statusLatency: '{ms} ms'
   statusRefresh: Durumu yenile
   processExited: 'Sunucu işlemi sona erdi ({status}).'
   packVersionsHint: 'Sunucu kuruldu ve başlatılmaya hazır.'
@@ -2011,7 +2011,7 @@ setting:
     loadConfirmMessage: Kaydedilmiş bir temayı yüklemek mevcut temayı değiştirir. Gerekirse yedekleyin.
     loadTheme: Tema yükle
   about: Hakkında
-  aboutHint: "Güncelleştirmeleri denetleyin, lisans bilgileri ve katkıda bulunanlar."
+  aboutHint: 'Güncelleştirmeleri denetleyin, lisans bilgileri ve katkıda bulunanlar.'
   advancedJavaOptions: Gelişmiş Java Seçenekleri
   advancedSettings: Gelişmiş Ayarlar
   advancedSettingsHint: Tehlike bölgesi - başlatıcı verilerini sıfırla veya yönet
@@ -2094,7 +2094,7 @@ setting:
   exportSettings: Ayarları Dışa Aktar
   exportSettingsHint: Mevcut ayarlarınızı bir dosyaya kaydedin.
   general: Genel
-  generalHint: "Dil, depolama konumu, silme davranışı, sandbox ve geliştirici seçenekleri."
+  generalHint: 'Dil, depolama konumu, silme davranışı, sandbox ve geliştirici seçenekleri.'
   githubRelease: Github Yayını
   globalJava: Tercih edilen Java
   globalJavaHint: Otomatik modda önce bu Java denenir ve yalnızca oyun sürümüyle uyumlu olmadığında otomatik algılamaya geri dönülür.
@@ -2107,8 +2107,8 @@ setting:
     activeDescription: Bu instance özel bir tema kullanıyor. Global temayı kullanmak için bunu silebilirsiniz.
     description: Bu instance için özel bir tema etkinleştirin. Bu, mevcut global temanın bir kopyasını oluşturacaktır.
     name: Instance Teması
-  java: "Java"
-  javaHint: "Varsayılan Java çalışma zamanı, bellek tahsisi ve JVM argümanları."
+  java: 'Java'
+  javaHint: 'Varsayılan Java çalışma zamanı, bellek tahsisi ve JVM argümanları.'
   javaInstaller:
     noCompatibleBuilds: Uyumlu Java derlemesi bulunamadı.
     retry: Yeniden dene
@@ -2163,8 +2163,8 @@ setting:
   migrateFromOther: Diğer başlatıcıdan içe aktar
   minecraftOptions: Minecraft Seçenekleri
   name: Global Ayar | Global Ayarlar
-  network: "Ağ"
-  networkHint: "İndirme aynaları, proxy ayarları ve eşzamanlı görev sınırları."
+  network: 'Ağ'
+  networkHint: 'İndirme aynaları, proxy ayarları ve eşzamanlı görev sınırları.'
   newsPosition: Haber Bölümünü Taşı
   officialWebsite: Resmi Web Sitesi
   particleMode:
@@ -2174,8 +2174,8 @@ setting:
     remove: Kaldır
     repulse: Püskürt (Repulse)
   particleModeDescription: Parçacık tıklama davranışını seçin.
-  privacyPresence: "Gizlilik ve presence"
-  privacyPresenceDescription: "Cihazınızdan hangi bilgilerin ayrıldığını kontrol edin: telemetri, yayın gizliliği ve Discord Rich Presence."
+  privacyPresence: 'Gizlilik ve presence'
+  privacyPresenceDescription: 'Cihazınızdan hangi bilgilerin ayrıldığını kontrol edin: telemetri, yayın gizliliği ve Discord Rich Presence.'
   quickLaunchSettings: Hızlı Başlatma
   replaceNative: Yerel Kütüphaneleri Değiştir
   replaceNativeDescription: Yerel kütüphaneleri cihazınızın mimarisine uygun olanlarıyla değiştirin. Yalnızca ARM cihazlarda ve yerel kütüphaneleri ARM desteklemeyen 1.19'dan önceki Minecraft sürümleri için gereklidir.
@@ -2240,8 +2240,8 @@ setting:
   sidebarDragNotchHint: Serbestçe taşımak için sürükleyin veya sabitlemek için bir kenara yakın bırakın.
   sidebarSectionTop: Üst Bölüm
   sidebarSectionBottom: Alt Bölüm
-  sidebarSectionEmpty: "Bu bölümde öğe yok."
-  sidebarSectionEmptyTools: "Henüz ek araç etkinleştirilmedi. {tab} sekmesinde etkinleştirin."
+  sidebarSectionEmpty: 'Bu bölümde öğe yok.'
+  sidebarSectionEmptyTools: 'Henüz ek araç etkinleştirilmedi. {tab} sekmesinde etkinleştirin.'
   sidebarMoveUp: Yukarı Taşı
   sidebarMoveDown: Aşağı Taşı
   sidebarSwapSection: Diğer Bölüme Taşı
@@ -2372,25 +2372,25 @@ setting:
   appImageAutoInstall: Çıkışta indirilen güncellemeleri yükle
   appImageExternalUpdateHint: Bir uygulama yöneticisiyle yüklendiyse güncellemeyi oradan yapın ve harici modu koruyun. Aksi halde AppImage dosyasını mevcut yolunda kendiniz değiştirin. XMCL harici modda güncelleme indirmez veya yüklemez; uygulama yöneticisi kayıtlarını ya da masaüstü girişlerini de değiştirmez.
   appImageSelfUpdateHint: Kendi kendine yönetimi yalnızca uygulama yöneticisinin değil, sizin yönettiğiniz bir AppImage için seçin. Yerleşik güncellemeler, dosya adında sürüm numarası bulunmayan mutlak bir AppImage yolu gerektirir (örneğin xmcl.AppImage). Ad 0.73.0 gibi bir sürüm içeriyorsa XMCL'yi kapatın, dosyayı kendiniz yeniden adlandırın, masaüstü girişinizi bu sabit yolu kullanacak şekilde güncelleyin ve uygulamayı yeniden başlatın. O zamana kadar güncellemeler elle yapılmalıdır. XMCL dosyaları sizin için yeniden adlandırmaz. Modu değiştirdikten sonra güncellemeleri tekrar kontrol edin.
-  themeExportZip: ".zip Dışa Aktar"
+  themeExportZip: '.zip Dışa Aktar'
   communityThemes:
-    title: "Topluluk Temaları"
-    description: "XMCL topluluğu tarafından yapılan temaları inceleyin, indirin ve uygulayın."
-    browse: "Temalara Göz At"
-    submit: "Tema Gönder"
-    searchPlaceholder: "Ad, yazar veya etikete göre ara…"
-    allTags: "Tümü"
-    loading: "Temalar yükleniyor…"
-    empty: "Henüz topluluk teması yok."
-    noMatch: "Filtreyle eşleşen tema yok."
-    downloads: "{count} indirme"
-    install: "Yükle ve Uygula"
-    reapply: "Yeniden Uygula"
-    loadFailed: "Temalar yüklenemedi."
-    installFailed: "Tema yüklenemedi."
-    sortDownloads: "En çok indirilen"
-    sortAscending: "A–Z"
-    sortDescending: "Z–A"
+    title: 'Topluluk Temaları'
+    description: 'XMCL topluluğu tarafından yapılan temaları inceleyin, indirin ve uygulayın.'
+    browse: 'Temalara Göz At'
+    submit: 'Tema Gönder'
+    searchPlaceholder: 'Ad, yazar veya etikete göre ara…'
+    allTags: 'Tümü'
+    loading: 'Temalar yükleniyor…'
+    empty: 'Henüz topluluk teması yok.'
+    noMatch: 'Filtreyle eşleşen tema yok.'
+    downloads: '{count} indirme'
+    install: 'Yükle ve Uygula'
+    reapply: 'Yeniden Uygula'
+    loadFailed: 'Temalar yüklenemedi.'
+    installFailed: 'Tema yüklenemedi.'
+    sortDownloads: 'En çok indirilen'
+    sortAscending: 'A–Z'
+    sortDescending: 'Z–A'
 settingLabel:
   global: Global
   globalHint: Bu ayar global ayarı takip edecektir.
@@ -2544,15 +2544,15 @@ shaderPack:
   noPacksInstalled: Hiç gölgelendirici paketiniz yüklü değil.
   'off': Kapalı
   translate:
-    badge: "Çevrildi"
-    dirInstance: "bu örnekte"
-    dirShared: "bu örnekte ve paylaşılan klasörde"
-    shareLinkedHint: "Bu örnek shaderpacks klasörünü zaten paylaşıyor; kopya doğrudan oraya yazılır."
-    shareLocalHint: "İşaretli değil — kopya yalnızca bu örneğin shaderpacks klasörüne kaydedilir."
-    shareNotLinkedHint: "İşaretli — diğer örnekler için paylaşılan klasörde ek bir kopya oluşturulur; bu örnek de onu listelemeye devam eder."
-    shareTitle: "Çevrilmiş shader paketini paylaş"
-    writtenTo: "{dir} konumunda {count} yeni çeviriyle {file} oluşturuldu"
-    disclosure: "Başlatıldığında shader paketindeki eksik dil girdileri yapılandırdığınız yapay zeka sağlayıcısına gönderilir. Orijinal dosya değişmeden kalır. Kullanmak için oyunda çevrilmiş ZIP dosyasını seçin. Tekrar çevirmek aynı adlı kopyanın üzerine yazar."
+    badge: 'Çevrildi'
+    dirInstance: 'bu örnekte'
+    dirShared: 'bu örnekte ve paylaşılan klasörde'
+    shareLinkedHint: 'Bu örnek shaderpacks klasörünü zaten paylaşıyor; kopya doğrudan oraya yazılır.'
+    shareLocalHint: 'İşaretli değil — kopya yalnızca bu örneğin shaderpacks klasörüne kaydedilir.'
+    shareNotLinkedHint: 'İşaretli — diğer örnekler için paylaşılan klasörde ek bir kopya oluşturulur; bu örnek de onu listelemeye devam eder.'
+    shareTitle: 'Çevrilmiş shader paketini paylaş'
+    writtenTo: '{dir} konumunda {count} yeni çeviriyle {file} oluşturuldu'
+    disclosure: 'Başlatıldığında shader paketindeki eksik dil girdileri yapılandırdığınız yapay zeka sağlayıcısına gönderilir. Orijinal dosya değişmeden kalır. Kullanmak için oyunda çevrilmiş ZIP dosyasını seçin. Tekrar çevirmek aynı adlı kopyanın üzerine yazar.'
 shared:
   clear: Temizle
   open: 'Aç'
@@ -2578,8 +2578,8 @@ shared:
   installed: Yüklü
   keepSelected: Seçileni Tut
   manage: Yönet
-  more: "Daha fazla"
-  clearAll: "Tümünü temizle"
+  more: 'Daha fazla'
+  clearAll: 'Tümünü temizle'
   name: İsim
   next: İleri
   'no': Hayır
@@ -2589,7 +2589,7 @@ shared:
   refresh: Yenile
   remove: Kaldır
   search: Aramak
-  select: "Seç"
+  select: 'Seç'
   server: Sunucu
   skipForNow: Şimdilik atla
   upgrade: Yükselt
@@ -2768,9 +2768,9 @@ tutorial:
     javaDescription: Varsayılan Java çalışma zamanını, tercih edilen Java sağlayıcısını, bellek ayırmayı ve JVM başlatma argümanlarını ayarlayın. Buradan farklı sağlayıcılardan Java da yükleyebilirsiniz.
     navDescription: Genel, Görünüm, Genel Oyun Ayarları ve Ağ arasında geçiş yapın.
     generalDescription: "Dili, veri klasörünü, silme davranışını, süreç sandbox'ını ve geliştirici seçeneklerini yapılandırın."
-    agentControlDescription: "MCP sunucusunu etkinleştirin, bağlantı noktasını ve uç noktasını ayarlayın, bir yapay zeka sağlayıcısı bağlayın."
+    agentControlDescription: 'MCP sunucusunu etkinleştirin, bağlantı noktasını ve uç noktasını ayarlayın, bir yapay zeka sağlayıcısı bağlayın.'
     appearanceDescription: Temayı, arka plan görsellerini, vurgu renklerini ve arayüz stilini özelleştirin.
-    backupDescription: "Ayarlarınızın ve örneklerinizin yedeğini alın veya bir dosyadan geri yükleyin."
+    backupDescription: 'Ayarlarınızın ve örneklerinizin yedeğini alın veya bir dosyadan geri yükleyin.'
     globalDescription: Varsayılan Java sürümünü, bellek tahsisini ve JVM argümanlarını belirleyin.
     networkDescription: İndirme yansılarını, proxy ayarlarını ve eşzamanlı görev limitlerini ayarlayın.
     privacyPresenceDescription: "Telemetriyi, yayın modunu ve Discord Rich Presence'i tek yerde yönetin."
@@ -2805,11 +2805,11 @@ upstream:
   serverFile: Sunucu dosyası
   update: Güncelle
 user:
-  demo: "Demo"
-  demoHint: "Bu Microsoft hesabıyla tam sürümü oynamak için Minecraft satın alın. O zamana kadar oyun Demo modunda başlatılacak."
-  demoSubtitle: "Lütfen Minecraft satın alın"
+  demo: 'Demo'
+  demoHint: 'Bu Microsoft hesabıyla tam sürümü oynamak için Minecraft satın alın. O zamana kadar oyun Demo modunda başlatılacak.'
+  demoSubtitle: 'Lütfen Minecraft satın alın'
   demoLoginBody: "Bu Microsoft hesabı Minecraft'a sahip değil. Oyun Demo modunda başlatılacak. Satın aldıktan sonra hesabınızı yenileyerek tam sürümü açabilirsiniz."
-  demoLoginTitle: "Demo Hesapla Giriş Yapıldı"
+  demoLoginTitle: 'Demo Hesapla Giriş Yapıldı'
   accessToken: Erişim Belirteci
   authMode: Yetkilendirme Servisi
   authService: Yetkilendirme Servisi
@@ -2937,45 +2937,45 @@ migrateMinecraft:
 reinstall:
   name: '{version} yeniden kur'
 agent:
-  bubbleQuickReply: "Yanıtla"
-  bubbleQuickReplyPlaceholder: "Hızlı yanıt… (Gönder: Enter, Kapat: Esc)"
-  bubbleQuickReplySend: "Yanıtı gönder"
-  bubbleReply: "Sohbeti aç"
-  createSkinTitle: "Yapay Zeka ile dış görünüm tasarla"
-  createSkinDesc: "İstediğin tarzı anlat veya mevcut görünümünü düzenle — 3B katmanlı Classic (4px) ve Slim (3px) destekli."
-  createSkinCta: "YZ ile tasarla"
-  createSkinPrompt: "Bana özel bir Minecraft oyuncu dış görünümü tasarla. Önce tema, kol modeli (Classic veya Slim), renkler ve kıyafet detaylarını sor."
-  createSkinChipNew: "Yeni görünüm"
-  createSkinChipRemix: "Görünümümü düzenle"
-  createSkinRemixPrompt: "Mevcut Minecraft dış görünümümü yükle, ayrı bir katmanda birlikte yeni kıyafet veya aksesuarlar ekleyelim."
-  createBlueprintTitle: "Yapay Zeka ile şema oluştur"
-  createBlueprintDesc: "Bir ev, kule veya sahne tarif et; YZ önizlenebilir ve dışa aktarılabilir 3B voksel şeması oluştursun."
-  createBlueprintCta: "YZ ile oluştur"
-  createBlueprintPrompt: "Bana özel bir Minecraft voksel yapı şeması oluştur. Önce nasıl bir yapı, tarz ve boyut istediğimi sor."
-  createBlueprintChipHouse: "Sıcak kulübe"
-  createBlueprintHousePrompt: "Eğimli çatılı, fenerli verandalı ve iç mobilyalı sıcak bir ortaçağ ahşap-taş kulübe şeması oluştur."
-  createBlueprintChipTower: "Gözetleme kulesi"
-  createBlueprintTowerPrompt: "Sarmal merdivenli, mazgallı ve parlayan fenerli bir ortaçağ taş gözetleme kulesi şeması oluştur."
-  createResourcePackTitle: "YZ ile model ve doku oluştur"
-  createResourcePackDesc: "Özel 3B bloklar, eşyalar veya yeni dokular tasarla ve etkin kaynak paketi olarak doğrudan dışa aktar."
-  createResourcePackCta: "YZ ile oluştur"
-  createResourcePackPrompt: "3B modeller veya piksel dokular içeren özel bir Minecraft kaynak paketi oluşturmama yardım et. Ne tasarlamak istediğimi sor."
-  createResourcePackChipModel: "Özel 3B eşya"
-  createResourcePackModelPrompt: "Özel bir 3B Minecraft eşya veya blok modeli tasarlayıp bu örnek için kaynak paketi olarak dışa aktar."
-  createResourcePackChipRetexture: "Vanilla yeniden doku"
-  createResourcePackRetexturePrompt: "Mevcut bir vanilla Minecraft bloğunu veya eşyasını inceleyip yeni bir kaynak paketinde yeniden dokulamama yardım et."
-  createDatapackTitle: "YZ ile veri paketi ve yapılar oluştur"
-  createDatapackDesc: "Özel eşyalar, etkileşimli bloklar veya dünyada doğal oluşan yapılar üretip kayıtlı dünyanda etkinleştir."
-  createDatapackCta: "YZ ile oluştur"
-  createDatapackPrompt: "Dünyam için özel bir Minecraft veri paketi veya yapı oluşturmama yardım et. Hangi özelliği veya yapıyı istediğimi sor."
-  createDatapackChipItem: "Özel eşya ve tarif"
-  createDatapackItemPrompt: "Dünyam için özel 3B modelli bir eşya ve üretim tarifi içeren veri paketi oluştur."
-  createDatapackChipStructure: "Doğal yapı"
-  createDatapackStructurePrompt: "Bir yapı şeması oluştur ve dünyamda doğal olarak oluşan bir veri paketi yapısı haline getir."
-  preview3dBlock: "Blok"
-  preview3dGui: "GUI"
-  preview3dThirdPerson: "3. Şahıs"
-  preview3dFirstPerson: "1. Şahıs"
+  bubbleQuickReply: 'Yanıtla'
+  bubbleQuickReplyPlaceholder: 'Hızlı yanıt… (Gönder: Enter, Kapat: Esc)'
+  bubbleQuickReplySend: 'Yanıtı gönder'
+  bubbleReply: 'Sohbeti aç'
+  createSkinTitle: 'Yapay Zeka ile dış görünüm tasarla'
+  createSkinDesc: 'İstediğin tarzı anlat veya mevcut görünümünü düzenle — 3B katmanlı Classic (4px) ve Slim (3px) destekli.'
+  createSkinCta: 'YZ ile tasarla'
+  createSkinPrompt: 'Bana özel bir Minecraft oyuncu dış görünümü tasarla. Önce tema, kol modeli (Classic veya Slim), renkler ve kıyafet detaylarını sor.'
+  createSkinChipNew: 'Yeni görünüm'
+  createSkinChipRemix: 'Görünümümü düzenle'
+  createSkinRemixPrompt: 'Mevcut Minecraft dış görünümümü yükle, ayrı bir katmanda birlikte yeni kıyafet veya aksesuarlar ekleyelim.'
+  createBlueprintTitle: 'Yapay Zeka ile şema oluştur'
+  createBlueprintDesc: 'Bir ev, kule veya sahne tarif et; YZ önizlenebilir ve dışa aktarılabilir 3B voksel şeması oluştursun.'
+  createBlueprintCta: 'YZ ile oluştur'
+  createBlueprintPrompt: 'Bana özel bir Minecraft voksel yapı şeması oluştur. Önce nasıl bir yapı, tarz ve boyut istediğimi sor.'
+  createBlueprintChipHouse: 'Sıcak kulübe'
+  createBlueprintHousePrompt: 'Eğimli çatılı, fenerli verandalı ve iç mobilyalı sıcak bir ortaçağ ahşap-taş kulübe şeması oluştur.'
+  createBlueprintChipTower: 'Gözetleme kulesi'
+  createBlueprintTowerPrompt: 'Sarmal merdivenli, mazgallı ve parlayan fenerli bir ortaçağ taş gözetleme kulesi şeması oluştur.'
+  createResourcePackTitle: 'YZ ile model ve doku oluştur'
+  createResourcePackDesc: 'Özel 3B bloklar, eşyalar veya yeni dokular tasarla ve etkin kaynak paketi olarak doğrudan dışa aktar.'
+  createResourcePackCta: 'YZ ile oluştur'
+  createResourcePackPrompt: '3B modeller veya piksel dokular içeren özel bir Minecraft kaynak paketi oluşturmama yardım et. Ne tasarlamak istediğimi sor.'
+  createResourcePackChipModel: 'Özel 3B eşya'
+  createResourcePackModelPrompt: 'Özel bir 3B Minecraft eşya veya blok modeli tasarlayıp bu örnek için kaynak paketi olarak dışa aktar.'
+  createResourcePackChipRetexture: 'Vanilla yeniden doku'
+  createResourcePackRetexturePrompt: 'Mevcut bir vanilla Minecraft bloğunu veya eşyasını inceleyip yeni bir kaynak paketinde yeniden dokulamama yardım et.'
+  createDatapackTitle: 'YZ ile veri paketi ve yapılar oluştur'
+  createDatapackDesc: 'Özel eşyalar, etkileşimli bloklar veya dünyada doğal oluşan yapılar üretip kayıtlı dünyanda etkinleştir.'
+  createDatapackCta: 'YZ ile oluştur'
+  createDatapackPrompt: 'Dünyam için özel bir Minecraft veri paketi veya yapı oluşturmama yardım et. Hangi özelliği veya yapıyı istediğimi sor.'
+  createDatapackChipItem: 'Özel eşya ve tarif'
+  createDatapackItemPrompt: 'Dünyam için özel 3B modelli bir eşya ve üretim tarifi içeren veri paketi oluştur.'
+  createDatapackChipStructure: 'Doğal yapı'
+  createDatapackStructurePrompt: 'Bir yapı şeması oluştur ve dünyamda doğal olarak oluşan bir veri paketi yapısı haline getir.'
+  preview3dBlock: 'Blok'
+  preview3dGui: 'GUI'
+  preview3dThirdPerson: '3. Şahıs'
+  preview3dFirstPerson: '1. Şahıs'
   accessRequiredHint: Yerleşik temsilciyi kullanmak için XMCL’ye abone olun veya ayarlarda kendi yapay zeka sağlayıcınızı yapılandırın.
   subscribeXmcl: XMCL’ye abone ol
   callingTool: '{name} çağrılıyor…'
@@ -3033,7 +3033,7 @@ agent:
     resourcepack: kaynak paketi
     shader: gölgelendirici paketi
   marketResultCount: '{count} sonuç'
-  aiBalanceInsufficient: "Ek yapay zeka sorun giderme için XMCL Together bakiyeniz yetersiz. Çok Oyunculu → Faturalandırma bölümünden bakiye yükleyin."
+  aiBalanceInsufficient: 'Ek yapay zeka sorun giderme için XMCL Together bakiyeniz yetersiz. Çok Oyunculu → Faturalandırma bölümünden bakiye yükleyin.'
 minecraftFriends:
   accept: Kabul Et
   add: Arkadaş ekle
@@ -3570,335 +3570,334 @@ shareProfile:
   overwriteWithCurrent: '"{name}" ile güncelle'
   listFailed: 'Paylaşılan profilleriniz yüklenemedi.'
 dedicatedServer:
-  remoteModsCount: "{count} CDN modu"
-  bundleSize: "Hafif paket {size}"
-  syncModpack: "Mod paketini dağıt"
-  syncDone: "Eşitlendi: {remote} CDN modu (sunucu indirir) · {bundled} paketli dosya ({size})."
-  syncError: "Mod paketi özel sunucuya dağıtılamadı."
-  tabTitle: "Özel Sunucular"
-  title: "Özel Sunucular"
-  previewBadge: "Önizleme"
-  description: "Grubun oynarken özel bir bulut VM başlat, durdurduğunda dünyayı yedekle ve saatlik ücretlendirmeyi duraklat."
-  availableOffers: "Mevcut özel planlar"
-  perMonth: "/ ay"
-  perHourShort: "/sa"
-  hourlyRate: "+ {hourly} / çalışma saati · başlatma başına en az {hours} sa"
-  weeklyValuePitch: "Haftada {hours} sa oyna — ayda sadece ~{price}"
-  valuePropEyebrow: "Oynadığın Kadar Öde"
-  valuePropTitle: "Yalnızca gerçekten oynadığın saatler için öde"
-  valuePropDescription: "Kimse çevrimiçi değilken bile 7/24 ücret alan geleneksel aylık sunucu sağlayıcılarının aksine, düşük aylık taban ücret dünyanı güvenle saklar ve saatlik ücret yalnızca oynarken işler — haftada birkaç saat için çok daha ekonomik."
-  valuePropStart: "İstediğinde başlat"
-  valuePropPause: "Otomatik duraklat ve ücreti durdur"
-  valuePropWorld: "Dünya güvenle saklanır"
-  weeklySavings: "Tipik aylık sunuculara göre ayda ~{savings} tasarruf"
-  tierPitchCamp: "Arkadaş grupları için Vanilla ve hafif-orta mod paketleri"
-  tierPitchLodge: "Yaygın mod paketleri için dengeli performans"
-  tierPitchVillage: "Ağır mod paketleri ve kalabalık gruplar için geniş kapasite"
-  tierRecommendedBadge: "En popüler"
-  lodgeBrandTitle: "Together Lodge"
-  lodgeBrandSubtitle: "Pay-as-you-play dedicated cloud server with saved worlds & one-click modpack deployment."
-  expectedPlayersLabel: "Expected players"
-  expectedPlayersHint: "Pick your group size — specs scale automatically."
-  expectedPlayersRange: "{range} players"
-  playerTierCampShort: "Vanilla & light mods"
-  playerTierLodgeShort: "Modded & standard"
-  playerTierVillageShort: "Heavy modpacks"
-  viewDistanceReady: "Up to {chunks}-chunk view"
-  maxPlayersReady: "Up to {count} max slots"
-  selectLodgeCta: "Configure Together Lodge"
-  namePlaceholder: "Sunucu adı (isteğe bağlı)"
-  create: "Sunucu oluştur"
-  start: "Sunucuyu başlat"
-  stop: "Durdur ve kaydet"
-  generation: "Nesil {count}"
-  address: "Sunucu adresi"
-  lastSaved: "Son dünya yedeği: {size} · {time}"
-  noSnapshotYet: "İlk başlatmada yeni bir dünya oluşturulacaktır."
-  signInRequired: "Özel sunucuları yönetmek için XMCL hesabınla giriş yap."
-  unavailable: "Bu API ortamında özel sunucular etkin değil."
-  loadError: "Özel sunucular yüklenemedi."
-  createError: "Özel sunucu oluşturulamadı."
-  startError: "Özel sunucu başlatılamadı."
-  startRateLimited: "Çok fazla sunucu başlatma denemesi. Lütfen birkaç dakika bekleyip tekrar deneyin."
-  stopError: "Özel sunucu durdurulamadı."
+  remoteModsCount: '{count} CDN modu'
+  bundleSize: 'Hafif paket {size}'
+  syncModpack: 'Mod paketini dağıt'
+  syncDone: 'Eşitlendi: {remote} CDN modu (sunucu indirir) · {bundled} paketli dosya ({size}).'
+  syncError: 'Mod paketi özel sunucuya dağıtılamadı.'
+  tabTitle: 'Özel Sunucular'
+  title: 'Özel Sunucular'
+  previewBadge: 'Önizleme'
+  description: 'Grubun oynarken özel bir bulut VM başlat, durdurduğunda dünyayı yedekle ve saatlik ücretlendirmeyi duraklat.'
+  availableOffers: 'Mevcut özel planlar'
+  perMonth: '/ ay'
+  perHourShort: '/sa'
+  hourlyRate: '+ {hourly} / çalışma saati · başlatma başına en az {hours} sa'
+  weeklyValuePitch: 'Haftada {hours} sa oyna — ayda sadece ~{price}'
+  valuePropEyebrow: 'Oynadığın Kadar Öde'
+  valuePropTitle: 'Yalnızca gerçekten oynadığın saatler için öde'
+  valuePropDescription: 'Kimse çevrimiçi değilken bile 7/24 ücret alan geleneksel aylık sunucu sağlayıcılarının aksine, düşük aylık taban ücret dünyanı güvenle saklar ve saatlik ücret yalnızca oynarken işler — haftada birkaç saat için çok daha ekonomik.'
+  valuePropStart: 'İstediğinde başlat'
+  valuePropPause: 'Otomatik duraklat ve ücreti durdur'
+  valuePropWorld: 'Dünya güvenle saklanır'
+  weeklySavings: 'Tipik aylık sunuculara göre ayda ~{savings} tasarruf'
+  tierPitchCamp: 'Arkadaş grupları için Vanilla ve hafif-orta mod paketleri'
+  tierPitchLodge: 'Yaygın mod paketleri için dengeli performans'
+  tierPitchVillage: 'Ağır mod paketleri ve kalabalık gruplar için geniş kapasite'
+  tierRecommendedBadge: 'En popüler'
+  lodgeBrandTitle: 'Together Lodge'
+  lodgeBrandSubtitle: 'Pay-as-you-play dedicated cloud server with saved worlds & one-click modpack deployment.'
+  expectedPlayersLabel: 'Expected players'
+  expectedPlayersHint: 'Pick your group size — specs scale automatically.'
+  expectedPlayersRange: '{range} players'
+  playerTierCampShort: 'Vanilla & light mods'
+  playerTierLodgeShort: 'Modded & standard'
+  playerTierVillageShort: 'Heavy modpacks'
+  viewDistanceReady: 'Up to {chunks}-chunk view'
+  maxPlayersReady: 'Up to {count} max slots'
+  selectLodgeCta: 'Configure Together Lodge'
+  namePlaceholder: 'Sunucu adı (isteğe bağlı)'
+  create: 'Sunucu oluştur'
+  start: 'Sunucuyu başlat'
+  stop: 'Durdur ve kaydet'
+  generation: 'Nesil {count}'
+  address: 'Sunucu adresi'
+  lastSaved: 'Son dünya yedeği: {size} · {time}'
+  noSnapshotYet: 'İlk başlatmada yeni bir dünya oluşturulacaktır.'
+  signInRequired: 'Özel sunucuları yönetmek için XMCL hesabınla giriş yap.'
+  unavailable: 'Bu API ortamında özel sunucular etkin değil.'
+  loadError: 'Özel sunucular yüklenemedi.'
+  createError: 'Özel sunucu oluşturulamadı.'
+  startError: 'Özel sunucu başlatılamadı.'
+  startRateLimited: 'Çok fazla sunucu başlatma denemesi. Lütfen birkaç dakika bekleyip tekrar deneyin.'
+  stopError: 'Özel sunucu durdurulamadı.'
   stage:
-    idle: "Duraklatıldı"
-    creating: "VM oluşturuluyor"
-    bootstrapping: "Çalışma ortamı kuruluyor"
-    enrolled: "Minecraft başlatılıyor"
-    ready: "Çevrimiçi"
-    stopping: "Durduruluyor ve kaydediliyor"
-    saved: "VM serbest bırakılıyor"
-    releasing: "Ücretlendirme tamamlanıyor"
-    released: "Duraklatıldı"
-    failed: "İlgi gerekiyor"
+    idle: 'Duraklatıldı'
+    creating: 'VM oluşturuluyor'
+    bootstrapping: 'Çalışma ortamı kuruluyor'
+    enrolled: 'Minecraft başlatılıyor'
+    ready: 'Çevrimiçi'
+    stopping: 'Durduruluyor ve kaydediliyor'
+    saved: 'VM serbest bırakılıyor'
+    releasing: 'Ücretlendirme tamamlanıyor'
+    released: 'Duraklatıldı'
+    failed: 'İlgi gerekiyor'
   stageHint:
-    idle: "Dünya bulutta güvenle saklanıyor. Saatlik ücretlendirme duraklatıldı."
-    creating: "Seçilen bölgede özel bir bulut VM tahsis ediliyor…"
-    bootstrapping: "Güvenli çalışma ortamı ve sunucu aracısı kurulup doğrulanıyor…"
-    enrolled: "Sunucu dosyaları yükleniyor ve son dünya yedeği geri yükleniyor…"
-    ready: "Özel sunucun çevrimiçi. Minecraft’ta katılmak için aşağıdaki adresi kopyala."
-    stopping: "Minecraft güvenli biçimde kapatılıyor ve doğrulanmış yedek yükleniyor…"
-    saved: "Dünya yedeği doğrulandı. Bulut VM serbest bırakılıyor…"
-    releasing: "VM serbest bırakma onaylanıyor ve çalışma süresi hesaplanıyor…"
-    released: "Dünya bulutta güvenle saklanıyor. Saatlik ücretlendirme duraklatıldı."
-    failed: "Başlatma tamamlanamadı. Hazır olmadan önce ayrılan tutar otomatik iade edilir."
-  regionLabel: "Sunucu bölgesi"
-  nearestBadge: "En yakın"
-  autoSelectedNearest: "En yakın bölge otomatik seçildi"
-  switchToNearest: "En yakına geç ({region})"
-  regionMapHint: "En düşük gecikme için oyuncularına yakın bir bölge seç."
-  comingSoon: "Yakında"
-  regionUnavailableHint: "Bu bölge hazırlanıyor ve yakında açılacak."
-  myServers: "Sunucularım"
-  railSummaryTitle: "Sunucu özeti"
-  railActiveCount: "Çalışıyor"
-  railRunningRatio: "{running} / {total}"
-  railMonthlyBase: "Aylık taban"
-  railRunningHourly: "Mevcut ücret"
-  railTopUpOrBilling: "Bakiye Yükle / Faturalandırma"
-  cpuLabel: "CPU"
-  memoryLabel: "RAM"
-  storageQuota: "{size} GiB dünya depolama alanı"
-  selectPlan: "Plan seç"
-  createDialogTitle: "Sunucunu yapılandır"
-  nameLabel: "Sunucu adı"
-  subdomainLabel: "Sunucu alan adı"
-  subdomainPlaceholder: "sunucun"
-  subdomainDialogHint: "Sunucu çevrimiçi olur olmaz arkadaşların bu adresle katılabilir."
-  subdomainEdit: "Alan adını düzenle"
-  subdomainSet: "Alan adı belirle"
-  subdomainSave: "Kaydet"
-  subdomainCancel: "İptal"
-  subdomainTaken: "Bu alt alan adı zaten alınmış (ilk gelen alır). Lütfen başka bir tane seç."
-  subdomainReserved: "Bu alt alan adı ayrılmış. Lütfen başka bir tane seç."
-  subdomainInvalid: "Alt alan adı küçük harf, rakam veya tire içeren 3–32 karakter olmalıdır."
-  subdomainUpdateError: "Sunucu alan adı güncellenemedi."
-  connectionAddressLabel: "Sunucu adresi / IP"
-  addressPendingHint: "Henüz özel alan adı ayarlanmadı — başlatıldığında bir IP görünür veya şimdi sabit bir alan adı belirle."
-  directIpShort: "Doğrudan IP:"
-  signInTitle: "XMCL Together’a giriş yap"
-  goToTogether: "Together’a git"
-  deployInstanceTitle: "Bu örneği XMCL Together üzerinde dağıt"
-  deployInstanceDescription: "Özel bir bulut sunucusu oluşturmak ve bu örneğin mod paketini doğrudan dağıtmak için bir plan seçin."
-  linkExistingServer: "Veya atanmamış mevcut bir sunucuyu bağlayın:"
-  linkExistingServerAction: "Sunucuyu bağla"
-  unbindInstance: "Örnekten bağlantıyı kaldır"
-  selectServer: "Sunucu seç"
-  manageInTogether: "Together’da yönet"
-  configureInInstance: "Örnekte yapılandır"
-  console: "Konsol"
-  consoleTitle: "Canlı Konsol"
-  onlineCount: "{count} çevrimiçi"
-  onlinePlayersLabel: "Çevrimiçi oyuncular:"
-  consoleLoading: "Sunucu günlükleri yükleniyor…"
-  consoleEmpty: "Henüz konsol çıktısı yok."
-  consoleQuickCommands: "Hızlı:"
-  consoleCommandPlaceholder: "Komut girin (örn. /op <oyuncu>, /whitelist add <oyuncu>, /say …)"
-  consoleSend: "Gönder"
-  consoleLoadError: "Konsol günlükleri yüklenemedi."
-  consoleCommandSent: "Komut gönderildi: {command}"
-  consoleCommandError: "Komut gönderilemedi."
-  inspectLogs: "Günlükleri incele"
-  settings: "Ayarlar"
-  settingsTitle: "Sunucu ayarları"
-  settingsNextStartHint: "Oynanış özelliklerindeki değişiklikler sunucu bir sonraki başlatıldığında uygulanır."
-  settingsSave: "Ayarları kaydet"
-  settingsSaveError: "Sunucu ayarları kaydedilemedi."
-  idleAutoStopLabel: "Boşta otomatik durdurma (dakika)"
-  idleAutoStopHint: "Kimse yokken sunucuyu otomatik durdurur ve dünyayı kaydeder. Kapatmak için 0 girin."
-  idleAutoStopOff: "Kapalı"
-  idleAutoStopPreset: "{minutes} dk"
-  motdLabel: "MOTD"
-  motdPlaceholder: "Bir Minecraft Sunucusu"
-  maxPlayersLabel: "Maks. oyuncu"
-  viewDistanceLabel: "Görüş mesafesi"
-  difficultyLabel: "Zorluk"
-  gamemodeLabel: "Oyun modu"
-  onlineModeLabel: "Çevrimiçi mod"
-  pvpLabel: "PvP"
-  whitelistLabel: "Beyaz liste"
+    idle: 'Dünya bulutta güvenle saklanıyor. Saatlik ücretlendirme duraklatıldı.'
+    creating: 'Seçilen bölgede özel bir bulut VM tahsis ediliyor…'
+    bootstrapping: 'Güvenli çalışma ortamı ve sunucu aracısı kurulup doğrulanıyor…'
+    enrolled: 'Sunucu dosyaları yükleniyor ve son dünya yedeği geri yükleniyor…'
+    ready: 'Özel sunucun çevrimiçi. Minecraft’ta katılmak için aşağıdaki adresi kopyala.'
+    stopping: 'Minecraft güvenli biçimde kapatılıyor ve doğrulanmış yedek yükleniyor…'
+    saved: 'Dünya yedeği doğrulandı. Bulut VM serbest bırakılıyor…'
+    releasing: 'VM serbest bırakma onaylanıyor ve çalışma süresi hesaplanıyor…'
+    released: 'Dünya bulutta güvenle saklanıyor. Saatlik ücretlendirme duraklatıldı.'
+    failed: 'Başlatma tamamlanamadı. Hazır olmadan önce ayrılan tutar otomatik iade edilir.'
+  regionLabel: 'Sunucu bölgesi'
+  nearestBadge: 'En yakın'
+  autoSelectedNearest: 'En yakın bölge otomatik seçildi'
+  switchToNearest: 'En yakına geç ({region})'
+  regionMapHint: 'En düşük gecikme için oyuncularına yakın bir bölge seç.'
+  comingSoon: 'Yakında'
+  regionUnavailableHint: 'Bu bölge hazırlanıyor ve yakında açılacak.'
+  myServers: 'Sunucularım'
+  railSummaryTitle: 'Sunucu özeti'
+  railActiveCount: 'Çalışıyor'
+  railRunningRatio: '{running} / {total}'
+  railMonthlyBase: 'Aylık taban'
+  railRunningHourly: 'Mevcut ücret'
+  railTopUpOrBilling: 'Bakiye Yükle / Faturalandırma'
+  cpuLabel: 'CPU'
+  memoryLabel: 'RAM'
+  storageQuota: '{size} GiB dünya depolama alanı'
+  selectPlan: 'Plan seç'
+  createDialogTitle: 'Sunucunu yapılandır'
+  nameLabel: 'Sunucu adı'
+  subdomainLabel: 'Sunucu alan adı'
+  subdomainPlaceholder: 'sunucun'
+  subdomainDialogHint: 'Sunucu çevrimiçi olur olmaz arkadaşların bu adresle katılabilir.'
+  subdomainEdit: 'Alan adını düzenle'
+  subdomainSet: 'Alan adı belirle'
+  subdomainSave: 'Kaydet'
+  subdomainCancel: 'İptal'
+  subdomainTaken: 'Bu alt alan adı zaten alınmış (ilk gelen alır). Lütfen başka bir tane seç.'
+  subdomainReserved: 'Bu alt alan adı ayrılmış. Lütfen başka bir tane seç.'
+  subdomainInvalid: 'Alt alan adı küçük harf, rakam veya tire içeren 3–32 karakter olmalıdır.'
+  subdomainUpdateError: 'Sunucu alan adı güncellenemedi.'
+  connectionAddressLabel: 'Sunucu adresi / IP'
+  addressPendingHint: 'Henüz özel alan adı ayarlanmadı — başlatıldığında bir IP görünür veya şimdi sabit bir alan adı belirle.'
+  directIpShort: 'Doğrudan IP:'
+  signInTitle: 'XMCL Together’a giriş yap'
+  goToTogether: 'Together’a git'
+  deployInstanceTitle: 'Bu örneği XMCL Together üzerinde dağıt'
+  deployInstanceDescription: 'Özel bir bulut sunucusu oluşturmak ve bu örneğin mod paketini doğrudan dağıtmak için bir plan seçin.'
+  linkExistingServer: 'Veya atanmamış mevcut bir sunucuyu bağlayın:'
+  linkExistingServerAction: 'Sunucuyu bağla'
+  unbindInstance: 'Örnekten bağlantıyı kaldır'
+  selectServer: 'Sunucu seç'
+  manageInTogether: 'Together’da yönet'
+  configureInInstance: 'Örnekte yapılandır'
+  console: 'Konsol'
+  consoleTitle: 'Canlı Konsol'
+  onlineCount: '{count} çevrimiçi'
+  onlinePlayersLabel: 'Çevrimiçi oyuncular:'
+  consoleLoading: 'Sunucu günlükleri yükleniyor…'
+  consoleEmpty: 'Henüz konsol çıktısı yok.'
+  consoleQuickCommands: 'Hızlı:'
+  consoleCommandPlaceholder: 'Komut girin (örn. /op <oyuncu>, /whitelist add <oyuncu>, /say …)'
+  consoleSend: 'Gönder'
+  consoleLoadError: 'Konsol günlükleri yüklenemedi.'
+  consoleCommandSent: 'Komut gönderildi: {command}'
+  consoleCommandError: 'Komut gönderilemedi.'
+  inspectLogs: 'Günlükleri incele'
+  settings: 'Ayarlar'
+  settingsTitle: 'Sunucu ayarları'
+  settingsNextStartHint: 'Oynanış özelliklerindeki değişiklikler sunucu bir sonraki başlatıldığında uygulanır.'
+  settingsSave: 'Ayarları kaydet'
+  settingsSaveError: 'Sunucu ayarları kaydedilemedi.'
+  idleAutoStopLabel: 'Boşta otomatik durdurma (dakika)'
+  idleAutoStopHint: 'Kimse yokken sunucuyu otomatik durdurur ve dünyayı kaydeder. Kapatmak için 0 girin.'
+  idleAutoStopOff: 'Kapalı'
+  idleAutoStopPreset: '{minutes} dk'
+  motdLabel: 'MOTD'
+  motdPlaceholder: 'Bir Minecraft Sunucusu'
+  maxPlayersLabel: 'Maks. oyuncu'
+  viewDistanceLabel: 'Görüş mesafesi'
+  difficultyLabel: 'Zorluk'
+  gamemodeLabel: 'Oyun modu'
+  onlineModeLabel: 'Çevrimiçi mod'
+  pvpLabel: 'PvP'
+  whitelistLabel: 'Beyaz liste'
   difficulty:
-    peaceful: "Barışçıl"
-    easy: "Kolay"
-    normal: "Normal"
-    hard: "Zor"
+    peaceful: 'Barışçıl'
+    easy: 'Kolay'
+    normal: 'Normal'
+    hard: 'Zor'
   gamemode:
-    survival: "Hayatta Kalma"
-    creative: "Yaratıcı"
-    adventure: "Macera"
-    spectator: "İzleyici"
-  downloadWorld: "Dünyayı indir"
-  downloadWorldError: "Dünya indirme bağlantısı oluşturulamadı."
-  downloadWorldRateLimited: "Çok fazla dünya indirme isteği. Lütfen birkaç dakika bekleyip tekrar deneyin."
-  resetWorld: "Dünyayı sıfırla"
-  resetWorldConfirmTitle: "Sunucu dünyası sıfırlansın mı?"
-  resetWorldConfirmBody: "Bu işlem \"{name}\" için arşivlenmiş dünya yedeğini siler. Bir sonraki başlatmada yeni bir dünya oluşturulur."
-  resetWorldConfirmAction: "Dünyayı sıfırla"
-  resetWorldError: "Sunucu dünyası sıfırlanamadı."
-  cancelServer: "Sunucuyu iptal et"
-  cancelServerConfirmTitle: "Bu sunucu iptal edilsin mi?"
-  cancelServerConfirmBody: "Bu işlem \"{name}\" sunucusunu kalıcı olarak iptal eder ve yinelenen temel ücretlendirmeyi durdurur."
-  cancelServerConfirmAction: "Sunucuyu iptal et"
-  cancelServerError: "Sunucu iptal edilemedi."
-  skippedClientMods: "Yalnızca istemci tarafı {count} mod otomatik olarak hariç tutuldu: {mods}"
-  moreActions: "Diğer işlemler"
-  progressStartingTitle: "Bulut sunucusu başlatılıyor"
-  progressStoppingTitle: "Durduruluyor ve dünya arşivleniyor"
-  elapsedLabel: "Geçen süre {time}"
-  stepProvisionHost: "Sunucu hazırla"
-  stepProvisionHostSub: "Kapsayıcı ve IP ayrılıyor"
-  stepSyncFiles: "Dosyaları eşitle"
-  stepSyncFilesSub: "Mod paketi ve dünya arşivi"
+    survival: 'Hayatta Kalma'
+    creative: 'Yaratıcı'
+    adventure: 'Macera'
+    spectator: 'İzleyici'
+  downloadWorld: 'Dünyayı indir'
+  downloadWorldError: 'Dünya indirme bağlantısı oluşturulamadı.'
+  downloadWorldRateLimited: 'Çok fazla dünya indirme isteği. Lütfen birkaç dakika bekleyip tekrar deneyin.'
+  resetWorld: 'Dünyayı sıfırla'
+  resetWorldConfirmTitle: 'Sunucu dünyası sıfırlansın mı?'
+  resetWorldConfirmBody: 'Bu işlem "{name}" için arşivlenmiş dünya yedeğini siler. Bir sonraki başlatmada yeni bir dünya oluşturulur.'
+  resetWorldConfirmAction: 'Dünyayı sıfırla'
+  resetWorldError: 'Sunucu dünyası sıfırlanamadı.'
+  cancelServer: 'Sunucuyu iptal et'
+  cancelServerConfirmTitle: 'Bu sunucu iptal edilsin mi?'
+  cancelServerConfirmBody: 'Bu işlem "{name}" sunucusunu kalıcı olarak iptal eder ve yinelenen temel ücretlendirmeyi durdurur.'
+  cancelServerConfirmAction: 'Sunucuyu iptal et'
+  cancelServerError: 'Sunucu iptal edilemedi.'
+  skippedClientMods: 'Yalnızca istemci tarafı {count} mod otomatik olarak hariç tutuldu: {mods}'
+  moreActions: 'Diğer işlemler'
+  progressStartingTitle: 'Bulut sunucusu başlatılıyor'
+  progressStoppingTitle: 'Durduruluyor ve dünya arşivleniyor'
+  elapsedLabel: 'Geçen süre {time}'
+  stepProvisionHost: 'Sunucu hazırla'
+  stepProvisionHostSub: 'Kapsayıcı ve IP ayrılıyor'
+  stepSyncFiles: 'Dosyaları eşitle'
+  stepSyncFilesSub: 'Mod paketi ve dünya arşivi'
   stepBootMinecraft: "Minecraft'ı başlat"
-  stepBootMinecraftSub: "Modlar ve yığınlar yükleniyor"
-  stepBindDomain: "Alan adını bağla"
-  stepBindDomainSub: "DNS kaydı güncelleniyor"
-  stepSaveWorld: "Dünyayı kaydet"
-  stepSaveWorldSub: "Yığınlar yazılıyor ve yükleniyor"
-  stepVerifyArchive: "Arşivi doğrula"
-  stepVerifyArchiveSub: "SHA-256 bütünlüğü denetleniyor"
-  stepReleaseHost: "Sunucuyu serbest bırak"
-  stepReleaseHostSub: "Bulut kapsayıcısı siliniyor"
-  stepSettleBilling: "Faturalandırmayı kapat"
-  stepSettleBillingSub: "Saatlik ücretlendirme duraklatılıyor"
-  showDirectIp: "Yedek IP"
+  stepBootMinecraftSub: 'Modlar ve yığınlar yükleniyor'
+  stepBindDomain: 'Alan adını bağla'
+  stepBindDomainSub: 'DNS kaydı güncelleniyor'
+  stepSaveWorld: 'Dünyayı kaydet'
+  stepSaveWorldSub: 'Yığınlar yazılıyor ve yükleniyor'
+  stepVerifyArchive: 'Arşivi doğrula'
+  stepVerifyArchiveSub: 'SHA-256 bütünlüğü denetleniyor'
+  stepReleaseHost: 'Sunucuyu serbest bırak'
+  stepReleaseHostSub: 'Bulut kapsayıcısı siliniyor'
+  stepSettleBilling: 'Faturalandırmayı kapat'
+  stepSettleBillingSub: 'Saatlik ücretlendirme duraklatılıyor'
+  showDirectIp: 'Yedek IP'
   hideDirectIp: "IP'yi gizle"
-  addToServersList: "Sunucu listesine ekle"
-  inServersList: "Sunucu listesinde"
-  playAndJoin: "Oyna ve Katıl"
-  metricPlan: "Plan"
-  metricPlayers: "Oyuncular"
-  noPlayersOnline: "Çevrimiçi oyuncu yok"
-  metricOffline: "Sunucu duraklatıldı"
-  metricSession: "Oturum süresi"
-  metricPausedBilling: "Duraklatılmışken saatlik ücret yok"
-  metricEstimatedCost: "Tahmini {amount} (min. 1 sa. dahil)"
-  metricAutoStop: "Boşta otomatik durdurma"
-  idleCountdown: "{time} içinde durur"
-  idleDisabledSub: "Yalnızca manuel durdurma"
-  idleActivePlayersSub: "Oyuncular çevrimiçiyken duraklatıldı"
-  idleEmptySub: "Boş sunucu otomatik arşivlenir"
-  idleStandbySub: "Boşken otomatik kaydeder"
-  consoleLiveBadge: "Canlı"
-  consoleAutoScroll: "Otomatik kaydırmayı aç/kapat"
-  modpackCardTitle: "Mod Paketi ve Dünya Arşivi"
-  cloudRuntimeLabel: "Sunucuda dağıtıldı"
-  localInstanceLabel: "Yerel örnek"
-  notDeployedYet: "Henüz dağıtılmadı"
-  localModsCount: "{count} etkin mod"
-  deployBeforeStartHint: "Bulut modlarının istemcinizle eşleşmesi için başlatmadan önce bu örneğin mod paketini dağıtın."
-  runtimeMismatchHint: "Bulut çalışma ortamı ({cloud}) yerel örnekten ({local}) farklı. Eşitlemek için yeniden dağıtın."
-  syncStopFirstHint: "Mod paketi değişikliklerini yeniden dağıtmadan önce sunucuyu durdurun."
-  worldArchiveTitle: "Bulut Dünya Arşivi"
-  settingsSaved: "Sunucu ayarları kaydedildi."
-  valuePropAiTroubleshooting: "Ayda {count} ücretsiz YZ sorun giderme · sorun başına sınırsız tur · fazlası bakiyeden düşülür"
-  quickDiagLabel: "Hızlı YZ Tanılama:"
-  quickDiagStartFailed: "Başlamıyor"
-  quickDiagCrash: "Sunucu Çöktü"
-  quickDiagLagConnection: "Gecikme / Bağlantı"
-  quickDiagDiagnoseError: "YZ ile Tanıla"
-  insufficientBalanceError: "Insufficient balance to start this server. Please add funds first."
-  topUpNow: "Top up now"
-  starterPackWaitingTitle: "Waiting for Waffo payment..."
-  starterPackWaitingHint: "Complete checkout in your browser. Your server will be created automatically once payment settles."
-  starterPackReopenCheckout: "Re-open Checkout"
-  starterPackModeHint: "Paying via one-step Waffo Starter Pack"
-  walletModeHint: "Paying from wallet balance ({balance})"
-  useWalletBalance: "Pay from wallet"
-  useStarterPack: "Use Starter Pack"
-  starterPackTitle: "One-Step Starter Pack"
-  starterPackRecommendedBadge: "Recommended"
-  starterPackDescription: "Includes your first month base fee plus runtime credit so you can start playing immediately."
-  starterPackTotalShort: "Total {total}"
-  hoursShort: "hrs"
-  payAndCreateServer: "Pay {total} & Create Server"
-  starterPackFailed: "Starter Pack payment or server provisioning failed. Please try again."
-  friendPoolLabel: "Server Friend Pool"
-  friendPoolShort: "Friend Pool"
-  friendContributionsTotal: "{amount} from {count} chip-ins"
-  shareChipInLink: "Share Chip-In Link"
-  copyChipInLink: "Copy Chip-In Link"
-  rotateChipInLink: "Rotate Link"
-  disableChipInLink: "Disable Link"
-  enableChipInLink: "Enable Chip-In Link"
-  fundingShareTitle: "Friend Chip-In Link"
-  fundingShareDescription: "Share this link with friends so they can chip in runtime credit directly to this server."
-  fundingShareDisabledHint: "Chip-in link is currently disabled. Enable it to generate a shareable link for your friends."
-  gracePeriodBanner: "Low balance grace period — server will auto-stop in {countdown}. Add funds or share the chip-in link to keep playing."
-  pastDueBanner: "This server is past due. Add funds to your wallet to restore full access."
-  advancedBadge: "Advanced"
-  localNudgeTitle: "Local server ready? Move it to XMCL Together in one click"
-  localNudgeDescription: "Bring your selected server mods, configs, and world straight to the cloud—pay only while playing, no port forwarding needed."
-  localNudgeDescriptionWithAssets: "Ready to migrate: {assets}. Keep your exact setup in the cloud—pay only while playing, no port forwarding needed."
-  localNudgeAction: "Move to XMCL Together"
-  migrationModsShort: "{count} server mods"
-  migrationConfigsShort: "{count} config files"
-  migrationLocalWorldShort: "Local server world"
-  migrationCardTitle: "Local server setup ready to migrate"
-  migrationReadyBadge: "Auto-carry over"
-  migrationModsLabel: "Mods & Runtime"
-  migrationModsSelected: "Using {count} local selected server mods"
-  migrationModsAuto: "Auto-syncing {count} mods (client-only skipped)"
-  migrationConfigsLabel: "Configs & Settings"
-  migrationConfigsSummary: "{count} config files + local server.properties"
-  migrationEulaLabel: "Minecraft EULA"
-  migrationEulaAccepted: "Accepted locally (applied automatically)"
-  migrationEulaAuto: "Applied automatically on cloud launch"
-  migrationIncludeWorldLabel: "Upload local world archive"
-  localServerWorldChoice: "Local server world (server/world · {size})"
-  localSaveWorldChoice: "Instance save: {name} ({size})"
-  linkExistingAndMigrateAction: "Bind & Migrate Now"
-  createDialogMigrationNotice: "Will auto-migrate after creation: {summary}"
-  migrationStepModpack: "Step {step}/{total}: Packing & syncing server mods and configs..."
-  migrationStepWorld: "Step {step}/{total}: Archiving & uploading local world..."
-  migrationComplete: "Local mods & configs migrated! Click Start Server when ready to play."
-  migrationCompleteWithWorld: "Local mods, configs, and world uploaded! Click Start Server to play."
-  startNow: "Start Server"
-  usingLocalModSelection: "Syncing with your {count} locally selected server mods"
-  editLocalModSelection: "Edit Mod Selection"
-  uploadWorld: "Upload Local World"
-  uploadWorldDialogTitle: "Upload Local World to Cloud"
+  addToServersList: 'Sunucu listesine ekle'
+  inServersList: 'Sunucu listesinde'
+  playAndJoin: 'Oyna ve Katıl'
+  metricPlan: 'Plan'
+  metricPlayers: 'Oyuncular'
+  noPlayersOnline: 'Çevrimiçi oyuncu yok'
+  metricOffline: 'Sunucu duraklatıldı'
+  metricSession: 'Oturum süresi'
+  metricPausedBilling: 'Duraklatılmışken saatlik ücret yok'
+  metricEstimatedCost: 'Tahmini {amount} (min. 1 sa. dahil)'
+  metricAutoStop: 'Boşta otomatik durdurma'
+  idleCountdown: '{time} içinde durur'
+  idleDisabledSub: 'Yalnızca manuel durdurma'
+  idleActivePlayersSub: 'Oyuncular çevrimiçiyken duraklatıldı'
+  idleEmptySub: 'Boş sunucu otomatik arşivlenir'
+  idleStandbySub: 'Boşken otomatik kaydeder'
+  consoleLiveBadge: 'Canlı'
+  consoleAutoScroll: 'Otomatik kaydırmayı aç/kapat'
+  modpackCardTitle: 'Mod Paketi ve Dünya Arşivi'
+  cloudRuntimeLabel: 'Sunucuda dağıtıldı'
+  localInstanceLabel: 'Yerel örnek'
+  notDeployedYet: 'Henüz dağıtılmadı'
+  localModsCount: '{count} etkin mod'
+  deployBeforeStartHint: 'Bulut modlarının istemcinizle eşleşmesi için başlatmadan önce bu örneğin mod paketini dağıtın.'
+  runtimeMismatchHint: 'Bulut çalışma ortamı ({cloud}) yerel örnekten ({local}) farklı. Eşitlemek için yeniden dağıtın.'
+  syncStopFirstHint: 'Mod paketi değişikliklerini yeniden dağıtmadan önce sunucuyu durdurun.'
+  worldArchiveTitle: 'Bulut Dünya Arşivi'
+  settingsSaved: 'Sunucu ayarları kaydedildi.'
+  valuePropAiTroubleshooting: 'Ayda {count} ücretsiz YZ sorun giderme · sorun başına sınırsız tur · fazlası bakiyeden düşülür'
+  quickDiagLabel: 'Hızlı YZ Tanılama:'
+  quickDiagStartFailed: 'Başlamıyor'
+  quickDiagCrash: 'Sunucu Çöktü'
+  quickDiagLagConnection: 'Gecikme / Bağlantı'
+  quickDiagDiagnoseError: 'YZ ile Tanıla'
+  insufficientBalanceError: 'Insufficient balance to start this server. Please add funds first.'
+  topUpNow: 'Top up now'
+  starterPackWaitingTitle: 'Waiting for Waffo payment...'
+  starterPackWaitingHint: 'Complete checkout in your browser. Your server will be created automatically once payment settles.'
+  starterPackReopenCheckout: 'Re-open Checkout'
+  starterPackModeHint: 'Paying via one-step Waffo Starter Pack'
+  walletModeHint: 'Paying from wallet balance ({balance})'
+  useWalletBalance: 'Pay from wallet'
+  useStarterPack: 'Use Starter Pack'
+  starterPackTitle: 'One-Step Starter Pack'
+  starterPackRecommendedBadge: 'Recommended'
+  starterPackDescription: 'Includes your first month base fee plus runtime credit so you can start playing immediately.'
+  starterPackTotalShort: 'Total {total}'
+  hoursShort: 'hrs'
+  payAndCreateServer: 'Pay {total} & Create Server'
+  starterPackFailed: 'Starter Pack payment or server provisioning failed. Please try again.'
+  friendPoolLabel: 'Server Friend Pool'
+  friendPoolShort: 'Friend Pool'
+  friendContributionsTotal: '{amount} from {count} chip-ins'
+  shareChipInLink: 'Share Chip-In Link'
+  copyChipInLink: 'Copy Chip-In Link'
+  rotateChipInLink: 'Rotate Link'
+  disableChipInLink: 'Disable Link'
+  enableChipInLink: 'Enable Chip-In Link'
+  fundingShareTitle: 'Friend Chip-In Link'
+  fundingShareDescription: 'Share this link with friends so they can chip in runtime credit directly to this server.'
+  fundingShareDisabledHint: 'Chip-in link is currently disabled. Enable it to generate a shareable link for your friends.'
+  gracePeriodBanner: 'Low balance grace period — server will auto-stop in {countdown}. Add funds or share the chip-in link to keep playing.'
+  pastDueBanner: 'This server is past due. Add funds to your wallet to restore full access.'
+  advancedBadge: 'Advanced'
+  localNudgeTitle: 'Local server ready? Move it to XMCL Together in one click'
+  localNudgeDescription: 'Bring your selected server mods, configs, and world straight to the cloud—pay only while playing, no port forwarding needed.'
+  localNudgeDescriptionWithAssets: 'Ready to migrate: {assets}. Keep your exact setup in the cloud—pay only while playing, no port forwarding needed.'
+  localNudgeAction: 'Move to XMCL Together'
+  migrationModsShort: '{count} server mods'
+  migrationConfigsShort: '{count} config files'
+  migrationLocalWorldShort: 'Local server world'
+  migrationCardTitle: 'Local server setup ready to migrate'
+  migrationReadyBadge: 'Auto-carry over'
+  migrationModsLabel: 'Mods & Runtime'
+  migrationModsSelected: 'Using {count} local selected server mods'
+  migrationModsAuto: 'Auto-syncing {count} mods (client-only skipped)'
+  migrationConfigsLabel: 'Configs & Settings'
+  migrationConfigsSummary: '{count} config files + local server.properties'
+  migrationEulaLabel: 'Minecraft EULA'
+  migrationEulaAccepted: 'Accepted locally (applied automatically)'
+  migrationEulaAuto: 'Applied automatically on cloud launch'
+  migrationIncludeWorldLabel: 'Upload local world archive'
+  localServerWorldChoice: 'Local server world (server/world · {size})'
+  localSaveWorldChoice: 'Instance save: {name} ({size})'
+  linkExistingAndMigrateAction: 'Bind & Migrate Now'
+  createDialogMigrationNotice: 'Will auto-migrate after creation: {summary}'
+  migrationStepModpack: 'Step {step}/{total}: Packing & syncing server mods and configs...'
+  migrationStepWorld: 'Step {step}/{total}: Archiving & uploading local world...'
+  migrationComplete: 'Local mods & configs migrated! Click Start Server when ready to play.'
+  migrationCompleteWithWorld: 'Local mods, configs, and world uploaded! Click Start Server to play.'
+  startNow: 'Start Server'
+  usingLocalModSelection: 'Syncing with your {count} locally selected server mods'
+  editLocalModSelection: 'Edit Mod Selection'
+  uploadWorld: 'Upload Local World'
+  uploadWorldDialogTitle: 'Upload Local World to Cloud'
   uploadWorldDialogDescription: "Choose a local server world or instance save to archive (.tar.gz) and upload as this server's cloud world."
-  selectLocalWorldLabel: "Local world source"
-  uploadWorldOverwriteWarning: "Uploading will replace the current cloud world snapshot on next start."
-  uploadWorldConfirm: "Archive & Upload"
-  uploadWorldSuccess: "Local world uploaded ({size}). Start the server to play in this world."
-  uploadWorldError: "Failed to upload local world archive. Please try again."
-  uploadWorldRequiresStopped: "Stop the server before uploading a local world archive."
+  selectLocalWorldLabel: 'Local world source'
+  uploadWorldOverwriteWarning: 'Uploading will replace the current cloud world snapshot on next start.'
+  uploadWorldConfirm: 'Archive & Upload'
+  uploadWorldSuccess: 'Local world uploaded ({size}). Start the server to play in this world.'
+  uploadWorldError: 'Failed to upload local world archive. Please try again.'
+  uploadWorldRequiresStopped: 'Stop the server before uploading a local world archive.'
   uploadWorldExceedsQuota: "The archived world exceeds this server's storage quota."
-  uploadWorldRateLimited: "Too many world upload attempts. Please wait a bit before trying again."
+  uploadWorldRateLimited: 'Too many world upload attempts. Please wait a bit before trying again.'
 versionCompatibility:
-  button: "Minecraft Sürümünü Yükselt"
-  title: "Hedef MC Sürümü Uyumluluğunu Kontrol Et"
-  targetVersion: "Hedef Minecraft Sürümü"
-  check: "Kontrol Et"
-  checking: "Uyumluluk kontrol ediliyor..."
-  includeDisabled: "Devre dışı öğeleri dahil et"
-  loaderAvailable: "{loader} {version}, {minecraft} sürümünü destekliyor"
-  loaderUnavailable: "{loader} henüz {minecraft} için mevcut değil"
-  packCaveat: "Uyumluluk Modrinth / CurseForge üzerinde belirtilen oyun sürümlerine dayanır. Küçük sürüm etiketi olmayan bazı kaynak paketleri veya gölgelendiriciler yine de çalışabilir."
-  empty: "Bu filtreyle eşleşen öğe yok."
+  button: 'Minecraft Sürümünü Yükselt'
+  title: 'Hedef MC Sürümü Uyumluluğunu Kontrol Et'
+  targetVersion: 'Hedef Minecraft Sürümü'
+  check: 'Kontrol Et'
+  checking: 'Uyumluluk kontrol ediliyor...'
+  includeDisabled: 'Devre dışı öğeleri dahil et'
+  loaderAvailable: '{loader} {version}, {minecraft} sürümünü destekliyor'
+  loaderUnavailable: '{loader} henüz {minecraft} için mevcut değil'
+  packCaveat: 'Uyumluluk Modrinth / CurseForge üzerinde belirtilen oyun sürümlerine dayanır. Küçük sürüm etiketi olmayan bazı kaynak paketleri veya gölgelendiriciler yine de çalışabilir.'
+  empty: 'Bu filtreyle eşleşen öğe yok.'
   hint: "Bir hedef Minecraft sürümü seçin ve uyumluluğu görmek için Kontrol Et'e tıklayın."
-  applyVersion: "Sürüm Ayarlarına Uygula"
+  applyVersion: 'Sürüm Ayarlarına Uygula'
   status:
-    all: "Tümü"
-    compatible: "Uyumlu"
-    upgradable: "Güncelleme Mevcut"
-    incompatible: "Uyumsuz"
-    unknown: "Bilinmeyen Kaynak"
+    all: 'Tümü'
+    compatible: 'Uyumlu'
+    upgradable: 'Güncelleme Mevcut'
+    incompatible: 'Uyumsuz'
+    unknown: 'Bilinmeyen Kaynak'
 
 forgeZip:
-  enable: "ZIP kaynak paketlerini dizine ekle"
-  description: "Sonraki başlatmada Java aracısı bellekte dizin oluşturarak kaynak aramayı hızlandırır."
-  unsupported: "Gerekli sürüm: {loader} ve Minecraft {versions}"
-
+  enable: 'ZIP kaynak paketlerini dizine ekle'
+  description: 'Sonraki başlatmada Java aracısı bellekte dizin oluşturarak kaynak aramayı hızlandırır.'
+  unsupported: 'Gerekli sürüm: {loader} ve Minecraft {versions}'
 
 importServerModpack:
   name: Sunucu mod paketi içe aktar
-  fromFileSubtitle: "Sunucu .zip dosyası seçin"
-  unsupportedSource: "Bu kaynak sunucu paketi içe aktarmayı desteklemiyor."
+  fromFileSubtitle: 'Sunucu .zip dosyası seçin'
+  unsupportedSource: 'Bu kaynak sunucu paketi içe aktarmayı desteklemiyor.'
 
 notifier:
-  more: "{count} bildirim daha"
-  clearAll: "Tümünü temizle"
+  more: '{count} bildirim daha'
+  clearAll: 'Tümünü temizle'

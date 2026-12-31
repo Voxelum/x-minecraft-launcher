@@ -32,41 +32,41 @@ HomeLaunchMultiInstanceDialog:
 SettingMigrationDialog:
   selectRootDirectory: اختر المجلد الرئيسي
 agent:
-  bubbleQuickReply: "رد سريع"
-  bubbleQuickReplyPlaceholder: "اكتب رد سريع… (Enter للإرسال، Esc للإغلاق)"
-  bubbleQuickReplySend: "إرسال الرد"
-  bubbleReply: "افتح الشات"
-  createSkinTitle: "صمّم سكن بالذكاء الاصطناعي"
-  createSkinDesc: "اوصف الشكل اللي عايزه أو عدّل السكن الحالي بتاعك — بيدعم Classic (4px) وSlim (3px) وطبقات 3D."
-  createSkinCta: "صمّم بالذكاء الاصطناعي"
-  createSkinPrompt: "ساعدني أصمّم سكن Minecraft مخصص. اسألني عن الفكرة ونوع الدراع (Classic ولا Slim) والألوان واللبس."
-  createSkinChipNew: "سكن جديد"
-  createSkinChipRemix: "عدّل سكني"
-  createSkinRemixPrompt: "حمّل سكن Minecraft الحالي بتاعي عشان نعدّله سوا ونضيف لبس أو إكسسوارات في طبقة لوحدها."
-  createBlueprintTitle: "ابني مخطط بالذكاء الاصطناعي"
-  createBlueprintDesc: "اوصف بيت أو برج أو مشهد والذكاء الاصطناعي هيعملك مخطط 3D تقدر تعاينه وتصدّره."
-  createBlueprintCta: "اعمل بالذكاء الاصطناعي"
-  createBlueprintPrompt: "ساعدني أبني مخطط مبنى Minecraft. اسألني عن نوع المبنى والستايل والحجم اللي عايزه."
-  createBlueprintChipHouse: "كوخ دافي"
-  createBlueprintHousePrompt: "اعمل مخطط لكوخ قروسطي دافي من الخشب والحجر بسقف مايل وبلكونة فوانيس وعفش جوه."
-  createBlueprintChipTower: "برج مراقبة"
-  createBlueprintTowerPrompt: "اعمل مخطط لبرج مراقبة حجري بسلم حلزوني وشرفات وفوانيس منورة."
-  createResourcePackTitle: "اعمل موديلات وتكستشر بالذكاء الاصطناعي"
-  createResourcePackDesc: "صمّم بلوكات وآيتمز 3D أو ارسم تكستشر جديد وصدّره على طول كباك موارد شغال."
-  createResourcePackCta: "اعمل بالذكاء الاصطناعي"
-  createResourcePackPrompt: "ساعدني أعمل باك موارد Minecraft بموديلات 3D أو تكستشر بكسل. اسألني عايز أصمّم إيه."
-  createResourcePackChipModel: "آيتم 3D مخصص"
-  createResourcePackModelPrompt: "ساعدني أصمّم موديل 3D مخصص لآيتم أو بلوك Minecraft وأصدّره كباك موارد."
-  createResourcePackChipRetexture: "إعادة رسم الفانيلا"
-  createResourcePackRetexturePrompt: "ساعدني أشوف وأعيد رسم تكستشر بلوك أو آيتم Minecraft أصلي في باك موارد جديد."
-  createDatapackTitle: "اعمل داتاباك ومنشآت بالذكاء الاصطناعي"
-  createDatapackDesc: "اعمل آيتمز مخصصة أو بلوكات تفاعلية أو منشآت بتظهر لوحدها في العالم وشغّلها في عالمك."
-  createDatapackCta: "اعمل بالذكاء الاصطناعي"
-  createDatapackPrompt: "ساعدني أعمل داتاباك أو منشأة لعالمي في Minecraft. اسألني عن الميزة أو المبنى اللي عايزه."
-  createDatapackChipItem: "آيتم ووصفة"
-  createDatapackItemPrompt: "ساعدني أعمل داتاباك فيه آيتم بموديل 3D ووصفة تصنيع لعالمي."
-  createDatapackChipStructure: "منشأة طبيعية"
-  createDatapackStructurePrompt: "ساعدني أبني مخطط منشأة وأجهّزه كداتاباك بيظهر طبيعي في عالمي."
+  bubbleQuickReply: 'رد سريع'
+  bubbleQuickReplyPlaceholder: 'اكتب رد سريع… (Enter للإرسال، Esc للإغلاق)'
+  bubbleQuickReplySend: 'إرسال الرد'
+  bubbleReply: 'افتح الشات'
+  createSkinTitle: 'صمّم سكن بالذكاء الاصطناعي'
+  createSkinDesc: 'اوصف الشكل اللي عايزه أو عدّل السكن الحالي بتاعك — بيدعم Classic (4px) وSlim (3px) وطبقات 3D.'
+  createSkinCta: 'صمّم بالذكاء الاصطناعي'
+  createSkinPrompt: 'ساعدني أصمّم سكن Minecraft مخصص. اسألني عن الفكرة ونوع الدراع (Classic ولا Slim) والألوان واللبس.'
+  createSkinChipNew: 'سكن جديد'
+  createSkinChipRemix: 'عدّل سكني'
+  createSkinRemixPrompt: 'حمّل سكن Minecraft الحالي بتاعي عشان نعدّله سوا ونضيف لبس أو إكسسوارات في طبقة لوحدها.'
+  createBlueprintTitle: 'ابني مخطط بالذكاء الاصطناعي'
+  createBlueprintDesc: 'اوصف بيت أو برج أو مشهد والذكاء الاصطناعي هيعملك مخطط 3D تقدر تعاينه وتصدّره.'
+  createBlueprintCta: 'اعمل بالذكاء الاصطناعي'
+  createBlueprintPrompt: 'ساعدني أبني مخطط مبنى Minecraft. اسألني عن نوع المبنى والستايل والحجم اللي عايزه.'
+  createBlueprintChipHouse: 'كوخ دافي'
+  createBlueprintHousePrompt: 'اعمل مخطط لكوخ قروسطي دافي من الخشب والحجر بسقف مايل وبلكونة فوانيس وعفش جوه.'
+  createBlueprintChipTower: 'برج مراقبة'
+  createBlueprintTowerPrompt: 'اعمل مخطط لبرج مراقبة حجري بسلم حلزوني وشرفات وفوانيس منورة.'
+  createResourcePackTitle: 'اعمل موديلات وتكستشر بالذكاء الاصطناعي'
+  createResourcePackDesc: 'صمّم بلوكات وآيتمز 3D أو ارسم تكستشر جديد وصدّره على طول كباك موارد شغال.'
+  createResourcePackCta: 'اعمل بالذكاء الاصطناعي'
+  createResourcePackPrompt: 'ساعدني أعمل باك موارد Minecraft بموديلات 3D أو تكستشر بكسل. اسألني عايز أصمّم إيه.'
+  createResourcePackChipModel: 'آيتم 3D مخصص'
+  createResourcePackModelPrompt: 'ساعدني أصمّم موديل 3D مخصص لآيتم أو بلوك Minecraft وأصدّره كباك موارد.'
+  createResourcePackChipRetexture: 'إعادة رسم الفانيلا'
+  createResourcePackRetexturePrompt: 'ساعدني أشوف وأعيد رسم تكستشر بلوك أو آيتم Minecraft أصلي في باك موارد جديد.'
+  createDatapackTitle: 'اعمل داتاباك ومنشآت بالذكاء الاصطناعي'
+  createDatapackDesc: 'اعمل آيتمز مخصصة أو بلوكات تفاعلية أو منشآت بتظهر لوحدها في العالم وشغّلها في عالمك.'
+  createDatapackCta: 'اعمل بالذكاء الاصطناعي'
+  createDatapackPrompt: 'ساعدني أعمل داتاباك أو منشأة لعالمي في Minecraft. اسألني عن الميزة أو المبنى اللي عايزه.'
+  createDatapackChipItem: 'آيتم ووصفة'
+  createDatapackItemPrompt: 'ساعدني أعمل داتاباك فيه آيتم بموديل 3D ووصفة تصنيع لعالمي.'
+  createDatapackChipStructure: 'منشأة طبيعية'
+  createDatapackStructurePrompt: 'ساعدني أبني مخطط منشأة وأجهّزه كداتاباك بيظهر طبيعي في عالمي.'
   accessRequiredHint: اشترك في XMCL عشان تستخدم العميل المدمج، أو ظبّط مزود الذكاء الاصطناعي بتاعك في الإعدادات.
   subscribeXmcl: اشترك في XMCL
   callingTool: بيستدعي {name}…
@@ -124,11 +124,11 @@ agent:
     resourcepack: حزمة موارد
     shader: حزمة شيدر
   marketResultCount: '{count} نتيجة'
-  preview3dBlock: "بلوك"
-  preview3dGui: "واجهة"
-  preview3dThirdPerson: "منظور ٣"
-  preview3dFirstPerson: "منظور ١"
-  aiBalanceInsufficient: "رصيد XMCL Together مش كفاية لتشخيص ذكاء اصطناعي إضافي. اشحن رصيدك من اللعب الجماعي ← الفوترة."
+  preview3dBlock: 'بلوك'
+  preview3dGui: 'واجهة'
+  preview3dThirdPerson: 'منظور ٣'
+  preview3dFirstPerson: 'منظور ١'
+  aiBalanceInsufficient: 'رصيد XMCL Together مش كفاية لتشخيص ذكاء اصطناعي إضافي. اشحن رصيدك من اللعب الجماعي ← الفوترة.'
 ago:
   day: من {duration} يوم | من {duration} يوم
   hour: من {duration} ساعة | من {duration} ساعة
@@ -297,7 +297,7 @@ backup:
   interval24h: كل 24 ساعة
   keepCount: الاحتفاظ بآخر {count} نسخ احتياطية
 baseSetting:
-  serverTitle: "إعدادات السيرفر"
+  serverTitle: 'إعدادات السيرفر'
   title: إعدادات النسخة
   info:
     address: العنوان
@@ -792,16 +792,16 @@ instanceTemplate:
   ftb: دي حزمة مودات FTB
   preview: معاينة حزمة المودات
 instanceUpdate:
-  preserveClientData: "الاحتفاظ بإعدادات العميل الشخصية وبيانات الخرايط ({count})"
+  preserveClientData: 'الاحتفاظ بإعدادات العميل الشخصية وبيانات الخرايط ({count})'
   basic: تحديث الإعدادات
   files: تحديثات الملفات
-  selectionHint: "تُطبق الملفات المحددة: تُثبَّت الملفات الجديدة والمحدَّثة وتُنفَّذ عمليات الحذف المحددة. أما الملفات غير المحددة فتُتجاوز وتُحفظ الملفات الموجودة."
-  hideKeptFiles: "إخفاء الملفات المحفوظة"
-  showKeptFiles: "إظهار الملفات المحفوظة"
-  addFilesHint: "الملفات الجديدة والمحدَّثة التي ستُثبَّت"
-  backupFilesHint: "ملفات يُؤخذ لها نسخ احتياطي قبل استبدالها أو حذفها"
-  removeFilesHint: "الملفات التي ستُحذف من النسخة"
-  keepFilesHint: "الملفات الموجودة التي ستبقى دون تغيير"
+  selectionHint: 'تُطبق الملفات المحددة: تُثبَّت الملفات الجديدة والمحدَّثة وتُنفَّذ عمليات الحذف المحددة. أما الملفات غير المحددة فتُتجاوز وتُحفظ الملفات الموجودة.'
+  hideKeptFiles: 'إخفاء الملفات المحفوظة'
+  showKeptFiles: 'إظهار الملفات المحفوظة'
+  addFilesHint: 'الملفات الجديدة والمحدَّثة التي ستُثبَّت'
+  backupFilesHint: 'ملفات يُؤخذ لها نسخ احتياطي قبل استبدالها أو حذفها'
+  removeFilesHint: 'الملفات التي ستُحذف من النسخة'
+  keepFilesHint: 'الملفات الموجودة التي ستبقى دون تغيير'
   loaderChanged: لودر المودات (modloader) للنسخة دي اتغير. اللودر القديم كان {modloader}، واللودر الجديد هو {newModloader}.
   noFiles: مفيش تغييرات في الملفات
   summary: إضافة {add} ملفات. إزالة {remove} ملفات. الاحتفاظ بـ {keep} ملفات.
@@ -1070,10 +1070,10 @@ minecraftVersion:
 mod:
   disableMultiSelect: تعطيل التحديد المتعدد
   enableMultiSelect: تمكين التحديد المتعدد
-  lockVersion: "تثبيت الإصدار"
-  unlockVersion: "إلغاء تثبيت الإصدار"
-  versionLockedTooltip: "الإصدار مثبّت وسيتم تخطيه أثناء التحديث الجماعي"
-  lockedSkippedHint: "تم تخطي {count} مود مثبّت الإصدار"
+  lockVersion: 'تثبيت الإصدار'
+  unlockVersion: 'إلغاء تثبيت الإصدار'
+  versionLockedTooltip: 'الإصدار مثبّت وسيتم تخطيه أثناء التحديث الجماعي'
+  lockedSkippedHint: 'تم تخطي {count} مود مثبّت الإصدار'
   collapseAllGroups: طي كل المجموعات
   acceptVersion: قبول {version}
   applyGroupRules: تطبيق قواعد التجميع المحفوظة
@@ -1147,16 +1147,16 @@ modFilter:
   hasUpdateOnly: عرض المودات اللي ليها تحديثات بس
   incompatibleOnly: عرض المودات غير المتوافقة أو اللي ناقصها متطلبات بس
   unusedOnly: عرض مكتبات المودات غير المستخدمة بس
-  vendor: "المصدر"
-  vendorCurseforge: "اعرض المودات اللي من CurseForge بس"
-  vendorCurseforgeOnly: "اعرض المودات اللي من CurseForge بس (مش موجودة على Modrinth)"
-  vendorCurseforgeOnlyLabel: "CurseForge بس"
-  vendorLocal: "اعرض المودات المحلية أو اللي مصدرها مش معروف بس"
-  vendorLocalLabel: "محلي"
-  vendorModrinth: "اعرض المودات اللي من Modrinth بس"
+  vendor: 'المصدر'
+  vendorCurseforge: 'اعرض المودات اللي من CurseForge بس'
+  vendorCurseforgeOnly: 'اعرض المودات اللي من CurseForge بس (مش موجودة على Modrinth)'
+  vendorCurseforgeOnlyLabel: 'CurseForge بس'
+  vendorLocal: 'اعرض المودات المحلية أو اللي مصدرها مش معروف بس'
+  vendorLocalLabel: 'محلي'
+  vendorModrinth: 'اعرض المودات اللي من Modrinth بس'
 modInstall:
-  updateModLoader: "تحديث Mod Loader أيضاً"
-  updateModLoaderCustomVersion: "تم التخطي لأن هذه النسخة تستخدم إصداراً مخصصاً"
+  updateModLoader: 'تحديث Mod Loader أيضاً'
+  updateModLoaderCustomVersion: 'تم التخطي لأن هذه النسخة تستخدم إصداراً مخصصاً'
   archived: تم أرشفة المود {name}. مش هيستلم أي تحديثات تانية إلا لو صاحب المشروع قرر يرجعه تاني.
   autoUpgrade:
     description: أنت غيرت نسخة ماينكرافت. تحب نحدث المودات المتوافقة تلقائياً لإصدارات تناسب ماينكرافت {version}؟
@@ -1234,7 +1234,7 @@ modpack:
   modpackVersionHint: صيغة الإصدار الدلالي (مثل 1.0.0). استخدم + لزيادة الترقيع أو الإصدار الفرعي
   modrinthProject: مشروع Modrinth
   selectDefaultFiles: تحديد الملفات الافتراضية
-  autoSelectServerCompatible: "تحديد الملفات المتوافقة مع السيرفر تلقائيًا"
+  autoSelectServerCompatible: 'تحديد الملفات المتوافقة مع السيرفر تلقائيًا'
   selectAllFiles: تحديد كل الملفات
   deselectAllFiles: إلغاء تحديد كل الملفات
   bindProject: ربط المشروع
@@ -1324,8 +1324,8 @@ modpackImportConfirm:
   description: اكتشفنا إنك سحبت ملف للانشر. هل بتحاول تستورد حزمة مودات (Modpack)؟
   title: هل بتحاول تستورد حزمة مودات؟
 modpackUpdateOrCreate:
-  pickTarget: "أو حدّث مثيل موجود مباشرةً بحزمة المودات دي:"
-  selectInstance: "اختار المثيل اللي عايز تحدّثه"
+  pickTarget: 'أو حدّث مثيل موجود مباشرةً بحزمة المودات دي:'
+  selectInstance: 'اختار المثيل اللي عايز تحدّثه'
   createNew: إنشاء نسخة جديدة
   description: النسخة "{name}" الخاصة بحزمة المودات دي موجودة بالفعل. عاوز تحدثها ولا تعمل واحدة جديدة؟
   title: النسخة موجودة بالفعل
@@ -1434,7 +1434,7 @@ modrinth:
   downloads: التنزيلات
   environments:
     all: الكل
-    curseforgeHint: "بيأثر على نتائج Modrinth بس: CurseForge مش بيوفر معلومات client/server."
+    curseforgeHint: 'بيأثر على نتائج Modrinth بس: CurseForge مش بيوفر معلومات client/server.'
     default: الافتراضي
     name: البيئة
     optional: اختياري
@@ -1510,7 +1510,7 @@ multiplayer:
   billing: الفوترة
   billingDescription: إدارة الوصول للترحيل، وخطة Together Home، والمدفوعات.
   billingError: مش قادرين نحمّل فواتير Together. جرّب تاني بعد شوية.
-  topUpBelowMinimum: "الحد الأدنى للشحن هو 5.00 دولار."
+  topUpBelowMinimum: 'الحد الأدنى للشحن هو 5.00 دولار.'
   buyTogether: اشتري Together
   cancelTogether: إلغاء الخطة
   checkout: افتح الدفع على Waffo
@@ -1594,33 +1594,33 @@ multiplayer:
   relayAllowanceSummary: فاضل {remaining} من أصل {total} في الفترة دي
   relayServiceAvailable: خدمة الترحيل XMCL Together متوفرة
   waitingForMaster: في انتظار إعادة اتصال المضيف الرئيسي
-  togetherTagline: "العب ماينكرافت مع صحابك"
-  p2pSettingsSubtitle: "نقل WebRTC والريلاي وتوجيه البورتات المحلي"
-  subscriptionsTitle: "الاشتراكات"
-  notSubscribed: "مش مشترك"
-  openP2p: "افتح P2P"
-  openServers: "افتح السيرفرات"
-  billingServersCount: "{count} شغال"
-  billingServersMonthlySpend: "{amount} / شهر أساسي + حساب بالساعة وقت التشغيل"
-  billingServersNone: "مفيش سيرفرات سحابية شغالة لسه."
-  billingAiTroubleshootingTitle: "تشخيص الذكاء الاصطناعي"
-  billingAiTroubleshootingRemaining: "باقي {remaining} / {included} مجاناً"
-  billingAiTroubleshootingHint: "رسايل غير محدودة لكل مشكلة. المشاكل الإضافية بتتخصم من رصيدك."
-  p2pQuickDiagLabel: "تشخيص ذكاء اصطناعي سريع:"
-  p2pDiagCantConnect: "P2P مش بيتصل"
-  p2pDiagFriendCantJoin: "صاحبي مش عارف يدخل"
-  p2pDiagHighPingRelay: "بينج عالي / ريلاي"
-  billingSourceWaffo: "Waffo Auto-Renew"
-  billingSourceWallet: "Wallet"
-  cancelsAtPeriodEnd: "Cancels at period end"
-  reactivateTogether: "Reactivate"
-  subscribeAutoRenew: "Subscribe ({price}/mo Auto-Renew)"
-  autoRenewMethodsHint: "Card, Apple Pay, or Google Pay. Cancel anytime."
-  oneTimePassLabel: "One-Time Pass"
-  passOptionLabel: "{months} mo · {price}"
-  buyOneTimePassCta: "Buy Pass ({price})"
-  oneTimePassMethodsHint: "Supports WeChat Pay & Card — no $5 wallet minimum."
-  payFromWallet: "Pay from wallet ({price})"
+  togetherTagline: 'العب ماينكرافت مع صحابك'
+  p2pSettingsSubtitle: 'نقل WebRTC والريلاي وتوجيه البورتات المحلي'
+  subscriptionsTitle: 'الاشتراكات'
+  notSubscribed: 'مش مشترك'
+  openP2p: 'افتح P2P'
+  openServers: 'افتح السيرفرات'
+  billingServersCount: '{count} شغال'
+  billingServersMonthlySpend: '{amount} / شهر أساسي + حساب بالساعة وقت التشغيل'
+  billingServersNone: 'مفيش سيرفرات سحابية شغالة لسه.'
+  billingAiTroubleshootingTitle: 'تشخيص الذكاء الاصطناعي'
+  billingAiTroubleshootingRemaining: 'باقي {remaining} / {included} مجاناً'
+  billingAiTroubleshootingHint: 'رسايل غير محدودة لكل مشكلة. المشاكل الإضافية بتتخصم من رصيدك.'
+  p2pQuickDiagLabel: 'تشخيص ذكاء اصطناعي سريع:'
+  p2pDiagCantConnect: 'P2P مش بيتصل'
+  p2pDiagFriendCantJoin: 'صاحبي مش عارف يدخل'
+  p2pDiagHighPingRelay: 'بينج عالي / ريلاي'
+  billingSourceWaffo: 'Waffo Auto-Renew'
+  billingSourceWallet: 'Wallet'
+  cancelsAtPeriodEnd: 'Cancels at period end'
+  reactivateTogether: 'Reactivate'
+  subscribeAutoRenew: 'Subscribe ({price}/mo Auto-Renew)'
+  autoRenewMethodsHint: 'Card, Apple Pay, or Google Pay. Cancel anytime.'
+  oneTimePassLabel: 'One-Time Pass'
+  passOptionLabel: '{months} mo · {price}'
+  buyOneTimePassCta: 'Buy Pass ({price})'
+  oneTimePassMethodsHint: 'Supports WeChat Pay & Card — no $5 wallet minimum.'
+  payFromWallet: 'Pay from wallet ({price})'
 myStuff: حاجاتي
 natType:
   blocked: محظور
@@ -1810,7 +1810,7 @@ save:
   linkSharedHint: اربط مجلد عوالم النسخة دي بالمجلد العالمي المشترك عشان كل النسخ تشارك نفس العوالم. العوالم الحالية هتتدمج في المجلد المشترك.
   launchOnStartupUnsupported: بيحتاج Minecraft 1.20+. النسخة دي شغالة على {version}.
   pinnedHeader: 'مثبت: {name}'
-  launchTargetHint: "بتبدأ على طول في العالم ده"
+  launchTargetHint: 'بتبدأ على طول في العالم ده'
   launchClient: 'إلغاء التثبيت'
   pinWorld: البدء مباشرة في العالم ده عند التشغيل
   unpinWorld: إيقاف البدء في العالم ده عند التشغيل
@@ -1997,15 +1997,15 @@ server:
   expectedVersions: الإصدارات المدعومة
   export: تصدير السيرفر
   exportNoFilesHint: ملقناش ملفات سيرفر. تقدر تشغل السيرفر محلياً مرة واحدة عشان تولد الملفات دي.
-  exportStandaloneHint: "مفيش ملفات سيرفر مخصصة لسه — التصدير هيجمع {count} ملف متوافق مع السيرفر من النسخة دي."
+  exportStandaloneHint: 'مفيش ملفات سيرفر مخصصة لسه — التصدير هيجمع {count} ملف متوافق مع السيرفر من النسخة دي.'
   exportOption: خيارات تصدير السيرفر
   exportSSHAuthenticationFailed: كل طرق المصادقة فشلت. يرجى مراجعة اسم المستخدم/الباسورد أو المفتاح الخاص.
   exportSSHOptions: خيارات SSH
   exportSSHPrivateKeyPath: مسار مفتاح SSH الخاص
   exportSSHRemotePath: مسار السيرفر البعيد
   exportToFolder: تصدير إلى مجلد
-  exportToZip: "تصدير ملف ZIP للسيرفر"
-  syncMods: "مزامنة المودات"
+  exportToZip: 'تصدير ملف ZIP للسيرفر'
+  syncMods: 'مزامنة المودات'
   filterVersion: تصفية حسب إصدار ماينكرافت المستجاب من السيرفر
   host: المضيف (Host)
   hostHint: مضيف السيرفر (مع المنفذ)
@@ -2138,8 +2138,8 @@ server:
   version: السيرفر بيتطلب نسخة
   versionHint: إصدار ماينكرافت المراد عمل بينج ليه
   worldPreserve: الحفاظ على عالم السيرفر البعيد
-  targetTogether: "XMCL Together"
-  targetTogetherHint: "سيرفر سحابي مُدار عبر XMCL Together — انشر مودباك النسخة دي وادفع بس وهو شغال."
+  targetTogether: 'XMCL Together'
+  targetTogetherHint: 'سيرفر سحابي مُدار عبر XMCL Together — انشر مودباك النسخة دي وادفع بس وهو شغال.'
   closeWhileRunningTitle: الخادم لا يزال يعمل
   closeWhileRunningBody: لا يزال خادم مخصص يعمل. إذا خرجت الآن، فسيستمر في العمل في الخلفية، ولن يتمكن المشغل من إدارته بعد إعادة فتحه. ستحتاج إلى إيقافه يدويًا، مثلًا عبر مدير المهام في نظامك.
   closeWhileRunningQuit: اخرج على أي حال
@@ -2148,7 +2148,7 @@ server:
   installPack: 'تثبيت الخادم'
   versionsTab: الإصدارات
   upstreamStatusUpToDate: محدّث
-  upstreamStatusUpdateAvailable: "تحديث متاح"
+  upstreamStatusUpdateAvailable: 'تحديث متاح'
   viewVersions: عرض الإصدارات
   command: 'أمر الخادم'
   sendCommand: 'إرسال'
@@ -2163,7 +2163,7 @@ server:
   usageCpu: المعالج {percent}
   uptime: مدة التشغيل {uptime}
   usageTitle: استخدام الخادم
-  usageMemory: "{used} من {total} من الذاكرة"
+  usageMemory: '{used} من {total} من الذاكرة'
   iconTitle: أيقونة الخادم
   iconHint: تظهر كأيقونة في قائمة الخادم داخل اللعبة. تُنشأ كـ server-icon.png عند التشغيل التالي؛ وإذا كانت فارغة تُستخدم أيقونة النسخة.
   iconPick: اختر صورة…
@@ -2173,8 +2173,8 @@ server:
   statusOnline: متصل
   statusOffline: غير متصل
   statusUnknown: لم يُفحص بعد
-  statusPlayers: "{online}/{max} لاعبًا"
-  statusLatency: "{ms} ms"
+  statusPlayers: '{online}/{max} لاعبًا'
+  statusLatency: '{ms} ms'
   statusRefresh: تحديث الحالة
   processExited: 'انتهت عملية الخادم ({status}).'
   packVersionsHint: 'تم تثبيت الخادم وهو جاهز للبدء.'
@@ -2198,7 +2198,7 @@ serverStatus:
 setting:
   aboutLauncherNotice: ده مش منتج رسمي من MINECRAFT. مش معتمد من MOJANG أو MICROSOFT ومش مرتبط بيهم.
   about: حول البرنامج
-  aboutHint: "التحقق من التحديثات، ومعلومات الترخيص، والمساهمون."
+  aboutHint: 'التحقق من التحديثات، ومعلومات الترخيص، والمساهمون.'
   aboutBmclDescription: خدمة BMCL API بتوفر تنزيلات سريعة للمستخدمين في الصين.
   aboutContributors: 🧑‍💻 المساهمون 🧑‍💻
   aboutDenoDescription: XMCL بيستخدم منصة Deno Deploy المستقرة لتشغيل تطبيقات الجافا سكريبت بدون خوادم.
@@ -2313,7 +2313,7 @@ setting:
   exportSettings: تصدير الإعدادات
   exportSettingsHint: حفظ إعداداتك الحالية في ملف.
   general: عام
-  generalHint: "لغة المشغل، ومكان التخزين، وسلوك الحذف، وحاوية العمليات، وخيارات المطور."
+  generalHint: 'لغة المشغل، ومكان التخزين، وسلوك الحذف، وحاوية العمليات، وخيارات المطور.'
   githubRelease: إصدارات جيت هاب (Github Release)
   globalJava: Java المفضلة
   globalJavaHint: في الوضع التلقائي تتم تجربة Java هذه أولاً ولا يتم الرجوع إلى الاكتشاف التلقائي إلا عندما لا تكون متوافقة مع إصدار اللعبة.
@@ -2326,8 +2326,8 @@ setting:
     activeDescription: النسخة دي بتستخدم مظهر مخصص حالياً. تقدر تمسحه عشان تستخدم المظهر العالمي المشترك.
     description: تفعيل مظهر مخصص للنسخة دي. ده هيعمل نسخة من المظهر العالمي الحالي ويخصصها للنسخة دي بس.
     name: مظهر النسخة
-  java: "جافا"
-  javaHint: "وقت تشغيل Java الافتراضي، وتخصيص الذاكرة، ووسائط JVM."
+  java: 'جافا'
+  javaHint: 'وقت تشغيل Java الافتراضي، وتخصيص الذاكرة، ووسائط JVM.'
   javaInstaller:
     noCompatibleBuilds: لم يُعثر على إصدارات متوافقة من جافا.
     retry: إعادة المحاولة
@@ -2383,8 +2383,8 @@ setting:
   migrateFromOther: استيراد من لانشر تاني
   minecraftOptions: خيارات ماينكرافت
   name: إعداد عالمي | إعدادات عالمية
-  network: "الشبكة"
-  networkHint: "مرآت التنزيل، وإعدادات الوكيل، وحدّ المهام المتزامنة."
+  network: 'الشبكة'
+  networkHint: 'مرآت التنزيل، وإعدادات الوكيل، وحدّ المهام المتزامنة.'
   newsPosition: نقل قسم الأخبار
   officialWebsite: الموقع الرسمي
   particleMode:
@@ -2394,8 +2394,8 @@ setting:
     remove: إزالة
     repulse: تنافر (Repulse)
   particleModeDescription: اختر سلوك الجزيئات عند الضغط بالماوس.
-  privacyPresence: "الخصوصية والحضور"
-  privacyPresenceDescription: "تحكم في المعلومات اللي بتغادر جهازك: القياس عن بُعد، وخصوصية البث، و Discord Rich Presence."
+  privacyPresence: 'الخصوصية والحضور'
+  privacyPresenceDescription: 'تحكم في المعلومات اللي بتغادر جهازك: القياس عن بُعد، وخصوصية البث، و Discord Rich Presence.'
   quickLaunchSettings: التشغيل السريع
   replaceNative: استبدال المكتبات الأصلية (Natives)
   replaceNativeDescription: استبدل المكتبات الأصلية بأخرى تتوافق مع بنية جهازك. يلزم ذلك على أجهزة ARM لنسخ Minecraft الأقدم من 1.19، حيث تفتقد المكتبات المرفقة دعم ARM.
@@ -2468,8 +2468,8 @@ setting:
   sidebarDragNotchHint: اسحب عشان تحركه بحرية أو سيبه قريب من الطرف عشان يتثبت.
   sidebarSectionTop: القسم العلوي
   sidebarSectionBottom: القسم السفلي
-  sidebarSectionEmpty: "لا توجد عناصر في هذا القسم."
-  sidebarSectionEmptyTools: "لم يتم تفعيل أي أدوات إضافية بعد. فعّلها في تبويب {tab}."
+  sidebarSectionEmpty: 'لا توجد عناصر في هذا القسم.'
+  sidebarSectionEmptyTools: 'لم يتم تفعيل أي أدوات إضافية بعد. فعّلها في تبويب {tab}.'
   sidebarMoveUp: انقل لفوق
   sidebarMoveDown: انقل لتحت
   sidebarSwapSection: انقل للقسم التاني
@@ -2571,25 +2571,25 @@ setting:
   appImageAutoInstall: تثبيت التحديثات المنزلة عند الإغلاق
   appImageExternalUpdateHint: لو متثبت عن طريق مدير تطبيقات، حدّث من خلاله وخليك على الوضع الخارجي. غير كده استبدل ملف AppImage بنفسك في مساره الحالي. في الوضع الخارجي، XMCL مش بينزّل أو بيثبّت تحديثات، ومش بيغيّر سجلات مدير التطبيقات أو اختصارات سطح المكتب.
   appImageSelfUpdateHint: اختار الإدارة الذاتية بس لملف AppImage بتديره بنفسك، مش ملف بيديره مدير التطبيقات. التحديثات المدمجة محتاجة مسار مطلق للـ AppImage من غير رقم إصدار في اسم الملف (زي xmcl.AppImage). لو الاسم فيه إصدار زي 0.73.0، اقفل XMCL وغيّر اسم الملف بنفسك، وحدّث اختصار سطح المكتب عشان يشير للمسار الثابت ده، وبعدها شغّل التطبيق تاني. لحد ما تعمل كده، التحديثات هتفضل يدوية. XMCL مش هيغيّر أسماء الملفات بدلًا منك. بعد ما تغيّر الوضع، دوّر على التحديثات تاني.
-  themeExportZip: "تصدير بصيغة .zip"
+  themeExportZip: 'تصدير بصيغة .zip'
   communityThemes:
-    title: "سمات المجتمع"
-    description: "تصفّح سمات مجتمع XMCL ونزّلها وطبّقها."
-    browse: "تصفّح السمات"
-    submit: "إرسال سمة"
-    searchPlaceholder: "ابحث بالاسم أو المؤلف أو الوسم…"
-    allTags: "الكل"
-    loading: "جارٍ تحميل السمات…"
-    empty: "لا توجد سمات للمجتمع بعد."
-    noMatch: "لا توجد سمات مطابقة."
-    downloads: "التنزيلات: {count}"
-    install: "تثبيت وتطبيق"
-    reapply: "إعادة تطبيق السمة"
-    loadFailed: "تعذّر تحميل السمات."
-    installFailed: "تعذّر تثبيت السمة."
-    sortDownloads: "الأكثر تنزيلًا"
-    sortAscending: "A–Z"
-    sortDescending: "Z–A"
+    title: 'سمات المجتمع'
+    description: 'تصفّح سمات مجتمع XMCL ونزّلها وطبّقها.'
+    browse: 'تصفّح السمات'
+    submit: 'إرسال سمة'
+    searchPlaceholder: 'ابحث بالاسم أو المؤلف أو الوسم…'
+    allTags: 'الكل'
+    loading: 'جارٍ تحميل السمات…'
+    empty: 'لا توجد سمات للمجتمع بعد.'
+    noMatch: 'لا توجد سمات مطابقة.'
+    downloads: 'التنزيلات: {count}'
+    install: 'تثبيت وتطبيق'
+    reapply: 'إعادة تطبيق السمة'
+    loadFailed: 'تعذّر تحميل السمات.'
+    installFailed: 'تعذّر تثبيت السمة.'
+    sortDownloads: 'الأكثر تنزيلًا'
+    sortAscending: 'A–Z'
+    sortDescending: 'Z–A'
 settingLabel:
   global: عالمي
   globalHint: الإعداد ده هيتبع الإعداد العالمي المشترك.
@@ -2743,15 +2743,15 @@ shaderPack:
   showFile: عرض حزمة الشيدر دي في المجلد
   'off': 'مقفول'
   translate:
-    badge: "مترجم"
-    dirInstance: "النسخة دي"
-    dirShared: "النسخة دي والمجلد المشترك"
-    shareLinkedHint: "النسخة دي مشاركة مجلد الـ shaderpacks أصلاً؛ النسخة المترجمة هتتحفظ فيه مباشرة."
-    shareLocalHint: "لو مش متعلم — النسخة هتتحفظ في مجلد الـ shaderpacks بتاع النسخة دي بس."
-    shareNotLinkedHint: "لو متعلم — هتتعمل نسخة إضافية في المجلد المشترك عشان النسخ التانية؛ ولسه هتظهر هنا برضه."
-    shareTitle: "مشاركة حزمة الـ shader المترجمة في المجلد المشترك"
-    writtenTo: "تم إنشاء {file} في {dir} بـ {count} ترجمة جديدة"
-    disclosure: "البدء هيبعت نصوص لغة حزمة الـ shader الناقصة لمزود الذكاء الاصطناعي اللي حددته. الأصل مش هيتعدل. اختار ملف الـ ZIP المترجم جوه اللعبة عشان تستخدمه. لو ترجمت تاني، هيكتب فوق النسخة اللي بنفس الاسم."
+    badge: 'مترجم'
+    dirInstance: 'النسخة دي'
+    dirShared: 'النسخة دي والمجلد المشترك'
+    shareLinkedHint: 'النسخة دي مشاركة مجلد الـ shaderpacks أصلاً؛ النسخة المترجمة هتتحفظ فيه مباشرة.'
+    shareLocalHint: 'لو مش متعلم — النسخة هتتحفظ في مجلد الـ shaderpacks بتاع النسخة دي بس.'
+    shareNotLinkedHint: 'لو متعلم — هتتعمل نسخة إضافية في المجلد المشترك عشان النسخ التانية؛ ولسه هتظهر هنا برضه.'
+    shareTitle: 'مشاركة حزمة الـ shader المترجمة في المجلد المشترك'
+    writtenTo: 'تم إنشاء {file} في {dir} بـ {count} ترجمة جديدة'
+    disclosure: 'البدء هيبعت نصوص لغة حزمة الـ shader الناقصة لمزود الذكاء الاصطناعي اللي حددته. الأصل مش هيتعدل. اختار ملف الـ ZIP المترجم جوه اللعبة عشان تستخدمه. لو ترجمت تاني، هيكتب فوق النسخة اللي بنفس الاسم.'
 shared:
   clear: مسح
   open: 'فتح'
@@ -2781,8 +2781,8 @@ shared:
   installed: مثبت
   keepSelected: الاحتفاظ بالمحدد
   manage: إدارة
-  more: "المزيد"
-  clearAll: "مسح الكل"
+  more: 'المزيد'
+  clearAll: 'مسح الكل'
   name: الاسم
   next: التالي
   'no': لا
@@ -2793,7 +2793,7 @@ shared:
   remove: إزالة
   save: حفظ
   search: البحث
-  select: "اختيار"
+  select: 'اختيار'
   server: السيرفر (Server)
   showInFolder: عرض في المجلد
   skipForNow: تخطي في الوقت الحالي
@@ -2966,13 +2966,13 @@ tutorial:
   settings:
     javaDescription: حدد بيئة تشغيل Java الافتراضية ومزود Java المفضل وتخصيص الذاكرة ووسائط تشغيل JVM. وتقدر هنا كمان تثبت Java من مزودين مختلفين.
     navDescription: التبديل بين عام والمظهر وإعدادات اللعبة العامة والشبكة.
-    generalDescription: "اضبط لغة المشغل ومجلد البيانات وسلوك الحذف وحاوية العمليات وخيارات المطور."
-    agentControlDescription: "فعّل سيرفر MCP، واضبط البورت ونقطة النهاية، واربط مزود ذكاء اصطناعي."
+    generalDescription: 'اضبط لغة المشغل ومجلد البيانات وسلوك الحذف وحاوية العمليات وخيارات المطور.'
+    agentControlDescription: 'فعّل سيرفر MCP، واضبط البورت ونقطة النهاية، واربط مزود ذكاء اصطناعي.'
     appearanceDescription: تخصيص الثيم وخلفيات الشاشة وألوان الواجهة.
-    backupDescription: "اعمل نسخة احتياطية من إعداداتك والنسخ بتاعتك، أو استعد واحدة من ملف."
+    backupDescription: 'اعمل نسخة احتياطية من إعداداتك والنسخ بتاعتك، أو استعد واحدة من ملف.'
     globalDescription: تحديد إصدار جافا الافتراضي والرامات ووسائط JVM.
     networkDescription: ضبط سيرفرات التنزيل والبروكسي وحدود المهام المتزامنة.
-    privacyPresenceDescription: "إدارة القياس عن بُعد ووضع البث و Discord Rich Presence في مكان واحد."
+    privacyPresenceDescription: 'إدارة القياس عن بُعد ووضع البث و Discord Rich Presence في مكان واحد.'
   shaderpack:
     searchTitle: البحث عن شيدر باك
     searchDescription: ابحث عن الشيدر في Modrinth أو CurseForge أو الكاش المحلي.
@@ -3010,11 +3010,11 @@ upstream:
   serverFile: ملف خادم
   update: تحديث
 user:
-  demo: "تجريبي"
-  demoHint: "اشتري Minecraft عشان تلعب النسخة الكاملة بحساب Microsoft ده. لحد وقتها اللعبة هتشتغل في الوضع التجريبي."
-  demoSubtitle: "من فضلك اشتري Minecraft"
-  demoLoginBody: "حساب Microsoft ده مش عليه Minecraft. اللعبة هتشتغل في الوضع التجريبي. حدّث حسابك بعد الشراء عشان تفتح النسخة الكاملة."
-  demoLoginTitle: "تم تسجيل الدخول بحساب تجريبي"
+  demo: 'تجريبي'
+  demoHint: 'اشتري Minecraft عشان تلعب النسخة الكاملة بحساب Microsoft ده. لحد وقتها اللعبة هتشتغل في الوضع التجريبي.'
+  demoSubtitle: 'من فضلك اشتري Minecraft'
+  demoLoginBody: 'حساب Microsoft ده مش عليه Minecraft. اللعبة هتشتغل في الوضع التجريبي. حدّث حسابك بعد الشراء عشان تفتح النسخة الكاملة.'
+  demoLoginTitle: 'تم تسجيل الدخول بحساب تجريبي'
   accessToken: رمز الوصول (Access Token)
   authMode: خدمة المصادقة
   authService: خدمة التحقق والمصادقة
@@ -3568,335 +3568,334 @@ shareProfile:
   overwriteWithCurrent: 'تحديث من "{name}"'
   listFailed: 'فشل تحميل ملفاتك المشتركة.'
 dedicatedServer:
-  remoteModsCount: "{count} مود من CDN"
-  bundleSize: "حزمة خفيفة {size}"
-  syncModpack: "نشر المودباك"
-  syncDone: "تمت المزامنة: {remote} مود من CDN (السيرفر هيحملهم) · {bundled} ملفات مرفقة ({size})."
-  syncError: "فشل نشر المودباك على السيرفر المخصص."
-  tabTitle: "سيرفرات مخصصة"
-  title: "سيرفرات مخصصة"
-  previewBadge: "معاينة"
-  description: "شغّل سيرفر سحابي مخصص وقت اللعب، وبعدها وقّفه عشان يحفظ العالم ويوقف الحساب بالساعة."
-  availableOffers: "الخطط المخصصة المتاحة"
-  perMonth: "/ شهر"
-  perHourShort: "/ساعة"
-  hourlyRate: "+ {hourly} / ساعة تشغيل · بحد أدنى {hours} ساعة لكل تشغيل"
-  weeklyValuePitch: "العب {hours} ساعات في الأسبوع — بحوالي {price}/شهر بس"
-  valuePropEyebrow: "ادفع على قد لعبك"
-  valuePropTitle: "ادفع بس على الساعات اللي بتلعب فيها فعلاً"
-  valuePropDescription: "بعكس سيرفرات الاشتراك الشهري التقليدية اللي بتحاسبك 24/7 حتى لو مفيش حد أونلاين، الاشتراك الشهري البسيط بيحفظ عالمك بأمان والحساب بالساعة بيشتغل بس وقت اللعب — أوفر بكتير لو بتلعبوا كام ساعة في الأسبوع."
-  valuePropStart: "تشغيل وقت ما تحب"
-  valuePropPause: "إيقاف تلقائي ووقف الحساب"
-  valuePropWorld: "عالمك محفوظ بأمان"
-  weeklySavings: "وفّر حوالي {savings}/شهر مقارنة بالسيرفرات الشهرية العادية"
-  tierPitchCamp: "فانيلا ومودباك خفيف لمتوسط لشلة الأصحاب"
-  tierPitchLodge: "أداء متوازن لأغلب المودباكات المشهورة"
-  tierPitchVillage: "مودباكات تقيلة ومجموعات أكبر بمساحة أداء مريحة"
-  tierRecommendedBadge: "الأكثر طلباً"
-  lodgeBrandTitle: "Together Lodge"
-  lodgeBrandSubtitle: "Pay-as-you-play dedicated cloud server with saved worlds & one-click modpack deployment."
-  expectedPlayersLabel: "Expected players"
-  expectedPlayersHint: "Pick your group size — specs scale automatically."
-  expectedPlayersRange: "{range} players"
-  playerTierCampShort: "Vanilla & light mods"
-  playerTierLodgeShort: "Modded & standard"
-  playerTierVillageShort: "Heavy modpacks"
-  viewDistanceReady: "Up to {chunks}-chunk view"
-  maxPlayersReady: "Up to {count} max slots"
-  selectLodgeCta: "Configure Together Lodge"
-  namePlaceholder: "اسم السيرفر (اختياري)"
-  create: "إنشاء سيرفر"
-  start: "تشغيل السيرفر"
-  stop: "إيقاف وحفظ"
-  generation: "الجيل {count}"
-  address: "عنوان السيرفر"
-  lastSaved: "آخر نسخة للعالم: {size} · {time}"
-  noSnapshotYet: "هيتم إنشاء عالم جديد في أول تشغيل."
-  signInRequired: "سجّل دخولك بحساب XMCL لإدارة السيرفرات المخصصة."
-  unavailable: "السيرفرات المخصصة مش مفعّلة في بيئة الـ API دي."
-  loadError: "فشل تحميل السيرفرات المخصصة."
-  createError: "فشل إنشاء السيرفر المخصص."
-  startError: "فشل تشغيل السيرفر المخصص."
-  startRateLimited: "محاولات تشغيل السيرفر كتير أوي. استنى كام دقيقة وجرب تاني."
-  stopError: "فشل إيقاف السيرفر المخصص."
+  remoteModsCount: '{count} مود من CDN'
+  bundleSize: 'حزمة خفيفة {size}'
+  syncModpack: 'نشر المودباك'
+  syncDone: 'تمت المزامنة: {remote} مود من CDN (السيرفر هيحملهم) · {bundled} ملفات مرفقة ({size}).'
+  syncError: 'فشل نشر المودباك على السيرفر المخصص.'
+  tabTitle: 'سيرفرات مخصصة'
+  title: 'سيرفرات مخصصة'
+  previewBadge: 'معاينة'
+  description: 'شغّل سيرفر سحابي مخصص وقت اللعب، وبعدها وقّفه عشان يحفظ العالم ويوقف الحساب بالساعة.'
+  availableOffers: 'الخطط المخصصة المتاحة'
+  perMonth: '/ شهر'
+  perHourShort: '/ساعة'
+  hourlyRate: '+ {hourly} / ساعة تشغيل · بحد أدنى {hours} ساعة لكل تشغيل'
+  weeklyValuePitch: 'العب {hours} ساعات في الأسبوع — بحوالي {price}/شهر بس'
+  valuePropEyebrow: 'ادفع على قد لعبك'
+  valuePropTitle: 'ادفع بس على الساعات اللي بتلعب فيها فعلاً'
+  valuePropDescription: 'بعكس سيرفرات الاشتراك الشهري التقليدية اللي بتحاسبك 24/7 حتى لو مفيش حد أونلاين، الاشتراك الشهري البسيط بيحفظ عالمك بأمان والحساب بالساعة بيشتغل بس وقت اللعب — أوفر بكتير لو بتلعبوا كام ساعة في الأسبوع.'
+  valuePropStart: 'تشغيل وقت ما تحب'
+  valuePropPause: 'إيقاف تلقائي ووقف الحساب'
+  valuePropWorld: 'عالمك محفوظ بأمان'
+  weeklySavings: 'وفّر حوالي {savings}/شهر مقارنة بالسيرفرات الشهرية العادية'
+  tierPitchCamp: 'فانيلا ومودباك خفيف لمتوسط لشلة الأصحاب'
+  tierPitchLodge: 'أداء متوازن لأغلب المودباكات المشهورة'
+  tierPitchVillage: 'مودباكات تقيلة ومجموعات أكبر بمساحة أداء مريحة'
+  tierRecommendedBadge: 'الأكثر طلباً'
+  lodgeBrandTitle: 'Together Lodge'
+  lodgeBrandSubtitle: 'Pay-as-you-play dedicated cloud server with saved worlds & one-click modpack deployment.'
+  expectedPlayersLabel: 'Expected players'
+  expectedPlayersHint: 'Pick your group size — specs scale automatically.'
+  expectedPlayersRange: '{range} players'
+  playerTierCampShort: 'Vanilla & light mods'
+  playerTierLodgeShort: 'Modded & standard'
+  playerTierVillageShort: 'Heavy modpacks'
+  viewDistanceReady: 'Up to {chunks}-chunk view'
+  maxPlayersReady: 'Up to {count} max slots'
+  selectLodgeCta: 'Configure Together Lodge'
+  namePlaceholder: 'اسم السيرفر (اختياري)'
+  create: 'إنشاء سيرفر'
+  start: 'تشغيل السيرفر'
+  stop: 'إيقاف وحفظ'
+  generation: 'الجيل {count}'
+  address: 'عنوان السيرفر'
+  lastSaved: 'آخر نسخة للعالم: {size} · {time}'
+  noSnapshotYet: 'هيتم إنشاء عالم جديد في أول تشغيل.'
+  signInRequired: 'سجّل دخولك بحساب XMCL لإدارة السيرفرات المخصصة.'
+  unavailable: 'السيرفرات المخصصة مش مفعّلة في بيئة الـ API دي.'
+  loadError: 'فشل تحميل السيرفرات المخصصة.'
+  createError: 'فشل إنشاء السيرفر المخصص.'
+  startError: 'فشل تشغيل السيرفر المخصص.'
+  startRateLimited: 'محاولات تشغيل السيرفر كتير أوي. استنى كام دقيقة وجرب تاني.'
+  stopError: 'فشل إيقاف السيرفر المخصص.'
   stage:
-    idle: "متوقف مؤقتاً"
-    creating: "جاري إنشاء السيرفر"
-    bootstrapping: "جاري تجهيز بيئة التشغيل"
-    enrolled: "جاري تشغيل Minecraft"
-    ready: "شغال"
-    stopping: "جاري الإيقاف والحفظ"
-    saved: "جاري إخلاء السيرفر"
-    releasing: "جاري تسوية الحساب"
-    released: "متوقف مؤقتاً"
-    failed: "محتاج مراجعة"
+    idle: 'متوقف مؤقتاً'
+    creating: 'جاري إنشاء السيرفر'
+    bootstrapping: 'جاري تجهيز بيئة التشغيل'
+    enrolled: 'جاري تشغيل Minecraft'
+    ready: 'شغال'
+    stopping: 'جاري الإيقاف والحفظ'
+    saved: 'جاري إخلاء السيرفر'
+    releasing: 'جاري تسوية الحساب'
+    released: 'متوقف مؤقتاً'
+    failed: 'محتاج مراجعة'
   stageHint:
-    idle: "العالم محفوظ في السحابة والحساب بالساعة متوقف مؤقتاً."
-    creating: "جاري حجز سيرفر سحابي مخصص في المنطقة المختارة…"
-    bootstrapping: "جاري تثبيت البيئة المؤمّنة والتحقق من وكيل السيرفر…"
-    enrolled: "جاري تحميل ملفات السيرفر واسترجاع آخر نسخة من العالم…"
-    ready: "السيرفر المخصص شغال دلوقتي. انسخ العنوان تحت عشان تدخل في Minecraft."
-    stopping: "جاري قفل Minecraft بأمان ورفع نسخة متحقّق منها للعالم…"
-    saved: "تم التحقق من نسخة العالم. جاري إخلاء السيرفر السحابي…"
-    releasing: "جاري تأكيد إخلاء السيرفر وتسوية تكلفة التشغيل…"
-    released: "العالم محفوظ في السحابة والحساب بالساعة متوقف مؤقتاً."
-    failed: "التشغيل ما كملش. المبلغ المحجوز بيرجع تلقائياً."
-  regionLabel: "منطقة السيرفر"
-  nearestBadge: "الأقرب"
-  autoSelectedNearest: "تم اختيار أقرب منطقة تلقائياً"
-  switchToNearest: "بدّل للأقرب ({region})"
-  regionMapHint: "اختار منطقة قريبة من صحابك عشان أقل بنج."
-  comingSoon: "قريباً"
-  regionUnavailableHint: "المنطقة دي بتتجهز وهتفتح قريب."
-  myServers: "سيرفراتي"
-  railSummaryTitle: "ملخص السيرفرات"
-  railActiveCount: "شغال"
-  railRunningRatio: "{running} / {total}"
-  railMonthlyBase: "الأساسي الشهري"
-  railRunningHourly: "السعر الحالي"
-  railTopUpOrBilling: "شحن رصيد / فواتير"
-  cpuLabel: "المعالج"
-  memoryLabel: "الرام"
-  storageQuota: "{size} جيجا مساحة للعالم"
-  selectPlan: "اختار الباقة"
-  createDialogTitle: "جهّز سيرفرك"
-  nameLabel: "اسم السيرفر"
-  subdomainLabel: "دومين السيرفر"
-  subdomainPlaceholder: "your-server"
-  subdomainDialogHint: "صحابك يقدروا يدخلوا بالعنوان ده أول ما السيرفر يشتغل."
-  subdomainEdit: "عدّل الدومين"
-  subdomainSet: "حدد دومين"
-  subdomainSave: "حفظ"
-  subdomainCancel: "إلغاء"
-  subdomainTaken: "الدومين الفرعي ده متاخد بالفعل (بأسبقية الحجز). اختار واحد تاني."
-  subdomainReserved: "الدومين الفرعي ده محجوز. اختار واحد تاني."
-  subdomainInvalid: "الدومين الفرعي لازم يكون من 3 لـ 32 حرف (حروف صغيرة أو أرقام أو شرطات)."
-  subdomainUpdateError: "فشل تحديث دومين السيرفر."
-  connectionAddressLabel: "عنوان السيرفر / IP"
-  addressPendingHint: "مفيش دومين مخصص لسه — هيظهر IP لما يبدأ، أو حدد دومين ثابت دلوقتي."
-  directIpShort: "IP مباشر:"
-  signInTitle: "سجّل دخول في XMCL Together"
-  goToTogether: "روح لـ Together"
-  deployInstanceTitle: "انشر النسخة دي على XMCL Together"
-  deployInstanceDescription: "اختار باقة عشان تعمل سيرفر سحابي مخصص وتنشر مودباك النسخة دي على طول."
-  linkExistingServer: "أو اربط سيرفر موجود مش مربوط:"
-  linkExistingServerAction: "ربط السيرفر"
-  unbindInstance: "فك الربط من النسخة"
-  selectServer: "اختار سيرفر"
-  manageInTogether: "إدارة في Together"
-  configureInInstance: "إعداد في النسخة"
-  console: "وحدة التحكم"
-  consoleTitle: "وحدة التحكم المباشرة"
-  onlineCount: "{count} متصل"
-  onlinePlayersLabel: "اللاعبون المتصلون:"
-  consoleLoading: "جاري تحميل سجلات السيرفر…"
-  consoleEmpty: "مفيش مخرجات في وحدة التحكم لسه."
-  consoleQuickCommands: "أوامر سريعة:"
-  consoleCommandPlaceholder: "اكتب أمر (زي /op <player>، /whitelist add <player>، /say …)"
-  consoleSend: "إرسال"
-  consoleLoadError: "فشل تحميل سجلات وحدة التحكم."
-  consoleCommandSent: "تم إرسال الأمر: {command}"
-  consoleCommandError: "فشل إرسال الأمر."
-  inspectLogs: "فحص السجلات"
-  settings: "الإعدادات"
-  settingsTitle: "إعدادات السيرفر"
-  settingsNextStartHint: "تغييرات إعدادات اللعب هتتطبق المرة الجاية لما السيرفر يشتغل."
-  settingsSave: "حفظ الإعدادات"
-  settingsSaveError: "فشل حفظ إعدادات السيرفر."
-  idleAutoStopLabel: "إيقاف تلقائي عند الخمول (بالدقائق)"
-  idleAutoStopHint: "إيقاف السيرفر وحفظ العالم تلقائياً لما يكون فاضي. حط 0 عشان تلغيه."
-  idleAutoStopOff: "مغلق"
-  idleAutoStopPreset: "{minutes} د"
-  motdLabel: "رسالة السيرفر (MOTD)"
-  motdPlaceholder: "سيرفر Minecraft"
-  maxPlayersLabel: "أقصى عدد للاعبين"
-  viewDistanceLabel: "مسافة الرؤية"
-  difficultyLabel: "الصعوبة"
-  gamemodeLabel: "وضع اللعب"
-  onlineModeLabel: "الوضع المتصل"
-  pvpLabel: "قتال اللاعبين (PvP)"
-  whitelistLabel: "القائمة البيضاء"
+    idle: 'العالم محفوظ في السحابة والحساب بالساعة متوقف مؤقتاً.'
+    creating: 'جاري حجز سيرفر سحابي مخصص في المنطقة المختارة…'
+    bootstrapping: 'جاري تثبيت البيئة المؤمّنة والتحقق من وكيل السيرفر…'
+    enrolled: 'جاري تحميل ملفات السيرفر واسترجاع آخر نسخة من العالم…'
+    ready: 'السيرفر المخصص شغال دلوقتي. انسخ العنوان تحت عشان تدخل في Minecraft.'
+    stopping: 'جاري قفل Minecraft بأمان ورفع نسخة متحقّق منها للعالم…'
+    saved: 'تم التحقق من نسخة العالم. جاري إخلاء السيرفر السحابي…'
+    releasing: 'جاري تأكيد إخلاء السيرفر وتسوية تكلفة التشغيل…'
+    released: 'العالم محفوظ في السحابة والحساب بالساعة متوقف مؤقتاً.'
+    failed: 'التشغيل ما كملش. المبلغ المحجوز بيرجع تلقائياً.'
+  regionLabel: 'منطقة السيرفر'
+  nearestBadge: 'الأقرب'
+  autoSelectedNearest: 'تم اختيار أقرب منطقة تلقائياً'
+  switchToNearest: 'بدّل للأقرب ({region})'
+  regionMapHint: 'اختار منطقة قريبة من صحابك عشان أقل بنج.'
+  comingSoon: 'قريباً'
+  regionUnavailableHint: 'المنطقة دي بتتجهز وهتفتح قريب.'
+  myServers: 'سيرفراتي'
+  railSummaryTitle: 'ملخص السيرفرات'
+  railActiveCount: 'شغال'
+  railRunningRatio: '{running} / {total}'
+  railMonthlyBase: 'الأساسي الشهري'
+  railRunningHourly: 'السعر الحالي'
+  railTopUpOrBilling: 'شحن رصيد / فواتير'
+  cpuLabel: 'المعالج'
+  memoryLabel: 'الرام'
+  storageQuota: '{size} جيجا مساحة للعالم'
+  selectPlan: 'اختار الباقة'
+  createDialogTitle: 'جهّز سيرفرك'
+  nameLabel: 'اسم السيرفر'
+  subdomainLabel: 'دومين السيرفر'
+  subdomainPlaceholder: 'your-server'
+  subdomainDialogHint: 'صحابك يقدروا يدخلوا بالعنوان ده أول ما السيرفر يشتغل.'
+  subdomainEdit: 'عدّل الدومين'
+  subdomainSet: 'حدد دومين'
+  subdomainSave: 'حفظ'
+  subdomainCancel: 'إلغاء'
+  subdomainTaken: 'الدومين الفرعي ده متاخد بالفعل (بأسبقية الحجز). اختار واحد تاني.'
+  subdomainReserved: 'الدومين الفرعي ده محجوز. اختار واحد تاني.'
+  subdomainInvalid: 'الدومين الفرعي لازم يكون من 3 لـ 32 حرف (حروف صغيرة أو أرقام أو شرطات).'
+  subdomainUpdateError: 'فشل تحديث دومين السيرفر.'
+  connectionAddressLabel: 'عنوان السيرفر / IP'
+  addressPendingHint: 'مفيش دومين مخصص لسه — هيظهر IP لما يبدأ، أو حدد دومين ثابت دلوقتي.'
+  directIpShort: 'IP مباشر:'
+  signInTitle: 'سجّل دخول في XMCL Together'
+  goToTogether: 'روح لـ Together'
+  deployInstanceTitle: 'انشر النسخة دي على XMCL Together'
+  deployInstanceDescription: 'اختار باقة عشان تعمل سيرفر سحابي مخصص وتنشر مودباك النسخة دي على طول.'
+  linkExistingServer: 'أو اربط سيرفر موجود مش مربوط:'
+  linkExistingServerAction: 'ربط السيرفر'
+  unbindInstance: 'فك الربط من النسخة'
+  selectServer: 'اختار سيرفر'
+  manageInTogether: 'إدارة في Together'
+  configureInInstance: 'إعداد في النسخة'
+  console: 'وحدة التحكم'
+  consoleTitle: 'وحدة التحكم المباشرة'
+  onlineCount: '{count} متصل'
+  onlinePlayersLabel: 'اللاعبون المتصلون:'
+  consoleLoading: 'جاري تحميل سجلات السيرفر…'
+  consoleEmpty: 'مفيش مخرجات في وحدة التحكم لسه.'
+  consoleQuickCommands: 'أوامر سريعة:'
+  consoleCommandPlaceholder: 'اكتب أمر (زي /op <player>، /whitelist add <player>، /say …)'
+  consoleSend: 'إرسال'
+  consoleLoadError: 'فشل تحميل سجلات وحدة التحكم.'
+  consoleCommandSent: 'تم إرسال الأمر: {command}'
+  consoleCommandError: 'فشل إرسال الأمر.'
+  inspectLogs: 'فحص السجلات'
+  settings: 'الإعدادات'
+  settingsTitle: 'إعدادات السيرفر'
+  settingsNextStartHint: 'تغييرات إعدادات اللعب هتتطبق المرة الجاية لما السيرفر يشتغل.'
+  settingsSave: 'حفظ الإعدادات'
+  settingsSaveError: 'فشل حفظ إعدادات السيرفر.'
+  idleAutoStopLabel: 'إيقاف تلقائي عند الخمول (بالدقائق)'
+  idleAutoStopHint: 'إيقاف السيرفر وحفظ العالم تلقائياً لما يكون فاضي. حط 0 عشان تلغيه.'
+  idleAutoStopOff: 'مغلق'
+  idleAutoStopPreset: '{minutes} د'
+  motdLabel: 'رسالة السيرفر (MOTD)'
+  motdPlaceholder: 'سيرفر Minecraft'
+  maxPlayersLabel: 'أقصى عدد للاعبين'
+  viewDistanceLabel: 'مسافة الرؤية'
+  difficultyLabel: 'الصعوبة'
+  gamemodeLabel: 'وضع اللعب'
+  onlineModeLabel: 'الوضع المتصل'
+  pvpLabel: 'قتال اللاعبين (PvP)'
+  whitelistLabel: 'القائمة البيضاء'
   difficulty:
-    peaceful: "سلمي"
-    easy: "سهل"
-    normal: "عادي"
-    hard: "صعب"
+    peaceful: 'سلمي'
+    easy: 'سهل'
+    normal: 'عادي'
+    hard: 'صعب'
   gamemode:
-    survival: "البقاء"
-    creative: "الإبداعي"
-    adventure: "المغامرة"
-    spectator: "المشاهد"
-  downloadWorld: "تحميل العالم"
-  downloadWorldError: "فشل إنشاء رابط تحميل العالم."
-  downloadWorldRateLimited: "طلبات تحميل العالم كتير أوي. استنى كام دقيقة وجرب تاني."
-  resetWorld: "إعادة تعيين العالم"
-  resetWorldConfirmTitle: "إعادة تعيين عالم السيرفر؟"
-  resetWorldConfirmBody: "ده هيمسح نسخة العالم المحفوظة لـ \"{name}\". هيتعمل عالم جديد تماماً في التشغيل الجاي."
-  resetWorldConfirmAction: "إعادة تعيين العالم"
-  resetWorldError: "فشل إعادة تعيين عالم السيرفر."
-  cancelServer: "إلغاء السيرفر"
-  cancelServerConfirmTitle: "إلغاء السيرفر ده؟"
-  cancelServerConfirmBody: "ده هيلغي \"{name}\" نهائياً ويوقف الفوترة الشهرية الأساسية."
-  cancelServerConfirmAction: "إلغاء السيرفر"
-  cancelServerError: "فشل إلغاء السيرفر."
-  skippedClientMods: "تم استبعاد {count} مود خاص بالعميل فقط تلقائياً: {mods}"
-  moreActions: "إجراءات تانية"
-  progressStartingTitle: "جاري تشغيل السيرفر السحابي"
-  progressStoppingTitle: "جاري الإيقاف وأرشفة العالم"
-  elapsedLabel: "الوقت اللي فات {time}"
-  stepProvisionHost: "تجهيز المضيف"
-  stepProvisionHostSub: "تخصيص الحاوية وعنوان IP"
-  stepSyncFiles: "مزامنة الملفات"
-  stepSyncFilesSub: "حزمة المودات وأرشيف العالم"
-  stepBootMinecraft: "تشغيل Minecraft"
-  stepBootMinecraftSub: "تحميل المودات والـ chunks"
-  stepBindDomain: "ربط الدومين"
-  stepBindDomainSub: "تحديث سجل DNS"
-  stepSaveWorld: "حفظ العالم"
-  stepSaveWorldSub: "حفظ الـ chunks والرفع"
-  stepVerifyArchive: "التحقق من الأرشيف"
-  stepVerifyArchiveSub: "فحص سلامة SHA-256"
-  stepReleaseHost: "إخلاء المضيف"
-  stepReleaseHostSub: "مسح الحاوية السحابية"
-  stepSettleBilling: "تسوية الحساب"
-  stepSettleBillingSub: "إيقاف الحساب بالساعة"
-  showDirectIp: "IP احتياطي"
-  hideDirectIp: "إخفاء IP"
-  addToServersList: "إضافة لقائمة السيرفرات"
-  inServersList: "في قائمة السيرفرات"
-  playAndJoin: "العب وادخل"
-  metricPlan: "الباقة"
-  metricPlayers: "اللاعبين"
-  noPlayersOnline: "مفيش لاعبين أونلاين"
-  metricOffline: "السيرفر متوقف مؤقتاً"
-  metricSession: "مدة الجلسة"
-  metricPausedBilling: "مفيش حساب بالساعة وهو متوقف"
-  metricEstimatedCost: "تقريباً {amount} (شامل حد أدنى ساعة)"
-  metricAutoStop: "إيقاف تلقائي لما يفضل فاضي"
-  idleCountdown: "هيقف خلال {time}"
-  idleDisabledSub: "إيقاف يدوي بس"
-  idleActivePlayersSub: "متوقف مؤقتاً طول ما في لاعبين"
-  idleEmptySub: "أرشفة تلقائية لما السيرفر يفضى"
-  idleStandbySub: "حفظ تلقائي لما يفضى"
-  consoleLiveBadge: "مباشر"
-  consoleAutoScroll: "تبديل التمرير التلقائي"
-  modpackCardTitle: "حزمة المودات وأرشيف العالم"
-  cloudRuntimeLabel: "منشور على السيرفر"
-  localInstanceLabel: "النسخة المحلية"
-  notDeployedYet: "لسه ماتنشرش"
-  localModsCount: "{count} مود متفعّل"
-  deployBeforeStartHint: "انشر حزمة مودات النسخة دي قبل التشغيل عشان مودات السيرفر تطابق جهازك."
-  runtimeMismatchHint: "بيئة السيرفر ({cloud}) مختلفة عن النسخة المحلية ({local}). أعد النشر للمزامنة."
-  syncStopFirstHint: "وقف السيرفر الأول قبل ما تعيد نشر تعديلات حزمة المودات."
-  worldArchiveTitle: "أرشيف العالم السحابي"
-  settingsSaved: "تم حفظ إعدادات السيرفر."
-  valuePropAiTroubleshooting: "{count} حالات تشخيص ذكاء اصطناعي مجانية / شهر · رسايل غير محدودة لكل حالة · الإضافي من الرصيد"
-  quickDiagLabel: "تشخيص ذكاء اصطناعي سريع:"
-  quickDiagStartFailed: "مش بيشتغل"
-  quickDiagCrash: "السيرفر وقع"
-  quickDiagLagConnection: "لاج / اتصال"
-  quickDiagDiagnoseError: "شخّص بالذكاء الاصطناعي"
-  insufficientBalanceError: "Insufficient balance to start this server. Please add funds first."
-  topUpNow: "Top up now"
-  starterPackWaitingTitle: "Waiting for Waffo payment..."
-  starterPackWaitingHint: "Complete checkout in your browser. Your server will be created automatically once payment settles."
-  starterPackReopenCheckout: "Re-open Checkout"
-  starterPackModeHint: "Paying via one-step Waffo Starter Pack"
-  walletModeHint: "Paying from wallet balance ({balance})"
-  useWalletBalance: "Pay from wallet"
-  useStarterPack: "Use Starter Pack"
-  starterPackTitle: "One-Step Starter Pack"
-  starterPackRecommendedBadge: "Recommended"
-  starterPackDescription: "Includes your first month base fee plus runtime credit so you can start playing immediately."
-  starterPackTotalShort: "Total {total}"
-  hoursShort: "hrs"
-  payAndCreateServer: "Pay {total} & Create Server"
-  starterPackFailed: "Starter Pack payment or server provisioning failed. Please try again."
-  friendPoolLabel: "Server Friend Pool"
-  friendPoolShort: "Friend Pool"
-  friendContributionsTotal: "{amount} from {count} chip-ins"
-  shareChipInLink: "Share Chip-In Link"
-  copyChipInLink: "Copy Chip-In Link"
-  rotateChipInLink: "Rotate Link"
-  disableChipInLink: "Disable Link"
-  enableChipInLink: "Enable Chip-In Link"
-  fundingShareTitle: "Friend Chip-In Link"
-  fundingShareDescription: "Share this link with friends so they can chip in runtime credit directly to this server."
-  fundingShareDisabledHint: "Chip-in link is currently disabled. Enable it to generate a shareable link for your friends."
-  gracePeriodBanner: "Low balance grace period — server will auto-stop in {countdown}. Add funds or share the chip-in link to keep playing."
-  pastDueBanner: "This server is past due. Add funds to your wallet to restore full access."
-  advancedBadge: "Advanced"
-  localNudgeTitle: "Local server ready? Move it to XMCL Together in one click"
-  localNudgeDescription: "Bring your selected server mods, configs, and world straight to the cloud—pay only while playing, no port forwarding needed."
-  localNudgeDescriptionWithAssets: "Ready to migrate: {assets}. Keep your exact setup in the cloud—pay only while playing, no port forwarding needed."
-  localNudgeAction: "Move to XMCL Together"
-  migrationModsShort: "{count} server mods"
-  migrationConfigsShort: "{count} config files"
-  migrationLocalWorldShort: "Local server world"
-  migrationCardTitle: "Local server setup ready to migrate"
-  migrationReadyBadge: "Auto-carry over"
-  migrationModsLabel: "Mods & Runtime"
-  migrationModsSelected: "Using {count} local selected server mods"
-  migrationModsAuto: "Auto-syncing {count} mods (client-only skipped)"
-  migrationConfigsLabel: "Configs & Settings"
-  migrationConfigsSummary: "{count} config files + local server.properties"
-  migrationEulaLabel: "Minecraft EULA"
-  migrationEulaAccepted: "Accepted locally (applied automatically)"
-  migrationEulaAuto: "Applied automatically on cloud launch"
-  migrationIncludeWorldLabel: "Upload local world archive"
-  localServerWorldChoice: "Local server world (server/world · {size})"
-  localSaveWorldChoice: "Instance save: {name} ({size})"
-  linkExistingAndMigrateAction: "Bind & Migrate Now"
-  createDialogMigrationNotice: "Will auto-migrate after creation: {summary}"
-  migrationStepModpack: "Step {step}/{total}: Packing & syncing server mods and configs..."
-  migrationStepWorld: "Step {step}/{total}: Archiving & uploading local world..."
-  migrationComplete: "Local mods & configs migrated! Click Start Server when ready to play."
-  migrationCompleteWithWorld: "Local mods, configs, and world uploaded! Click Start Server to play."
-  startNow: "Start Server"
-  usingLocalModSelection: "Syncing with your {count} locally selected server mods"
-  editLocalModSelection: "Edit Mod Selection"
-  uploadWorld: "Upload Local World"
-  uploadWorldDialogTitle: "Upload Local World to Cloud"
+    survival: 'البقاء'
+    creative: 'الإبداعي'
+    adventure: 'المغامرة'
+    spectator: 'المشاهد'
+  downloadWorld: 'تحميل العالم'
+  downloadWorldError: 'فشل إنشاء رابط تحميل العالم.'
+  downloadWorldRateLimited: 'طلبات تحميل العالم كتير أوي. استنى كام دقيقة وجرب تاني.'
+  resetWorld: 'إعادة تعيين العالم'
+  resetWorldConfirmTitle: 'إعادة تعيين عالم السيرفر؟'
+  resetWorldConfirmBody: 'ده هيمسح نسخة العالم المحفوظة لـ "{name}". هيتعمل عالم جديد تماماً في التشغيل الجاي.'
+  resetWorldConfirmAction: 'إعادة تعيين العالم'
+  resetWorldError: 'فشل إعادة تعيين عالم السيرفر.'
+  cancelServer: 'إلغاء السيرفر'
+  cancelServerConfirmTitle: 'إلغاء السيرفر ده؟'
+  cancelServerConfirmBody: 'ده هيلغي "{name}" نهائياً ويوقف الفوترة الشهرية الأساسية.'
+  cancelServerConfirmAction: 'إلغاء السيرفر'
+  cancelServerError: 'فشل إلغاء السيرفر.'
+  skippedClientMods: 'تم استبعاد {count} مود خاص بالعميل فقط تلقائياً: {mods}'
+  moreActions: 'إجراءات تانية'
+  progressStartingTitle: 'جاري تشغيل السيرفر السحابي'
+  progressStoppingTitle: 'جاري الإيقاف وأرشفة العالم'
+  elapsedLabel: 'الوقت اللي فات {time}'
+  stepProvisionHost: 'تجهيز المضيف'
+  stepProvisionHostSub: 'تخصيص الحاوية وعنوان IP'
+  stepSyncFiles: 'مزامنة الملفات'
+  stepSyncFilesSub: 'حزمة المودات وأرشيف العالم'
+  stepBootMinecraft: 'تشغيل Minecraft'
+  stepBootMinecraftSub: 'تحميل المودات والـ chunks'
+  stepBindDomain: 'ربط الدومين'
+  stepBindDomainSub: 'تحديث سجل DNS'
+  stepSaveWorld: 'حفظ العالم'
+  stepSaveWorldSub: 'حفظ الـ chunks والرفع'
+  stepVerifyArchive: 'التحقق من الأرشيف'
+  stepVerifyArchiveSub: 'فحص سلامة SHA-256'
+  stepReleaseHost: 'إخلاء المضيف'
+  stepReleaseHostSub: 'مسح الحاوية السحابية'
+  stepSettleBilling: 'تسوية الحساب'
+  stepSettleBillingSub: 'إيقاف الحساب بالساعة'
+  showDirectIp: 'IP احتياطي'
+  hideDirectIp: 'إخفاء IP'
+  addToServersList: 'إضافة لقائمة السيرفرات'
+  inServersList: 'في قائمة السيرفرات'
+  playAndJoin: 'العب وادخل'
+  metricPlan: 'الباقة'
+  metricPlayers: 'اللاعبين'
+  noPlayersOnline: 'مفيش لاعبين أونلاين'
+  metricOffline: 'السيرفر متوقف مؤقتاً'
+  metricSession: 'مدة الجلسة'
+  metricPausedBilling: 'مفيش حساب بالساعة وهو متوقف'
+  metricEstimatedCost: 'تقريباً {amount} (شامل حد أدنى ساعة)'
+  metricAutoStop: 'إيقاف تلقائي لما يفضل فاضي'
+  idleCountdown: 'هيقف خلال {time}'
+  idleDisabledSub: 'إيقاف يدوي بس'
+  idleActivePlayersSub: 'متوقف مؤقتاً طول ما في لاعبين'
+  idleEmptySub: 'أرشفة تلقائية لما السيرفر يفضى'
+  idleStandbySub: 'حفظ تلقائي لما يفضى'
+  consoleLiveBadge: 'مباشر'
+  consoleAutoScroll: 'تبديل التمرير التلقائي'
+  modpackCardTitle: 'حزمة المودات وأرشيف العالم'
+  cloudRuntimeLabel: 'منشور على السيرفر'
+  localInstanceLabel: 'النسخة المحلية'
+  notDeployedYet: 'لسه ماتنشرش'
+  localModsCount: '{count} مود متفعّل'
+  deployBeforeStartHint: 'انشر حزمة مودات النسخة دي قبل التشغيل عشان مودات السيرفر تطابق جهازك.'
+  runtimeMismatchHint: 'بيئة السيرفر ({cloud}) مختلفة عن النسخة المحلية ({local}). أعد النشر للمزامنة.'
+  syncStopFirstHint: 'وقف السيرفر الأول قبل ما تعيد نشر تعديلات حزمة المودات.'
+  worldArchiveTitle: 'أرشيف العالم السحابي'
+  settingsSaved: 'تم حفظ إعدادات السيرفر.'
+  valuePropAiTroubleshooting: '{count} حالات تشخيص ذكاء اصطناعي مجانية / شهر · رسايل غير محدودة لكل حالة · الإضافي من الرصيد'
+  quickDiagLabel: 'تشخيص ذكاء اصطناعي سريع:'
+  quickDiagStartFailed: 'مش بيشتغل'
+  quickDiagCrash: 'السيرفر وقع'
+  quickDiagLagConnection: 'لاج / اتصال'
+  quickDiagDiagnoseError: 'شخّص بالذكاء الاصطناعي'
+  insufficientBalanceError: 'Insufficient balance to start this server. Please add funds first.'
+  topUpNow: 'Top up now'
+  starterPackWaitingTitle: 'Waiting for Waffo payment...'
+  starterPackWaitingHint: 'Complete checkout in your browser. Your server will be created automatically once payment settles.'
+  starterPackReopenCheckout: 'Re-open Checkout'
+  starterPackModeHint: 'Paying via one-step Waffo Starter Pack'
+  walletModeHint: 'Paying from wallet balance ({balance})'
+  useWalletBalance: 'Pay from wallet'
+  useStarterPack: 'Use Starter Pack'
+  starterPackTitle: 'One-Step Starter Pack'
+  starterPackRecommendedBadge: 'Recommended'
+  starterPackDescription: 'Includes your first month base fee plus runtime credit so you can start playing immediately.'
+  starterPackTotalShort: 'Total {total}'
+  hoursShort: 'hrs'
+  payAndCreateServer: 'Pay {total} & Create Server'
+  starterPackFailed: 'Starter Pack payment or server provisioning failed. Please try again.'
+  friendPoolLabel: 'Server Friend Pool'
+  friendPoolShort: 'Friend Pool'
+  friendContributionsTotal: '{amount} from {count} chip-ins'
+  shareChipInLink: 'Share Chip-In Link'
+  copyChipInLink: 'Copy Chip-In Link'
+  rotateChipInLink: 'Rotate Link'
+  disableChipInLink: 'Disable Link'
+  enableChipInLink: 'Enable Chip-In Link'
+  fundingShareTitle: 'Friend Chip-In Link'
+  fundingShareDescription: 'Share this link with friends so they can chip in runtime credit directly to this server.'
+  fundingShareDisabledHint: 'Chip-in link is currently disabled. Enable it to generate a shareable link for your friends.'
+  gracePeriodBanner: 'Low balance grace period — server will auto-stop in {countdown}. Add funds or share the chip-in link to keep playing.'
+  pastDueBanner: 'This server is past due. Add funds to your wallet to restore full access.'
+  advancedBadge: 'Advanced'
+  localNudgeTitle: 'Local server ready? Move it to XMCL Together in one click'
+  localNudgeDescription: 'Bring your selected server mods, configs, and world straight to the cloud—pay only while playing, no port forwarding needed.'
+  localNudgeDescriptionWithAssets: 'Ready to migrate: {assets}. Keep your exact setup in the cloud—pay only while playing, no port forwarding needed.'
+  localNudgeAction: 'Move to XMCL Together'
+  migrationModsShort: '{count} server mods'
+  migrationConfigsShort: '{count} config files'
+  migrationLocalWorldShort: 'Local server world'
+  migrationCardTitle: 'Local server setup ready to migrate'
+  migrationReadyBadge: 'Auto-carry over'
+  migrationModsLabel: 'Mods & Runtime'
+  migrationModsSelected: 'Using {count} local selected server mods'
+  migrationModsAuto: 'Auto-syncing {count} mods (client-only skipped)'
+  migrationConfigsLabel: 'Configs & Settings'
+  migrationConfigsSummary: '{count} config files + local server.properties'
+  migrationEulaLabel: 'Minecraft EULA'
+  migrationEulaAccepted: 'Accepted locally (applied automatically)'
+  migrationEulaAuto: 'Applied automatically on cloud launch'
+  migrationIncludeWorldLabel: 'Upload local world archive'
+  localServerWorldChoice: 'Local server world (server/world · {size})'
+  localSaveWorldChoice: 'Instance save: {name} ({size})'
+  linkExistingAndMigrateAction: 'Bind & Migrate Now'
+  createDialogMigrationNotice: 'Will auto-migrate after creation: {summary}'
+  migrationStepModpack: 'Step {step}/{total}: Packing & syncing server mods and configs...'
+  migrationStepWorld: 'Step {step}/{total}: Archiving & uploading local world...'
+  migrationComplete: 'Local mods & configs migrated! Click Start Server when ready to play.'
+  migrationCompleteWithWorld: 'Local mods, configs, and world uploaded! Click Start Server to play.'
+  startNow: 'Start Server'
+  usingLocalModSelection: 'Syncing with your {count} locally selected server mods'
+  editLocalModSelection: 'Edit Mod Selection'
+  uploadWorld: 'Upload Local World'
+  uploadWorldDialogTitle: 'Upload Local World to Cloud'
   uploadWorldDialogDescription: "Choose a local server world or instance save to archive (.tar.gz) and upload as this server's cloud world."
-  selectLocalWorldLabel: "Local world source"
-  uploadWorldOverwriteWarning: "Uploading will replace the current cloud world snapshot on next start."
-  uploadWorldConfirm: "Archive & Upload"
-  uploadWorldSuccess: "Local world uploaded ({size}). Start the server to play in this world."
-  uploadWorldError: "Failed to upload local world archive. Please try again."
-  uploadWorldRequiresStopped: "Stop the server before uploading a local world archive."
+  selectLocalWorldLabel: 'Local world source'
+  uploadWorldOverwriteWarning: 'Uploading will replace the current cloud world snapshot on next start.'
+  uploadWorldConfirm: 'Archive & Upload'
+  uploadWorldSuccess: 'Local world uploaded ({size}). Start the server to play in this world.'
+  uploadWorldError: 'Failed to upload local world archive. Please try again.'
+  uploadWorldRequiresStopped: 'Stop the server before uploading a local world archive.'
   uploadWorldExceedsQuota: "The archived world exceeds this server's storage quota."
-  uploadWorldRateLimited: "Too many world upload attempts. Please wait a bit before trying again."
+  uploadWorldRateLimited: 'Too many world upload attempts. Please wait a bit before trying again.'
 versionCompatibility:
-  button: "ترقية إصدار Minecraft"
-  title: "فحص توافق إصدار MC المستهدف"
-  targetVersion: "إصدار Minecraft المستهدف"
-  check: "فحص"
-  checking: "جارٍ فحص التوافق..."
-  includeDisabled: "تضمين العناصر المعطّلة"
-  loaderAvailable: "{loader} {version} يدعم {minecraft}"
-  loaderUnavailable: "{loader} غير متوفر بعد لإصدار {minecraft}"
-  packCaveat: "يعتمد التوافق على إصدارات اللعبة المعلنة على Modrinth / CurseForge. قد تعمل بعض حزم الموارد أو الشيدرز التي لا تحمل وسم الإصدار الفرعي."
-  empty: "لا توجد عناصر تطابق هذا الفلتر."
-  hint: "اختر إصدار Minecraft المستهدف واضغط على فحص لمعاينة التوافق."
-  applyVersion: "تطبيق على إعدادات الإصدار"
+  button: 'ترقية إصدار Minecraft'
+  title: 'فحص توافق إصدار MC المستهدف'
+  targetVersion: 'إصدار Minecraft المستهدف'
+  check: 'فحص'
+  checking: 'جارٍ فحص التوافق...'
+  includeDisabled: 'تضمين العناصر المعطّلة'
+  loaderAvailable: '{loader} {version} يدعم {minecraft}'
+  loaderUnavailable: '{loader} غير متوفر بعد لإصدار {minecraft}'
+  packCaveat: 'يعتمد التوافق على إصدارات اللعبة المعلنة على Modrinth / CurseForge. قد تعمل بعض حزم الموارد أو الشيدرز التي لا تحمل وسم الإصدار الفرعي.'
+  empty: 'لا توجد عناصر تطابق هذا الفلتر.'
+  hint: 'اختر إصدار Minecraft المستهدف واضغط على فحص لمعاينة التوافق.'
+  applyVersion: 'تطبيق على إعدادات الإصدار'
   status:
-    all: "الكل"
-    compatible: "متوافق"
-    upgradable: "يتوفر تحديث"
-    incompatible: "غير متوافق"
-    unknown: "مصدر غير معروف"
+    all: 'الكل'
+    compatible: 'متوافق'
+    upgradable: 'يتوفر تحديث'
+    incompatible: 'غير متوافق'
+    unknown: 'مصدر غير معروف'
 
 forgeZip:
-  enable: "فهرسة حزم موارد ZIP"
-  description: "تسريع فحص الموارد عند التشغيل التالي باستخدام وكيل Java وفهرس في الذاكرة."
-  unsupported: "يتطلب {loader} لإصدار Minecraft {versions}"
-
+  enable: 'فهرسة حزم موارد ZIP'
+  description: 'تسريع فحص الموارد عند التشغيل التالي باستخدام وكيل Java وفهرس في الذاكرة.'
+  unsupported: 'يتطلب {loader} لإصدار Minecraft {versions}'
 
 importServerModpack:
   name: استيراد حزمة تعديلات الخادم
-  fromFileSubtitle: "اختار ملف .zip للسيرفر"
-  unsupportedSource: "المصدر مش بيدعم استيراد باكدجات السيرفر."
+  fromFileSubtitle: 'اختار ملف .zip للسيرفر'
+  unsupportedSource: 'المصدر مش بيدعم استيراد باكدجات السيرفر.'
 
 notifier:
-  more: "{count} إشعارات أخرى"
-  clearAll: "مسح الكل"
+  more: '{count} إشعارات أخرى'
+  clearAll: 'مسح الكل'

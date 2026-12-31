@@ -32,41 +32,41 @@ HomeLaunchMultiInstanceDialog:
 SettingMigrationDialog:
   selectRootDirectory: Pilih Direktori Utama
 agent:
-  bubbleQuickReply: "Balas"
-  bubbleQuickReplyPlaceholder: "Balas cepat… (Enter untuk kirim, Esc untuk tutup)"
-  bubbleQuickReplySend: "Kirim balasan"
-  bubbleReply: "Buka obrolan"
-  createSkinTitle: "Desain skin dengan AI"
-  createSkinDesc: "Jelaskan gaya yang kamu mau atau ubah skin saat ini — mendukung Classic (4px) & Slim (3px) dengan lapisan 3D."
-  createSkinCta: "Desain dengan AI"
-  createSkinPrompt: "Bantu saya mendesain skin Minecraft kustom. Tanyakan tema, model lengan (Classic atau Slim), warna, dan pakaian yang saya inginkan."
-  createSkinChipNew: "Skin baru"
-  createSkinChipRemix: "Ubah skin saya"
-  createSkinRemixPrompt: "Muat skin Minecraft saya saat ini agar kita bisa menambahkan pakaian atau aksesori baru di lapisan terpisah."
-  createBlueprintTitle: "Buat cetak biru dengan AI"
-  createBlueprintDesc: "Jelaskan rumah, menara, atau adegan dan AI akan membuat cetak biru voxel 3D untuk dipratinjau dan diekspor."
-  createBlueprintCta: "Buat dengan AI"
-  createBlueprintPrompt: "Bantu saya membangun cetak biru voxel Minecraft kustom. Tanyakan jenis bangunan, gaya, dan ukurannya."
-  createBlueprintChipHouse: "Pondok nyaman"
-  createBlueprintHousePrompt: "Buat cetak biru pondok kayu dan batu abad pertengahan yang nyaman dengan atap miring, teras lentera, dan perabot."
-  createBlueprintChipTower: "Menara pengawas"
-  createBlueprintTowerPrompt: "Buat cetak biru menara pengawas batu abad pertengahan dengan tangga spiral, benteng atas, dan lentera menyala."
-  createResourcePackTitle: "Buat model & tekstur dengan AI"
-  createResourcePackDesc: "Desain blok/item 3D kustom atau tekstur ulang dan ekspor langsung sebagai paket sumber daya aktif."
-  createResourcePackCta: "Buat dengan AI"
-  createResourcePackPrompt: "Bantu saya membuat paket sumber daya Minecraft dengan model 3D atau tekstur piksel. Tanyakan item atau blok apa yang ingin didesain."
-  createResourcePackChipModel: "Item 3D kustom"
-  createResourcePackModelPrompt: "Bantu saya mendesain model item atau blok 3D Minecraft kustom dan ekspor sebagai paket sumber daya."
-  createResourcePackChipRetexture: "Tekstur ulang vanilla"
-  createResourcePackRetexturePrompt: "Bantu saya melihat dan menggambar ulang tekstur blok atau item Minecraft vanilla menjadi paket sumber daya baru."
-  createDatapackTitle: "Buat paket data & struktur dengan AI"
-  createDatapackDesc: "Buat item kustom, blok interaktif, atau struktur dunia alami lalu aktifkan langsung di dunia kamu."
-  createDatapackCta: "Buat dengan AI"
-  createDatapackPrompt: "Bantu saya membuat paket data atau struktur dunia untuk penyimpanan Minecraft saya. Tanyakan fitur atau struktur yang saya mau."
-  createDatapackChipItem: "Item & resep kustom"
-  createDatapackItemPrompt: "Bantu saya membuat paket data dengan item bermodel 3D dan resep kerajinan untuk dunia saya."
-  createDatapackChipStructure: "Struktur alami"
-  createDatapackStructurePrompt: "Bantu saya membuat cetak biru struktur dan mengemasnya sebagai paket data generasi alami untuk dunia saya."
+  bubbleQuickReply: 'Balas'
+  bubbleQuickReplyPlaceholder: 'Balas cepat… (Enter untuk kirim, Esc untuk tutup)'
+  bubbleQuickReplySend: 'Kirim balasan'
+  bubbleReply: 'Buka obrolan'
+  createSkinTitle: 'Desain skin dengan AI'
+  createSkinDesc: 'Jelaskan gaya yang kamu mau atau ubah skin saat ini — mendukung Classic (4px) & Slim (3px) dengan lapisan 3D.'
+  createSkinCta: 'Desain dengan AI'
+  createSkinPrompt: 'Bantu saya mendesain skin Minecraft kustom. Tanyakan tema, model lengan (Classic atau Slim), warna, dan pakaian yang saya inginkan.'
+  createSkinChipNew: 'Skin baru'
+  createSkinChipRemix: 'Ubah skin saya'
+  createSkinRemixPrompt: 'Muat skin Minecraft saya saat ini agar kita bisa menambahkan pakaian atau aksesori baru di lapisan terpisah.'
+  createBlueprintTitle: 'Buat cetak biru dengan AI'
+  createBlueprintDesc: 'Jelaskan rumah, menara, atau adegan dan AI akan membuat cetak biru voxel 3D untuk dipratinjau dan diekspor.'
+  createBlueprintCta: 'Buat dengan AI'
+  createBlueprintPrompt: 'Bantu saya membangun cetak biru voxel Minecraft kustom. Tanyakan jenis bangunan, gaya, dan ukurannya.'
+  createBlueprintChipHouse: 'Pondok nyaman'
+  createBlueprintHousePrompt: 'Buat cetak biru pondok kayu dan batu abad pertengahan yang nyaman dengan atap miring, teras lentera, dan perabot.'
+  createBlueprintChipTower: 'Menara pengawas'
+  createBlueprintTowerPrompt: 'Buat cetak biru menara pengawas batu abad pertengahan dengan tangga spiral, benteng atas, dan lentera menyala.'
+  createResourcePackTitle: 'Buat model & tekstur dengan AI'
+  createResourcePackDesc: 'Desain blok/item 3D kustom atau tekstur ulang dan ekspor langsung sebagai paket sumber daya aktif.'
+  createResourcePackCta: 'Buat dengan AI'
+  createResourcePackPrompt: 'Bantu saya membuat paket sumber daya Minecraft dengan model 3D atau tekstur piksel. Tanyakan item atau blok apa yang ingin didesain.'
+  createResourcePackChipModel: 'Item 3D kustom'
+  createResourcePackModelPrompt: 'Bantu saya mendesain model item atau blok 3D Minecraft kustom dan ekspor sebagai paket sumber daya.'
+  createResourcePackChipRetexture: 'Tekstur ulang vanilla'
+  createResourcePackRetexturePrompt: 'Bantu saya melihat dan menggambar ulang tekstur blok atau item Minecraft vanilla menjadi paket sumber daya baru.'
+  createDatapackTitle: 'Buat paket data & struktur dengan AI'
+  createDatapackDesc: 'Buat item kustom, blok interaktif, atau struktur dunia alami lalu aktifkan langsung di dunia kamu.'
+  createDatapackCta: 'Buat dengan AI'
+  createDatapackPrompt: 'Bantu saya membuat paket data atau struktur dunia untuk penyimpanan Minecraft saya. Tanyakan fitur atau struktur yang saya mau.'
+  createDatapackChipItem: 'Item & resep kustom'
+  createDatapackItemPrompt: 'Bantu saya membuat paket data dengan item bermodel 3D dan resep kerajinan untuk dunia saya.'
+  createDatapackChipStructure: 'Struktur alami'
+  createDatapackStructurePrompt: 'Bantu saya membuat cetak biru struktur dan mengemasnya sebagai paket data generasi alami untuk dunia saya.'
   accessRequiredHint: Berlangganan XMCL untuk menggunakan Agen bawaan, atau konfigurasikan penyedia AI Anda sendiri di Pengaturan.
   subscribeXmcl: Berlangganan XMCL
   callingTool: memanggil {name}…
@@ -124,11 +124,11 @@ agent:
     resourcepack: paket sumber daya
     shader: paket shader
   marketResultCount: '{count} hasil'
-  preview3dBlock: "Blok"
-  preview3dGui: "GUI"
-  preview3dThirdPerson: "Orang ke-3"
-  preview3dFirstPerson: "Orang ke-1"
-  aiBalanceInsufficient: "Saldo XMCL Together kamu tidak cukup untuk pemecahan masalah AI tambahan. Silakan isi saldo di Multipemain → Penagihan."
+  preview3dBlock: 'Blok'
+  preview3dGui: 'GUI'
+  preview3dThirdPerson: 'Orang ke-3'
+  preview3dFirstPerson: 'Orang ke-1'
+  aiBalanceInsufficient: 'Saldo XMCL Together kamu tidak cukup untuk pemecahan masalah AI tambahan. Silakan isi saldo di Multipemain → Penagihan.'
 ago:
   day: '{duration} hari yang lalu | {duration} hari yang lalu'
   hour: '{duration} jam yang lalu | {duration} jam yang lalu'
@@ -297,7 +297,7 @@ backup:
   interval24h: Setiap 24 jam
   keepCount: Simpan {count} cadangan terakhir
 baseSetting:
-  serverTitle: "Pengaturan server"
+  serverTitle: 'Pengaturan server'
   title: Pengaturan Instansi
   info:
     address: Alamat
@@ -792,16 +792,16 @@ instanceTemplate:
   ftb: Ini adalah modpack FTB
   preview: Pratinjau Modpack
 instanceUpdate:
-  preserveClientData: "Pertahankan pengaturan klien pribadi & data peta ({count})"
+  preserveClientData: 'Pertahankan pengaturan klien pribadi & data peta ({count})'
   basic: Pembaruan Pengaturan
   files: Pembaruan Berkas
-  selectionHint: "File yang dicentang diterapkan: file baru dan yang diperbarui dipasang, dan penghapusan yang dicentang dijalankan. File yang tidak dicentang dilewati dan file yang ada dipertahankan."
-  hideKeptFiles: "Sembunyikan file yang dipertahankan"
-  showKeptFiles: "Tampilkan file yang dipertahankan"
-  addFilesHint: "File baru dan yang diperbarui untuk dipasang"
-  backupFilesHint: "File yang dicadangkan sebelum ditimpa atau dihapus"
-  removeFilesHint: "File yang akan dihapus dari instance"
-  keepFilesHint: "File yang ada akan dibiarkan apa adanya"
+  selectionHint: 'File yang dicentang diterapkan: file baru dan yang diperbarui dipasang, dan penghapusan yang dicentang dijalankan. File yang tidak dicentang dilewati dan file yang ada dipertahankan.'
+  hideKeptFiles: 'Sembunyikan file yang dipertahankan'
+  showKeptFiles: 'Tampilkan file yang dipertahankan'
+  addFilesHint: 'File baru dan yang diperbarui untuk dipasang'
+  backupFilesHint: 'File yang dicadangkan sebelum ditimpa atau dihapus'
+  removeFilesHint: 'File yang akan dihapus dari instance'
+  keepFilesHint: 'File yang ada akan dibiarkan apa adanya'
   loaderChanged: Modloader instansi ini telah diubah. Modloader lama adalah {modloader}, dan modloader baru adalah {newModloader}.
   noFiles: Tidak ada perubahan berkas
   summary: Tambah {add} berkas. Hapus {remove} berkas. Pertahankan {keep} berkas.
@@ -1070,10 +1070,10 @@ minecraftVersion:
 mod:
   disableMultiSelect: Nonaktifkan multi-pilih
   enableMultiSelect: Aktifkan multi-pilih
-  lockVersion: "Kunci versi"
-  unlockVersion: "Buka kunci versi"
-  versionLockedTooltip: "Versi dikunci dan akan dilewati saat pembaruan massal"
-  lockedSkippedHint: "Melewati {count} mod dengan versi terkunci"
+  lockVersion: 'Kunci versi'
+  unlockVersion: 'Buka kunci versi'
+  versionLockedTooltip: 'Versi dikunci dan akan dilewati saat pembaruan massal'
+  lockedSkippedHint: 'Melewati {count} mod dengan versi terkunci'
   collapseAllGroups: Ciutkan semua grup
   acceptVersion: Terima {version}
   applyGroupRules: Terapkan aturan pengelompokan tersimpan
@@ -1147,16 +1147,16 @@ modFilter:
   hasUpdateOnly: Hanya tunjukkan mod dengan pembaruan
   incompatibleOnly: Hanya tunjukkan mod yang tidak kompatibel atau kehilangan dependensi
   unusedOnly: Hanya tunjukkan mod pustaka yang tidak digunakan
-  vendor: "Sumber"
-  vendorCurseforge: "Hanya tampilkan mod dari CurseForge"
-  vendorCurseforgeOnly: "Hanya tampilkan mod yang hanya dari CurseForge (tidak ada di Modrinth)"
-  vendorCurseforgeOnlyLabel: "Hanya CurseForge"
-  vendorLocal: "Hanya tampilkan mod lokal atau sumber tidak dikenal"
-  vendorLocalLabel: "Lokal"
-  vendorModrinth: "Hanya tampilkan mod dari Modrinth"
+  vendor: 'Sumber'
+  vendorCurseforge: 'Hanya tampilkan mod dari CurseForge'
+  vendorCurseforgeOnly: 'Hanya tampilkan mod yang hanya dari CurseForge (tidak ada di Modrinth)'
+  vendorCurseforgeOnlyLabel: 'Hanya CurseForge'
+  vendorLocal: 'Hanya tampilkan mod lokal atau sumber tidak dikenal'
+  vendorLocalLabel: 'Lokal'
+  vendorModrinth: 'Hanya tampilkan mod dari Modrinth'
 modInstall:
-  updateModLoader: "Perbarui juga Mod Loader"
-  updateModLoaderCustomVersion: "Dilewati karena instans ini menggunakan versi kustom"
+  updateModLoader: 'Perbarui juga Mod Loader'
+  updateModLoaderCustomVersion: 'Dilewati karena instans ini menggunakan versi kustom'
   archived: '{name} telah diarsipkan. {name} tidak akan menerima pembaruan lebih lanjut kecuali pembuatnya memutuskan untuk membatalkan pengarsipan proyek tersebut.'
   autoUpgrade:
     description: Anda telah mengubah versi Minecraft. Apakah Anda ingin memperbarui secara otomatis mod yang kompatibel ke versi yang cocok dengan Minecraft {version}?
@@ -1234,7 +1234,7 @@ modpack:
   modpackVersionHint: String versi semantik (misalnya 1.0.0). Gunakan + untuk menaikkan patch/minor
   modrinthProject: Proyek Modrinth
   selectDefaultFiles: Pilih file default
-  autoSelectServerCompatible: "Pilih otomatis file yang kompatibel dengan server"
+  autoSelectServerCompatible: 'Pilih otomatis file yang kompatibel dengan server'
   selectAllFiles: Pilih semua file
   deselectAllFiles: Batalkan pilihan semua file
   bindProject: Tautkan proyek
@@ -1324,8 +1324,8 @@ modpackImportConfirm:
   description: Mendeteksi Anda meletakkan berkas ke dalam peluncur. Apakah Anda mencoba mengimpor modpack?
   title: Apakah Anda mencoba mengimpor modpack?
 modpackUpdateOrCreate:
-  pickTarget: "Atau perbarui instans yang ada secara langsung dengan modpack ini:"
-  selectInstance: "Pilih instans untuk diperbarui"
+  pickTarget: 'Atau perbarui instans yang ada secara langsung dengan modpack ini:'
+  selectInstance: 'Pilih instans untuk diperbarui'
   createNew: Buat baru
   description: Instansi "{name}" untuk modpack ini sudah ada. Apakah Anda ingin memperbaruinya atau membuat yang baru?
   title: Instansi sudah ada
@@ -1434,7 +1434,7 @@ modrinth:
   downloads: Unduhan
   environments:
     all: Semua
-    curseforgeHint: "Hanya memengaruhi hasil Modrinth: CurseForge tidak menampilkan informasi client/server."
+    curseforgeHint: 'Hanya memengaruhi hasil Modrinth: CurseForge tidak menampilkan informasi client/server.'
     default: Bawaan
     name: Lingkungan
     optional: Opsional
@@ -1510,7 +1510,7 @@ multiplayer:
   billing: Penagihan
   billingDescription: Kelola akses relay, paket Together Home, dan pembayaran Anda.
   billingError: Penagihan Together tidak dapat dimuat. Coba lagi sebentar.
-  topUpBelowMinimum: "Jumlah isi ulang minimum adalah $5,00."
+  topUpBelowMinimum: 'Jumlah isi ulang minimum adalah $5,00.'
   buyTogether: Beli Together
   cancelTogether: Batalkan paket
   checkout: Buka pembayaran Waffo
@@ -1596,33 +1596,33 @@ multiplayer:
   relayAllowanceSummary: Tersisa {remaining} dari {total} periode ini
   relayServiceAvailable: Layanan relai XMCL Together tersedia
   waitingForMaster: Menunggu master ruangan untuk terhubung kembali
-  togetherTagline: "Main Minecraft bersama teman"
-  p2pSettingsSubtitle: "Transportasi WebRTC, relay, dan penerusan port lokal"
-  subscriptionsTitle: "Langganan"
-  notSubscribed: "Belum berlangganan"
-  openP2p: "Buka P2P"
-  openServers: "Buka Server"
-  billingServersCount: "{count} aktif"
-  billingServersMonthlySpend: "{amount} / bulan dasar + tagihan per jam berjalan"
-  billingServersNone: "Belum ada server cloud yang aktif."
-  billingAiTroubleshootingTitle: "Pemecahan Masalah AI"
-  billingAiTroubleshootingRemaining: "Tersisa {remaining} / {included} gratis"
-  billingAiTroubleshootingHint: "Giliran tak terbatas per masalah. Masalah tambahan ditagihkan dari saldo."
-  p2pQuickDiagLabel: "Diagnostik AI Cepat:"
-  p2pDiagCantConnect: "P2P Tidak Terhubung"
-  p2pDiagFriendCantJoin: "Teman Tidak Bisa Masuk"
-  p2pDiagHighPingRelay: "Ping Tinggi / Relay"
-  billingSourceWaffo: "Waffo Auto-Renew"
-  billingSourceWallet: "Wallet"
-  cancelsAtPeriodEnd: "Cancels at period end"
-  reactivateTogether: "Reactivate"
-  subscribeAutoRenew: "Subscribe ({price}/mo Auto-Renew)"
-  autoRenewMethodsHint: "Card, Apple Pay, or Google Pay. Cancel anytime."
-  oneTimePassLabel: "One-Time Pass"
-  passOptionLabel: "{months} mo · {price}"
-  buyOneTimePassCta: "Buy Pass ({price})"
-  oneTimePassMethodsHint: "Supports WeChat Pay & Card — no $5 wallet minimum."
-  payFromWallet: "Pay from wallet ({price})"
+  togetherTagline: 'Main Minecraft bersama teman'
+  p2pSettingsSubtitle: 'Transportasi WebRTC, relay, dan penerusan port lokal'
+  subscriptionsTitle: 'Langganan'
+  notSubscribed: 'Belum berlangganan'
+  openP2p: 'Buka P2P'
+  openServers: 'Buka Server'
+  billingServersCount: '{count} aktif'
+  billingServersMonthlySpend: '{amount} / bulan dasar + tagihan per jam berjalan'
+  billingServersNone: 'Belum ada server cloud yang aktif.'
+  billingAiTroubleshootingTitle: 'Pemecahan Masalah AI'
+  billingAiTroubleshootingRemaining: 'Tersisa {remaining} / {included} gratis'
+  billingAiTroubleshootingHint: 'Giliran tak terbatas per masalah. Masalah tambahan ditagihkan dari saldo.'
+  p2pQuickDiagLabel: 'Diagnostik AI Cepat:'
+  p2pDiagCantConnect: 'P2P Tidak Terhubung'
+  p2pDiagFriendCantJoin: 'Teman Tidak Bisa Masuk'
+  p2pDiagHighPingRelay: 'Ping Tinggi / Relay'
+  billingSourceWaffo: 'Waffo Auto-Renew'
+  billingSourceWallet: 'Wallet'
+  cancelsAtPeriodEnd: 'Cancels at period end'
+  reactivateTogether: 'Reactivate'
+  subscribeAutoRenew: 'Subscribe ({price}/mo Auto-Renew)'
+  autoRenewMethodsHint: 'Card, Apple Pay, or Google Pay. Cancel anytime.'
+  oneTimePassLabel: 'One-Time Pass'
+  passOptionLabel: '{months} mo · {price}'
+  buyOneTimePassCta: 'Buy Pass ({price})'
+  oneTimePassMethodsHint: 'Supports WeChat Pay & Card — no $5 wallet minimum.'
+  payFromWallet: 'Pay from wallet ({price})'
 myStuff: Barang Saya
 natType:
   blocked: Diblokir
@@ -1812,7 +1812,7 @@ save:
   linkSharedHint: Hubungkan folder simpanan instansi ini ke folder bersama global sehingga semua instansi berbagi dunia yang sama. Simpanan yang ada akan digabungkan ke folder bersama.
   launchOnStartupUnsupported: Memerlukan Minecraft 1.20+. Instance ini memakai {version}.
   pinnedHeader: 'disematkan: {name}'
-  launchTargetHint: "Langsung masuk ke dunia ini"
+  launchTargetHint: 'Langsung masuk ke dunia ini'
   launchClient: 'Lepas sematan'
   pinWorld: Langsung masuk ke dunia ini saat mulai
   unpinWorld: Berhenti masuk ke dunia ini saat mulai
@@ -1999,15 +1999,15 @@ server:
   expectedVersions: Versi yang Didukung
   export: Ekspor Server
   exportNoFilesHint: Tidak menemukan berkas server. Anda dapat menjalankan server secara lokal sekali untuk menghasilkan beberapa berkas.
-  exportStandaloneHint: "Belum ada file server kustom — ekspor akan menyertakan {count} file yang kompatibel dengan server dari instans ini."
+  exportStandaloneHint: 'Belum ada file server kustom — ekspor akan menyertakan {count} file yang kompatibel dengan server dari instans ini.'
   exportOption: Opsi Ekspor Server
   exportSSHAuthenticationFailed: Semua metode autentikasi gagal. Silakan periksa nama pengguna/kata sandi atau kunci privat.
   exportSSHOptions: Opsi SSH
   exportSSHPrivateKeyPath: Jalur Kunci Privat SSH
   exportSSHRemotePath: Jalur Server Jarak Jauh
   exportToFolder: Ekspor Ke Folder
-  exportToZip: "Ekspor ZIP Server"
-  syncMods: "Sinkronkan Mod"
+  exportToZip: 'Ekspor ZIP Server'
+  syncMods: 'Sinkronkan Mod'
   filterVersion: Filter versi Minecraft yang direspons server
   host: Host
   hostHint: Host (dengan port) dari server
@@ -2140,8 +2140,8 @@ server:
   version: Server Memerlukan Versi
   versionHint: Versi Minecraft Untuk Di-ping
   worldPreserve: Pertahankan dunia target
-  targetTogether: "XMCL Together"
-  targetTogetherHint: "Server cloud terkelola melalui XMCL Together — terapkan modpack instans ini dan bayar hanya saat berjalan."
+  targetTogether: 'XMCL Together'
+  targetTogetherHint: 'Server cloud terkelola melalui XMCL Together — terapkan modpack instans ini dan bayar hanya saat berjalan.'
   closeWhileRunningTitle: Server masih berjalan
   closeWhileRunningBody: Server khusus masih berjalan. Jika Anda keluar sekarang, server akan terus berjalan di latar belakang, dan Peluncur tidak dapat mengelolanya lagi setelah dibuka kembali. Anda perlu menghentikannya secara manual, misalnya melalui Task Manager sistem Anda.
   closeWhileRunningQuit: Tetap keluar
@@ -2150,7 +2150,7 @@ server:
   installPack: 'Instal server'
   versionsTab: Versi
   upstreamStatusUpToDate: Sudah terbaru
-  upstreamStatusUpdateAvailable: "Pembaruan tersedia"
+  upstreamStatusUpdateAvailable: 'Pembaruan tersedia'
   viewVersions: Lihat versi
   command: 'Perintah server'
   sendCommand: 'Kirim'
@@ -2165,7 +2165,7 @@ server:
   usageCpu: CPU {percent}
   uptime: Waktu aktif {uptime}
   usageTitle: Penggunaan Server
-  usageMemory: "{used} dari {total} memori"
+  usageMemory: '{used} dari {total} memori'
   iconTitle: Ikon server
   iconHint: Ditampilkan sebagai ikon daftar server di dalam game. Dibuat sebagai server-icon.png pada peluncuran berikutnya. Jika kosong, ikon instance digunakan.
   iconPick: Pilih gambar…
@@ -2175,8 +2175,8 @@ server:
   statusOnline: Online
   statusOffline: Offline
   statusUnknown: Belum diperiksa
-  statusPlayers: "{online}/{max} pemain"
-  statusLatency: "{ms} ms"
+  statusPlayers: '{online}/{max} pemain'
+  statusLatency: '{ms} ms'
   statusRefresh: Perbarui status
   processExited: 'Proses server berhenti ({status}).'
   packVersionsHint: 'Server sudah terpasang dan siap dimulai.'
@@ -2200,7 +2200,7 @@ serverStatus:
 setting:
   aboutLauncherNotice: BUKAN PRODUK RESMI MINECRAFT. TIDAK DISETUJUI OLEH ATAU TERKAIT DENGAN MOJANG ATAU MICROSOFT.
   about: Tentang
-  aboutHint: "Periksa pembaruan, informasi lisensi, dan kontributor."
+  aboutHint: 'Periksa pembaruan, informasi lisensi, dan kontributor.'
   aboutBmclDescription: BMCL API menyediakan unduhan yang nyaman bagi pengguna di Tiongkok Daratan.
   aboutContributors: 🧑‍💻 Kontributor 🧑‍💻
   aboutDenoDescription: XMCL memanfaatkan platform bebas repot Deno Deploy untuk aplikasi JavaScript serverless.
@@ -2315,7 +2315,7 @@ setting:
   exportSettings: Ekspor Pengaturan
   exportSettingsHint: Simpan pengaturan saat ini ke berkas.
   general: Umum
-  generalHint: "Bahasa peluncur, lokasi penyimpanan, perilaku penghapusan, sandbox, dan opsi pengembang."
+  generalHint: 'Bahasa peluncur, lokasi penyimpanan, perilaku penghapusan, sandbox, dan opsi pengembang.'
   githubRelease: Rilis GitHub
   globalJava: Java pilihan
   globalJavaHint: Dalam mode otomatis, Java ini dicoba terlebih dahulu dan hanya beralih ke deteksi otomatis jika tidak kompatibel dengan versi gim.
@@ -2328,8 +2328,8 @@ setting:
     activeDescription: Instansi ini menggunakan tema kustom. Anda dapat menghapusnya untuk menggunakan tema global.
     description: Aktifkan tema kustom untuk instansi ini. Ini akan membuat salinan tema global saat ini.
     name: Tema Instansi
-  java: "Java"
-  javaHint: "Runtime Java default, alokasi memori, dan argumen JVM."
+  java: 'Java'
+  javaHint: 'Runtime Java default, alokasi memori, dan argumen JVM.'
   javaInstaller:
     noCompatibleBuilds: Tidak ditemukan build Java yang kompatibel.
     retry: Coba lagi
@@ -2385,8 +2385,8 @@ setting:
   migrateFromOther: Impor dari peluncur lain
   minecraftOptions: Opsi Minecraft
   name: Pengaturan Global | Pengaturan Global
-  network: "Jaringan"
-  networkHint: "Mirror unduhan, pengaturan proxy, dan batas tugas simultan."
+  network: 'Jaringan'
+  networkHint: 'Mirror unduhan, pengaturan proxy, dan batas tugas simultan.'
   newsPosition: Pindahkan Bagian Berita
   officialWebsite: Situs Web Resmi
   particleMode:
@@ -2396,8 +2396,8 @@ setting:
     remove: Hapus
     repulse: Tolak
   particleModeDescription: Pilih perilaku klik partikel.
-  privacyPresence: "Privasi dan presence"
-  privacyPresenceDescription: "Kontrol informasi yang meninggalkan perangkat Anda: telemetri, privasi streaming, dan Discord Rich Presence."
+  privacyPresence: 'Privasi dan presence'
+  privacyPresenceDescription: 'Kontrol informasi yang meninggalkan perangkat Anda: telemetri, privasi streaming, dan Discord Rich Presence.'
   quickLaunchSettings: Peluncuran Cepat
   replaceNative: Ganti Pustaka Bawaan
   replaceNativeDescription: Ganti pustaka native dengan yang sesuai arsitektur perangkat Anda. Hanya diperlukan pada perangkat ARM dan hanya untuk versi Minecraft sebelum 1.19, yang pustaka native bawaannya tidak mendukung ARM.
@@ -2470,8 +2470,8 @@ setting:
   sidebarDragNotchHint: Seret untuk memindahkan dengan bebas atau lepas di dekat tepi untuk menempelkan.
   sidebarSectionTop: Bagian Atas
   sidebarSectionBottom: Bagian Bawah
-  sidebarSectionEmpty: "Tidak ada item di bagian ini."
-  sidebarSectionEmptyTools: "Belum ada alat ekstra yang diaktifkan. Aktifkan di tab {tab}."
+  sidebarSectionEmpty: 'Tidak ada item di bagian ini.'
+  sidebarSectionEmptyTools: 'Belum ada alat ekstra yang diaktifkan. Aktifkan di tab {tab}.'
   sidebarMoveUp: Pindah ke Atas
   sidebarMoveDown: Pindah ke Bawah
   sidebarSwapSection: Pindah ke Bagian Lain
@@ -2573,25 +2573,25 @@ setting:
   appImageAutoInstall: Pasang pembaruan yang diunduh saat keluar
   appImageExternalUpdateHint: Jika dipasang melalui pengelola aplikasi, perbarui di sana dan pertahankan mode eksternal. Jika tidak, ganti sendiri AppImage pada jalurnya saat ini. Dalam mode eksternal, XMCL tidak mengunduh atau memasang pembaruan dan tidak mengubah catatan pengelola aplikasi atau entri desktop.
   appImageSelfUpdateHint: Pilih kelola mandiri hanya untuk AppImage yang Anda kelola sendiri, bukan yang dikelola oleh pengelola aplikasi. Pembaruan bawaan memerlukan jalur absolut AppImage tanpa nomor versi dalam nama berkas (misalnya xmcl.AppImage). Jika namanya mengandung versi seperti 0.73.0, tutup XMCL, ubah sendiri nama berkas, perbarui entri desktop Anda agar menggunakan jalur tetap tersebut, lalu jalankan kembali aplikasi. Sampai saat itu pembaruan tetap dilakukan secara manual. XMCL tidak akan mengubah nama berkas untuk Anda. Setelah mengubah mode, periksa pembaruan lagi.
-  themeExportZip: "Ekspor sebagai .zip"
+  themeExportZip: 'Ekspor sebagai .zip'
   communityThemes:
-    title: "Tema komunitas"
-    description: "Jelajahi, unduh, dan terapkan tema buatan komunitas XMCL."
-    browse: "Jelajahi tema"
-    submit: "Kirim tema"
-    searchPlaceholder: "Cari berdasarkan nama, pembuat, atau tag…"
-    allTags: "Semua"
-    loading: "Memuat tema…"
-    empty: "Belum ada tema komunitas."
-    noMatch: "Tidak ada tema yang sesuai dengan filter."
-    downloads: "{count} unduhan"
-    install: "Pasang dan terapkan"
-    reapply: "Terapkan kembali tema"
-    loadFailed: "Gagal memuat tema."
-    installFailed: "Gagal memasang tema."
-    sortDownloads: "Paling banyak diunduh"
-    sortAscending: "A–Z"
-    sortDescending: "Z–A"
+    title: 'Tema komunitas'
+    description: 'Jelajahi, unduh, dan terapkan tema buatan komunitas XMCL.'
+    browse: 'Jelajahi tema'
+    submit: 'Kirim tema'
+    searchPlaceholder: 'Cari berdasarkan nama, pembuat, atau tag…'
+    allTags: 'Semua'
+    loading: 'Memuat tema…'
+    empty: 'Belum ada tema komunitas.'
+    noMatch: 'Tidak ada tema yang sesuai dengan filter.'
+    downloads: '{count} unduhan'
+    install: 'Pasang dan terapkan'
+    reapply: 'Terapkan kembali tema'
+    loadFailed: 'Gagal memuat tema.'
+    installFailed: 'Gagal memasang tema.'
+    sortDownloads: 'Paling banyak diunduh'
+    sortAscending: 'A–Z'
+    sortDescending: 'Z–A'
 settingLabel:
   global: Global
   globalHint: Pengaturan ini akan mengikuti pengaturan global.
@@ -2745,15 +2745,15 @@ shaderPack:
   showFile: Tampilkan paket shader ini di folder
   'off': Nonaktif
   translate:
-    badge: "Terjemahan"
-    dirInstance: "instans ini"
-    dirShared: "instans ini dan folder bersama"
-    shareLinkedHint: "Instans ini sudah membagikan folder shaderpacks-nya; salinan ditulis langsung ke sana."
-    shareLocalHint: "Tidak dicentang — salinan hanya disimpan di folder shaderpacks instans ini."
-    shareNotLinkedHint: "Dicentang — salinan tambahan dibuat di folder bersama untuk instans lain; instans ini tetap menampilkannya."
-    shareTitle: "Bagikan paket shader terjemahan"
-    writtenTo: "Membuat {file} di {dir} dengan {count} terjemahan baru"
-    disclosure: "Memulai akan mengirim entri bahasa paket shader yang belum ada ke penyedia AI yang dikonfigurasi. File asli tetap tidak berubah. Pilih ZIP terjemahan di dalam game untuk menggunakannya. Menerjemahkan ulang akan menimpa salinan dengan nama yang sama."
+    badge: 'Terjemahan'
+    dirInstance: 'instans ini'
+    dirShared: 'instans ini dan folder bersama'
+    shareLinkedHint: 'Instans ini sudah membagikan folder shaderpacks-nya; salinan ditulis langsung ke sana.'
+    shareLocalHint: 'Tidak dicentang — salinan hanya disimpan di folder shaderpacks instans ini.'
+    shareNotLinkedHint: 'Dicentang — salinan tambahan dibuat di folder bersama untuk instans lain; instans ini tetap menampilkannya.'
+    shareTitle: 'Bagikan paket shader terjemahan'
+    writtenTo: 'Membuat {file} di {dir} dengan {count} terjemahan baru'
+    disclosure: 'Memulai akan mengirim entri bahasa paket shader yang belum ada ke penyedia AI yang dikonfigurasi. File asli tetap tidak berubah. Pilih ZIP terjemahan di dalam game untuk menggunakannya. Menerjemahkan ulang akan menimpa salinan dengan nama yang sama.'
 shared:
   clear: Bersihkan
   open: 'Buka'
@@ -2783,8 +2783,8 @@ shared:
   installed: Terpasang
   keepSelected: Pertahankan yang Terpilih
   manage: Kelola
-  more: "Lainnya"
-  clearAll: "Bersihkan semua"
+  more: 'Lainnya'
+  clearAll: 'Bersihkan semua'
   name: Nama
   next: Berikutnya
   'no': Tidak
@@ -2795,7 +2795,7 @@ shared:
   remove: Hapus
   save: Simpan
   search: Cari
-  select: "Pilih"
+  select: 'Pilih'
   server: Server
   showInFolder: Tampilkan di Folder
   skipForNow: Lewati untuk saat ini
@@ -2968,13 +2968,13 @@ tutorial:
   settings:
     javaDescription: Atur runtime Java bawaan, vendor Java pilihan, alokasi memori, dan argumen peluncuran JVM. Di sini Anda juga dapat memasang Java dari berbagai vendor.
     navDescription: Beralih antara Umum, Tampilan, Pengaturan Permainan Global, dan Jaringan.
-    generalDescription: "Konfigurasikan bahasa peluncur, direktori data, perilaku penghapusan, sandbox proses, dan opsi pengembang."
-    agentControlDescription: "Aktifkan server MCP, atur port dan endpoint, serta hubungkan provider AI."
+    generalDescription: 'Konfigurasikan bahasa peluncur, direktori data, perilaku penghapusan, sandbox proses, dan opsi pengembang.'
+    agentControlDescription: 'Aktifkan server MCP, atur port dan endpoint, serta hubungkan provider AI.'
     appearanceDescription: Sesuaikan tema, wallpaper latar belakang, warna aksen, dan gaya tata letak.
-    backupDescription: "Buat cadangan pengaturan dan instansi, atau pulihkan dari berkas."
+    backupDescription: 'Buat cadangan pengaturan dan instansi, atau pulihkan dari berkas.'
     globalDescription: Tetapkan runtime Java bawaan, alokasi memori, dan argumen JVM.
     networkDescription: Konfigurasikan cermin unduhan, proksi, dan batas tugas bersamaan.
-    privacyPresenceDescription: "Kelola telemetri, mode streaming, dan Discord Rich Presence dalam satu tempat."
+    privacyPresenceDescription: 'Kelola telemetri, mode streaming, dan Discord Rich Presence dalam satu tempat.'
   shaderpack:
     searchTitle: Cari Paket Shader
     searchDescription: Cari shader di Modrinth, CurseForge, atau cache lokal.
@@ -3012,11 +3012,11 @@ upstream:
   serverFile: Berkas server
   update: Perbarui
 user:
-  demo: "Demo"
-  demoHint: "Beli Minecraft untuk memainkan versi penuh dengan akun Microsoft ini. Sebelum itu, gim akan diluncurkan dalam mode Demo."
-  demoSubtitle: "Silakan beli Minecraft"
-  demoLoginBody: "Akun Microsoft ini belum memiliki Minecraft. Gim akan diluncurkan dalam mode Demo. Segarkan akun Anda setelah membeli untuk membuka versi penuh."
-  demoLoginTitle: "Masuk dengan Akun Demo"
+  demo: 'Demo'
+  demoHint: 'Beli Minecraft untuk memainkan versi penuh dengan akun Microsoft ini. Sebelum itu, gim akan diluncurkan dalam mode Demo.'
+  demoSubtitle: 'Silakan beli Minecraft'
+  demoLoginBody: 'Akun Microsoft ini belum memiliki Minecraft. Gim akan diluncurkan dalam mode Demo. Segarkan akun Anda setelah membeli untuk membuka versi penuh.'
+  demoLoginTitle: 'Masuk dengan Akun Demo'
   accessToken: Token Akses
   authMode: Layanan Autentikasi
   authService: Layanan Otorisasi
@@ -3570,335 +3570,334 @@ shareProfile:
   overwriteWithCurrent: 'Perbarui dari "{name}"'
   listFailed: 'Gagal memuat daftar profil bersama Anda.'
 dedicatedServer:
-  remoteModsCount: "{count} mod CDN"
-  bundleSize: "Paket ringkas {size}"
-  syncModpack: "Pasang Modpack"
-  syncDone: "Tersinkron: {remote} mod CDN (diunduh server) · {bundled} berkas paket ({size})."
-  syncError: "Gagal memasang modpack ke server khusus."
-  tabTitle: "Server Khusus"
-  title: "Server Khusus"
-  previewBadge: "Pratinjau"
-  description: "Sediakan VM cloud khusus saat grup bermain, lalu hentikan untuk menyimpan snapshot dunia dan menjeda tagihan per jam."
-  availableOffers: "Paket khusus yang tersedia"
-  perMonth: "/ bulan"
-  perHourShort: "/jam"
-  hourlyRate: "+ {hourly} / jam aktif · minimal {hours} jam per mulai"
-  weeklyValuePitch: "Main {hours} jam/minggu — cuma ~{price}/bln"
-  valuePropEyebrow: "Bayar Sesuai Waktu Main"
-  valuePropTitle: "Bayar hanya untuk jam saat kamu benar-benar bermain"
-  valuePropDescription: "Berbeda dari penyedia server bulanan biasa yang menagih 24/7 meski tidak ada yang online, biaya bulanan rendah menjaga duniamu tetap aman dan tarif per jam hanya berjalan saat bermain — jauh lebih hemat untuk beberapa jam per minggu."
-  valuePropStart: "Mulai kapan saja"
-  valuePropPause: "Jeda otomatis & hentikan tagihan"
-  valuePropWorld: "Dunia tersimpan aman"
-  weeklySavings: "Hemat ~{savings}/bln dibanding host bulanan biasa"
-  tierPitchCamp: "Vanilla & modpack ringan hingga sedang untuk grup teman"
-  tierPitchLodge: "Performa seimbang untuk modpack populer"
-  tierPitchVillage: "Modpack berat & grup lebih besar dengan ruang performa lega"
-  tierRecommendedBadge: "Paling populer"
-  lodgeBrandTitle: "Together Lodge"
-  lodgeBrandSubtitle: "Pay-as-you-play dedicated cloud server with saved worlds & one-click modpack deployment."
-  expectedPlayersLabel: "Expected players"
-  expectedPlayersHint: "Pick your group size — specs scale automatically."
-  expectedPlayersRange: "{range} players"
-  playerTierCampShort: "Vanilla & light mods"
-  playerTierLodgeShort: "Modded & standard"
-  playerTierVillageShort: "Heavy modpacks"
-  viewDistanceReady: "Up to {chunks}-chunk view"
-  maxPlayersReady: "Up to {count} max slots"
-  selectLodgeCta: "Configure Together Lodge"
-  namePlaceholder: "Nama server (opsional)"
-  create: "Buat server"
-  start: "Mulai server"
-  stop: "Hentikan & simpan"
-  generation: "Gen {count}"
-  address: "Alamat server"
-  lastSaved: "Snapshot dunia terakhir: {size} · {time}"
-  noSnapshotYet: "Dunia baru akan dibuat saat pertama kali dijalankan."
-  signInRequired: "Masuk dengan akun XMCL untuk mengelola server khusus."
-  unavailable: "Server khusus belum diaktifkan di lingkungan API ini."
-  loadError: "Gagal memuat server khusus."
-  createError: "Gagal membuat server khusus."
-  startError: "Gagal memulai server khusus."
-  startRateLimited: "Terlalu banyak percobaan memulai server. Harap tunggu beberapa menit sebelum mencoba lagi."
-  stopError: "Gagal menghentikan server khusus."
+  remoteModsCount: '{count} mod CDN'
+  bundleSize: 'Paket ringkas {size}'
+  syncModpack: 'Pasang Modpack'
+  syncDone: 'Tersinkron: {remote} mod CDN (diunduh server) · {bundled} berkas paket ({size}).'
+  syncError: 'Gagal memasang modpack ke server khusus.'
+  tabTitle: 'Server Khusus'
+  title: 'Server Khusus'
+  previewBadge: 'Pratinjau'
+  description: 'Sediakan VM cloud khusus saat grup bermain, lalu hentikan untuk menyimpan snapshot dunia dan menjeda tagihan per jam.'
+  availableOffers: 'Paket khusus yang tersedia'
+  perMonth: '/ bulan'
+  perHourShort: '/jam'
+  hourlyRate: '+ {hourly} / jam aktif · minimal {hours} jam per mulai'
+  weeklyValuePitch: 'Main {hours} jam/minggu — cuma ~{price}/bln'
+  valuePropEyebrow: 'Bayar Sesuai Waktu Main'
+  valuePropTitle: 'Bayar hanya untuk jam saat kamu benar-benar bermain'
+  valuePropDescription: 'Berbeda dari penyedia server bulanan biasa yang menagih 24/7 meski tidak ada yang online, biaya bulanan rendah menjaga duniamu tetap aman dan tarif per jam hanya berjalan saat bermain — jauh lebih hemat untuk beberapa jam per minggu.'
+  valuePropStart: 'Mulai kapan saja'
+  valuePropPause: 'Jeda otomatis & hentikan tagihan'
+  valuePropWorld: 'Dunia tersimpan aman'
+  weeklySavings: 'Hemat ~{savings}/bln dibanding host bulanan biasa'
+  tierPitchCamp: 'Vanilla & modpack ringan hingga sedang untuk grup teman'
+  tierPitchLodge: 'Performa seimbang untuk modpack populer'
+  tierPitchVillage: 'Modpack berat & grup lebih besar dengan ruang performa lega'
+  tierRecommendedBadge: 'Paling populer'
+  lodgeBrandTitle: 'Together Lodge'
+  lodgeBrandSubtitle: 'Pay-as-you-play dedicated cloud server with saved worlds & one-click modpack deployment.'
+  expectedPlayersLabel: 'Expected players'
+  expectedPlayersHint: 'Pick your group size — specs scale automatically.'
+  expectedPlayersRange: '{range} players'
+  playerTierCampShort: 'Vanilla & light mods'
+  playerTierLodgeShort: 'Modded & standard'
+  playerTierVillageShort: 'Heavy modpacks'
+  viewDistanceReady: 'Up to {chunks}-chunk view'
+  maxPlayersReady: 'Up to {count} max slots'
+  selectLodgeCta: 'Configure Together Lodge'
+  namePlaceholder: 'Nama server (opsional)'
+  create: 'Buat server'
+  start: 'Mulai server'
+  stop: 'Hentikan & simpan'
+  generation: 'Gen {count}'
+  address: 'Alamat server'
+  lastSaved: 'Snapshot dunia terakhir: {size} · {time}'
+  noSnapshotYet: 'Dunia baru akan dibuat saat pertama kali dijalankan.'
+  signInRequired: 'Masuk dengan akun XMCL untuk mengelola server khusus.'
+  unavailable: 'Server khusus belum diaktifkan di lingkungan API ini.'
+  loadError: 'Gagal memuat server khusus.'
+  createError: 'Gagal membuat server khusus.'
+  startError: 'Gagal memulai server khusus.'
+  startRateLimited: 'Terlalu banyak percobaan memulai server. Harap tunggu beberapa menit sebelum mencoba lagi.'
+  stopError: 'Gagal menghentikan server khusus.'
   stage:
-    idle: "Dijeda"
-    creating: "Menyiapkan VM"
-    bootstrapping: "Memasang runtime"
-    enrolled: "Memulai Minecraft"
-    ready: "Online"
-    stopping: "Menghentikan & menyimpan"
-    saved: "Melepas VM"
-    releasing: "Menyelesaikan tagihan"
-    released: "Dijeda"
-    failed: "Perlu perhatian"
+    idle: 'Dijeda'
+    creating: 'Menyiapkan VM'
+    bootstrapping: 'Memasang runtime'
+    enrolled: 'Memulai Minecraft'
+    ready: 'Online'
+    stopping: 'Menghentikan & menyimpan'
+    saved: 'Melepas VM'
+    releasing: 'Menyelesaikan tagihan'
+    released: 'Dijeda'
+    failed: 'Perlu perhatian'
   stageHint:
-    idle: "Dunia tersimpan aman di cloud. Tagihan per jam dijeda."
-    creating: "Mengalokasikan VM cloud khusus di wilayah yang dipilih…"
-    bootstrapping: "Memasang runtime terisolasi dan memverifikasi agen server…"
-    enrolled: "Memuat berkas server dan memulihkan snapshot dunia terbaru…"
-    ready: "Server khusus Anda sudah online. Salin alamat di bawah untuk bergabung di Minecraft."
-    stopping: "Mematikan Minecraft dengan aman dan mengunggah snapshot dunia terverifikasi…"
-    saved: "Snapshot dunia terverifikasi. Melepas VM cloud…"
-    releasing: "Mengonfirmasi pelepasan VM dan menyelesaikan tagihan…"
-    released: "Dunia tersimpan aman di cloud. Tagihan per jam dijeda."
-    failed: "Proses mulai tidak selesai. Reservasi sebelum siap dikembalikan otomatis."
-  regionLabel: "Wilayah server"
-  nearestBadge: "Terdekat"
-  autoSelectedNearest: "Wilayah terdekat dipilih otomatis"
-  switchToNearest: "Beralih ke terdekat ({region})"
-  regionMapHint: "Pilih wilayah yang dekat dengan pemain Anda untuk latensi terendah."
-  comingSoon: "Segera hadir"
-  regionUnavailableHint: "Wilayah ini sedang disiapkan dan akan segera dibuka."
-  myServers: "Server saya"
-  railSummaryTitle: "Ringkasan server"
-  railActiveCount: "Berjalan"
-  railRunningRatio: "{running} / {total}"
-  railMonthlyBase: "Biaya bulanan dasar"
-  railRunningHourly: "Tarif saat ini"
-  railTopUpOrBilling: "Isi saldo / Tagihan"
-  cpuLabel: "CPU"
-  memoryLabel: "RAM"
-  storageQuota: "{size} GiB penyimpanan dunia"
-  selectPlan: "Pilih paket"
-  createDialogTitle: "Konfigurasi server Anda"
-  nameLabel: "Nama server"
-  subdomainLabel: "Domain server"
-  subdomainPlaceholder: "server-anda"
-  subdomainDialogHint: "Teman dapat bergabung dengan alamat ini segera setelah server online."
-  subdomainEdit: "Edit domain"
-  subdomainSet: "Atur domain"
-  subdomainSave: "Simpan"
-  subdomainCancel: "Batal"
-  subdomainTaken: "Subdomain ini sudah digunakan (siapa cepat dia dapat). Silakan pilih yang lain."
-  subdomainReserved: "Subdomain ini dicadangkan. Silakan pilih yang lain."
-  subdomainInvalid: "Subdomain harus 3–32 karakter menggunakan huruf kecil, angka, atau tanda hubung."
-  subdomainUpdateError: "Gagal memperbarui domain server."
-  connectionAddressLabel: "Alamat server / IP"
-  addressPendingHint: "Belum ada domain khusus — IP akan muncul setelah dimulai, atau atur domain tetap sekarang."
-  directIpShort: "IP langsung:"
-  signInTitle: "Masuk ke XMCL Together"
-  goToTogether: "Buka Together"
-  deployInstanceTitle: "Terapkan instans ini di XMCL Together"
-  deployInstanceDescription: "Pilih paket untuk membuat server cloud khusus dan menerapkan modpack instans ini secara langsung."
-  linkExistingServer: "Atau tautkan server yang ada dan belum ditetapkan:"
-  linkExistingServerAction: "Tautkan server"
-  unbindInstance: "Putuskan tautan dari instans"
-  selectServer: "Pilih server"
-  manageInTogether: "Kelola di Together"
-  configureInInstance: "Konfigurasi di instans"
-  console: "Konsol"
-  consoleTitle: "Konsol Langsung"
-  onlineCount: "{count} online"
-  onlinePlayersLabel: "Pemain online:"
-  consoleLoading: "Memuat log server…"
-  consoleEmpty: "Belum ada keluaran konsol."
-  consoleQuickCommands: "Cepat:"
-  consoleCommandPlaceholder: "Masukkan perintah (mis. /op <pemain>, /whitelist add <pemain>, /say …)"
-  consoleSend: "Kirim"
-  consoleLoadError: "Gagal memuat log konsol."
-  consoleCommandSent: "Perintah terkirim: {command}"
-  consoleCommandError: "Gagal mengirim perintah."
-  inspectLogs: "Periksa log"
-  settings: "Pengaturan"
-  settingsTitle: "Pengaturan server"
-  settingsNextStartHint: "Perubahan properti permainan akan diterapkan saat server dimulai berikutnya."
-  settingsSave: "Simpan pengaturan"
-  settingsSaveError: "Gagal menyimpan pengaturan server."
-  idleAutoStopLabel: "Henti otomatis saat diam (menit)"
-  idleAutoStopHint: "Hentikan server dan simpan dunia secara otomatis saat kosong. Atur 0 untuk menonaktifkan."
-  idleAutoStopOff: "Mati"
-  idleAutoStopPreset: "{minutes} mnt"
-  motdLabel: "MOTD"
-  motdPlaceholder: "Server Minecraft"
-  maxPlayersLabel: "Maks. pemain"
-  viewDistanceLabel: "Jarak pandang"
-  difficultyLabel: "Kesulitan"
-  gamemodeLabel: "Mode permainan"
-  onlineModeLabel: "Mode online"
-  pvpLabel: "PvP"
-  whitelistLabel: "Whitelist"
+    idle: 'Dunia tersimpan aman di cloud. Tagihan per jam dijeda.'
+    creating: 'Mengalokasikan VM cloud khusus di wilayah yang dipilih…'
+    bootstrapping: 'Memasang runtime terisolasi dan memverifikasi agen server…'
+    enrolled: 'Memuat berkas server dan memulihkan snapshot dunia terbaru…'
+    ready: 'Server khusus Anda sudah online. Salin alamat di bawah untuk bergabung di Minecraft.'
+    stopping: 'Mematikan Minecraft dengan aman dan mengunggah snapshot dunia terverifikasi…'
+    saved: 'Snapshot dunia terverifikasi. Melepas VM cloud…'
+    releasing: 'Mengonfirmasi pelepasan VM dan menyelesaikan tagihan…'
+    released: 'Dunia tersimpan aman di cloud. Tagihan per jam dijeda.'
+    failed: 'Proses mulai tidak selesai. Reservasi sebelum siap dikembalikan otomatis.'
+  regionLabel: 'Wilayah server'
+  nearestBadge: 'Terdekat'
+  autoSelectedNearest: 'Wilayah terdekat dipilih otomatis'
+  switchToNearest: 'Beralih ke terdekat ({region})'
+  regionMapHint: 'Pilih wilayah yang dekat dengan pemain Anda untuk latensi terendah.'
+  comingSoon: 'Segera hadir'
+  regionUnavailableHint: 'Wilayah ini sedang disiapkan dan akan segera dibuka.'
+  myServers: 'Server saya'
+  railSummaryTitle: 'Ringkasan server'
+  railActiveCount: 'Berjalan'
+  railRunningRatio: '{running} / {total}'
+  railMonthlyBase: 'Biaya bulanan dasar'
+  railRunningHourly: 'Tarif saat ini'
+  railTopUpOrBilling: 'Isi saldo / Tagihan'
+  cpuLabel: 'CPU'
+  memoryLabel: 'RAM'
+  storageQuota: '{size} GiB penyimpanan dunia'
+  selectPlan: 'Pilih paket'
+  createDialogTitle: 'Konfigurasi server Anda'
+  nameLabel: 'Nama server'
+  subdomainLabel: 'Domain server'
+  subdomainPlaceholder: 'server-anda'
+  subdomainDialogHint: 'Teman dapat bergabung dengan alamat ini segera setelah server online.'
+  subdomainEdit: 'Edit domain'
+  subdomainSet: 'Atur domain'
+  subdomainSave: 'Simpan'
+  subdomainCancel: 'Batal'
+  subdomainTaken: 'Subdomain ini sudah digunakan (siapa cepat dia dapat). Silakan pilih yang lain.'
+  subdomainReserved: 'Subdomain ini dicadangkan. Silakan pilih yang lain.'
+  subdomainInvalid: 'Subdomain harus 3–32 karakter menggunakan huruf kecil, angka, atau tanda hubung.'
+  subdomainUpdateError: 'Gagal memperbarui domain server.'
+  connectionAddressLabel: 'Alamat server / IP'
+  addressPendingHint: 'Belum ada domain khusus — IP akan muncul setelah dimulai, atau atur domain tetap sekarang.'
+  directIpShort: 'IP langsung:'
+  signInTitle: 'Masuk ke XMCL Together'
+  goToTogether: 'Buka Together'
+  deployInstanceTitle: 'Terapkan instans ini di XMCL Together'
+  deployInstanceDescription: 'Pilih paket untuk membuat server cloud khusus dan menerapkan modpack instans ini secara langsung.'
+  linkExistingServer: 'Atau tautkan server yang ada dan belum ditetapkan:'
+  linkExistingServerAction: 'Tautkan server'
+  unbindInstance: 'Putuskan tautan dari instans'
+  selectServer: 'Pilih server'
+  manageInTogether: 'Kelola di Together'
+  configureInInstance: 'Konfigurasi di instans'
+  console: 'Konsol'
+  consoleTitle: 'Konsol Langsung'
+  onlineCount: '{count} online'
+  onlinePlayersLabel: 'Pemain online:'
+  consoleLoading: 'Memuat log server…'
+  consoleEmpty: 'Belum ada keluaran konsol.'
+  consoleQuickCommands: 'Cepat:'
+  consoleCommandPlaceholder: 'Masukkan perintah (mis. /op <pemain>, /whitelist add <pemain>, /say …)'
+  consoleSend: 'Kirim'
+  consoleLoadError: 'Gagal memuat log konsol.'
+  consoleCommandSent: 'Perintah terkirim: {command}'
+  consoleCommandError: 'Gagal mengirim perintah.'
+  inspectLogs: 'Periksa log'
+  settings: 'Pengaturan'
+  settingsTitle: 'Pengaturan server'
+  settingsNextStartHint: 'Perubahan properti permainan akan diterapkan saat server dimulai berikutnya.'
+  settingsSave: 'Simpan pengaturan'
+  settingsSaveError: 'Gagal menyimpan pengaturan server.'
+  idleAutoStopLabel: 'Henti otomatis saat diam (menit)'
+  idleAutoStopHint: 'Hentikan server dan simpan dunia secara otomatis saat kosong. Atur 0 untuk menonaktifkan.'
+  idleAutoStopOff: 'Mati'
+  idleAutoStopPreset: '{minutes} mnt'
+  motdLabel: 'MOTD'
+  motdPlaceholder: 'Server Minecraft'
+  maxPlayersLabel: 'Maks. pemain'
+  viewDistanceLabel: 'Jarak pandang'
+  difficultyLabel: 'Kesulitan'
+  gamemodeLabel: 'Mode permainan'
+  onlineModeLabel: 'Mode online'
+  pvpLabel: 'PvP'
+  whitelistLabel: 'Whitelist'
   difficulty:
-    peaceful: "Damai"
-    easy: "Mudah"
-    normal: "Normal"
-    hard: "Sulit"
+    peaceful: 'Damai'
+    easy: 'Mudah'
+    normal: 'Normal'
+    hard: 'Sulit'
   gamemode:
-    survival: "Bertahan hidup"
-    creative: "Kreatif"
-    adventure: "Petualangan"
-    spectator: "Penonton"
-  downloadWorld: "Unduh dunia"
-  downloadWorldError: "Gagal membuat tautan unduhan dunia."
-  downloadWorldRateLimited: "Terlalu banyak permintaan unduhan dunia. Harap tunggu beberapa menit sebelum mencoba lagi."
-  resetWorld: "Reset dunia"
-  resetWorldConfirmTitle: "Reset dunia server?"
-  resetWorldConfirmBody: "Ini akan menghapus snapshot dunia yang diarsipkan untuk \"{name}\". Dunia baru akan dibuat saat mulai berikutnya."
-  resetWorldConfirmAction: "Reset dunia"
-  resetWorldError: "Gagal mereset dunia server."
-  cancelServer: "Batalkan server"
-  cancelServerConfirmTitle: "Batalkan server ini?"
-  cancelServerConfirmBody: "Ini akan membatalkan \"{name}\" secara permanen dan menghentikan penagihan dasar berulang."
-  cancelServerConfirmAction: "Batalkan server"
-  cancelServerError: "Gagal membatalkan server."
-  skippedClientMods: "Secara otomatis mengecualikan {count} mod khusus klien: {mods}"
-  moreActions: "Tindakan lainnya"
-  progressStartingTitle: "Memulai server cloud"
-  progressStoppingTitle: "Menghentikan & mengarsipkan dunia"
-  elapsedLabel: "Berlalu {time}"
-  stepProvisionHost: "Menyiapkan host"
-  stepProvisionHostSub: "Mengalokasikan kontainer & IP"
-  stepSyncFiles: "Sinkronkan berkas"
-  stepSyncFilesSub: "Modpack & arsip dunia"
-  stepBootMinecraft: "Mulai Minecraft"
-  stepBootMinecraftSub: "Memuat mod & chunk"
-  stepBindDomain: "Tautkan domain"
-  stepBindDomainSub: "Memperbarui catatan DNS"
-  stepSaveWorld: "Simpan dunia"
-  stepSaveWorldSub: "Menyimpan chunk & mengunggah"
-  stepVerifyArchive: "Verifikasi arsip"
-  stepVerifyArchiveSub: "Memeriksa integritas SHA-256"
-  stepReleaseHost: "Lepaskan host"
-  stepReleaseHostSub: "Menghapus kontainer cloud"
-  stepSettleBilling: "Selesaikan tagihan"
-  stepSettleBillingSub: "Menjeda biaya per jam"
-  showDirectIp: "IP Cadangan"
-  hideDirectIp: "Sembunyikan IP"
-  addToServersList: "Tambahkan ke daftar server"
-  inServersList: "Di daftar server"
-  playAndJoin: "Main & Gabung"
-  metricPlan: "Paket"
-  metricPlayers: "Pemain"
-  noPlayersOnline: "Tidak ada pemain online"
-  metricOffline: "Server dijeda"
-  metricSession: "Durasi sesi"
-  metricPausedBilling: "Tidak ada biaya per jam saat dijeda"
-  metricEstimatedCost: "Est. {amount} (termasuk min. 1 jam)"
-  metricAutoStop: "Henti otomatis saat diam"
-  idleCountdown: "Berhenti dalam {time}"
-  idleDisabledSub: "Hanya berhenti manual"
-  idleActivePlayersSub: "Dijeda saat ada pemain online"
-  idleEmptySub: "Arsip otomatis saat server kosong"
-  idleStandbySub: "Simpan otomatis saat kosong"
-  consoleLiveBadge: "Langsung"
-  consoleAutoScroll: "Alihkan gulir otomatis"
-  modpackCardTitle: "Modpack & Arsip Dunia"
-  cloudRuntimeLabel: "Terpasang di server"
-  localInstanceLabel: "Instans lokal"
-  notDeployedYet: "Belum diterapkan"
-  localModsCount: "{count} mod aktif"
-  deployBeforeStartHint: "Terapkan modpack instans ini sebelum memulai agar mod di cloud sesuai dengan klien Anda."
-  runtimeMismatchHint: "Runtime cloud ({cloud}) berbeda dari instans lokal ({local}). Terapkan ulang untuk menyinkronkan."
-  syncStopFirstHint: "Hentikan server sebelum menerapkan ulang perubahan modpack."
-  worldArchiveTitle: "Arsip Dunia Cloud"
-  settingsSaved: "Pengaturan server disimpan."
-  valuePropAiTroubleshooting: "{count} pemecahan masalah AI gratis / bln · giliran tak terbatas per masalah · tambahan dari saldo"
-  quickDiagLabel: "Diagnostik AI Cepat:"
-  quickDiagStartFailed: "Gagal Mulai"
-  quickDiagCrash: "Server Crash"
-  quickDiagLagConnection: "Lag / Koneksi"
-  quickDiagDiagnoseError: "Diagnosis dengan AI"
-  insufficientBalanceError: "Insufficient balance to start this server. Please add funds first."
-  topUpNow: "Top up now"
-  starterPackWaitingTitle: "Waiting for Waffo payment..."
-  starterPackWaitingHint: "Complete checkout in your browser. Your server will be created automatically once payment settles."
-  starterPackReopenCheckout: "Re-open Checkout"
-  starterPackModeHint: "Paying via one-step Waffo Starter Pack"
-  walletModeHint: "Paying from wallet balance ({balance})"
-  useWalletBalance: "Pay from wallet"
-  useStarterPack: "Use Starter Pack"
-  starterPackTitle: "One-Step Starter Pack"
-  starterPackRecommendedBadge: "Recommended"
-  starterPackDescription: "Includes your first month base fee plus runtime credit so you can start playing immediately."
-  starterPackTotalShort: "Total {total}"
-  hoursShort: "hrs"
-  payAndCreateServer: "Pay {total} & Create Server"
-  starterPackFailed: "Starter Pack payment or server provisioning failed. Please try again."
-  friendPoolLabel: "Server Friend Pool"
-  friendPoolShort: "Friend Pool"
-  friendContributionsTotal: "{amount} from {count} chip-ins"
-  shareChipInLink: "Share Chip-In Link"
-  copyChipInLink: "Copy Chip-In Link"
-  rotateChipInLink: "Rotate Link"
-  disableChipInLink: "Disable Link"
-  enableChipInLink: "Enable Chip-In Link"
-  fundingShareTitle: "Friend Chip-In Link"
-  fundingShareDescription: "Share this link with friends so they can chip in runtime credit directly to this server."
-  fundingShareDisabledHint: "Chip-in link is currently disabled. Enable it to generate a shareable link for your friends."
-  gracePeriodBanner: "Low balance grace period — server will auto-stop in {countdown}. Add funds or share the chip-in link to keep playing."
-  pastDueBanner: "This server is past due. Add funds to your wallet to restore full access."
-  advancedBadge: "Advanced"
-  localNudgeTitle: "Local server ready? Move it to XMCL Together in one click"
-  localNudgeDescription: "Bring your selected server mods, configs, and world straight to the cloud—pay only while playing, no port forwarding needed."
-  localNudgeDescriptionWithAssets: "Ready to migrate: {assets}. Keep your exact setup in the cloud—pay only while playing, no port forwarding needed."
-  localNudgeAction: "Move to XMCL Together"
-  migrationModsShort: "{count} server mods"
-  migrationConfigsShort: "{count} config files"
-  migrationLocalWorldShort: "Local server world"
-  migrationCardTitle: "Local server setup ready to migrate"
-  migrationReadyBadge: "Auto-carry over"
-  migrationModsLabel: "Mods & Runtime"
-  migrationModsSelected: "Using {count} local selected server mods"
-  migrationModsAuto: "Auto-syncing {count} mods (client-only skipped)"
-  migrationConfigsLabel: "Configs & Settings"
-  migrationConfigsSummary: "{count} config files + local server.properties"
-  migrationEulaLabel: "Minecraft EULA"
-  migrationEulaAccepted: "Accepted locally (applied automatically)"
-  migrationEulaAuto: "Applied automatically on cloud launch"
-  migrationIncludeWorldLabel: "Upload local world archive"
-  localServerWorldChoice: "Local server world (server/world · {size})"
-  localSaveWorldChoice: "Instance save: {name} ({size})"
-  linkExistingAndMigrateAction: "Bind & Migrate Now"
-  createDialogMigrationNotice: "Will auto-migrate after creation: {summary}"
-  migrationStepModpack: "Step {step}/{total}: Packing & syncing server mods and configs..."
-  migrationStepWorld: "Step {step}/{total}: Archiving & uploading local world..."
-  migrationComplete: "Local mods & configs migrated! Click Start Server when ready to play."
-  migrationCompleteWithWorld: "Local mods, configs, and world uploaded! Click Start Server to play."
-  startNow: "Start Server"
-  usingLocalModSelection: "Syncing with your {count} locally selected server mods"
-  editLocalModSelection: "Edit Mod Selection"
-  uploadWorld: "Upload Local World"
-  uploadWorldDialogTitle: "Upload Local World to Cloud"
+    survival: 'Bertahan hidup'
+    creative: 'Kreatif'
+    adventure: 'Petualangan'
+    spectator: 'Penonton'
+  downloadWorld: 'Unduh dunia'
+  downloadWorldError: 'Gagal membuat tautan unduhan dunia.'
+  downloadWorldRateLimited: 'Terlalu banyak permintaan unduhan dunia. Harap tunggu beberapa menit sebelum mencoba lagi.'
+  resetWorld: 'Reset dunia'
+  resetWorldConfirmTitle: 'Reset dunia server?'
+  resetWorldConfirmBody: 'Ini akan menghapus snapshot dunia yang diarsipkan untuk "{name}". Dunia baru akan dibuat saat mulai berikutnya.'
+  resetWorldConfirmAction: 'Reset dunia'
+  resetWorldError: 'Gagal mereset dunia server.'
+  cancelServer: 'Batalkan server'
+  cancelServerConfirmTitle: 'Batalkan server ini?'
+  cancelServerConfirmBody: 'Ini akan membatalkan "{name}" secara permanen dan menghentikan penagihan dasar berulang.'
+  cancelServerConfirmAction: 'Batalkan server'
+  cancelServerError: 'Gagal membatalkan server.'
+  skippedClientMods: 'Secara otomatis mengecualikan {count} mod khusus klien: {mods}'
+  moreActions: 'Tindakan lainnya'
+  progressStartingTitle: 'Memulai server cloud'
+  progressStoppingTitle: 'Menghentikan & mengarsipkan dunia'
+  elapsedLabel: 'Berlalu {time}'
+  stepProvisionHost: 'Menyiapkan host'
+  stepProvisionHostSub: 'Mengalokasikan kontainer & IP'
+  stepSyncFiles: 'Sinkronkan berkas'
+  stepSyncFilesSub: 'Modpack & arsip dunia'
+  stepBootMinecraft: 'Mulai Minecraft'
+  stepBootMinecraftSub: 'Memuat mod & chunk'
+  stepBindDomain: 'Tautkan domain'
+  stepBindDomainSub: 'Memperbarui catatan DNS'
+  stepSaveWorld: 'Simpan dunia'
+  stepSaveWorldSub: 'Menyimpan chunk & mengunggah'
+  stepVerifyArchive: 'Verifikasi arsip'
+  stepVerifyArchiveSub: 'Memeriksa integritas SHA-256'
+  stepReleaseHost: 'Lepaskan host'
+  stepReleaseHostSub: 'Menghapus kontainer cloud'
+  stepSettleBilling: 'Selesaikan tagihan'
+  stepSettleBillingSub: 'Menjeda biaya per jam'
+  showDirectIp: 'IP Cadangan'
+  hideDirectIp: 'Sembunyikan IP'
+  addToServersList: 'Tambahkan ke daftar server'
+  inServersList: 'Di daftar server'
+  playAndJoin: 'Main & Gabung'
+  metricPlan: 'Paket'
+  metricPlayers: 'Pemain'
+  noPlayersOnline: 'Tidak ada pemain online'
+  metricOffline: 'Server dijeda'
+  metricSession: 'Durasi sesi'
+  metricPausedBilling: 'Tidak ada biaya per jam saat dijeda'
+  metricEstimatedCost: 'Est. {amount} (termasuk min. 1 jam)'
+  metricAutoStop: 'Henti otomatis saat diam'
+  idleCountdown: 'Berhenti dalam {time}'
+  idleDisabledSub: 'Hanya berhenti manual'
+  idleActivePlayersSub: 'Dijeda saat ada pemain online'
+  idleEmptySub: 'Arsip otomatis saat server kosong'
+  idleStandbySub: 'Simpan otomatis saat kosong'
+  consoleLiveBadge: 'Langsung'
+  consoleAutoScroll: 'Alihkan gulir otomatis'
+  modpackCardTitle: 'Modpack & Arsip Dunia'
+  cloudRuntimeLabel: 'Terpasang di server'
+  localInstanceLabel: 'Instans lokal'
+  notDeployedYet: 'Belum diterapkan'
+  localModsCount: '{count} mod aktif'
+  deployBeforeStartHint: 'Terapkan modpack instans ini sebelum memulai agar mod di cloud sesuai dengan klien Anda.'
+  runtimeMismatchHint: 'Runtime cloud ({cloud}) berbeda dari instans lokal ({local}). Terapkan ulang untuk menyinkronkan.'
+  syncStopFirstHint: 'Hentikan server sebelum menerapkan ulang perubahan modpack.'
+  worldArchiveTitle: 'Arsip Dunia Cloud'
+  settingsSaved: 'Pengaturan server disimpan.'
+  valuePropAiTroubleshooting: '{count} pemecahan masalah AI gratis / bln · giliran tak terbatas per masalah · tambahan dari saldo'
+  quickDiagLabel: 'Diagnostik AI Cepat:'
+  quickDiagStartFailed: 'Gagal Mulai'
+  quickDiagCrash: 'Server Crash'
+  quickDiagLagConnection: 'Lag / Koneksi'
+  quickDiagDiagnoseError: 'Diagnosis dengan AI'
+  insufficientBalanceError: 'Insufficient balance to start this server. Please add funds first.'
+  topUpNow: 'Top up now'
+  starterPackWaitingTitle: 'Waiting for Waffo payment...'
+  starterPackWaitingHint: 'Complete checkout in your browser. Your server will be created automatically once payment settles.'
+  starterPackReopenCheckout: 'Re-open Checkout'
+  starterPackModeHint: 'Paying via one-step Waffo Starter Pack'
+  walletModeHint: 'Paying from wallet balance ({balance})'
+  useWalletBalance: 'Pay from wallet'
+  useStarterPack: 'Use Starter Pack'
+  starterPackTitle: 'One-Step Starter Pack'
+  starterPackRecommendedBadge: 'Recommended'
+  starterPackDescription: 'Includes your first month base fee plus runtime credit so you can start playing immediately.'
+  starterPackTotalShort: 'Total {total}'
+  hoursShort: 'hrs'
+  payAndCreateServer: 'Pay {total} & Create Server'
+  starterPackFailed: 'Starter Pack payment or server provisioning failed. Please try again.'
+  friendPoolLabel: 'Server Friend Pool'
+  friendPoolShort: 'Friend Pool'
+  friendContributionsTotal: '{amount} from {count} chip-ins'
+  shareChipInLink: 'Share Chip-In Link'
+  copyChipInLink: 'Copy Chip-In Link'
+  rotateChipInLink: 'Rotate Link'
+  disableChipInLink: 'Disable Link'
+  enableChipInLink: 'Enable Chip-In Link'
+  fundingShareTitle: 'Friend Chip-In Link'
+  fundingShareDescription: 'Share this link with friends so they can chip in runtime credit directly to this server.'
+  fundingShareDisabledHint: 'Chip-in link is currently disabled. Enable it to generate a shareable link for your friends.'
+  gracePeriodBanner: 'Low balance grace period — server will auto-stop in {countdown}. Add funds or share the chip-in link to keep playing.'
+  pastDueBanner: 'This server is past due. Add funds to your wallet to restore full access.'
+  advancedBadge: 'Advanced'
+  localNudgeTitle: 'Local server ready? Move it to XMCL Together in one click'
+  localNudgeDescription: 'Bring your selected server mods, configs, and world straight to the cloud—pay only while playing, no port forwarding needed.'
+  localNudgeDescriptionWithAssets: 'Ready to migrate: {assets}. Keep your exact setup in the cloud—pay only while playing, no port forwarding needed.'
+  localNudgeAction: 'Move to XMCL Together'
+  migrationModsShort: '{count} server mods'
+  migrationConfigsShort: '{count} config files'
+  migrationLocalWorldShort: 'Local server world'
+  migrationCardTitle: 'Local server setup ready to migrate'
+  migrationReadyBadge: 'Auto-carry over'
+  migrationModsLabel: 'Mods & Runtime'
+  migrationModsSelected: 'Using {count} local selected server mods'
+  migrationModsAuto: 'Auto-syncing {count} mods (client-only skipped)'
+  migrationConfigsLabel: 'Configs & Settings'
+  migrationConfigsSummary: '{count} config files + local server.properties'
+  migrationEulaLabel: 'Minecraft EULA'
+  migrationEulaAccepted: 'Accepted locally (applied automatically)'
+  migrationEulaAuto: 'Applied automatically on cloud launch'
+  migrationIncludeWorldLabel: 'Upload local world archive'
+  localServerWorldChoice: 'Local server world (server/world · {size})'
+  localSaveWorldChoice: 'Instance save: {name} ({size})'
+  linkExistingAndMigrateAction: 'Bind & Migrate Now'
+  createDialogMigrationNotice: 'Will auto-migrate after creation: {summary}'
+  migrationStepModpack: 'Step {step}/{total}: Packing & syncing server mods and configs...'
+  migrationStepWorld: 'Step {step}/{total}: Archiving & uploading local world...'
+  migrationComplete: 'Local mods & configs migrated! Click Start Server when ready to play.'
+  migrationCompleteWithWorld: 'Local mods, configs, and world uploaded! Click Start Server to play.'
+  startNow: 'Start Server'
+  usingLocalModSelection: 'Syncing with your {count} locally selected server mods'
+  editLocalModSelection: 'Edit Mod Selection'
+  uploadWorld: 'Upload Local World'
+  uploadWorldDialogTitle: 'Upload Local World to Cloud'
   uploadWorldDialogDescription: "Choose a local server world or instance save to archive (.tar.gz) and upload as this server's cloud world."
-  selectLocalWorldLabel: "Local world source"
-  uploadWorldOverwriteWarning: "Uploading will replace the current cloud world snapshot on next start."
-  uploadWorldConfirm: "Archive & Upload"
-  uploadWorldSuccess: "Local world uploaded ({size}). Start the server to play in this world."
-  uploadWorldError: "Failed to upload local world archive. Please try again."
-  uploadWorldRequiresStopped: "Stop the server before uploading a local world archive."
+  selectLocalWorldLabel: 'Local world source'
+  uploadWorldOverwriteWarning: 'Uploading will replace the current cloud world snapshot on next start.'
+  uploadWorldConfirm: 'Archive & Upload'
+  uploadWorldSuccess: 'Local world uploaded ({size}). Start the server to play in this world.'
+  uploadWorldError: 'Failed to upload local world archive. Please try again.'
+  uploadWorldRequiresStopped: 'Stop the server before uploading a local world archive.'
   uploadWorldExceedsQuota: "The archived world exceeds this server's storage quota."
-  uploadWorldRateLimited: "Too many world upload attempts. Please wait a bit before trying again."
+  uploadWorldRateLimited: 'Too many world upload attempts. Please wait a bit before trying again.'
 versionCompatibility:
-  button: "Tingkatkan Versi Minecraft"
-  title: "Periksa Kompatibilitas Versi MC Target"
-  targetVersion: "Versi Minecraft Target"
-  check: "Periksa"
-  checking: "Memeriksa kompatibilitas..."
-  includeDisabled: "Sertakan item yang dinonaktifkan"
-  loaderAvailable: "{loader} {version} mendukung {minecraft}"
-  loaderUnavailable: "{loader} belum tersedia untuk {minecraft}"
-  packCaveat: "Kompatibilitas didasarkan pada versi game yang tercantum di Modrinth / CurseForge. Beberapa paket sumber daya atau shader tanpa tag versi minor mungkin tetap berfungsi."
-  empty: "Tidak ada item yang cocok dengan filter ini."
-  hint: "Pilih versi Minecraft target lalu klik Periksa untuk melihat pratinjau kompatibilitas."
-  applyVersion: "Terapkan ke Pengaturan Versi"
+  button: 'Tingkatkan Versi Minecraft'
+  title: 'Periksa Kompatibilitas Versi MC Target'
+  targetVersion: 'Versi Minecraft Target'
+  check: 'Periksa'
+  checking: 'Memeriksa kompatibilitas...'
+  includeDisabled: 'Sertakan item yang dinonaktifkan'
+  loaderAvailable: '{loader} {version} mendukung {minecraft}'
+  loaderUnavailable: '{loader} belum tersedia untuk {minecraft}'
+  packCaveat: 'Kompatibilitas didasarkan pada versi game yang tercantum di Modrinth / CurseForge. Beberapa paket sumber daya atau shader tanpa tag versi minor mungkin tetap berfungsi.'
+  empty: 'Tidak ada item yang cocok dengan filter ini.'
+  hint: 'Pilih versi Minecraft target lalu klik Periksa untuk melihat pratinjau kompatibilitas.'
+  applyVersion: 'Terapkan ke Pengaturan Versi'
   status:
-    all: "Semua"
-    compatible: "Kompatibel"
-    upgradable: "Pembaruan Tersedia"
-    incompatible: "Tidak Kompatibel"
-    unknown: "Sumber Tidak Dikenal"
+    all: 'Semua'
+    compatible: 'Kompatibel'
+    upgradable: 'Pembaruan Tersedia'
+    incompatible: 'Tidak Kompatibel'
+    unknown: 'Sumber Tidak Dikenal'
 
 forgeZip:
-  enable: "Indeks paket sumber daya ZIP"
-  description: "Saat mulai berikutnya, agen Java membuat indeks di memori untuk mempercepat pencarian sumber daya."
-  unsupported: "Memerlukan {loader} untuk Minecraft {versions}"
-
+  enable: 'Indeks paket sumber daya ZIP'
+  description: 'Saat mulai berikutnya, agen Java membuat indeks di memori untuk mempercepat pencarian sumber daya.'
+  unsupported: 'Memerlukan {loader} untuk Minecraft {versions}'
 
 importServerModpack:
   name: Impor modpack server
-  fromFileSubtitle: "Pilih file .zip server"
-  unsupportedSource: "Sumber ini tidak mendukung impor paket server."
+  fromFileSubtitle: 'Pilih file .zip server'
+  unsupportedSource: 'Sumber ini tidak mendukung impor paket server.'
 
 notifier:
-  more: "{count} notifikasi lagi"
-  clearAll: "Bersihkan semua"
+  more: '{count} notifikasi lagi'
+  clearAll: 'Bersihkan semua'
