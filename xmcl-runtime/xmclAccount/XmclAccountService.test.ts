@@ -994,3 +994,115 @@ describe('XmclAccountService DPoP device key lifecycle', () => {
     )
   })
 })
+
+describe('Together service overview', () => {
+  function setup(enabled?: boolean) {
+    const { app, service } = createXmclService(false)
+    vi.spyOn(service, 'initialize').mockResolvedValue(undefined)
+    const credential = { accessToken: 'fixture', expiresAt: '2099-01-01T00:00:00Z' }
+    Object.assign(service, { credential })
+    app.registry.get.mockResolvedValue({ xmclBillingSupportsTrial: enabled })
+    app.fetch.mockImplementation(async (input: string | URL) => {
+      const path = new URL(input).pathname
+      if (path === '/v1/xmcl-plus/offer') {
+        return Response.json({
+          offerId: 'xmcl-plus',
+          displayName: 'XMCL Together Home',
+          monthlyPrice: { currency: 'USD', amountMinor: 299 },
+          aiUnitsPerPeriod: 2_000_000,
+          turnEgressBytesPerPeriod: 20_000_000_000,
+        })
+      }
+      if (path === '/v1/xmcl-plus/trial') {
+        return new Response('Not Found', { status: 404 })
+      }
+      if (path === '/v1/xmcl-plus/status') return Response.json(null)
+      if (path === '/v1/xmcl-plus/allowances') {
+        return Response.json({
+          sources: [
+            {
+              source: 'dedicated_rental',
+              referenceId: 'dsvc_123',
+              aiUnits: 500,
+              turnEgressBytes: 5_000_000_000,
+              periodStartedAt: '2026-04-01T00:00:00.000Z',
+              periodEndsAt: '2026-05-01T00:00:00.000Z',
+            },
+          ],
+          aiUnits: {
+            included: 0,
+            consumed: 0,
+            remaining: 0,
+            meteringStatus: 'active',
+          },
+          turnEgressBytes: {
+            included: 20_000_000_000,
+            consumed: 2_500_000_000,
+            remaining: 17_500_000_000,
+            meteringStatus: 'active',
+          },
+        })
+      }
+      if (path === '/v1/billing/balance') {
+        return Response.json({
+          accountId: 'account-1',
+          available: { currency: 'USD', amountMinor: 0 },
+          reserved: { currency: 'USD', amountMinor: 0 },
+        })
+      }
+      return new Response('Unexpected request', { status: 500 })
+    })
+    return { service, credential, fetch: app.fetch }
+  }
+
+  it.each([undefined, false, true])('handles trial support %s and missing routes', async (enabled) => {
+    const { service, fetch } = setup(enabled)
+    await expect(service.getTogetherOverview()).resolves.toMatchObject({
+      trial: { status: 'unavailable' },
+    })
+    expect(fetch.mock.calls.filter(([url]) => String(url).endsWith('/trial'))).toHaveLength(
+      enabled ? 1 : 0,
+    )
+  })
+
+  it('returns an available trial when explicitly enabled', async () => {
+    const { service, fetch } = setup(true)
+    const fallback = fetch.getMockImplementation()!
+    fetch.mockImplementation((url) =>
+      String(url).endsWith('/trial')
+        ? Promise.resolve(
+            Response.json({ status: 'available', durationSeconds: 600, turnEgressBytes: 1000 }),
+          )
+        : fallback(url),
+    )
+    await expect(service.getTogetherOverview()).resolves.toMatchObject({
+      trial: { status: 'available' },
+    })
+  })
+
+  it('coalesces only outstanding reads and retries after failure', async () => {
+    const { service, fetch, credential } = setup()
+    const read = () => service.getTogetherOverview()
+    fetch.mockResolvedValueOnce(new Response('', { status: 500 }))
+    const failed = await Promise.allSettled([read(), read()])
+    expect(failed.map((r) => r.status)).toEqual(['rejected', 'rejected'])
+    expect(fetch).toHaveBeenCalledTimes(4)
+    await Promise.all([read(), read()])
+    expect(fetch).toHaveBeenCalledTimes(8)
+    let release!: (response: Response) => void
+    fetch.mockImplementationOnce(
+      () =>
+        new Promise((resolve) => {
+          release = resolve
+        }),
+    )
+    const first = read()
+    await vi.waitFor(() => expect(fetch).toHaveBeenCalledTimes(12))
+    Object.assign(service, { credential: { ...credential, accessToken: 'second' } })
+    const second = read()
+    await vi.waitFor(() => expect(fetch).toHaveBeenCalledTimes(16))
+    expect(fetch.mock.calls[12]![1].headers.get('Authorization')).toBe('Bearer second')
+    release(await fetch.getMockImplementation()!(fetch.mock.calls[8]![0]))
+    await Promise.all([first, second])
+  })
+})
