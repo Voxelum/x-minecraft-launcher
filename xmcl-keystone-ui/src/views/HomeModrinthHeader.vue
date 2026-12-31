@@ -76,12 +76,15 @@
         >
           <component
             :is="Component"
-            v-if="showRouteSlots"
+            v-if="showRouteSlots && modrinthVisible"
             class="modrinth-header__actions shrink-0"
           />
         </router-view>
+        <!-- Route-gated (not instance-type-gated) so it lingers through the
+             type/route handoff instead of blinking out before the server
+             actions mount. -->
         <div
-          v-if="!isServerInstance && route.path === '/'"
+          v-if="route.path === '/'"
           class="modrinth-header__actions shrink-0 flex items-center"
         >
           <v-btn
@@ -99,7 +102,7 @@
       </div>
     </nav>
     <router-view
-      v-if="showRouteExtensions"
+      v-if="showRouteExtensions && modrinthVisible"
       v-slot="{ Component }"
       name="extensions"
     >
@@ -116,6 +119,7 @@ import { useShowInstanceFolder } from '@/composables/instanceFolder'
 import { kInstanceVersion } from '@/composables/instanceVersion'
 import { useModpackVersionSuffix } from '@/composables/modpackVersionSuffix'
 import { useInstanceServerStatus } from '@/composables/serverStatus'
+import { useActiveModrinthInstanceLayout } from '@/composables/uiLayout'
 import { vSharedTooltip } from '@/directives/sharedTooltip'
 import { useResizeObserver } from '@vueuse/core'
 import { getInstanceIcon } from '@/util/favicon'
@@ -150,6 +154,12 @@ const displayName = computed(() => (name.value ? name.value + modpackVersionSuff
 
 
 const active = ref(false)
+
+// HomeLayout keeps this header mounted even when the Modrinth layout is off
+// (v-show) so the primary-action teleport target always outlives the pages
+// teleporting into it. In the hidden state its named router views must not
+// mount, or they would duplicate the ones the plain header renders.
+const modrinthVisible = useActiveModrinthInstanceLayout()
 
 const versionItems = useExtensionItemsVersion(instance, versionHeader)
 const playDataItems = useExtensionItemsGamePlay(instance)
@@ -199,7 +209,11 @@ const hasContextualPrimaryAction = computed(() => {
   return target === 'modpack' || (target === 'server' && !isBedrock.value) || target === 'modrinth-project'
 })
 
-// The client launch flow does not apply to dedicated server instances.
+// The client launch flow does not apply to dedicated server instances, on
+// any of their routes. The route-gated show-game-folder button above bridges
+// the instance-type handoff (it lingers through the type/route straddle), so
+// the right side never paints empty mid-switch without this leaking the
+// client launch button onto dedicated-server routes like /mods.
 const showClientLaunchButton = computed(() => !isServerInstance.value && !hasContextualPrimaryAction.value)
 
 // The instance-page modpack sidebar sticks right below this bar; publish its

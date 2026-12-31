@@ -329,7 +329,7 @@ If the anchor you need is not here, add a `data-testid="…"` attribute to the c
 | `mod-vendor-filter-all` | [`xmcl-keystone-ui/src/views/Mod.vue#L410`](../xmcl-keystone-ui/src/views/Mod.vue#L410) |
 | `mod-vendor-filter-group` | [`xmcl-keystone-ui/src/views/Mod.vue#L404`](../xmcl-keystone-ui/src/views/Mod.vue#L404) |
 | `modrinth-header` | [`xmcl-keystone-ui/src/views/HomeModrinthHeader.vue#L6`](../xmcl-keystone-ui/src/views/HomeModrinthHeader.vue#L6) |
-| `modrinth-header-show-folder` | [`xmcl-keystone-ui/src/views/HomeModrinthHeader.vue#L88`](../xmcl-keystone-ui/src/views/HomeModrinthHeader.vue#L88) |
+| `modrinth-header-show-folder` | [`xmcl-keystone-ui/src/views/HomeModrinthHeader.vue#L91`](../xmcl-keystone-ui/src/views/HomeModrinthHeader.vue#L91) |
 | `modrinth-project-bind` | [`xmcl-keystone-ui/src/components/BaseSettingModrinthProjectCard.vue#L10`](../xmcl-keystone-ui/src/components/BaseSettingModrinthProjectCard.vue#L10) |
 | `modrinth-project-bind-cancel` | [`xmcl-keystone-ui/src/views/AppModrinthProjectBindDialog.vue#L41`](../xmcl-keystone-ui/src/views/AppModrinthProjectBindDialog.vue#L41) |
 | `modrinth-project-bind-confirm` | [`xmcl-keystone-ui/src/views/AppModrinthProjectBindDialog.vue#L42`](../xmcl-keystone-ui/src/views/AppModrinthProjectBindDialog.vue#L42) |

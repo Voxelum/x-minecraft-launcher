@@ -6,8 +6,15 @@
     @wheel.stop
     @scroll.passive="onScroll"
   >
-    <HomeModrinthHeader v-if="modrinthLayout" class="sticky top-0 z-20" :scrolled="!arrivedState.top" />
-    <HomeHeader v-else class="sticky top-0 z-20" :scrolled="!arrivedState.top" />
+    <!-- The Modrinth header owns the #modrinth-header-primary-action-slot
+         teleport target that the dedicated-server page and the base-setting
+         extension teleport their primary actions into. It must stay mounted
+         (v-show) so the target outlives those teleport sources: unmounting the
+         header first leaves Vue tearing down teleport content that is already
+         detached (null parentNode), which corrupted instance switches and
+         swallowed the server launch controls. -->
+    <HomeModrinthHeader v-show="modrinthLayout" class="sticky top-0 z-20" :scrolled="!arrivedState.top" />
+    <HomeHeader v-if="!modrinthLayout" class="sticky top-0 z-20" :scrolled="!arrivedState.top" />
 
     <!-- This is to fix strange hover color issue... -->
     <!-- The leaving page is taken out of flow (see .view-fade-leave-active)
