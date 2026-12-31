@@ -30,14 +30,18 @@
           id="modrinth-header-primary-action-slot"
           class="flex items-center justify-end"
         />
-        <template v-if="showClientLaunchButton">
+        <div
+          v-if="showClientLaunchButton"
+          class="flex items-center gap-3"
+          :class="{ 'pointer-events-none': clientLaunchHandoff }"
+        >
           <HomeLaunchButtonStatus :active="active" />
           <HomeLaunchButton
             compact
             @mouseenter="active = true"
             @mouseleave="active = false"
           />
-        </template>
+        </div>
       </div>
     </div>
 
@@ -214,7 +218,13 @@ const hasContextualPrimaryAction = computed(() => {
 // the instance-type handoff (it lingers through the type/route straddle), so
 // the right side never paints empty mid-switch without this leaking the
 // client launch button onto dedicated-server routes like /mods.
-const showClientLaunchButton = computed(() => !isServerInstance.value && !hasContextualPrimaryAction.value)
+// During the handoff itself (server type already resolved, route still on the
+// client overview) the outgoing client launch button stays on screen as the
+// bridge to the teleported server controls, but non-interactive so a click
+// cannot launch the wrong thing mid-switch.
+const clientLaunchHandoff = computed(() => isServerInstance.value && route.path === '/')
+const showClientLaunchButton = computed(() =>
+  (!isServerInstance.value || clientLaunchHandoff.value) && !hasContextualPrimaryAction.value)
 
 // The instance-page modpack sidebar sticks right below this bar; publish its
 // rendered height so the sticky offset tracks theme, DPI and compact mode.
