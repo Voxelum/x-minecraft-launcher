@@ -2762,6 +2762,7 @@ shaderPack:
     writtenTo: "{file} in {dir} mit {count} neuen Übersetzungen erstellt"
     disclosure: "Beim Start werden fehlende Spracheinträge des Shader-Pakets an deinen konfigurierten KI-Anbieter gesendet. Das Original bleibt unverändert. Wähle die übersetzte ZIP-Datei im Spiel aus, um sie zu verwenden. Erneutes Übersetzen überschreibt die Kopie mit demselben Namen."
 shared:
+  clear: Löschen
   open: 'Öffnen'
   collapse: Einklappen
   expand: Ausklappen

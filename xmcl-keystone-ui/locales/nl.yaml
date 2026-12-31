@@ -2650,6 +2650,7 @@ shaderPack:
     writtenTo: "{file} aangemaakt in {dir} met {count} nieuwe vertalingen"
     disclosure: "Bij het starten worden ontbrekende taalregels van het shaderpakket naar je geconfigureerde AI-provider gestuurd. Het origineel blijft ongewijzigd. Selecteer het vertaalde ZIP-bestand in het spel om het te gebruiken. Opnieuw vertalen overschrijft de kopie met dezelfde naam."
 shared:
+  clear: Wissen
   open: 'Openen'
   collapse: Inklappen
   expand: Uitklappen

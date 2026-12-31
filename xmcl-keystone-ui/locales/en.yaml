@@ -1482,7 +1482,7 @@ modrinth:
   followers: Followers
   gallery: Gallery
   gameVersions:
-    any: Any version
+    any: Any Version
     name: Game Versions
     snapshots: Snapshots
     releases: Releases
@@ -2845,6 +2845,7 @@ shaderPack:
     noMissing: No keys are missing. No copy was created.
   'off': 'Off'
 shared:
+  clear: Clear
   open: 'Open'
   collapse: Collapse
   expand: Expand

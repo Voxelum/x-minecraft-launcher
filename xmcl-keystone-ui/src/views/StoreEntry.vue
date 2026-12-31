@@ -306,6 +306,7 @@
                   :key="`${tag.type}-${tag.id}`"
                   size="small"
                   variant="outlined"
+                  class="filter-button"
                   closable
                   @click:close="removeTag(tag)"
                 >
@@ -314,13 +315,14 @@
               </div>
               <v-btn
                 v-if="hasFilters"
-                color="red"
+                color="error"
                 size="small"
-                variant="text"
+                variant="outlined"
+                class="filter-button"
                 prepend-icon="clear"
                 @click="clearAllFilters"
               >
-                {{ t('shared.cancel') }}
+                {{ t('shared.clear') }}
               </v-btn>
             </div>
           </div>
@@ -757,6 +759,11 @@ useTutorial(
 
 .custom-scrollbar::-webkit-scrollbar-thumb {
   border-radius: 20px;
+}
+
+.filter-button {
+  -webkit-backdrop-filter: blur(var(--surface-blur));
+  backdrop-filter: blur(var(--surface-blur));
 }
 
 /* Elevated Search Input */

@@ -2755,6 +2755,7 @@ shaderPack:
     writtenTo: "Membuat {file} di {dir} dengan {count} terjemahan baru"
     disclosure: "Memulai akan mengirim entri bahasa paket shader yang belum ada ke penyedia AI yang dikonfigurasi. File asli tetap tidak berubah. Pilih ZIP terjemahan di dalam game untuk menggunakannya. Menerjemahkan ulang akan menimpa salinan dengan nama yang sama."
 shared:
+  clear: Bersihkan
   open: 'Buka'
   collapse: Ciutkan
   expand: Perluas

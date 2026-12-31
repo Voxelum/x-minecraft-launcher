@@ -2554,6 +2554,7 @@ shaderPack:
     writtenTo: "{dir} konumunda {count} yeni çeviriyle {file} oluşturuldu"
     disclosure: "Başlatıldığında shader paketindeki eksik dil girdileri yapılandırdığınız yapay zeka sağlayıcısına gönderilir. Orijinal dosya değişmeden kalır. Kullanmak için oyunda çevrilmiş ZIP dosyasını seçin. Tekrar çevirmek aynı adlı kopyanın üzerine yazar."
 shared:
+  clear: Temizle
   open: 'Aç'
   collapse: Daralt
   expand: Genişlet
