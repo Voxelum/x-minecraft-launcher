@@ -69,44 +69,25 @@
 <script lang="ts" setup>
 import { useService } from "@/composables";
 import { kInstance } from "@/composables/instance";
+import { useShowInstanceFolder } from "@/composables/instanceFolder";
 import { kInstances } from "@/composables/instances";
 import { ShareProfileDialogKey } from "@/composables/instanceUpdate";
 import { kMultiplayerEntry } from "@/composables/multiplayerEntry";
 import { vRovingTabindex } from "@/directives/rovingTabindex";
 import { vSharedTooltip } from "@/directives/sharedTooltip";
 import { injection } from "@/util/inject";
-import { BaseServiceKey, BedrockServiceKey, BedrockStoragePaths } from "@xmcl/runtime-api";
-import { isBedrockInstance } from "@xmcl/instance";
+import { BaseServiceKey } from "@xmcl/runtime-api";
 import { useDialog } from "../composables/dialog";
 
 const { show: showScreenshots } = useDialog('screenshots')
 const { show: showShareProfile } = useDialog(ShareProfileDialogKey)
 const { requestWith: requestXmclLogin } = injection(kMultiplayerEntry)
-const { path, instance } = injection(kInstance);
+const { path } = injection(kInstance);
 const { isValidating } = injection(kInstances);
-const isBedrock = computed(() => isBedrockInstance(instance.value));
+const { isBedrock, bedrockStorage, loadingBedrockStorage, showInstanceFolder } = useShowInstanceFolder();
 const { openDirectory } = useService(BaseServiceKey);
-const { getStoragePaths } = useService(BedrockServiceKey);
 const { show: showLogDialog } = useDialog("log");
 const { t } = useI18n();
-
-const bedrockStorage = ref<BedrockStoragePaths>();
-const loadingBedrockStorage = ref(false);
-
-watch(isBedrock, async (bedrock) => {
-  bedrockStorage.value = undefined;
-  if (!bedrock) return;
-  loadingBedrockStorage.value = true;
-  try {
-    bedrockStorage.value = await getStoragePaths();
-  } finally {
-    loadingBedrockStorage.value = false;
-  }
-}, { immediate: true });
-
-function showInstanceFolder() {
-  openDirectory(isBedrock.value ? bedrockStorage.value!.dataPath : path.value);
-}
 
 function showLogs() {
   if (isBedrock.value) {

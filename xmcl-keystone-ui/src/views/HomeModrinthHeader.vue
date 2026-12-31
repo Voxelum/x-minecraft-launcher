@@ -80,6 +80,22 @@
             class="modrinth-header__actions shrink-0"
           />
         </router-view>
+        <div
+          v-if="!isServerInstance && route.path === '/'"
+          class="modrinth-header__actions shrink-0 flex items-center"
+        >
+          <v-btn
+            data-testid="modrinth-header-show-folder"
+            v-shared-tooltip="() => t('instance.showInstance')"
+            icon
+            variant="text"
+            :loading="loadingBedrockStorage"
+            :aria-label="t('instance.showInstance')"
+            @click="showInstanceFolder"
+          >
+            <v-icon>folder</v-icon>
+          </v-btn>
+        </div>
       </div>
     </nav>
     <router-view
@@ -96,9 +112,11 @@
 import AvatarItemList from '@/components/AvatarItemList.vue'
 import { useExtensionItemsGamePlay, useExtensionItemsVersion } from '@/composables/extensionItems'
 import { kInstance } from '@/composables/instance'
+import { useShowInstanceFolder } from '@/composables/instanceFolder'
 import { kInstanceVersion } from '@/composables/instanceVersion'
 import { useModpackVersionSuffix } from '@/composables/modpackVersionSuffix'
 import { useInstanceServerStatus } from '@/composables/serverStatus'
+import { vSharedTooltip } from '@/directives/sharedTooltip'
 import { useResizeObserver } from '@vueuse/core'
 import { getInstanceIcon } from '@/util/favicon'
 import { injection } from '@/util/inject'
@@ -116,6 +134,9 @@ const { status } = useInstanceServerStatus(instance)
 const favicon = computed(() => getInstanceIcon(instance.value, instance.value.server ? status.value : undefined))
 const { versionHeader } = injection(kInstanceVersion)
 const isBedrock = computed(() => isBedrockInstance(instance.value))
+
+// "Show game folder" quick action for normal instances (shared composable).
+const { showInstanceFolder, loadingBedrockStorage } = useShowInstanceFolder()
 const { t } = useI18n()
 const route = useRoute()
 const isServerInstance = computed(() => instance.value.instanceType === 'serverInstance')

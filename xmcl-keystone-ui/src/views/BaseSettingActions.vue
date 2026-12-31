@@ -51,6 +51,7 @@
 <script lang="ts" setup>
 import { useService } from "@/composables";
 import { kInstance } from "@/composables/instance";
+import { useShowInstanceFolder } from "@/composables/instanceFolder";
 import { InstanceInstallDialog } from "@/composables/instanceUpdate";
 import { kInstances } from "@/composables/instances";
 import { vRovingTabindex } from "@/directives/rovingTabindex";
@@ -58,43 +59,21 @@ import { vSharedTooltip } from "@/directives/sharedTooltip";
 import { injection } from "@/util/inject";
 import {
   BaseServiceKey,
-  BedrockServiceKey,
-  BedrockStoragePaths,
   ModpackServiceKey,
   waitModpackFiles,
 } from "@xmcl/runtime-api";
 import { useDialog } from "../composables/dialog";
-import { isBedrockInstance } from "@xmcl/instance";
 
 const { path, instance } = injection(kInstance);
 const { isValidating } = injection(kInstances);
-const isBedrock = computed(() => isBedrockInstance(instance.value));
+const { isBedrock, bedrockStorage, loadingBedrockStorage, showInstanceFolder } = useShowInstanceFolder();
 const isStandaloneServer = computed(() => instance.value.instanceType === "serverInstance");
 const { openDirectory } = useService(BaseServiceKey);
-const { getStoragePaths } = useService(BedrockServiceKey);
 const { show: showLogDialog } = useDialog("log");
 const { show: showInstanceInstallDialog } = useDialog(InstanceInstallDialog);
 const { openModpack } = useService(ModpackServiceKey);
 const { t } = useI18n();
 const router = useRouter()
-
-const bedrockStorage = ref<BedrockStoragePaths>();
-const loadingBedrockStorage = ref(false);
-
-watch(isBedrock, async (bedrock) => {
-  bedrockStorage.value = undefined;
-  if (!bedrock) return;
-  loadingBedrockStorage.value = true;
-  try {
-    bedrockStorage.value = await getStoragePaths();
-  } finally {
-    loadingBedrockStorage.value = false;
-  }
-}, { immediate: true });
-
-function showInstanceFolder() {
-  openDirectory(isBedrock.value ? bedrockStorage.value!.dataPath : path.value);
-}
 
 function showLogs() {
   if (isBedrock.value) {

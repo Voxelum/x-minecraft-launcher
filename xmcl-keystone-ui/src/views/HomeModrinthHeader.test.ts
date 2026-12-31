@@ -31,12 +31,21 @@ function setupModrinthHeader(
       useExtensionItemsVersion: () => Vue.computed(() => []),
     },
     '@/composables/instance': { kInstance: Symbol('instance') },
+    '@/composables/instanceFolder': {
+      useShowInstanceFolder: () => ({ showInstanceFolder: () => {}, loadingBedrockStorage: Vue.ref(false) }),
+    },
     '@/composables/instanceVersion': { kInstanceVersion: Symbol('instanceVersion') },
     '@/composables/modpackVersionSuffix': {
       useModpackVersionSuffix: () => ({ versions: new Map([['/test-instance', '1.2.3']]) }),
     },
     '@/composables/serverStatus': {
       useInstanceServerStatus: () => ({ status: Vue.ref(undefined) }),
+    },
+    '@/composables/uiLayout': {
+      useActiveModrinthInstanceLayout: () => Vue.ref(true),
+    },
+    '@/directives/sharedTooltip': {
+      vSharedTooltip: {},
     },
     '@/util/favicon': {
       getInstanceIcon: (inst: { icon?: string; edition?: string }) => inst.icon || 'builtin:default',

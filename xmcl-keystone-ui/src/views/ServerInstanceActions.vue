@@ -10,32 +10,17 @@
       v-shared-tooltip="() => t('instance.showInstance')"
       icon
       variant="text"
-      @click="showInstanceDirectory"
+      @click="showInstanceFolder"
     >
       <v-icon>folder</v-icon>
     </v-btn>
   </div>
 </template>
 <script lang="ts" setup>
-import { useService } from '@/composables/service'
-import { kInstance } from '@/composables/instance'
-import { useNotifier } from '@/composables/notifier'
-import { getErrorMessage } from '@/util/error'
+import { useShowInstanceFolder } from '@/composables/instanceFolder'
 import { vRovingTabindex } from '@/directives/rovingTabindex'
 import { vSharedTooltip } from '@/directives/sharedTooltip'
-import { injection } from '@/util/inject'
-import { BaseServiceKey } from '@xmcl/runtime-api'
 
-const { openDirectory } = useService(BaseServiceKey)
-const { path } = injection(kInstance)
-const { notify } = useNotifier()
+const { showInstanceFolder } = useShowInstanceFolder()
 const { t } = useI18n()
-
-async function showInstanceDirectory() {
-  try {
-    await openDirectory(path.value)
-  } catch (error) {
-    notify({ level: 'error', title: t('instance.showInstance'), body: getErrorMessage(error) })
-  }
-}
 </script>
