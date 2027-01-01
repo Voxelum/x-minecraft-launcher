@@ -101,6 +101,7 @@ export class XmclAccountApi {
     private readonly dpopKeyProvider: () => Promise<XmclDpopKey> | XmclDpopKey = () =>
       generateXmclDpopKey(),
     private readonly togetherBaseUrl: BaseUrlProvider = baseUrl,
+    private readonly supportsTrial: boolean | (() => Promise<boolean>) = false,
   ) {}
 
   async synchronizeDpopClock(): Promise<void> {
@@ -359,51 +360,83 @@ export class XmclAccountApi {
     )
   }
 
+  private readonly overviewReads = new WeakMap<
+    XmclSessionCredential,
+    {
+      base: string
+      pending?: Promise<XmclTogetherOverview>
+    }
+  >()
+
   async getTogetherOverview(credential: XmclSessionCredential): Promise<XmclTogetherOverview> {
+    const base =
+      typeof this.togetherBaseUrl === 'function'
+        ? await this.togetherBaseUrl()
+        : this.togetherBaseUrl
+    let read = this.overviewReads.get(credential)
+    if (!read || read.base !== base) {
+      read = { base }
+      this.overviewReads.set(credential, read)
+    }
+    if (read.pending) return read.pending
+    read.pending = this.fetchOverview(credential, read)
+    try {
+      return await read.pending
+    } finally {
+      delete read.pending
+    }
+  }
+
+  private async fetchOverview(credential: XmclSessionCredential, read: { base: string }) {
+    const enabled =
+      typeof this.supportsTrial === 'function' ? await this.supportsTrial() : this.supportsTrial
+    const unavailable = {
+      status: 'unavailable',
+      durationSeconds: 604_800,
+      turnEgressBytes: 1_000_000_000,
+    }
     const [offer, trial, subscription, allowances, balance] = await Promise.all([
       this.request<unknown>(
         '/v1/xmcl-plus/offer',
         { method: 'GET' },
         credential,
         undefined,
-        this.togetherBaseUrl,
+        read.base,
       ),
-      this.request<unknown>(
-        '/v1/xmcl-plus/trial',
-        { method: 'GET' },
-        credential,
-        undefined,
-        this.togetherBaseUrl,
-      ).catch((error) => {
-        if (error instanceof XmclAccountApiError && error.status === 404) {
-          return {
-            status: 'unavailable',
-            durationSeconds: 7 * 24 * 60 * 60,
-            turnEgressBytes: 1_000_000_000,
-          }
-        }
-        throw error
-      }),
+      !enabled
+        ? unavailable
+        : this.request<unknown>(
+            '/v1/xmcl-plus/trial',
+            { method: 'GET' },
+            credential,
+            undefined,
+            read.base,
+          ).catch((error) => {
+            if (error instanceof XmclAccountApiError && error.status === 404) {
+              return unavailable
+            }
+            throw error
+          }),
       this.request<unknown>(
         '/v1/xmcl-plus/status',
         { method: 'GET' },
         credential,
         undefined,
-        this.togetherBaseUrl,
+        read.base,
       ),
       this.request<unknown>(
         '/v1/xmcl-plus/allowances',
         { method: 'GET' },
         credential,
         undefined,
-        this.togetherBaseUrl,
+        read.base,
       ),
       this.request<unknown>(
         '/v1/billing/balance',
         { method: 'GET' },
         credential,
         undefined,
-        this.togetherBaseUrl,
+        read.base,
       ),
     ])
     return {

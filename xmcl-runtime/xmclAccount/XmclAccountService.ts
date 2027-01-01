@@ -151,6 +151,7 @@ export class XmclAccountService
           flights[XMCL_API_ENVIRONMENT_FLIGHT],
         ).common
       },
+      async () => (await app.registry.get(kFlights)).xmclBillingSupportsTrial === true,
     )
 
     app.protocol.registerHandler('xmcl', ({ request, response }) => {
@@ -378,7 +379,7 @@ export class XmclAccountService
     await this.clearSession(credential.sessionId)
   }
 
-  @Singleton()
+  // Only the API can coalesce reads by credential and billing origin.
   async getTogetherOverview() {
     await this.initialize()
     return this.api.getTogetherOverview(await this.requireValidCredential())

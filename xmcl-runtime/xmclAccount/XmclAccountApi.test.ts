@@ -440,7 +440,16 @@ describe('XmclAccountApi', () => {
     })
     const api = new XmclAccountApi(fetch, 'https://edge.example.test/')
 
-    await expect(api.getTogetherOverview(M1_LOCAL_AUTH_FIXTURE.session)).resolves.toMatchObject({
+    const overview = api.getTogetherOverview(M1_LOCAL_AUTH_FIXTURE.session)
+    await api.getTogetherOverview(M1_LOCAL_AUTH_FIXTURE.session)
+    expect(fetch).toHaveBeenCalledTimes(4)
+    await Promise.all([
+      api.getTogetherOverview(M1_LOCAL_AUTH_FIXTURE.session),
+      api.getTogetherOverview({ ...M1_LOCAL_AUTH_FIXTURE.session, accessToken: 'other' }),
+    ])
+    expect(fetch).toHaveBeenCalledTimes(12)
+    expect(fetch.mock.calls.some(([url]) => String(url).endsWith('/trial'))).toBe(false)
+    await expect(overview).resolves.toMatchObject({
       trial: {
         status: 'unavailable',
         durationSeconds: 604_800,
@@ -528,7 +537,7 @@ describe('XmclAccountApi', () => {
       }
       return new Response('Unexpected request', { status: 500 })
     })
-    const api = new XmclAccountApi(fetch, 'https://edge.example.test/')
+    const api = new XmclAccountApi(fetch, 'https://edge.example.test/', undefined, undefined, true)
     const overview = await api.getTogetherOverview(M1_LOCAL_AUTH_FIXTURE.session)
     expect(overview.offer.aiEscalationsPerPeriod).toBe(10)
     expect(overview.allowances.sources[0]?.aiEscalations).toBe(10)
