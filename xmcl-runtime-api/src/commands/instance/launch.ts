@@ -95,7 +95,7 @@ export const launchInstanceCommand = defineCommand({
     let instance = await ctx.resolveInstance(input.instance)
     const user = await ctx.resolveUser(input.user)
 
-    let versionId: string
+    let versionId = ''
     let resolvedVersion: any
     if (input.side === 'server') {
       if (input.version) {
@@ -133,41 +133,59 @@ export const launchInstanceCommand = defineCommand({
       versionId = versionHeader.id
       resolvedVersion = await ctx.call(VersionServiceKey, 'resolveLocalVersion', versionId)
     } else {
-      const requestedVersion = instance.version
-      const requestedRuntime = { ...instance.runtime }
-      const installed = await ctx.call(VersionInstallServiceKey, 'installInstance', {
-        type: 'instance',
-        instancePath: instance.path,
-        runtime: requestedRuntime,
-        selectedVersion: requestedVersion,
-      })
-      versionId = installed.version
-
-      const latest = await ctx.resolveInstance(instance.path)
-      const runtimeUnchanged = Object.entries(requestedRuntime).every(
-        ([key, value]) => latest.runtime[key as keyof typeof latest.runtime] === value,
-      )
-      if (latest.version !== requestedVersion || !runtimeUnchanged) {
-        throw new Error(`Instance '${instance.path}' changed while preparing launch`)
-      }
-      if (latest.version !== versionId) {
-        await ctx.call(InstanceServiceKey, 'editInstance', {
-          instancePath: latest.path,
-          version: versionId,
+      let fastResolved = false
+      if (instance.fastLaunch) {
+        const localVersions = await ctx.call(VersionServiceKey, 'getLocalVersions')
+        const versionHeader = findMatchedVersion(localVersions.local, instance.version, {
+          ...instance.runtime,
         })
+        if (versionHeader) {
+          const candidate = await ctx.call(VersionServiceKey, 'resolveLocalVersion', versionHeader.id).catch(() => undefined)
+          if (candidate) {
+            versionId = versionHeader.id
+            resolvedVersion = candidate
+            fastResolved = true
+          }
+        }
       }
-      instance = { ...latest, version: versionId }
-      resolvedVersion = await ctx.call(VersionServiceKey, 'resolveLocalVersion', versionId)
+
+      if (!fastResolved) {
+        const requestedVersion = instance.version
+        const requestedRuntime = { ...instance.runtime }
+        const installed = await ctx.call(VersionInstallServiceKey, 'installInstance', {
+          type: 'instance',
+          instancePath: instance.path,
+          runtime: requestedRuntime,
+          selectedVersion: requestedVersion,
+        })
+        versionId = installed.version
+
+        const latest = await ctx.resolveInstance(instance.path)
+        const runtimeUnchanged = Object.entries(requestedRuntime).every(
+          ([key, value]) => latest.runtime[key as keyof typeof latest.runtime] === value,
+        )
+        if (latest.version !== requestedVersion || !runtimeUnchanged) {
+          throw new Error(`Instance '${instance.path}' changed while preparing launch`)
+        }
+        if (latest.version !== versionId) {
+          await ctx.call(InstanceServiceKey, 'editInstance', {
+            instancePath: latest.path,
+            version: versionId,
+          })
+        }
+        instance = { ...latest, version: versionId }
+        resolvedVersion = await ctx.call(VersionServiceKey, 'resolveLocalVersion', versionId)
+      }
     }
-    const refreshedUser = input.side === 'server'
-      ? user
-      : await ctx.call(UserServiceKey, 'refreshUser', user.id)
 
-    // Pull global settings (resolved once, read-only).
-    const settings = await ctx.call(BaseServiceKey, 'getSettings')
+    const [refreshedUser, settings, javaState] = await Promise.all([
+      input.side === 'server'
+        ? Promise.resolve(user)
+        : ctx.call(UserServiceKey, 'refreshUser', user.id, { silent: true }).catch(() => user),
+      ctx.call(BaseServiceKey, 'getSettings'),
+      ctx.call(JavaServiceKey, 'getJavaState'),
+    ])
 
-    // Resolve Java — auto-select then optionally override with the instance's pinned path.
-    const javaState = await ctx.call(JavaServiceKey, 'getJavaState')
     const detected = getAutoSelectedJava(
       javaState.all,
       instance.runtime.minecraft,
