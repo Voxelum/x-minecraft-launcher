@@ -199,55 +199,31 @@ describe('Java sandbox launch admission', () => {
     await expect(resume(changed)).rejects.toMatchObject({ exception: { reason: 'init-failed' } })
     expect(h.launch).not.toHaveBeenCalled()
     const recovered = await offer()
-    const apply = vi.fn()
-    registerSandboxProvider(app as never, async () => apply)
+    const spawn = vi.fn()
+    registerSandboxProvider(app as never, async () => ({ spawn }))
     await expect(resume(recovered)).resolves.toBe(45)
-    expect(apply).toHaveBeenCalledOnce()
+    expect(h.launch.mock.lastCall![0].spawn).toBeTypeOf('function')
   })
 
-  it('lets a sandbox executor handle a prepend once it disables the shell wrapper', async () => {
-    const { app, service, options } = setup()
-    const apply = vi.fn((op: any) => {
-      op.extraExecOption = { ...op.extraExecOption, shell: false }
-    })
-    registerSandboxProvider(app as never, async () => apply)
-    options.prependCommand = 'gamemoderun mangohud'
-    options.prependCommandSource = 'settings'
-
-    await service.launch(options)
-
-    expect(apply).toHaveBeenCalledOnce()
-    expect(h.launch).toHaveBeenCalledOnce()
-    expect(h.launch.mock.lastCall![0].prependCommand).toEqual(['gamemoderun', 'mangohud'])
-    expect(h.launch.mock.lastCall![0].extraExecOption.shell).toBe(false)
-  })
-
-  it('does not offer fallback when launchInteractive has a supported prepend', async () => {
+  it('installs the admitted executor, and the core launcher passes Java argv instead of shell-quoting/reparsing the prepend', async () => {
     const { app, service, options, window } = setup()
-    const apply = vi.fn((op: any) => {
-      op.extraExecOption = { ...op.extraExecOption, shell: false }
-    })
-    registerSandboxProvider(app as never, async () => apply)
-    options.prependCommand = 'gamemoderun mangohud'
-    options.prependCommandSource = 'settings'
-
+    const spawn = vi.fn()
+    options.prependCommand = 'preview --name="a b"'
+    registerSandboxProvider(app as never, async () => ({ command: options.prependCommand, spawn }))
     await expect(serviceCaller.run(window(), () => service.launchInteractive(options))).resolves.toBe(45)
-
-    expect(apply).toHaveBeenCalledOnce()
-    expect(h.launch).toHaveBeenCalledOnce()
+    const op = h.launch.mock.lastCall![0]
+    expect(op.prependCommand).toBeUndefined()
+    expect(op.extraExecOption.shell).toBeFalsy()
+    op.spawn(op.javaPath, ['a b', ''], op.extraExecOption)
+    expect(spawn).toHaveBeenCalledExactlyOnceWith(op, op.javaPath, ['a b', ''], op.extraExecOption)
   })
 
-  it('refuses a sandbox executor that leaves the prepend shell wrapper enabled', async () => {
-    const { app, service, options } = setup()
-    const apply = vi.fn()
-    registerSandboxProvider(app as never, async () => apply)
-    options.prependCommand = 'gamemoderun mangohud'
-
-    await expect(service.launch(options)).rejects.toMatchObject({
-      exception: { type: 'launchSandboxUnavailable', reason: 'unsupported-launch' },
-    })
-
-    expect(apply).toHaveBeenCalledOnce()
+  it.each([undefined, {}, { command: 'another', spawn: vi.fn() }, () => {}])('rejects a malformed or mismatched plan before any launch side effects', async plan => {
+    const { app, service, options, resolveLocalVersion } = setup()
+    options.prependCommand = 'preview'
+    registerSandboxProvider(app as never, async () => plan as never)
+    await expect(service.launch(options)).rejects.toThrow('Invalid sandbox executor')
+    expect(resolveLocalVersion).not.toHaveBeenCalled()
     expect(h.launch).not.toHaveBeenCalled()
   })
 })

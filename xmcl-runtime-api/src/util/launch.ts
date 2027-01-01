@@ -181,10 +181,6 @@ export async function generateLaunchOptionsWithGlobal(
   maxMemory = assignMemory === true && maxMemory > 0 ? maxMemory : undefined
 
   const prependCommand = inst.prependCommand ?? (globalJavaPrependCommand || undefined) ?? globalPrependCommand ?? ''
-  // Instance prepend commands may come from an imported modpack and are not
-  // trusted, so the sandbox must run them inside. Global/Java-level prepend
-  // commands are authored in settings and may wrap the sandboxed java.
-  const prependCommandSource = inst.prependCommand?.trim() ? 'instance' : 'settings'
   const vmOptions = resolveVmOptions(inst, globalVmOptions, {
     vmOptions: globalJavaVmOptions,
     vmOptionsMergeMode: globalJavaVmOptionsMergeMode,
@@ -210,7 +206,6 @@ export async function generateLaunchOptionsWithGlobal(
     disableElyByAuthlib,
     preExecuteCommand,
     prependCommand,
-    prependCommandSource,
     side,
     resolution: inst.resolution ?? globalResolution,
     server: inst.server ?? undefined,
@@ -219,6 +214,13 @@ export async function generateLaunchOptionsWithGlobal(
     // predates quick play.
     world: inst.world ?? undefined,
     ...overrides,
+  }
+  // A replacement command never inherits the origin of the command it replaced.
+  // Overrides and unclassified direct callers may only use the inside-sandbox path.
+  if (!options.prependCommand?.trim()) delete options.prependCommandSource
+  else {
+    const replaced = overrides && Object.hasOwn(overrides, 'prependCommand')
+    options.prependCommandSource = replaced || typeof inst.prependCommand === 'string' ? 'instance' : 'settings'
   }
   // A one-off override may opt out, but must not bypass the instance or launch gates.
   if (inst.forgeZipIndex && options.forgeZipIndex !== false && !dry && options.side === 'client' && supportsForgeZipIndex(inst.runtime)) {

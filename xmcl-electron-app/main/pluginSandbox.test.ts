@@ -1,197 +1,81 @@
-import { chmodSync, mkdtempSync, rmSync, writeFileSync } from 'fs'
-import { tmpdir } from 'os'
-import { join } from 'path'
-import { afterEach, expect, test, vi } from 'vitest'
-import { pluginSandbox, resolvePrependExecutable } from './pluginSandbox'
+import { chmod, mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { afterEach, beforeEach, expect, it, vi } from 'vitest'
+import { pluginSandbox } from './pluginSandbox'
+import { parsePrepend } from './utils/sandboxPrepend'
+import type { SandboxExecutor } from '~/launch/sandboxPolicy'
 
-const h = vi.hoisted(() => ({
-  mod: { JsSandboxEnv: {} } as any,
-  env: { spawn: vi.fn() } as any,
-  initError: undefined as Error | undefined,
-  createEnv: vi.fn(),
-  spawn: vi.fn(),
-  runner: vi.fn(),
-  register: vi.fn(),
-  warnings: [] as string[],
-}))
-
+const h = vi.hoisted(() => ({ register: vi.fn(), load: vi.fn(), create: vi.fn(), spawn: vi.fn() }))
 vi.mock('~/launch/sandboxPolicy', () => ({ registerSandboxProvider: h.register }))
-vi.mock('./utils/sandbox', () => ({
-  getSandboxModule: () => h.mod,
-  createSandboxEnv: h.createEnv,
-  createSandboxSpawn: h.spawn,
-  createSandboxRunnerSpawn: h.runner,
-}))
-
-afterEach(() => {
-  vi.clearAllMocks()
-  h.initError = undefined
-  h.mod = { JsSandboxEnv: {} }
-  h.warnings.length = 0
+vi.mock('./utils/sandbox', async importOriginal => ({ ...await importOriginal<typeof import('./utils/sandbox')>(), getSandboxModule: h.load }))
+let dir: string
+beforeEach(async () => {
+  dir = await mkdtemp(join(tmpdir(), 'sandbox-prepend-'))
+  vi.resetAllMocks()
+  h.load.mockReturnValue({ JsSandboxEnv: { create: h.create } })
+  h.create.mockResolvedValue({ spawn: h.spawn })
+  h.spawn.mockResolvedValue({ pid: 42, wait: () => new Promise(() => {}) })
 })
-
-async function setup(options: { module?: boolean } = {}) {
-  h.mod = options.module === false ? undefined : { JsSandboxEnv: {} }
-  h.createEnv.mockImplementation(async () => {
-    if (h.initError) throw h.initError
-    return h.env
-  })
-  h.spawn.mockReturnValue('sandbox-spawn')
-  h.runner.mockReturnValue('runner-spawn')
-  await pluginSandbox({
-    platform: { os: 'linux' },
-    getLogger: () => ({ warn: (msg: unknown) => h.warnings.push(String(msg)) }),
-  } as any, {} as any)
-  return h.register.mock.calls[0]![1] as (input: any) => Promise<any>
+afterEach(async () => { await rm(dir, { recursive: true, force: true }) })
+function setup() {
+  pluginSandbox({ platform: { os: process.platform }, getLogger: () => ({ warn: vi.fn() }) } as any, {} as any)
+  return h.register.mock.calls[0]![1]
 }
-
-function createOps() {
-  return {
-    gamePath: '/game',
-    resourcePath: '/res',
-    javaPath: '/jdk/bin/java',
-    extraExecOption: { shell: true },
-    spawn: undefined,
-  } as any
-}
-
-test('module and init failures are reported before any spawn', async () => {
-  const inspectMissing = await setup({ module: false })
-  await expect(inspectMissing({})).resolves.toBe('module-missing')
-  await expect(inspectMissing({ prependCommand: 'gamemoderun mangohud' })).resolves.toBe('module-missing')
-  expect(h.createEnv).not.toHaveBeenCalled()
-
-  const inspect = await setup()
-  h.initError = new Error('unavailable')
+it('does not move inherited prepends inside, start an outer process, or ignore a shell requirement', async () => {
+  const inspect = setup()
+  for (const input of [{ prependCommand: 'nice', prependCommandSource: 'settings' }, { prependCommand: 'tool | other' }]) {
+    await expect(inspect(input)).resolves.toBe('unsupported-launch')
+  }
+  expect(h.create).not.toHaveBeenCalled()
+})
+it('keeps the direct Java executor, classifies module/init failures and retries initialization', async () => {
+  const inspect = setup()
+  h.load.mockReturnValueOnce(undefined)
+  await expect(inspect({})).resolves.toBe('module-missing')
+  h.create.mockRejectedValueOnce(Error('unavailable'))
   await expect(inspect({})).resolves.toBe('init-failed')
-  h.initError = undefined
-  await expect(inspect({ prependCommand: 'gamemoderun mangohud' })).resolves.toEqual(expect.any(Function))
-  expect(h.createEnv).toHaveBeenCalledTimes(2)
+  const plan: SandboxExecutor = await inspect({ prependCommand: '   ' })
+  await plan.spawn({ gamePath: dir, javaPath: '/jdk/bin/java' } as any, '/jdk/bin/java', ['one'])
+  expect(h.spawn.mock.calls[0][0]).toMatchObject({ executable: '/jdk/bin/java', args: ['one'], isJvm: true })
 })
-
-test('preserves the original direct Java sandbox', async () => {
-  const inspect = await setup()
-  const apply = await inspect({ env: { TEST: '1' } })
-  const ops = createOps()
-  ops.extraExecOption = { shell: false }
-  ops.prependCommand = []
-
-  await apply(ops)
-
-  expect(ops.spawn).toBe('sandbox-spawn')
-  expect(h.spawn).toHaveBeenCalledWith(h.env, {
-    gamePath: '/game',
-    resourcePath: '/res',
-    javaPath: '/jdk/bin/java',
-    readOnlyPaths: ['/jdk'],
-    extraEnvironment: { TEST: '1' },
-    useLinuxGameEnvironment: true,
-  })
-  expect(h.runner).not.toHaveBeenCalled()
-})
-
-test('runs an instance-level prepend command inside the sandbox', async () => {
-  const inspect = await setup()
-  const apply = await inspect({
-    prependCommand: 'gamemoderun mangohud',
-    prependCommandSource: 'instance',
-  })
-  const ops = createOps()
-
-  await apply(ops)
-
-  expect(ops.extraExecOption.shell).toBe(false)
-  expect(ops.spawn).toBe('sandbox-spawn')
-  expect(h.spawn).toHaveBeenCalledWith(h.env, expect.objectContaining({
-    gamePath: '/game',
-    resourcePath: '/res',
-    javaPath: '/jdk/bin/java',
-    readOnlyPaths: ['/jdk'],
-    isJvm: false,
-    javaArgIndex: 1,
-  }))
-  expect(h.runner).not.toHaveBeenCalled()
-})
-
-test.skipIf(process.platform === 'win32')('resolves a bare instance prepend executable against the effective PATH', async () => {
-  const dir = mkdtempSync(join(tmpdir(), 'xmcl-prepend-'))
-  const executable = join(dir, 'tool')
-  writeFileSync(executable, '#!/bin/sh\n')
-  chmodSync(executable, 0o755)
-  try {
-    expect(resolvePrependExecutable('tool', { PATH: dir }, '/game')).toBe(executable)
-    expect(resolvePrependExecutable('./tool', { PATH: '' }, dir)).toBe(executable)
-    expect(resolvePrependExecutable('missing', { PATH: dir }, '/game')).toBeUndefined()
-
-    const inspect = await setup()
-    const apply = await inspect({ prependCommand: 'tool -n 5', prependCommandSource: 'instance' })
-    const ops = createOps()
-    ops.prependCommand = ['tool', '-n', '5']
-    ops.extraExecOption = { shell: true, env: { PATH: dir } }
-
-    await apply(ops)
-
-    expect(ops.prependCommand).toEqual([executable, '-n', '5'])
-    expect(h.spawn).toHaveBeenCalledWith(h.env, expect.objectContaining({
-      isJvm: false,
-      javaArgIndex: 2,
-    }))
-  } finally {
-    rmSync(dir, { recursive: true, force: true })
+it('uses the same resolved executable and exact argv for admission and native spawn', async () => {
+  const inspect = setup()
+  const tools = join(dir, 'my tools')
+  const name = process.platform === 'win32' ? 'preview.exe' : 'preview'
+  const file = join(tools, name)
+  await mkdir(tools); await writeFile(file, ''); await chmod(file, 0o755)
+  for (const command of ['preview', `"./my tools/${name}"`, `"${file}"`]) {
+    const input = { gameDirectory: dir, prependCommand: `${command} --label="two words" "" " "`, env: { PATH: 'my tools', PATHEXT: '.EXE' } }
+    const plan: SandboxExecutor = await inspect(input)
+    expect(plan.command).toBe(input.prependCommand)
+    await plan.spawn({ gamePath: dir, javaPath: '/jdk/bin/java' } as any, '/jdk/bin/java', ['-Xmx1G'])
+    const native = h.spawn.mock.lastCall![0]
+    expect(process.platform === 'win32' ? native.executable.toLowerCase() : native.executable)
+      .toBe(process.platform === 'win32' ? file.toLowerCase() : file)
+    expect(native).toMatchObject({ isJvm: false, args: ['--label=two words', '', ' ', '/jdk/bin/java', `-Djava.io.tmpdir=${join(dir, '.sandbox-tmp')}`, '-Xmx1G'] })
   }
 })
-
-test('defaults an unknown prepend source to inside the sandbox', async () => {
-  const inspect = await setup()
-  const apply = await inspect({ prependCommand: 'gamemoderun' })
-  const ops = createOps()
-
-  await apply(ops)
-
-  expect(ops.extraExecOption.shell).toBe(false)
-  expect(h.spawn).toHaveBeenCalledWith(h.env, expect.objectContaining({
-    isJvm: false,
-    javaArgIndex: 0,
-  }))
-  expect(h.runner).not.toHaveBeenCalled()
-})
-
-test('runs a settings-level prepend command outside the sandbox with the runner', async () => {
-  const inspect = await setup()
-  const apply = await inspect({
-    prependCommand: 'gamemoderun mangohud',
-    prependCommandSource: 'settings',
-    env: { TEST: '1' },
-  })
-  const ops = createOps()
-
-  await apply(ops)
-
-  expect(ops.extraExecOption.shell).toBe(false)
-  expect(ops.spawn).toBe('runner-spawn')
-  expect(h.runner).toHaveBeenCalledWith({
-    gamePath: '/game',
-    resourcePath: '/res',
-    javaPath: '/jdk/bin/java',
-    readOnlyPaths: ['/jdk'],
-    extraEnvironment: { TEST: '1' },
-    useLinuxGameEnvironment: true,
-  }, 2)
+it('rejects a missing executable as a configuration error, not fallback', async () => {
+  await expect(setup()({ gameDirectory: dir, prependCommand: 'missing', env: { PATH: dir } })).rejects.toMatchObject({ code: 'ENOENT', path: 'missing' })
   expect(h.spawn).not.toHaveBeenCalled()
 })
-
-test('keeps commands that need shell parsing on the fallback path', async () => {
-  const inspect = await setup()
-  await expect(inspect({ prependCommand: 'tool a | b' })).resolves.toBe('unsupported-launch')
-  await expect(inspect({ prependCommand: 'tool $(echo hi)' })).resolves.toBe('unsupported-launch')
-  await expect(inspect({ prependCommand: 'tool "unterminated' })).resolves.toBe('unsupported-launch')
-  expect(h.createEnv).not.toHaveBeenCalled()
-  expect(h.spawn).not.toHaveBeenCalled()
-  expect(h.runner).not.toHaveBeenCalled()
+it.skipIf(process.platform !== 'win32')('resolves the actual PATHEXT file before deciding: bare and explicit batch names both need consent', async () => {
+  const inspect = setup()
+  // A bare non-executable file must not shadow a PATHEXT candidate.
+  await writeFile(join(dir, 'preview'), '')
+  await writeFile(join(dir, 'preview.cmd'), '')
+  for (const name of ['preview', 'preview.cmd']) {
+    await expect(inspect({ gameDirectory: dir, prependCommand: name, env: { Path: `"${dir}"`, PathExt: '.CMD;.EXE' } })).resolves.toBe('unsupported-launch')
+  }
+  await writeFile(join(dir, 'preview.exe'), '')
+  await expect(inspect({ gameDirectory: dir, prependCommand: 'preview', env: { Path: `"${dir}"`, PathExt: '.EXE;.CMD' } })).resolves.toHaveProperty('spawn')
+  expect(h.create).toHaveBeenCalledOnce()
 })
-
-test.skipIf(process.platform !== 'win32')('treats batch prepend scripts as unsupported', async () => {
-  const inspect = await setup()
-  await expect(inspect({ prependCommand: 'tool.cmd --flag' })).resolves.toBe('unsupported-launch')
-  await expect(inspect({ prependCommand: 'tool.bat' })).resolves.toBe('unsupported-launch')
+it('lexes the supported literal subset, or explicitly declines ambiguous input', () => {
+  expect(parsePrepend(`tool '' ab"cd" --label='a b'`, false)).toEqual(['tool', '', 'abcd', '--label=a b'])
+  expect(parsePrepend('"C:\\Program Files\\tool.exe" "" --label="a b"', true)).toEqual(['C:\\Program Files\\tool.exe', '', '--label=a b'])
+  for (const command of ['exec nice', 'tool "unterminated', 'tool a | b', 'NAME=value tool', 'tool "$HOME"']) expect(parsePrepend(command, false)).toBeUndefined()
+  expect(parsePrepend('call preview', true)).toBeUndefined()
+  expect(parsePrepend('tool %TEMP%', true)).toBeUndefined()
 })

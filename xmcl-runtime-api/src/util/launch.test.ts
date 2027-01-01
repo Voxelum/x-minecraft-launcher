@@ -1,3 +1,4 @@
+import type { LaunchOptions } from '../services/LaunchService'
 import type { Instance } from '@xmcl/instance'
 import { describe, expect, test } from 'vitest'
 import type { UserProfile } from '../entities/user.schema'
@@ -356,15 +357,20 @@ describe('generateLaunchOptionsWithGlobal prepend command source', () => {
     expect(options.prependCommandSource).toBe('settings')
   })
 
-  test('has no prepend command and defaults to settings', async () => {
-    const options = await generateLaunchOptionsWithGlobal(
-      createInstance(),
-      { authority: '' } as UserProfile,
-      '1.20.1',
-      { ...baseOptions },
-    )
+  test.each(['', '  '])('an explicit blank instance command disables inheritance: %j', async value => {
+    const options = await generateLaunchOptionsWithGlobal(createInstance({ prependCommand: value }), { authority: '' } as UserProfile, '1', {
+      ...baseOptions, globalJavaPrependCommand: 'profile', globalPrependCommand: 'global',
+    })
+    expect(options.prependCommand).toBe(value)
+    expect(options.prependCommandSource).toBeUndefined()
+  })
 
-    expect(options.prependCommand).toBe('')
-    expect(options.prependCommandSource).toBe('settings')
+  test('command-only overrides do not inherit settings provenance; source-only overrides do not relabel a configured command', async () => {
+    const generate = (overrides: Partial<LaunchOptions>) => generateLaunchOptionsWithGlobal(createInstance(), { authority: '' } as UserProfile, '1', {
+      ...baseOptions, globalPrependCommand: 'global', overrides,
+    })
+    expect(await generate({ prependCommand: 'one-off' })).toMatchObject({ prependCommand: 'one-off', prependCommandSource: 'instance' })
+    expect(await generate({ prependCommandSource: 'instance' })).toMatchObject({ prependCommand: 'global', prependCommandSource: 'settings' })
+    expect((await generate({ prependCommand: '' })).prependCommandSource).toBeUndefined()
   })
 })
