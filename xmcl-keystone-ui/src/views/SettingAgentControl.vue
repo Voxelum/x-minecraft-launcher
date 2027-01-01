@@ -3,7 +3,7 @@
     <SettingItemSwitcher
       v-model="enabled"
       data-testid="agent-control-enabled"
-      :disabled="status?.enabledSource === 'env'"
+      :disabled="status?.enabledSource === 'env' || settling"
       :title="t('setting.agentControlEnabled')"
       :description="enabledDescription"
       icon="power_settings_new"
@@ -36,7 +36,8 @@
 </template>
 
 <script lang="ts" setup>
-import { computed, onMounted, ref, watch } from 'vue'
+import { pollStatus } from './pollStatus'
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { AgentControlServiceKey, type AgentControlStatus } from '@xmcl/runtime-api'
 import { useService } from '@/composables'
@@ -78,13 +79,36 @@ function onPort(value: number | string) {
 }
 
 async function refresh() {
+  // Out-of-order responses would resurrect a stale status; keep only the latest.
+  const seq = ++refreshSeq
   try {
-    status.value = await getStatus()
+    const next = await getStatus()
+    if (seq !== refreshSeq) return
+    status.value = next
   } catch {
+    if (seq !== refreshSeq) return
     status.value = undefined
   }
 }
 
+// The server needs a moment to stop/relisten after the switch flips. Disable
+// the switch until the actual state catches up so rapid clicks cannot queue
+// transitions and the card cannot show a stale listening state.
+const settling = ref(false)
+let refreshSeq = 0
+let stopPolling: (() => void) | undefined
+
+watch(() => [state.value?.agentControlEnabled, state.value?.agentControlPort] as const, ([enabled], [previous]) => {
+  const poll = settling.value || (previous !== undefined && enabled !== previous && status.value?.enabledSource !== 'env')
+  stopPolling?.()
+  if (!poll) {
+    void refresh()
+    return
+  }
+  settling.value = true
+  stopPolling = pollStatus(refresh, () => status.value?.listening === (enabled ?? true), () => { settling.value = false })
+})
+
 onMounted(refresh)
-watch(() => [state.value?.agentControlEnabled, state.value?.agentControlPort], refresh)
+onUnmounted(() => stopPolling?.())
 </script>
