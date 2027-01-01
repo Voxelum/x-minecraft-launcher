@@ -4,6 +4,7 @@
     :items="groupedItems"
     :item-height="itemHeight"
     :virtual-item-height="itemHeight"
+    :virtual="false"
     :loading="loading"
     :error="error || searchError"
     :class="{
@@ -106,8 +107,7 @@
     <template #item="{ item, hasUpdate, checked, selectionMode, selected, on, index }">
       <v-list-subheader
         v-if="typeof item === 'string'"
-        :style="{ height: `${itemHeight}px`, minHeight: `${itemHeight}px` }"
-        class="px-3 flex"
+        class="px-3 pt-4 pb-1"
       >
         {{
           item === 'enabled'

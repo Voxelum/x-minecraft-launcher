@@ -20,13 +20,15 @@
     <v-btn
       v-shared-tooltip="() => t('mod.showDirectory')"
       icon
-      variant="text"
+      variant="outlined"
+      class="directory-button"
       @click="showDirectory(path)"
     >
       <v-icon>folder</v-icon>
     </v-btn>
   </div>
 </template>
+
 <script lang="ts" setup>
 import { useAutoI18nEnabled, useService } from '@/composables'
 import { kInstance } from '@/composables/instance'
@@ -63,5 +65,10 @@ const { t } = useI18n()
 .dark .VPSwitchAppearance :deep(.check) {
   /*rtl:ignore*/
   transform: translateX(28px);
+}
+
+.directory-button {
+  -webkit-backdrop-filter: blur(var(--surface-blur));
+  backdrop-filter: blur(var(--surface-blur));
 }
 </style>

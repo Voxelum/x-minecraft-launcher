@@ -36,12 +36,19 @@ export const gameLaunch: ControllerPlugin = function (this: ElectronController) 
           }
         }
       }).on('minecraft-start', ({ showLog }) => {
-        this.parking = service.getProcesses().length > 0
+        // Only client games park the launcher. A dedicated server must not:
+        // parking would make the close button hide the window instead of
+        // closing it, skipping the quit-warning interception entirely.
+        void service.getGameProcesses().then((processes) => {
+          this.parking = processes.some((p) => p.side !== 'server')
+        })
         if (!this.getLoggerWindow() && showLog) {
           this.createMonitorWindow()
         }
       }).on('minecraft-exit', (status) => {
-        this.parking = service.getProcesses().length > 0
+        void service.getGameProcesses().then((processes) => {
+          this.parking = processes.some((p) => p.side !== 'server')
+        })
         if (this.mainWin && !this.mainWin.isDestroyed() && !this.mainWin.isVisible()) {
           this.mainWin.show()
         }

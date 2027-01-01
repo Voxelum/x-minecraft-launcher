@@ -157,6 +157,15 @@ export class LauncherApp extends EventEmitter {
 
   get systemLocale() { return this.host.getLocale() }
 
+  /**
+   * Convert icon bytes the vanilla server cannot decode (GIF/JPEG/WebP…)
+   * into PNG. The base host has no decoder; the Electron app overrides this
+   * with nativeImage, and hosts without one skip non-PNG server icons.
+   */
+  async toPng(_bytes: Buffer): Promise<Buffer | undefined> {
+    return undefined
+  }
+
   get userAgent() {
     const version = IS_DEV ? '0.0.0' : this.host.getVersion()
     return `voxelum/x_minecraft_launcher/${version} (xmcl.app)`
@@ -280,6 +289,21 @@ export class LauncherApp extends EventEmitter {
 
   getLogger(tag: string, destination = 'main'): Logger {
     return createDummyLogger(tag, destination, this.logEmitter)
+  }
+
+  /**
+   * Only an explicit opt-out permits permanent removal. Never turn a failed
+   * or unavailable trash operation into irreversible deletion.
+   */
+  async deletePathToTrashOrRemove(path: string, remove: () => Promise<void>): Promise<void> {
+    const settings = await this.registry.get(kSettings)
+    if (settings.moveToTrash === false) {
+      await remove()
+      return
+    }
+    if (!this.shell.trash) throw new Error('System trash is unavailable')
+    await this.shell.trash(path)
+    this.getLogger('main').log(`Moved ${path} to trash`)
   }
 
   /**

@@ -31,6 +31,7 @@
             icon="close"
             variant="text"
             density="comfortable"
+            rounded="pill"
             class="opacity-60 hover:opacity-100 transition-opacity"
             @click="cancel"
           />

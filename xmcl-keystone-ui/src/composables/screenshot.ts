@@ -7,7 +7,17 @@ import {
 } from '@xmcl/runtime-api'
 import { useService } from './service'
 import { useRefreshable } from './refreshable'
-import { computed, onUnmounted, shallowRef, watch, type Ref } from 'vue'
+import { computed, onUnmounted, reactive, shallowRef, watch, type Ref } from 'vue'
+
+// Module-level mutation tokens: a screenshot changed inside one consumer
+// (e.g. deleted from the manager dialog) must not leave other mounted
+// consumers of the same instance showing a stale gallery.
+const screenshotMutationTokens = reactive(new Map<string, number>())
+
+function notifyScreenshotsMutated(path: string) {
+  if (!path) return
+  screenshotMutationTokens.set(path, (screenshotMutationTokens.get(path) ?? 0) + 1)
+}
 
 export function useInstanceScreenshots(path: Ref<string>) {
   const {
@@ -40,12 +50,25 @@ export function useInstanceScreenshots(path: Ref<string>) {
     items.value = result || []
   })
 
-  watch(path, () => {
-    // Do not expose the previous instance's screenshots while this load is pending or fails.
-    items.value = []
-    void refresh()
-  }, { immediate: true })
-  const onExit = () => { refresh() }
+  watch(
+    path,
+    () => {
+      // Do not expose the previous instance's screenshots while this load is pending or fails.
+      items.value = []
+      void refresh()
+    },
+    { immediate: true },
+  )
+  watch(
+    () => screenshotMutationTokens.get(path.value),
+    () => {
+      // Reload whenever any consumer mutates this instance's screenshots.
+      void refresh()
+    },
+  )
+  const onExit = () => {
+    refresh()
+  }
   on('minecraft-exit', onExit)
   onUnmounted(() => {
     removeListener('minecraft-exit', onExit)
@@ -55,6 +78,7 @@ export function useInstanceScreenshots(path: Ref<string>) {
     const success = await deleteOne(url)
     if (success) {
       items.value = items.value.filter((i) => i.url !== url)
+      notifyScreenshotsMutated(path.value)
     }
     return success
   }
@@ -64,6 +88,7 @@ export function useInstanceScreenshots(path: Ref<string>) {
     const count = await deleteMany(urlsToDelete)
     if (count > 0) {
       items.value = items.value.filter((i) => !set.has(i.url))
+      notifyScreenshotsMutated(path.value)
     }
     return count
   }
@@ -76,6 +101,7 @@ export function useInstanceScreenshots(path: Ref<string>) {
     const added = await importMany(path.value, filePaths)
     if (added.length > 0) {
       await refresh()
+      notifyScreenshotsMutated(path.value)
     }
     return added
   }
@@ -111,6 +137,7 @@ export function useInstanceScreenshots(path: Ref<string>) {
       saveAsCopy,
     })
     await refresh()
+    notifyScreenshotsMutated(path.value)
     return saved
   }
 
@@ -130,4 +157,3 @@ export function useInstanceScreenshots(path: Ref<string>) {
     saveEdited,
   }
 }
-

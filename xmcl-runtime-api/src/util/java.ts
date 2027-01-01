@@ -39,7 +39,7 @@ export interface VersionPreference {
   requirement: string
 }
 
-export function selectJavaByPreference(allJava: JavaRecord[], { match, okay }: VersionPreference, preferredPath?: string) {
+export function selectJavaByPreference(allJava: JavaRecord[], { match, okay }: VersionPreference, preferredPath?: string, preferredMajor?: number) {
   const records = allJava.filter(v => v.valid)
   // const root = this.getPath('jre')
   // const isUnderPath = (p: string) => !relative(root, p).startsWith('..')
@@ -66,8 +66,16 @@ export function selectJavaByPreference(allJava: JavaRecord[], { match, okay }: V
       }
     }
     if (bestMatched.length > 1) {
+      // Prefer the Java major the Minecraft build recommends; a newer
+      // forward-compatible JDK (e.g. Java 26 for a Java 21 requirement) is a
+      // fallback, not the default pick, so detection order cannot decide it.
       // Deprioritize OpenJ9 — HotSpot is the de-facto compatibility baseline.
       bestMatched.sort((a, b) => {
+        if (preferredMajor !== undefined) {
+          const ap = a.majorVersion === preferredMajor ? 0 : 1
+          const bp = b.majorVersion === preferredMajor ? 0 : 1
+          if (ap !== bp) return ap - bp
+        }
         const ao = a.path.toLowerCase().includes('openj9')
         const bo = b.path.toLowerCase().includes('openj9')
         return ao === bo ? 0 : ao ? 1 : -1
@@ -126,6 +134,17 @@ export function getVersionPreference<T extends object>(
     javaVersion ??= { component: 'java-runtime-gamma', majorVersion: 17 }
     const match = (java: Java) => java.majorVersion === 17
     return { javaVersion, versionPref: { match, okay: match, requirement: '=17' } }
+  }
+
+  // Without resolved version metadata (dedicated servers, versions not yet
+  // installed) there is no javaVersion to prefer; derive Mojang's
+  // recommendation from the Minecraft version so auto-selection does not
+  // silently fall back to the newest forward-compatible JDK.
+  if (minecraftMinor >= 17 && !javaVersion) {
+    javaVersion = {
+      component: 'java-runtime-gamma',
+      majorVersion: recommendMajorForMinor(minecraftMinor, resolvedMcVersion.incrementalVersion ?? 0),
+    }
   }
 
   const getBuilderNumber = (v: string) => {
@@ -194,16 +213,16 @@ export function getVersionPreference<T extends object>(
     // }
   } else {
     // new mc use new java
+    if (!javaVersion) {
+      // Defensive floor: the modern-bucket derivation above always sets
+      // javaVersion for minor >= 17; keep this so the return type stays
+      // total for any future bucket reorganization.
+      javaVersion = { component: 'java-runtime-gamma', majorVersion: 17 }
+    }
     versionPref = {
       match: preferredMatchedVersion || (j => j.majorVersion >= 16),
       okay: _ => true,
-      requirement: javaVersion ? getRequirement(javaVersion.majorVersion) : '>=16',
-    }
-    if (!javaVersion) {
-      javaVersion = {
-        component: 'java-runtime-alpha',
-        majorVersion: 16,
-      }
+      requirement: getRequirement(javaVersion.majorVersion),
     }
   }
 
@@ -211,6 +230,14 @@ export function getVersionPreference<T extends object>(
     javaVersion,
     versionPref,
   }
+}
+
+function recommendMajorForMinor(minor: number, incremental: number): number {
+  // Mojang's Java requirements: 1.17-1.20.4 run on Java 17, 1.20.5+ and
+  // 1.21+ require Java 21. Used as the preferred major when the resolved
+  // version carries no Java metadata (e.g. dedicated server versions).
+  if (minor >= 21 || (minor === 20 && incremental >= 5)) return 21
+  return 17
 }
 
 export function getAutoSelectedJava<T extends object>(
@@ -233,7 +260,7 @@ export function getAutoSelectedJava<T extends object>(
     }
   }
 
-  const [computedJava, computedQuality] = selectJavaByPreference(all, versionPref, preferredPath)
+  const [computedJava, computedQuality] = selectJavaByPreference(all, versionPref, preferredPath, javaVersion?.majorVersion)
 
   return computedQuality !== JavaCompatibleState.Matched
     ? {
@@ -258,13 +285,6 @@ export async function getAutoOrManuallJava(
   resolveJava: (path: string) => Promise<Java | undefined>,
   javaPath: string | undefined,
 ) {
-  if (criteria.noJava) {
-    // No java installed
-    return {
-      auto: criteria,
-    }
-  }
-
   const userAssigned = javaPath && javaPath !== ''
   if (userAssigned) {
     // User assigned java path, revalidate it

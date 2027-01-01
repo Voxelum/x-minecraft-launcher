@@ -13,7 +13,10 @@
     class="shared-tooltip z-1000"
     :location="location"
   >
-    {{ cached.text }}
+    <!-- Minecraft format codes (§c, ...) only render as colors through the
+         text component; plain interpolation would show the raw codes. -->
+    <TextComponent v-if="cached.text.includes('§')" :source="cached.text" />
+    <template v-else>{{ cached.text }}</template>
     <div
       v-if="cached.items"
       class="flex gap-1 items-center"
@@ -25,7 +28,14 @@
         <v-avatar
           size="28"
         >
-          <v-img :src="r.icon" />
+          <!-- VImg fades in on load by default (`fade-transition`, 0.3s),
+               and the icons are often first fetched exactly when the
+               tooltip opens — the loader badges then visibly fade in after
+               the tooltip is already painted while the (almost always
+               cached) Minecraft icon appears with it. Disable the
+               transition so every runtime icon shows instantly once its
+               image is loaded. -->
+          <v-img :src="r.icon" :transition="false" />
         </v-avatar>
         {{ r.text }}
       </template>
@@ -45,6 +55,7 @@
 
 <script lang="ts" setup>
 import { useSharedTooltipData } from '@/composables/sharedTooltip'
+import TextComponent from './TextComponent'
 import { Anchor } from 'vuetify'
 
 const { isShown, stack } = useSharedTooltipData()
@@ -100,4 +111,3 @@ const cached = shallowRef({
   border-radius: var(--surface-tooltip-radius) !important;
 }
 </style>
-

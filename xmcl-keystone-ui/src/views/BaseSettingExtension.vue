@@ -12,10 +12,7 @@
       class="flex flex-grow-0 flex-row items-center justify-center gap-1 home-metadata-box"
     >
       <Transition name="fade-transition" mode="out-in">
-        <AvatarItemList
-          :key="activeTab"
-          :items="contextItems"
-        />
+        <AvatarItemList :key="activeTab" :items="contextItems" />
       </Transition>
     </div>
     <div class="flex-grow mr-2" />
@@ -42,8 +39,10 @@
             <span
               v-if="isGamepadActive"
               class="gp-btn__key gp-btn__key--primary mr-2"
-              style="transform: scale(0.85); vertical-align: middle;"
-            >{{ buttonX }}</span>
+              style="transform: scale(0.85); vertical-align: middle"
+            >
+              {{ buttonX }}
+            </span>
             <v-icon v-else start> build </v-icon>
             {{ t('modpack.export') }}
           </v-btn>
@@ -72,18 +71,30 @@
             rounded="pill"
             variant="flat"
             size="large"
-            :prepend-icon="isGamepadActive ? undefined : (serverLaunch.running.value ? 'stop' : 'play_arrow')"
+            :prepend-icon="
+              isGamepadActive ? undefined : serverLaunch.running.value ? 'stop' : 'play_arrow'
+            "
             data-testid="server-tab-launch"
             :loading="serverLaunch.loading.value"
-            :disabled="(serverLaunch.target.value === 'remote' || serverLaunch.target.value === 'together') && !serverLaunch.canLaunch.value"
-            @click="serverLaunch.running.value ? serverLaunch.killServer() : serverLaunch.launchServer()"
+            :disabled="
+              (serverLaunch.target.value === 'remote' ||
+                serverLaunch.target.value === 'together') &&
+              !serverLaunch.canLaunch.value
+            "
+            @click="
+              serverLaunch.running.value ? serverLaunch.killServer() : serverLaunch.launchServer()
+            "
           >
             <span
               v-if="isGamepadActive"
               class="gp-btn__key gp-btn__key--primary mr-2"
-              style="transform: scale(0.85); vertical-align: middle;"
-            >{{ buttonX }}</span>
-            {{ serverLaunch.primaryLabel.value || (serverLaunch.running.value ? t('server.stop') : t('server.launch')) }}
+              style="transform: scale(0.85); vertical-align: middle"
+              >{{ buttonX }}</span
+            >
+            {{
+              serverLaunch.primaryLabel.value ||
+              (serverLaunch.running.value ? t('server.stop') : t('server.launch'))
+            }}
           </v-btn>
         </div>
         <div
@@ -109,7 +120,7 @@
     </Teleport>
     <transition v-else name="fade-transition" mode="out-in">
       <div
-        v-if="!targetQuery && !modrinthLayout"
+        v-if="!targetQuery && !modrinthLayout && !isStandaloneServer"
         key="launch-button-group"
         class="flex items-center justify-end overflow-visible"
       >
@@ -145,7 +156,7 @@ import { useMediaQuery } from '@vueuse/core'
 import { useInstanceModpackMetadata } from '@/composables/instanceModpackMetadata'
 import { useModrinthProjectEditorAction } from '@/composables/modrinthProjectEditor'
 import { useLatestBoundModrinthProject } from '@/composables/modrinthProjectBinding'
-import { useModrinthInstanceLayout } from '@/composables/uiLayout'
+import { useActiveModrinthInstanceLayout } from '@/composables/uiLayout'
 import { basename } from '@/util/basename'
 
 import { isBedrockInstance } from '@xmcl/instance'
@@ -153,7 +164,8 @@ import { isBedrockInstance } from '@xmcl/instance'
 const { instance, runtime: version } = injection(kInstance)
 const { versionHeader } = injection(kInstanceVersion)
 const isBedrock = computed(() => isBedrockInstance(instance.value))
-const modrinthLayout = useModrinthInstanceLayout()
+const isStandaloneServer = computed(() => instance.value.instanceType === 'serverInstance')
+const modrinthLayout = useActiveModrinthInstanceLayout()
 
 const active = ref(false)
 const { t } = useI18n()
@@ -170,12 +182,13 @@ const gameplayItems = useExtensionItemsGamePlay(instance)
 const targetQuery = useQuery('target')
 const activeTab = computed<BaseSettingTab>(() => {
   const target = targetQuery.value
-  return target === 'general' ? '' : (target || '') as BaseSettingTab
+  return target === 'general' ? '' : ((target || '') as BaseSettingTab)
 })
-const hasContextualAction = computed(() =>
-  targetQuery.value === 'modpack' ||
-  (targetQuery.value === 'server' && !isBedrock.value) ||
-  targetQuery.value === 'modrinth-project',
+const hasContextualAction = computed(
+  () =>
+    targetQuery.value === 'modpack' ||
+    (targetQuery.value === 'server' && !isBedrock.value) ||
+    targetQuery.value === 'modrinth-project',
 )
 const collapseExtension = computed(() => isNarrow.value && targetQuery.value === 'appearance')
 
@@ -207,45 +220,60 @@ const contextItems = computed<AvatarItemProps[]>(() => {
       modpackMetadata.emitModrinth && 'Modrinth',
       modpackMetadata.emitCurseforge && 'CurseForge',
       modpackMetadata.emitPackwiz && 'Packwiz',
-    ].filter(Boolean).join(' + ')
-    return [{
-      icon: 'sell',
-      title: t('modpack.modpackVersion'),
-      text: modpackMetadata.modpackVersion,
-    }, {
-      icon: 'person',
-      title: t('shared.author'),
-      text: instance.value.author || t('baseSetting.info.notSet'),
-    }, {
-      icon: 'ios_share',
-      title: t('baseSetting.info.exportFormats'),
-      text: formats || t('baseSetting.info.notSet'),
-    }]
+    ]
+      .filter(Boolean)
+      .join(' + ')
+    return [
+      {
+        icon: 'sell',
+        title: t('modpack.modpackVersion'),
+        text: modpackMetadata.modpackVersion,
+      },
+      {
+        icon: 'person',
+        title: t('shared.author'),
+        text: instance.value.author || t('baseSetting.info.notSet'),
+      },
+      {
+        icon: 'ios_share',
+        title: t('baseSetting.info.exportFormats'),
+        text: formats || t('baseSetting.info.notSet'),
+      },
+    ]
   }
   if (activeTab.value === 'modrinth-project') {
     const profileKey = `modpack.publishProfile${modpackMetadata.modrinth.profile[0].toUpperCase()}${modpackMetadata.modrinth.profile.slice(1)}`
-    return [{
-      icon: 'fingerprint',
-      title: t('baseSetting.info.projectId'),
-      text: modpackMetadata.modrinth.projectId || latestBoundProject.value?.id || t('baseSetting.info.notSet'),
-    }, {
-      icon: 'deployed_code',
-      title: t('modpack.publishProfile'),
-      text: t(profileKey),
-    }, {
-      icon: projectEditorAction.state.dirty ? 'edit' : 'check_circle',
-      title: t('baseSetting.info.changes'),
-      text: projectEditorAction.state.dirty ? t('modified.unsaved') : t('baseSetting.info.saved'),
-      color: projectEditorAction.state.dirty ? 'warning' : 'success',
-    }]
+    return [
+      {
+        icon: 'fingerprint',
+        title: t('baseSetting.info.projectId'),
+        text:
+          modpackMetadata.modrinth.projectId ||
+          latestBoundProject.value?.id ||
+          t('baseSetting.info.notSet'),
+      },
+      {
+        icon: 'deployed_code',
+        title: t('modpack.publishProfile'),
+        text: t(profileKey),
+      },
+      {
+        icon: projectEditorAction.state.dirty ? 'edit' : 'check_circle',
+        title: t('baseSetting.info.changes'),
+        text: projectEditorAction.state.dirty ? t('modified.unsaved') : t('baseSetting.info.saved'),
+        color: projectEditorAction.state.dirty ? 'warning' : 'success',
+      },
+    ]
   }
   if (activeTab.value === 'server') {
     if (serverLaunch.target.value === 'together') {
-      const items: AvatarItemProps[] = [{
-        icon: 'hub',
-        title: t('server.target'),
-        text: serverLaunch.togetherMeta.value?.region || t('server.targetTogether'),
-      }]
+      const items: AvatarItemProps[] = [
+        {
+          icon: 'hub',
+          title: t('server.target'),
+          text: serverLaunch.togetherMeta.value?.region || t('server.targetTogether'),
+        },
+      ]
       if (serverLaunch.togetherMeta.value?.address) {
         items.push({
           icon: 'public',
@@ -256,62 +284,95 @@ const contextItems = computed<AvatarItemProps[]>(() => {
       items.push({
         icon: serverLaunch.running.value ? 'play_circle' : 'stop_circle',
         title: t('baseSetting.info.status'),
-        text: serverLaunch.togetherMeta.value?.statusText
-          || (serverLaunch.running.value ? t('baseSetting.info.running') : t('baseSetting.info.stopped')),
-        color: serverLaunch.togetherMeta.value?.statusColor
-          ?? (serverLaunch.running.value ? 'success' : undefined),
+        text:
+          serverLaunch.togetherMeta.value?.statusText ||
+          (serverLaunch.running.value
+            ? t('baseSetting.info.running')
+            : t('baseSetting.info.stopped')),
+        color:
+          serverLaunch.togetherMeta.value?.statusColor ??
+          (serverLaunch.running.value ? 'success' : undefined),
       })
       return items
     }
     if (serverLaunch.target.value === 'remote') {
       const profile = instance.value.remoteServer
-      return [{
-        icon: 'dns',
-        title: t('baseSetting.info.address'),
-        text: profile?.host ? `${profile.host}:${profile.port}` : t('baseSetting.info.notConfigured'),
-      }, {
-        icon: 'person',
-        title: t('user.name'),
-        text: profile?.username || t('baseSetting.info.notSet'),
-      }, {
+      return [
+        {
+          icon: 'dns',
+          title: t('baseSetting.info.address'),
+          text: profile?.host
+            ? `${profile.host}:${profile.port}`
+            : t('baseSetting.info.notConfigured'),
+        },
+        {
+          icon: 'person',
+          title: t('user.name'),
+          text: profile?.username || t('baseSetting.info.notSet'),
+        },
+        {
+          icon: serverLaunch.running.value ? 'play_circle' : 'stop_circle',
+          title: t('baseSetting.info.status'),
+          text: serverLaunch.running.value
+            ? t('baseSetting.info.running')
+            : t('baseSetting.info.stopped'),
+          color: serverLaunch.running.value ? 'success' : undefined,
+        },
+      ]
+    }
+    return [
+      {
+        icon: 'lan',
+        title: t('server.port'),
+        text: String(serverLaunch.port.value),
+      },
+      {
+        icon: 'group',
+        title: t('server.maxPlayers'),
+        text: String(serverLaunch.maxPlayers.value),
+      },
+      {
         icon: serverLaunch.running.value ? 'play_circle' : 'stop_circle',
         title: t('baseSetting.info.status'),
-        text: serverLaunch.running.value ? t('baseSetting.info.running') : t('baseSetting.info.stopped'),
+        text: serverLaunch.running.value
+          ? t('baseSetting.info.running')
+          : t('baseSetting.info.stopped'),
         color: serverLaunch.running.value ? 'success' : undefined,
-      }]
-    }
-    return [{
-      icon: 'lan',
-      title: t('server.port'),
-      text: String(serverLaunch.port.value),
-    }, {
-      icon: 'group',
-      title: t('server.maxPlayers'),
-      text: String(serverLaunch.maxPlayers.value),
-    }, {
-      icon: serverLaunch.running.value ? 'play_circle' : 'stop_circle',
-      title: t('baseSetting.info.status'),
-      text: serverLaunch.running.value ? t('baseSetting.info.running') : t('baseSetting.info.stopped'),
-      color: serverLaunch.running.value ? 'success' : undefined,
-    }]
+      },
+    ]
   }
   if (activeTab.value === 'appearance') {
-    return [{
-      icon: 'palette',
-      title: t('setting.instanceTheme.name'),
-      text: instanceTheme.value ? t('baseSetting.info.enabled') : t('baseSetting.info.disabled'),
-      color: instanceTheme.value ? 'primary' : undefined,
-    }, {
-      icon: 'image',
-      title: t('setting.backgroundImage'),
-      text: instanceTheme.value?.backgroundImage ? t('baseSetting.info.custom') : t('baseSetting.info.inherited'),
-    }, {
-      icon: 'css',
-      title: 'CSS',
-      text: customCss.value ? t('baseSetting.info.custom') : t('baseSetting.info.notSet'),
-    }]
+    return [
+      {
+        icon: 'palette',
+        title: t('setting.instanceTheme.name'),
+        text: instanceTheme.value ? t('baseSetting.info.enabled') : t('baseSetting.info.disabled'),
+        color: instanceTheme.value ? 'primary' : undefined,
+      },
+      {
+        icon: 'image',
+        title: t('setting.backgroundImage'),
+        text: instanceTheme.value?.backgroundImage
+          ? t('baseSetting.info.custom')
+          : t('baseSetting.info.inherited'),
+      },
+      {
+        icon: 'css',
+        title: 'CSS',
+        text: customCss.value ? t('baseSetting.info.custom') : t('baseSetting.info.notSet'),
+      },
+    ]
   }
   const runtime = instance.value.runtime
+  if (isStandaloneServer.value) {
+    return [
+      {
+        icon: 'deployed_code',
+        title: t('version.name', 1),
+        text: runtime.minecraft || t('baseSetting.info.notSet'),
+      },
+    ]
+  }
   const loader = [
     ['NeoForge', runtime.neoForged],
     ['Forge', runtime.forge],
@@ -333,24 +394,27 @@ const contextItems = computed<AvatarItemProps[]>(() => {
     },
   ]
 })
-const tabGroup = computed<BaseSettingTab[]>(() => isBedrock.value
-  ? ['', 'appearance']
-  : [
-      '',
-      'modpack',
-      ...(modpackMetadata.modrinth.projectId ? ['modrinth-project' as const] : []),
-      'server',
-      'appearance',
-    ])
+const tabGroup = computed<BaseSettingTab[]>(() =>
+  isBedrock.value || isStandaloneServer.value
+    ? ['', 'appearance']
+    : [
+        '',
+        'modpack',
+        ...(modpackMetadata.modrinth.projectId ? ['modrinth-project' as const] : []),
+        'server',
+        'appearance',
+      ],
+)
 useGamepadInnerNav({
   handler: (dir) => {
     const raw = (targetQuery.value || '') as string
     const cur = raw === 'general' ? '' : raw
     let idx = tabGroup.value.indexOf(cur as BaseSettingTab)
     if (idx === -1) idx = 0
-    const next = dir === 'next'
-      ? (idx + 1) % tabGroup.value.length
-      : (idx - 1 + tabGroup.value.length) % tabGroup.value.length
+    const next =
+      dir === 'next'
+        ? (idx + 1) % tabGroup.value.length
+        : (idx - 1 + tabGroup.value.length) % tabGroup.value.length
     navigate(tabGroup.value[next])
   },
 })

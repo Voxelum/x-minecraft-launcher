@@ -25,6 +25,43 @@ export function getErrorMessage(error: unknown): string {
       } catch { }
     }
   }
+  if (error && typeof error === 'object') {
+    // Some native/plugin errors are plain objects without a message property.
+    // Avoid reducing them to the unhelpful "[object Object]" in dialogs.
+    try {
+      const serialized = JSON.stringify(error, (_key, value) => {
+        if (value instanceof Error) {
+          return {
+            name: value.name,
+            message: value.message,
+            stack: value.stack,
+            cause: (value as Error & { cause?: unknown }).cause,
+          }
+        }
+        return value
+      }, 2)
+      if (serialized && serialized !== '{}') return serialized
+    } catch {
+      // Fall through for circular or otherwise unserializable error objects.
+    }
+    const value = error as Record<string, unknown>
+    const details = Object.entries(value)
+      .filter(([, entry]) => entry !== undefined && typeof entry !== 'function')
+      .map(([key, entry]) => {
+        let rendered: string
+        if (typeof entry === 'string') {
+          rendered = entry
+        } else {
+          try {
+            rendered = JSON.stringify(entry) ?? String(entry)
+          } catch {
+            rendered = String(entry)
+          }
+        }
+        return `${key}: ${rendered}`
+      })
+    if (details.length) return details.join('\n')
+  }
   return String(error)
 }
 

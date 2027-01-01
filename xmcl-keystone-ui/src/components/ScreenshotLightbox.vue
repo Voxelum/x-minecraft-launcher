@@ -62,6 +62,7 @@
             icon="close"
             variant="text"
             size="small"
+            rounded="pill"
             @click="close"
           />
         </div>

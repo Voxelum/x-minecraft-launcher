@@ -3,6 +3,7 @@
     :items="all"
     :item-height="itemHeight"
     :virtual-item-height="itemHeight"
+    :virtual="false"
     :plans="plans"
     :error="error"
     :selection-mode="currentView === 'local' && selectionMode"
@@ -78,8 +79,7 @@
     <template #item="{ item, hasUpdate, checked, selectionMode, selected, on, index }">
       <v-list-subheader
         v-if="typeof item === 'string'"
-        :style="{ height: `${itemHeight}px`, minHeight: `${itemHeight}px` }"
-        class="flex ml-3"
+        class="ml-3 pt-4 pb-1"
       >
         {{ item === 'enabled' ? t("shaderPack.enabled") : item === 'disabled' ? t("shaderPack.disabled") :
           t('modInstall.search') }}

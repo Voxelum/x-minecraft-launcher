@@ -60,7 +60,7 @@
             tune
           </v-icon>
           <span class="text-subtitle-2 font-weight-medium">
-            {{ t('baseSetting.title') }}
+            {{ t('baseSetting.serverTitle') }}
           </span>
         </div>
 
@@ -1129,5 +1129,9 @@ useGamepadAction('X', {
   line-height: 1.5;
   white-space: pre-wrap;
   word-break: break-all;
+  /* Keep the console mouse-selectable (copy-paste of server lines). */
+  user-select: text;
+  -webkit-user-select: text;
+  cursor: text;
 }
 </style>

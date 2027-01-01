@@ -37,45 +37,45 @@ HomeLaunchMultiInstanceDialog:
 SettingMigrationDialog:
   selectRootDirectory: Выбрать корневой каталог
 agent:
-  bubbleQuickReply: "Ответить"
-  bubbleQuickReplyPlaceholder: "Быстрый ответ… (Enter — отправить, Esc — закрыть)"
-  bubbleQuickReplySend: "Отправить ответ"
-  bubbleReply: "Открыть чат"
-  createSkinTitle: "Создать скин с ИИ"
-  createSkinDesc: "Опишите стиль или доработайте текущий скин — поддержка Classic (4px) и Slim (3px) и 3D-слоёв."
-  createSkinCta: "Создать с ИИ"
-  createSkinPrompt: "Помоги мне создать скин игрока Minecraft. Спроси про стиль, тип рук (Classic или Slim), цвета и детали одежды."
-  createSkinChipNew: "Новый скин"
-  createSkinChipRemix: "Изменить мой скин"
-  createSkinRemixPrompt: "Загрузи мой текущий скин Minecraft, чтобы мы вместе добавили одежду или аксессуары на отдельном слое."
-  createBlueprintTitle: "Построить схему с ИИ"
-  createBlueprintDesc: "Опишите дом, башню или сцену — ИИ создаст 3D-воксельную схему для просмотра и экспорта."
-  createBlueprintCta: "Создать с ИИ"
-  createBlueprintPrompt: "Помоги построить пользовательскую воксельную схему для Minecraft. Спроси, какое здание, стиль и размер мне нужны."
-  createBlueprintChipHouse: "Уютный домик"
-  createBlueprintHousePrompt: "Построй схему уютного средневекового домика из дерева и камня с покатой крышей, крыльцом с фонарями и мебелью."
-  createBlueprintChipTower: "Сторожевая башня"
-  createBlueprintTowerPrompt: "Построй схему средневековой каменной сторожевой башни с винтовой лестницей, зубцами и фонарями."
-  createResourcePackTitle: "Создать модели и текстуры с ИИ"
-  createResourcePackDesc: "Создавайте 3D-блоки, предметы или новые текстуры и сразу экспортируйте их как активный ресурспак."
-  createResourcePackCta: "Создать с ИИ"
-  createResourcePackPrompt: "Помоги создать ресурспак Minecraft с 3D-моделями или пиксельными текстурами. Спроси, какой предмет или блок я хочу сделать."
-  createResourcePackChipModel: "Своя 3D-модель"
-  createResourcePackModelPrompt: "Помоги создать 3D-модель предмета или блока Minecraft и экспортировать её как ресурспак для этой сборки."
-  createResourcePackChipRetexture: "Перерисовать ваниль"
-  createResourcePackRetexturePrompt: "Помоги посмотреть и перерисовать текстуру ванильного блока или предмета Minecraft в новый ресурспак."
-  createDatapackTitle: "Создать датапаки и структуры с ИИ"
-  createDatapackDesc: "Создавайте свои предметы, интерактивные блоки или генерируемые в мире структуры и включайте их в сохранении."
-  createDatapackCta: "Создать с ИИ"
-  createDatapackPrompt: "Помоги создать датапак или структуру мира для моего сохранения Minecraft. Спроси, что я хочу добавить."
-  createDatapackChipItem: "Предмет и крафт"
-  createDatapackItemPrompt: "Помоги создать датапак с предметом с 3D-моделью и рецептом крафта для моего мира."
-  createDatapackChipStructure: "Генерация структуры"
-  createDatapackStructurePrompt: "Помоги построить схему сооружения и упаковать её в датапак естественной генерации для моего мира."
-  preview3dBlock: "Блок"
-  preview3dGui: "GUI"
-  preview3dThirdPerson: "3-е лицо"
-  preview3dFirstPerson: "1-е лицо"
+  bubbleQuickReply: 'Ответить'
+  bubbleQuickReplyPlaceholder: 'Быстрый ответ… (Enter — отправить, Esc — закрыть)'
+  bubbleQuickReplySend: 'Отправить ответ'
+  bubbleReply: 'Открыть чат'
+  createSkinTitle: 'Создать скин с ИИ'
+  createSkinDesc: 'Опишите стиль или доработайте текущий скин — поддержка Classic (4px) и Slim (3px) и 3D-слоёв.'
+  createSkinCta: 'Создать с ИИ'
+  createSkinPrompt: 'Помоги мне создать скин игрока Minecraft. Спроси про стиль, тип рук (Classic или Slim), цвета и детали одежды.'
+  createSkinChipNew: 'Новый скин'
+  createSkinChipRemix: 'Изменить мой скин'
+  createSkinRemixPrompt: 'Загрузи мой текущий скин Minecraft, чтобы мы вместе добавили одежду или аксессуары на отдельном слое.'
+  createBlueprintTitle: 'Построить схему с ИИ'
+  createBlueprintDesc: 'Опишите дом, башню или сцену — ИИ создаст 3D-воксельную схему для просмотра и экспорта.'
+  createBlueprintCta: 'Создать с ИИ'
+  createBlueprintPrompt: 'Помоги построить пользовательскую воксельную схему для Minecraft. Спроси, какое здание, стиль и размер мне нужны.'
+  createBlueprintChipHouse: 'Уютный домик'
+  createBlueprintHousePrompt: 'Построй схему уютного средневекового домика из дерева и камня с покатой крышей, крыльцом с фонарями и мебелью.'
+  createBlueprintChipTower: 'Сторожевая башня'
+  createBlueprintTowerPrompt: 'Построй схему средневековой каменной сторожевой башни с винтовой лестницей, зубцами и фонарями.'
+  createResourcePackTitle: 'Создать модели и текстуры с ИИ'
+  createResourcePackDesc: 'Создавайте 3D-блоки, предметы или новые текстуры и сразу экспортируйте их как активный ресурспак.'
+  createResourcePackCta: 'Создать с ИИ'
+  createResourcePackPrompt: 'Помоги создать ресурспак Minecraft с 3D-моделями или пиксельными текстурами. Спроси, какой предмет или блок я хочу сделать.'
+  createResourcePackChipModel: 'Своя 3D-модель'
+  createResourcePackModelPrompt: 'Помоги создать 3D-модель предмета или блока Minecraft и экспортировать её как ресурспак для этой сборки.'
+  createResourcePackChipRetexture: 'Перерисовать ваниль'
+  createResourcePackRetexturePrompt: 'Помоги посмотреть и перерисовать текстуру ванильного блока или предмета Minecraft в новый ресурспак.'
+  createDatapackTitle: 'Создать датапаки и структуры с ИИ'
+  createDatapackDesc: 'Создавайте свои предметы, интерактивные блоки или генерируемые в мире структуры и включайте их в сохранении.'
+  createDatapackCta: 'Создать с ИИ'
+  createDatapackPrompt: 'Помоги создать датапак или структуру мира для моего сохранения Minecraft. Спроси, что я хочу добавить.'
+  createDatapackChipItem: 'Предмет и крафт'
+  createDatapackItemPrompt: 'Помоги создать датапак с предметом с 3D-моделью и рецептом крафта для моего мира.'
+  createDatapackChipStructure: 'Генерация структуры'
+  createDatapackStructurePrompt: 'Помоги построить схему сооружения и упаковать её в датапак естественной генерации для моего мира.'
+  preview3dBlock: 'Блок'
+  preview3dGui: 'GUI'
+  preview3dThirdPerson: '3-е лицо'
+  preview3dFirstPerson: '1-е лицо'
   accessRequiredHint: Оформите подписку XMCL, чтобы использовать встроенный Agent, или настройте собственного поставщика ИИ в настройках.
   subscribeXmcl: Оформить подписку XMCL
   title: XMCL Agent
@@ -99,7 +99,7 @@ agent:
   inputPlaceholder: Спросите агента… (Enter — отправить, Shift+Enter — новая строка)
   disabledPlaceholder: Agent отключен
   toggleHint: переключить
-  aiBalanceInsufficient: "Недостаточно средств на балансе XMCL Together для дополнительной ИИ-диагностики. Пополните баланс в разделе «Мультиплеер → Оплата»."
+  aiBalanceInsufficient: 'Недостаточно средств на балансе XMCL Together для дополнительной ИИ-диагностики. Пополните баланс в разделе «Мультиплеер → Оплата».'
 ago:
   day: '{duration} день назад | {duration} дней назад'
   hour: '{duration} час назад | {duration} часов назад'
@@ -131,8 +131,30 @@ bedrock:
   downloadFailed: 'Failed to download Bedrock {version}'
   launchFailed: Failed to launch this Bedrock version
   removeFailed: 'Failed to remove Bedrock {version}'
+backup:
+  serverUnsupported: "Здесь нельзя создавать и восстанавливать резервные копии отдельных серверов. Выберите только клиентские экземпляры."
 baseSetting:
+  serverTitle: 'Настройки сервера'
   title: Локальные настройки
+  info:
+    address: 'Адрес'
+    changes: 'Изменения'
+    custom: 'Своя'
+    disabled: 'Отключено'
+    enabled: 'Включено'
+    exportFormats: 'Форматы экспорта'
+    inherited: 'Унаследовано'
+    modLoader: 'Загрузчик модов'
+    notConfigured: 'Не настроено'
+    notSet: 'Не задано'
+    offline: 'Автономный архив'
+    projectId: 'ID проекта'
+    running: 'Запущен'
+    saved: 'Сохранено'
+    status: 'Состояние'
+    stopped: 'Остановлен'
+    vanilla: 'Ванильный'
+    starting: Запускается
 browseApp:
   createShortcut: Создать ярлык
   default: По умолчанию
@@ -265,6 +287,11 @@ diagnosis:
   unzipFileNotFound:
     description: Не могу найти {file}
     title: Файл Modpack не найден
+difficulty:
+  easy: 'Лёгкая'
+  hard: 'Сложная'
+  normal: 'Обычная'
+  peaceful: 'Мирная'
 disk:
   available: Доступно
   used: Использовано
@@ -303,6 +330,9 @@ errors:
   SocketError: Ошибка сокета сервера
 eula:
   body: Устанавливая флажок, вы подтверждаете свое согласие с {eula} Minecraft.
+  title: EULA Minecraft
+  review: Просмотреть EULA Minecraft
+  accept: Принять
 exception:
   http: >-
     HTTP-запрос с {url} не выполнен. Код состояния {statusCode}. {code}. Повторите попытку или проверьте свой интернет. Если эта ошибка сохраняется, отправьте отчет команда разработчиков.
@@ -434,6 +464,14 @@ installVersion:
   json: Установить Json-файл версии
   name: Установить клиент Minecraft {version}
 instance:
+  authorHint: Имя создателя или команды этого инстанса
+  deleteSavesTitle: В этом экземпляре есть {count} файл(ов) сохранений. Что с ними сделать?
+  deleteSavesShared: Переместить в общие сохранения
+  deleteSavesSharedHint: Миры перемещаются в папку общих сохранений и остаются доступными во всех экземплярах.
+  deleteSavesDelete: Удалить вместе с экземпляром
+  deleteSavesDeleteHint: Миры безвозвратно удаляются вместе с экземпляром и не могут быть восстановлены.
+  deleteSavesMoveToTrash: В корзину вместе с инстанцией
+  deleteSavesMoveToTrashHint: Миры отправятся в корзину вместе с инстанцией и могут быть восстановлены оттуда.
   changeIcon: Изменить значок
   contents: Содержание
   current: Текущий экземпляр
@@ -441,8 +479,11 @@ instance:
   deleteFailed: Не удалось удалить экземпляр
   deleteFailedPermission: Другая программа заняла файл
   deleteFile: Удалить файлы экземпляра
+  deleteRunningHint: Инстанс всё ещё запущен. Остановите его перед удалением.
+  deleteStartingHint: Инстанс запускается. Дождитесь завершения запуска или остановите его перед удалением.
   deleteHint: >-
     Данные экземпляра будут удалены с диска навсегда. Вы уверены, что хотите это сделать?
+  descriptionHint: Краткое описание того, что содержит этот инстанс
   duplicate: Дублировать экземпляр
   duplicatedName: Дублированное имя
   fileApi: URL API сервера синхронизации файлов
@@ -465,7 +506,7 @@ instance:
   mcOptions: Опции Minecraft
   mcOptionsHint: Дополнительные аргументы запуска Minecraft
   name: Имя экземпляра
-  nameHint: Имя, используемое для идентификации экземпляра.
+  nameHint: Отображаемое имя этого инстанса
   nameNoCyrillic: Название не может содержать кириллические символы
   neverPlayed: Никогда не играли
   openCrashReportFolder: Открыть папку с отчётами об ошибках
@@ -474,7 +515,7 @@ instance:
   preExecCommand: Команда предварительного запуска
   preExecCommandHint: Команда для выполнения перед запуском Minecraft
   prependCommand: Добавить команду в начало
-  prependCommandHint: Это добавит эту команду перед всеми командами запуска.
+  prependCommandHint: Ставит эту команду перед всеми остальными командами запуска
   requireName: Требуется имя
   resolution: Разрешение окна
   resolutionPreset: Резолюция предустановлена
@@ -544,26 +585,36 @@ instanceInstallSkip:
     Если вы подтвердите, что текущие файлы действительны, вы можете пропустить проверку.
 instanceSetting:
   disableAuthlibInjector: Отключить authlib injector
-  disableAuthlibInjectorDescription: >-
+  disableAuthlibInjectorDescription:
+    Останавливает установку XMCL плагина authlib-injector, от которого зависят серверы сторонних скинов для отображения скинов в игре.
     Если вы используете систему скинов от сторонних разработчиков, authlib injector может помочь отображать скины в игре.
   disableElyByAuthlib: Отключить замену authlib от ely.by
-  disableElyByAuthlibDescription: >-
+  disableElyByAuthlibDescription:
+    Отключает замену authlib от ely.by, которая показывает скины на любом сервере.
     Ely.by имеет уникальную замену authlib для универсального отображения скинов на любом сервере.
   fastLaunch: Быстрый запуск
   fastLaunchHint: Игнорировать статус пользователя и существующие неисправленные проблемы.
   hideLauncher: Скрыть лаунчер после запуска
+  hideLauncherDescription: Скрывает окно лончера, когда игровое окно готово. Вернуть его можно из системного трея.
   icon: Выбрать изображение
   showLog: Показывать журнал Minecraft
-  showLogHint: Это откроет окно журнала Minecraft после запуска экземпляра
+  showLogHint: Открывает окно, транслирующее журнал Minecraft после запуска игры.
   syncGameLanguage: Синхронизировать язык игры
-  syncGameLanguageDescription: Автоматически синхронизировать язык Minecraft с языком лаунчера при запуске
+  syncGameLanguageDescription: Автоматически синхронизировать язык Minecraft с языком лаунчера при запуске.
 instanceTemplate:
   ftb: Это сборка модов FTB
   preview: Предварительный просмотр сборки модов
 instanceUpdate:
-  preserveClientData: "Сохранить личные настройки клиента и данные карт ({count})"
+  preserveClientData: 'Сохранить личные настройки клиента и данные карт ({count})'
   basic: Обновление настроек
   files: Обновление файлов
+  selectionHint: 'Отмеченные файлы применяются: новые и обновлённые файлы устанавливаются, а отмеченные удаления выполняются. Файлы без отметки пропускаются, а существующие сохраняются.'
+  hideKeptFiles: 'Скрыть сохранённые файлы'
+  showKeptFiles: 'Показать сохранённые файлы'
+  addFilesHint: 'Новые и обновлённые файлы для установки'
+  backupFilesHint: 'Файлы, сохраняемые в резервную копию перед перезаписью или удалением'
+  removeFilesHint: 'Файлы, которые будут удалены из экземпляра'
+  keepFilesHint: 'Существующие файлы, которые останутся без изменений'
   loaderChanged: |-
     Модлоадер этого экземпляра был изменен.
     Старый модлоадер - это {modloader}, а новый - {newModloader}.
@@ -578,7 +629,7 @@ instances:
   addCurseForgeDescription: |-
     Импортируйте из папки данных CurseForge.
     Вам нужно выбрать корневую папку данных CurseForge.
-  addDescription: Создать новый экземпляр с нуля
+  addDescription: Создать новый экземпляр с нуля.
   addMMCDescription: |-
     Импортируйте существующий экземпляр MultiMC.
     Вам нужно выбрать папку с данными из MultiMC.
@@ -609,6 +660,9 @@ instances:
     папки остаются приватными для этой сборки.
   linkFailed: Не удалось связать папку {folder} с общей папкой
   addPrismDescription: Импортировать существующий инстанс PrismLauncher.
+  tabClient: Клиент
+  tabServer: Сервер
+  createServer: Создать сервер
 items:
   count: '{count} элементов'
   total: '{total} всего'
@@ -657,12 +711,12 @@ unauthenticatedWarning:
 launch:
   cancel: Отменить
   createShortcut: Создать ярлык
-  kill: Остановить
-  killServer: Остановить локальный сервер
+  forceKill: Принудительно завершить
   launch: Запустить
   launchAnyway: Запустить в любом случае
   launchAs: Запустить от имени
-  forceKill: Принудительно завершить
+  stop: Остановить
+  stopServer: Остановить локальный сервер
 launchBlocked:
   launchBadVersion:
     description: >-
@@ -809,10 +863,12 @@ minecraftVersion:
   showAlpha: Показать snapshot
   snapshot: Снапшот
 mod:
-  lockVersion: "Закрепить версию"
-  unlockVersion: "Открепить версию"
-  versionLockedTooltip: "Версия закреплена и будет пропущена при массовом обновлении"
-  lockedSkippedHint: "Пропущено закреплённых модов: {count}"
+  disableMultiSelect: Отключить множественный выбор
+  enableMultiSelect: Включить множественный выбор
+  lockVersion: 'Закрепить версию'
+  unlockVersion: 'Открепить версию'
+  versionLockedTooltip: 'Версия закреплена и будет пропущена при массовом обновлении'
+  lockedSkippedHint: 'Пропущено закреплённых модов: {count}'
   collapseAllGroups: Свернуть все группы
   acceptVersion: Принимает {version}
   applyGroupRules: Применить сохраненные правила группировки
@@ -822,13 +878,14 @@ mod:
   ungroupAll: Разгруппировать все
   organization: Организация папок
   collapseAll: Свернуть все папки
+  comfortableView: Комфортное отображение модов
   expandAll: Развернуть все папки
   folderSetting: Настройки папки
   folderColor: Цвет папки
   folderIcon: Иконка папки
   pinGroup: Закрепить наверху
   pinToTop: Закрепить наверху
-  pinToTopHint: Папка будет отображаться первой в списке
+  pinToTopHint: Папка будет отображаться первой в списке.
   pinned: Закреплено
   unpinGroup: Открепить папку
   customColor: Пользовательский цвет
@@ -901,16 +958,16 @@ modFilter:
   incompatibleOnly: >-
     Показывать только несовместимые или отсутствующие зависимости отсутствующие моды
   unusedOnly: Показать только неиспользованные библиотечные моды
-  vendor: "Источник"
-  vendorCurseforge: "Показать только моды с CurseForge"
-  vendorCurseforgeOnly: "Показать только моды исключительно с CurseForge (нет на Modrinth)"
-  vendorCurseforgeOnlyLabel: "Только CurseForge"
-  vendorLocal: "Показать только локальные моды или с неизвестным источником"
-  vendorLocalLabel: "Локальные"
-  vendorModrinth: "Показать только моды с Modrinth"
+  vendor: 'Источник'
+  vendorCurseforge: 'Показать только моды с CurseForge'
+  vendorCurseforgeOnly: 'Показать только моды исключительно с CurseForge (нет на Modrinth)'
+  vendorCurseforgeOnlyLabel: 'Только CurseForge'
+  vendorLocal: 'Показать только локальные моды или с неизвестным источником'
+  vendorLocalLabel: 'Локальные'
+  vendorModrinth: 'Показать только моды с Modrinth'
 modInstall:
-  updateModLoader: "Также обновлять загрузчик модов"
-  updateModLoaderCustomVersion: "Пропущено, так как используется пользовательская версия"
+  updateModLoader: 'Также обновлять загрузчик модов'
+  updateModLoaderCustomVersion: 'Пропущено, так как используется пользовательская версия'
   archived: >-
     {name} заархивировано.
 
@@ -952,10 +1009,9 @@ modified:
   unsaved: Ваши изменения не сохранены!
 modpack:
   author: Имя автора
-  authorHint: Используется для подписи экспортируемой сборки модов (CurseForge).
+  authorHint: Имя создателя или команды этой сборки модов
   description: Описание
-  descriptionHint: >-
-    Общее описание для вашей сборки модов. Используется при экспорте в формат CurseForge.
+  descriptionHint: Краткое описание того, что содержит эта сборка модов
   dropHint: Скиньте сюда zip-файл modpack для импорта
   emitCurseforge: Создать сборку модов для CurseForge
   emitModrinth: Создать сборку модов для Modrinth
@@ -963,8 +1019,8 @@ modpack:
   emitModrinthStrictDescription: Разрешены только URL-адреса из 4 доменов, перечисленных в документе Modrinth
   export: Экспортировать как сборку модов
   exportDirectory: Экспортный каталог
-  autoSelectServerCompatible: "Автовыбор файлов, совместимых с сервером"
-  exportDirectoryDescription: Modpack будет экспортирован в папку загрузки по умолчанию
+  autoSelectServerCompatible: 'Автовыбор файлов, совместимых с сервером'
+  exportDirectoryDescription: Modpack будет экспортирован в папку загрузки по умолчанию.
   includeAssets: Включить ресурсы
   includes: Файлы для включения
   modpackVersion: Версия сборки модов
@@ -978,8 +1034,8 @@ modpackImportConfirm:
     Вы пытаетесь импортировать Modpack?
   title: Вы пытаетесь импортировать Modpack?
 modpackUpdateOrCreate:
-  pickTarget: "Или обновить существующий экземпляр этим модпаком:"
-  selectInstance: "Выберите экземпляр для обновления"
+  pickTarget: 'Или обновить существующий экземпляр этим модпаком:'
+  selectInstance: 'Выберите экземпляр для обновления'
   createNew: 'Создать новый'
   description: >-
     Экземпляр "{name}" для этого модпака уже существует. Хотите обновить его или создать новый?
@@ -1095,12 +1151,14 @@ modrinth:
     required: Требуется
     unsupported: Не поддерживается
     all: Все
+    curseforgeHint: 'Действует только на результаты Modrinth: CurseForge не предоставляет сведений о стороне client/server.'
   externalResources: Внешние ресурсы
   featuredVersions: Рекомендуемые версии
   followedProjects: Следовал проектам
   followers: Подписчики
   gallery: Галерея
   gameVersions:
+    any: Любая версия
     name: Версии игры
     snapshots: Снапшоты
     releases: Релизы
@@ -1165,7 +1223,7 @@ multiplayer:
   billing: 'Оплата'
   billingDescription: 'Управляйте доступом к ретранслятору, планом Together Home и платежами.'
   billingError: 'Не удалось загрузить данные об оплате Together. Повторите попытку через некоторое время.'
-  topUpBelowMinimum: "Минимальная сумма пополнения — $5.00."
+  topUpBelowMinimum: 'Минимальная сумма пополнения — $5.00.'
   buyTogether: 'Купить Together'
   cancelTogether: 'Отменить план'
   checkout: 'Открыть оплату Waffo'
@@ -1247,33 +1305,33 @@ multiplayer:
   connectionError: Ошибка соединения
   connectionFailedHint: >-
     Не удалось установить соединение. Проверьте, что у обеих сторон совместимые типы NAT.
-  togetherTagline: "Играйте в Minecraft с друзьями"
-  p2pSettingsSubtitle: "Транспорт WebRTC, ретрансляция и локальный проброс портов"
-  subscriptionsTitle: "Подписки"
-  notSubscribed: "Нет подписки"
-  openP2p: "Открыть P2P"
-  openServers: "Открыть серверы"
-  billingServersCount: "{count} активн."
-  billingServersMonthlySpend: "{amount} / мес. база + почасовая оплата работы"
-  billingServersNone: "Активных облачных серверов пока нет."
-  billingAiTroubleshootingTitle: "ИИ-диагностика"
-  billingAiTroubleshootingRemaining: "Осталось {remaining} / {included} бесплатных"
-  billingAiTroubleshootingHint: "Неограниченное число сообщений в рамках одной проблемы. Дополнительные списываются с баланса."
-  p2pQuickDiagLabel: "Быстрая ИИ-диагностика:"
-  p2pDiagCantConnect: "P2P не подключается"
-  p2pDiagFriendCantJoin: "Друг не может войти"
-  p2pDiagHighPingRelay: "Высокий пинг / Реле"
-  billingSourceWaffo: "Waffo Auto-Renew"
-  billingSourceWallet: "Wallet"
-  cancelsAtPeriodEnd: "Cancels at period end"
-  reactivateTogether: "Reactivate"
-  subscribeAutoRenew: "Subscribe ({price}/mo Auto-Renew)"
-  autoRenewMethodsHint: "Card, Apple Pay, or Google Pay. Cancel anytime."
-  oneTimePassLabel: "One-Time Pass"
-  passOptionLabel: "{months} mo · {price}"
-  buyOneTimePassCta: "Buy Pass ({price})"
-  oneTimePassMethodsHint: "Supports WeChat Pay & Card — no $5 wallet minimum."
-  payFromWallet: "Pay from wallet ({price})"
+  togetherTagline: 'Играйте в Minecraft с друзьями'
+  p2pSettingsSubtitle: 'Транспорт WebRTC, ретрансляция и локальный проброс портов'
+  subscriptionsTitle: 'Подписки'
+  notSubscribed: 'Нет подписки'
+  openP2p: 'Открыть P2P'
+  openServers: 'Открыть серверы'
+  billingServersCount: '{count} активн.'
+  billingServersMonthlySpend: '{amount} / мес. база + почасовая оплата работы'
+  billingServersNone: 'Активных облачных серверов пока нет.'
+  billingAiTroubleshootingTitle: 'ИИ-диагностика'
+  billingAiTroubleshootingRemaining: 'Осталось {remaining} / {included} бесплатных'
+  billingAiTroubleshootingHint: 'Неограниченное число сообщений в рамках одной проблемы. Дополнительные списываются с баланса.'
+  p2pQuickDiagLabel: 'Быстрая ИИ-диагностика:'
+  p2pDiagCantConnect: 'P2P не подключается'
+  p2pDiagFriendCantJoin: 'Друг не может войти'
+  p2pDiagHighPingRelay: 'Высокий пинг / Реле'
+  billingSourceWaffo: 'Waffo Auto-Renew'
+  billingSourceWallet: 'Wallet'
+  cancelsAtPeriodEnd: 'Cancels at period end'
+  reactivateTogether: 'Reactivate'
+  subscribeAutoRenew: 'Subscribe ({price}/mo Auto-Renew)'
+  autoRenewMethodsHint: 'Card, Apple Pay, or Google Pay. Cancel anytime.'
+  oneTimePassLabel: 'One-Time Pass'
+  passOptionLabel: '{months} mo · {price}'
+  buyOneTimePassCta: 'Buy Pass ({price})'
+  oneTimePassMethodsHint: 'Supports WeChat Pay & Card — no $5 wallet minimum.'
+  payFromWallet: 'Pay from wallet ({price})'
 myStuff: Мой контент
 natType:
   blocked: Заблокирован
@@ -1374,7 +1432,7 @@ save:
   independent: Экземпляр использует независимую папку сохранений
   launchOnStartupUnsupported: Требуется Minecraft 1.20+. Этот экземпляр использует {version}.
   pinnedHeader: 'закреплено: {name}'
-  launchTargetHint: "Запускается сразу в этом мире"
+  launchTargetHint: 'Запускается сразу в этом мире'
   launchClient: 'Открепить'
   pinWorld: Запускать этот мир при старте
   unpinWorld: Не запускать этот мир при старте
@@ -1410,6 +1468,11 @@ save:
   searchHint: Поиск миров на CurseForge
   searchSaves: Поиск сохранений
 screenshots:
+  deleteConfirmTitle: 'Удалить скриншоты?'
+  deleteConfirmQuestion: 'Вы уверены, что хотите удалить {count} скриншотов?'
+  deleteConfirmMessage: 'Это действие нельзя отменить.'
+  deleteConfirmMessageTrash: 'Они будут перемещены в системную корзину, откуда их можно восстановить.'
+  deleteSuccess: 'Скриншоты успешно удалены'
   showInFolder: Показать в папке
   empty: У вас нет снимков экрана
   playRandom: Показывать случайным образом
@@ -1426,15 +1489,24 @@ search:
   noResults: Ничего не найдено
   pageSize: Результатов на странице
 server:
+  launch: 'Запустить сервер'
+  stop: 'Остановить сервер'
+  log: 'Журнал сервера'
+  clearLog: 'Очистить журнал'
+  logWaiting: 'Вывод сервера появится здесь после запуска.'
+  logMatches: 'Найдено совпадений: {count}'
+  logNoMatches: Совпадений не найдено
+  logMatchesTruncated: Показаны последние {shown} из {total} совпадений
+  logWindowHint: Показаны последние {shown} из {total} строк
   acceptingMinecraftVersion: Принятие версии Minecraft
-  creationHint: Пожалуйста, заполните адрес сервера и протестируйте сервер
+  creationHint: Пожалуйста, заполните адрес сервера и протестируйте сервер.
   expectedVersions: Поддерживаемые версии
   export: Экспортный сервер
   exportNoFilesHint: >-
     Файлы сервера не найдены.
 
     Вы можете запустить сервер на локале один раз, чтобы генерировать некоторые файлы.
-  exportStandaloneHint: "Пользовательских файлов сервера пока нет — при экспорте будут включены {count} совместимых с сервером файлов этого экземпляра."
+  exportStandaloneHint: 'Пользовательских файлов сервера пока нет — при экспорте будут включены {count} совместимых с сервером файлов этого экземпляра.'
   exportOption: Параметры экспорта сервера
   exportSSHAuthenticationFailed: |-
     Все методы аутентификации не удались.
@@ -1443,8 +1515,8 @@ server:
   exportSSHPrivateKeyPath: SSH Private Key Path
   exportSSHRemotePath: Удаленный путь сервера
   exportToFolder: Экспорт в папку
-  exportToZip: "Экспорт ZIP сервера"
-  syncMods: "Синхронизировать моды"
+  exportToZip: 'Экспорт ZIP сервера'
+  syncMods: 'Синхронизировать моды'
   filterVersion: Фильтр сервер ответил Minecraft версия
   host: Хост
   hostHint: Хост (с портом) сервера
@@ -1463,8 +1535,58 @@ server:
   upload: Загрузить сервер
   version: Сервер требует версию
   versionHint: Версия Minecraft для пинга
-  targetTogether: "XMCL Together"
-  targetTogetherHint: "Управляемый облачный сервер через XMCL Together — разверните сборку этого экземпляра и платите только во время работы."
+  targetTogether: 'XMCL Together'
+  targetTogetherHint: 'Управляемый облачный сервер через XMCL Together — разверните сборку этого экземпляра и платите только во время работы.'
+  closeWhileRunningTitle: Сервер всё ещё работает
+  closeWhileRunningBody: Выделенный сервер всё ещё работает. Если вы выйдете сейчас, он продолжит работать в фоновом режиме, и лаунчер не сможет управлять им после повторного открытия. Его придётся останавливать вручную, например через диспетчер задач системы.
+  closeWhileRunningQuit: Всё равно выйти
+  closeWhileStartingTitle: Сервер запускается
+  closeWhileStartingBody: Выделенный сервер запускается. Если вы выйдете сейчас, запуск будет прерван и сервер может не запуститься.
+  installPack: 'Установить сервер'
+  versionsTab: Версии
+  upstreamStatusUpToDate: Актуальная версия
+  upstreamStatusUpdateAvailable: 'Доступно обновление'
+  viewVersions: Посмотреть версии
+  command: 'Команда сервера'
+  sendCommand: 'Отправить'
+  statusVersionHint: Версия, сообщённая пингом списка
+  statusUptimeHint: Время с запуска процесса сервера
+  statusPlayersHint: Игроки онлайн vs макс. слоты из пинга списка
+  statusLatencyHint: Время отклика пинга; зелёный до 150 мс, оранжевый до 300 мс, красный выше
+  usageDiskHint: Место на диске, занимаемое файлами сервера
+  statusOnlineHint: Живой пинг списка серверов к адресу привязки
+  usageMemoryHint: Потребление RAM процессом сервера
+  usageCpuHint: Доля CPU-ёмкости машины, используемая процессом сервера
+  usageCpu: ЦП {percent}
+  uptime: Время работы {uptime}
+  usageTitle: Нагрузка Сервера
+  usageMemory: '{used} из {total} памяти'
+  iconTitle: Значок сервера
+  iconHint: Отображается как значок в списке серверов в игре. Создаётся как server-icon.png при следующем запуске. Если пусто — берётся значок инстанса.
+  iconPick: Выбрать изображение…
+  join: Присоединиться
+  joinWith: Присоединиться через
+  statusTitle: Статус Сервера
+  statusOnline: В сети
+  statusOffline: Не в сети
+  statusUnknown: Ещё не проверялось
+  statusPlayers: '{online}/{max} игроков'
+  statusLatency: '{ms} мс'
+  statusRefresh: Обновить статус
+  processExited: 'Процесс сервера завершился ({status}).'
+  packVersionsHint: 'Сервер установлен и готов к запуску.'
+  packBundledHint: 'Файлы сервера ещё не установлены. Используйте «Установить», чтобы скачать их, или запустите сервер — они установятся при первом запуске.'
+  packLoaderHint: 'Этой сборке нужен загрузчик модов. Выберите нужные версии Minecraft и загрузчика; загрузчик будет установлен при запуске сервера.'
+  packLoaderIncomplete: 'Установка сервера была прервана или не удалась. Используйте «Установить», чтобы повторить попытку с той же версией.'
+  copyAddress: 'Копировать адрес'
+  difficulty: 'Сложность'
+  failedToStart: 'Сервер нештатно завершился. Подробности ищите в логе выше и в папке crash-reports.'
+  forceStop: 'Принудительная остановка'
+  tabTitle: 'Выделенный сервер'
+  portInUse: 'Порт {port} уже занят. Сервер может не запуститься.'
+  propertiesSaved: 'Сохранено.'
+  propertiesTitle: 'Свойства сервера'
+  whitelist: 'Белый список'
 serverStatus:
   nohost: Невозможно найти хост!
   ping: Соединение...
@@ -1472,7 +1594,7 @@ serverStatus:
   timeout: Вышло время подключения к серверу!
 setting:
   agentControl: Управление агентом
-  agentControlDescription: Локальный MCP-сервер на этом компьютере. Он не входит в аккаунт и не читает токены. Локальный клиент может использовать экземпляры лаунчера и редактировать файлы в них.
+  agentControlDescription: "Настройте провайдера ИИ встроенного агента и loopback-сервер MCP на этом компьютере.\nСервер не входит в систему и не читает токены учётных записей. Локальный клиент может использовать экземпляры лончера и редактировать файлы в них."
   agentControlEnabled: Включить управление агентом
   agentControlEnabledDescription: Слушает 127.0.0.1, пока лаунчер запущен. Выключение останавливает сервер.
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED переопределяет этот переключатель.
@@ -1481,6 +1603,7 @@ setting:
   agentControlPortEnv: XMCL_AGENT_CONTROL_PORT использует порт {port}.
   agentControlEndpoint: Конечная точка
   agentControlEndpointOff: Не слушает
+  agentControlServerTitle: Сервер MCP
   appImageExternalUpdateHint: Если приложение установлено через менеджер приложений, обновляйте его там и сохраняйте внешний режим. Иначе самостоятельно замените AppImage по текущему пути. Во внешнем режиме XMCL не скачивает и не устанавливает обновления, а также не изменяет записи менеджера приложений или ярлыки рабочего стола.
   appImageSelfUpdateHint: Выбирайте самостоятельное управление только для AppImage, которым управляете вы сами, а не менеджер приложений. Для встроенных обновлений нужен абсолютный путь к AppImage без номера версии в имени файла (например, xmcl.AppImage). Если имя содержит версию, например 0.73.0, закройте XMCL, самостоятельно переименуйте файл, измените свой ярлык рабочего стола на этот постоянный путь и снова запустите приложение. До этого обновления выполняются вручную. XMCL не переименует файлы за вас. После смены режима снова проверьте наличие обновлений.
   themeStore:
@@ -1496,15 +1619,18 @@ setting:
     loadConfirmMessage: Загрузка сохранённой темы заменит текущую. При необходимости сделайте резервную копию.
     loadTheme: Загрузить тему
   about: О
-  aboutBmclDescription: BMCL API предоставляет удобные загрузки для пользователей материка
+  aboutHint: 'Проверка обновлений, лицензионная информация и вклад участников.'
+  aboutBmclDescription: BMCL API предоставляет удобные загрузки для пользователей материка.
   aboutContributors: 🧑‍💻 Участники 🧑‍💻
-  aboutDenoDescription: XMCL использует серверную платформу Deno Deploy для приложений JavaScript
+  aboutDenoDescription: XMCL использует серверную платформу Deno Deploy для приложений JavaScript.
   aboutLicense: Лицензия MIT
   aboutLicenseInfo: Благодарим SignPath.io за бесплатную подпись кода Windows
   aboutSponsors: 😇 Спонсоры 😇
   advancedJavaOptions: Расширенные параметры Java
   advancedSettings: Расширенные настройки
   advancedSettingsHint: Опасная зона - сброс или управление данными лаунчера
+  aiAgentApiProtocol: Протокол API
+  aiAgentApiProtocolDescription: Выберите протокол связи, который использует пользовательская конечная точка агента.
   aiAgentApiKey: API-ключ AI Agent
   aiAgentApiKeyDescription: Настройте OpenAI-совместимого провайдера, например OpenAI или gateway для Claude. Ключ хранится локально на этом устройстве.
   aiAgentApiKeyPlaceholder: API-ключ провайдера OpenAI или Claude
@@ -1514,11 +1640,12 @@ setting:
   aiAgentModelPlaceholder: gpt-5.6 или claude-sonnet-4-5
   aiAgentModel: Модель AI Agent
   aiAgentModelDescription: Имя модели для запросов chat completion.
+  aiAgentProviderTitle: Поставщик ИИ
   apiSets:
     auto: Автоматически (определяется сетью)
     official: Официальный (Mojang)
   appearance: Внешний вид
-  appearanceDescription: Настройка внешнего вида лаунчера
+  appearanceDescription: Настройка внешнего вида лаунчера.
   appxUpdateHint: >-
     Лаунчер скачает и запустит установщик. Если всплывающее окно установщика не откроется автоматически, пожалуйста, запустите его вручную.
   authenticationSettings: Аутентификация
@@ -1535,6 +1662,7 @@ setting:
   backgroundImageUrl: URL-адрес изображения
   backgroundImageUrlPlaceholder: Введите URL-адрес HTTP/HTTPS для изображения
   backgroundMusic: Фоновая музыка
+  backgroundMusicDescription: Воспроизводит добавленные URL музыки как фоновый звук, пока активна текущая тема.
   backgroundMusicUrl: URL-адрес музыки
   backgroundMusicUrlPlaceholder: Введите URL-адрес HTTP/HTTPS для музыки
   backgroundType: Фоновой эффект
@@ -1551,7 +1679,7 @@ setting:
   backgroundVideoUrl: URL-адрес видео
   backgroundVideoUrlPlaceholder: Введите URL-адрес HTTP/HTTPS для видео
   backgroundVideoVolume: Громкость видео
-  backgroundVideoVolumeDescription: Перетащите, чтобы отрегулировать громкость видео
+  backgroundVideoVolumeDescription: Перетащите, чтобы отрегулировать громкость видео.
   changeRootLocation: Изменить
   checkUpdate: Проверить обновление
   colorTheme:
@@ -1582,25 +1710,29 @@ setting:
   apiEnvironmentRestartHint: 'Перезапустите XMCL, чтобы применить новую среду API.'
   apiEnvironmentRestartNow: Перезапустить сейчас
   disableTelemetry: Отключить телеметрию
-  disableTelemetryDescription: >-
+  disableTelemetryDescription:
+    Останавливает отправку XMCL событий использования, таких как запуски игр и входы в систему.
     Если включено, XMCL будет собирать информацию о запуске экземпляра и входа пользователя.
   enableDedicatedGPUOptimization: Назначить выделенный графический процессор
   enableDedicatedGPUOptimizationDescription: Эта опция назначит выделенный графический процессор процессу Minecraft.
   enableDiscord: Включить активность Discord
-  enableDiscordDescription: Эта опция будет показывать статус лаунчера в Discord.
+  enableDiscordDescription: Подключает Discord Rich Presence, чтобы показывать вашу активность XMCL в профиле.
   enableSandbox: Включить песочницу процессов
   enableSandboxDescription: Изолировать процессы Minecraft с помощью песочницы ОС (AppContainer / Seatbelt / Bubblewrap) для защиты конфиденциальных файлов.
+  moveToTrash: Перемещать удалённые элементы в корзину
+  moveToTrashDescription: Удалённые экземпляры, сохранения и другие файлы перемещаются в системную корзину, чтобы их можно было восстановить, вместо безвозвратного удаления.
   enterUrl: Введите URL
   exportSettings: Экспорт настроек
-  exportSettingsHint: Сохранить текущие настройки в файл
+  exportSettingsHint: Сохранить текущие настройки в файл.
   general: Общее
+  generalHint: 'Язык лаунчера, место хранения, поведение при удалении, песочница и параметры разработчика.'
   githubRelease: Релиз GitHub
   globalJava: Предпочитаемая Java
   globalJavaHint: 'В автоматическом режиме сначала используется эта Java и только при несовместимости с версией игры выполняется переход к автоопределению.'
-  globalSetting: Глобальные настройки экземпляра
+  globalSetting: Настройки экземпляров по умолчанию
   globalSettingHint: Экземпляр будет использовать эти настройки по умолчанию.
   importSettings: Импорт настроек
-  importSettingsHint: Загрузить настройки из ранее экспортированного файла
+  importSettingsHint: Загрузить настройки из ранее экспортированного файла.
   installJava: Установить Java
   instanceTheme:
     activeDescription: |-
@@ -1610,7 +1742,8 @@ setting:
       Включите пользовательскую тему для этого экземпляра.
       Это создаст копию текущей глобальной темы.
     name: Тема экземпляра
-  java: Настройки Java
+  java: 'Java'
+  javaHint: 'Java по умолчанию, выделение памяти и аргументы JVM.'
   javaInstaller:
     noCompatibleBuilds: Совместимые сборки Java не найдены.
     retry: Повторить попытку
@@ -1622,7 +1755,7 @@ setting:
   javaVmOptionsMergeModeMerge: Объединять глобальные параметры JVM и параметры профиля Java
   javaVmOptionsMergeModeOnly: Использовать только параметры JVM профиля Java
   language: Язык
-  languageDescription: Отображаемый язык интерфейса.
+  languageDescription: Язык отображения интерфейса лончера.
   latestVersion: Последняя версия
   layout:
     default: Стандартный
@@ -1652,7 +1785,8 @@ setting:
   migrateFromOther: Импорт из другого лаунчера
   minecraftOptions: Настройки Minecraft
   name: Глобальные настройки | Глобальные настройки
-  network: Настройки сети
+  network: 'Сеть'
+  networkHint: 'Зеркала загрузок, прокси и лимит одновременных задач.'
   newsPosition: Переместить раздел новостей
   officialWebsite: Официальный сайт
   particleMode:
@@ -1662,10 +1796,11 @@ setting:
     remove: Удаление
     repulse: Отталкивание
   particleModeDescription: Выберите поведение частиц при нажатии.
+  privacyPresence: 'Приватность и присутствие'
+  privacyPresenceDescription: 'Контролируйте, какая информация покидает ваш компьютер: телеметрия, приватность во время стримов и Discord Rich Presence.'
   quickLaunchSettings: Быстрый запуск
   replaceNative: Заменить нативные библиотеки
-  replaceNativeDescription: >-
-    Заменить нативные библиотеки в соответствии с архитектурой вашего компьютера.
+  replaceNativeDescription: Заменяет нативные библиотеки на подходящие архитектуре вашего устройства. Нужно только на устройствах ARM и только для версий Minecraft старше 1.19, встроенные нативные библиотеки которых не поддерживают ARM.
   replaceNatives:
     all: Все
     legacy: Только старые версии
@@ -1688,15 +1823,15 @@ setting:
   showRootLocation: Открыть папку
   sidebarAlign: Выравнивание боковой панели
   sidebarAutoHide: Авто-скрытие боковой панели
-  sidebarAutoHideHint: Скрывать боковую панель автоматически и показывать при наведении
+  sidebarAutoHideHint: Скрывать боковую панель автоматически и показывать при наведении.
   sidebarClassic: Классический
   sidebarNotch: Notch
   sidebarPosition: Положение боковой панели
   sidebarScale: Масштаб боковой панели
   sidebarShowOnlyPinned: Показывать только закрепленные экземпляры
-  sidebarShowOnlyPinnedHint: Отображать только закрепленные экземпляры на боковой панели
+  sidebarShowOnlyPinnedHint: Отображать только закрепленные экземпляры на боковой панели.
   sidebarStyle: Стиль боковой панели
-  sidebarStyleHint: Выберите между классическим и современным дизайном Notch
+  sidebarStyleHint: Выберите между классическим и современным дизайном Notch.
   sidebarTabLayout: Макет
   sidebarTabItems: Элементы и порядок
   sidebarTabTools: Дополнительные инструменты
@@ -1709,25 +1844,29 @@ setting:
   sidebarShapeCircle: Круглые
   sidebarShapeSquare: Квадратные
   sidebarCompact: Компактный режим
-  sidebarCompactHint: Более узкая боковая панель с плотным расположением иконок
+  sidebarCompactHint: Более узкая боковая панель с плотным расположением иконок.
   sidebarShowDividers: Показывать разделители
-  sidebarShowDividersHint: Отображать разделительные линии между секциями боковой панели
+  sidebarShowDividersHint: Отображать разделительные линии между секциями боковой панели.
   sidebarShowInstances: Показывать список сборок
-  sidebarShowInstancesHint: Отображать сборки и папки прямо на боковой панели
+  sidebarShowInstancesHint: Отображать сборки и папки прямо на боковой панели.
+  sidebarModpackVersion: Показывать версию модпака
+  sidebarModpackVersionDescription: Показывать записанную версию модпака после названия инстанса. Инстансы без записанной версии сохраняют обычное название.
   sidebarShowAddInstance: Показывать кнопку добавления сборки
-  sidebarShowAddInstanceHint: Отображать кнопку быстрого создания сборки (+) на боковой панели
+  sidebarShowAddInstanceHint: Отображать кнопку быстрого создания сборки (+) на боковой панели.
   sidebarNotchStyle: Стиль панели Notch
   sidebarNotchFloating: Плавающая
   sidebarNotchAttached: Прикреплённая к краю
   sidebarNotchShowTrigger: Показывать индикатор края
-  sidebarNotchShowTriggerHint: Отображать тонкую полоску у края экрана, когда панель Notch скрыта
+  sidebarNotchShowTriggerHint: Отображать тонкую полоску у края экрана, когда панель Notch скрыта.
   sidebarNotchHideDelay: Задержка авто-скрытия
   sidebarNotchMaxInstances: Видимые сборки
   sidebarAlwaysVisible: Всегда отображается
   sidebarDragHint: Перетаскивайте элементы здесь или прямо на боковой панели, чтобы изменить порядок или перенести между секциями. Настройки всегда остаются видимыми.
-  sidebarDragNotchHint: Перетащите для свободного перемещения или отпустите у края, чтобы прикрепить
+  sidebarDragNotchHint: Перетащите для свободного перемещения или отпустите у края, чтобы прикрепить.
   sidebarSectionTop: Верхняя секция
   sidebarSectionBottom: Нижняя секция
+  sidebarSectionEmpty: 'В этом разделе нет элементов.'
+  sidebarSectionEmptyTools: 'Дополнительные инструменты ещё не включены. Включите их на вкладке «{tab}».'
   sidebarMoveUp: Переместить выше
   sidebarMoveDown: Переместить ниже
   sidebarSwapSection: Переместить в другую секцию
@@ -1752,20 +1891,21 @@ setting:
   sidebarHoverScale: Увеличение
   sidebarHoverLift: Подъём
   sidebarShowBorder: Стеклянная рамка
-  sidebarShowBorderHint: Добавить тонкую полупрозрачную рамку вокруг боковой панели
+  sidebarShowBorderHint: Добавить тонкую полупрозрачную рамку вокруг боковой панели.
   sidebarAutoHideShortcutHint: Автоматически скрывать, когда курсор убран (Alt+S для показа)
   sidebarExport: Экспорт
   sidebarExportCopied: Скопировано
   sidebarImport: Импорт
   sidebarImportPlaceholder: Вставьте экспортированную JSON-конфигурацию боковой панели...
-  sidebarImportHint: Вставьте ранее экспортированную JSON-конфигурацию для применения
+  sidebarImportHint: Вставьте ранее экспортированную JSON-конфигурацию для применения.
   sidebarImportInvalid: Некорректный JSON конфигурации боковой панели
   sidebarImportApply: Применить
   sidebarCategoryAll: Все
   sidebarCategoryInstance: Сборка
   sidebarCategoryUtility: Утилиты
   streamerMode: Режим стримера
-  streamerModeDescription: >-
+  streamerModeDescription:
+    Скрывает данные учётной записи, например e-mail, в лончере во время стрима или записи.
     Эта опция скроет вашу личную информацию, такую как электронная почта, в лаунчере.
   theme:
     dark: Тёмная тема
@@ -1788,7 +1928,7 @@ setting:
   useBmclAPI: Использовать BMCL API
   useBmclAPIDescription: Скачайте Minecraft в Китае с помощью BMCL-API
   useProxy: HTTP-прокси
-  useProxyDescription: Адрес прокси-сервера для http-запроса
+  useProxyDescription: Адрес прокси-сервера для http-запроса.
   viewBackgroundMusic: Просмотр музыки
   setAsBackground:
     global: Сделать фоном лаунчера
@@ -1796,25 +1936,25 @@ setting:
     successGlobal: Фоновое изображение обновлено.
     successInstance: Фоновое изображение экземпляра обновлено.
     failed: Не удалось установить фоновое изображение
-  themeExportZip: "Экспорт в .zip"
+  themeExportZip: 'Экспорт в .zip'
   communityThemes:
-    title: "Темы сообщества"
-    description: "Просматривайте, скачивайте и применяйте темы от сообщества XMCL."
-    browse: "Обзор тем"
-    submit: "Предложить тему"
-    searchPlaceholder: "Поиск по названию, автору или тегу…"
-    allTags: "Все"
-    loading: "Загрузка тем…"
-    empty: "Пока нет тем сообщества."
-    noMatch: "Нет тем, соответствующих фильтру."
-    downloads: "Скачиваний: {count}"
-    install: "Установить и применить"
-    reapply: "Применить тему повторно"
-    loadFailed: "Не удалось загрузить темы сообщества."
-    installFailed: "Не удалось установить тему."
-    sortDownloads: "Самые скачиваемые"
-    sortAscending: "A–Z"
-    sortDescending: "Z–A"
+    title: 'Темы сообщества'
+    description: 'Просматривайте, скачивайте и применяйте темы от сообщества XMCL.'
+    browse: 'Обзор тем'
+    submit: 'Предложить тему'
+    searchPlaceholder: 'Поиск по названию, автору или тегу…'
+    allTags: 'Все'
+    loading: 'Загрузка тем…'
+    empty: 'Пока нет тем сообщества.'
+    noMatch: 'Нет тем, соответствующих фильтру.'
+    downloads: 'Скачиваний: {count}'
+    install: 'Установить и применить'
+    reapply: 'Применить тему повторно'
+    loadFailed: 'Не удалось загрузить темы сообщества.'
+    installFailed: 'Не удалось установить тему.'
+    sortDownloads: 'Самые скачиваемые'
+    sortAscending: 'A–Z'
+    sortDescending: 'Z–A'
 settingLabel:
   global: Глобальный
   globalHint: Это настройка будет следовать глобальной настройке.
@@ -1978,21 +2118,27 @@ shaderPack:
   noPacks: Шейдер-паки не установлены
   search: Поиск шейдер-паков...
   translate:
-    badge: "Переведено"
-    dirInstance: "этом экземпляре"
-    dirShared: "этом экземпляре и общей папке"
-    shareLinkedHint: "Этот экземпляр уже использует общую папку shaderpacks; копия будет сохранена прямо туда."
-    shareLocalHint: "Не отмечено — копия сохраняется только в папке shaderpacks этого экземпляра."
-    shareNotLinkedHint: "Отмечено — в общей папке создаётся дополнительная копия для других экземпляров; в этом экземпляре она также отображается."
-    shareTitle: "Поделиться переведённым шейдерпаком в общей папке"
-    writtenTo: "Создан файл {file} в {dir}, добавлено переводов: {count}"
-    disclosure: "При запуске недостающие языковые строки шейдерпака отправляются выбранному вами ИИ-провайдеру. Оригинал не изменяется. Выберите переведённый ZIP в игре, чтобы использовать его. Повторный перевод перезаписывает копию с тем же именем."
+    badge: 'Переведено'
+    dirInstance: 'этом экземпляре'
+    dirShared: 'этом экземпляре и общей папке'
+    shareLinkedHint: 'Этот экземпляр уже использует общую папку shaderpacks; копия будет сохранена прямо туда.'
+    shareLocalHint: 'Не отмечено — копия сохраняется только в папке shaderpacks этого экземпляра.'
+    shareNotLinkedHint: 'Отмечено — в общей папке создаётся дополнительная копия для других экземпляров; в этом экземпляре она также отображается.'
+    shareTitle: 'Поделиться переведённым шейдерпаком в общей папке'
+    writtenTo: 'Создан файл {file} в {dir}, добавлено переводов: {count}'
+    disclosure: 'При запуске недостающие языковые строки шейдерпака отправляются выбранному вами ИИ-провайдеру. Оригинал не изменяется. Выберите переведённый ZIP в игре, чтобы использовать его. Повторный перевод перезаписывает копию с тем же именем.'
 shared:
+  clear: Очистить
+  open: 'Открыть'
   collapse: Свернуть
   expand: Развернуть
   showInFolder: Показать в папке
   reset: Сбросить
   close: Закрыть
+  save: 'Сохранить'
+  copied: 'Скопировано'
+  copyFailed: 'Не удалось скопировать'
+  copyFailedHint: 'Не удалось скопировать в буфер обмена'
   pressKeyCombination: Нажмите сочетание клавиш...
   add: Добавить
   author: Автор
@@ -2011,7 +2157,8 @@ shared:
   installed: Установлен
   keepSelected: Сохранить выбранное
   manage: Управление
-  more: "Ещё"
+  more: 'Ещё'
+  clearAll: 'Очистить всё'
   name: Name
   next: Далее
   'no': Нет
@@ -2021,7 +2168,7 @@ shared:
   refresh: Обновить
   remove: Удалить
   search: Поиск
-  select: "Выбрать"
+  select: 'Выбрать'
   server: Сервер
   skipForNow: Пропустить сейчас
   upgrade: Обновить
@@ -2029,6 +2176,7 @@ shared:
   delete: Удалить
   view: Просмотреть
   loading: 'Загрузка...'
+  installing: 'Установка'
 sidebar:
   pin: Закрепить
   unpin: Открепить
@@ -2133,6 +2281,11 @@ tutorial:
   storeSearchDescription: >-
     Вы можете найти сборку модов, введя необходимый запрос в это поле поиска. Нажмите клавишу Enter для начала поиска.
   storeSearchResultDescription: Вы увидите все результаты поиска перечисленными здесь.
+  settings:
+    agentControlDescription: 'Включите MCP-сервер, задайте порт и конечную точку и подключите провайдера ИИ.'
+    backupDescription: 'Создайте резервную копию настроек и экземпляров или восстановите её из файла.'
+    generalDescription: 'Настройте язык лаунчера, каталог данных, поведение при удалении, песочницу процессов и параметры разработчика.'
+    privacyPresenceDescription: 'Управляйте телеметрией, режимом стримера и Discord Rich Presence в одном месте.'
   userAccountDescription: >-
     Нажмите на эту иконку, чтобы добавить или изменить свою учётную запись Minecraft.
 universalDrop:
@@ -2157,14 +2310,16 @@ unresolvedFiles:
   via: 'через {source}'
 upstream:
   downgrade: Понизить версию
+  noServerFiles: Нет серверных файлов для этой версии
   onlyShowCurrentVersion: Показывать только текущую версию Minecraft
+  serverFile: Файл сервера
   update: Обновить
 user:
-  demo: "Демо"
-  demoHint: "Купите Minecraft, чтобы играть в полную версию с этой учётной записью Microsoft. До тех пор игра будет запускаться в демо-режиме."
-  demoSubtitle: "Пожалуйста, купите Minecraft"
-  demoLoginBody: "У этой учётной записи Microsoft нет купленного Minecraft. Игра запустится в демо-режиме. Обновите аккаунт после покупки, чтобы открыть полную версию."
-  demoLoginTitle: "Вход выполнен в демо-аккаунт"
+  demo: 'Демо'
+  demoHint: 'Купите Minecraft, чтобы играть в полную версию с этой учётной записью Microsoft. До тех пор игра будет запускаться в демо-режиме.'
+  demoSubtitle: 'Пожалуйста, купите Minecraft'
+  demoLoginBody: 'У этой учётной записи Microsoft нет купленного Minecraft. Игра запустится в демо-режиме. Обновите аккаунт после покупки, чтобы открыть полную версию.'
+  demoLoginTitle: 'Вход выполнен в демо-аккаунт'
   accessToken: Токен доступа
   authMode: Сервис аутентификации
   authService: Сервис авторизации
@@ -2435,7 +2590,7 @@ bigPicture:
   newsSubtitle: Последние обновления Minecraft и записи в блоге XMCL
   newsEmpty: Пока нет новостей
   randomInstance: Удиви меня
-  randomInstanceHint: Перейти к случайному экземпляру в библиотеке
+  randomInstanceHint: Перейти к случайному экземпляру в библиотеке.
   totalPlaytime: Общее время в игре
   aiAssistant: ИИ-помощник
   aiAssistantDesc: Попросите ИИ установить моды, устранить сбои или настроить экземпляры
@@ -2443,7 +2598,7 @@ bigPicture:
   selectControllerTitle: Выбор геймпада
   selectControllerHint: 'Подключено геймпадов: {count}. Выберите, каким из них управлять в режиме Big Picture.'
   switchController: Сменить геймпад
-  switchControllerHint: Выбрать другой геймпад для управления
+  switchControllerHint: Выбрать другой геймпад для управления.
   controllerSlot: 'Геймпад №{index}'
   pcNoticeTitle: Для геймпада и телевизора
   pcNoticeBody: Геймпад не обнаружен. В режиме Big Picture удобнее играть с геймпадом, но вы можете пользоваться клавиатурой и мышью или в любой момент вернуться в обычный режим.
@@ -2507,15 +2662,15 @@ bigPicture:
   noScreenshotsAvailable: В этом экземпляре нет скриншотов
   noThemeBgAvailable: Для этого экземпляра не задан фон темы
   resetDefaultBg: Сбросить по умолчанию
-  newInstanceTitle: Создать экземпляр игры
+  newInstanceTitle: Создать экземпляр
   newInstanceDesc: Выберите загрузчик модов и версию для нового экземпляра
   editionToggle: Издание игры
   loaderTitle: Загрузчик модов
   mcVersion: Версия Minecraft
-  createGame: Создать игру
+  createGame: Создать
   creatingGame: Создание…
   accountSwitcherTitle: Аккаунты
-  accountSwitcherHint: Выберите активный аккаунт или добавьте новый
+  accountSwitcherHint: Выберите активный аккаунт или добавьте новый.
   currentAccount: Текущий
   tokenExpired: Сеанс истёк
   addAccount: Добавить аккаунт
@@ -2722,328 +2877,328 @@ shareProfile:
   overwriteWithCurrent: 'Обновить из «{name}»'
   listFailed: 'Не удалось загрузить список общих профилей.'
 dedicatedServer:
-  remoteModsCount: "{count} CDN-модов"
-  bundleSize: "Лёгкий пакет {size}"
-  syncModpack: "Развернуть сборку"
-  syncDone: "Синхронизировано: {remote} модов с CDN (скачает сервер) · {bundled} файлов в пакете ({size})."
-  syncError: "Не удалось развернуть сборку на выделенном сервере."
-  tabTitle: "Выделенные серверы"
-  title: "Выделенные серверы"
-  previewBadge: "Предпросмотр"
-  description: "Запускайте выделенную облачную ВМ на время игры, а после остановки сохраняйте мир в облако и приостанавливайте почасовую оплату."
-  availableOffers: "Доступные тарифы"
-  perMonth: "/ мес."
-  perHourShort: "/ч"
-  hourlyRate: "+ {hourly} / час работы · минимум {hours} ч за запуск"
-  weeklyValuePitch: "Играйте {hours} ч/нед — всего ~{price}/мес"
-  valuePropEyebrow: "Оплата за время игры"
-  valuePropTitle: "Платите только за часы, когда реально играете"
-  valuePropDescription: "В отличие от обычных помесячных хостингов, которые берут плату 24/7 даже за пустой сервер, небольшая ежемесячная база надёжно хранит ваш мир, а почасовая оплата идёт только во время игры — при паре часов в неделю это заметно выгоднее."
-  valuePropStart: "Запуск по требованию"
-  valuePropPause: "Автопауза и остановка списания"
-  valuePropWorld: "Мир надёжно сохранён"
-  weeklySavings: "Экономия ~{savings}/мес vs обычных помесячных хостингов"
-  tierPitchCamp: "Ванилла и лёгкие/средние модпаки для компании друзей"
-  tierPitchLodge: "Сбалансированная мощность для популярных модпаков"
-  tierPitchVillage: "Тяжёлые модпаки и большие группы с запасом ресурсов"
-  tierRecommendedBadge: "Популярный выбор"
-  lodgeBrandTitle: "Together Lodge"
-  lodgeBrandSubtitle: "Pay-as-you-play dedicated cloud server with saved worlds & one-click modpack deployment."
-  expectedPlayersLabel: "Expected players"
-  expectedPlayersHint: "Pick your group size — specs scale automatically"
-  expectedPlayersRange: "{range} players"
-  playerTierCampShort: "Vanilla & light mods"
-  playerTierLodgeShort: "Modded & standard"
-  playerTierVillageShort: "Heavy modpacks"
-  viewDistanceReady: "Up to {chunks}-chunk view"
-  maxPlayersReady: "Up to {count} max slots"
-  selectLodgeCta: "Configure Together Lodge"
-  namePlaceholder: "Название сервера (необязательно)"
-  create: "Создать сервер"
-  start: "Запустить сервер"
-  stop: "Остановить и сохранить"
-  generation: "Поколение {count}"
-  address: "Адрес сервера"
-  lastSaved: "Последний снимок мира: {size} · {time}"
-  noSnapshotYet: "Новый мир будет создан при первом запуске."
-  signInRequired: "Войдите в аккаунт XMCL для управления выделенными серверами."
-  unavailable: "Выделенные серверы отключены в этой среде API."
-  loadError: "Не удалось загрузить список выделенных серверов."
-  createError: "Не удалось создать выделенный сервер."
-  startError: "Не удалось запустить выделенный сервер."
-  startRateLimited: "Слишком много попыток запуска сервера. Подождите несколько минут и повторите попытку."
-  stopError: "Не удалось остановить выделенный сервер."
+  remoteModsCount: '{count} CDN-модов'
+  bundleSize: 'Лёгкий пакет {size}'
+  syncModpack: 'Развернуть сборку'
+  syncDone: 'Синхронизировано: {remote} модов с CDN (скачает сервер) · {bundled} файлов в пакете ({size}).'
+  syncError: 'Не удалось развернуть сборку на выделенном сервере.'
+  tabTitle: 'Выделенные серверы'
+  title: 'Выделенные серверы'
+  previewBadge: 'Предпросмотр'
+  description: 'Запускайте выделенную облачную ВМ на время игры, а после остановки сохраняйте мир в облако и приостанавливайте почасовую оплату.'
+  availableOffers: 'Доступные тарифы'
+  perMonth: '/ мес.'
+  perHourShort: '/ч'
+  hourlyRate: '+ {hourly} / час работы · минимум {hours} ч за запуск'
+  weeklyValuePitch: 'Играйте {hours} ч/нед — всего ~{price}/мес'
+  valuePropEyebrow: 'Оплата за время игры'
+  valuePropTitle: 'Платите только за часы, когда реально играете'
+  valuePropDescription: 'В отличие от обычных помесячных хостингов, которые берут плату 24/7 даже за пустой сервер, небольшая ежемесячная база надёжно хранит ваш мир, а почасовая оплата идёт только во время игры — при паре часов в неделю это заметно выгоднее.'
+  valuePropStart: 'Запуск по требованию'
+  valuePropPause: 'Автопауза и остановка списания'
+  valuePropWorld: 'Мир надёжно сохранён'
+  weeklySavings: 'Экономия ~{savings}/мес vs обычных помесячных хостингов'
+  tierPitchCamp: 'Ванилла и лёгкие/средние модпаки для компании друзей'
+  tierPitchLodge: 'Сбалансированная мощность для популярных модпаков'
+  tierPitchVillage: 'Тяжёлые модпаки и большие группы с запасом ресурсов'
+  tierRecommendedBadge: 'Популярный выбор'
+  lodgeBrandTitle: 'Together Lodge'
+  lodgeBrandSubtitle: 'Pay-as-you-play dedicated cloud server with saved worlds & one-click modpack deployment.'
+  expectedPlayersLabel: 'Expected players'
+  expectedPlayersHint: 'Pick your group size — specs scale automatically.'
+  expectedPlayersRange: '{range} players'
+  playerTierCampShort: 'Vanilla & light mods'
+  playerTierLodgeShort: 'Modded & standard'
+  playerTierVillageShort: 'Heavy modpacks'
+  viewDistanceReady: 'Up to {chunks}-chunk view'
+  maxPlayersReady: 'Up to {count} max slots'
+  selectLodgeCta: 'Configure Together Lodge'
+  namePlaceholder: 'Название сервера (необязательно)'
+  create: 'Создать сервер'
+  start: 'Запустить сервер'
+  stop: 'Остановить и сохранить'
+  generation: 'Поколение {count}'
+  address: 'Адрес сервера'
+  lastSaved: 'Последний снимок мира: {size} · {time}'
+  noSnapshotYet: 'Новый мир будет создан при первом запуске.'
+  signInRequired: 'Войдите в аккаунт XMCL для управления выделенными серверами.'
+  unavailable: 'Выделенные серверы отключены в этой среде API.'
+  loadError: 'Не удалось загрузить список выделенных серверов.'
+  createError: 'Не удалось создать выделенный сервер.'
+  startError: 'Не удалось запустить выделенный сервер.'
+  startRateLimited: 'Слишком много попыток запуска сервера. Подождите несколько минут и повторите попытку.'
+  stopError: 'Не удалось остановить выделенный сервер.'
   stage:
-    idle: "На паузе"
-    creating: "Создание ВМ"
-    bootstrapping: "Настройка среды"
-    enrolled: "Запуск Minecraft"
-    ready: "В сети"
-    stopping: "Остановка и сохранение"
-    saved: "Освобождение ВМ"
-    releasing: "Расчёт оплаты"
-    released: "На паузе"
-    failed: "Требует внимания"
+    idle: 'На паузе'
+    creating: 'Создание ВМ'
+    bootstrapping: 'Настройка среды'
+    enrolled: 'Запуск Minecraft'
+    ready: 'В сети'
+    stopping: 'Остановка и сохранение'
+    saved: 'Освобождение ВМ'
+    releasing: 'Расчёт оплаты'
+    released: 'На паузе'
+    failed: 'Требует внимания'
   stageHint:
-    idle: "Мир надёжно сохранён в облаке. Почасовая оплата приостановлена."
-    creating: "Выделяется новая облачная ВМ в выбранном регионе…"
-    bootstrapping: "Устанавливается изолированная среда и проверяется агент сервера…"
-    enrolled: "Загружаются файлы сервера и восстанавливается последний снимок мира…"
-    ready: "Выделенный сервер работает. Скопируйте адрес ниже, чтобы подключиться в Minecraft."
-    stopping: "Корректно останавливаем Minecraft и загружаем проверенный снимок мира…"
-    saved: "Снимок мира проверен. Освобождаем облачную ВМ…"
-    releasing: "Подтверждаем удаление ВМ и рассчитываем время работы…"
-    released: "Мир надёжно сохранён в облаке. Почасовая оплата приостановлена."
-    failed: "Запуск не завершился. Зарезервированные до готовности средства возвращаются автоматически."
-  regionLabel: "Регион сервера"
-  nearestBadge: "Ближайший"
-  autoSelectedNearest: "Автоматически выбран ближайший регион"
-  switchToNearest: "Переключить на ближайший ({region})"
-  regionMapHint: "Выберите регион ближе к вашим игрокам для минимальной задержки."
-  comingSoon: "Скоро"
-  regionUnavailableHint: "Этот регион сейчас разворачивается и скоро откроется."
-  myServers: "Мои серверы"
-  railSummaryTitle: "Сводка серверов"
-  railActiveCount: "Запущено"
-  railRunningRatio: "{running} / {total}"
-  railMonthlyBase: "База в месяц"
-  railRunningHourly: "Текущий тариф"
-  railTopUpOrBilling: "Пополнить / Биллинг"
-  cpuLabel: "CPU"
-  memoryLabel: "ОЗУ"
-  storageQuota: "{size} ГиБ хранилища мира"
-  selectPlan: "Выбрать тариф"
-  createDialogTitle: "Настройка сервера"
-  nameLabel: "Название сервера"
-  subdomainLabel: "Домен сервера"
-  subdomainPlaceholder: "vash-server"
-  subdomainDialogHint: "Друзья смогут подключиться по этому адресу, как только сервер запустится."
-  subdomainEdit: "Изменить домен"
-  subdomainSet: "Задать домен"
-  subdomainSave: "Сохранить"
-  subdomainCancel: "Отмена"
-  subdomainTaken: "Этот поддомен уже занят (в порядке очереди). Выберите другой."
-  subdomainReserved: "Этот поддомен зарезервирован. Выберите другой."
-  subdomainInvalid: "Поддомен должен содержать 3–32 символа: строчные латинские буквы, цифры или дефисы."
-  subdomainUpdateError: "Не удалось обновить домен сервера."
-  connectionAddressLabel: "Адрес сервера / IP"
-  addressPendingHint: "Свой домен ещё не задан — IP появится после запуска, или задайте постоянный домен сейчас."
-  directIpShort: "Прямой IP:"
-  signInTitle: "Войти в XMCL Together"
-  goToTogether: "Перейти в Together"
-  deployInstanceTitle: "Развернуть этот экземпляр на XMCL Together"
-  deployInstanceDescription: "Выберите тариф, чтобы создать выделенный облачный сервер и сразу развернуть сборку этого экземпляра."
-  linkExistingServer: "Или привязать существующий свободный сервер:"
-  linkExistingServerAction: "Привязать сервер"
-  unbindInstance: "Отвязать от экземпляра"
-  selectServer: "Выбрать сервер"
-  manageInTogether: "Управлять в Together"
-  configureInInstance: "Настроить в экземпляре"
-  console: "Консоль"
-  consoleTitle: "Живая консоль"
-  onlineCount: "{count} онлайн"
-  onlinePlayersLabel: "Игроки онлайн:"
-  consoleLoading: "Загрузка логов сервера…"
-  consoleEmpty: "Вывода консоли пока нет."
-  consoleQuickCommands: "Быстро:"
-  consoleCommandPlaceholder: "Введите команду (напр. /op <игрок>, /whitelist add <игрок>, /say …)"
-  consoleSend: "Отправить"
-  consoleLoadError: "Не удалось загрузить логи консоли."
-  consoleCommandSent: "Команда отправлена: {command}"
-  consoleCommandError: "Не удалось отправить команду."
-  inspectLogs: "Открыть логи"
-  settings: "Настройки"
-  settingsTitle: "Настройки сервера"
-  settingsNextStartHint: "Изменения игровых параметров вступят в силу при следующем запуске сервера."
-  settingsSave: "Сохранить настройки"
-  settingsSaveError: "Не удалось сохранить настройки сервера."
-  idleAutoStopLabel: "Автоостановка при простое (минуты)"
-  idleAutoStopHint: "Автоматически останавливать сервер и сохранять мир, когда нет игроков. Укажите 0, чтобы отключить."
-  idleAutoStopOff: "Выкл."
-  idleAutoStopPreset: "{minutes} мин"
-  motdLabel: "MOTD"
-  motdPlaceholder: "Сервер Minecraft"
-  maxPlayersLabel: "Макс. игроков"
-  viewDistanceLabel: "Дальность прорисовки"
-  difficultyLabel: "Сложность"
-  gamemodeLabel: "Режим игры"
-  onlineModeLabel: "Онлайн-режим"
-  pvpLabel: "PvP"
-  whitelistLabel: "Белый список"
+    idle: 'Мир надёжно сохранён в облаке. Почасовая оплата приостановлена.'
+    creating: 'Выделяется новая облачная ВМ в выбранном регионе…'
+    bootstrapping: 'Устанавливается изолированная среда и проверяется агент сервера…'
+    enrolled: 'Загружаются файлы сервера и восстанавливается последний снимок мира…'
+    ready: 'Выделенный сервер работает. Скопируйте адрес ниже, чтобы подключиться в Minecraft.'
+    stopping: 'Корректно останавливаем Minecraft и загружаем проверенный снимок мира…'
+    saved: 'Снимок мира проверен. Освобождаем облачную ВМ…'
+    releasing: 'Подтверждаем удаление ВМ и рассчитываем время работы…'
+    released: 'Мир надёжно сохранён в облаке. Почасовая оплата приостановлена.'
+    failed: 'Запуск не завершился. Зарезервированные до готовности средства возвращаются автоматически.'
+  regionLabel: 'Регион сервера'
+  nearestBadge: 'Ближайший'
+  autoSelectedNearest: 'Автоматически выбран ближайший регион'
+  switchToNearest: 'Переключить на ближайший ({region})'
+  regionMapHint: 'Выберите регион ближе к вашим игрокам для минимальной задержки.'
+  comingSoon: 'Скоро'
+  regionUnavailableHint: 'Этот регион сейчас разворачивается и скоро откроется.'
+  myServers: 'Мои серверы'
+  railSummaryTitle: 'Сводка серверов'
+  railActiveCount: 'Запущено'
+  railRunningRatio: '{running} / {total}'
+  railMonthlyBase: 'База в месяц'
+  railRunningHourly: 'Текущий тариф'
+  railTopUpOrBilling: 'Пополнить / Биллинг'
+  cpuLabel: 'CPU'
+  memoryLabel: 'ОЗУ'
+  storageQuota: '{size} ГиБ хранилища мира'
+  selectPlan: 'Выбрать тариф'
+  createDialogTitle: 'Настройка сервера'
+  nameLabel: 'Название сервера'
+  subdomainLabel: 'Домен сервера'
+  subdomainPlaceholder: 'vash-server'
+  subdomainDialogHint: 'Друзья смогут подключиться по этому адресу, как только сервер запустится.'
+  subdomainEdit: 'Изменить домен'
+  subdomainSet: 'Задать домен'
+  subdomainSave: 'Сохранить'
+  subdomainCancel: 'Отмена'
+  subdomainTaken: 'Этот поддомен уже занят (в порядке очереди). Выберите другой.'
+  subdomainReserved: 'Этот поддомен зарезервирован. Выберите другой.'
+  subdomainInvalid: 'Поддомен должен содержать 3–32 символа: строчные латинские буквы, цифры или дефисы.'
+  subdomainUpdateError: 'Не удалось обновить домен сервера.'
+  connectionAddressLabel: 'Адрес сервера / IP'
+  addressPendingHint: 'Свой домен ещё не задан — IP появится после запуска, или задайте постоянный домен сейчас.'
+  directIpShort: 'Прямой IP:'
+  signInTitle: 'Войти в XMCL Together'
+  goToTogether: 'Перейти в Together'
+  deployInstanceTitle: 'Развернуть этот экземпляр на XMCL Together'
+  deployInstanceDescription: 'Выберите тариф, чтобы создать выделенный облачный сервер и сразу развернуть сборку этого экземпляра.'
+  linkExistingServer: 'Или привязать существующий свободный сервер:'
+  linkExistingServerAction: 'Привязать сервер'
+  unbindInstance: 'Отвязать от экземпляра'
+  selectServer: 'Выбрать сервер'
+  manageInTogether: 'Управлять в Together'
+  configureInInstance: 'Настроить в экземпляре'
+  console: 'Консоль'
+  consoleTitle: 'Живая консоль'
+  onlineCount: '{count} онлайн'
+  onlinePlayersLabel: 'Игроки онлайн:'
+  consoleLoading: 'Загрузка логов сервера…'
+  consoleEmpty: 'Вывода консоли пока нет.'
+  consoleQuickCommands: 'Быстро:'
+  consoleCommandPlaceholder: 'Введите команду (напр. /op <игрок>, /whitelist add <игрок>, /say …)'
+  consoleSend: 'Отправить'
+  consoleLoadError: 'Не удалось загрузить логи консоли.'
+  consoleCommandSent: 'Команда отправлена: {command}'
+  consoleCommandError: 'Не удалось отправить команду.'
+  inspectLogs: 'Открыть логи'
+  settings: 'Настройки'
+  settingsTitle: 'Настройки сервера'
+  settingsNextStartHint: 'Изменения игровых параметров вступят в силу при следующем запуске сервера.'
+  settingsSave: 'Сохранить настройки'
+  settingsSaveError: 'Не удалось сохранить настройки сервера.'
+  idleAutoStopLabel: 'Автоостановка при простое (минуты)'
+  idleAutoStopHint: 'Автоматически останавливать сервер и сохранять мир, когда нет игроков. Укажите 0, чтобы отключить.'
+  idleAutoStopOff: 'Выкл.'
+  idleAutoStopPreset: '{minutes} мин'
+  motdLabel: 'MOTD'
+  motdPlaceholder: 'Сервер Minecraft'
+  maxPlayersLabel: 'Макс. игроков'
+  viewDistanceLabel: 'Дальность прорисовки'
+  difficultyLabel: 'Сложность'
+  gamemodeLabel: 'Режим игры'
+  onlineModeLabel: 'Онлайн-режим'
+  pvpLabel: 'PvP'
+  whitelistLabel: 'Белый список'
   difficulty:
-    peaceful: "Мирная"
-    easy: "Лёгкая"
-    normal: "Нормальная"
-    hard: "Сложная"
+    peaceful: 'Мирная'
+    easy: 'Лёгкая'
+    normal: 'Нормальная'
+    hard: 'Сложная'
   gamemode:
-    survival: "Выживание"
-    creative: "Творческий"
-    adventure: "Приключение"
-    spectator: "Наблюдатель"
-  downloadWorld: "Скачать мир"
-  downloadWorldError: "Не удалось создать ссылку для скачивания мира."
-  downloadWorldRateLimited: "Слишком много запросов на скачивание мира. Подождите несколько минут и повторите попытку."
-  resetWorld: "Сбросить мир"
-  resetWorldConfirmTitle: "Сбросить мир сервера?"
-  resetWorldConfirmBody: "Это удалит архивный снимок мира для «{name}». При следующем запуске будет создан новый мир."
-  resetWorldConfirmAction: "Сбросить мир"
-  resetWorldError: "Не удалось сбросить мир сервера."
-  cancelServer: "Отменить сервер"
-  cancelServerConfirmTitle: "Отменить этот сервер?"
-  cancelServerConfirmBody: "Это окончательно отменит «{name}» и остановит регулярное списание базовой платы."
-  cancelServerConfirmAction: "Отменить сервер"
-  cancelServerError: "Не удалось отменить сервер."
-  skippedClientMods: "Автоматически исключено {count} клиентских модов: {mods}"
-  moreActions: "Другие действия"
-  progressStartingTitle: "Запуск облачного сервера"
-  progressStoppingTitle: "Остановка и архивация мира"
-  elapsedLabel: "Прошло {time}"
-  stepProvisionHost: "Выделение хоста"
-  stepProvisionHostSub: "Создание контейнера и IP"
-  stepSyncFiles: "Синхронизация файлов"
-  stepSyncFilesSub: "Сборка модов и архив мира"
-  stepBootMinecraft: "Запуск Minecraft"
-  stepBootMinecraftSub: "Загрузка модов и чанков"
-  stepBindDomain: "Привязка домена"
-  stepBindDomainSub: "Обновление DNS-записи"
-  stepSaveWorld: "Сохранение мира"
-  stepSaveWorldSub: "Запись чанков и загрузка"
-  stepVerifyArchive: "Проверка архива"
-  stepVerifyArchiveSub: "Проверка целостности SHA-256"
-  stepReleaseHost: "Освобождение хоста"
-  stepReleaseHostSub: "Удаление облачного контейнера"
-  stepSettleBilling: "Закрытие биллинга"
-  stepSettleBillingSub: "Приостановка почасовой оплаты"
-  showDirectIp: "Резервный IP"
-  hideDirectIp: "Скрыть IP"
-  addToServersList: "Добавить в список серверов"
-  inServersList: "В списке серверов"
-  playAndJoin: "Играть и войти"
-  metricPlan: "Тариф"
-  metricPlayers: "Игроки"
-  noPlayersOnline: "Нет игроков онлайн"
-  metricOffline: "Сервер на паузе"
-  metricSession: "Время сессии"
-  metricPausedBilling: "Без почасовой оплаты на паузе"
-  metricEstimatedCost: "Оценка {amount} (вкл. мин. 1 ч)"
-  metricAutoStop: "Автостоп при простое"
-  idleCountdown: "Остановка через {time}"
-  idleDisabledSub: "Только ручная остановка"
-  idleActivePlayersSub: "Пауза, пока игроки онлайн"
-  idleEmptySub: "Автоархивация пустого сервера"
-  idleStandbySub: "Автосохранение без игроков"
-  consoleLiveBadge: "Онлайн"
-  consoleAutoScroll: "Переключить автопрокрутку"
-  modpackCardTitle: "Сборка модов и архив мира"
-  cloudRuntimeLabel: "Развёрнуто на сервере"
-  localInstanceLabel: "Локальный экземпляр"
-  notDeployedYet: "Ещё не развёрнуто"
-  localModsCount: "Включено модов: {count}"
-  deployBeforeStartHint: "Разверните сборку этого экземпляра перед запуском, чтобы моды на сервере совпадали с клиентом."
-  runtimeMismatchHint: "Облачная среда ({cloud}) отличается от локального экземпляра ({local}). Разверните повторно для синхронизации."
-  syncStopFirstHint: "Остановите сервер перед повторным развёртыванием изменений сборки."
-  worldArchiveTitle: "Облачный архив мира"
-  settingsSaved: "Настройки сервера сохранены."
-  valuePropAiTroubleshooting: "{count} бесплатных ИИ-диагностик / мес. · без ограничений по сообщениям · сверх лимита с баланса"
-  quickDiagLabel: "Быстрая ИИ-диагностика:"
-  quickDiagStartFailed: "Не запускается"
-  quickDiagCrash: "Краш сервера"
-  quickDiagLagConnection: "Лаги / Подключение"
-  quickDiagDiagnoseError: "Диагностика с ИИ"
-  insufficientBalanceError: "Insufficient balance to start this server. Please add funds first."
-  topUpNow: "Top up now"
-  starterPackWaitingTitle: "Waiting for Waffo payment..."
-  starterPackWaitingHint: "Complete checkout in your browser. Your server will be created automatically once payment settles."
-  starterPackReopenCheckout: "Re-open Checkout"
-  starterPackModeHint: "Paying via one-step Waffo Starter Pack"
-  walletModeHint: "Paying from wallet balance ({balance})"
-  useWalletBalance: "Pay from wallet"
-  useStarterPack: "Use Starter Pack"
-  starterPackTitle: "One-Step Starter Pack"
-  starterPackRecommendedBadge: "Recommended"
-  starterPackDescription: "Includes your first month base fee plus runtime credit so you can start playing immediately."
-  starterPackTotalShort: "Total {total}"
-  hoursShort: "hrs"
-  payAndCreateServer: "Pay {total} & Create Server"
-  starterPackFailed: "Starter Pack payment or server provisioning failed. Please try again."
-  friendPoolLabel: "Server Friend Pool"
-  friendPoolShort: "Friend Pool"
-  friendContributionsTotal: "{amount} from {count} chip-ins"
-  shareChipInLink: "Share Chip-In Link"
-  copyChipInLink: "Copy Chip-In Link"
-  rotateChipInLink: "Rotate Link"
-  disableChipInLink: "Disable Link"
-  enableChipInLink: "Enable Chip-In Link"
-  fundingShareTitle: "Friend Chip-In Link"
-  fundingShareDescription: "Share this link with friends so they can chip in runtime credit directly to this server."
-  fundingShareDisabledHint: "Chip-in link is currently disabled. Enable it to generate a shareable link for your friends."
-  gracePeriodBanner: "Low balance grace period — server will auto-stop in {countdown}. Add funds or share the chip-in link to keep playing."
-  pastDueBanner: "This server is past due. Add funds to your wallet to restore full access."
-  advancedBadge: "Дополнительно"
-  localNudgeTitle: "Локальный сервер готов? Перенесите его в XMCL Together в один клик"
-  localNudgeDescription: "Перенесите выбранные серверные моды, конфиги и мир прямо в облако — оплата только за время игры, без проброса портов."
-  localNudgeDescriptionWithAssets: "Готово к переносу: {assets}. Сохраните все настройки в облаке без повторной настройки."
-  localNudgeAction: "Перенести в XMCL Together"
-  migrationModsShort: "{count} серверных модов"
-  migrationConfigsShort: "{count} файлов конфига"
-  migrationLocalWorldShort: "Локальный мир сервера"
-  migrationCardTitle: "Локальная конфигурация сервера готова к переносу"
-  migrationReadyBadge: "Автоперенос"
-  migrationModsLabel: "Моды и ядро"
-  migrationModsSelected: "Используются выбранные локально {count} серверных модов"
-  migrationModsAuto: "Автосинхронизация {count} модов (клиентские пропущены)"
-  migrationConfigsLabel: "Конфиги и настройки"
-  migrationConfigsSummary: "{count} файлов конфига + локальный server.properties"
-  migrationEulaLabel: "Minecraft EULA"
-  migrationEulaAccepted: "Принято локально (применится автоматически)"
-  migrationEulaAuto: "Применяется автоматически при запуске в облаке"
-  migrationIncludeWorldLabel: "Загрузить архив локального мира"
-  localServerWorldChoice: "Локальный мир сервера (server/world · {size})"
-  localSaveWorldChoice: "Сохранение сборки: {name} ({size})"
-  linkExistingAndMigrateAction: "Привязать и перенести"
-  createDialogMigrationNotice: "После создания будет перенесено: {summary}"
-  migrationStepModpack: "Шаг {step}/{total}: Упаковка и синхронизация модов и конфигов..."
-  migrationStepWorld: "Шаг {step}/{total}: Архивирование и загрузка локального мира..."
-  migrationComplete: "Моды и конфиги перенесены! Нажмите «Запустить сервер»."
-  migrationCompleteWithWorld: "Моды, конфиги и мир загружены! Нажмите «Запустить сервер» для игры."
-  startNow: "Запустить сервер"
-  usingLocalModSelection: "Синхронизация по вашему списку из {count} локальных серверных модов"
-  editLocalModSelection: "Изменить список модов"
-  uploadWorld: "Загрузить локальный мир"
-  uploadWorldDialogTitle: "Загрузить локальный мир в облако"
-  uploadWorldDialogDescription: "Выберите мир локального сервера или одиночное сохранение для упаковки (.tar.gz) и загрузки."
-  selectLocalWorldLabel: "Локальный мир"
-  uploadWorldOverwriteWarning: "Загрузка заменит текущий облачный снимок мира при следующем запуске."
-  uploadWorldConfirm: "Упаковать и загрузить"
-  uploadWorldSuccess: "Локальный мир загружен ({size}). Запустите сервер для игры."
-  uploadWorldError: "Не удалось загрузить локальный мир. Попробуйте ещё раз."
-  uploadWorldRequiresStopped: "Остановите сервер перед загрузкой локального мира."
-  uploadWorldExceedsQuota: "Архив мира превышает квоту хранилища этого сервера."
-  uploadWorldRateLimited: "Слишком много попыток загрузки. Подождите немного и повторите."
+    survival: 'Выживание'
+    creative: 'Творческий'
+    adventure: 'Приключение'
+    spectator: 'Наблюдатель'
+  downloadWorld: 'Скачать мир'
+  downloadWorldError: 'Не удалось создать ссылку для скачивания мира.'
+  downloadWorldRateLimited: 'Слишком много запросов на скачивание мира. Подождите несколько минут и повторите попытку.'
+  resetWorld: 'Сбросить мир'
+  resetWorldConfirmTitle: 'Сбросить мир сервера?'
+  resetWorldConfirmBody: 'Это удалит архивный снимок мира для «{name}». При следующем запуске будет создан новый мир.'
+  resetWorldConfirmAction: 'Сбросить мир'
+  resetWorldError: 'Не удалось сбросить мир сервера.'
+  cancelServer: 'Отменить сервер'
+  cancelServerConfirmTitle: 'Отменить этот сервер?'
+  cancelServerConfirmBody: 'Это окончательно отменит «{name}» и остановит регулярное списание базовой платы.'
+  cancelServerConfirmAction: 'Отменить сервер'
+  cancelServerError: 'Не удалось отменить сервер.'
+  skippedClientMods: 'Автоматически исключено {count} клиентских модов: {mods}'
+  moreActions: 'Другие действия'
+  progressStartingTitle: 'Запуск облачного сервера'
+  progressStoppingTitle: 'Остановка и архивация мира'
+  elapsedLabel: 'Прошло {time}'
+  stepProvisionHost: 'Выделение хоста'
+  stepProvisionHostSub: 'Создание контейнера и IP'
+  stepSyncFiles: 'Синхронизация файлов'
+  stepSyncFilesSub: 'Сборка модов и архив мира'
+  stepBootMinecraft: 'Запуск Minecraft'
+  stepBootMinecraftSub: 'Загрузка модов и чанков'
+  stepBindDomain: 'Привязка домена'
+  stepBindDomainSub: 'Обновление DNS-записи'
+  stepSaveWorld: 'Сохранение мира'
+  stepSaveWorldSub: 'Запись чанков и загрузка'
+  stepVerifyArchive: 'Проверка архива'
+  stepVerifyArchiveSub: 'Проверка целостности SHA-256'
+  stepReleaseHost: 'Освобождение хоста'
+  stepReleaseHostSub: 'Удаление облачного контейнера'
+  stepSettleBilling: 'Закрытие биллинга'
+  stepSettleBillingSub: 'Приостановка почасовой оплаты'
+  showDirectIp: 'Резервный IP'
+  hideDirectIp: 'Скрыть IP'
+  addToServersList: 'Добавить в список серверов'
+  inServersList: 'В списке серверов'
+  playAndJoin: 'Играть и войти'
+  metricPlan: 'Тариф'
+  metricPlayers: 'Игроки'
+  noPlayersOnline: 'Нет игроков онлайн'
+  metricOffline: 'Сервер на паузе'
+  metricSession: 'Время сессии'
+  metricPausedBilling: 'Без почасовой оплаты на паузе'
+  metricEstimatedCost: 'Оценка {amount} (вкл. мин. 1 ч)'
+  metricAutoStop: 'Автостоп при простое'
+  idleCountdown: 'Остановка через {time}'
+  idleDisabledSub: 'Только ручная остановка'
+  idleActivePlayersSub: 'Пауза, пока игроки онлайн'
+  idleEmptySub: 'Автоархивация пустого сервера'
+  idleStandbySub: 'Автосохранение без игроков'
+  consoleLiveBadge: 'Онлайн'
+  consoleAutoScroll: 'Переключить автопрокрутку'
+  modpackCardTitle: 'Сборка модов и архив мира'
+  cloudRuntimeLabel: 'Развёрнуто на сервере'
+  localInstanceLabel: 'Локальный экземпляр'
+  notDeployedYet: 'Ещё не развёрнуто'
+  localModsCount: 'Включено модов: {count}'
+  deployBeforeStartHint: 'Разверните сборку этого экземпляра перед запуском, чтобы моды на сервере совпадали с клиентом.'
+  runtimeMismatchHint: 'Облачная среда ({cloud}) отличается от локального экземпляра ({local}). Разверните повторно для синхронизации.'
+  syncStopFirstHint: 'Остановите сервер перед повторным развёртыванием изменений сборки.'
+  worldArchiveTitle: 'Облачный архив мира'
+  settingsSaved: 'Настройки сервера сохранены.'
+  valuePropAiTroubleshooting: '{count} бесплатных ИИ-диагностик / мес. · без ограничений по сообщениям · сверх лимита с баланса'
+  quickDiagLabel: 'Быстрая ИИ-диагностика:'
+  quickDiagStartFailed: 'Не запускается'
+  quickDiagCrash: 'Краш сервера'
+  quickDiagLagConnection: 'Лаги / Подключение'
+  quickDiagDiagnoseError: 'Диагностика с ИИ'
+  insufficientBalanceError: 'Insufficient balance to start this server. Please add funds first.'
+  topUpNow: 'Top up now'
+  starterPackWaitingTitle: 'Waiting for Waffo payment...'
+  starterPackWaitingHint: 'Complete checkout in your browser. Your server will be created automatically once payment settles.'
+  starterPackReopenCheckout: 'Re-open Checkout'
+  starterPackModeHint: 'Paying via one-step Waffo Starter Pack'
+  walletModeHint: 'Paying from wallet balance ({balance})'
+  useWalletBalance: 'Pay from wallet'
+  useStarterPack: 'Use Starter Pack'
+  starterPackTitle: 'One-Step Starter Pack'
+  starterPackRecommendedBadge: 'Recommended'
+  starterPackDescription: 'Includes your first month base fee plus runtime credit so you can start playing immediately.'
+  starterPackTotalShort: 'Total {total}'
+  hoursShort: 'hrs'
+  payAndCreateServer: 'Pay {total} & Create Server'
+  starterPackFailed: 'Starter Pack payment or server provisioning failed. Please try again.'
+  friendPoolLabel: 'Server Friend Pool'
+  friendPoolShort: 'Friend Pool'
+  friendContributionsTotal: '{amount} from {count} chip-ins'
+  shareChipInLink: 'Share Chip-In Link'
+  copyChipInLink: 'Copy Chip-In Link'
+  rotateChipInLink: 'Rotate Link'
+  disableChipInLink: 'Disable Link'
+  enableChipInLink: 'Enable Chip-In Link'
+  fundingShareTitle: 'Friend Chip-In Link'
+  fundingShareDescription: 'Share this link with friends so they can chip in runtime credit directly to this server.'
+  fundingShareDisabledHint: 'Chip-in link is currently disabled. Enable it to generate a shareable link for your friends.'
+  gracePeriodBanner: 'Low balance grace period — server will auto-stop in {countdown}. Add funds or share the chip-in link to keep playing.'
+  pastDueBanner: 'This server is past due. Add funds to your wallet to restore full access.'
+  advancedBadge: 'Дополнительно'
+  localNudgeTitle: 'Локальный сервер готов? Перенесите его в XMCL Together в один клик'
+  localNudgeDescription: 'Перенесите выбранные серверные моды, конфиги и мир прямо в облако — оплата только за время игры, без проброса портов.'
+  localNudgeDescriptionWithAssets: 'Готово к переносу: {assets}. Сохраните все настройки в облаке без повторной настройки.'
+  localNudgeAction: 'Перенести в XMCL Together'
+  migrationModsShort: '{count} серверных модов'
+  migrationConfigsShort: '{count} файлов конфига'
+  migrationLocalWorldShort: 'Локальный мир сервера'
+  migrationCardTitle: 'Локальная конфигурация сервера готова к переносу'
+  migrationReadyBadge: 'Автоперенос'
+  migrationModsLabel: 'Моды и ядро'
+  migrationModsSelected: 'Используются выбранные локально {count} серверных модов'
+  migrationModsAuto: 'Автосинхронизация {count} модов (клиентские пропущены)'
+  migrationConfigsLabel: 'Конфиги и настройки'
+  migrationConfigsSummary: '{count} файлов конфига + локальный server.properties'
+  migrationEulaLabel: 'Minecraft EULA'
+  migrationEulaAccepted: 'Принято локально (применится автоматически)'
+  migrationEulaAuto: 'Применяется автоматически при запуске в облаке'
+  migrationIncludeWorldLabel: 'Загрузить архив локального мира'
+  localServerWorldChoice: 'Локальный мир сервера (server/world · {size})'
+  localSaveWorldChoice: 'Сохранение сборки: {name} ({size})'
+  linkExistingAndMigrateAction: 'Привязать и перенести'
+  createDialogMigrationNotice: 'После создания будет перенесено: {summary}'
+  migrationStepModpack: 'Шаг {step}/{total}: Упаковка и синхронизация модов и конфигов...'
+  migrationStepWorld: 'Шаг {step}/{total}: Архивирование и загрузка локального мира...'
+  migrationComplete: 'Моды и конфиги перенесены! Нажмите «Запустить сервер».'
+  migrationCompleteWithWorld: 'Моды, конфиги и мир загружены! Нажмите «Запустить сервер» для игры.'
+  startNow: 'Запустить сервер'
+  usingLocalModSelection: 'Синхронизация по вашему списку из {count} локальных серверных модов'
+  editLocalModSelection: 'Изменить список модов'
+  uploadWorld: 'Загрузить локальный мир'
+  uploadWorldDialogTitle: 'Загрузить локальный мир в облако'
+  uploadWorldDialogDescription: 'Выберите мир локального сервера или одиночное сохранение для упаковки (.tar.gz) и загрузки.'
+  selectLocalWorldLabel: 'Локальный мир'
+  uploadWorldOverwriteWarning: 'Загрузка заменит текущий облачный снимок мира при следующем запуске.'
+  uploadWorldConfirm: 'Упаковать и загрузить'
+  uploadWorldSuccess: 'Локальный мир загружен ({size}). Запустите сервер для игры.'
+  uploadWorldError: 'Не удалось загрузить локальный мир. Попробуйте ещё раз.'
+  uploadWorldRequiresStopped: 'Остановите сервер перед загрузкой локального мира.'
+  uploadWorldExceedsQuota: 'Архив мира превышает квоту хранилища этого сервера.'
+  uploadWorldRateLimited: 'Слишком много попыток загрузки. Подождите немного и повторите.'
 versionCompatibility:
-  button: "Обновить версию Minecraft"
-  title: "Проверка совместимости с целевой версией MC"
-  targetVersion: "Целевая версия Minecraft"
-  check: "Проверить"
-  checking: "Проверка совместимости..."
-  includeDisabled: "Включить отключённые элементы"
-  loaderAvailable: "{loader} {version} поддерживает {minecraft}"
-  loaderUnavailable: "{loader} пока недоступен для {minecraft}"
-  packCaveat: "Совместимость основана на версиях игры, указанных на Modrinth / CurseForge. Некоторые ресурспаки или шейдеры без указания минорной версии могут всё равно работать."
-  empty: "Нет элементов, соответствующих фильтру."
-  hint: "Выберите целевую версию Minecraft и нажмите «Проверить» для предварительной оценки совместимости."
-  applyVersion: "Применить к настройкам версии"
+  button: 'Обновить версию Minecraft'
+  title: 'Проверка совместимости с целевой версией MC'
+  targetVersion: 'Целевая версия Minecraft'
+  check: 'Проверить'
+  checking: 'Проверка совместимости...'
+  includeDisabled: 'Включить отключённые элементы'
+  loaderAvailable: '{loader} {version} поддерживает {minecraft}'
+  loaderUnavailable: '{loader} пока недоступен для {minecraft}'
+  packCaveat: 'Совместимость основана на версиях игры, указанных на Modrinth / CurseForge. Некоторые ресурспаки или шейдеры без указания минорной версии могут всё равно работать.'
+  empty: 'Нет элементов, соответствующих фильтру.'
+  hint: 'Выберите целевую версию Minecraft и нажмите «Проверить» для предварительной оценки совместимости.'
+  applyVersion: 'Применить к настройкам версии'
   status:
-    all: "Все"
-    compatible: "Совместим"
-    upgradable: "Есть обновление"
-    incompatible: "Несовместим"
-    unknown: "Неизвестный источник"
+    all: 'Все'
+    compatible: 'Совместим'
+    upgradable: 'Есть обновление'
+    incompatible: 'Несовместим'
+    unknown: 'Неизвестный источник'
 
 forgeZip:
-  enable: "Индексировать ZIP-пакеты ресурсов"
-  description: "При следующем запуске Java-агент создаст индекс в памяти для ускорения поиска ресурсов."
-  unsupported: "Требуется {loader} для Minecraft {versions}"
+  enable: 'Индексировать ZIP-пакеты ресурсов'
+  description: 'При следующем запуске Java-агент создаст индекс в памяти для ускорения поиска ресурсов.'
+  unsupported: 'Требуется {loader} для Minecraft {versions}'
 
 sandboxFallback:
   title: 'Песочница процесса недоступна'
@@ -3054,3 +3209,12 @@ sandboxFallback:
   question: 'Продолжить запуск без песочницы?'
   launch: 'Запустить без песочницы'
   cancel: 'Отмена'
+
+importServerModpack:
+  name: Импортировать серверную сборку модов
+  fromFileSubtitle: 'Выберите .zip-файл сервера'
+  unsupportedSource: 'Этот источник не поддерживает импорт серверных пакетов.'
+
+notifier:
+  more: '{count} дополнительных уведомлений'
+  clearAll: 'Очистить всё'

@@ -222,6 +222,13 @@ async function query(
     channel.once('error', reject)
     try {
       channel.send(new Ping())
+      // A server can accept the connection and answer the status query but
+      // never send the Pong back (e.g. mid-startup handshake chaos on modded
+      // servers). Without this cap the query hangs forever, deadlocking every
+      // caller that polls it — like the dedicated-server readiness probe.
+      setTimeout(() => {
+        reject(new Error('Timeout'))
+      }, timeout * 10)
     } catch (e) {
       reject(e)
     }

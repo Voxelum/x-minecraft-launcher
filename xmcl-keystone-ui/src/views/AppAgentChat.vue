@@ -821,7 +821,8 @@ watch([transcriptItems, events, confirmationShown, displayError], async () => {
 .agent-disabled-card,
 .agent-live-card {
   border: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.16));
-  border-radius: 8px;
+  /* Match the omnidialog input card so the stacked surfaces share corners. */
+  border-radius: 18px;
   background: rgb(var(--v-theme-surface));
   box-shadow: 0 6px 20px rgb(0 0 0 / 0.22);
 }

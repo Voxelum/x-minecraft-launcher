@@ -1,4 +1,7 @@
 import { expect, it, vi } from 'vitest'
+import { lstat, mkdir, mkdtemp, rm } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 
 vi.mock('~/app', () => ({ kGameDataPath: Symbol('gameDataPath') }))
 vi.mock('~/instance', () => ({ InstanceService: class {} }))
@@ -17,6 +20,36 @@ import type { JavaRecord } from '@xmcl/runtime-api'
 import { JavaService } from '~/java'
 import { LaunchService } from '~/launch'
 import { pluginLaunchPrecheck } from './pluginLaunchPrecheck'
+
+it('does not link shared libraries or versions into standalone server instances', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'xmcl-server-links-'))
+  try {
+    let added: ((instance: { edition: string; instanceType: string; path: string }) => void) | undefined
+    const getPath = vi.fn((folder: string) => join(root, 'shared', folder))
+    const app = {
+      registry: {
+        get: async (key: unknown) => key === LaunchService
+          ? { registerMiddleware: vi.fn() }
+          : key === kGameDataPath
+            ? getPath
+            : { state: { subscribe: (_event: string, callback: NonNullable<typeof added>) => { added = callback } } },
+      },
+      getLogger: () => ({ error: vi.fn() }),
+    }
+    await pluginLaunchPrecheck(app as never, {} as never)
+    await vi.waitFor(() => expect(added).toBeDefined())
+    added!({ edition: 'java', instanceType: 'serverInstance', path: join(root, 'server') })
+    expect(getPath).not.toHaveBeenCalled()
+    await mkdir(join(root, 'client'))
+    added!({ edition: 'java', instanceType: 'clientInstance', path: join(root, 'client') })
+    await vi.waitFor(async () => {
+      expect((await lstat(join(root, 'client', 'libraries'))).isSymbolicLink()).toBe(true)
+      expect((await lstat(join(root, 'client', 'versions'))).isSymbolicLink()).toBe(true)
+    })
+  } finally {
+    await rm(root, { recursive: true, force: true })
+  }
+})
 
 async function setupPrecheck(java: { resolveJava: ReturnType<typeof vi.fn>; removeJava: ReturnType<typeof vi.fn>; validateJavaPath?: ReturnType<typeof vi.fn>; state: { all: JavaRecord[] } }) {
   const install = vi.fn()

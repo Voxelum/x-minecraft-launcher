@@ -1,6 +1,7 @@
 import { getRestoreGate } from '~/infra/restoreGate'
 import { InstanceLogServiceKey, type InstanceLogService as IInstanceLogService } from '@xmcl/runtime-api'
-import { readFile, unlink } from 'fs-extra'
+import { existsSync, readFile, unlink } from 'fs-extra'
+import { serverLogCandidates } from './instanceLogPaths'
 import { isAbsolute, join } from 'path'
 import { Inject, LauncherAppKey } from '~/app'
 import { kEncodingWorker, type EncodingWorker } from '~/encoding'
@@ -79,18 +80,19 @@ export class InstanceLogService extends AbstractService implements IInstanceLogS
    */
   @Singleton(name => name)
   async getServerLogContent(instancePath: string, name: string) {
-    try {
-      const filePath = join(instancePath, 'server', 'logs', name)
-      let buf: any = await readFile(filePath)
-      if (name.endsWith('.gz')) {
-        buf = await gunzip(buf)
+    for (const filePath of serverLogCandidates(instancePath, name)) {
+      try {
+        let buf: any = await readFile(filePath)
+        if (name.endsWith('.gz')) {
+          buf = await gunzip(buf)
+        }
+        const encoding = await this.encoder.guessEncodingByBuffer(buf as any).catch(e => undefined)
+        return await this.encoder.decode(buf as any, encoding || UTF8)
+      } catch (e) {
+        // Fall through to the next known server layout.
       }
-      const encoding = await this.encoder.guessEncodingByBuffer(buf as any).catch(e => undefined)
-      const result = await this.encoder.decode(buf as any, encoding || UTF8)
-      return result
-    } catch (e) {
-      return ''
     }
+    return ''
   }
 
   /**
@@ -98,7 +100,8 @@ export class InstanceLogService extends AbstractService implements IInstanceLogS
    * @param name The log file name
    */
   showServerLog(instancePath: string, name: string) {
-    const filePath = join(instancePath, 'server', 'logs', name)
+    const candidates = serverLogCandidates(instancePath, name)
+    const filePath = candidates.find((candidate) => existsSync(candidate)) ?? candidates[0]
     this.app.shell.showItemInFolder(filePath)
   }
 

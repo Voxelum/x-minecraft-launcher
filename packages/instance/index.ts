@@ -1,6 +1,7 @@
 // Core types and interfaces
 export * from './instance'
 export * from './client_data'
+export * from './server_instance'
 export * from './edit'
 export * from './create'
 export * from './files'

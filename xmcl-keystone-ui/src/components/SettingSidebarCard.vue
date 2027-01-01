@@ -388,7 +388,18 @@
               {{ section.title }}
             </div>
 
-            <div class="flex flex-col gap-1.5">
+            <div
+              v-if="section.items.length === 0"
+              class="text-caption sidebar-muted px-1 py-2"
+            >
+              {{
+                section.key === 'middle'
+                  ? t('setting.sidebarSectionEmptyTools', { tab: t('setting.sidebarTabTools') })
+                  : t('setting.sidebarSectionEmpty')
+              }}
+            </div>
+
+            <div v-else class="flex flex-col gap-1.5">
               <div
                 v-for="(id, idx) in section.items"
                 :key="id"
@@ -826,9 +837,13 @@ onBeforeUnmount(() => {
 
 .sidebar-control-row {
   border-radius: var(--card-item-radius);
-  background: var(--card-row-bg);
+  background: var(--panel-bg);
   border: var(--card-row-border);
   transition: border-color 0.2s ease, background-color 0.15s ease;
+}
+
+.surface-card-row {
+  background: var(--panel-bg);
 }
 
 .tool-card--active {

@@ -163,11 +163,16 @@
           </div>
         </div>
         <div
-          v-if="autoBackupConfig?.lastError"
+          v-if="hasServerSelection || autoBackupConfig?.lastError"
           class="text-caption text-error mt-2 px-1 d-flex align-center gap-1"
+          role="alert"
         >
           <v-icon size="14" color="error">error_outline</v-icon>
-          <span>{{ autoBackupConfig.lastError }}</span>
+          <span>{{ hasServerSelection || autoBackupConfig?.lastError === BACKUP_SERVER_UNSUPPORTED
+            ? t('backup.serverUnsupported') : autoBackupConfig?.lastError }}</span>
+          <v-btn v-if="hasServerSelection" variant="text" size="small" @click="clearSelectedInstances">
+            {{ t('backup.deselectAll') }}
+          </v-btn>
         </div>
       </div>
 
@@ -535,7 +540,7 @@ import { kInstances } from '@/composables/instances'
 import { injection } from '@/util/inject'
 import { useService } from '@/composables/service'
 import { BuiltinImages } from '@/constant'
-import { BaseServiceKey, type AutoBackupConfig } from '@xmcl/runtime-api'
+import { BACKUP_SERVER_UNSUPPORTED, BaseServiceKey, type AutoBackupConfig } from '@xmcl/runtime-api'
 import { getLocalDateString } from '@/util/date'
 
 const { t } = useI18n()
@@ -562,7 +567,10 @@ onMounted(() => {
   loadAutoBackupState()
 })
 
-const validInstances = computed(() => instances.value.filter((i) => i.edition !== 'bedrock'))
+const validInstances = computed(() => instances.value.filter(i => i.edition !== 'bedrock' && i.instanceType !== 'serverInstance'))
+const hasServerSelection = computed(() => instances.value.some(i =>
+  i.instanceType === 'serverInstance' && isInstanceSelected(i.path),
+))
 
 const filteredInstances = computed(() => {
   const q = instanceSearch.value?.trim().toLowerCase()
@@ -580,7 +588,7 @@ const selectedInstancesCount = computed(() => {
 })
 
 const canRunAutoBackupNow = computed(() => {
-  if (isAutoBackupRunning.value) return false
+  if (isAutoBackupRunning.value || hasServerSelection.value) return false
   return selectedInstancesCount.value > 0 || !!autoBackupConfig.value?.includeSettings
 })
 
@@ -661,8 +669,8 @@ async function clearSelectedInstances() {
 async function onToggleAutoBackup(val: boolean | null) {
   const enabled = !!val
   const patch: Partial<AutoBackupConfig> = { enabled }
-  // Automatically select active Java instance if enabling when 0 instances are selected
-  if (enabled && selectedInstancesCount.value === 0 && validInstances.value.length > 0) {
+  // Only seed a known empty selection, never replace an unloaded or hidden legacy selection.
+  if (enabled && autoBackupConfig.value?.instancePaths.length === 0 && validInstances.value.length > 0) {
     const activeValid = validInstances.value.find((i) => i.path === selectedInstance.value)
     patch.instancePaths = [activeValid ? activeValid.path : validInstances.value[0].path]
   }
@@ -767,6 +775,10 @@ function formatSize(bytes: number): string {
 .instance-tile--selected {
   background-color: rgba(var(--v-theme-primary), 0.1);
   border-color: rgba(var(--v-theme-primary), 0.45);
+}
+.instance-tile :deep(.v-selection-control),
+.content-option-tile :deep(.v-selection-control) {
+  flex-grow: 0;
 }
 .loader-chip {
   height: 18px !important;

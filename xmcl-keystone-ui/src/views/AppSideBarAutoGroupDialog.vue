@@ -117,6 +117,7 @@ function onUngroupNow() {
           icon
           size="small"
           variant="text"
+          rounded="pill"
           :aria-label="t('shared.close')"
           class="text-[rgba(var(--v-theme-on-surface),0.5)] hover:text-[rgb(var(--v-theme-on-surface))]"
           @click="isShown = false"

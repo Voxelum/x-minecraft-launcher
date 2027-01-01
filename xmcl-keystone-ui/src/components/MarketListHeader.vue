@@ -26,7 +26,7 @@
         :width="headerWidth"
       />
       <v-btn
-        v-shared-tooltip="() => t('mod.denseView')"
+        v-shared-tooltip="() => dense ? t('mod.comfortableView') : t('mod.denseView')"
         icon
         variant="text"
         density="comfortable"
@@ -91,5 +91,7 @@ const { t } = useI18n()
 }
 .market-list-header__count-total {
   margin-left: 4px;
+  display: inline-block;
+  vertical-align: middle;
 }
 </style>

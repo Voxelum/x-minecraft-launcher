@@ -9,14 +9,15 @@
     <v-btn
       v-shared-tooltip.left="() => t('save.showDirectory')"
       icon
-      variant="text"
-      large
+      variant="outlined"
+      class="directory-button"
       @click="showDirectory(path)"
     >
       <v-icon>folder</v-icon>
     </v-btn>
   </div>
 </template>
+
 <script lang="ts" setup>
 import { useService } from '@/composables'
 import { kInstance } from '@/composables/instance'
@@ -50,5 +51,10 @@ const { t } = useI18n()
 .dark .VPSwitchAppearance :deep(.check) {
   /*rtl:ignore*/
   transform: translateX(28px);
+}
+
+.directory-button {
+  -webkit-backdrop-filter: blur(var(--surface-blur));
+  backdrop-filter: blur(var(--surface-blur));
 }
 </style>

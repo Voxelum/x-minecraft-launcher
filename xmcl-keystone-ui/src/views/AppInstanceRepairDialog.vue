@@ -707,6 +707,7 @@ async function copyDiagnosticReport() {
           icon="close"
           variant="text"
           size="small"
+          rounded="pill"
           :disabled="repairing"
           :aria-label="t('shared.close')"
           @click="isShown = false"

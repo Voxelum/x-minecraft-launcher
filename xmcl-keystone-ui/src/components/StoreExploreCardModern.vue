@@ -18,6 +18,7 @@
     <div class="explore-card__media aspect-[16/9] relative overflow-hidden">
       <Transition name="fade">
         <img
+          v-if="imgSrc"
           :key="imgSrc"
           :src="imgSrc"
           class="explore-card__img w-full h-full object-cover"
@@ -62,10 +63,15 @@
       <!-- Header row: floating avatar + title/author inline -->
       <div class="flex items-center gap-3">
         <img
-          :src="resolveImage(value.iconUrl)"
+          v-if="avatarSrc"
+          :src="avatarSrc"
           @error="onImageError"
           class="explore-card__avatar w-12 h-12 rounded-xl object-cover bg-surface-variant shrink-0"
         />
+        <div
+          v-else
+          class="explore-card__avatar w-12 h-12 rounded-xl bg-surface-variant shrink-0"
+        ></div>
         <div class="overflow-hidden min-w-0 flex-1">
           <h3
             v-shared-tooltip="value.localizedTitle || value.title"
@@ -138,6 +144,8 @@ watch(hover, (isHovering) => {
 })
 
 const { resolveImage, onImageError } = useStoreCardImages(() => props.value.imageFallbacks)
+
+const avatarSrc = computed(() => resolveImage(props.value.iconUrl))
 
 const imgSrc = computed(() => {
   if (props.value.gallery && props.value.gallery.length > 0) {

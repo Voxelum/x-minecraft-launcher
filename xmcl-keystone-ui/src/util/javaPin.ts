@@ -4,23 +4,17 @@ import type { JavaRecord } from '@xmcl/runtime-api'
  * Decide what to write into `instance.java` when the user clicks an entry
  * in the Java picker.
  *
- * The two cases that must NOT pin a concrete path:
- *  1. The "Auto" sentinel (empty path).
- *  2. The user is in auto mode and re-selects the JDK the auto resolver is
- *     already using. Pinning here is a footgun: if that JDK is later
- *     uninstalled the user thinks they're still on auto and is surprised
- *     when nothing falls back.
+ * The "Auto" sentinel (empty path) — or a missing record — means "clear the
+ * pin / stay on auto". Any concrete JDK entry pins that exact path, including
+ * the one the auto resolver currently picks: explicitly selecting the
+ * auto-allocated JDK is a legitimate user choice that freezes the current
+ * behavior against later launcher-side changes.
  *
  * Returns `undefined` to mean "clear the pin / stay on auto", or a string
  * path to write.
  */
-export function resolvePinChoice(
-  value: JavaRecord | undefined,
-  isAuto: boolean,
-  autoResolvedPath: string | undefined,
-): string | undefined {
+export function resolvePinChoice(value: JavaRecord | undefined): string | undefined {
   if (!value || value.path === '') return undefined
-  if (isAuto && autoResolvedPath && value.path === autoResolvedPath) return undefined
   return value.path
 }
 

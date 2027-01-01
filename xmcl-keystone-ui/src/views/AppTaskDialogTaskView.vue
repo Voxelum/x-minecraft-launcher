@@ -64,7 +64,7 @@
           </template>
         </div>
       </div>
-      <v-btn icon variant="text" size="small" class="opacity-70 hover:opacity-100" @click="hide">
+      <v-btn icon variant="text" size="small" rounded="pill" class="opacity-70 hover:opacity-100" @click="hide">
         <v-icon size="20">close</v-icon>
       </v-btn>
     </div>

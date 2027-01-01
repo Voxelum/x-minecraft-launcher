@@ -4,6 +4,7 @@
     width="860"
     transition="dialog-transition"
     content-class="elevation-0"
+    :persistent="updating"
   >
     <v-card class="flex max-h-[90vh] flex-col overflow-hidden">
       <!-- Header -->
@@ -25,6 +26,7 @@
         <div v-if="!refreshing && upgrade" class="flex items-center gap-1.5 mr-3">
           <v-chip
             v-if="counts.add > 0"
+            v-shared-tooltip.bottom="t('instanceUpdate.addFilesHint')"
             size="small"
             variant="tonal"
             color="success"
@@ -35,6 +37,7 @@
           </v-chip>
           <v-chip
             v-if="counts.backup > 0"
+            v-shared-tooltip.bottom="t('instanceUpdate.backupFilesHint')"
             size="small"
             variant="tonal"
             color="warning"
@@ -46,6 +49,7 @@
           </v-chip>
           <v-chip
             v-if="counts.remove > 0"
+            v-shared-tooltip.bottom="t('instanceUpdate.removeFilesHint')"
             size="small"
             variant="tonal"
             color="error"
@@ -56,6 +60,7 @@
           </v-chip>
           <v-chip
             v-if="counts.keep > 0"
+            v-shared-tooltip.bottom="t('instanceUpdate.keepFilesHint')"
             size="small"
             variant="tonal"
             color="info"
@@ -65,7 +70,7 @@
             {{ counts.keep }}
           </v-chip>
         </div>
-        <v-btn icon="close" variant="text" size="small" @click="cancel" />
+        <v-btn icon="close" variant="text" size="small" rounded="pill" :disabled="updating" @click="cancel" />
       </div>
 
       <v-divider class="mx-4" />
@@ -112,7 +117,7 @@
           </ul>
         </v-alert>
 
-        <template v-if="upgrade && upgrade.edit">
+        <template v-if="upgrade && upgrade.edit && hasRuntimeSettings">
           <div class="flex items-center gap-2">
             <v-icon size="small" color="primary">tune</v-icon>
             <h3 class="text-base font-medium">{{ t('instanceUpdate.basic') }}</h3>
@@ -204,43 +209,77 @@
             </v-text-field>
           </div>
 
-          <InstanceVersionShiftAlert :old-runtime="oldRuntime" :runtime="runtime" />
+          <InstanceVersionShiftAlert :old-runtime="oldRuntime" :runtime="shiftAlertRuntime" />
 
-          <v-divider class="my-1" />
         </template>
 
-        <div class="flex items-center gap-2">
-          <v-icon size="small" color="primary">folder_open</v-icon>
-          <h3 class="text-base font-medium">{{ t('instanceUpdate.files') }}</h3>
+        <div class="flex flex-col">
+          <div class="flex items-center gap-2">
+            <v-icon size="small" color="primary">folder_open</v-icon>
+            <h3 class="text-base font-medium">{{ t('instanceUpdate.files') }}</h3>
 
-          <div class="ml-2 flex items-center gap-1">
-            <v-chip v-if="counts.add > 0" size="x-small" variant="tonal" color="success" label>
-              <v-icon start size="x-small">add</v-icon>
-              {{ counts.add }}
-            </v-chip>
-            <v-chip v-if="counts.backup > 0" size="x-small" variant="tonal" color="warning" label>
-              <v-icon start size="x-small">restore_page</v-icon>
-              {{ counts.backup }}
-            </v-chip>
-            <v-chip v-if="counts.remove > 0" size="x-small" variant="tonal" color="error" label>
-              <v-icon start size="x-small">delete</v-icon>
-              {{ counts.remove }}
-            </v-chip>
-            <v-chip v-if="counts.keep > 0" size="x-small" variant="tonal" color="info" label>
-              <v-icon start size="x-small">save</v-icon>
-              {{ counts.keep }}
-            </v-chip>
+            <div class="ml-2 flex items-center gap-1">
+              <v-chip
+                v-if="counts.add > 0"
+                v-shared-tooltip.bottom="t('instanceUpdate.addFilesHint')"
+                size="x-small"
+                variant="tonal"
+                color="success"
+                label
+              >
+                <v-icon start size="x-small">add</v-icon>
+                {{ counts.add }}
+              </v-chip>
+              <v-chip
+                v-if="counts.backup > 0"
+                v-shared-tooltip.bottom="t('instanceUpdate.backupFilesHint')"
+                size="x-small"
+                variant="tonal"
+                color="warning"
+                label
+              >
+                <v-icon start size="x-small">restore_page</v-icon>
+                {{ counts.backup }}
+              </v-chip>
+              <v-chip
+                v-if="counts.remove > 0"
+                v-shared-tooltip.bottom="t('instanceUpdate.removeFilesHint')"
+                size="x-small"
+                variant="tonal"
+                color="error"
+                label
+              >
+                <v-icon start size="x-small">delete</v-icon>
+                {{ counts.remove }}
+              </v-chip>
+              <v-chip
+                v-if="counts.keep > 0"
+                v-shared-tooltip.bottom="t('instanceUpdate.keepFilesHint')"
+                size="x-small"
+                variant="tonal"
+                color="info"
+                label
+              >
+                <v-icon start size="x-small">save</v-icon>
+                {{ counts.keep }}
+              </v-chip>
+            </div>
+
+            <v-spacer />
+
+            <v-btn
+              v-shared-tooltip.bottom="() => filterKeep ? t('instanceUpdate.showKeptFiles') : t('instanceUpdate.hideKeptFiles')"
+              :icon="filterKeep ? 'visibility_off' : 'visibility'"
+              class="z-1"
+              size="small"
+              variant="text"
+              @click="filterKeep = !filterKeep"
+            />
           </div>
 
-          <v-spacer />
-
-          <v-btn
-            :icon="filterKeep ? 'visibility_off' : 'visibility'"
-            class="z-1"
-            size="small"
-            variant="text"
-            @click="filterKeep = !filterKeep"
-          />
+          <div class="mt-1 text-caption text-medium-emphasis">
+            {{ t('instanceUpdate.selectionHint') }}
+          </div>
         </div>
 
         <v-checkbox
@@ -278,6 +317,21 @@
                 </v-icon>
                 {{ tOperations[item.data.operation] }}
               </v-chip>
+              <div v-else-if="folderChips(item).length > 0" class="flex items-center gap-1">
+                <v-chip
+                  v-for="chip in folderChips(item)"
+                  :key="chip.key"
+                  v-shared-tooltip.bottom="t(chip.hint)"
+                  size="x-small"
+                  variant="tonal"
+                  :color="chip.color"
+                  label
+                  class="font-semibold"
+                >
+                  <v-icon start size="x-small">{{ chip.icon }}</v-icon>
+                  {{ chip.count }}
+                </v-chip>
+              </div>
             </template>
           </InstanceManifestFileTree>
         </div>
@@ -316,10 +370,10 @@
           size="large"
           rounded="pill"
           class="font-semibold px-6"
-          :loading="refreshing"
-          :disabled="!upgrade"
+          :loading="refreshing || updating"
+          :disabled="!upgrade || updating"
           prepend-icon="file_download"
-          @click="confirm"
+          @click="onConfirmClick"
         >
           {{ t('instanceUpdate.update') }}
         </v-btn>
@@ -333,15 +387,18 @@ import ErrorView from '@/components/ErrorView.vue'
 import Hint from '@/components/Hint.vue'
 import InstanceManifestFileTree from '@/components/InstanceManifestFileTree.vue'
 import InstanceVersionShiftAlert from '@/components/InstanceVersionShiftAlert.vue'
-import { useRefreshable, useService } from '@/composables'
+import { useService } from '@/composables'
+import { useInstanceRequest } from '@/composables/instanceRequest'
 import { kInstance } from '@/composables/instance'
 import { InstanceFileNode, provideFileNodes } from '@/composables/instanceFileNodeData'
 import { InstanceInstallDialog, InstanceInstallOptions } from '@/composables/instanceUpdate'
 import { mergeRuntimePatch } from '@/composables/modLoaderUpgrade'
+import { instanceModpackVersionBus } from '@/composables/modpackVersionSuffix'
 import { kInstanceVersionInstall } from '@/composables/instanceVersionInstall'
 import { kInstances } from '@/composables/instances'
 import { kJavaContext } from '@/composables/java'
 import { useVuetifyColor } from '@/composables/vuetify'
+import { vSharedTooltip } from '@/directives/sharedTooltip'
 import { basename } from '@/util/basename'
 import { getFTBTemplateAndFile } from '@/util/ftb'
 import { injection } from '@/util/inject'
@@ -351,8 +408,10 @@ import {
   InstallInstanceOptions,
   InstanceFileUpdate,
   InstanceInstallServiceKey,
+  InstanceModpackMetadataSchema,
   InstanceServiceKey,
   ModpackServiceKey,
+  serverPackTarget,
   waitModpackFiles,
 } from '@xmcl/runtime-api'
 import { useDialog } from '../composables/dialog'
@@ -361,6 +420,10 @@ import { BuiltinImages } from '../constant'
 const selected = ref([] as string[])
 const preserveClientData = ref(true)
 const search = ref('')
+// Server in-place updates report no progress of their own, so the confirmation
+// window stays open and busy until updateServerInstance settles instead of
+// closing eagerly and leaving the user with no feedback.
+const updating = ref(false)
 // Use shallowRef so the underlying installation payload (which is sent over
 // Electron IPC and must be structured-cloneable) is not wrapped in a deep
 // reactive Proxy. A reactive Proxy throws "An object could not be cloned"
@@ -397,25 +460,21 @@ watch(preserveClientData, (preserve) => {
   }
 })
 
-const { refresh, refreshing, error } = useRefreshable<InstanceInstallOptions>(async (param) => {
-  if (!param) {
-    return
-  }
-
-  preserveClientData.value = true
-  const upgradeValue = await getUpgradeValueFromParam(param)
-  const updateDelta = await previewInstanceFiles(upgradeValue.installation)
-  upgrade.value = {
-    ...upgradeValue,
-    delta: updateDelta,
-  }
+const { pending: refreshing, run: preview, invalidate } = useInstanceRequest()
+const error = shallowRef<unknown>()
+function acceptPreview(param: InstanceInstallOptions, upgradeValue: UpgradeValueType) {
+  const updateDelta = upgradeValue.delta
+  upgrade.value = upgradeValue
   if (selectable.value) {
     const selectedSet = new Set(upgradeValue.installation.files.map((f) => f.path))
-    if ('oldFiles' in upgradeValue.installation) {
+    // Server updates diff against the recorded emitted manifest: pristine
+    // removals are pre-selected (the pack no longer ships them, e.g. configs
+    // that must regenerate), user-edited ones (backup-remove) are not.
+    if ('oldFiles' in upgradeValue.installation && param.type !== 'server-pack') {
       for (const f of upgradeValue.installation.oldFiles) selectedSet.add(f.path)
     }
     for (const u of updateDelta) {
-      if (u.operation === 'remove' || u.operation === 'backup-remove') {
+      if (u.operation === 'remove' || (u.operation === 'backup-remove' && param.type !== 'server-pack')) {
         selectedSet.add(u.file.path)
       }
     }
@@ -427,19 +486,9 @@ const { refresh, refreshing, error } = useRefreshable<InstanceInstallOptions>(as
         ? [...selectedSet].filter((p) => !protectedSet.has(p))
         : [...selectedSet]
   }
-})
+}
 
-const { isShown } = useDialog(
-  InstanceInstallDialog,
-  (parm) => {
-    refresh(parm)
-  },
-  () => {
-    upgrade.value = undefined
-  },
-)
-
-const { openModpack } = useService(ModpackServiceKey)
+const { openModpack, previewServerPackUpdate, updateServerInstance } = useService(ModpackServiceKey)
 const {
   applyInstanceInstallManifest,
   getInstanceInstallManifest,
@@ -458,6 +507,12 @@ type UpgradeValueType = {
   edit?: EditInstanceOptions
   installation: InstallInstanceOptions
   delta: InstanceFileUpdate[]
+  /**
+   * Server in-place update context: confirm applies the window's selection
+   * through updateServerInstance instead of the install-manifest flow.
+   */
+  serverUpdate?: Extract<InstanceInstallOptions, { type: 'server-pack' }>
+  packManifestVersion?: string
   incompatible?: Array<{ id: string; name: string }>
 }
 
@@ -474,16 +529,29 @@ const tOperations = computed(
 
 const { getColorCode } = useVuetifyColor()
 const runtime = computed(() => upgrade.value?.edit?.runtime || ({} as Record<string, string>))
+// The Setting Update block only renders version/loader fields (and the shift
+// alert reads the same patch); without any of them -- e.g. server-pack updates,
+// which never patch the runtime -- the section degenerates to a lone static
+// Minecraft label, so hide it entirely.
+const RUNTIME_SETTING_KEYS = ['minecraft', 'forge', 'neoForged', 'fabricLoader', 'quiltLoader', 'optifine'] as const
+const hasRuntimeSettings = computed(() => RUNTIME_SETTING_KEYS.some((key) => runtime.value[key]))
 
-const getVersionString = (oldVersion?: string, newVersion?: string) =>
-  oldVersion !== newVersion ? `${oldVersion} -> ${newVersion}` : newVersion
+const getVersionString = (oldVersion?: string, newVersion?: string) => {
+  // No runtime patch in the edit payload (e.g. server pack updates): show
+  // the current version alone instead of an "-> undefined" shift.
+  if (newVersion === undefined) return oldVersion
+  return oldVersion !== newVersion ? `${oldVersion} -> ${newVersion}` : newVersion
+}
 
 const cOperations = {
   add: 'success',
   remove: 'error',
   keep: 'info',
-  'backup-add': 'success-darken-1',
-  'backup-remove': 'error-lighten-1',
+  // Both backup operations share the header's amber backup color: the theme
+  // palette has no darken/lighten shades, and the row chips should sum up to
+  // the header counts (add/backup/remove/keep).
+  'backup-add': 'warning',
+  'backup-remove': 'warning',
 } as Record<string, string>
 
 const iOperations = {
@@ -493,6 +561,43 @@ const iOperations = {
   'backup-add': 'restore_page',
   'backup-remove': 'restore_page',
 } as Record<string, string>
+
+// Folder rows aggregate the changes underneath them, so a collapsed tree still
+// shows which folders carry adds, backups or removals. Kept files are not
+// changes, so they never contribute a folder chip.
+const folderChipSpecs = [
+  { key: 'add', color: 'success', icon: 'add', hint: 'instanceUpdate.addFilesHint' },
+  { key: 'backup', color: 'warning', icon: 'restore_page', hint: 'instanceUpdate.backupFilesHint' },
+  { key: 'remove', color: 'error', icon: 'delete', hint: 'instanceUpdate.removeFilesHint' },
+] as const
+
+const folderCounts = computed(() => {
+  const delta = upgrade.value?.delta
+  const result = new Map<string, Record<string, number>>()
+  if (!delta) return result
+  for (const u of delta) {
+    const op = u.operation
+    if (op === 'keep') continue
+    const group = op === 'backup-add' || op === 'backup-remove' ? 'backup' : op
+    const parts = u.file.path.split('/')
+    for (let i = 1; i < parts.length; i++) {
+      const folder = parts.slice(0, i).join('/')
+      let entry = result.get(folder)
+      if (!entry) {
+        entry = { add: 0, backup: 0, remove: 0 }
+        result.set(folder, entry)
+      }
+      entry[group]++
+    }
+  }
+  return result
+})
+
+const folderChips = (node: InstanceFileNode<any>) => {
+  const counts = folderCounts.value.get(node.path)
+  if (!counts) return []
+  return folderChipSpecs.filter((spec) => counts[spec.key] > 0).map((spec) => ({ ...spec, count: counts[spec.key] }))
+}
 
 type FileOperationNode = InstanceFileNode<{ operation: InstanceFileUpdate['operation'] }>
 
@@ -547,9 +652,36 @@ watch(
   },
   { immediate: true },
 )
-provideFileNodes(fileNodes)
+const { nodes: fileTreeNodes } = provideFileNodes(fileNodes)
 
-const { runtime: currentRuntime, path: instancePath } = injection(kInstance)
+// Folder rows carry the same operation colors as file rows: the severest
+// operation inside wins (remove > backup > add); folders that only keep
+// files stay neutral. Painted after the tree rebuilds so the flattened
+// rows pick the style up in the same flush.
+watch(fileTreeNodes, (nodes) => {
+  const walk = (list: InstanceFileNode<any>[]) => {
+    for (const node of list) {
+      if (!node.children) continue
+      const counts = folderCounts.value.get(node.path)
+      const op =
+        counts && counts.remove > 0
+          ? 'remove'
+          : counts && counts.backup > 0
+            ? 'backup-add'
+            : counts && counts.add > 0
+              ? 'add'
+              : undefined
+      node.style = op ? { color: getColorCode(cOperations[op]) } : {}
+      walk(node.children)
+    }
+  }
+  walk(nodes)
+})
+
+const { instance: currentInstance, runtime: currentRuntime, path: instancePath } = injection(kInstance)
+function matchesTarget(param: NonNullable<UpgradeValueType['serverUpdate']>) {
+  return !!param.expectedTarget && param.instancePath === instancePath.value && serverPackTarget(currentInstance.value) === param.expectedTarget
+}
 const targetInstancePath = computed(() => upgrade.value?.installation.path || instancePath.value)
 const oldRuntime = computed(() => {
   const target = instances.value.find((i) => i.path === targetInstancePath.value)
@@ -560,7 +692,22 @@ const { all: javas } = injection(kJavaContext)
 
 async function getUpgradeValueFromParam(
   param: InstanceInstallOptions,
-): Promise<Omit<UpgradeValueType, 'delta'>> {
+): Promise<Omit<UpgradeValueType, 'delta'> & { delta?: InstanceFileUpdate[] }> {
+  if (param.type === 'server-pack') {
+    const plan = await previewServerPackUpdate(param.archive, param.instancePath, {
+      expectedTarget: param.expectedTarget,
+      modrinth: param.modrinth,
+    })
+    return markRaw({
+      installation: {
+        path: param.instancePath,
+        oldFiles: plan.oldFiles,
+        files: plan.files,
+      },
+      delta: plan.delta,
+      serverUpdate: param,
+    })
+  }
   if (param.type === 'ftb') {
     const oldManifest = param.oldManifest
     const newManifest = param.newManifest
@@ -591,6 +738,7 @@ async function getUpgradeValueFromParam(
     const config = state.config
 
     return markRaw({
+      packManifestVersion: state.manifestVersion,
       edit: config,
       installation: {
         path: instancePath,
@@ -621,6 +769,7 @@ async function getUpgradeValueFromParam(
           })
 
     return markRaw({
+      packManifestVersion: state.manifestVersion,
       edit: {
         ...config,
         upstream: resolvedUpstream,
@@ -674,41 +823,95 @@ const selectable = computed(() => {
   return true
 })
 
+// Without a runtime patch in the edit payload there is no "new" runtime to
+// compare against; comparing the target instance to itself keeps the shift
+// alert silent instead of claiming every loader was removed. Server pack
+// updates never patch the instance runtime, so they hit this path.
+const shiftAlertRuntime = computed(() => upgrade.value?.edit?.runtime ?? oldRuntime.value)
+
 const confirm = async () => {
   const up = upgrade.value
   if (!up) {
     return
   }
   const { edit: instance, installation } = up
-  isShown.value = false
   const selectedPath = selected.value
-  const path = installation.path || instancePath.value
+  const path = up.serverUpdate ? up.serverUpdate.instancePath : installation.path || instancePath.value
+  if (up.serverUpdate) {
+    if (parameter.value !== up.serverUpdate || !matchesTarget(up.serverUpdate)) return
+  } else {
+    isShown.value = false
+  }
   try {
-    if (selectable.value) {
+    if (up.serverUpdate) {
+      // Server in-place update: the selection maps to removals to delete
+      // (pristine candidates pre-selected, edited ones opt-in) and pack
+      // entries to skip; anything outside the recorded manifest stays.
       const selectedSet = new Set(selectedPath)
-      if ('oldFiles' in installation) {
-        installation.oldFiles = installation.oldFiles.filter((f) => selectedSet.has(f.path))
-        installation.files = installation.files.filter((f) => selectedSet.has(f.path))
-      } else {
-        const excludePaths = up.delta
-          .filter((u) => u.operation !== 'keep' && !selectedSet.has(u.file.path))
-          .map((u) => u.file.path)
-        if (excludePaths.length > 0) {
-          installation.excludePaths = excludePaths
+      const removePaths = up.delta
+        .filter((u) => (u.operation === 'remove' || u.operation === 'backup-remove') && selectedSet.has(u.file.path))
+        .map((u) => u.file.path)
+      const excludePaths = up.delta
+        .filter((u) => (u.operation === 'add' || u.operation === 'backup-add') && !selectedSet.has(u.file.path))
+        .map((u) => u.file.path)
+      await updateServerInstance(up.serverUpdate.archive, path, {
+        expectedTarget: up.serverUpdate.expectedTarget,
+        version: up.serverUpdate.version,
+        modrinth: up.serverUpdate.modrinth,
+        removePaths,
+        excludePaths,
+      })
+      // A selection change after confirm cannot redirect bookkeeping to another server.
+      // The runtime already recorded the server files; don't run client metadata edits.
+      if (serverPackTarget(instances.value.find(i => i.path === path)) !== up.serverUpdate.expectedTarget) return
+      await edit({ instancePath: path, upstream: up.serverUpdate.upstream })
+      instanceModpackVersionBus.emit(path)
+      return
+    } else {
+      if (selectable.value) {
+        const selectedSet = new Set(selectedPath)
+        if ('oldFiles' in installation) {
+          installation.oldFiles = installation.oldFiles.filter((f) => selectedSet.has(f.path))
+          installation.files = installation.files.filter((f) => selectedSet.has(f.path))
+        } else {
+          const excludePaths = up.delta
+            .filter((u) => u.operation !== 'keep' && !selectedSet.has(u.file.path))
+            .map((u) => u.file.path)
+          if (excludePaths.length > 0) {
+            installation.excludePaths = excludePaths
+          }
         }
       }
-    }
-    if ('oldFiles' in installation) {
-      await setInstanceInstallManifest(installation)
-      await applyInstanceInstallManifest(installation.path, installation.id)
-    } else {
-      await installInstanceFiles(installation)
+      if ('oldFiles' in installation) {
+        await setInstanceInstallManifest(installation)
+        await applyInstanceInstallManifest(installation.path, installation.id)
+      } else {
+        await installInstanceFiles(installation)
+      }
     }
   } catch (e) {
     Object.assign(e as any, {
       instanceInstallErrorId: installation.id,
     })
     throw e
+  }
+  // This dialog installs the new pack files directly, bypassing
+  // importModpack's version recording; refresh the recorded pack version
+  // from the source manifest so the " - version" suffix follows updates.
+  const manifestVersion = up.packManifestVersion
+  if (manifestVersion) {
+    try {
+      const metadata = await getInstanceModpackMetadata(path)
+      if (metadata?.modpackVersion !== manifestVersion) {
+        await setInstanceModpackMetadata(path, {
+          ...(metadata ?? InstanceModpackMetadataSchema.parse({ version: 0 })),
+          modpackVersion: manifestVersion,
+        })
+        instanceModpackVersionBus.emit(path)
+      }
+    } catch {
+      // Non-critical — the suffix catches up on the next refresh.
+    }
   }
   // Update emittedFiles in modpack-metadata.json to reflect file changes
   try {
@@ -780,7 +983,50 @@ const confirm = async () => {
   }
 }
 
-function cancel() {
-  isShown.value = false
+async function onConfirmClick() {
+  if (refreshing.value || updating.value) return
+  const submitted = upgrade.value
+  if (!submitted?.serverUpdate) {
+    await confirm()
+    return
+  }
+  updating.value = true
+  try {
+    await confirm()
+  } finally {
+    updating.value = false
+    if (upgrade.value === submitted) isShown.value = false
+  }
 }
+
+function cancel() {
+  if (!updating.value) isShown.value = false
+}
+
+// Observe the parameter itself: closing and reopening in one tick can leave
+// isShown unchanged while the download and the target are both different.
+const { isShown, parameter } = useDialog(InstanceInstallDialog)
+watch(parameter, (param) => {
+  invalidate()
+  upgrade.value = undefined
+  selected.value = []
+  error.value = undefined
+  if (!param) return
+  if (param.type === 'server-pack' && !matchesTarget(param)) {
+    cancel()
+    return
+  }
+  preserveClientData.value = true
+  void preview(async () => {
+    const value = await getUpgradeValueFromParam(param)
+    const delta = value.delta ?? await previewInstanceFiles(value.installation)
+    return { ...value, delta }
+  }, (value) => {
+    if (param.type === 'server-pack' && !matchesTarget(param)) return cancel()
+    acceptPreview(param, value)
+  }, (e) => { error.value = e })
+}, { immediate: true, flush: 'sync' })
+watch(instancePath, () => {
+  if (parameter.value?.type === 'server-pack') cancel()
+}, { flush: 'sync' })
 </script>

@@ -47,6 +47,25 @@ export const router = createRouter({
           },
         },
         {
+          path: 'server-instance',
+          components: {
+            default: () => import('@/views/ServerInstance.vue'),
+            extensions: () => import('@/views/ServerInstanceExtension.vue'),
+            actions: () => import('@/views/ServerInstanceActions.vue'),
+          },
+        },
+        {
+          // The upstream version list of a dedicated server, mirroring the
+          // overview section client instances get; reached from the server
+          // header tab and the update-status card on the console page.
+          path: 'server-upstream',
+          components: {
+            default: () => import('@/views/ServerInstanceUpstream.vue'),
+            extensions: () => import('@/views/ServerInstanceExtension.vue'),
+            actions: () => import('@/views/ServerInstanceActions.vue'),
+          },
+        },
+        {
           path: 'mods',
           components: {
             default: Mod,

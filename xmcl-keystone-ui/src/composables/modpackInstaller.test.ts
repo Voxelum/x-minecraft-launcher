@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { ref } from 'vue'
 import { useModpackFinishInstall } from './modpackInstaller'
+import { instanceModpackVersionBus } from './modpackVersionSuffix'
 import { setFunnelTelemetryEnabled } from '@/funnelTelemetry'
 import { setRendererActionEnabled } from '@/rendererAction'
 
@@ -140,6 +141,25 @@ describe('useModpackFinishInstall', () => {
     )
     expect(mocks.handleInstallInstruction).toHaveBeenCalledWith({ install: true }, expect.anything())
     expect(mocks.notify).not.toHaveBeenCalled()
+  })
+
+  test('nudges the version suffix cache after a successful modpack import', async () => {
+    const seen: string[] = []
+    const off = instanceModpackVersionBus.on((path) => {
+      seen.push(path)
+    })
+    try {
+      mocks.importModpack.mockResolvedValue({
+        instancePath: 'C:\\instances\\pack', runtime: { minecraft: '1.20.1' }, version: 'custom',
+      })
+      mocks.resolveLocalVersion.mockResolvedValue({ id: 'custom' })
+
+      await useModpackFinishInstall()('pack.zip', undefined, undefined)
+
+      expect(seen).toContain('C:\\instances\\pack')
+    } finally {
+      off()
+    }
   })
 
   test('preserves the install failure when navigation also fails', async () => {

@@ -1,6 +1,6 @@
 AppAddInstanceDialog:
   choiceTitle: একাধিক লঞ্চ প্রোফাইল পাওয়া গেছে। অনুগ্রহ করে আমদানি করার জন্য একটি বেছে নিন।
-  createTitle: গেম তৈরি করুন
+  createTitle: ইনস্ট্যান্স তৈরি করুন
   serverTitle: আপনার সার্ভার ঠিকানা লিখুন
 AppShareInstanceDialog:
   editScopeDescription: ল্যানে চলমান এই গেমটি শনাক্ত করার পর পিয়াররা যেসব ফাইল আনতে পারবে সেগুলো নির্বাচন করুন।
@@ -32,41 +32,41 @@ HomeLaunchMultiInstanceDialog:
 SettingMigrationDialog:
   selectRootDirectory: রুট ডিরেক্টরি নির্বাচন করুন
 agent:
-  bubbleQuickReply: "দ্রুত উত্তর"
-  bubbleQuickReplyPlaceholder: "দ্রুত উত্তর লিখুন… (পাঠাতে Enter, বন্ধ করতে Esc)"
-  bubbleQuickReplySend: "উত্তর পাঠান"
-  bubbleReply: "চ্যাট খুলুন"
-  createSkinTitle: "AI দিয়ে স্কিন ডিজাইন করুন"
-  createSkinDesc: "পছন্দের স্টাইল বলুন বা বর্তমান স্কিন বদলান — 3D লেয়ারসহ Classic (4px) ও Slim (3px) সমর্থিত।"
-  createSkinCta: "AI দিয়ে ডিজাইন"
-  createSkinPrompt: "আমাকে একটি কাস্টম Minecraft প্লেয়ার স্কিন বানাতে সাহায্য করুন। থিম, হাতের মডেল (Classic বা Slim), রঙ ও পোশাক সম্পর্কে জিজ্ঞাসা করুন।"
-  createSkinChipNew: "নতুন স্কিন"
-  createSkinChipRemix: "আমার স্কিন রিমিক্স"
-  createSkinRemixPrompt: "আমার বর্তমান Minecraft স্কিনটি লোড করুন যাতে আলাদা লেয়ারে নতুন পোশাক বা অ্যাক্সেসরি যোগ করতে পারি।"
-  createBlueprintTitle: "AI দিয়ে ব্লুপ্রিন্ট তৈরি করুন"
-  createBlueprintDesc: "বাড়ি, টাওয়ার বা দৃশ্য বর্ণনা করুন—AI প্রিভিউ ও এক্সপোর্টযোগ্য 3D ভক্সেল ব্লুপ্রিন্ট তৈরি করবে।"
-  createBlueprintCta: "AI দিয়ে তৈরি"
-  createBlueprintPrompt: "আমাকে একটি কাস্টম Minecraft ভক্সেল ব্লুপ্রিন্ট বানাতে সাহায্য করুন। কী ধরনের স্থাপনা, স্টাইল ও আকার চাই জিজ্ঞাসা করুন।"
-  createBlueprintChipHouse: "আরামদায়ক কটেজ"
-  createBlueprintHousePrompt: "ঢালু ছাদ, লণ্ঠন বারান্দা ও আসবাবপত্রসহ একটি মধ্যযুগীয় কাঠ-পাথরের কটেজের ব্লুপ্রিন্ট তৈরি করুন।"
-  createBlueprintChipTower: "ওয়াচটাওয়ার"
-  createBlueprintTowerPrompt: "প্যাঁচানো সিঁড়ি, প্রাকার ও উজ্জ্বল লণ্ঠনসহ একটি মধ্যযুগীয় পাথরের ওয়াচটাওয়ার ব্লুপ্রিন্ট তৈরি করুন।"
-  createResourcePackTitle: "AI দিয়ে মডেল ও টেক্সচার বানান"
-  createResourcePackDesc: "কাস্টম 3D ব্লক, আইটেম বা টেক্সচার ডিজাইন করে সরাসরি সক্রিয় রিসোর্স প্যাক হিসেবে এক্সপোর্ট করুন।"
-  createResourcePackCta: "AI দিয়ে তৈরি"
-  createResourcePackPrompt: "3D মডেল বা পিক্সেল টেক্সচারসহ কাস্টম Minecraft রিসোর্স প্যাক বানাতে সাহায্য করুন। কী ডিজাইন করতে চাই জিজ্ঞাসা করুন।"
-  createResourcePackChipModel: "কাস্টম 3D আইটেম"
-  createResourcePackModelPrompt: "একটি কাস্টম 3D Minecraft আইটেম বা ব্লক মডেল ডিজাইন করে এই ইনস্ট্যান্সের রিসোর্স প্যাক হিসেবে এক্সপোর্ট করুন।"
-  createResourcePackChipRetexture: "ভ্যানিলা রিটেক্সচার"
-  createResourcePackRetexturePrompt: "বিদ্যমান একটি ভ্যানিলা Minecraft ব্লক বা আইটেমের টেক্সচার নতুন করে এঁকে রিসোর্স প্যাক বানাতে সাহায্য করুন।"
-  createDatapackTitle: "AI দিয়ে ডেটাপ্যাক ও স্থাপনা বানান"
-  createDatapackDesc: "কাস্টম আইটেম, ইন্টারঅ্যাক্টিভ ব্লক বা প্রাকৃতিকভাবে তৈরি হওয়া স্থাপনা বানিয়ে ওয়ার্ল্ডে চালু করুন।"
-  createDatapackCta: "AI দিয়ে তৈরি"
-  createDatapackPrompt: "আমার Minecraft ওয়ার্ল্ডের জন্য কাস্টম ডেটাপ্যাক বা স্থাপনা বানাতে সাহায্য করুন। কী ফিচার বা স্থাপনা চাই জিজ্ঞাসা করুন।"
-  createDatapackChipItem: "আইটেম ও রেসিপি"
-  createDatapackItemPrompt: "আমার ওয়ার্ল্ডের জন্য কাস্টম 3D মডেলের আইটেম ও ক্রাফটিং রেসিপিসহ একটি ডেটাপ্যাক তৈরি করুন।"
-  createDatapackChipStructure: "ওয়ার্ল্ডজেন স্থাপনা"
-  createDatapackStructurePrompt: "একটি স্থাপনার ব্লুপ্রিন্ট তৈরি করে আমার ওয়ার্ল্ডে প্রাকৃতিকভাবে জেনারেট হওয়া ডেটাপ্যাক হিসেবে প্যাকেজ করুন।"
+  bubbleQuickReply: 'দ্রুত উত্তর'
+  bubbleQuickReplyPlaceholder: 'দ্রুত উত্তর লিখুন… (পাঠাতে Enter, বন্ধ করতে Esc)'
+  bubbleQuickReplySend: 'উত্তর পাঠান'
+  bubbleReply: 'চ্যাট খুলুন'
+  createSkinTitle: 'AI দিয়ে স্কিন ডিজাইন করুন'
+  createSkinDesc: 'পছন্দের স্টাইল বলুন বা বর্তমান স্কিন বদলান — 3D লেয়ারসহ Classic (4px) ও Slim (3px) সমর্থিত।'
+  createSkinCta: 'AI দিয়ে ডিজাইন'
+  createSkinPrompt: 'আমাকে একটি কাস্টম Minecraft প্লেয়ার স্কিন বানাতে সাহায্য করুন। থিম, হাতের মডেল (Classic বা Slim), রঙ ও পোশাক সম্পর্কে জিজ্ঞাসা করুন।'
+  createSkinChipNew: 'নতুন স্কিন'
+  createSkinChipRemix: 'আমার স্কিন রিমিক্স'
+  createSkinRemixPrompt: 'আমার বর্তমান Minecraft স্কিনটি লোড করুন যাতে আলাদা লেয়ারে নতুন পোশাক বা অ্যাক্সেসরি যোগ করতে পারি।'
+  createBlueprintTitle: 'AI দিয়ে ব্লুপ্রিন্ট তৈরি করুন'
+  createBlueprintDesc: 'বাড়ি, টাওয়ার বা দৃশ্য বর্ণনা করুন—AI প্রিভিউ ও এক্সপোর্টযোগ্য 3D ভক্সেল ব্লুপ্রিন্ট তৈরি করবে।'
+  createBlueprintCta: 'AI দিয়ে তৈরি'
+  createBlueprintPrompt: 'আমাকে একটি কাস্টম Minecraft ভক্সেল ব্লুপ্রিন্ট বানাতে সাহায্য করুন। কী ধরনের স্থাপনা, স্টাইল ও আকার চাই জিজ্ঞাসা করুন।'
+  createBlueprintChipHouse: 'আরামদায়ক কটেজ'
+  createBlueprintHousePrompt: 'ঢালু ছাদ, লণ্ঠন বারান্দা ও আসবাবপত্রসহ একটি মধ্যযুগীয় কাঠ-পাথরের কটেজের ব্লুপ্রিন্ট তৈরি করুন।'
+  createBlueprintChipTower: 'ওয়াচটাওয়ার'
+  createBlueprintTowerPrompt: 'প্যাঁচানো সিঁড়ি, প্রাকার ও উজ্জ্বল লণ্ঠনসহ একটি মধ্যযুগীয় পাথরের ওয়াচটাওয়ার ব্লুপ্রিন্ট তৈরি করুন।'
+  createResourcePackTitle: 'AI দিয়ে মডেল ও টেক্সচার বানান'
+  createResourcePackDesc: 'কাস্টম 3D ব্লক, আইটেম বা টেক্সচার ডিজাইন করে সরাসরি সক্রিয় রিসোর্স প্যাক হিসেবে এক্সপোর্ট করুন।'
+  createResourcePackCta: 'AI দিয়ে তৈরি'
+  createResourcePackPrompt: '3D মডেল বা পিক্সেল টেক্সচারসহ কাস্টম Minecraft রিসোর্স প্যাক বানাতে সাহায্য করুন। কী ডিজাইন করতে চাই জিজ্ঞাসা করুন।'
+  createResourcePackChipModel: 'কাস্টম 3D আইটেম'
+  createResourcePackModelPrompt: 'একটি কাস্টম 3D Minecraft আইটেম বা ব্লক মডেল ডিজাইন করে এই ইনস্ট্যান্সের রিসোর্স প্যাক হিসেবে এক্সপোর্ট করুন।'
+  createResourcePackChipRetexture: 'ভ্যানিলা রিটেক্সচার'
+  createResourcePackRetexturePrompt: 'বিদ্যমান একটি ভ্যানিলা Minecraft ব্লক বা আইটেমের টেক্সচার নতুন করে এঁকে রিসোর্স প্যাক বানাতে সাহায্য করুন।'
+  createDatapackTitle: 'AI দিয়ে ডেটাপ্যাক ও স্থাপনা বানান'
+  createDatapackDesc: 'কাস্টম আইটেম, ইন্টারঅ্যাক্টিভ ব্লক বা প্রাকৃতিকভাবে তৈরি হওয়া স্থাপনা বানিয়ে ওয়ার্ল্ডে চালু করুন।'
+  createDatapackCta: 'AI দিয়ে তৈরি'
+  createDatapackPrompt: 'আমার Minecraft ওয়ার্ল্ডের জন্য কাস্টম ডেটাপ্যাক বা স্থাপনা বানাতে সাহায্য করুন। কী ফিচার বা স্থাপনা চাই জিজ্ঞাসা করুন।'
+  createDatapackChipItem: 'আইটেম ও রেসিপি'
+  createDatapackItemPrompt: 'আমার ওয়ার্ল্ডের জন্য কাস্টম 3D মডেলের আইটেম ও ক্রাফটিং রেসিপিসহ একটি ডেটাপ্যাক তৈরি করুন।'
+  createDatapackChipStructure: 'ওয়ার্ল্ডজেন স্থাপনা'
+  createDatapackStructurePrompt: 'একটি স্থাপনার ব্লুপ্রিন্ট তৈরি করে আমার ওয়ার্ল্ডে প্রাকৃতিকভাবে জেনারেট হওয়া ডেটাপ্যাক হিসেবে প্যাকেজ করুন।'
   accessRequiredHint: বিল্ট-ইন এজেন্ট ব্যবহার করতে XMCL-এ সাবস্ক্রাইব করুন, অথবা সেটিংসে নিজের AI প্রদানকারী কনফিগার করুন।
   subscribeXmcl: XMCL-এ সাবস্ক্রাইব করুন
   callingTool: '{name}-কে কল করা হচ্ছে…'
@@ -124,11 +124,11 @@ agent:
     resourcepack: রিসোর্স প্যাক
     shader: শেডার প্যাক
   marketResultCount: '{count}টি ফলাফল'
-  preview3dBlock: "ব্লক"
-  preview3dGui: "GUI"
-  preview3dThirdPerson: "৩য় ব্যক্তি"
-  preview3dFirstPerson: "১ম ব্যক্তি"
-  aiBalanceInsufficient: "অতিরিক্ত AI সমস্যা সমাধানের জন্য আপনার XMCL Together ব্যালেন্স পর্যাপ্ত নয়। মাল্টিপ্লেয়ার → বিলিং থেকে ব্যালেন্স যোগ করুন।"
+  preview3dBlock: 'ব্লক'
+  preview3dGui: 'GUI'
+  preview3dThirdPerson: '৩য় ব্যক্তি'
+  preview3dFirstPerson: '১ম ব্যক্তি'
+  aiBalanceInsufficient: 'অতিরিক্ত AI সমস্যা সমাধানের জন্য আপনার XMCL Together ব্যালেন্স পর্যাপ্ত নয়। মাল্টিপ্লেয়ার → বিলিং থেকে ব্যালেন্স যোগ করুন।'
 ago:
   day: '{duration} দিন আগে | {duration} দিন আগে'
   hour: '{duration} ঘণ্টা আগে | {duration} ঘণ্টা আগে'
@@ -170,15 +170,16 @@ bedrock:
   launchFailed: এই বেডরক সংস্করণটি চালু করতে ব্যর্থ হয়েছে
   removeFailed: Bedrock {version} অপসারণ করতে ব্যর্থ হয়েছে
 backup:
+  serverUnsupported: "এখানে স্বতন্ত্র সার্ভারের ব্যাকআপ নেওয়া বা পুনরুদ্ধার করা যায় না। শুধু ক্লায়েন্ট ইনস্ট্যান্স বেছে নিন।"
   title: ব্যাকআপ এবং পুনরুদ্ধার
-  description: আপনার সেটিংস, কালেকশন, থিম এবং গেম ইনস্ট্যান্স ব্যাকআপ ও পুনরুদ্ধার করুন
+  description: আপনার সেটিংস, কালেকশন, থিম এবং গেম ইনস্ট্যান্স ব্যাকআপ ও পুনরুদ্ধার করুন.
   launcherData: Launcher Data
   includeSettingsTitle: Launcher Settings
-  includeSettingsHint: General preferences, language, developer mode, and appearance settings
+  includeSettingsHint: General preferences, language, developer mode, and appearance settings।
   includeCollectionsTitle: Saved Collections
-  includeCollectionsHint: Launcher-managed mod and resource collections
+  includeCollectionsHint: Launcher-managed mod and resource collections।
   includeThemesTitle: Custom Themes & Media
-  includeThemesHint: Theme colors, custom CSS styles, and background media
+  includeThemesHint: Theme colors, custom CSS styles, and background media।
   instances: Instances
   selectAll: Select All
   deselectAll: Deselect All
@@ -242,11 +243,11 @@ backup:
   changeFile: Change File
   dataToRestore: Data to Restore
   restoreSettings: Restore Settings
-  restoreSettingsHint: Overwrite current launcher preferences with the backup copy
+  restoreSettingsHint: Overwrite current launcher preferences with the backup copy।
   restoreCollections: Restore Collections
-  restoreCollectionsHint: Import and merge saved collections into the launcher
+  restoreCollectionsHint: Import and merge saved collections into the launcher।
   restoreThemes: Restore Themes & Media
-  restoreThemesHint: Reinstall themes, custom CSS, and background media
+  restoreThemesHint: Reinstall themes, custom CSS, and background media।
   noLauncherDataInBackup: No launcher settings or themes found in this backup archive.
   conflictStrategyTitle: Instance Name Conflict Handling
   conflictRename: Keep existing and rename restored instance (e.g. name-restored)
@@ -265,7 +266,7 @@ backup:
   portableArchiveNoticeTitle: Portable Single-File Backups
   portableArchiveNoticeDescription: Backups are saved as single .xmclbackup archives. You can easily keep them safe, copy them to a USB drive, or sync them with cloud services like Google Drive or OneDrive.
   autoBackupTitle: ব্যাকগ্রাউন্ড অটো-ব্যাকআপ
-  autoBackupDescription: নির্ধারিত সময় অনুযায়ী ব্যাকগ্রাউন্ডে এক বা একাধিক নির্বাচিত ইনস্ট্যান্স স্বয়ংক্রিয়ভাবে ব্যাকআপ করুন
+  autoBackupDescription: নির্ধারিত সময় অনুযায়ী ব্যাকগ্রাউন্ডে এক বা একাধিক নির্বাচিত ইনস্ট্যান্স স্বয়ংক্রিয়ভাবে ব্যাকআপ করুন।
   autoBackupStatusRunning: ব্যাকআপ হচ্ছে...
   autoBackupStatusEnabled: সক্রিয়
   autoBackupStatusDisabled: নিষ্ক্রিয়
@@ -297,6 +298,7 @@ backup:
   interval24h: প্রতি ২৪ ঘণ্টায়
   keepCount: শেষ {count}টি ব্যাকআপ রাখুন
 baseSetting:
+  serverTitle: 'সার্ভার সেটিংস'
   title: ইনস্ট্যান্স সেটিংস
   info:
     address: ঠিকানা
@@ -316,6 +318,7 @@ baseSetting:
     status: স্থিতি
     stopped: বন্ধ
     vanilla: ভ্যানিলা
+    starting: শুরু হচ্ছে
 browseApp:
   createShortcut: শর্টকাট তৈরি করুন
   default: ডিফল্ট
@@ -504,6 +507,9 @@ errors:
   SocketError: সার্ভার সকেট ত্রুটি
 eula:
   body: চেকবক্স বোতামটি টিক দেওয়ার মাধ্যমে, আপনি Minecraft এর {eula} এর প্রতি সম্মতি জ্ঞাপন করছেন।
+  title: মাইনক্রাফট EULA
+  review: মাইনক্রাফট EULA দেখুন
+  accept: গ্রহণ
 exception:
   http: '{url} এ HTTP অনুরোধ ব্যর্থ হয়েছে। স্ট্যাটাস কোড {statusCode}। {code}। অনুগ্রহ করে আবার চেষ্টা করুন অথবা আপনার নেটওয়ার্ক পরীক্ষা করুন। এই ত্রুটিটি অব্যাহত থাকলে অনুগ্রহ করে ডেভেলপার টিমকে একটি রিপোর্ট পাঠান।'
 exportModpack:
@@ -646,16 +652,27 @@ installVersion:
   json: সংস্করণ Json ইনস্টল করুন
   name: Minecraft ক্লায়েন্ট {version} ইনস্টল করুন
 instance:
+  authorHint: এই ইনস্ট্যান্সের নির্মাতা বা দলের নাম
+  deleteSavesTitle: এই ইনস্ট্যান্সে {count}টি সেভ ফাইল আছে। এদের কী করা হবে?
+  deleteSavesShared: শেয়ার্ড সেভে সরান
+  deleteSavesSharedHint: ওয়ার্ল্ডগুলো শেয়ার্ড সেভ ফোল্ডারে যায় এবং সব ইনস্ট্যান্সে উপলব্ধ থাকে।
+  deleteSavesDelete: ইনস্ট্যান্সের সাথে মুছুন
+  deleteSavesDeleteHint: ওয়ার্ল্ডগুলো ইনস্ট্যান্সের সাথে স্থায়ীভাবে মুছে যায় এবং আর ফেরানো যায় না।
+  deleteSavesMoveToTrash: ইনস্ট্যান্সের সাথে ট্র্যাশে নিন
+  deleteSavesMoveToTrashHint: ওয়ার্ল্ডগুলো ইনস্ট্যান্সের সাথে ট্র্যাশে যাবে এবং সেখান থেকে পুনরুদ্ধার করা যাবে।
   changeIcon: আইকন পরিবর্তন করুন
   contents: বিষয়বস্তু
   current: বর্তমান ইনস্ট্যান্স
-  delete: গেমটি মুছে ফেলুন
+  delete: ইনস্ট্যান্স মুছে ফেলুন
   deleteFailed: ইনস্ট্যান্স মুছে ফেলতে ব্যর্থ
   deleteFailedPermission: অন্য একটি প্রোগ্রাম ফাইলটি ব্যবহার করছে
   deleteFile: ইনস্ট্যান্সের ফাইলগুলি মুছে ফেলুন
   deleteHint: ইনস্ট্যান্স ডেটা ডিস্ক থেকে চিরতরে মুছে ফেলা হবে। আপনি কি নিশ্চিত?
   deleteHintBedrock: Minecraft Bedrock Edition এবং এর সমস্ত ডেটা আপনার কম্পিউটার থেকে সম্পূর্ণরূপে মুছে ফেলা হবে। আপনি কি নিশ্চিত?
-  duplicate: গেমের অনুলিপি তৈরি করুন
+  deleteRunningHint: ইনস্ট্যান্সটি এখনো চলছে। মুছে ফেলার আগে এটি বন্ধ করুন।
+  deleteStartingHint: ইনস্ট্যান্সটি শুরু হচ্ছে। শুরু শেষ হওয়া পর্যন্ত অপেক্ষা করুন অথবা মুছে ফেলার আগে এটি বন্ধ করুন।
+  descriptionHint: এই ইনস্ট্যান্সে কী আছে তার সংক্ষিপ্ত সারসংক্ষেপ বা বিবরণ
+  duplicate: ইনস্ট্যান্সের অনুলিপি তৈরি করুন
   duplicatedName: অনুলিপিকৃত নাম
   envVarKey: কী
   envVarKeyPlaceholder: MY_VAR
@@ -680,7 +697,7 @@ instance:
   mcOptions: Minecraft বিকল্পসমূহ
   mcOptionsHint: অতিরিক্ত Minecraft লঞ্চ আর্গুমেন্ট
   name: প্রোফাইলের নাম
-  nameHint: মডপ্যাকের নাম
+  nameHint: এই ইনস্ট্যান্সের প্রদর্শিত নাম
   nameInvalidChars: 'নামে এই অক্ষরগুলি থাকতে পারবে না: < > : " / \\ | ? *'
   nameNoCyrillic: নামে সিরিলিক (Cyrillic) অক্ষর থাকতে পারবে না
   namePathTraversal: নামে পাথ ট্রাভার্সাল ("..") থাকতে পারবে না
@@ -694,7 +711,7 @@ instance:
   preExecCommand: প্রি-এক্সিকিউট কমান্ড
   preExecCommandHint: Minecraft লঞ্চ করার আগে চালানোর কমান্ড
   prependCommand: প্রিপেন্ড (Prepend) কমান্ড
-  prependCommandHint: এটি সমস্ত লঞ্চ কমান্ডের আগে এই কমান্ডটি প্রিপেন্ড করবে
+  prependCommandHint: সব লঞ্চ কমান্ডের আগে এই কমান্ড যোগ করে
   requireName: নাম আবশ্যক
   resolution: রেজোলিউশন
   resolutionPreset: রেজোলিউশন প্রিসেট
@@ -760,33 +777,41 @@ instanceLauncher:
   title: সব ইন্সট্যান্স
 instanceSetting:
   disableAuthlibInjector: authlib ইনজেক্টর নিষ্ক্রিয় করুন
-  disableAuthlibInjectorDescription: আপনি যদি কোনো তৃতীয় পক্ষের স্কিন সিস্টেম ব্যবহার করেন, তবে authlib ইনজেক্টর আপনাকে গেমে স্কিন প্রদর্শন করতে সাহায্য করতে পারে।
+  disableAuthlibInjectorDescription: XMCL কে authlib-injector প্লাগিন ইনস্টল করা থেকে থামায়, যার ওপর থার্ড-পার্টি স্কিন সার্ভারগুলো গেম-এ স্কিন দেখাতে নির্ভর করে।
   disableElyByAuthlib: ely.by-এর authlib প্রতিস্থাপন নিষ্ক্রিয় করুন
-  disableElyByAuthlibDescription: যেকোনো সার্ভারে সার্বজনীনভাবে স্কিন প্রদর্শন করার জন্য Ely.by-এর একটি অনন্য authlib প্রতিস্থাপন রয়েছে।
+  disableElyByAuthlibDescription: elly.by-র authlib প্রতিস্থাপনটি অক্ষম করে, যা যেকোনো সার্ভারে স্কিন দেখায়।
   fastLaunch: টার্বো লঞ্চ
-  fastLaunchHint: ব্যবহারকারীর স্ট্যাটাস এবং বিদ্যমান অমীমাংসিত সমস্যাগুলি উপেক্ষা করুন
+  fastLaunchHint: ব্যবহারকারীর স্ট্যাটাস এবং বিদ্যমান অমীমাংসিত সমস্যাগুলি উপেক্ষা করুন।
   hideLauncher: লঞ্চ করার পর লঞ্চারটি লুকান
+  hideLauncherDescription: গেম উইন্ডো প্রস্তুত হলে লঞ্চার উইন্ডোটি লুকিয়ে যায়। সিস্টেম ট্রে থেকে এটি ফিরিয়ে আনুন।
   icon: একটি ছবি বেছে নিন
   showLog: Minecraft লগ দেখান
-  showLogHint: গেম শুরু হওয়ার পর এটি Minecraft লগ স্ট্রিম করার জন্য একটি উইন্ডো পপআপ করবে
+  showLogHint: গেম শুরু হওয়ার পর Minecraft লগ স্ট্রিম করার জন্য একটি উইন্ডো খোলে।
   syncGameLanguage: গেমের ভাষা সিঙ্ক করুন
-  syncGameLanguageDescription: লঞ্চ করার সময় স্বয়ংক্রিয়ভাবে মাইনক্রাফ্টের ভাষা লঞ্চারের ভাষার সাথে সিঙ্ক করুন
+  syncGameLanguageDescription: লঞ্চ করার সময় স্বয়ংক্রিয়ভাবে মাইনক্রাফ্টের ভাষা লঞ্চারের ভাষার সাথে সিঙ্ক করুন।
 instanceTemplate:
   ftb: এটি একটি FTB মডপ্যাক
   preview: মডপ্যাক প্রিভিউ
 instanceUpdate:
-  preserveClientData: "ব্যক্তিগত ক্লায়েন্ট সেটিংস ও ম্যাপ ডেটা সংরক্ষণ করুন ({count})"
+  preserveClientData: 'ব্যক্তিগত ক্লায়েন্ট সেটিংস ও ম্যাপ ডেটা সংরক্ষণ করুন ({count})'
   basic: সেটিং আপডেট
   files: ফাইল আপডেট
+  selectionHint: 'চিহ্নিত ফাইলগুলো প্রয়োগ হয়: নতুন ও হালনাগাদ ফাইল ইনস্টল হয় এবং চিহ্নিত মুছেফেলাগুলো সম্পন্ন হয়। চিহ্নিত না করা ফাইল বাদ দেওয়া হয় এবং বিদ্যমান ফাইল রাখা হয়।'
+  hideKeptFiles: 'সংরক্ষিত ফাইলগুলো লুকান'
+  showKeptFiles: 'সংরক্ষিত ফাইলগুলো দেখান'
+  addFilesHint: 'ইনস্টল করার জন্য নতুন ও হালনাগাদ ফাইল'
+  backupFilesHint: 'প্রতিস্থাপন বা মুছে ফেলার আগে যে ফাইলগুলোর ব্যাকআপ নেওয়া হবে'
+  removeFilesHint: 'ফাইলগুলো যা ইনস্টেন্স থেকে মুছে ফেলা হবে'
+  keepFilesHint: 'বিদ্যমান ফাইলগুলো যা অপরিবর্তিত থাকবে'
   loaderChanged: এই ইন্সট্যান্সের মডলোডার পরিবর্তন করা হয়েছে। পুরনো মডলোডারটি হলো {modloader}, এবং নতুন মডলোডারটি হলো {newModloader}।
   noFiles: কোনো ফাইল পরিবর্তন হয়নি
   summary: '{add}টি ফাইল যোগ করুন। {remove}টি ফাইল সরান। {keep}টি ফাইল রাখুন।'
   title: ইন্সট্যান্স আপডেট করুন
   update: আপডেট শুরু করুন
 instances:
-  add: গেম তৈরি করুন
-  addCurseForgeDescription: curseforge ডেটা ফোল্ডার থেকে ইম্পোর্ট করুন। আপনাকে curseforge-এর রুট ডেটা ফোল্ডারটি নির্বাচন করতে হবে
-  addDescription: নতুন করে একটি নতুন ইন্সট্যান্স তৈরি করুন
+  add: ইনস্ট্যান্স তৈরি করুন
+  addCurseForgeDescription: curseforge ডেটা ফোল্ডার থেকে ইম্পোর্ট করুন। আপনাকে curseforge-এর রুট ডেটা ফোল্ডারটি নির্বাচন করতে হবে।
+  addDescription: নতুন করে একটি নতুন ইন্সট্যান্স তৈরি করুন।
   addMMCDescription: বিদ্যমান MultiMC ইন্সট্যান্স ইম্পোর্ট করুন। আপনাকে MultiMC থেকে ডেটা ফোল্ডারটি নির্বাচন করতে হবে।
   addModrinthDescription: বিদ্যমান Modrinth ইন্সট্যান্স ইম্পোর্ট করুন। আপনাকে Modrinth রুট ডেটা ফোল্ডারটি নির্বাচন করতে হবে।
   addPrismDescription: বিদ্যমান PrismLauncher ইন্সট্যান্স ইম্পোর্ট করুন।
@@ -806,6 +831,9 @@ instances:
   linkSharedFolders: ইনস্ট্যান্সগুলোর মধ্যে ফোল্ডার শেয়ার করুন
   linkSharedFoldersHint: এই ফোল্ডারগুলোকে লঞ্চারের শেয়ার করা ফোল্ডারের লিংক হিসেবে তৈরি করুন যাতে এই ইনস্ট্যান্স অন্যান্য সমস্ত সংযুক্ত ইনস্ট্যান্সের সাথে কন্টেন্ট শেয়ার করতে পারে। এটি কোনো কপি নয় — একটি ইনস্ট্যান্সে হওয়া পরিবর্তন সবগুলোতে দৃশ্যমান হবে। টিক না দেওয়া ফোল্ডারগুলো এই ইনস্ট্যান্সের নিজস্ব থাকবে।
   linkFailed: '{folder} ফোল্ডারটি শেয়ার করা ফোল্ডারের সাথে লিংক করতে ব্যর্থ হয়েছে'
+  tabClient: ক্লায়েন্ট
+  tabServer: সার্ভার
+  createServer: সার্ভার তৈরি করুন
 items:
   count: '{count}টি আইটেম'
   total: মোট {total}টি
@@ -849,12 +877,12 @@ launch:
   cancel: বাতিল করুন
   createShortcut: শর্টকাট তৈরি করুন
   forceKill: জোরপূর্বক বন্ধ করুন
-  kill: বন্ধ করুন
-  killServer: লোকালহোস্ট সার্ভার বন্ধ করুন
   launch: চালু করুন
   launchAnyway: তবুও চালু করুন
   launchAs: হিসাবে চালু করুন
   launchTo: এতে চালু করুন
+  stop: বন্ধ করুন
+  stopServer: লোকালহোস্ট সার্ভার বন্ধ করুন
 launchBlocked:
   launchBadVersion:
     description: সংস্করণ {version} এর json-টি ত্রুটিযুক্ত। সংস্করণটি সম্ভবত পুনরায় ইনস্টল করা প্রয়োজন?
@@ -1042,13 +1070,16 @@ minecraftVersion:
   showAlpha: স্ন্যাপশট দেখান
   snapshot: স্ন্যাপশট (Snapshot)
 mod:
-  lockVersion: "সংস্করণ লক করুন"
-  unlockVersion: "সংস্করণ আনলক করুন"
-  versionLockedTooltip: "সংস্করণ লক করা আছে এবং একসাথে আপডেটের সময় বাদ দেওয়া হবে"
-  lockedSkippedHint: "{count}টি লক করা মড বাদ দেওয়া হয়েছে"
+  disableMultiSelect: মাল্টি-সিলেক্ট নিষ্ক্রিয় করুন
+  enableMultiSelect: মাল্টি-সিলেক্ট সক্রিয় করুন
+  lockVersion: 'সংস্করণ লক করুন'
+  unlockVersion: 'সংস্করণ আনলক করুন'
+  versionLockedTooltip: 'সংস্করণ লক করা আছে এবং একসাথে আপডেটের সময় বাদ দেওয়া হবে'
+  lockedSkippedHint: '{count}টি লক করা মড বাদ দেওয়া হয়েছে'
   collapseAllGroups: সব গ্রুপ গুটিয়ে নিন
   acceptVersion: '{version} গ্রহণ করুন'
   applyGroupRules: সংরক্ষিত গ্রুপিং নিয়ম প্রয়োগ করুন
+  comfortableView: আরামদায়ক ভিউ (Comfortable View)
   compatible: সামঞ্জস্যপূর্ণ মড।
   createGroup: গ্রুপ তৈরি করুন
   currentVersion: বর্তমান {current}
@@ -1102,7 +1133,7 @@ mod:
   folderIcon: ফোল্ডারের আইকন
   pinGroup: শীর্ষে পিন করুন
   pinToTop: শীর্ষে পিন করুন
-  pinToTopHint: ফোল্ডারটি তালিকার শীর্ষে প্রদর্শিত হবে
+  pinToTopHint: ফোল্ডারটি তালিকার শীর্ষে প্রদর্শিত হবে।
   pinned: পিন করা হয়েছে
   unpinGroup: ফোল্ডার আনপিন করুন
   customColor: কাস্টম রঙ
@@ -1118,16 +1149,16 @@ modFilter:
   hasUpdateOnly: শুধুমাত্র আপডেট থাকা মডগুলো দেখান
   incompatibleOnly: শুধুমাত্র অসঙ্গতিপূর্ণ বা বাদ পড়া ডিপেন্ডেন্সি মডগুলো দেখান
   unusedOnly: শুধুমাত্র অব্যবহৃত লাইব্রেরি মডগুলো দেখান
-  vendor: "উৎস"
-  vendorCurseforge: "শুধুমাত্র CurseForge থেকে মড দেখান"
-  vendorCurseforgeOnly: "শুধুমাত্র CurseForge থেকে মড দেখান (Modrinth-এ নেই)"
-  vendorCurseforgeOnlyLabel: "শুধু CurseForge"
-  vendorLocal: "শুধুমাত্র স্থানীয় বা অজানা উৎসের মড দেখান"
-  vendorLocalLabel: "স্থানীয়"
-  vendorModrinth: "শুধুমাত্র Modrinth থেকে মড দেখান"
+  vendor: 'উৎস'
+  vendorCurseforge: 'শুধুমাত্র CurseForge থেকে মড দেখান'
+  vendorCurseforgeOnly: 'শুধুমাত্র CurseForge থেকে মড দেখান (Modrinth-এ নেই)'
+  vendorCurseforgeOnlyLabel: 'শুধু CurseForge'
+  vendorLocal: 'শুধুমাত্র স্থানীয় বা অজানা উৎসের মড দেখান'
+  vendorLocalLabel: 'স্থানীয়'
+  vendorModrinth: 'শুধুমাত্র Modrinth থেকে মড দেখান'
 modInstall:
-  updateModLoader: "Mod Loader-ও আপডেট করুন"
-  updateModLoaderCustomVersion: "এই ইনস্ট্যান্সটি কাস্টম সংস্করণ ব্যবহার করায় বাদ দেওয়া হয়েছে"
+  updateModLoader: 'Mod Loader-ও আপডেট করুন'
+  updateModLoaderCustomVersion: 'এই ইনস্ট্যান্সটি কাস্টম সংস্করণ ব্যবহার করায় বাদ দেওয়া হয়েছে'
   archived: '{name} আর্কাইভ করা হয়েছে। লেখক প্রজেক্টটি পুনরায় আর্কাইভ মুক্ত না করা পর্যন্ত {name} আর কোনো আপডেট পাবে না।'
   autoUpgrade:
     description: আপনি Minecraft সংস্করণ পরিবর্তন করেছেন। আপনি কি সামঞ্জস্যপূর্ণ মডগুলো স্বয়ংক্রিয়ভাবে Minecraft {version} সংস্করণের সাথে মিলিয়ে আপডেট করতে চান?
@@ -1166,9 +1197,9 @@ modified:
   unsaved: আপনার পরিবর্তন সংরক্ষিত হয়নি!
 modpack:
   author: লেখকের নাম
-  authorHint: এটি এক্সপোর্ট করা মডপ্যাক (CurseForge) সাইন করতে ব্যবহৃত হতে পারে
+  authorHint: এই মডপ্যাকের নির্মাতা বা দলের নাম
   description: বিবরণ
-  descriptionHint: আপনার মডপ্যাকের সাধারণ বিবরণ। এটি CurseForge মডপ্যাক হিসেবে এক্সপোর্ট করার জন্য ব্যবহৃত হতে পারে।
+  descriptionHint: এই মডপ্যাকে কী আছে তার সংক্ষিপ্ত সারসংক্ষেপ বা বিবরণ
   dropHint: ইম্পোর্ট করতে এখানে মডপ্যাক জিপ (zip) ফাইলটি ড্রপ করুন
   emitCurseforge: CurseForge মডপ্যাক এক্সপোর্ট করুন
   emitModrinth: Modrinth মডপ্যাক এক্সপোর্ট করুন
@@ -1176,7 +1207,7 @@ modpack:
   emitModrinthStrictDescription: শুধুমাত্র Modrinth নথিতে তালিকাভুক্ত ৪টি ডোমেইনের ইউআরএল অনুমোদিত
   export: মডপ্যাক হিসেবে এক্সপোর্ট করুন
   exportDirectory: ডিরেক্টরি এক্সপোর্ট করুন
-  exportDirectoryDescription: মডপ্যাকটি ডিফল্টরূপে ডাউনলোড ফোল্ডারে এক্সপোর্ট করা হবে
+  exportDirectoryDescription: মডপ্যাকটি ডিফল্টরূপে ডাউনলোড ফোল্ডারে এক্সপোর্ট করা হবে।
   includeAssets: রিসোর্স অন্তর্ভুক্ত করুন
   includes: অন্তর্ভুক্ত করার মতো ফাইলসমূহ
   modpackVersion: মডপ্যাক সংস্করণ
@@ -1184,8 +1215,8 @@ modpack:
   overrides: ওভাররাইড
   url: ইউআরএল
   urlHint: আপনার মডপ্যাকের হোম পেজ ইউআরএল
-  emitCurseforgeDescription: CurseForge এর জন্য আদর্শ জিপ মডপ্যাক আর্কাইভ
-  emitModrinthDescription: দ্রুত CDN ডাউনলোড সহ হালকা অফিসিয়াল ফরম্যাট
+  emitCurseforgeDescription: CurseForge এর জন্য আদর্শ জিপ মডপ্যাক আর্কাইভ।
+  emitModrinthDescription: দ্রুত CDN ডাউনলোড সহ হালকা অফিসিয়াল ফরম্যাট।
   emitPackwiz: Packwiz মডপ্যাক রপ্তানি করুন
   emitPackwizDescription: হালকা গিট-বান্ধব ফরম্যাট (pack.toml, index.toml, এবং .pw.toml ফাইলসমূহ)
   exportSuccess: মডপ্যাক সফলভাবে রপ্তানি করা হয়েছে!
@@ -1193,7 +1224,7 @@ modpack:
   exportSkippedFiles: রপ্তানির সময় {count}টি অপাঠ্য বা লক করা ফাইল এড়িয়ে যাওয়া হয়েছে
   exportFailed: মডপ্যাক রপ্তানি করতে ব্যর্থ হয়েছে
   skippedFilesDialogTitle: কিছু ফাইল রপ্তানি করা যায়নি
-  skippedFilesDialogDescription: মডপ্যাক তৈরি হয়েছে, তবে {count}টি ফাইল বাদ পড়েছে
+  skippedFilesDialogDescription: মডপ্যাক তৈরি হয়েছে, তবে {count}টি ফাইল বাদ পড়েছে।
   skippedReasonEperm: অনুমতি অস্বীকৃত (ওএস বা অন্য প্রক্রিয়া দ্বারা লক করা)
   skippedReasonEbusy: ফাইলটি অন্য একটি প্রোগ্রাম দ্বারা ব্যবহৃত হচ্ছে
   skippedReasonEnoent: ফাইল পাওয়া যায়নি বা ক্ষতিগ্রস্ত
@@ -1205,7 +1236,7 @@ modpack:
   modpackVersionHint: 'শব্দার্থিক সংস্করণ স্ট্রিং (যেমন: 1.0.0)। প্যাচ/মাইনর বাড়াতে + ব্যবহার করুন'
   modrinthProject: Modrinth প্রকল্প
   selectDefaultFiles: ডিফল্ট ফাইল নির্বাচন করুন
-  autoSelectServerCompatible: "সার্ভার-সামঞ্জস্যপূর্ণ ফাইল স্বয়ংক্রিয়ভাবে নির্বাচন করুন"
+  autoSelectServerCompatible: 'সার্ভার-সামঞ্জস্যপূর্ণ ফাইল স্বয়ংক্রিয়ভাবে নির্বাচন করুন'
   selectAllFiles: সব ফাইল নির্বাচন করুন
   deselectAllFiles: সব ফাইলের নির্বাচন বাতিল করুন
   bindProject: প্রকল্প যুক্ত করুন (Bind)
@@ -1295,8 +1326,8 @@ modpackImportConfirm:
   description: লঞ্চারে একটি ফাইল ড্রপ করার বিষয়টি সনাক্ত করা গেছে। আপনি কি একটি মডপ্যাক ইম্পোর্ট করার চেষ্টা করছেন?
   title: আপনি কি একটি মডপ্যাক ইম্পোর্ট করার চেষ্টা করছেন?
 modpackUpdateOrCreate:
-  pickTarget: "অথবা এই মডপ্যাক দিয়ে একটি বিদ্যমান ইনস্ট্যান্স সরাসরি আপডেট করুন:"
-  selectInstance: "আপডেট করার জন্য ইনস্ট্যান্স নির্বাচন করুন"
+  pickTarget: 'অথবা এই মডপ্যাক দিয়ে একটি বিদ্যমান ইনস্ট্যান্স সরাসরি আপডেট করুন:'
+  selectInstance: 'আপডেট করার জন্য ইনস্ট্যান্স নির্বাচন করুন'
   createNew: নতুন তৈরি করুন
   description: এই মডপ্যাকের জন্য "{name}" নামের একটি ইনস্ট্যান্স ইতিমধ্যে বিদ্যমান। আপনি কি এটি আপডেট করতে চান নাকি একটি নতুন তৈরি করতে চান?
   title: ইনস্ট্যান্স ইতিমধ্যে বিদ্যমান
@@ -1405,6 +1436,7 @@ modrinth:
   downloads: ডাউনলোড
   environments:
     all: সব
+    curseforgeHint: 'কেবল Modrinth ফলাফলের উপরে প্রভাব ফেলে: CurseForge client/server তথ্য দেয় না।'
     default: ডিফল্ট
     name: পরিবেশ
     optional: ঐচ্ছিক
@@ -1416,6 +1448,7 @@ modrinth:
   followers: অনুসরণকারী
   gallery: গ্যালারি
   gameVersions:
+    any: যেকোনো সংস্করণ
     name: গেম সংস্করণ
     snapshots: স্ন্যাপশট
     releases: প্রকাশিত সংস্করণ
@@ -1479,7 +1512,7 @@ multiplayer:
   billing: বিলিং
   billingDescription: রিলে অ্যাক্সেস, আপনার Together Home প্ল্যান এবং পেমেন্ট পরিচালনা করুন।
   billingError: Together-এর বিলিং লোড করা যায়নি। কিছুক্ষণ পর আবার চেষ্টা করুন।
-  topUpBelowMinimum: "সর্বনিম্ন টপ-আপ পরিমাণ $5.00।"
+  topUpBelowMinimum: 'সর্বনিম্ন টপ-আপ পরিমাণ $5.00।'
   buyTogether: Together কিনুন
   cancelTogether: প্ল্যান বাতিল করুন
   checkout: Waffo চেকআউট খুলুন
@@ -1565,33 +1598,33 @@ multiplayer:
   relayAllowanceSummary: এই মেয়াদে {total} এর মধ্যে {remaining} অবশিষ্ট
   relayServiceAvailable: XMCL Together রিলে পরিষেবা উপলব্ধ
   waitingForMaster: রুম মাস্টার পুনরায় সংযুক্ত হওয়ার জন্য অপেক্ষা করা হচ্ছে
-  togetherTagline: "বন্ধুদের সাথে Minecraft খেলুন"
-  p2pSettingsSubtitle: "WebRTC ট্রান্সপোর্ট, রিলে এবং লোকাল পোর্ট ফরওয়ার্ডিং"
-  subscriptionsTitle: "সাবস্ক্রিপশন"
-  notSubscribed: "সাবস্ক্রাইব করা নেই"
-  openP2p: "P2P খুলুন"
-  openServers: "সার্ভার খুলুন"
-  billingServersCount: "{count}টি সক্রিয়"
-  billingServersMonthlySpend: "{amount} / মাস বেস + প্রতি ঘণ্টা রানটাইম বিলিং"
-  billingServersNone: "এখনও কোনো সক্রিয় ক্লাউড সার্ভার নেই।"
-  billingAiTroubleshootingTitle: "AI সমস্যা সমাধান"
-  billingAiTroubleshootingRemaining: "{remaining} / {included} ফ্রি বাকি আছে"
-  billingAiTroubleshootingHint: "প্রতি সমস্যায় সীমাহীন বার্তা। অতিরিক্ত সমস্যা ব্যালেন্স থেকে চার্জ হবে।"
-  p2pQuickDiagLabel: "দ্রুত AI ডায়াগনস্টিকস:"
-  p2pDiagCantConnect: "P2P সংযুক্ত হচ্ছে না"
-  p2pDiagFriendCantJoin: "বন্ধু যোগ দিতে পারছে না"
-  p2pDiagHighPingRelay: "উচ্চ পিং / রিলে"
-  billingSourceWaffo: "Waffo Auto-Renew"
-  billingSourceWallet: "Wallet"
-  cancelsAtPeriodEnd: "Cancels at period end"
-  reactivateTogether: "Reactivate"
-  subscribeAutoRenew: "Subscribe ({price}/mo Auto-Renew)"
-  autoRenewMethodsHint: "Card, Apple Pay, or Google Pay. Cancel anytime."
-  oneTimePassLabel: "One-Time Pass"
-  passOptionLabel: "{months} mo · {price}"
-  buyOneTimePassCta: "Buy Pass ({price})"
-  oneTimePassMethodsHint: "Supports WeChat Pay & Card — no $5 wallet minimum."
-  payFromWallet: "Pay from wallet ({price})"
+  togetherTagline: 'বন্ধুদের সাথে Minecraft খেলুন'
+  p2pSettingsSubtitle: 'WebRTC ট্রান্সপোর্ট, রিলে এবং লোকাল পোর্ট ফরওয়ার্ডিং'
+  subscriptionsTitle: 'সাবস্ক্রিপশন'
+  notSubscribed: 'সাবস্ক্রাইব করা নেই'
+  openP2p: 'P2P খুলুন'
+  openServers: 'সার্ভার খুলুন'
+  billingServersCount: '{count}টি সক্রিয়'
+  billingServersMonthlySpend: '{amount} / মাস বেস + প্রতি ঘণ্টা রানটাইম বিলিং'
+  billingServersNone: 'এখনও কোনো সক্রিয় ক্লাউড সার্ভার নেই।'
+  billingAiTroubleshootingTitle: 'AI সমস্যা সমাধান'
+  billingAiTroubleshootingRemaining: '{remaining} / {included} ফ্রি বাকি আছে'
+  billingAiTroubleshootingHint: 'প্রতি সমস্যায় সীমাহীন বার্তা। অতিরিক্ত সমস্যা ব্যালেন্স থেকে চার্জ হবে।'
+  p2pQuickDiagLabel: 'দ্রুত AI ডায়াগনস্টিকস:'
+  p2pDiagCantConnect: 'P2P সংযুক্ত হচ্ছে না'
+  p2pDiagFriendCantJoin: 'বন্ধু যোগ দিতে পারছে না'
+  p2pDiagHighPingRelay: 'উচ্চ পিং / রিলে'
+  billingSourceWaffo: 'Waffo Auto-Renew'
+  billingSourceWallet: 'Wallet'
+  cancelsAtPeriodEnd: 'Cancels at period end'
+  reactivateTogether: 'Reactivate'
+  subscribeAutoRenew: 'Subscribe ({price}/mo Auto-Renew)'
+  autoRenewMethodsHint: 'Card, Apple Pay, or Google Pay. Cancel anytime.'
+  oneTimePassLabel: 'One-Time Pass'
+  passOptionLabel: '{months} mo · {price}'
+  buyOneTimePassCta: 'Buy Pass ({price})'
+  oneTimePassMethodsHint: 'Supports WeChat Pay & Card — no $5 wallet minimum.'
+  payFromWallet: 'Pay from wallet ({price})'
 myStuff: আমার জিনিসপত্র
 natType:
   blocked: অবরুদ্ধ
@@ -1781,7 +1814,7 @@ save:
   linkSharedHint: এই ইনস্ট্যান্সের সেভ ফোল্ডারটিকে গলোবাল শেয়ার্ড ফোল্ডারের সাথে লিঙ্ক করুন যাতে সমস্ত ইনস্ট্যান্স একই জগৎ শেয়ার করে। বিদ্যমান সেভগুলো শেয়ার্ড ফোল্ডারে মার্জ করা হবে।
   launchOnStartupUnsupported: Minecraft 1.20+ প্রয়োজন। এই ইনস্ট্যান্স {version} চালায়।
   pinnedHeader: 'পিন করা হয়েছে: {name}'
-  launchTargetHint: "সরাসরি এই বিশ্বে চালু হয়"
+  launchTargetHint: 'সরাসরি এই বিশ্বে চালু হয়'
   launchClient: 'আনপিন করুন'
   pinWorld: চালু হলে সরাসরি এই বিশ্বে যান
   unpinWorld: চালু হলে আর এই বিশ্বে যাবেন না
@@ -1860,7 +1893,9 @@ screenshots:
   exportSelectedTitle: রপ্তানি ফোল্ডার নির্বাচন করুন
   exportSelectedSuccess: সফলভাবে {count}টি স্ক্রিনশট রপ্তানি করা হয়েছে
   deleteConfirmTitle: স্ক্রিনশটগুলো মুছে ফেলবেন?
-  deleteConfirmMessage: আপনি কি নিশ্চিত যে আপনি {count}টি স্ক্রিনশট মুছে ফেলতে চান? এটি পূর্বাবস্থায় ফেরানো যাবে না।
+  deleteConfirmQuestion: 'আপনি কি নিশ্চিত যে আপনি {count}টি স্ক্রিনশট মুছে ফেলতে চান?'
+  deleteConfirmMessage: 'এটি পূর্বাবস্থায় ফেরানো যাবে না।'
+  deleteConfirmMessageTrash: 'সেগুলো ট্র্যাশে সরানো হবে এবং সেখান থেকে ফিরিয়ে আনা যাবে।'
   deleteSuccess: স্ক্রিনশট সফলভাবে মুছে ফেলা হয়েছে
   selectedCount: 'নির্বাচিত: {count}'
   selectAll: সব নির্বাচন করুন
@@ -1961,22 +1996,22 @@ server:
   bindUpstream: আপস্ট্রিম হিসেবে বাঁধুন
   boundUpstream: আপস্ট্রিম সার্ভার আবদ্ধ
   boundUpstreamHint: এই ইনস্ট্যান্সটি আবদ্ধ সার্ভারের Minecraft সংস্করণ অনুসরণ করে।
-  creationHint: অনুগ্রহ করে সার্ভারের ঠিকানাটি পূরণ করুন এবং সার্ভারে পিং করুন
+  creationHint: অনুগ্রহ করে সার্ভারের ঠিকানাটি পূরণ করুন এবং সার্ভারে পিং করুন।
   editServer: সার্ভার সম্পাদনা
   emptyHint: এই ইনস্ট্যান্সের servers.dat এ কোনো সার্ভার নেই। শুরু করতে একটি যোগ করুন।
   entryCount: '{count}টি সার্ভার'
   expectedVersions: সমর্থিত সংস্করণসমূহ
   export: সার্ভার এক্সপোর্ট করুন
   exportNoFilesHint: কোনো সার্ভার ফাইল পাওয়া যায়নি। কিছু ফাইল তৈরি করতে আপনি লোকালভাবে সার্ভারটি একবার চালাতে পারেন।
-  exportStandaloneHint: "এখনও কোনো কাস্টম সার্ভার ফাইল নেই — এক্সপোর্ট করলে এই ইনস্ট্যান্স থেকে {count}টি সার্ভার-সামঞ্জস্যপূর্ণ ফাইল যুক্ত হবে।"
+  exportStandaloneHint: 'এখনও কোনো কাস্টম সার্ভার ফাইল নেই — এক্সপোর্ট করলে এই ইনস্ট্যান্স থেকে {count}টি সার্ভার-সামঞ্জস্যপূর্ণ ফাইল যুক্ত হবে।'
   exportOption: সার্ভার এক্সপোর্ট অপশন
   exportSSHAuthenticationFailed: সমস্ত প্রমাণীকরণ পদ্ধতি ব্যর্থ হয়েছে। অনুগ্রহ করে ব্যবহারকারীর নাম/পাসওয়ার্ড বা প্রাইভেট কী পরীক্ষা করুন।
   exportSSHOptions: SSH অপশনসমূহ
   exportSSHPrivateKeyPath: SSH প্রাইভেট কী পাথ
   exportSSHRemotePath: রিমোট সার্ভার পাথ
   exportToFolder: ফোল্ডারে এক্সপোর্ট করুন
-  exportToZip: "সার্ভার ZIP এক্সপোর্ট করুন"
-  syncMods: "মড সিঙ্ক করুন"
+  exportToZip: 'সার্ভার ZIP এক্সপোর্ট করুন'
+  syncMods: 'মড সিঙ্ক করুন'
   filterVersion: সার্ভারের প্রতিক্রিয়া জানানো মাইনক্রাফট সংস্করণ ফিল্টার করুন
   host: হোস্ট
   hostHint: সার্ভারের হোস্ট (পোর্ট সহ)
@@ -2000,6 +2035,10 @@ server:
   clearLog: লগ সাফ করুন
   log: সার্ভার লগ
   logWaiting: সার্ভার আউটপুটের জন্য অপেক্ষা করা হচ্ছে...
+  logMatches: '{count}টি মিল'
+  logNoMatches: কোনো মিল নেই
+  logMatchesTruncated: মোট {total}টির মধ্যে সর্বশেষ {shown}টি মিল দেখানো হচ্ছে
+  logWindowHint: মোট {total}টির মধ্যে সর্বশেষ {shown}টি লাইন দেখানো হচ্ছে
   remoteActionSuccess: Done.
   remoteAdmin: রিমোট সার্ভার অ্যাডমিন
   remoteAuthMethod: প্রমাণীকরণ
@@ -2094,7 +2133,7 @@ server:
   targetRemoteHint: SSH দিয়ে রিমোট লিনাক্স সার্ভার পরিচালনা করুন
   unbindUpstream: আনবাইন্ড
   unknown: অজানা সার্ভার
-  unknownDescription: অজানা সার্ভার। অনুগ্রহ করে রিফ্রেশ করুন
+  unknownDescription: অজানা সার্ভার। অনুগ্রহ করে রিফ্রেশ করুন।
   unpin: আনপিন করুন
   upload: সার্ভার আপলোড করুন
   upstreamUpToDate: আপনার ইনস্ট্যান্স সার্ভারের সাথে মেলে ({version})।
@@ -2105,8 +2144,58 @@ server:
   version: সার্ভারের জন্য প্রয়োজনীয় সংস্করণ
   versionHint: পিং করার জন্য মাইনক্রাফট সংস্করণ
   worldPreserve: টার্গেট বিশ্ব সংরক্ষণ করুন
-  targetTogether: "XMCL Together"
-  targetTogetherHint: "XMCL Together-এর মাধ্যমে পরিচালিত ক্লাউড সার্ভার — এই ইনস্ট্যান্সের মডপ্যাক ডিপ্লয় করুন এবং শুধুমাত্র চালু থাকাকালীন অর্থ প্রদান করুন।"
+  targetTogether: 'XMCL Together'
+  targetTogetherHint: 'XMCL Together-এর মাধ্যমে পরিচালিত ক্লাউড সার্ভার — এই ইনস্ট্যান্সের মডপ্যাক ডিপ্লয় করুন এবং শুধুমাত্র চালু থাকাকালীন অর্থ প্রদান করুন।'
+  closeWhileRunningTitle: সার্ভার এখনও চলছে
+  closeWhileRunningBody: একটি ডেডিকেটেড সার্ভার এখনও চলছে। আপনি এখন প্রস্থান করলে এটি ব্যাকগ্রাউন্ডে চলতে থাকবে এবং লঞ্চার পরে আবার খোলার পর এটি আর পরিচালনা করতে পারবে না। আপনাকে এটি ম্যানুয়ালি থামাতে হবে, যেমন সিস্টেমের টাস্ক ম্যানেজার দিয়ে।
+  closeWhileRunningQuit: তবুও প্রস্থান করুন
+  closeWhileStartingTitle: সার্ভার শুরু হচ্ছে
+  closeWhileStartingBody: একটি ডেডিকেটেড সার্ভার শুরু হচ্ছে। আপনি এখন প্রস্থান করলে শুরু প্রক্রিয়াটি বাধাপ্রাপ্ত হবে এবং সার্ভারটি সম্ভবত শুরু হতে পারবে না।
+  installPack: 'সার্ভার ইনস্টল করুন'
+  versionsTab: সংস্করণ
+  upstreamStatusUpToDate: হালনাগাদ
+  upstreamStatusUpdateAvailable: 'আপডেট উপলব্ধ'
+  viewVersions: সংস্করণ দেখুন
+  command: 'সার্ভার কমান্ড'
+  sendCommand: 'পাঠান'
+  statusVersionHint: তালিকা পিং যে সংস্করণ জানায়
+  statusUptimeHint: সার্ভার প্রসেস শুরু হওয়ার পরের সময়
+  statusPlayersHint: অনলাইন প্লেয়ার vs সর্বোচ্চ স্লট, তালিকা পিং থেকে
+  statusLatencyHint: পিং রাউন্ড-ট্রিপ সময়; ১৫ ms এর নিচে সবুজ, ৩০০ ms এর নিচে কমলা, তার উপরে লাল
+  usageDiskHint: সার্ভার ফাইলের দখলে থাকা ডিস্ক জায়গা
+  statusOnlineHint: বাইন্ড ঠিকানায় লাইভ সার্ভার তালিকা পিং
+  usageMemoryHint: সার্ভার প্রসেসের RAM ব্যবহার
+  usageCpuHint: সার্ভার প্রসেস যে মেশিনের CPU ক্ষমতা ব্যবহার করে
+  usageCpu: CPU {percent}
+  uptime: আপটাইম {uptime}
+  usageTitle: সার্ভার ব্যবহার
+  usageMemory: '{total} মেমোরির {used}'
+  iconTitle: সার্ভার আইকন
+  iconHint: গেমের সার্ভার তালিকায় আইকন হিসেবে দেখায়। পরের লঞ্চের আগে server-icon.png হিসেবে তৈরি হয়. খালি হলে ইনস্ট্যান্স আইকন ব্যবহৃত হয়।
+  iconPick: ছবি বেছে নিন…
+  join: যোগ দিন
+  joinWith: যার সাথে যোগ দেবেন
+  statusTitle: সার্ভারের অবস্থা
+  statusOnline: অনলাইন
+  statusOffline: অফলাইন
+  statusUnknown: পরীক্ষা করা হয়নি
+  statusPlayers: '{online}/{max} জন খেলোয়াড়'
+  statusLatency: '{ms} ms'
+  statusRefresh: অবস্থা রিফ্রেশ
+  processExited: 'সার্ভার প্রক্রিয়া শেষ হয়েছে ({status})।'
+  packVersionsHint: 'সার্ভার ইনস্টল হয়েছে এবং শুরু হওয়ার জন্য প্রস্তুত।'
+  packBundledHint: 'সার্ভার ফাইল এখনো ইনস্টল হয়নি। নামাতে ইনস্টল ব্যবহার করুন, অথবা সার্ভার চালু করলে প্রথম লঞ্চতেই ইনস্টল হবে।'
+  packLoaderHint: 'এই প্যাকের একটি মড লোডার প্রয়োজন। প্রয়োজনীয় Minecraft ও লোডার সংস্করণ বেছে নিন; লোডার সার্ভার শুরু হলে ইনস্টল হবে।'
+  packLoaderIncomplete: 'সার্ভার ইনস্টলেশন বাধাগ্রস্ত বা ব্যর্থ হয়েছে। একই সংস্করণে আবার চেষ্টা করতে ইনস্টল ব্যবহার করুন।'
+  copyAddress: 'ঠিকানা কপি করুন'
+  difficulty: 'কঠিনতা'
+  failedToStart: 'সার্ভার অপ্রত্যাশিতভাবে বন্ধ হয়েছে। বিস্তারিতের জন্য উপরের লগ এবং crash-reports ফোল্ডার দেখুন।'
+  forceStop: 'বালপূর্বক থামান'
+  tabTitle: 'ডেডিকেটেড সার্ভার'
+  portInUse: '{port} পোর্টটি ইতিমধ্যে ব্যবহৃত হচ্ছে। সার্ভার শুরু ব্যর্থ হতে পারে।'
+  propertiesSaved: 'সংরক্ষিত হয়েছে।'
+  propertiesTitle: 'সার্ভার বৈশিষ্ট্য'
+  whitelist: 'হোয়াইটলিস্ট'
 serverStatus:
   nohost: হোস্ট খুঁজে পাওয়া যাচ্ছে না!
   ping: পিং করা হচ্ছে...
@@ -2115,15 +2204,18 @@ serverStatus:
 setting:
   aboutLauncherNotice: এটি কোনো অফিসিয়াল MINECRAFT পণ্য নয়। MOJANG বা MICROSOFT দ্বারা অনুমোদিত বা তাদের সাথে সম্পর্কিত নয়।
   about: সম্পর্কে
-  aboutBmclDescription: BMCL API চীনের মূল ভূখণ্ডের ব্যবহারকারীদের জন্য সুবিধাজনক ডাউনলোডের সুবিধা প্রদান করে
+  aboutHint: 'আপডেট পরীক্ষা, লাইসেন্স তথ্য এবং অবদানকারীদের কৃতজ্ঞতা।'
+  aboutBmclDescription: BMCL API চীনের মূল ভূখণ্ডের ব্যবহারকারীদের জন্য সুবিধাজনক ডাউনলোডের সুবিধা প্রদান করে।
   aboutContributors: 🧑‍💻 অবদানকারীগণ 🧑‍💻
-  aboutDenoDescription: সার্ভারহীন জাভাস্ক্রিপ্ট অ্যাপ্লিকেশনের জন্য XMCL ডেনো ডিপ্লয় (Deno Deploy)-এর ঝামেলামুক্ত প্ল্যাটফর্ম ব্যবহার করে
+  aboutDenoDescription: সার্ভারহীন জাভাস্ক্রিপ্ট অ্যাপ্লিকেশনের জন্য XMCL ডেনো ডিপ্লয় (Deno Deploy)-এর ঝামেলামুক্ত প্ল্যাটফর্ম ব্যবহার করে।
   aboutLicense: MIT লাইসেন্স
   aboutLicenseInfo: SignPath.io দ্বারা উইন্ডোজে বিনামূল্যে কোড সাইনিং এবং SignPath ফাউন্ডেশন দ্বারা সার্টিফিকেট প্রদান করা হয়েছে
   aboutSponsors: 😇 পৃষ্ঠপোষকগণ 😇
   advancedJavaOptions: উন্নত জাভা অপশনসমূহ
   advancedSettings: উন্নত সেটিংস
   advancedSettingsHint: বিপদ অঞ্চল - লঞ্চারের ডেটা রিসেট বা পরিচালনা করুন
+  aiAgentApiProtocol: API প্রোটোকল
+  aiAgentApiProtocolDescription: কাস্টম এজেন্ট এন্ডপয়েন্টের ব্যবহৃত ওয়্যার প্রোটোকলটি নির্বাচন করুন।
   aiAgentApiKey: এআই এজেন্ট এপিআই কী (AI Agent API Key)
   aiAgentApiKeyDescription: OpenAI-সামঞ্জস্যপূর্ণ প্রোভাইডার কনফিগার করুন, যেমন OpenAI অথবা Claude-এর জন্য একটি গেটওয়ে। কীটি এই ডিভাইসে স্থানীয়ভাবে সংরক্ষিত থাকে।
   aiAgentApiKeyPlaceholder: OpenAI বা Claude প্রোভাইডারের API কী
@@ -2133,11 +2225,12 @@ setting:
   aiAgentModelPlaceholder: gpt-5.6 বা claude-sonnet-4-5
   aiAgentModel: এআই এজেন্ট মডেল
   aiAgentModelDescription: চ্যাট সমাপ্তির অনুরোধে পাঠানোর জন্য মডেলের নাম।
+  aiAgentProviderTitle: এআই প্রোভাইডার
   apiSets:
     auto: স্বয়ংক্রিয় (নেটওয়ার্ক দ্বারা নির্ধারিত)
     official: অফিসিয়াল (Mojang)
   appearance: বাহ্যিক রূপ
-  appearanceDescription: লঞ্চারের বাহ্যিক রূপ কাস্টমাইজ করুন
+  appearanceDescription: লঞ্চারের বাহ্যিক রূপ কাস্টমাইজ করুন.
   appxUpdateHint: লঞ্চারটি ইনস্টলার ডাউনলোড এবং এক্সিকিউট করবে। পপআপ ইনস্টলার ব্যর্থ হলে, অনুগ্রহ করে এটি ম্যানুয়ালি চালান।
   authenticationSettings: প্রমাণীকরণ
   backdropBlur: ব্যাকড্রপ ব্লার
@@ -2145,7 +2238,7 @@ setting:
   backgroundColorAboveDescription: এটি ব্যাকগ্রাউন্ড ইমেজ বা ভিডিওর উপরে ব্যাকগ্রাউন্ড কালার প্রদর্শন করবে।
   backgroundImage: ব্যাকগ্রাউন্ড ইমেজ
   backgroundImageClear: সাফ করুন
-  backgroundImageDescription: ব্যাকগ্রাউন্ড হিসেবে একটি ইমেজ নির্বাচন করুন অথবা সাফ করুন
+  backgroundImageDescription: ব্যাকগ্রাউন্ড হিসেবে একটি ইমেজ নির্বাচন করুন অথবা সাফ করুন।
   useDesktopBackground: বর্তমান ডেস্কটপ ওয়ালপেপার ব্যবহার করুন
   backgroundImageFit:
     contain: কন্টেইন
@@ -2153,7 +2246,8 @@ setting:
     name: ইমেজ ফিট
   backgroundImageUrl: ইমেজ ইউআরএল
   backgroundImageUrlPlaceholder: ইমেজের জন্য HTTP/HTTPS ইউআরএল প্রবেশ করান
-  backgroundMusic: থিম ব্যাকগ্রাউন্ড মিউজিক
+  backgroundMusic: ব্যাকগ্রাউন্ড মিউজিক
+  backgroundMusicDescription: বর্তমান থিম সক্রিয় থাকতে আপনি যে মিউজিক URL যোগ করেন তা ব্যাকগ্রাউন্ড অডিও হিসেবে বাজায়।
   backgroundMusicUrl: মিউজিক ইউআরএল
   backgroundMusicUrlPlaceholder: মিউজিকের জন্য HTTP/HTTPS ইউআরএল প্রবেশ করান
   backgroundType: ব্যাকগ্রাউন্ড টাইপ
@@ -2165,11 +2259,11 @@ setting:
     particle: পার্টিকেল
     video: ভিডিও
   backgroundVideo: ব্যাকগ্রাউন্ড ভিডিও
-  backgroundVideoDescription: ভিডিও নির্বাচন করুন বা সাফ করুন
+  backgroundVideoDescription: ভিডিও নির্বাচন করুন বা সাফ করুন।
   backgroundVideoUrl: ভিডিও ইউআরএল
   backgroundVideoUrlPlaceholder: ভিডিওর জন্য HTTP/HTTPS ইউআরএল প্রবেশ করান
   backgroundVideoVolume: ভিডিওর শব্দের মাত্রা
-  backgroundVideoVolumeDescription: ভিডিওর শব্দের মাত্রা সামঞ্জস্য করতে টেনে আনুন
+  backgroundVideoVolumeDescription: ভিডিওর শব্দের মাত্রা সামঞ্জস্য করতে টেনে আনুন।
   changeRootLocation: পরিবর্তন করুন
   checkUpdate: আপডেট চেক করুন
   colorTheme:
@@ -2198,10 +2292,10 @@ setting:
     title: কাস্টম সিএসএস
     warning: কাস্টম সিএসএস আপনাকে লঞ্চারের যেকোনো অংশ কাস্টমাইজ করতে দেয়। বিশ্বস্ত নয় এমন উৎস থেকে সিএসএস পেস্ট করার সময় সতর্ক থাকুন, কারণ এটি ইউআই (UI) লেআউট পরিবর্তন করতে পারে।
   darkTheme: থিম
-  darkThemeDescription: ডার্ক বা লাইট থিমের মধ্যে নির্বাচন করুন
+  darkThemeDescription: ডার্ক বা লাইট থিমের মধ্যে নির্বাচন করুন।
   devModeLabel: DEV
   developerMode: ডেভেলপার মোড
-  developerModeDescription: ডেভেলপার মোড আপনার নিজস্ব মড পরীক্ষার জন্য
+  developerModeDescription: ডেভেলপার মোড আপনার নিজস্ব মড পরীক্ষার জন্য।
   apiEnvironment: API পরিবেশ
   apiEnvironmentDescription: কোন XMCL ব্যাকএন্ড পরিবেশের সাথে সংযুক্ত হবে তা নির্বাচন করুন। Staging বিচ্ছিন্ন টেস্ট সার্ভার এবং আলাদা অ্যাকাউন্ট সেশন ব্যবহার করে; কার্যকর করতে রিস্টার্ট প্রয়োজন।
   apiEnvironmentOverriddenDescription: এই সেশনের জন্য XMCL_API_ENV এনভায়রনমেন্ট ভ্যারিয়েবল দ্বারা নিয়ন্ত্রিত।
@@ -2212,30 +2306,34 @@ setting:
   apiEnvironmentRestartHint: নতুন API পরিবেশ কার্যকর করতে XMCL রিস্টার্ট করুন।
   apiEnvironmentRestartNow: এখনই রিস্টার্ট করুন
   disableTelemetry: টেলিমেট্রি নিষ্ক্রিয় করুন
-  disableTelemetryDescription: XMCL গেম চালু এবং ব্যবহারকারীর লগইন ইভেন্টগুলি সংগ্রহ করবে।
+  disableTelemetryDescription: XMCL ব্যবহার-ইভেন্ট যেমন গেম লঞ্চ ও লগইন পাঠানো বন্ধ করে।
   enableDedicatedGPUOptimization: ডেডিকেটেড জিপিইউ বরাদ্দ করুন
   enableDedicatedGPUOptimizationDescription: এই বিকল্পটি মাইনক্রাফ্ট প্রসেসের জন্য ডেডিকেটেড জিপিইউ বরাদ্দ করবে।
   enableDiscord: ডিসকর্ড প্রেসেন্স সক্ষম করুন
-  enableDiscordDescription: এটি লঞ্চারে ডিসকর্ড স্ট্যাটাস আপডেট করবে
+  enableDiscordDescription: Discord Rich Presence যুক্ত করে আপনার XMCL কার্যকলাপ আপনার প্রোফাইলে দেখায়।
   enableSandbox: প্রসেস স্যান্ডবক্স সক্ষম করুন
   enableSandboxDescription: সংবেদনশীল ফাইল সুরক্ষিত রাখতে OS স্যান্ডবক্সিং (AppContainer / Seatbelt / Bubblewrap) ব্যবহার করে Minecraft প্রসেস বিচ্ছিন্ন করুন।
+  moveToTrash: মুছে ফেলা আইটেম ট্র্যাশে সরান
+  moveToTrashDescription: ইনস্ট্যান্স, সেভ ও অন্যান্য মুছে ফেলা ফাইল স্থায়ীভাবে মুছে ফেলার বদলে সিস্টেম ট্র্যাশে সরানো হয়, ফলে প্রয়োজনে সেগুলো ফিরিয়ে আনা যায়।
   enterUrl: ইউআরএল প্রবেশ করান
   exportSettings: সেটিংস এক্সপোর্ট করুন
-  exportSettingsHint: আপনার বর্তমান সেটিংস একটি ফাইলে সংরক্ষণ করুন
+  exportSettingsHint: আপনার বর্তমান সেটিংস একটি ফাইলে সংরক্ষণ করুন।
   general: সাধারণ
+  generalHint: 'লঞ্চারের ভাষা, সংরক্ষণের অবস্থান, মুছে ফেলার আচরণ, স্যান্ডবক্স এবং ডেভেলপার বিকল্প।'
   githubRelease: গিটহাব রিলিজ
   globalJava: পছন্দের Java
   globalJavaHint: স্বয়ংক্রিয় মোডে প্রথমে এই Java চেষ্টা করা হয়, এবং গেম সংস্করণের সাথে অসামঞ্জস্যপূর্ণ হলেই কেবল স্বয়ংক্রিয় শনাক্তকরণে ফিরে যায়।
-  globalSetting: গ্লোবাল ইনস্ট্যান্স সেটিংস
+  globalSetting: ইনস্ট্যান্স ডিফল্ট
   globalSettingHint: ইনস্ট্যান্স ডিফল্টরূপে এই সেটিংস ব্যবহার করবে।
   importSettings: সেটিংস ইম্পোর্ট করুন
-  importSettingsHint: পূর্বে এক্সপোর্ট করা ফাইল থেকে সেটিংস লোড করুন
+  importSettingsHint: পূর্বে এক্সপোর্ট করা ফাইল থেকে সেটিংস লোড করুন।
   installJava: জাভা ইনস্টল করুন
   instanceTheme:
     activeDescription: এই ইনস্ট্যান্সটি একটি কাস্টম থিম ব্যবহার করছে। গ্লোবাল থিম ব্যবহার করতে আপনি এটি মুছে ফেলতে পারেন।
     description: এই ইনস্ট্যান্সের জন্য একটি কাস্টম থিম সক্ষম করুন। এটি বর্তমান গ্লোবাল থিমের একটি অনুলিপি তৈরি করবে।
     name: ইনস্ট্যান্স থিম
-  java: জাভা সেটিংস
+  java: 'জাভা'
+  javaHint: 'ডিফল্ট Java রানটাইম, মেমরি বরাদ্দ এবং JVM আর্গুমেন্ট।'
   javaInstaller:
     noCompatibleBuilds: জাভার কোনো সামঞ্জস্যপূর্ণ বিল্ড পাওয়া যায়নি।
     retry: আবার চেষ্টা করুন
@@ -2247,12 +2345,12 @@ setting:
   javaVmOptionsMergeModeMerge: গ্লোবাল ও জাভা প্রোফাইলের JVM বিকল্প মার্জ করুন
   javaVmOptionsMergeModeOnly: শুধুমাত্র জাভা প্রোফাইলের JVM বিকল্প ব্যবহার করুন
   language: ভাষা
-  languageDescription: প্রদর্শনের ভাষা
+  languageDescription: লঞ্চারের ইন্টারফেসের প্রদর্শন ভাষা।
   latestVersion: সর্বশেষ সংস্করণ
   layout:
     default: ডিফল্ট লেআউট
     focus: ফোকাস লেআউট
-  layoutDescription: আপনার পছন্দের ইন্টারফেস শৈলী নির্বাচন করুন
+  layoutDescription: আপনার পছন্দের ইন্টারফেস শৈলী নির্বাচন করুন।
   layoutTitle: ইন্টারফেস লেআউট
   expandNewInstances: 'নতুন ইনস্ট্যান্স বিস্তৃত ভিউতে খুলুন'
   expandNewInstancesDescription: 'নতুন ইনস্ট্যান্স বিস্তৃত ড্যাশবোর্ডে খুলবে। বিদ্যমান ইনস্ট্যান্সের লেআউট অপরিবর্তিত থাকবে।'
@@ -2262,11 +2360,11 @@ setting:
   linuxEnableDedicatedGPUOptimization: একটি ডেডিকেটেড গ্রাফিক্স প্রসেসর বরাদ্দ করা
   linuxEnableDedicatedGPUOptimizationDescription: এই বিকল্পটি মাইনক্রাফ্ট (Minecraft) প্রক্রিয়ার জন্য একটি ডেডিকেটেড জিপিইউ (GPU) বরাদ্দ করে।
   linuxTitlebar: নেティブ টাইটেল বার
-  linuxTitlebarDescription: লঞ্চারের জন্য নেティブ লিনাক্স টাইটেল বার ব্যবহার করুন
+  linuxTitlebarDescription: লঞ্চারের জন্য নেティブ লিনাক্স টাইটেল বার ব্যবহার করুন।
   livePreview: লাইভ প্রিভিউ
   location: স্টোরেজের অবস্থান
   linkedDirectoriesPrimary: প্রাথমিক
-  linkedDirectoriesDescription: আপনার প্রাথমিক গেম ফোল্ডার পরিচালনা করুন এবং কপি না করেই সরাসরি তাদের ইনস্ট্যান্স, মড এবং সেভ লোড করতে অতিরিক্ত মাইনক্রাফ্ট ফোল্ডার লিঙ্ক করুন
+  linkedDirectoriesDescription: আপনার প্রাথমিক গেম ফোল্ডার পরিচালনা করুন এবং কপি না করেই সরাসরি তাদের ইনস্ট্যান্স, মড এবং সেভ লোড করতে অতিরিক্ত মাইনক্রাফ্ট ফোল্ডার লিঙ্ক করুন।
   linkedDirectoriesAdd: ফোল্ডার যোগ করুন
   linkedDirectoriesScanAll: সব পুনরায় স্ক্যান করুন
   linkedDirectoriesScan: ফোল্ডার পুনরায় স্ক্যান করুন
@@ -2291,7 +2389,8 @@ setting:
   migrateFromOther: অন্য লঞ্চার থেকে ইম্পোর্ট করুন
   minecraftOptions: মাইনক্রাফ্ট অপশন
   name: গ্লোবাল সেটিং | গ্লোবাল সেটিংস
-  network: নেটওয়ার্ক সেটিংস
+  network: 'নেটওয়ার্ক'
+  networkHint: 'ডাউনলোড মিরর, প্রক্সি সেটিংস এবং সমকালীন কাজের সীমা।'
   newsPosition: খবর বিভাগ স্থানান্তর করুন
   officialWebsite: অফিসিয়াল ওয়েবসাইট
   particleMode:
@@ -2300,10 +2399,12 @@ setting:
     push: পুশ
     remove: রিমুভ
     repulse: রিপালস
-  particleModeDescription: পার্টিকেল ক্লিক আচরণ নির্বাচন করুন
+  particleModeDescription: পার্টিকেল ক্লিক আচরণ নির্বাচন করুন।
+  privacyPresence: 'গোপনীয়তা ও উপস্থিতি'
+  privacyPresenceDescription: 'আপনার কম্পিউটার থেকে কী তথ্য বেরিয়ে যায় তা নিয়ন্ত্রণ করুন: টেলিমেট্রি, স্ট্রিমিং গোপনীয়তা, এবং Discord Rich Presence।'
   quickLaunchSettings: কুইক লঞ্চ
   replaceNative: নেটিভ লাইব্রেরি প্রতিস্থাপন করুন
-  replaceNativeDescription: আপনার কম্পিউটারের আর্কিটেকচার অনুযায়ী নেটিভ লাইব্রেরি প্রতিস্থাপন করুন।
+  replaceNativeDescription: আপনার ডিভাইসের আর্কিটেকচারের সাথে মানানসই নেটিভ লাইব্রেরি দিয়ে এগুলো প্রতিস্থাপন করুন। ARM ডিভাইসে এবং 1.19-এর পুরনো Minecraft সংস্করণের জন্যই প্রয়োজন, যেগুলোর bundled নেটিভ লাইব্রেরিতে ARM সাপোর্ট নেই।
   replaceNatives:
     all: সব
     legacy: শুধুমাত্র লেগাসি সংস্করণ
@@ -2331,15 +2432,15 @@ setting:
   showRootLocation: দেখান
   sidebarAlign: সাইডবার অ্যালাইনমেন্ট
   sidebarAutoHide: সাইডবার অটো-হাইড করুন
-  sidebarAutoHideHint: সাইডবার স্বয়ংক্রিয়ভাবে হাইড করুন এবং কার্সার উপরে আনলে দেখান
+  sidebarAutoHideHint: সাইডবার স্বয়ংক্রিয়ভাবে হাইড করুন এবং কার্সার উপরে আনলে দেখান।
   sidebarClassic: ক্লাসিক
   sidebarNotch: নচ
   sidebarPosition: সাইডবারের অবস্থান
   sidebarScale: সাইডবার স্কেল
   sidebarShowOnlyPinned: শুধুমাত্র পিন করা ইনস্ট্যান্সগুলো দেখান
-  sidebarShowOnlyPinnedHint: সাইডবারে শুধুমাত্র পিন করা ইনস্ট্যান্সগুলো প্রদর্শন করুন
+  sidebarShowOnlyPinnedHint: সাইডবারে শুধুমাত্র পিন করা ইনস্ট্যান্সগুলো প্রদর্শন করুন।
   sidebarStyle: সাইডবারের স্টাইল
-  sidebarStyleHint: ক্লাসিক এবং আধুনিক নচ ডিজাইনের মধ্যে বেছে নিন
+  sidebarStyleHint: ক্লাসিক এবং আধুনিক নচ ডিজাইনের মধ্যে বেছে নিন।
   sidebarTabLayout: লেআউট
   sidebarTabItems: আইটেম ও ক্রম
   sidebarTabTools: অতিরিক্ত টুলস
@@ -2352,25 +2453,29 @@ setting:
   sidebarShapeCircle: বৃত্তাকার
   sidebarShapeSquare: বর্গাকার
   sidebarCompact: কমপ্যাক্ট মোড
-  sidebarCompactHint: কম আইকন ব্যবধানসহ আরও সরু সাইডবার ব্যবহার করুন
+  sidebarCompactHint: কম আইকন ব্যবধানসহ আরও সরু সাইডবার ব্যবহার করুন।
   sidebarShowDividers: বিভাজক দেখান
-  sidebarShowDividersHint: সাইডবারের অংশগুলোর মধ্যে বিভাজক রেখা প্রদর্শন করুন
+  sidebarShowDividersHint: সাইডবারের অংশগুলোর মধ্যে বিভাজক রেখা প্রদর্শন করুন।
   sidebarShowInstances: ইনস্ট্যান্স তালিকা দেখান
-  sidebarShowInstancesHint: আপনার ইনস্ট্যান্স এবং ফোল্ডারগুলো সরাসরি সাইডবারের ভেতরে প্রদর্শন করুন
+  sidebarShowInstancesHint: আপনার ইনস্ট্যান্স এবং ফোল্ডারগুলো সরাসরি সাইডবারের ভেতরে প্রদর্শন করুন।
+  sidebarModpackVersion: মডপ্যাক সংস্করণ দেখান
+  sidebarModpackVersionDescription: ইনস্ট্যান্সের নামের পরে রেকর্ড করা মডপ্যাক সংস্করণ দেখান। যেসব ইনস্ট্যান্সের রেকর্ড করা সংস্করণ নেই, তারা সাধারণ নামেই থাকে।
   sidebarShowAddInstance: ইনস্ট্যান্স যোগ বাটন দেখান
-  sidebarShowAddInstanceHint: সাইডবারে দ্রুত ইনস্ট্যান্স তৈরির (+) বাটন প্রদর্শন করুন
+  sidebarShowAddInstanceHint: সাইডবারে দ্রুত ইনস্ট্যান্স তৈরির (+) বাটন প্রদর্শন করুন।
   sidebarNotchStyle: নচ ডক স্টাইল
   sidebarNotchFloating: ভাসমান
   sidebarNotchAttached: প্রান্ত ডক
   sidebarNotchShowTrigger: প্রান্ত নির্দেশক দেখান
-  sidebarNotchShowTriggerHint: নচ সাইডবার লুকানো থাকলে প্রান্তে একটি সূক্ষ্ম নির্দেশক দেখান
+  sidebarNotchShowTriggerHint: নচ সাইডবার লুকানো থাকলে প্রান্তে একটি সূক্ষ্ম নির্দেশক দেখান।
   sidebarNotchHideDelay: অটো-হাইড বিলম্ব
   sidebarNotchMaxInstances: দৃশ্যমান ইনস্ট্যান্স
   sidebarAlwaysVisible: সর্বদা দৃশ্যমান
   sidebarDragHint: আইটেমগুলো পুনরায় সাজাতে বা অংশগুলোর মধ্যে সরাতে এখানে অথবা সরাসরি সাইডবারে টেনে আনুন। সেটিংস সর্বদা দৃশ্যমান থাকে।
-  sidebarDragNotchHint: স্বাধীনভাবে সরাতে টেনে আনুন অথবা ডক করতে প্রান্তের কাছে ছেড়ে দিন
+  sidebarDragNotchHint: স্বাধীনভাবে সরাতে টেনে আনুন অথবা ডক করতে প্রান্তের কাছে ছেড়ে দিন।
   sidebarSectionTop: উপরের অংশ
   sidebarSectionBottom: নিচের অংশ
+  sidebarSectionEmpty: 'এই বিভাগে কোনো আইটেম নেই।'
+  sidebarSectionEmptyTools: 'কোনো অতিরিক্ত টুল এখনও সক্রিয় নয়। {tab} ট্যাবে সেগুলো চালু করুন।'
   sidebarMoveUp: উপরে সরান
   sidebarMoveDown: নিচে সরান
   sidebarSwapSection: অন্য অংশে সরান
@@ -2395,20 +2500,20 @@ setting:
   sidebarHoverScale: জুম
   sidebarHoverLift: উত্তোলন
   sidebarShowBorder: গ্লাস বর্ডার
-  sidebarShowBorderHint: সাইডবারের চারপাশে একটি সূক্ষ্ম আধা-স্বচ্ছ প্রান্ত বর্ডার যোগ করুন
+  sidebarShowBorderHint: সাইডবারের চারপাশে একটি সূক্ষ্ম আধা-স্বচ্ছ প্রান্ত বর্ডার যোগ করুন।
   sidebarAutoHideShortcutHint: হোভার না করলে স্বয়ংক্রিয়ভাবে লুকান (এক ঝলক দেখতে Alt+S)
   sidebarExport: এক্সপোর্ট
   sidebarExportCopied: কপি হয়েছে
   sidebarImport: ইমপোর্ট
   sidebarImportPlaceholder: এক্সপোর্ট করা সাইডবার JSON কনফিগারেশন পেস্ট করুন...
-  sidebarImportHint: প্রয়োগ করতে পূর্বে এক্সপোর্ট করা একটি JSON কনফিগ পেস্ট করুন
+  sidebarImportHint: প্রয়োগ করতে পূর্বে এক্সপোর্ট করা একটি JSON কনফিগ পেস্ট করুন।
   sidebarImportInvalid: অবৈধ সাইডবার কনফিগারেশন JSON
   sidebarImportApply: প্রয়োগ করুন
   sidebarCategoryAll: সব
   sidebarCategoryInstance: ইনস্ট্যান্স
   sidebarCategoryUtility: ইউটিলিটি
   streamerMode: স্ট্রিমিং মোড
-  streamerModeDescription: এটি লঞ্চারে আপনার ইমেলের মতো ব্যক্তিগত তথ্য লুকিয়ে রাখবে।
+  streamerModeDescription: স্ট্রিম বা রেকর্ড করার সময় লঞ্চারে আপনার ইমেইলের মতো অ্যাকাউন্টের বিবরণ লুকায়।
   theme:
     dark: ডার্ক থিম
     light: লাইট থিম
@@ -2442,20 +2547,20 @@ setting:
   useBmclAPI: BMCL API ব্যবহার করুন
   useBmclAPIDescription: আপনি যখন চীনের মূল ভূখণ্ডে থাকবেন তখন মাইনক্রাফ্ট ডাউনলোড করতে BMCLAPI ব্যবহার করুন। (আপনি চীনের মূল ভূখণ্ডে না থাকলে এটি আপনাকে প্রভাবিত করবে না)
   useProxy: HTTP প্রক্সি
-  useProxyDescription: http অনুরোধের জন্য প্রক্সি সার্ভার ঠিকানা
+  useProxyDescription: http অনুরোধের জন্য প্রক্সি সার্ভার ঠিকানা।
   viewBackgroundMusic: মিউজিক দেখুন
   multiplayerTransport: Together ট্রান্সপোর্ট
   multiplayerTransportDescription: Together দ্বারা ব্যবহৃত WebRTC বাস্তবায়ন বেছে নিন। ট্রান্সপোর্ট পরিবর্তন করলে সক্রিয় সংযোগগুলো বিচ্ছিন্ন হবে।
   aiAgentApiKeyClear: কী মুছুন
   aiAgentApiKeyEmpty: আপনার API কী পেস্ট করুন
   aiAgentApiKeyNotNeeded: প্রয়োজন নেই
-  aiAgentApiKeyNotNeededHint: এই প্রদানকারী স্থানীয়ভাবে চলে এবং এর জন্য কোনো API কী প্রয়োজন হয় না
+  aiAgentApiKeyNotNeededHint: এই প্রদানকারী স্থানীয়ভাবে চলে এবং এর জন্য কোনো API কী প্রয়োজন হয় না।
   aiAgentApiKeySaved: সংরক্ষিত হয়েছে
   aiAgentApiKeyStored: কী সংরক্ষিত হয়েছে - পরিবর্তন করতে টাইপ করুন
   aiAgentBuiltin: বিল্ট-ইন
   aiAgentCustom: কাস্টম
   agentControl: এজেন্ট নিয়ন্ত্রণ
-  agentControlDescription: এই কম্পিউটারের লুপব্যাক MCP সার্ভার। এটি লগ ইন করে না এবং অ্যাকাউন্ট টোকেন পড়ে না। একটি স্থানীয় ক্লায়েন্ট লঞ্চারের ইনস্ট্যান্স ব্যবহার করতে এবং তার ভিতরের ফাইল সম্পাদনা করতে পারে।
+  agentControlDescription: "বিল্ট-ইন এজেন্টের জন্য এআই প্রোভাইডার এবং এই কম্পিউটারে লুপব্যাক MCP সার্ভার সেট আপ করুন।\nসার্ভারটি লগইন করে না বা অ্যাকাউন্ট টোকেন পড়ে না. স্থানীয় ক্লায়েন্ট লঞ্চার ইনস্ট্যান্স ব্যবহার করতে ও তার ভেতরের ফাইল সম্পাদনা করতে পারে।"
   agentControlEnabled: এজেন্ট নিয়ন্ত্রণ চালু করুন
   agentControlEnabledDescription: লঞ্চার চলাকালীন 127.0.0.1-এ শোনে। এটি বন্ধ করলে সার্ভার থেমে যায়।
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED এই সুইচকে ওভাররাইড করে।
@@ -2464,6 +2569,7 @@ setting:
   agentControlPortEnv: XMCL_AGENT_CONTROL_PORT পোর্ট {port} ব্যবহার করছে।
   agentControlEndpoint: এন্ডপয়েন্ট
   agentControlEndpointOff: শুনছে না
+  agentControlServerTitle: MCP সার্ভার
   appImageUpdateMode: AppImage আপডেট ব্যবস্থাপনা
   appImageExternalMode: বাহ্যিক ব্যবস্থাপক / ম্যানুয়াল প্রতিস্থাপন (ডিফল্ট)
   appImageSelfMode: XMCL স্ব-পরিচালিত (আমি এই AppImage নিয়ন্ত্রণ করি)
@@ -2471,30 +2577,30 @@ setting:
   appImageAutoInstall: প্রস্থান করার সময় ডাউনলোড করা আপডেট ইনস্টল করুন
   appImageExternalUpdateHint: অ্যাপ ম্যানেজারের মাধ্যমে ইনস্টল করা হলে সেখানেই আপডেট করুন এবং বাহ্যিক মোড বজায় রাখুন। অন্যথায় বর্তমান পাথে AppImage নিজেই প্রতিস্থাপন করুন। বাহ্যিক মোডে XMCL আপডেট ডাউনলোড বা ইনস্টল করে না এবং অ্যাপ ম্যানেজারের রেকর্ড বা ডেস্কটপ এন্ট্রি পরিবর্তন করে না।
   appImageSelfUpdateHint: শুধু নিজের পরিচালিত AppImage-এর জন্য স্ব-পরিচালিত মোড বেছে নিন, অ্যাপ ম্যানেজারের পরিচালিত ফাইলের জন্য নয়। অন্তর্নির্মিত আপডেটের জন্য AppImage-এর পরম পাথ প্রয়োজন এবং ফাইলের নামে সংস্করণ নম্বর থাকা চলবে না (যেমন xmcl.AppImage)। নামে 0.73.0-এর মতো সংস্করণ থাকলে XMCL বন্ধ করুন, নিজে ফাইলের নাম বদলান, আপনার ডেস্কটপ এন্ট্রিতে ওই স্থায়ী পাথ দিন এবং আবার অ্যাপ চালু করুন। ততক্ষণ আপডেট নিজে করতে হবে। XMCL আপনার হয়ে ফাইলের নাম বদলাবে না। মোড বদলানোর পর আবার আপডেট পরীক্ষা করুন।
-  themeExportZip: ".zip হিসেবে রপ্তানি করুন"
+  themeExportZip: '.zip হিসেবে রপ্তানি করুন'
   communityThemes:
-    title: "কমিউনিটির থিম"
-    description: "XMCL কমিউনিটির তৈরি থিম দেখুন, ডাউনলোড করুন ও প্রয়োগ করুন।"
-    browse: "থিম দেখুন"
-    submit: "থিম জমা দিন"
-    searchPlaceholder: "নাম, নির্মাতা বা ট্যাগ দিয়ে খুঁজুন…"
-    allTags: "সব"
-    loading: "থিম লোড হচ্ছে…"
-    empty: "এখনও কোনো থিম নেই।"
-    noMatch: "কোনো থিম মেলেনি।"
-    downloads: "{count} বার ডাউনলোড"
-    install: "ইনস্টল করে প্রয়োগ করুন"
-    reapply: "আবার প্রয়োগ করুন"
-    loadFailed: "থিম লোড করা যায়নি।"
-    installFailed: "থিম ইনস্টল করা যায়নি।"
-    sortDownloads: "সর্বাধিক ডাউনলোড করা"
-    sortAscending: "A–Z"
-    sortDescending: "Z–A"
+    title: 'কমিউনিটির থিম'
+    description: 'XMCL কমিউনিটির তৈরি থিম দেখুন, ডাউনলোড করুন ও প্রয়োগ করুন।'
+    browse: 'থিম দেখুন'
+    submit: 'থিম জমা দিন'
+    searchPlaceholder: 'নাম, নির্মাতা বা ট্যাগ দিয়ে খুঁজুন…'
+    allTags: 'সব'
+    loading: 'থিম লোড হচ্ছে…'
+    empty: 'এখনও কোনো থিম নেই।'
+    noMatch: 'কোনো থিম মেলেনি।'
+    downloads: '{count} বার ডাউনলোড'
+    install: 'ইনস্টল করে প্রয়োগ করুন'
+    reapply: 'আবার প্রয়োগ করুন'
+    loadFailed: 'থিম লোড করা যায়নি।'
+    installFailed: 'থিম ইনস্টল করা যায়নি।'
+    sortDownloads: 'সর্বাধিক ডাউনলোড করা'
+    sortAscending: 'A–Z'
+    sortDescending: 'Z–A'
 settingLabel:
   global: গ্লোবাল
-  globalHint: এই সেটিংটি গ্লোবাল সেটিং অনুসরণ করবে
+  globalHint: এই সেটিংটি গ্লোবাল সেটিং অনুসরণ করবে।
   local: লোকাল
-  localHint: এই সেটিংটি বর্তমান ইনস্ট্যান্স দ্বারা পরিবর্তিত হয়েছে
+  localHint: এই সেটিংটি বর্তমান ইনস্ট্যান্স দ্বারা পরিবর্তিত হয়েছে।
 setup:
   layout:
     description: Based on your previous launcher and playstyles, here is the layout we recommend. You can pick any option below.
@@ -2634,7 +2740,7 @@ shaderPack:
   noPacks: কোনো শেডার প্যাক ইনস্টল করা নেই
   noPacksInstalled: আপনার কোনো শেডার প্যাক ইনস্টল করা নেই।
   noShaderMod: কোনো শেডার মড ইনস্টল করা নেই
-  noShaderModHint: শেডার মড ছাড়া আপনি শেডার ব্যবহার করতে পারবেন না
+  noShaderModHint: শেডার মড ছাড়া আপনি শেডার ব্যবহার করতে পারবেন না।
   noShaderModInstallHint: শেডার প্যাক লোড করতে আপনাকে নিচের যেকোনো একটি মড ইনস্টল করতে হবে।
   search: শেডার প্যাক অনুসন্ধান করুন...
   searchHint: Modrinth এবং CurseForge-এ শেডার প্যাক অনুসন্ধান করুন
@@ -2643,16 +2749,18 @@ shaderPack:
   showFile: ফোল্ডারে এই শেডার প্যাকটি দেখান
   'off': 'বন্ধ'
   translate:
-    badge: "অনূদিত"
-    dirInstance: "এই ইনস্ট্যান্স"
-    dirShared: "এই ইনস্ট্যান্স ও শেয়ার করা ফোল্ডার"
-    shareLinkedHint: "এই ইনস্ট্যান্সটি ইতিমধ্যেই এর shaderpacks ফোল্ডার শেয়ার করে; কপিটি সরাসরি সেখানেই লেখা হবে।"
-    shareLocalHint: "আনচেক থাকলে — কপিটি শুধুমাত্র এই ইনস্ট্যান্সের shaderpacks ফোল্ডারে সংরক্ষিত হবে।"
-    shareNotLinkedHint: "চেক থাকলে — অন্যান্য ইনস্ট্যান্সের জন্য শেয়ার করা ফোল্ডারে একটি অতিরিক্ত কপি তৈরি হবে; এই ইনস্ট্যান্সেও এটি দেখাবে।"
-    shareTitle: "অনূদিত শেডার প্যাক ফোল্ডারটি শেয়ার করুন"
-    writtenTo: "{dir}-এ {count}টি নতুন অনুবাদসহ {file} তৈরি হয়েছে"
-    disclosure: "শুরু করলে শেডার প্যাকের অনুপস্থিত ভাষার এন্ট্রিগুলো আপনার কনফিগার করা AI প্রদানকারীর কাছে পাঠানো হবে। মূল ফাইল অপরিবর্তিত থাকবে। ব্যবহার করতে গেমের ভেতরে অনূদিত ZIP নির্বাচন করুন। পুনরায় অনুবাদ করলে একই নামের কপিটি ওভাররাইট হবে।"
+    badge: 'অনূদিত'
+    dirInstance: 'এই ইনস্ট্যান্স'
+    dirShared: 'এই ইনস্ট্যান্স ও শেয়ার করা ফোল্ডার'
+    shareLinkedHint: 'এই ইনস্ট্যান্সটি ইতিমধ্যেই এর shaderpacks ফোল্ডার শেয়ার করে; কপিটি সরাসরি সেখানেই লেখা হবে।'
+    shareLocalHint: 'আনচেক থাকলে — কপিটি শুধুমাত্র এই ইনস্ট্যান্সের shaderpacks ফোল্ডারে সংরক্ষিত হবে।'
+    shareNotLinkedHint: 'চেক থাকলে — অন্যান্য ইনস্ট্যান্সের জন্য শেয়ার করা ফোল্ডারে একটি অতিরিক্ত কপি তৈরি হবে; এই ইনস্ট্যান্সেও এটি দেখাবে।'
+    shareTitle: 'অনূদিত শেডার প্যাক ফোল্ডারটি শেয়ার করুন'
+    writtenTo: '{dir}-এ {count}টি নতুন অনুবাদসহ {file} তৈরি হয়েছে'
+    disclosure: 'শুরু করলে শেডার প্যাকের অনুপস্থিত ভাষার এন্ট্রিগুলো আপনার কনফিগার করা AI প্রদানকারীর কাছে পাঠানো হবে। মূল ফাইল অপরিবর্তিত থাকবে। ব্যবহার করতে গেমের ভেতরে অনূদিত ZIP নির্বাচন করুন। পুনরায় অনুবাদ করলে একই নামের কপিটি ওভাররাইট হবে।'
 shared:
+  clear: মুছুন
+  open: 'খুলুন'
   collapse: সংকুচিত করুন
   expand: প্রসারিত করুন
   defaultOption: ডিফল্ট
@@ -2679,7 +2787,8 @@ shared:
   installed: ইনস্টল করা হয়েছে
   keepSelected: নির্বাচিত অংশ রাখুন
   manage: পরিচালনা করুন
-  more: "আরও"
+  more: 'আরও'
+  clearAll: 'সব মুছুন'
   name: নাম
   next: পরবর্তী
   'no': না
@@ -2690,7 +2799,7 @@ shared:
   remove: সরিয়ে ফেলুন
   save: সংরক্ষণ করুন
   search: অনুসন্ধান করুন
-  select: "নির্বাচন করুন"
+  select: 'নির্বাচন করুন'
   server: সার্ভার
   showInFolder: ফোল্ডারে দেখান
   skipForNow: আপাতত এড়িয়ে যান
@@ -2704,6 +2813,7 @@ shared:
   view: দেখুন
   upgrade: আপগ্রেড করুন
   loading: 'লোড হচ্ছে...'
+  installing: 'ইনস্টল হচ্ছে'
 sidebar:
   pin: পিন করুন
   unpin: আনপিন করুন
@@ -2862,10 +2972,13 @@ tutorial:
   settings:
     javaDescription: ডিফল্ট Java রানটাইম, পছন্দের Java ভেন্ডর, মেমরি বরাদ্দ এবং JVM লঞ্চ আর্গুমেন্ট সেট করুন। এখানে আপনি বিভিন্ন ভেন্ডর থেকে Java ইনস্টলও করতে পারেন।
     navDescription: সাধারণ, রূপরেখা, গ্লোবাল গেম সেটিংস এবং নেটওয়ার্কের মধ্যে স্যুইচ করুন।
-    generalDescription: লঞ্চারের ভাষা, ডেটা ডিরেক্টরি, আপডেট চ্যানেল এবং স্টার্টআপ বিকল্প কনফিগার করুন।
+    generalDescription: 'লঞ্চারের ভাষা, ডেটা ডিরেক্টরি, মুছে ফেলার আচরণ, প্রসেস স্যান্ডবক্স এবং ডেভেলপার বিকল্প কনফিগার করুন।'
+    agentControlDescription: 'MCP সার্ভার সক্রিয় করুন, পোর্ট ও এন্ডপয়েন্ট সেট করুন, এবং AI প্রোভাইডার সংযোগ করুন।'
     appearanceDescription: থিম, পটভূমির ওয়ালপেপার, অ্যাকসেন্ট রঙ এবং ইন্টারফেস শৈলী কাস্টমাইজ করুন।
+    backupDescription: 'আপনার সেটিংস ও ইনস্ট্যান্সের ব্যাকআপ তুলুন, অথবা ফাইল থেকে পুনরুদ্ধার করুন।'
     globalDescription: ডিফল্ট Java রানটাইম, মেমরি বরাদ্দ এবং JVM আর্গুমেন্ট সেট করুন।
     networkDescription: ডাউনলোড মিরর, প্রক্সি সেটিংস এবং একযোগে কাজের সীমা কনফিগার করুন।
+    privacyPresenceDescription: 'এক জায়গায় টেলিমেট্রি, স্ট্রিমিং মোড এবং Discord Rich Presence পরিচালনা করুন।'
   shaderpack:
     searchTitle: শেডার প্যাক খুঁজুন
     searchDescription: Modrinth, CurseForge বা লোকাল ক্যাশ থেকে শেডার অনুসন্ধান করুন।
@@ -2898,14 +3011,16 @@ unresolvedFiles:
   via: '{source}-এর মাধ্যমে'
 upstream:
   downgrade: ডাউনগ্রেড
+  noServerFiles: এই সংস্করণের জন্য সার্ভার ফাইল নেই
   onlyShowCurrentVersion: শুধুমাত্র বর্তমান মাইনক্রাফ্ট সংস্করণ দেখান
+  serverFile: সার্ভার ফাইল
   update: আপডেট
 user:
-  demo: "ডেমো"
-  demoHint: "এই Microsoft অ্যাকাউন্ট দিয়ে সম্পূর্ণ সংস্করণ খেলতে Minecraft কিনুন। ততক্ষণ পর্যন্ত গেমটি ডেমো মোডে চালু হবে।"
-  demoSubtitle: "অনুগ্রহ করে Minecraft কিনুন"
-  demoLoginBody: "এই Microsoft অ্যাকাউন্টে Minecraft কেনা নেই। গেমটি ডেমো মোডে চালু হবে। কেনার পর সম্পূর্ণ সংস্করণ পেতে অ্যাকাউন্ট রিফ্রেশ করুন।"
-  demoLoginTitle: "ডেমো অ্যাকাউন্টে সাইন ইন করা হয়েছে"
+  demo: 'ডেমো'
+  demoHint: 'এই Microsoft অ্যাকাউন্ট দিয়ে সম্পূর্ণ সংস্করণ খেলতে Minecraft কিনুন। ততক্ষণ পর্যন্ত গেমটি ডেমো মোডে চালু হবে।'
+  demoSubtitle: 'অনুগ্রহ করে Minecraft কিনুন'
+  demoLoginBody: 'এই Microsoft অ্যাকাউন্টে Minecraft কেনা নেই। গেমটি ডেমো মোডে চালু হবে। কেনার পর সম্পূর্ণ সংস্করণ পেতে অ্যাকাউন্ট রিফ্রেশ করুন।'
+  demoLoginTitle: 'ডেমো অ্যাকাউন্টে সাইন ইন করা হয়েছে'
   accessToken: অ্যাক্সেস টোকেন
   authMode: প্রমাণীকরণ পরিষেবা
   authService: অনুমোদন পরিষেবা
@@ -3105,7 +3220,7 @@ bigPicture:
   newsSubtitle: সর্বশেষ Minecraft আপডেট এবং XMCL ব্লগের খবর
   newsEmpty: এই মুহূর্তে কোনো খবর উপলব্ধ নেই
   randomInstance: চমকে দিন
-  randomInstanceHint: আপনার লাইব্রেরি থেকে এলোমেলো একটি ইনস্ট্যান্সে যান
+  randomInstanceHint: আপনার লাইব্রেরি থেকে এলোমেলো একটি ইনস্ট্যান্সে যান।
   totalPlaytime: মোট খেলার সময়
   aiAssistant: AI সহকারী
   aiAssistantDesc: মড ইনস্টল করা, ক্র্যাশ ঠিক করা বা ইনস্ট্যান্স পরিচালনার জন্য AI-কে বলুন
@@ -3113,7 +3228,7 @@ bigPicture:
   selectControllerTitle: কন্ট্রোলার নির্বাচন করুন
   selectControllerHint: '{count}টি কন্ট্রোলার সংযুক্ত আছে — কোনটি বিগ পিকচার নিয়ন্ত্রণ করবে তা বেছে নিন।'
   switchController: কন্ট্রোলার বদলান
-  switchControllerHint: সক্রিয় কন্ট্রোলার বদলান
+  switchControllerHint: সক্রিয় কন্ট্রোলার বদলান।
   controllerSlot: 'কন্ট্রোলার #{index}'
   pcNoticeTitle: গেমপ্যাড ও টিভির জন্য ডিজাইন করা
   pcNoticeBody: কোনো কন্ট্রোলার শনাক্ত হয়নি। বিগ পিকচার মোড গেমপ্যাডের সাথে সবচেয়ে ভালো কাজ করে, তবে আপনি এখনও কীবোর্ড ও মাউস দিয়ে নেভিগেট করতে পারেন অথবা যেকোনো সময় ডেস্কটপ মোডে ফিরে যেতে পারেন।
@@ -3177,15 +3292,15 @@ bigPicture:
   noScreenshotsAvailable: এই ইনস্ট্যান্সে কোনো স্ক্রিনশট পাওয়া যায়নি
   noThemeBgAvailable: এই ইনস্ট্যান্সের জন্য কোনো থিম ব্যাকগ্রাউন্ড কনফিগার করা নেই
   resetDefaultBg: ডিফল্টে রিসেট করুন
-  newInstanceTitle: গেম ইনস্ট্যান্স তৈরি করুন
+  newInstanceTitle: ইনস্ট্যান্স তৈরি করুন
   newInstanceDesc: আপনার নতুন গেমের জন্য একটি মডলোডার এবং সংস্করণ বেছে নিন
   editionToggle: গেম এডিশন
   loaderTitle: মড লোডার
   mcVersion: Minecraft সংস্করণ
-  createGame: গেম তৈরি করুন
+  createGame: তৈরি করুন
   creatingGame: তৈরি হচ্ছে…
   accountSwitcherTitle: অ্যাকাউন্টসমূহ
-  accountSwitcherHint: একটি সক্রিয় অ্যাকাউন্ট বেছে নিন বা নতুন একটি যোগ করুন
+  accountSwitcherHint: একটি সক্রিয় অ্যাকাউন্ট বেছে নিন বা নতুন একটি যোগ করুন।
   currentAccount: বর্তমান
   tokenExpired: সেশনের মেয়াদ শেষ
   addAccount: নতুন অ্যাকাউন্ট যোগ করুন
@@ -3459,328 +3574,328 @@ shareProfile:
   overwriteWithCurrent: '"{name}" থেকে আপডেট করুন'
   listFailed: 'আপনার শেয়ার করা প্রোফাইলগুলো লোড করতে ব্যর্থ হয়েছে।'
 dedicatedServer:
-  remoteModsCount: "{count}টি CDN মড"
-  bundleSize: "হালকা বান্ডেল {size}"
-  syncModpack: "মডপ্যাক ডিপ্লয় করুন"
-  syncDone: "সিঙ্ক হয়েছে: {remote}টি CDN মড (সার্ভার ডাউনলোড করবে) · {bundled}টি বান্ডেল ফাইল ({size})।"
-  syncError: "ডেডিকেটেড সার্ভারে মডপ্যাক ডিপ্লয় করা যায়নি।"
-  tabTitle: "ডেডিকেটেড সার্ভার"
-  title: "ডেডিকেটেড সার্ভার"
-  previewBadge: "প্রিভিউ"
-  description: "খেলার সময় ডেডিকেটেড ক্লাউড VM চালু করুন, আর বন্ধ করলে ওয়ার্ল্ড স্ন্যাপশট সংরক্ষণ হয়ে ঘণ্টাভিত্তিক বিলিং স্থগিত হবে।"
-  availableOffers: "উপলব্ধ ডেডিকেটেড প্ল্যান"
-  perMonth: "/ মাস"
-  perHourShort: "/ঘণ্টা"
-  hourlyRate: "+ {hourly} / চলমান ঘণ্টা · প্রতি স্টার্টে ন্যূনতম {hours} ঘণ্টা"
-  weeklyValuePitch: "সপ্তাহে {hours} ঘণ্টা খেলুন — মাত্র ~{price}/মাস"
-  valuePropEyebrow: "যতক্ষণ খেলবেন, ততটুকুই খরচ"
-  valuePropTitle: "শুধু যে ঘণ্টাগুলো সত্যিই খেলেন তার জন্যই পে করুন"
-  valuePropDescription: "প্রচলিত মাসিক সার্ভার হোস্টের মতো কেউ অনলাইন না থাকলেও ২৪/৭ চার্জ করার বদলে, স্বল্প মাসিক ফি আপনার ওয়ার্ল্ড নিরাপদে সংরক্ষণ করে এবং ঘণ্টাভিত্তিক বিল শুধু খেলার সময়ই চলে — সপ্তাহে কয়েক ঘণ্টার জন্য অনেক সাশ্রয়ী।"
-  valuePropStart: "প্রয়োজনেই চালু করুন"
-  valuePropPause: "অটো-পজ ও বিলিং বন্ধ"
-  valuePropWorld: "ওয়ার্ল্ড নিরাপদে সংরক্ষিত"
-  weeklySavings: "সাধারণ মাসিক হোস্টের তুলনায় ~{savings}/মাস সাশ্রয়"
-  tierPitchCamp: "বন্ধুদের ছোট দলের জন্য ভ্যানিলা ও হালকা-মাঝারি মডপ্যাক"
-  tierPitchLodge: "জনপ্রিয় মডপ্যাকের জন্য ভারসাম্যপূর্ণ পারফরম্যান্স"
-  tierPitchVillage: "ভারী মডপ্যাক ও বড় দলের জন্য পর্যাপ্ত ক্ষমতা"
-  tierRecommendedBadge: "সবচেয়ে জনপ্রিয়"
-  lodgeBrandTitle: "Together Lodge"
-  lodgeBrandSubtitle: "Pay-as-you-play dedicated cloud server with saved worlds & one-click modpack deployment."
-  expectedPlayersLabel: "Expected players"
-  expectedPlayersHint: "Pick your group size — specs scale automatically"
-  expectedPlayersRange: "{range} players"
-  playerTierCampShort: "Vanilla & light mods"
-  playerTierLodgeShort: "Modded & standard"
-  playerTierVillageShort: "Heavy modpacks"
-  viewDistanceReady: "Up to {chunks}-chunk view"
-  maxPlayersReady: "Up to {count} max slots"
-  selectLodgeCta: "Configure Together Lodge"
-  namePlaceholder: "সার্ভারের নাম (ঐচ্ছিক)"
-  create: "সার্ভার তৈরি করুন"
-  start: "সার্ভার চালু করুন"
-  stop: "বন্ধ ও সংরক্ষণ করুন"
-  generation: "প্রজন্ম {count}"
-  address: "সার্ভারের ঠিকানা"
-  lastSaved: "সর্বশেষ ওয়ার্ল্ড স্ন্যাপশট: {size} · {time}"
-  noSnapshotYet: "প্রথমবার চালু করলে নতুন ওয়ার্ল্ড তৈরি হবে।"
-  signInRequired: "ডেডিকেটেড সার্ভার পরিচালনা করতে আপনার XMCL অ্যাকাউন্টে সাইন ইন করুন।"
-  unavailable: "এই API পরিবেশে ডেডিকেটেড সার্ভার সক্রিয় নয়।"
-  loadError: "ডেডিকেটেড সার্ভার লোড করা যায়নি।"
-  createError: "ডেডিকেটেড সার্ভার তৈরি করা যায়নি।"
-  startError: "ডেডিকেটেড সার্ভার চালু করা যায়নি।"
-  startRateLimited: "খুব বেশি সার্ভার শুরুর চেষ্টা করা হয়েছে। অনুগ্রহ করে কয়েক মিনিট অপেক্ষা করে আবার চেষ্টা করুন।"
-  stopError: "ডেডিকেটেড সার্ভার বন্ধ করা যায়নি।"
+  remoteModsCount: '{count}টি CDN মড'
+  bundleSize: 'হালকা বান্ডেল {size}'
+  syncModpack: 'মডপ্যাক ডিপ্লয় করুন'
+  syncDone: 'সিঙ্ক হয়েছে: {remote}টি CDN মড (সার্ভার ডাউনলোড করবে) · {bundled}টি বান্ডেল ফাইল ({size})।'
+  syncError: 'ডেডিকেটেড সার্ভারে মডপ্যাক ডিপ্লয় করা যায়নি।'
+  tabTitle: 'ডেডিকেটেড সার্ভার'
+  title: 'ডেডিকেটেড সার্ভার'
+  previewBadge: 'প্রিভিউ'
+  description: 'খেলার সময় ডেডিকেটেড ক্লাউড VM চালু করুন, আর বন্ধ করলে ওয়ার্ল্ড স্ন্যাপশট সংরক্ষণ হয়ে ঘণ্টাভিত্তিক বিলিং স্থগিত হবে।'
+  availableOffers: 'উপলব্ধ ডেডিকেটেড প্ল্যান'
+  perMonth: '/ মাস'
+  perHourShort: '/ঘণ্টা'
+  hourlyRate: '+ {hourly} / চলমান ঘণ্টা · প্রতি স্টার্টে ন্যূনতম {hours} ঘণ্টা'
+  weeklyValuePitch: 'সপ্তাহে {hours} ঘণ্টা খেলুন — মাত্র ~{price}/মাস'
+  valuePropEyebrow: 'যতক্ষণ খেলবেন, ততটুকুই খরচ'
+  valuePropTitle: 'শুধু যে ঘণ্টাগুলো সত্যিই খেলেন তার জন্যই পে করুন'
+  valuePropDescription: 'প্রচলিত মাসিক সার্ভার হোস্টের মতো কেউ অনলাইন না থাকলেও ২৪/৭ চার্জ করার বদলে, স্বল্প মাসিক ফি আপনার ওয়ার্ল্ড নিরাপদে সংরক্ষণ করে এবং ঘণ্টাভিত্তিক বিল শুধু খেলার সময়ই চলে — সপ্তাহে কয়েক ঘণ্টার জন্য অনেক সাশ্রয়ী।'
+  valuePropStart: 'প্রয়োজনেই চালু করুন'
+  valuePropPause: 'অটো-পজ ও বিলিং বন্ধ'
+  valuePropWorld: 'ওয়ার্ল্ড নিরাপদে সংরক্ষিত'
+  weeklySavings: 'সাধারণ মাসিক হোস্টের তুলনায় ~{savings}/মাস সাশ্রয়'
+  tierPitchCamp: 'বন্ধুদের ছোট দলের জন্য ভ্যানিলা ও হালকা-মাঝারি মডপ্যাক'
+  tierPitchLodge: 'জনপ্রিয় মডপ্যাকের জন্য ভারসাম্যপূর্ণ পারফরম্যান্স'
+  tierPitchVillage: 'ভারী মডপ্যাক ও বড় দলের জন্য পর্যাপ্ত ক্ষমতা'
+  tierRecommendedBadge: 'সবচেয়ে জনপ্রিয়'
+  lodgeBrandTitle: 'Together Lodge'
+  lodgeBrandSubtitle: 'Pay-as-you-play dedicated cloud server with saved worlds & one-click modpack deployment.'
+  expectedPlayersLabel: 'Expected players'
+  expectedPlayersHint: 'Pick your group size — specs scale automatically।'
+  expectedPlayersRange: '{range} players'
+  playerTierCampShort: 'Vanilla & light mods'
+  playerTierLodgeShort: 'Modded & standard'
+  playerTierVillageShort: 'Heavy modpacks'
+  viewDistanceReady: 'Up to {chunks}-chunk view'
+  maxPlayersReady: 'Up to {count} max slots'
+  selectLodgeCta: 'Configure Together Lodge'
+  namePlaceholder: 'সার্ভারের নাম (ঐচ্ছিক)'
+  create: 'সার্ভার তৈরি করুন'
+  start: 'সার্ভার চালু করুন'
+  stop: 'বন্ধ ও সংরক্ষণ করুন'
+  generation: 'প্রজন্ম {count}'
+  address: 'সার্ভারের ঠিকানা'
+  lastSaved: 'সর্বশেষ ওয়ার্ল্ড স্ন্যাপশট: {size} · {time}'
+  noSnapshotYet: 'প্রথমবার চালু করলে নতুন ওয়ার্ল্ড তৈরি হবে।'
+  signInRequired: 'ডেডিকেটেড সার্ভার পরিচালনা করতে আপনার XMCL অ্যাকাউন্টে সাইন ইন করুন।'
+  unavailable: 'এই API পরিবেশে ডেডিকেটেড সার্ভার সক্রিয় নয়।'
+  loadError: 'ডেডিকেটেড সার্ভার লোড করা যায়নি।'
+  createError: 'ডেডিকেটেড সার্ভার তৈরি করা যায়নি।'
+  startError: 'ডেডিকেটেড সার্ভার চালু করা যায়নি।'
+  startRateLimited: 'খুব বেশি সার্ভার শুরুর চেষ্টা করা হয়েছে। অনুগ্রহ করে কয়েক মিনিট অপেক্ষা করে আবার চেষ্টা করুন।'
+  stopError: 'ডেডিকেটেড সার্ভার বন্ধ করা যায়নি।'
   stage:
-    idle: "বিরতিতে"
-    creating: "VM তৈরি হচ্ছে"
-    bootstrapping: "রানটাইম ইনস্টল হচ্ছে"
-    enrolled: "Minecraft চালু হচ্ছে"
-    ready: "অনলাইন"
-    stopping: "বন্ধ ও সংরক্ষণ হচ্ছে"
-    saved: "VM মুক্ত করা হচ্ছে"
-    releasing: "বিল নিষ্পত্তি হচ্ছে"
-    released: "বিরতিতে"
-    failed: "মনোযোগ প্রয়োজন"
+    idle: 'বিরতিতে'
+    creating: 'VM তৈরি হচ্ছে'
+    bootstrapping: 'রানটাইম ইনস্টল হচ্ছে'
+    enrolled: 'Minecraft চালু হচ্ছে'
+    ready: 'অনলাইন'
+    stopping: 'বন্ধ ও সংরক্ষণ হচ্ছে'
+    saved: 'VM মুক্ত করা হচ্ছে'
+    releasing: 'বিল নিষ্পত্তি হচ্ছে'
+    released: 'বিরতিতে'
+    failed: 'মনোযোগ প্রয়োজন'
   stageHint:
-    idle: "ওয়ার্ল্ড ক্লাউড স্টোরেজে নিরাপদে সংরক্ষিত আছে। ঘণ্টাভিত্তিক বিলিং বিরতিতে রয়েছে।"
-    creating: "নির্বাচিত অঞ্চলে ডেডিকেটেড ক্লাউড VM বরাদ্দ করা হচ্ছে…"
-    bootstrapping: "সুরক্ষিত রানটাইম ইনস্টল ও সার্ভার এজেন্ট যাচাই করা হচ্ছে…"
-    enrolled: "সার্ভার ফাইল লোড হচ্ছে এবং সর্বশেষ ওয়ার্ল্ড স্ন্যাপশট পুনরুদ্ধার হচ্ছে…"
-    ready: "আপনার ডেডিকেটেড সার্ভার অনলাইন। Minecraft-এ যোগ দিতে নিচের ঠিকানা কপি করুন।"
-    stopping: "Minecraft নিরাপদে বন্ধ করে যাচাইকৃত ওয়ার্ল্ড স্ন্যাপশট আপলোড করা হচ্ছে…"
-    saved: "ওয়ার্ল্ড স্ন্যাপশট যাচাই হয়েছে। ক্লাউড VM মুক্ত করা হচ্ছে…"
-    releasing: "VM মুক্তি নিশ্চিত করে চলমান সময়ের বিল নিষ্পত্তি হচ্ছে…"
-    released: "ওয়ার্ল্ড ক্লাউড স্টোরেজে নিরাপদে সংরক্ষিত আছে। ঘণ্টাভিত্তিক বিলিং বিরতিতে রয়েছে।"
-    failed: "স্টার্টআপ সম্পূর্ণ হয়নি। পূর্বে সংরক্ষিত অর্থ স্বয়ংক্রিয়ভাবে ফেরত দেওয়া হয়।"
-  regionLabel: "সার্ভার অঞ্চল"
-  nearestBadge: "নিকটতম"
-  autoSelectedNearest: "স্বয়ংক্রিয়ভাবে নিকটতম অঞ্চল নির্বাচিত হয়েছে"
-  switchToNearest: "নিকটতমে পরিবর্তন করুন ({region})"
-  regionMapHint: "সর্বনিম্ন ল্যাটেন্সির জন্য আপনার খেলোয়াড়দের কাছাকাছি একটি অঞ্চল বেছে নিন।"
-  comingSoon: "শীঘ্রই আসছে"
-  regionUnavailableHint: "এই অঞ্চলটি প্রস্তুত করা হচ্ছে এবং শীঘ্রই খুলবে।"
-  myServers: "আমার সার্ভারসমূহ"
-  railSummaryTitle: "সার্ভারের সারাংশ"
-  railActiveCount: "চলছে"
-  railRunningRatio: "{running} / {total}"
-  railMonthlyBase: "মাসিক বেস"
-  railRunningHourly: "বর্তমান হার"
-  railTopUpOrBilling: "টপ আপ / বিলিং"
-  cpuLabel: "CPU"
-  memoryLabel: "RAM"
-  storageQuota: "{size} GiB ওয়ার্ল্ড স্টোরেজ"
-  selectPlan: "প্ল্যান নির্বাচন করুন"
-  createDialogTitle: "আপনার সার্ভার কনফিগার করুন"
-  nameLabel: "সার্ভারের নাম"
-  subdomainLabel: "সার্ভার ডোমেইন"
-  subdomainPlaceholder: "your-server"
-  subdomainDialogHint: "সার্ভার অনলাইন হওয়া মাত্রই বন্ধুরা এই ঠিকানা দিয়ে যোগ দিতে পারবে।"
-  subdomainEdit: "ডোমেইন সম্পাদনা করুন"
-  subdomainSet: "ডোমেইন সেট করুন"
-  subdomainSave: "সংরক্ষণ করুন"
-  subdomainCancel: "বাতিল করুন"
-  subdomainTaken: "এই সাবডোমেইনটি ইতিমধ্যেই নেওয়া হয়েছে। অনুগ্রহ করে অন্য একটি বেছে নিন।"
-  subdomainReserved: "এই সাবডোমেইনটি সংরক্ষিত। অনুগ্রহ করে অন্য একটি বেছে নিন।"
-  subdomainInvalid: "সাবডোমেইন ৩–৩২ অক্ষরের হতে হবে (ছোট হাতের অক্ষর, সংখ্যা বা হাইফেন)।"
-  subdomainUpdateError: "সার্ভার ডোমেইন আপডেট করতে ব্যর্থ হয়েছে।"
-  connectionAddressLabel: "সার্ভার ঠিকানা / IP"
-  addressPendingHint: "এখনও কোনো কাস্টম ডোমেইন সেট করা হয়নি — শুরু হলে একটি IP দেখা যাবে, অথবা এখনই একটি স্থায়ী ডোমেইন সেট করুন।"
-  directIpShort: "সরাসরি IP:"
-  signInTitle: "XMCL Together-এ সাইন ইন করুন"
-  goToTogether: "Together-এ যান"
-  deployInstanceTitle: "এই ইনস্ট্যান্সটি XMCL Together-এ ডিপ্লয় করুন"
-  deployInstanceDescription: "একটি ডেডিকেটেড ক্লাউড সার্ভার তৈরি করতে এবং এই ইনস্ট্যান্সের মডপ্যাক সরাসরি ডিপ্লয় করতে একটি প্ল্যান বেছে নিন।"
-  linkExistingServer: "অথবা একটি বিদ্যমান অনির্ধারিত সার্ভার লিঙ্ক করুন:"
-  linkExistingServerAction: "সার্ভার লিঙ্ক করুন"
-  unbindInstance: "ইনস্ট্যান্স থেকে আনলিঙ্ক করুন"
-  selectServer: "সার্ভার নির্বাচন করুন"
-  manageInTogether: "Together-এ পরিচালনা করুন"
-  configureInInstance: "ইনস্ট্যান্সে কনফিগার করুন"
-  console: "কনসোল"
-  consoleTitle: "লাইভ কনসোল"
-  onlineCount: "{count} জন অনলাইন"
-  onlinePlayersLabel: "অনলাইন খেলোয়াড়:"
-  consoleLoading: "সার্ভার লগ লোড হচ্ছে…"
-  consoleEmpty: "এখনো কোনো কনসোল আউটপুট নেই।"
-  consoleQuickCommands: "দ্রুত কমান্ড:"
-  consoleCommandPlaceholder: "কমান্ড লিখুন (যেমন /op <player>, /whitelist add <player>, /say …)"
-  consoleSend: "পাঠান"
-  consoleLoadError: "কনসোল লগ লোড করতে ব্যর্থ হয়েছে।"
-  consoleCommandSent: "কমান্ড পাঠানো হয়েছে: {command}"
-  consoleCommandError: "কমান্ড পাঠাতে ব্যর্থ হয়েছে।"
-  inspectLogs: "লগ দেখুন"
-  settings: "সেটিংস"
-  settingsTitle: "সার্ভার সেটিংস"
-  settingsNextStartHint: "গেমপ্লে সেটিংসের পরিবর্তনগুলো পরবর্তীবার সার্ভার চালু হলে প্রয়োগ হবে।"
-  settingsSave: "সেটিংস সংরক্ষণ করুন"
-  settingsSaveError: "সার্ভার সেটিংস সংরক্ষণ করতে ব্যর্থ হয়েছে।"
-  idleAutoStopLabel: "নিষ্ক্রিয় স্বয়ংক্রিয়-বন্ধ (মিনিট)"
-  idleAutoStopHint: "খেলোয়াড় না থাকলে স্বয়ংক্রিয়ভাবে সার্ভার বন্ধ ও ওয়ার্ল্ড সংরক্ষণ করুন। বন্ধ করতে 0 দিন।"
-  idleAutoStopOff: "বন্ধ"
-  idleAutoStopPreset: "{minutes} মি."
-  motdLabel: "MOTD"
-  motdPlaceholder: "একটি Minecraft সার্ভার"
-  maxPlayersLabel: "সর্বোচ্চ খেলোয়াড়"
-  viewDistanceLabel: "দৃশ্যমানতার দূরত্ব"
-  difficultyLabel: "কঠিনতা"
-  gamemodeLabel: "গেম মোড"
-  onlineModeLabel: "অনলাইন মোড"
-  pvpLabel: "PvP"
-  whitelistLabel: "হোয়াইটলিস্ট"
+    idle: 'ওয়ার্ল্ড ক্লাউড স্টোরেজে নিরাপদে সংরক্ষিত আছে। ঘণ্টাভিত্তিক বিলিং বিরতিতে রয়েছে।'
+    creating: 'নির্বাচিত অঞ্চলে ডেডিকেটেড ক্লাউড VM বরাদ্দ করা হচ্ছে…'
+    bootstrapping: 'সুরক্ষিত রানটাইম ইনস্টল ও সার্ভার এজেন্ট যাচাই করা হচ্ছে…'
+    enrolled: 'সার্ভার ফাইল লোড হচ্ছে এবং সর্বশেষ ওয়ার্ল্ড স্ন্যাপশট পুনরুদ্ধার হচ্ছে…'
+    ready: 'আপনার ডেডিকেটেড সার্ভার অনলাইন। Minecraft-এ যোগ দিতে নিচের ঠিকানা কপি করুন।'
+    stopping: 'Minecraft নিরাপদে বন্ধ করে যাচাইকৃত ওয়ার্ল্ড স্ন্যাপশট আপলোড করা হচ্ছে…'
+    saved: 'ওয়ার্ল্ড স্ন্যাপশট যাচাই হয়েছে। ক্লাউড VM মুক্ত করা হচ্ছে…'
+    releasing: 'VM মুক্তি নিশ্চিত করে চলমান সময়ের বিল নিষ্পত্তি হচ্ছে…'
+    released: 'ওয়ার্ল্ড ক্লাউড স্টোরেজে নিরাপদে সংরক্ষিত আছে। ঘণ্টাভিত্তিক বিলিং বিরতিতে রয়েছে।'
+    failed: 'স্টার্টআপ সম্পূর্ণ হয়নি। পূর্বে সংরক্ষিত অর্থ স্বয়ংক্রিয়ভাবে ফেরত দেওয়া হয়।'
+  regionLabel: 'সার্ভার অঞ্চল'
+  nearestBadge: 'নিকটতম'
+  autoSelectedNearest: 'স্বয়ংক্রিয়ভাবে নিকটতম অঞ্চল নির্বাচিত হয়েছে'
+  switchToNearest: 'নিকটতমে পরিবর্তন করুন ({region})'
+  regionMapHint: 'সর্বনিম্ন ল্যাটেন্সির জন্য আপনার খেলোয়াড়দের কাছাকাছি একটি অঞ্চল বেছে নিন।'
+  comingSoon: 'শীঘ্রই আসছে'
+  regionUnavailableHint: 'এই অঞ্চলটি প্রস্তুত করা হচ্ছে এবং শীঘ্রই খুলবে।'
+  myServers: 'আমার সার্ভারসমূহ'
+  railSummaryTitle: 'সার্ভারের সারাংশ'
+  railActiveCount: 'চলছে'
+  railRunningRatio: '{running} / {total}'
+  railMonthlyBase: 'মাসিক বেস'
+  railRunningHourly: 'বর্তমান হার'
+  railTopUpOrBilling: 'টপ আপ / বিলিং'
+  cpuLabel: 'CPU'
+  memoryLabel: 'RAM'
+  storageQuota: '{size} GiB ওয়ার্ল্ড স্টোরেজ'
+  selectPlan: 'প্ল্যান নির্বাচন করুন'
+  createDialogTitle: 'আপনার সার্ভার কনফিগার করুন'
+  nameLabel: 'সার্ভারের নাম'
+  subdomainLabel: 'সার্ভার ডোমেইন'
+  subdomainPlaceholder: 'your-server'
+  subdomainDialogHint: 'সার্ভার অনলাইন হওয়া মাত্রই বন্ধুরা এই ঠিকানা দিয়ে যোগ দিতে পারবে।'
+  subdomainEdit: 'ডোমেইন সম্পাদনা করুন'
+  subdomainSet: 'ডোমেইন সেট করুন'
+  subdomainSave: 'সংরক্ষণ করুন'
+  subdomainCancel: 'বাতিল করুন'
+  subdomainTaken: 'এই সাবডোমেইনটি ইতিমধ্যেই নেওয়া হয়েছে। অনুগ্রহ করে অন্য একটি বেছে নিন।'
+  subdomainReserved: 'এই সাবডোমেইনটি সংরক্ষিত। অনুগ্রহ করে অন্য একটি বেছে নিন।'
+  subdomainInvalid: 'সাবডোমেইন ৩–৩২ অক্ষরের হতে হবে (ছোট হাতের অক্ষর, সংখ্যা বা হাইফেন)।'
+  subdomainUpdateError: 'সার্ভার ডোমেইন আপডেট করতে ব্যর্থ হয়েছে।'
+  connectionAddressLabel: 'সার্ভার ঠিকানা / IP'
+  addressPendingHint: 'এখনও কোনো কাস্টম ডোমেইন সেট করা হয়নি — শুরু হলে একটি IP দেখা যাবে, অথবা এখনই একটি স্থায়ী ডোমেইন সেট করুন।'
+  directIpShort: 'সরাসরি IP:'
+  signInTitle: 'XMCL Together-এ সাইন ইন করুন'
+  goToTogether: 'Together-এ যান'
+  deployInstanceTitle: 'এই ইনস্ট্যান্সটি XMCL Together-এ ডিপ্লয় করুন'
+  deployInstanceDescription: 'একটি ডেডিকেটেড ক্লাউড সার্ভার তৈরি করতে এবং এই ইনস্ট্যান্সের মডপ্যাক সরাসরি ডিপ্লয় করতে একটি প্ল্যান বেছে নিন।'
+  linkExistingServer: 'অথবা একটি বিদ্যমান অনির্ধারিত সার্ভার লিঙ্ক করুন:'
+  linkExistingServerAction: 'সার্ভার লিঙ্ক করুন'
+  unbindInstance: 'ইনস্ট্যান্স থেকে আনলিঙ্ক করুন'
+  selectServer: 'সার্ভার নির্বাচন করুন'
+  manageInTogether: 'Together-এ পরিচালনা করুন'
+  configureInInstance: 'ইনস্ট্যান্সে কনফিগার করুন'
+  console: 'কনসোল'
+  consoleTitle: 'লাইভ কনসোল'
+  onlineCount: '{count} জন অনলাইন'
+  onlinePlayersLabel: 'অনলাইন খেলোয়াড়:'
+  consoleLoading: 'সার্ভার লগ লোড হচ্ছে…'
+  consoleEmpty: 'এখনো কোনো কনসোল আউটপুট নেই।'
+  consoleQuickCommands: 'দ্রুত কমান্ড:'
+  consoleCommandPlaceholder: 'কমান্ড লিখুন (যেমন /op <player>, /whitelist add <player>, /say …)'
+  consoleSend: 'পাঠান'
+  consoleLoadError: 'কনসোল লগ লোড করতে ব্যর্থ হয়েছে।'
+  consoleCommandSent: 'কমান্ড পাঠানো হয়েছে: {command}'
+  consoleCommandError: 'কমান্ড পাঠাতে ব্যর্থ হয়েছে।'
+  inspectLogs: 'লগ দেখুন'
+  settings: 'সেটিংস'
+  settingsTitle: 'সার্ভার সেটিংস'
+  settingsNextStartHint: 'গেমপ্লে সেটিংসের পরিবর্তনগুলো পরবর্তীবার সার্ভার চালু হলে প্রয়োগ হবে।'
+  settingsSave: 'সেটিংস সংরক্ষণ করুন'
+  settingsSaveError: 'সার্ভার সেটিংস সংরক্ষণ করতে ব্যর্থ হয়েছে।'
+  idleAutoStopLabel: 'নিষ্ক্রিয় স্বয়ংক্রিয়-বন্ধ (মিনিট)'
+  idleAutoStopHint: 'খেলোয়াড় না থাকলে স্বয়ংক্রিয়ভাবে সার্ভার বন্ধ ও ওয়ার্ল্ড সংরক্ষণ করুন। বন্ধ করতে 0 দিন।'
+  idleAutoStopOff: 'বন্ধ'
+  idleAutoStopPreset: '{minutes} মি.'
+  motdLabel: 'MOTD'
+  motdPlaceholder: 'একটি Minecraft সার্ভার'
+  maxPlayersLabel: 'সর্বোচ্চ খেলোয়াড়'
+  viewDistanceLabel: 'দৃশ্যমানতার দূরত্ব'
+  difficultyLabel: 'কঠিনতা'
+  gamemodeLabel: 'গেম মোড'
+  onlineModeLabel: 'অনলাইন মোড'
+  pvpLabel: 'PvP'
+  whitelistLabel: 'হোয়াইটলিস্ট'
   difficulty:
-    peaceful: "শান্তিপূর্ণ"
-    easy: "সহজ"
-    normal: "সাধারণ"
-    hard: "কঠিন"
+    peaceful: 'শান্তিপূর্ণ'
+    easy: 'সহজ'
+    normal: 'সাধারণ'
+    hard: 'কঠিন'
   gamemode:
-    survival: "সারভাইভাল"
-    creative: "ক্রিয়েটিভ"
-    adventure: "অ্যাডভেঞ্চার"
-    spectator: "দর্শক"
-  downloadWorld: "ওয়ার্ল্ড ডাউনলোড করুন"
-  downloadWorldError: "ওয়ার্ল্ড ডাউনলোড লিঙ্ক তৈরি করতে ব্যর্থ হয়েছে।"
-  downloadWorldRateLimited: "খুব বেশি ওয়ার্ল্ড ডাউনলোড অনুরোধ করা হয়েছে। অনুগ্রহ করে কয়েক মিনিট অপেক্ষা করে আবার চেষ্টা করুন।"
-  resetWorld: "ওয়ার্ল্ড রিসেট করুন"
-  resetWorldConfirmTitle: "সার্ভার ওয়ার্ল্ড রিসেট করবেন?"
-  resetWorldConfirmBody: "এটি \"{name}\"-এর সংরক্ষিত ওয়ার্ল্ড স্ন্যাপশট মুছে ফেলবে। পরবর্তীবার চালু হলে একটি নতুন ওয়ার্ল্ড তৈরি হবে।"
-  resetWorldConfirmAction: "ওয়ার্ল্ড রিসেট করুন"
-  resetWorldError: "সার্ভার ওয়ার্ল্ড রিসেট করতে ব্যর্থ হয়েছে।"
-  cancelServer: "সার্ভার বাতিল করুন"
-  cancelServerConfirmTitle: "এই সার্ভারটি বাতিল করবেন?"
-  cancelServerConfirmBody: "এটি স্থায়ীভাবে \"{name}\" বাতিল করবে এবং নিয়মিত বেস বিলিং বন্ধ করবে।"
-  cancelServerConfirmAction: "সার্ভার বাতিল করুন"
-  cancelServerError: "সার্ভার বাতিল করতে ব্যর্থ হয়েছে।"
-  skippedClientMods: "স্বয়ংক্রিয়ভাবে {count}টি শুধুমাত্র-ক্লায়েন্ট মড বাদ দেওয়া হয়েছে: {mods}"
-  moreActions: "আরও কাজ"
-  progressStartingTitle: "ক্লাউড সার্ভার চালু হচ্ছে"
-  progressStoppingTitle: "বন্ধ করে ওয়ার্ল্ড আর্কাইভ করা হচ্ছে"
-  elapsedLabel: "অতিবাহিত {time}"
-  stepProvisionHost: "হোস্ট প্রস্তুত করুন"
-  stepProvisionHostSub: "কন্টেইনার ও IP বরাদ্দ করা হচ্ছে"
-  stepSyncFiles: "ফাইল সিঙ্ক করুন"
-  stepSyncFilesSub: "মডপ্যাক ও ওয়ার্ল্ড আর্কাইভ"
-  stepBootMinecraft: "Minecraft চালু করুন"
-  stepBootMinecraftSub: "মড ও চাঙ্ক লোড হচ্ছে"
-  stepBindDomain: "ডোমেইন যুক্ত করুন"
-  stepBindDomainSub: "DNS রেকর্ড আপডেট হচ্ছে"
-  stepSaveWorld: "ওয়ার্ল্ড সেভ করুন"
-  stepSaveWorldSub: "চাঙ্ক সংরক্ষণ ও আপলোড হচ্ছে"
-  stepVerifyArchive: "আর্কাইভ যাচাই করুন"
-  stepVerifyArchiveSub: "SHA-256 অখণ্ডতা পরীক্ষা হচ্ছে"
-  stepReleaseHost: "হোস্ট মুক্ত করুন"
-  stepReleaseHostSub: "ক্লাউড কন্টেইনার মুছে ফেলা হচ্ছে"
-  stepSettleBilling: "বিলিং নিষ্পত্তি করুন"
-  stepSettleBillingSub: "ঘণ্টাভিত্তিক চার্জ বিরতি দেওয়া হচ্ছে"
-  showDirectIp: "ব্যাকআপ IP"
-  hideDirectIp: "IP লুকান"
-  addToServersList: "সার্ভার তালিকায় যোগ করুন"
-  inServersList: "সার্ভার তালিকায় আছে"
-  playAndJoin: "খেলুন ও যোগ দিন"
-  metricPlan: "প্ল্যান"
-  metricPlayers: "খেলোয়াড়"
-  noPlayersOnline: "কোনো খেলোয়াড় অনলাইনে নেই"
-  metricOffline: "সার্ভার বিরতিতে আছে"
-  metricSession: "সেশন চলমান সময়"
-  metricPausedBilling: "বিরতিতে থাকলে ঘণ্টাভিত্তিক চার্জ নেই"
-  metricEstimatedCost: "আনুমানিক {amount} (সর্বনিম্ন ১ ঘণ্টা সহ)"
-  metricAutoStop: "নিষ্ক্রিয় অবস্থায় স্বয়ংক্রিয় বন্ধ"
-  idleCountdown: "{time} পরে বন্ধ হবে"
-  idleDisabledSub: "শুধুমাত্র ম্যানুয়াল বন্ধ"
-  idleActivePlayersSub: "খেলোয়াড় অনলাইনে থাকলে বিরতি"
-  idleEmptySub: "খালি সার্ভার স্বয়ংক্রিয় আর্কাইভ"
-  idleStandbySub: "খালি থাকলে স্বয়ংক্রিয় সেভ"
-  consoleLiveBadge: "লাইভ"
-  consoleAutoScroll: "অটো-স্ক্রল টগল করুন"
-  modpackCardTitle: "মডপ্যাক ও ওয়ার্ল্ড আর্কাইভ"
-  cloudRuntimeLabel: "সার্ভারে ডিপ্লয় করা"
-  localInstanceLabel: "লোকাল ইনস্ট্যান্স"
-  notDeployedYet: "এখনো ডিপ্লয় করা হয়নি"
-  localModsCount: "{count}টি সক্রিয় মড"
-  deployBeforeStartHint: "ক্লাউডের মড আপনার ক্লায়েন্টের সাথে মিলতে শুরু করার আগে এই ইনস্ট্যান্সের মডপ্যাক ডিপ্লয় করুন।"
-  runtimeMismatchHint: "ক্লাউড রানটাইম ({cloud}) লোকাল ইনস্ট্যান্স ({local}) থেকে ভিন্ন। সিঙ্ক করতে পুনরায় ডিপ্লয় করুন।"
-  syncStopFirstHint: "মডপ্যাকের পরিবর্তন পুনরায় ডিপ্লয় করার আগে সার্ভার বন্ধ করুন।"
-  worldArchiveTitle: "ক্লাউড ওয়ার্ল্ড আর্কাইভ"
-  settingsSaved: "সার্ভার সেটিংস সংরক্ষিত হয়েছে।"
-  valuePropAiTroubleshooting: "মাসে {count}টি ফ্রি AI সমস্যা সমাধান · প্রতি সমস্যায় সীমাহীন বার্তা · অতিরিক্ত ব্যালেন্স থেকে কাটা হবে"
-  quickDiagLabel: "দ্রুত AI ডায়াগনস্টিকস:"
-  quickDiagStartFailed: "চালু হচ্ছে না"
-  quickDiagCrash: "সার্ভার ক্র্যাশ"
-  quickDiagLagConnection: "ল্যাগ / সংযোগ"
-  quickDiagDiagnoseError: "AI দিয়ে নির্ণয় করুন"
-  insufficientBalanceError: "Insufficient balance to start this server. Please add funds first."
-  topUpNow: "Top up now"
-  starterPackWaitingTitle: "Waiting for Waffo payment..."
-  starterPackWaitingHint: "Complete checkout in your browser. Your server will be created automatically once payment settles."
-  starterPackReopenCheckout: "Re-open Checkout"
-  starterPackModeHint: "Paying via one-step Waffo Starter Pack"
-  walletModeHint: "Paying from wallet balance ({balance})"
-  useWalletBalance: "Pay from wallet"
-  useStarterPack: "Use Starter Pack"
-  starterPackTitle: "One-Step Starter Pack"
-  starterPackRecommendedBadge: "Recommended"
-  starterPackDescription: "Includes your first month base fee plus runtime credit so you can start playing immediately."
-  starterPackTotalShort: "Total {total}"
-  hoursShort: "hrs"
-  payAndCreateServer: "Pay {total} & Create Server"
-  starterPackFailed: "Starter Pack payment or server provisioning failed. Please try again."
-  friendPoolLabel: "Server Friend Pool"
-  friendPoolShort: "Friend Pool"
-  friendContributionsTotal: "{amount} from {count} chip-ins"
-  shareChipInLink: "Share Chip-In Link"
-  copyChipInLink: "Copy Chip-In Link"
-  rotateChipInLink: "Rotate Link"
-  disableChipInLink: "Disable Link"
-  enableChipInLink: "Enable Chip-In Link"
-  fundingShareTitle: "Friend Chip-In Link"
-  fundingShareDescription: "Share this link with friends so they can chip in runtime credit directly to this server."
-  fundingShareDisabledHint: "Chip-in link is currently disabled. Enable it to generate a shareable link for your friends."
-  gracePeriodBanner: "Low balance grace period — server will auto-stop in {countdown}. Add funds or share the chip-in link to keep playing."
-  pastDueBanner: "This server is past due. Add funds to your wallet to restore full access."
-  advancedBadge: "Advanced"
-  localNudgeTitle: "Local server ready? Move it to XMCL Together in one click"
-  localNudgeDescription: "Bring your selected server mods, configs, and world straight to the cloud—pay only while playing, no port forwarding needed."
-  localNudgeDescriptionWithAssets: "Ready to migrate: {assets}. Keep your exact setup in the cloud—pay only while playing, no port forwarding needed."
-  localNudgeAction: "Move to XMCL Together"
-  migrationModsShort: "{count} server mods"
-  migrationConfigsShort: "{count} config files"
-  migrationLocalWorldShort: "Local server world"
-  migrationCardTitle: "Local server setup ready to migrate"
-  migrationReadyBadge: "Auto-carry over"
-  migrationModsLabel: "Mods & Runtime"
-  migrationModsSelected: "Using {count} local selected server mods"
-  migrationModsAuto: "Auto-syncing {count} mods (client-only skipped)"
-  migrationConfigsLabel: "Configs & Settings"
-  migrationConfigsSummary: "{count} config files + local server.properties"
-  migrationEulaLabel: "Minecraft EULA"
-  migrationEulaAccepted: "Accepted locally (applied automatically)"
-  migrationEulaAuto: "Applied automatically on cloud launch"
-  migrationIncludeWorldLabel: "Upload local world archive"
-  localServerWorldChoice: "Local server world (server/world · {size})"
-  localSaveWorldChoice: "Instance save: {name} ({size})"
-  linkExistingAndMigrateAction: "Bind & Migrate Now"
-  createDialogMigrationNotice: "Will auto-migrate after creation: {summary}"
-  migrationStepModpack: "Step {step}/{total}: Packing & syncing server mods and configs..."
-  migrationStepWorld: "Step {step}/{total}: Archiving & uploading local world..."
-  migrationComplete: "Local mods & configs migrated! Click Start Server when ready to play."
-  migrationCompleteWithWorld: "Local mods, configs, and world uploaded! Click Start Server to play."
-  startNow: "Start Server"
-  usingLocalModSelection: "Syncing with your {count} locally selected server mods"
-  editLocalModSelection: "Edit Mod Selection"
-  uploadWorld: "Upload Local World"
-  uploadWorldDialogTitle: "Upload Local World to Cloud"
+    survival: 'সারভাইভাল'
+    creative: 'ক্রিয়েটিভ'
+    adventure: 'অ্যাডভেঞ্চার'
+    spectator: 'দর্শক'
+  downloadWorld: 'ওয়ার্ল্ড ডাউনলোড করুন'
+  downloadWorldError: 'ওয়ার্ল্ড ডাউনলোড লিঙ্ক তৈরি করতে ব্যর্থ হয়েছে।'
+  downloadWorldRateLimited: 'খুব বেশি ওয়ার্ল্ড ডাউনলোড অনুরোধ করা হয়েছে। অনুগ্রহ করে কয়েক মিনিট অপেক্ষা করে আবার চেষ্টা করুন।'
+  resetWorld: 'ওয়ার্ল্ড রিসেট করুন'
+  resetWorldConfirmTitle: 'সার্ভার ওয়ার্ল্ড রিসেট করবেন?'
+  resetWorldConfirmBody: 'এটি "{name}"-এর সংরক্ষিত ওয়ার্ল্ড স্ন্যাপশট মুছে ফেলবে। পরবর্তীবার চালু হলে একটি নতুন ওয়ার্ল্ড তৈরি হবে।'
+  resetWorldConfirmAction: 'ওয়ার্ল্ড রিসেট করুন'
+  resetWorldError: 'সার্ভার ওয়ার্ল্ড রিসেট করতে ব্যর্থ হয়েছে।'
+  cancelServer: 'সার্ভার বাতিল করুন'
+  cancelServerConfirmTitle: 'এই সার্ভারটি বাতিল করবেন?'
+  cancelServerConfirmBody: 'এটি স্থায়ীভাবে "{name}" বাতিল করবে এবং নিয়মিত বেস বিলিং বন্ধ করবে।'
+  cancelServerConfirmAction: 'সার্ভার বাতিল করুন'
+  cancelServerError: 'সার্ভার বাতিল করতে ব্যর্থ হয়েছে।'
+  skippedClientMods: 'স্বয়ংক্রিয়ভাবে {count}টি শুধুমাত্র-ক্লায়েন্ট মড বাদ দেওয়া হয়েছে: {mods}'
+  moreActions: 'আরও কাজ'
+  progressStartingTitle: 'ক্লাউড সার্ভার চালু হচ্ছে'
+  progressStoppingTitle: 'বন্ধ করে ওয়ার্ল্ড আর্কাইভ করা হচ্ছে'
+  elapsedLabel: 'অতিবাহিত {time}'
+  stepProvisionHost: 'হোস্ট প্রস্তুত করুন'
+  stepProvisionHostSub: 'কন্টেইনার ও IP বরাদ্দ করা হচ্ছে'
+  stepSyncFiles: 'ফাইল সিঙ্ক করুন'
+  stepSyncFilesSub: 'মডপ্যাক ও ওয়ার্ল্ড আর্কাইভ'
+  stepBootMinecraft: 'Minecraft চালু করুন'
+  stepBootMinecraftSub: 'মড ও চাঙ্ক লোড হচ্ছে'
+  stepBindDomain: 'ডোমেইন যুক্ত করুন'
+  stepBindDomainSub: 'DNS রেকর্ড আপডেট হচ্ছে'
+  stepSaveWorld: 'ওয়ার্ল্ড সেভ করুন'
+  stepSaveWorldSub: 'চাঙ্ক সংরক্ষণ ও আপলোড হচ্ছে'
+  stepVerifyArchive: 'আর্কাইভ যাচাই করুন'
+  stepVerifyArchiveSub: 'SHA-256 অখণ্ডতা পরীক্ষা হচ্ছে'
+  stepReleaseHost: 'হোস্ট মুক্ত করুন'
+  stepReleaseHostSub: 'ক্লাউড কন্টেইনার মুছে ফেলা হচ্ছে'
+  stepSettleBilling: 'বিলিং নিষ্পত্তি করুন'
+  stepSettleBillingSub: 'ঘণ্টাভিত্তিক চার্জ বিরতি দেওয়া হচ্ছে'
+  showDirectIp: 'ব্যাকআপ IP'
+  hideDirectIp: 'IP লুকান'
+  addToServersList: 'সার্ভার তালিকায় যোগ করুন'
+  inServersList: 'সার্ভার তালিকায় আছে'
+  playAndJoin: 'খেলুন ও যোগ দিন'
+  metricPlan: 'প্ল্যান'
+  metricPlayers: 'খেলোয়াড়'
+  noPlayersOnline: 'কোনো খেলোয়াড় অনলাইনে নেই'
+  metricOffline: 'সার্ভার বিরতিতে আছে'
+  metricSession: 'সেশন চলমান সময়'
+  metricPausedBilling: 'বিরতিতে থাকলে ঘণ্টাভিত্তিক চার্জ নেই'
+  metricEstimatedCost: 'আনুমানিক {amount} (সর্বনিম্ন ১ ঘণ্টা সহ)'
+  metricAutoStop: 'নিষ্ক্রিয় অবস্থায় স্বয়ংক্রিয় বন্ধ'
+  idleCountdown: '{time} পরে বন্ধ হবে'
+  idleDisabledSub: 'শুধুমাত্র ম্যানুয়াল বন্ধ'
+  idleActivePlayersSub: 'খেলোয়াড় অনলাইনে থাকলে বিরতি'
+  idleEmptySub: 'খালি সার্ভার স্বয়ংক্রিয় আর্কাইভ'
+  idleStandbySub: 'খালি থাকলে স্বয়ংক্রিয় সেভ'
+  consoleLiveBadge: 'লাইভ'
+  consoleAutoScroll: 'অটো-স্ক্রল টগল করুন'
+  modpackCardTitle: 'মডপ্যাক ও ওয়ার্ল্ড আর্কাইভ'
+  cloudRuntimeLabel: 'সার্ভারে ডিপ্লয় করা'
+  localInstanceLabel: 'লোকাল ইনস্ট্যান্স'
+  notDeployedYet: 'এখনো ডিপ্লয় করা হয়নি'
+  localModsCount: '{count}টি সক্রিয় মড'
+  deployBeforeStartHint: 'ক্লাউডের মড আপনার ক্লায়েন্টের সাথে মিলতে শুরু করার আগে এই ইনস্ট্যান্সের মডপ্যাক ডিপ্লয় করুন।'
+  runtimeMismatchHint: 'ক্লাউড রানটাইম ({cloud}) লোকাল ইনস্ট্যান্স ({local}) থেকে ভিন্ন। সিঙ্ক করতে পুনরায় ডিপ্লয় করুন।'
+  syncStopFirstHint: 'মডপ্যাকের পরিবর্তন পুনরায় ডিপ্লয় করার আগে সার্ভার বন্ধ করুন।'
+  worldArchiveTitle: 'ক্লাউড ওয়ার্ল্ড আর্কাইভ'
+  settingsSaved: 'সার্ভার সেটিংস সংরক্ষিত হয়েছে।'
+  valuePropAiTroubleshooting: 'মাসে {count}টি ফ্রি AI সমস্যা সমাধান · প্রতি সমস্যায় সীমাহীন বার্তা · অতিরিক্ত ব্যালেন্স থেকে কাটা হবে'
+  quickDiagLabel: 'দ্রুত AI ডায়াগনস্টিকস:'
+  quickDiagStartFailed: 'চালু হচ্ছে না'
+  quickDiagCrash: 'সার্ভার ক্র্যাশ'
+  quickDiagLagConnection: 'ল্যাগ / সংযোগ'
+  quickDiagDiagnoseError: 'AI দিয়ে নির্ণয় করুন'
+  insufficientBalanceError: 'Insufficient balance to start this server. Please add funds first.'
+  topUpNow: 'Top up now'
+  starterPackWaitingTitle: 'Waiting for Waffo payment...'
+  starterPackWaitingHint: 'Complete checkout in your browser. Your server will be created automatically once payment settles.'
+  starterPackReopenCheckout: 'Re-open Checkout'
+  starterPackModeHint: 'Paying via one-step Waffo Starter Pack'
+  walletModeHint: 'Paying from wallet balance ({balance})'
+  useWalletBalance: 'Pay from wallet'
+  useStarterPack: 'Use Starter Pack'
+  starterPackTitle: 'One-Step Starter Pack'
+  starterPackRecommendedBadge: 'Recommended'
+  starterPackDescription: 'Includes your first month base fee plus runtime credit so you can start playing immediately.'
+  starterPackTotalShort: 'Total {total}'
+  hoursShort: 'hrs'
+  payAndCreateServer: 'Pay {total} & Create Server'
+  starterPackFailed: 'Starter Pack payment or server provisioning failed. Please try again.'
+  friendPoolLabel: 'Server Friend Pool'
+  friendPoolShort: 'Friend Pool'
+  friendContributionsTotal: '{amount} from {count} chip-ins'
+  shareChipInLink: 'Share Chip-In Link'
+  copyChipInLink: 'Copy Chip-In Link'
+  rotateChipInLink: 'Rotate Link'
+  disableChipInLink: 'Disable Link'
+  enableChipInLink: 'Enable Chip-In Link'
+  fundingShareTitle: 'Friend Chip-In Link'
+  fundingShareDescription: 'Share this link with friends so they can chip in runtime credit directly to this server.'
+  fundingShareDisabledHint: 'Chip-in link is currently disabled. Enable it to generate a shareable link for your friends.'
+  gracePeriodBanner: 'Low balance grace period — server will auto-stop in {countdown}. Add funds or share the chip-in link to keep playing.'
+  pastDueBanner: 'This server is past due. Add funds to your wallet to restore full access.'
+  advancedBadge: 'Advanced'
+  localNudgeTitle: 'Local server ready? Move it to XMCL Together in one click'
+  localNudgeDescription: 'Bring your selected server mods, configs, and world straight to the cloud—pay only while playing, no port forwarding needed.'
+  localNudgeDescriptionWithAssets: 'Ready to migrate: {assets}. Keep your exact setup in the cloud—pay only while playing, no port forwarding needed.'
+  localNudgeAction: 'Move to XMCL Together'
+  migrationModsShort: '{count} server mods'
+  migrationConfigsShort: '{count} config files'
+  migrationLocalWorldShort: 'Local server world'
+  migrationCardTitle: 'Local server setup ready to migrate'
+  migrationReadyBadge: 'Auto-carry over'
+  migrationModsLabel: 'Mods & Runtime'
+  migrationModsSelected: 'Using {count} local selected server mods'
+  migrationModsAuto: 'Auto-syncing {count} mods (client-only skipped)'
+  migrationConfigsLabel: 'Configs & Settings'
+  migrationConfigsSummary: '{count} config files + local server.properties'
+  migrationEulaLabel: 'Minecraft EULA'
+  migrationEulaAccepted: 'Accepted locally (applied automatically)'
+  migrationEulaAuto: 'Applied automatically on cloud launch'
+  migrationIncludeWorldLabel: 'Upload local world archive'
+  localServerWorldChoice: 'Local server world (server/world · {size})'
+  localSaveWorldChoice: 'Instance save: {name} ({size})'
+  linkExistingAndMigrateAction: 'Bind & Migrate Now'
+  createDialogMigrationNotice: 'Will auto-migrate after creation: {summary}'
+  migrationStepModpack: 'Step {step}/{total}: Packing & syncing server mods and configs...'
+  migrationStepWorld: 'Step {step}/{total}: Archiving & uploading local world...'
+  migrationComplete: 'Local mods & configs migrated! Click Start Server when ready to play.'
+  migrationCompleteWithWorld: 'Local mods, configs, and world uploaded! Click Start Server to play.'
+  startNow: 'Start Server'
+  usingLocalModSelection: 'Syncing with your {count} locally selected server mods'
+  editLocalModSelection: 'Edit Mod Selection'
+  uploadWorld: 'Upload Local World'
+  uploadWorldDialogTitle: 'Upload Local World to Cloud'
   uploadWorldDialogDescription: "Choose a local server world or instance save to archive (.tar.gz) and upload as this server's cloud world."
-  selectLocalWorldLabel: "Local world source"
-  uploadWorldOverwriteWarning: "Uploading will replace the current cloud world snapshot on next start."
-  uploadWorldConfirm: "Archive & Upload"
-  uploadWorldSuccess: "Local world uploaded ({size}). Start the server to play in this world."
-  uploadWorldError: "Failed to upload local world archive. Please try again."
-  uploadWorldRequiresStopped: "Stop the server before uploading a local world archive."
+  selectLocalWorldLabel: 'Local world source'
+  uploadWorldOverwriteWarning: 'Uploading will replace the current cloud world snapshot on next start.'
+  uploadWorldConfirm: 'Archive & Upload'
+  uploadWorldSuccess: 'Local world uploaded ({size}). Start the server to play in this world.'
+  uploadWorldError: 'Failed to upload local world archive. Please try again.'
+  uploadWorldRequiresStopped: 'Stop the server before uploading a local world archive.'
   uploadWorldExceedsQuota: "The archived world exceeds this server's storage quota."
-  uploadWorldRateLimited: "Too many world upload attempts. Please wait a bit before trying again."
+  uploadWorldRateLimited: 'Too many world upload attempts. Please wait a bit before trying again.'
 versionCompatibility:
-  button: "Minecraft সংস্করণ আপগ্রেড"
-  title: "লক্ষ্য MC সংস্করণের সামঞ্জস্যতা যাচাই"
-  targetVersion: "লক্ষ্য Minecraft সংস্করণ"
-  check: "যাচাই করুন"
-  checking: "সামঞ্জস্যতা যাচাই হচ্ছে..."
-  includeDisabled: "নিষ্ক্রিয় আইটেম অন্তর্ভুক্ত করুন"
-  loaderAvailable: "{loader} {version} {minecraft} সমর্থন করে"
-  loaderUnavailable: "{loader} এখনো {minecraft}-এর জন্য উপলব্ধ নয়"
-  packCaveat: "সামঞ্জস্যতা Modrinth / CurseForge-এ উল্লিখিত গেম সংস্করণের উপর ভিত্তি করে। মাইনর সংস্করণ ট্যাগ ছাড়া কিছু রিসোর্স প্যাক বা শেডার তবুও কাজ করতে পারে।"
-  empty: "এই ফিল্টারে কোনো আইটেম মেলেনি।"
-  hint: "একটি লক্ষ্য Minecraft সংস্করণ নির্বাচন করুন এবং সামঞ্জস্যতা দেখতে যাচাই করুন-এ ক্লিক করুন।"
-  applyVersion: "সংস্করণ সেটিংসে প্রয়োগ করুন"
+  button: 'Minecraft সংস্করণ আপগ্রেড'
+  title: 'লক্ষ্য MC সংস্করণের সামঞ্জস্যতা যাচাই'
+  targetVersion: 'লক্ষ্য Minecraft সংস্করণ'
+  check: 'যাচাই করুন'
+  checking: 'সামঞ্জস্যতা যাচাই হচ্ছে...'
+  includeDisabled: 'নিষ্ক্রিয় আইটেম অন্তর্ভুক্ত করুন'
+  loaderAvailable: '{loader} {version} {minecraft} সমর্থন করে'
+  loaderUnavailable: '{loader} এখনো {minecraft}-এর জন্য উপলব্ধ নয়'
+  packCaveat: 'সামঞ্জস্যতা Modrinth / CurseForge-এ উল্লিখিত গেম সংস্করণের উপর ভিত্তি করে। মাইনর সংস্করণ ট্যাগ ছাড়া কিছু রিসোর্স প্যাক বা শেডার তবুও কাজ করতে পারে।'
+  empty: 'এই ফিল্টারে কোনো আইটেম মেলেনি।'
+  hint: 'একটি লক্ষ্য Minecraft সংস্করণ নির্বাচন করুন এবং সামঞ্জস্যতা দেখতে যাচাই করুন-এ ক্লিক করুন।'
+  applyVersion: 'সংস্করণ সেটিংসে প্রয়োগ করুন'
   status:
-    all: "সব"
-    compatible: "সামঞ্জস্যপূর্ণ"
-    upgradable: "আপডেট উপলব্ধ"
-    incompatible: "অসামঞ্জস্যপূর্ণ"
-    unknown: "অজানা উৎস"
+    all: 'সব'
+    compatible: 'সামঞ্জস্যপূর্ণ'
+    upgradable: 'আপডেট উপলব্ধ'
+    incompatible: 'অসামঞ্জস্যপূর্ণ'
+    unknown: 'অজানা উৎস'
 
 forgeZip:
-  enable: "ZIP রিসোর্স প্যাক সূচিবদ্ধ করুন"
-  description: "পরের বার চালুর সময় Java এজেন্ট ও মেমরির সূচি দিয়ে দ্রুত রিসোর্স খুঁজুন।"
-  unsupported: "প্রয়োজন {loader} ও Minecraft {versions}"
+  enable: 'ZIP রিসোর্স প্যাক সূচিবদ্ধ করুন'
+  description: 'পরের বার চালুর সময় Java এজেন্ট ও মেমরির সূচি দিয়ে দ্রুত রিসোর্স খুঁজুন।'
+  unsupported: 'প্রয়োজন {loader} ও Minecraft {versions}'
 
 sandboxFallback:
   title: 'প্রসেস স্যান্ডবক্স উপলব্ধ নয়'
@@ -3791,3 +3906,12 @@ sandboxFallback:
   question: 'স্যান্ডবক্স ছাড়া লঞ্চ চালিয়ে যাবেন?'
   launch: 'স্যান্ডবক্স ছাড়া লঞ্চ করুন'
   cancel: 'বাতিল'
+
+importServerModpack:
+  name: সার্ভার মডপ্যাক ইমপোর্ট করুন
+  fromFileSubtitle: 'সার্ভার .zip ফাইল বেছে নিন'
+  unsupportedSource: 'এই উৎসটি সার্ভার প্যাক ইমপোর্ট সমর্থন করে না।'
+
+notifier:
+  more: 'আরও {count}টি বিজ্ঞপ্তি'
+  clearAll: 'সব মুছুন'

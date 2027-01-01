@@ -123,11 +123,13 @@ import VersionInputMinecraft from '@/components/VersionInputMinecraft.vue'
 import VersionInputNeoForged from '@/components/VersionInputNeoForged.vue'
 import VersionInputOptifine from '@/components/VersionInputOptifine.vue'
 import VersionInputQuilt from '@/components/VersionInputQuilt.vue'
+import { useService } from '@/composables'
 import { useInstanceEditVersions } from '@/composables/instanceEdit'
 import { BuiltinImages } from '@/constant'
-import { VersionHeader } from '@xmcl/runtime-api'
+import { getLatestNeoforge, pickLatestCatalogHead, pickLatestForge } from '@xmcl/instance'
+import { VersionHeader, VersionMetadataServiceKey } from '@xmcl/runtime-api'
 import type { InstanceData } from '@xmcl/instance'
-import { ref, toRef, watch } from 'vue'
+import { computed, ref, toRef, watch } from 'vue'
 
 const props = withDefaults(
   defineProps<{
@@ -135,6 +137,7 @@ const props = withDefaults(
     versions: VersionHeader[]
     showMinecraft?: boolean
     showLocal?: boolean
+    serverOnly?: boolean
     localPlaceholder?: string
     menuContentClass?: string
     autoSelectLatestOnClick?: boolean
@@ -162,23 +165,116 @@ const {
   onSelectLocalVersion,
 } = useInstanceEditVersions(props.data, versions)
 
-const loaders = [
-  { id: 'vanilla', name: 'Vanilla', icon: BuiltinImages.minecraft },
-  { id: 'forge', name: 'Forge', icon: BuiltinImages.forge },
-  { id: 'fabric', name: 'Fabric', icon: BuiltinImages.fabric },
-  { id: 'quilt', name: 'Quilt', icon: BuiltinImages.quilt },
-  // NeoForge 是品牌名；runtime.neoForged / BuiltinImages.neoForged 才是 XMCL 的字段与图标 key，不能改
-  { id: 'neoforge', name: 'NeoForge', icon: BuiltinImages.neoForged },
-  { id: 'optifine', name: 'OptiFine', icon: BuiltinImages.optifine },
-  { id: 'labymod', name: 'LabyMod', icon: BuiltinImages.labyMod },
-]
+const metadata = useService(VersionMetadataServiceKey)
+
+/** Latest loader version compatible with `mc` for the given tab, if any. */
+async function pickLatestLoaderVersion(tab: string, mc: string): Promise<string> {
+  switch (tab) {
+    case 'forge': {
+      const forges = await metadata.getForgeVersions(mc)
+      return (
+        forges.find((forge) => forge.type === 'recommended')?.version || pickLatestForge(forges) || ''
+      )
+    }
+    case 'fabric': {
+      const { gameVersions, loaderVersions } = await metadata.getFabricVersions()
+      if (!gameVersions.includes(mc)) return ''
+      return pickLatestCatalogHead(loaderVersions) || ''
+    }
+    case 'quilt': {
+      const { gameVersions, loaderVersions } = await metadata.getQuiltVersions()
+      if (!gameVersions.includes(mc)) return ''
+      return pickLatestCatalogHead(loaderVersions) || ''
+    }
+    case 'neoforge': {
+      return getLatestNeoforge(await metadata.getNeoForgedVersions(mc)) || ''
+    }
+    default:
+      return ''
+  }
+}
+
+/**
+ * Preselect the latest compatible loader version after a Minecraft version
+ * switch cleared the per-version loader value. The metadata fetch is async,
+ * so the pick is dropped if the tab or version moved on meanwhile.
+ */
+async function autoSelectLatestLoader() {
+  const tab = currentTab.value
+  const mc = props.data.runtime.minecraft
+  try {
+    const latest = await pickLatestLoaderVersion(tab, mc)
+    if (!latest || currentTab.value !== tab || props.data.runtime.minecraft !== mc) return
+    if (tab === 'forge') onSelectForge(latest)
+    else if (tab === 'fabric') onSelectFabric(latest)
+    else if (tab === 'quilt') onSelectQuilt(latest)
+    else if (tab === 'neoforge') onSelectNeoForged(latest)
+  } catch (e) {
+    console.error('[ModloaderSelector] failed to preselect the latest loader version', e)
+  }
+}
+
+const loaders = computed(() =>
+  [
+    { id: 'vanilla', name: 'Vanilla', icon: BuiltinImages.minecraft },
+    { id: 'forge', name: 'Forge', icon: BuiltinImages.forge },
+    // NeoForge 是品牌名；runtime.neoForged / BuiltinImages.neoForged 才是 XMCL 的字段与图标 key，不能改
+    { id: 'neoforge', name: 'NeoForge', icon: BuiltinImages.neoForged },
+    { id: 'fabric', name: 'Fabric', icon: BuiltinImages.fabric },
+    { id: 'quilt', name: 'Quilt', icon: BuiltinImages.quilt },
+    { id: 'optifine', name: 'OptiFine', icon: BuiltinImages.optifine },
+    { id: 'labymod', name: 'LabyMod', icon: BuiltinImages.labyMod },
+  ].filter((loader) => !props.serverOnly || !['optifine', 'labymod'].includes(loader.id)),
+)
 
 const currentTab = ref('vanilla')
 const pendingLoader = ref<string | undefined>()
 
+// Tracks whether the runtime still carries a version for the current tab.
+function hasLoaderVersion(
+  tab: string,
+  rt: Pick<InstanceData, 'runtime'>['runtime'],
+  version: string,
+): boolean {
+  switch (tab) {
+    case 'labymod':
+      return !!rt.labyMod
+    case 'quilt':
+      return !!rt.quiltLoader
+    case 'fabric':
+      return !!rt.fabricLoader
+    case 'neoforge':
+      return !!rt.neoForged
+    case 'forge':
+      return !!rt.forge
+    case 'optifine':
+      return !!rt.optifine
+    case 'local':
+      return !!version
+    default:
+      return true
+  }
+}
+
+let lastMinecraft = props.data.runtime.minecraft
 watch(
   [() => props.data.runtime, () => props.data.version],
   ([rt, version]) => {
+    const minecraftChanged = lastMinecraft !== rt.minecraft
+    lastMinecraft = rt.minecraft
+    // Changing the Minecraft version invalidates the selected loader version
+    // (loader versions are per-version), but must not drop the loader the
+    // user picked: keep the tab so only the version needs re-picking.
+    if (
+      minecraftChanged &&
+      currentTab.value !== 'vanilla' &&
+      !hasLoaderVersion(currentTab.value, rt, version)
+    ) {
+      // Preselect the latest compatible loader version for the new
+      // Minecraft version when one is available.
+      void autoSelectLatestLoader()
+      return
+    }
     if (pendingLoader.value === currentTab.value) {
       const hasRuntimeVersion =
         rt.labyMod ||

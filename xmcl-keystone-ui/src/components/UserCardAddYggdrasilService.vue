@@ -6,8 +6,10 @@
     >
       <v-btn
         icon="arrow_back"
-        variant="tonal"
-        class="hover:scale-105 active:scale-95 transition-all pointer-events-auto"
+        variant="text"
+        size="small"
+        rounded="pill"
+        class="pointer-events-auto"
         @click="$emit('back')"
       />
       <span
@@ -20,7 +22,9 @@
 
     <v-divider class="mx-4" />
 
-    <div class="flex-1 min-h-0 p-6 flex flex-col gap-6 text-left overflow-y-auto invisible-scroll">
+    <div
+      class="service-scroll flex-1 min-h-0 mx-2 px-2 py-4 flex flex-col gap-6 text-left overflow-y-auto visible-scroll"
+    >
       <v-card
         v-for="(a, i) in items"
         :key="i"
@@ -349,5 +353,10 @@ const resolvePreview = (v: string) => normalizeInputToUrl(v) || ''
 .user-service-card {
   background: var(--color-dialog-bg, var(--color-card-bg, var(--surface-bg))) !important;
   backdrop-filter: blur(var(--blur-dialog, var(--blur-card, var(--surface-blur))));
+}
+
+.service-scroll::-webkit-scrollbar-track {
+  margin-top: 8px;
+  margin-bottom: 28px;
 }
 </style>

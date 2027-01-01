@@ -50,6 +50,18 @@ export interface GroupTarget {
   icon?: string
   color?: string
 }
+
+/** The dedicated-servers folder: shared by classification and the reconcile pass. */
+const SERVERS_GROUP_NAME = 'Servers'
+// "Netherite Slate" gradient, matching the preset in the folder settings dialog.
+const SERVERS_GROUP_GRADIENT = 'linear-gradient(135deg, #334155 0%, #64748B 100%)'
+function serversGroupTarget(): GroupTarget {
+  return {
+    name: SERVERS_GROUP_NAME,
+    icon: 'dns',
+    color: SERVERS_GROUP_GRADIENT,
+  }
+}
 function mapSnapshotToReleaseMajor(year: number, week: number): [number, number] {
   if (year >= 26) return [year, Math.max(1, Math.ceil(week / 13))]
   if (year <= 11) return [1, 1]
@@ -186,6 +198,11 @@ export function classifyInstance(instance: Instance, strategy: AutoGroupStrategy
       color: 'linear-gradient(135deg, #10B981 0%, #047857 100%)',
     }
   }
+  // Dedicated server instances always belong to the "Servers" folder,
+  // independent of the selected strategy.
+  if (instance.instanceType === 'serverInstance') {
+    return serversGroupTarget()
+  }
   if (strategy === 'modloader') {
     const rt = instance.runtime
     if (rt.neoForged) {
@@ -283,11 +300,7 @@ export function classifyInstance(instance: Instance, strategy: AutoGroupStrategy
     }
   }
   if (instance.server) {
-    return {
-      name: 'Servers',
-      icon: 'dns',
-      color: 'linear-gradient(135deg, #3B82F6 0%, #6366F1 100%)',
-    }
+    return serversGroupTarget()
   }
   return {
     name: 'Custom',
@@ -374,7 +387,15 @@ export function reconcileInstanceGroups(
   const touchedVersionGroups = new Set<InstanceGroupData>()
 
   const { enabled, strategy } = config
+  // Dedicated server instances are handled by the Servers-folder pass below,
+  // independent of the auto-group configuration: they must land in "Servers"
+  // even when grouping is disabled or another strategy is selected.
+  const serverPaths: string[] = []
   for (const path of existed) {
+    if (instanceMap.get(path)?.instanceType === 'serverInstance') {
+      serverPaths.push(path)
+      continue
+    }
     if (!enabled) {
       newGroupData.push(path)
       continue
@@ -422,6 +443,27 @@ export function reconcileInstanceGroups(
       const instB = instanceMap.get(b)
       return compareMinecraftVersions(instA?.runtime.minecraft || '', instB?.runtime.minecraft || '', releaseTimes)
     })
+  }
+
+  // The "Servers" folder: reuse any group already named "Servers" (manual or
+  // strategy-managed) so the sidebar shows exactly one; otherwise create one
+  // owned by the dedicated-server rule.
+  if (serverPaths.length > 0) {
+    const existingServers = newGroupData.find((group): group is InstanceGroupData =>
+      typeof group !== 'string' && group.name === SERVERS_GROUP_NAME,
+    )
+    if (existingServers) {
+      existingServers.instances.push(...serverPaths)
+    } else {
+      newGroupData.push({
+        id: crypto.getRandomValues(new Uint32Array(2))[0].toString(16),
+        name: SERVERS_GROUP_NAME,
+        color: SERVERS_GROUP_GRADIENT,
+        icon: 'dns',
+        instances: [...serverPaths],
+        autoGroup: { strategy: 'server', bucket: SERVERS_GROUP_NAME },
+      })
+    }
   }
 
   return newGroupData

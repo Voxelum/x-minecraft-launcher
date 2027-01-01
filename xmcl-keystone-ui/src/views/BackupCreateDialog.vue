@@ -30,6 +30,7 @@
           icon
           variant="text"
           size="small"
+          rounded="pill"
           :aria-label="t('shared.close')"
           data-testid="backup-create-close"
           @click="hide"
@@ -66,6 +67,7 @@
           <div class="text-body-2 font-weight-medium">
             {{ t('backup.excludeLibrariesNotice') }}
           </div>
+          <div v-if="hasServers" class="text-body-2 mt-1">{{ t('backup.serverUnsupported') }}</div>
         </v-alert>
 
         <!-- Section 1: Launcher Data -->
@@ -946,7 +948,8 @@ watch(
   },
 )
 
-const validInstances = computed(() => instances.value.filter((i) => i.edition !== 'bedrock'))
+const validInstances = computed(() => instances.value.filter(i => i.edition !== 'bedrock' && i.instanceType !== 'serverInstance'))
+const hasServers = computed(() => instances.value.some(i => i.instanceType === 'serverInstance'))
 
 const filteredInstances = computed(() => {
   const base = validInstances.value

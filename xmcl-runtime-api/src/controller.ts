@@ -87,6 +87,7 @@ interface WindowControllerEventMap {
   minimize: boolean
   navigate: string
   'enter-big-picture': void
+  'confirm-close-request': void
 }
 
 export interface MonitorInfo {
@@ -114,6 +115,12 @@ export interface WindowController extends GenericEventEmitter<WindowControllerEv
   hide(): void
 
   close(): void
+  /**
+   * Answer the main process's quit confirmation, requested when the window
+   * is closed while a dedicated server is still running. `true` quits (the
+   * server keeps running in the background), `false` keeps the window open.
+   */
+  respondToCloseConfirmation(confirmed: boolean): void
   /**
    * Minimize current window
    */

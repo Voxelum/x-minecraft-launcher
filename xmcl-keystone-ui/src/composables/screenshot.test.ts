@@ -3,8 +3,9 @@ import { effectScope, nextTick, ref } from 'vue'
 import { useInstanceScreenshots } from './screenshot'
 
 const getScreenshotItems = vi.hoisted(() => vi.fn())
+const deleteScreenshot = vi.hoisted(() => vi.fn())
 vi.mock('./service', () => ({
-  useService: () => ({ getScreenshotItems, on: vi.fn(), removeListener: vi.fn() }),
+  useService: () => ({ getScreenshotItems, deleteScreenshot, on: vi.fn(), removeListener: vi.fn() }),
 }))
 vi.mock('vue', async (importOriginal) => ({
   ...await importOriginal<typeof import('vue')>(),
@@ -25,5 +26,28 @@ it('never exposes screenshots of the previous instance while loading or after a 
   pending.reject(new Error('unavailable'))
   await nextTick()
   expect(urls.value).toEqual([])
+  scope.stop()
+})
+
+it('reloads every consumer of an instance when a screenshot is deleted elsewhere', async () => {
+  const path = ref('A')
+  const scope = effectScope()
+  const list = [
+    { url: 'http://launcher/media?path=a.png' },
+    { url: 'http://launcher/media?path=b.png' },
+  ]
+  getScreenshotItems.mockReset()
+  getScreenshotItems.mockResolvedValueOnce(list).mockResolvedValueOnce(list).mockResolvedValue([list[1]])
+  const a = scope.run(() => useInstanceScreenshots(path))!
+  const b = scope.run(() => useInstanceScreenshots(path))!
+  await nextTick()
+  expect(a.urls.value).toHaveLength(2)
+  expect(b.urls.value).toHaveLength(2)
+  deleteScreenshot.mockResolvedValue(true)
+  expect(await a.remove(list[0].url)).toBe(true)
+  await nextTick()
+  await nextTick()
+  await nextTick()
+  expect(b.urls.value).toEqual([list[1].url])
   scope.stop()
 })

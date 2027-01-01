@@ -262,7 +262,9 @@ const hasLabel = computed(() => !props.dense && props.item.installed && (props.i
 <style scoped>
 .mod-item-card {
   border-radius: 8px;
-  margin: 1px 4px;
+  /* Horizontal gutters come from the scroller padding (MarketBase pl-1/pr-2),
+     not from the row: keeps the scrollbar's left and right gaps symmetric. */
+  margin: 1px 0;
 }
 .mod-item--disabled {
   opacity: 0.65;

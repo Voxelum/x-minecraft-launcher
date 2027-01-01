@@ -5,15 +5,19 @@ import { useDateString } from '@/composables/date'
 import { classifyRendererErrorReason, createFunnelContext, trackFunnelStep } from '@/funnelTelemetry'
 import { useDialog } from '@/composables/dialog'
 import { kInstance } from '@/composables/instance'
+import { kInstances } from '@/composables/instances'
 import { AddInstanceDialogKey } from '@/composables/instanceTemplates'
 import { InstanceInstallDialog } from '@/composables/instanceUpdate'
 import { useMarkdown } from '@/composables/markdown'
 import { useModrinthHeaderData } from '@/composables/modrinth'
 import { getModrinthProjectModel } from '@/composables/modrinthProject'
 import { getModrinthVersionModel } from '@/composables/modrinthVersions'
+import { useNotifier } from '@/composables/notifier'
 import { useSWRVModel } from '@/composables/swrv'
+import { getErrorMessage } from '@/util/error'
 import { injection } from '@/util/inject'
-import { ModpackServiceKey } from '@xmcl/runtime-api'
+import { ModpackServiceKey, serverPackTarget } from '@xmcl/runtime-api'
+import { useInstanceRequest } from '@/composables/instanceRequest'
 import HomeUpstreamBase from './HomeUpstreamBase.vue'
 import { ProjectVersionProps } from './HomeUpstreamVersion.vue'
 import { ModrinthUpstream } from '@xmcl/instance'
@@ -24,6 +28,11 @@ const props = defineProps<{
 
 const { instance } = injection(kInstance)
 const upstream = computed(() => instance.value?.upstream as ModrinthUpstream)
+const { selectedInstance } = injection(kInstances)
+const router = useRouter()
+const { notify } = useNotifier()
+const { t } = useI18n()
+const isServerTarget = computed(() => instance.value?.instanceType === 'serverInstance')
 
 const { data: project } = useSWRVModel(getModrinthProjectModel(computed(() => props.id)))
 const { getDateString } = useDateString()
@@ -90,35 +99,51 @@ watch(computed(() => state.bottom), (reached) => {
 })
 
 const { show } = useDialog(InstanceInstallDialog)
-const { installModapckFromMarket } = useService(ModpackServiceKey)
-const updating = ref(false)
+const {
+  installModapckFromMarket,
+  installModrinthServerPack,
+} = useService(ModpackServiceKey)
+const { pending: updating, run: download } = useInstanceRequest(selectedInstance)
 async function onUpdate(v: ProjectVersionProps) {
-  updating.value = true
-
-  try {
-    const instancePath = instance.value.path
-    const [result] = await installModapckFromMarket({
-      market: 0,
-      version: { versionId: v.id, icon: project.value?.icon_url },
-    })
-    show({
-      type: 'upstream',
-      modpack: result,
-      instancePath,
-      upstream: {
-        type: 'modrinth-modpack',
-        versionId: v.id,
-        projectId: props.id,
+  const instancePath = instance.value.path
+  const projectId = props.id
+  const versionId = v.id
+  const server = isServerTarget.value
+  const expectedTarget = serverPackTarget(instance.value)
+  if (server && (!expectedTarget || upstream.value?.projectId !== projectId)) return
+  const release = { type: 'modrinth-modpack' as const, projectId, versionId }
+  await download(
+    () => installModapckFromMarket({ market: 0, version: { versionId, icon: project.value?.icon_url } }),
+    ([modpack]) => {
+      if (server && expectedTarget) {
+        if (serverPackTarget(instance.value) !== expectedTarget) return
+        show({ type: 'server-pack', instancePath, expectedTarget, archive: modpack, modrinth: true, upstream: release })
+      } else {
+        show({ type: 'upstream', modpack, instancePath, upstream: release })
       }
-    })
-  } finally {
-    updating.value = false
-  }
+    },
+    server ? (e) => notify({ level: 'error', title: t('server.installPack'), body: getErrorMessage(e) }) : undefined,
+  )
 }
 
 const { show: showAddInstanceDialog } = useDialog(AddInstanceDialogKey)
 const duplicating = ref(false)
 async function onDuplicate(v: ProjectVersionProps) {
+  if (isServerTarget.value) {
+    // Mirror the store's server install: create a separate server instance
+    // for this version instead of opening the client add-instance dialog.
+    duplicating.value = true
+    try {
+      const path = await installModrinthServerPack(props.id, v.id)
+      selectedInstance.value = path
+      await router.push('/server-instance')
+    } catch (e) {
+      notify({ level: 'error', title: t('server.installPack'), body: getErrorMessage(e) })
+    } finally {
+      duplicating.value = false
+    }
+    return
+  }
   duplicating.value = true
   const funnelContext = createFunnelContext('market_modpack', 'modrinth')
   const startedAt = Date.now()

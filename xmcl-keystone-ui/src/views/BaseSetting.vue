@@ -9,14 +9,16 @@
       <nav
         data-testid="base-setting-navigation"
         class="base-setting-sidebar"
-        :aria-label="t('baseSetting.title', 2)"
+        :aria-label="
+          isStandaloneServer ? t('baseSetting.serverTitle', 2) : t('baseSetting.title', 2)
+        "
         :style="{
           backgroundColor: cardColor,
           backdropFilter: `blur(${blurCard}px)`,
         }"
       >
         <div class="base-setting-sidebar__heading">
-          <span class="base-setting-sidebar__eyebrow">{{ t('baseSetting.title') }}</span>
+          <span class="base-setting-sidebar__eyebrow">{{ settingsTitleLabel }}</span>
         </div>
         <v-list
           nav
@@ -72,6 +74,18 @@
               <template v-if="isBedrock">
                 <BaseSettingGeneral />
                 <BaseSettingBedrockVersions />
+              </template>
+              <template v-else-if="isStandaloneServer">
+                <BaseSettingGeneral />
+                <!-- Versions first: the read-only status card reads as the
+                     header of the page and lands above the tall Java card,
+                     while the dense grid flows the icon and properties
+                     cards into the left column. -->
+                <BaseSettingServerVersions />
+                <div class="base-setting-col-right">
+                  <BaseSettingJava />
+                </div>
+                <BaseSettingStandaloneServer />
               </template>
               <template v-else>
                 <BaseSettingGeneral />
@@ -168,6 +182,8 @@ import BaseSettingModpackFiles from './BaseSettingModpackFiles.vue'
 import BaseSettingAppearance from './BaseSettingAppearance.vue'
 import BaseSettingModUpgradeDialog from './BaseSettingModUpgradeDialog.vue'
 import BaseSettingModrinthProject from './BaseSettingModrinthProject.vue'
+import BaseSettingServerVersions from './BaseSettingServerVersions.vue'
+import BaseSettingStandaloneServer from './BaseSettingStandaloneServer.vue'
 import { BaseSettingModUpgradeDialogKey } from '@/composables/instanceUpdate'
 import { useLatestBoundModrinthProject } from '@/composables/modrinthProjectBinding'
 import { kTheme } from '@/composables/theme'
@@ -176,6 +192,11 @@ const { cardColor, blurCard } = injection(kTheme)
 
 const { name, instance, runtime } = injection(kInstance)
 const isBedrock = computed(() => instance.value.edition === 'bedrock')
+const isStandaloneServer = computed(() => instance.value.instanceType === 'serverInstance')
+const settingsTitleLabel = computed(() =>
+  isStandaloneServer.value ? t('baseSetting.serverTitle') : t('baseSetting.title'),
+)
+
 const { edit: _edit } = injection(kInstances)
 const edit = useInstanceEdit(instance, _edit)
 const { t } = useI18n()
@@ -253,7 +274,7 @@ const latestBoundModrinthProject = useLatestBoundModrinthProject()
 const boundModrinthProjectId = computed(() => modpackMetadataContext.modpackMetadata.modrinth.projectId || latestBoundModrinthProject.value?.id || '')
 const sections = computed(() => [
   { value: '', title: t('BaseSettingGeneral.title'), icon: 'settings_heart' },
-  ...(!isBedrock.value ? [
+  ...(!isBedrock.value && !isStandaloneServer.value ? [
     { value: 'modpack', title: t('modpack.name', 1), icon: 'folder_zip' },
     ...(boundModrinthProjectId.value || effectiveTarget.value === 'modrinth-project' ? [
       { value: 'modrinth-project', title: 'Modrinth', icon: 'xmcl:modrinth' },
@@ -465,6 +486,19 @@ useTutorial(computed(() => {
 </script>
 
 <style>
+/* Server page column split: the icon and properties cards read under General
+   while the status and JVM cards take the right column. The dense grid packs
+   by height, which let Java drift into the left column, so the groups pin
+   their track; the rule only applies once the grid really has two columns. */
+@media (min-width: 1058px) {
+  .base-setting-content > .base-setting-col-left {
+    grid-column: 1;
+  }
+  .base-setting-content > .base-setting-col-right {
+    grid-column: 2;
+  }
+}
+
 .local-version .v-select__selection--comma {
   max-width: 100px;
   white-space: nowrap;

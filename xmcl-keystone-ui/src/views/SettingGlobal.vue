@@ -9,7 +9,7 @@
         :description="t('instanceSetting.fastLaunchHint')"
       />
       <v-divider class="my-2" />
-      <SettingItemCheckbox v-model="hideLauncher" :title="t('instanceSetting.hideLauncher')" />
+      <SettingItemCheckbox v-model="hideLauncher" :title="t('instanceSetting.hideLauncher')" :description="t('instanceSetting.hideLauncherDescription')" />
       <v-divider class="my-2" />
       <SettingItemCheckbox
         v-model="showLog"
@@ -18,33 +18,56 @@
       />
     </SettingCard>
 
-    <SettingCard :title="t('setting.authenticationSettings')" icon="security">
-      <SettingItemCheckbox
-        v-model="disableAuthlibInjector"
-        :title="t('instanceSetting.disableAuthlibInjector')"
-        :description="t('instanceSetting.disableAuthlibInjectorDescription')"
-      />
-      <v-divider class="my-2" />
-      <SettingItemCheckbox
-        v-model="disableElyByAuthlib"
-        :title="t('instanceSetting.disableElyByAuthlib')"
-        :description="t('instanceSetting.disableElyByAuthlibDescription')"
-      />
-    </SettingCard>
-
-    <!-- Environment Variables Card -->
-    <SettingCard :title="t('instance.vmVar')" icon="eco">
-      <div class="flex justify-between items-center mb-3">
-        <div class="text-subtitle-2">
-          {{ t('instance.vmVarHint') }}
-        </div>
-        <v-btn color="primary" @click="onAddEnvVar" size="small" variant="text" border>
-          <v-icon start size="small">add</v-icon>
-          {{ t('shared.add') }}
-        </v-btn>
+    <!-- Game Window Resolution Card -->
+    <SettingCard :title="t('instance.resolution')" icon="aspect_ratio">
+      <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 items-center">
+        <v-text-field
+          v-model="resolutionWidth"
+          :label="t('instance.width')"
+          type="number"
+          variant="outlined"
+          density="compact"
+          hide-details
+        />
+        <v-text-field
+          v-model="resolutionHeight"
+          :label="t('instance.height')"
+          type="number"
+          variant="outlined"
+          density="compact"
+          hide-details
+        />
+        <v-switch
+          v-model="resolutionFullscreen"
+          data-testid="global-fullscreen-switch"
+          :label="t('instance.fullscreen')"
+          class="mt-0"
+          color="primary"
+          hide-details
+        />
+        <v-select
+          v-model="selectedResolutionPreset"
+          :items="resolutionPresets"
+          item-title="text"
+          item-value="value"
+          :label="t('instance.resolutionPreset')"
+          variant="outlined"
+          density="compact"
+          hide-details
+        />
+        <v-select
+          v-if="monitorItems.length > 1"
+          v-model="resolutionMonitor"
+          data-testid="global-monitor-select"
+          :items="monitorItems"
+          :label="t('instance.monitor')"
+          :disabled="!resolutionFullscreen"
+          variant="outlined"
+          density="compact"
+          hide-details
+          class="sm:col-span-4"
+        />
       </div>
-      <EnvVarTableItem :env="env" @delete="onEnvVarDeleted" />
-      <EnvVarAddItem v-if="adding" @clear="onEnvVarCleared" @add="onEnvVarAdded" />
     </SettingCard>
 
     <!-- Minecraft Options Card -->
@@ -111,57 +134,35 @@
       </div>
     </SettingCard>
 
-    <!-- Game Window Resolution Card -->
-    <SettingCard :title="t('instance.resolution')" icon="aspect_ratio">
-      <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 items-center">
-        <v-text-field
-          v-model="resolutionWidth"
-          :label="t('instance.width')"
-          type="number"
-          variant="outlined"
-          density="compact"
-          hide-details
-        />
-        <v-text-field
-          v-model="resolutionHeight"
-          :label="t('instance.height')"
-          type="number"
-          variant="outlined"
-          density="compact"
-          hide-details
-        />
-        <v-switch
-          v-model="resolutionFullscreen"
-          data-testid="global-fullscreen-switch"
-          :label="t('instance.fullscreen')"
-          class="mt-0"
-          color="primary"
-          hide-details
-        />
-        <v-select
-          v-model="selectedResolutionPreset"
-          :items="resolutionPresets"
-          item-title="text"
-          item-value="value"
-          :label="t('instance.resolutionPreset')"
-          variant="outlined"
-          density="compact"
-          hide-details
-        />
-        <v-select
-          v-if="monitorItems.length > 1"
-          v-model="resolutionMonitor"
-          data-testid="global-monitor-select"
-          :items="monitorItems"
-          :label="t('instance.monitor')"
-          :disabled="!resolutionFullscreen"
-          variant="outlined"
-          density="compact"
-          hide-details
-          class="sm:col-span-4"
-        />
-      </div>
+    <SettingCard :title="t('setting.authenticationSettings')" icon="security">
+      <SettingItemCheckbox
+        v-model="disableAuthlibInjector"
+        :title="t('instanceSetting.disableAuthlibInjector')"
+        :description="t('instanceSetting.disableAuthlibInjectorDescription')"
+      />
+      <v-divider class="my-2" />
+      <SettingItemCheckbox
+        v-model="disableElyByAuthlib"
+        :title="t('instanceSetting.disableElyByAuthlib')"
+        :description="t('instanceSetting.disableElyByAuthlibDescription')"
+      />
     </SettingCard>
+
+    <!-- Environment Variables Card -->
+    <SettingCard :title="t('instance.vmVar')" icon="eco">
+      <div class="flex justify-between items-center mb-3">
+        <div class="text-subtitle-2">
+          {{ t('instance.vmVarHint') }}
+        </div>
+        <v-btn color="primary" @click="onAddEnvVar" size="small" variant="text" border>
+          <v-icon start size="small">add</v-icon>
+          {{ t('shared.add') }}
+        </v-btn>
+      </div>
+      <EnvVarTableItem :env="env" @delete="onEnvVarDeleted" />
+      <EnvVarAddItem v-if="adding" @clear="onEnvVarCleared" @add="onEnvVarAdded" />
+    </SettingCard>
+
   </div>
 </template>
 

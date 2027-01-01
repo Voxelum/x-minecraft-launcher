@@ -21,14 +21,15 @@
     <v-btn
       v-shared-tooltip="() => t('resourcepack.showDirectory')"
       icon
-      variant="text"
-      large
+      variant="outlined"
+      class="directory-button"
       @click="showDirectory(path)"
     >
       <v-icon>folder</v-icon>
     </v-btn>
   </div>
 </template>
+
 <script lang="ts" setup>
 import { useAutoI18nEnabled, useService } from '@/composables'
 import { kInstance } from '@/composables/instance'
@@ -45,3 +46,10 @@ const { isEnabledState } = injection(kLocalizedContent)
 
 const { t } = useI18n()
 </script>
+
+<style scoped>
+.directory-button {
+  -webkit-backdrop-filter: blur(var(--surface-blur));
+  backdrop-filter: blur(var(--surface-blur));
+}
+</style>

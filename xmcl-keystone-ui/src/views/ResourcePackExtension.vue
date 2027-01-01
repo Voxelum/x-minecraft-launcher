@@ -37,7 +37,7 @@ import { kInstanceResourcePacks } from '@/composables/instanceResourcePack'
 import { kSearchModel } from '@/composables/search'
 import { getExtensionItemsFromRuntime } from '@/util/extensionItems'
 import { injection } from '@/util/inject'
-import { useModrinthInstanceLayout } from '@/composables/uiLayout'
+import { useActiveModrinthInstanceLayout } from '@/composables/uiLayout'
 import { useQuery } from '@/composables/query'
 
 const { runtime } = injection(kInstance)
@@ -63,5 +63,5 @@ const onClear = () => {
   modrinthCategories.value = []
 }
 const { t } = useI18n()
-const modrinthLayout = useModrinthInstanceLayout()
+const modrinthLayout = useActiveModrinthInstanceLayout()
 </script>

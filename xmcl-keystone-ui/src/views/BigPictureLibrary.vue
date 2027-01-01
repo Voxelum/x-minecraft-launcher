@@ -669,51 +669,6 @@
         </div>
       </div>
     </v-dialog>
-
-    <!-- Delete Instance Confirmation Dialog (bound to snapshotted target) -->
-    <v-dialog v-model="deleteConfirmDialog" max-width="480">
-      <div class="bp-subpage-card !m-0 !p-6 flex flex-col gap-4">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-red-500/20 flex items-center justify-center">
-            <v-icon color="error" size="24">delete_forever</v-icon>
-          </div>
-          <div>
-            <h3 class="text-xl font-bold text-white">{{ t('instance.delete') }}</h3>
-            <div class="text-xs text-white/50">{{ pendingDeleteTarget?.name }}</div>
-          </div>
-        </div>
-        <p class="text-sm text-white/70">
-          {{ pendingDeleteTarget?.isBedrock ? t('instance.deleteHintBedrock') : t('instance.deleteHint') }}
-        </p>
-        <div class="bg-white/5 p-3 rounded-xl border border-[var(--color-border)]">
-          <div class="font-bold text-white">{{ pendingDeleteTarget?.name }}</div>
-          <div class="text-xs text-white/40 font-mono truncate">{{ pendingDeleteTarget?.path }}</div>
-        </div>
-        <div class="flex items-center justify-end gap-3 pt-2">
-          <button
-            type="button"
-            class="bp-sec-btn !px-5 !py-2.5"
-            :disabled="deletingInstance"
-            data-gamepad-focusable
-            @click="deleteConfirmDialog = false"
-          >
-            <span v-if="gamepadActive" class="bp-glyph bp-glyph--b">{{ buttonBLabel }}</span>
-            <span>{{ t('shared.cancel') }}</span>
-          </button>
-          <button
-            type="button"
-            class="bp-play-btn !bg-red-600 hover:!bg-red-500 !px-6 !py-2.5 font-bold"
-            :disabled="deletingInstance"
-            data-gamepad-focusable
-            @click="confirmDeleteInstance"
-          >
-            <span v-if="gamepadActive" class="bp-glyph bp-glyph--a">{{ buttonALabel }}</span>
-            <v-icon size="18">delete</v-icon>
-            <span>{{ t('delete.yes') }}</span>
-          </button>
-        </div>
-      </div>
-    </v-dialog>
   </div>
 </template>
 
@@ -741,11 +696,12 @@ import { kLaunchButton } from '@/composables/launchButton'
 import { useGamepad } from '@/composables/gamepad'
 import { useInstanceGroupOps } from '@/composables/instanceGroup'
 import { useService } from '@/composables/service'
+import { useDialog } from '@/composables/dialog'
 import { getInstanceIcon } from '@/util/favicon'
 import { scrollHorizontallyOnWheel } from '@/util/scrollHorizontallyOnWheel'
 import { injection } from '@/util/inject'
 import { BuiltinImages } from '@/constant'
-import { BaseServiceKey, LaunchServiceKey, BedrockServiceKey, InstanceServiceKey, type BedrockInstallation } from '@xmcl/runtime-api'
+import { BaseServiceKey, LaunchServiceKey, BedrockServiceKey, type BedrockInstallation } from '@xmcl/runtime-api'
 
 const props = withDefaults(
   defineProps<{
@@ -1111,46 +1067,14 @@ const modLoaderImage = computed(() => {
   return undefined
 })
 
-const deleteConfirmDialog = ref(false)
-const deletingInstance = ref(false)
-const pendingDeleteTarget = ref<{ path: string; name: string; isBedrock: boolean } | null>(null)
-const { deleteInstance } = useService(InstanceServiceKey)
+const { show: showDeleteInstanceDialog } = useDialog('delete-instance')
 
 function openDeleteConfirm() {
-  if (!currentInstance.value?.path) return
-  pendingDeleteTarget.value = {
-    path: currentInstance.value.path,
-    name: heroName.value,
-    isBedrock: currentInstance.value.edition === 'bedrock',
-  }
-  deleteConfirmDialog.value = true
-}
-
-async function confirmDeleteInstance() {
-  const target = pendingDeleteTarget.value
-  if (!target || deletingInstance.value) return
-  deletingInstance.value = true
-  deleteConfirmDialog.value = false
-  try {
-    await deleteInstance(target.path)
-    notify({ level: 'success', title: t('bigPicture.deleteInstanceSuccess', { name: target.name }) })
-    // Only adjust selection if the deleted instance is still the active selection.
-    if (selectedPath.value === target.path) {
-      const remaining = instances.value.filter((i) => i.path !== target.path)
-      if (remaining.length > 0) {
-        select(remaining[0].path)
-      }
-    }
-  } catch (e: any) {
-    notify({
-      level: 'error',
-      title: t('bigPicture.deleteInstanceFailed'),
-      body: e?.message || String(e),
-    })
-  } finally {
-    deletingInstance.value = false
-    pendingDeleteTarget.value = null
-  }
+  const inst = currentInstance.value
+  if (!inst?.path) return
+  // Route through the global delete dialog so the saves-handling choice
+  // (shared vs delete) behaves the same as in the sidebar and palette.
+  showDeleteInstanceDialog({ name: heroName.value, path: inst.path })
 }
 
 const playButtonText = computed(() => {

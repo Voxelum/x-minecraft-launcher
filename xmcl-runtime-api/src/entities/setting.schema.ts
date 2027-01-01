@@ -109,10 +109,14 @@ export const SettingSchema = z.object({
   agentApi: z.enum(['openai-completions', 'openai-responses', 'anthropic-messages', 'google-generative-ai']).catch(DEFAULT_AGENT_API),
   /** Linux titlebar setting */
   linuxTitlebar: z.boolean().catch(false),
+  /** Show the recorded modpack version after the instance name in the sidebar. */
+  sidebarModpackVersion: z.boolean().catch(true),
   /** Enable dedicated GPU optimization */
   enableDedicatedGPUOptimization: z.boolean().catch(true),
   /** Enable OS-level process sandboxing for Minecraft via modrinth-sandbox */
   enableSandbox: z.boolean().catch(false),
+  /** Move deleted instances/saves and other launcher-managed files to the system trash can instead of deleting them permanently. */
+  moveToTrash: z.boolean().catch(true),
   /** Window translucency effect */
   windowTranslucent: z.boolean().catch(false),
   /** Custom shortcut combination for Quick Action (command palette) */

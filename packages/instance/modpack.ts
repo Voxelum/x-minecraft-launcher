@@ -369,7 +369,9 @@ export interface PackwizFileMeta {
  */
 export function getInstanceConfigFromMcbbsModpack(manifest: McbbsModpackManifest) {
   return {
-    name: `${manifest.name}-${manifest.version}`,
+    // The manifest version deliberately stays out of the instance name:
+    // imports should read "Pack Name", not "Pack Name-1.0.0".
+    name: manifest.name,
     author: manifest.author,
     url: manifest.url,
     description: manifest.description,
@@ -645,7 +647,9 @@ export function getInstanceConfigFromCurseforgeModpack(manifest: CurseforgeModpa
   const quiltId = minecraft.modLoaders.find((l) => l.id?.startsWith('quilt'))
 
   return {
-    name: manifest.version ? `${manifest.name}-${manifest.version}` : manifest.name,
+    // The manifest version deliberately stays out of the instance name:
+    // imports should read "Pack Name", not "Pack Name-2.0.0".
+    name: manifest.name,
     author: manifest.author,
     runtime: {
       minecraft: minecraft.version,
@@ -662,7 +666,9 @@ export function getInstanceConfigFromCurseforgeModpack(manifest: CurseforgeModpa
  */
 export function getInstanceConfigFromModrinthModpack(manifest: ModrinthModpackManifest) {
   return {
-    name: manifest.versionId ? `${manifest.name}-${manifest.versionId}` : manifest.name,
+    // The versionId deliberately stays out of the instance name: imports
+    // should read "Pack Name", not "Pack Name-v1.2.3".
+    name: manifest.name,
     description: manifest.summary,
     runtime: {
       minecraft: manifest.dependencies.minecraft,

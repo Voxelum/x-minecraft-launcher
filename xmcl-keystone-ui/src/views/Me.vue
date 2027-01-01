@@ -6,22 +6,30 @@ import { useDialog } from '@/composables/dialog'
 import { kInstance } from '@/composables/instance'
 import { useInstanceContextMenuFunc } from '@/composables/instanceContextMenu'
 import { useInstanceGroup } from '@/composables/instanceGroup'
+import { kInstanceLaunch } from '@/composables/instanceLaunch'
+import { kInstanceLaunchCoordinator } from '@/composables/instanceLaunchCoordinator'
 import { AddInstanceDialogKey } from '@/composables/instanceTemplates'
 import { kInstances } from '@/composables/instances'
 import { kLaunchButton } from '@/composables/launchButton'
 import { LauncherNews, useLauncherNews } from '@/composables/launcherNews'
 import { useMojangNews } from '@/composables/mojangNews'
+import { useNotifier } from '@/composables/notifier'
+import { markServerLaunching, unmarkServerLaunching, useRunningServers } from '@/composables/runningServers'
+import { useService } from '@/composables/service'
 import { useInjectSidebarSettings } from '@/composables/sidebarSettings'
 import { useGamepadInnerNav } from '@/composables/gamepad'
 import { useTextFieldBehavior } from '@/composables/textfieldBehavior'
 import { kTheme } from '@/composables/theme'
+import { kUserContext } from '@/composables/user'
 import { vContextMenu } from '@/directives/contextMenu'
 import { vRovingTabindex } from '@/directives/rovingTabindex'
 import { vSharedTooltip } from '@/directives/sharedTooltip'
+import { getErrorMessage } from '@/util/error'
 import { getInstanceIcon } from '@/util/favicon'
 import { injection } from '@/util/inject'
 import { useFocus, useLocalStorage } from '@vueuse/core'
 import { Instance } from '@xmcl/instance'
+import { LaunchServiceKey } from '@xmcl/runtime-api'
 import { Ref, computed, nextTick, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import MeProfilePanel from './MeProfilePanel.vue'
@@ -344,6 +352,12 @@ const { show: openAddInstanceDialog } = useDialog(AddInstanceDialogKey)
 
 const router = useRouter()
 const { onClick: onLaunchClick } = injection(kLaunchButton)
+const { generateLaunchOptions } = injection(kInstanceLaunch)
+const { userProfile } = injection(kUserContext)
+const service = useService(LaunchServiceKey)
+const { notify } = useNotifier()
+const { isRunning } = injection(kInstanceLaunchCoordinator)
+const { isServerRunning } = useRunningServers()
 
 function selectInstance(instancePath: string) {
   path.value = instancePath
@@ -352,10 +366,128 @@ function selectInstance(instancePath: string) {
   }
 }
 
+// Per-server startability (files installed + EULA accepted) driving the play
+// button icon/tooltip. Refreshed on each mount and whenever the server list
+// changes; the click handler re-checks freshly, so a stale entry can only
+// mislabel the button, never misfire it.
+const serverReadyPaths = ref(new Set<string>())
+
+async function refreshServerReadiness() {
+  const servers = instances.value.filter((i) => i.instanceType === 'serverInstance')
+  const results = await Promise.allSettled(
+    servers.map(async (inst) => {
+      const [eula, setup] = await Promise.all([
+        service.getServerPackEula(inst.path),
+        service.getServerPackSetup(inst.path),
+      ])
+      return { path: inst.path, ready: eula && setup !== 'missingFiles' && setup !== 'incomplete' }
+    }),
+  )
+  const next = new Set<string>()
+  for (const r of results) {
+    if (r.status === 'fulfilled' && r.value.ready) next.add(r.value.path)
+  }
+  serverReadyPaths.value = next
+}
+
+watch(
+  () =>
+    instances.value
+      .filter((i) => i.instanceType === 'serverInstance')
+      .map((i) => i.path)
+      .join('|'),
+  () => {
+    void refreshServerReadiness()
+  },
+  { immediate: true },
+)
+
+function isPlayButtonOpens(instance: Instance): boolean {
+  if (instance.instanceType === 'serverInstance') {
+    // Running servers and servers that cannot start yet open their page.
+    return isServerRunning(instance.path) || !serverReadyPaths.value.has(instance.path)
+  }
+  return isRunning(instance.path)
+}
+
+async function openServerPage(instancePath: string) {
+  path.value = instancePath
+  if (router.currentRoute.value.path !== '/server-instance') {
+    await router.push('/server-instance')
+  }
+}
+
+const serverLaunchBusy = ref(false)
+
 async function launchInstance(instancePath: string) {
+  const instance = instanceMap.value.get(instancePath)
+  if (instance?.instanceType === 'serverInstance') {
+    if (isServerRunning(instancePath)) {
+      // Already running: open the server page (logs, stop) instead of spawning.
+      await openServerPage(instancePath)
+      return
+    }
+    await launchServerInstance(instance, instancePath)
+    return
+  }
+  if (isRunning(instancePath)) {
+    // A running client opens its home page instead of relaunching.
+    path.value = instancePath
+    if (router.currentRoute.value.path !== '/') await router.push('/')
+    return
+  }
   path.value = instancePath
   await nextTick()
   await onLaunchClick()
+}
+
+// The play button on a server card starts the server in place when it is
+// ready to run (files installed and EULA accepted); otherwise it opens the
+// dedicated-server page, which owns installing, EULA agreement, and logs.
+async function launchServerInstance(instance: Instance, instancePath: string) {
+  if (serverLaunchBusy.value) return
+  serverLaunchBusy.value = true
+  try {
+    const [eula, setup, processes] = await Promise.all([
+      service.getServerPackEula(instancePath),
+      service.getServerPackSetup(instancePath),
+      service.getGameProcesses(),
+    ])
+    const running = processes.some(
+      (p) => p.side === 'server' && p.options.gameDirectory === instancePath,
+    )
+    const needsInstall = setup === 'missingFiles' || setup === 'incomplete'
+    if (!running && eula && !needsInstall) {
+      // Mark the pre-spawn phase so the quit confirmation covers the whole
+      // launch, like the dedicated-server page does.
+      markServerLaunching(instancePath)
+      try {
+        const options = await generateLaunchOptions(
+          instancePath,
+          userProfile.value,
+          '',
+          'server',
+          {
+            version: instance.runtime.minecraft || 'server',
+            nogui: true,
+          },
+          true,
+        )
+        await service.launchServerPack(options)
+      } finally {
+        unmarkServerLaunching(instancePath)
+      }
+      return
+    }
+  } catch (error) {
+    console.error('[Me] failed to start the server instance', error)
+    notify({ level: 'error', title: t('server.launch'), body: getErrorMessage(error) })
+  } finally {
+    serverLaunchBusy.value = false
+  }
+  // Not ready, already running, or the check failed: open the page where
+  // installing, EULA agreement, and logs live.
+  await openServerPage(instancePath)
 }
 
 const getInstanceContextMenu = useInstanceContextMenuFunc()
@@ -712,6 +844,13 @@ useTutorial(
                         >push_pin</v-icon
                       >
                     </div>
+                    <div
+                      v-if="instance.instanceType === 'serverInstance'"
+                      class="server-badge"
+                      aria-hidden="true"
+                    >
+                      <v-icon size="x-small" color="white" class="text-[8px]">dns</v-icon>
+                    </div>
                   </div>
                   <div class="instance-info">
                     <div class="instance-name">{{ instance.name }}</div>
@@ -728,13 +867,13 @@ useTutorial(
                     </div>
                   </div>
                   <v-btn
-                    v-shared-tooltip="() => t('launch.launch')"
+                    v-shared-tooltip="() => t(isPlayButtonOpens(instance) ? 'shared.open' : 'launch.launch')"
                     class="instance-play-button"
                     color="primary"
                     variant="text"
                     size="small"
-                    icon="play_arrow"
-                    :aria-label="t('launch.launch')"
+                    :icon="isPlayButtonOpens(instance) ? 'open_in_new' : 'play_arrow'"
+                    :aria-label="t(isPlayButtonOpens(instance) ? 'shared.open' : 'launch.launch')"
                     @click.stop="launchInstance(instance.path)"
                   />
                 </div>
@@ -1075,6 +1214,8 @@ useTutorial(
 .search-field {
   max-width: 400px;
   border-radius: 8px;
+  -webkit-backdrop-filter: blur(var(--surface-blur));
+  backdrop-filter: blur(var(--surface-blur));
 }
 
 .group-header,
@@ -1148,6 +1289,21 @@ useTutorial(
   width: 14px;
   height: 14px;
   background-color: #eab308;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+}
+
+.server-badge {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  width: 14px;
+  height: 14px;
+  background-color: rgba(var(--v-theme-info), 1);
   border-radius: 50%;
   display: flex;
   align-items: center;

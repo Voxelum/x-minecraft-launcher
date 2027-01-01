@@ -2,10 +2,11 @@ import { effectScope } from 'vue'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { useBackupSelection } from './backupSelection'
 import { formatBackupError } from './backupError'
-import type { BackupManifest } from '@xmcl/runtime-api'
+import { BACKUP_SERVER_UNSUPPORTED, type BackupManifest } from '@xmcl/runtime-api'
 
 const mocks = vi.hoisted(() => ({
   on: vi.fn(), removeListener: vi.fn(), notify: vi.fn(), loadBackupManifest: vi.fn(), restoreBackup: vi.fn(),
+  createBackup: vi.fn(), runAutoBackupNow: vi.fn(),
 }))
 vi.mock('./service', () => ({ useService: () => mocks }))
 vi.mock('./notifier', () => ({ useNotifier: () => ({ notify: mocks.notify }) }))
@@ -87,6 +88,20 @@ describe('backup lifecycle', () => {
     second.reject(new Error('broken archive'))
     await expect(b).rejects.toThrow('broken archive')
     expect(backup.isLoadingManifest.value).toBe(false)
+    scope.stop()
+  })
+
+  it('localizes standalone server failures for manual, scheduled and restore callers', async () => {
+    const scope = effectScope()
+    const backup = scope.run(() => useBackup())!
+    const error = { message: BACKUP_SERVER_UNSUPPORTED }
+    mocks.createBackup.mockRejectedValueOnce(error)
+    mocks.runAutoBackupNow.mockRejectedValueOnce(error)
+    mocks.restoreBackup.mockRejectedValueOnce({ exception: error })
+    await expect(backup.createBackup({ destinationPath: 'test.zip' })).rejects.toThrow('backup.serverUnsupported')
+    await expect(backup.triggerAutoBackupNow()).rejects.toThrow('backup.serverUnsupported')
+    await expect(backup.restoreBackup({ backupPath: 'test.zip' })).rejects.toThrow('backup.serverUnsupported')
+    expect(mocks.notify.mock.calls.map(([notice]) => notice.body)).toEqual(Array(3).fill('backup.serverUnsupported'))
     scope.stop()
   })
 

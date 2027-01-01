@@ -8,7 +8,7 @@
   >
     <div class="surface-dialog-shell flex flex-col overflow-hidden">
       <!-- Header -->
-      <div class="flex items-center px-4 pt-4 pb-3">
+      <div class="flex items-center px-4 py-4">
         <div class="flex items-center gap-3 flex-grow">
           <div
             class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 border border-primary/25"
@@ -28,12 +28,21 @@
             <template v-if="steps[step - 1] === 'server'">
               {{ t('AppAddInstanceDialog.serverTitle') }}
             </template>
+
+            <template v-if="steps[step - 1] === 'serverConfig'">
+              {{ t('instances.createServer') }}
+            </template>
           </div>
         </div>
 
-        <div class="flex items-center gap-3">
+        <div class="add-instance-header-actions flex items-center gap-3">
           <v-btn-toggle
-            v-if="steps[step - 1] === 'config' && hasMinecraftLicense && bedrockSupported"
+            v-if="
+              creationTab === 'client' &&
+              steps[step - 1] === 'config' &&
+              hasMinecraftLicense &&
+              bedrockSupported
+            "
             data-testid="add-instance-edition"
             :model-value="creation.data.edition"
             mandatory
@@ -66,6 +75,7 @@
           </v-btn-toggle>
 
           <v-btn
+            v-if="creationTab === 'client'"
             color="primary"
             variant="tonal"
             rounded="pill"
@@ -76,16 +86,35 @@
             {{ t('setting.migrateFromOther') }}
           </v-btn>
 
-          <v-btn
-            icon
-            size="small"
-            variant="text"
-            :aria-label="t('shared.close')"
-            class="text-medium-emphasis"
-            @click="quit"
+          <v-btn-toggle
+            data-testid="add-instance-creation-tab"
+            :model-value="creationTab"
+            mandatory
+            color="primary"
+            variant="outlined"
+            rounded="pill"
+            divided
+            @update:model-value="onCreationTabChange"
           >
-            <v-icon size="18">close</v-icon>
-          </v-btn>
+            <v-btn
+              data-testid="add-instance-creation-tab-client"
+              value="client"
+              size="small"
+              :disabled="loading"
+            >
+              <v-icon start size="16">sports_esports</v-icon>
+              {{ t('instances.tabClient') }}
+            </v-btn>
+            <v-btn
+              data-testid="add-instance-creation-tab-server"
+              value="server"
+              size="small"
+              :disabled="loading"
+            >
+              <v-icon start size="16">dns</v-icon>
+              {{ t('instances.tabServer') }}
+            </v-btn>
+          </v-btn-toggle>
         </div>
       </div>
 
@@ -172,6 +201,7 @@
             -->
           </StepConfig>
           <StepServer v-if="tStep === 'server'" v-model:valid="valid" />
+          <StepServerCreate v-if="tStep === 'serverConfig'" v-model:valid="valid" />
         </v-window-item>
       </v-window>
 
@@ -188,7 +218,10 @@
         @next="next"
         @quit="quit"
       >
-        <div v-if="type === 'template' || type === 'manual' || !type" class="flex justify-end">
+        <div
+          v-if="creationTab === 'client' && (type === 'template' || type === 'manual' || !type)"
+          class="flex justify-end"
+        >
           <v-menu
             location="top end"
             :offset="10"
@@ -230,6 +263,48 @@
           </v-menu>
         </div>
 
+        <div v-if="creationTab === 'server'" class="flex justify-end">
+          <v-menu
+            location="top end"
+            :offset="10"
+            transition="slide-y-reverse-transition"
+            content-class="dialog-themed-menu"
+          >
+            <template #activator="{ props }">
+              <v-btn
+                data-testid="add-instance-import-server"
+                v-bind="props"
+                :loading="loading"
+                variant="tonal"
+                color="primary"
+                rounded="pill"
+              >
+                <v-icon start>folder_zip</v-icon>
+                {{ t('importServerModpack.name') }}
+                <v-icon end>arrow_drop_down</v-icon>
+              </v-btn>
+            </template>
+
+            <v-list>
+              <v-list-item
+                data-testid="add-instance-import-server-file"
+                :title="t('userSkin.localFile')"
+                :subtitle="t('importServerModpack.fromFileSubtitle')"
+                prepend-icon="folder_zip"
+                @click="onImportServerModpack"
+              />
+
+              <v-list-item
+                data-testid="add-instance-import-server-url"
+                :title="t('importModpack.fromUrl')"
+                :subtitle="t('importModpack.fromUrlSubtitle')"
+                prepend-icon="link"
+                @click="openServerUrlDialog"
+              />
+            </v-list>
+          </v-menu>
+        </div>
+
         <div v-if="error" class="pointer-events-none left-0 flex w-full justify-center">
           <v-alert density="compact" variant="tonal" rounded="lg" class="w-[50%]" type="error">
             {{ errorText }}
@@ -243,6 +318,7 @@
 <script lang="ts" setup>
 import StepConfig from '@/components/StepConfig.vue'
 import StepServer from '@/components/StepServer.vue'
+import StepServerCreate from '@/components/StepServerCreate.vue'
 import StepperFooter from '@/components/StepperFooter.vue'
 import { useService } from '@/composables'
 import { kInstance } from '@/composables/instance'
@@ -252,8 +328,16 @@ import { kJavaContext } from '@/composables/java'
 import { useNotifier } from '@/composables/notifier'
 import { kUserContext } from '@/composables/user'
 import { getFTBTemplateAndFile } from '@/util/ftb'
+import { getErrorMessage } from '@/util/error'
 import { injection } from '@/util/inject'
-import { findInstanceForModpack, InstanceEdition, isBedrockInstance, type InstanceFile, type PartialRuntimeVersions, type XmclProfileUpstream } from '@xmcl/instance'
+import {
+  findInstanceForModpack,
+  InstanceEdition,
+  isBedrockInstance,
+  type InstanceFile,
+  type PartialRuntimeVersions,
+  type XmclProfileUpstream,
+} from '@xmcl/instance'
 import {
   CachedFTBModpackVersionManifest,
   InstanceManifest,
@@ -302,6 +386,8 @@ const type = ref(
     | undefined,
 )
 
+const creationTab = ref<'client' | 'server'>('client')
+
 // Instance create data
 const { t } = useI18n()
 const { gameProfile } = injection(kUserContext)
@@ -312,7 +398,7 @@ const { create, reset, error, update, loading } = creation
 provide(kInstanceCreation, creation)
 
 // Dialog model
-const { openModpack } = useService(ModpackServiceKey)
+const { openModpack, installLocalServerPack } = useService(ModpackServiceKey)
 const { resolveSharedProfile } = useService(SharedProfileServiceKey)
 const { all: javas } = injection(kJavaContext)
 // The modpack file currently loaded into the creation form (if any), and the
@@ -330,9 +416,7 @@ const sharedProfileUpdateData = shallowRef(
 )
 const javaInstances = computed(() => instances.value.filter((i) => !isBedrockInstance(i)))
 const canUpdateExisting = computed(
-  () =>
-    !!existingInstance.value ||
-    (!!modpackFilePath.value && javaInstances.value.length > 0),
+  () => !!existingInstance.value || (!!modpackFilePath.value && javaInstances.value.length > 0),
 )
 const { show: showInstanceInstallDialog } = useDialog(InstanceInstallDialog)
 const onSelectModpack = async (
@@ -522,6 +606,8 @@ const { isShown, show, hide } = useDialog(
     sharedProfileUpdateData.value = undefined
     modpackFilePath.value = ''
     activeModpackFunnel.value = undefined
+    creationTab.value = 'client'
+    creation.asServer.value = false
 
     windowController.focus()
 
@@ -573,6 +659,8 @@ const { isShown, show, hide } = useDialog(
       existingInstance.value = undefined
       modpackFilePath.value = ''
       activeModpackFunnel.value = undefined
+      creationTab.value = 'client'
+      creation.asServer.value = false
       // selectedCollectionId.value = undefined
       reset()
     }, 500)
@@ -692,6 +780,14 @@ async function installCollectionToInstance(newPath: string) {
 */
 
 const onCreate = async () => {
+  if (creationTab.value === 'server') {
+    const newPath = await creation.create().catch(() => undefined)
+    if (!newPath) return
+    hide()
+    path.value = newPath
+    await router.push('/server-instance')
+    return
+  }
   const isBedrock = creation.data.edition === 'bedrock'
   if (isBedrock) {
     if (!hasMinecraftLicense.value) {
@@ -877,6 +973,9 @@ const errorText = computed(() => {
   })
 })
 const steps = computed(() => {
+  if (creationTab.value === 'server') {
+    return ['serverConfig']
+  }
   if (type.value === 'server') {
     return ['server', 'config']
   }
@@ -892,6 +991,49 @@ function back() {
   if (step.value > 1) {
     step.value -= 1
   }
+}
+
+/** Switch between the client and server creation tabs, resetting the form. */
+function onCreationTabChange(tab: 'client' | 'server') {
+  if (tab === creationTab.value || loading.value) return
+  creationTab.value = tab
+  dialogResetRevision += 1
+  step.value = 1
+  type.value = 'template'
+  valid.value = true
+  existingInstance.value = undefined
+  selectedTargetInstancePath.value = ''
+  sharedProfileUpdateData.value = undefined
+  modpackFilePath.value = ''
+  activeModpackFunnel.value = undefined
+  creation.reset()
+  creation.asServer.value = tab === 'server'
+}
+
+// Server modpack import: hand the zip to the runtime, which extracts it into
+// a new standalone server instance and registers its detected runtime.
+const onImportServerModpack = () => {
+  windowController
+    .showOpenDialog({
+      properties: ['openFile'],
+      filters: [{ name: t('importServerModpack.name'), extensions: ['zip'] }],
+    })
+    .then(async (res) => {
+      if (res.canceled || !res.filePaths[0]) return
+      const file = res.filePaths[0]
+      try {
+        loading.value = true
+        const newPath = await installLocalServerPack(file)
+        hide()
+        path.value = newPath
+        await router.push('/server-instance')
+      } catch (e) {
+        error.value = e
+        notify({ level: 'error', title: t('importServerModpack.name'), body: getErrorMessage(e) })
+      } finally {
+        loading.value = false
+      }
+    })
 }
 
 function onSelectTemplate() {
@@ -929,8 +1071,26 @@ function openUrlDialog() {
   showImportUrl()
 }
 
+// Server tab parity: the same URL import dialog, but routed to the
+// server-pack installers instead of the client modpack flow.
+function openServerUrlDialog() {
+  hide()
+  showImportUrl({ server: true })
+}
+
 // Peer
 const { notify } = useNotifier()
 
 const { show: onMigrateFromOther } = useDialog('migrate-wizard')
 </script>
+
+<style scoped>
+/* Vuetify gives `.v-btn-group` (v-btn-toggle) its own fixed height per
+   density (48/40/36px) that ignores the buttons inside it, so the toggles
+   never line up with neighbouring `size="small"` buttons (28px). Pin both
+   the group wrapper and every button in this row to one height. */
+.add-instance-header-actions :deep(.v-btn),
+.add-instance-header-actions :deep(.v-btn-group) {
+  height: 28px;
+}
+</style>

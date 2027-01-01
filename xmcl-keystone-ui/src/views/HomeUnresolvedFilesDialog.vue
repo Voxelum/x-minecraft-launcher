@@ -32,6 +32,7 @@
           icon="close"
           variant="text"
           size="small"
+          rounded="pill"
           @click="isShown = false"
         />
       </div>

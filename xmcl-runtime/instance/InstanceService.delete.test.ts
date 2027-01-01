@@ -22,6 +22,11 @@ vi.mock('fs-extra', async (importOriginal) => {
   const { default: actual } = await importOriginal<{ default: typeof import('fs-extra') }>()
   return { ...actual, default: actual, rm: vi.fn(actual.rm) }
 })
+// The deletion guard resolves LaunchService lazily; stub the module so the
+// test never pulls the whole launch graph (its .vbs asset and user stack do
+// not load under this file's partial ~/app mock). The registry stub below
+// ignores the token, so an empty class is a valid stand-in.
+vi.mock('~/launch/LaunchService', () => ({ LaunchService: class {} }))
 
 const { InstanceService } = await import('./InstanceService')
 
@@ -42,10 +47,15 @@ describe('InstanceService deletion', () => {
     state.instanceAdd({ ...InstanceSchema.parse({ name: 'Test' }), path })
     const logger = { log: vi.fn(), warn: vi.fn(), error: vi.fn() }
     const app = {
+      registry: { get: async () => ({ getGameProcesses: async () => [] }) },
       appDataPath: root,
       minecraftDataPath: root,
       getLogger: () => logger,
       controller: { broadcast: vi.fn() },
+      // No trash handler in the fixture: deletions go straight to `remove`.
+      deletePathToTrashOrRemove: async (_path: string, remove: () => Promise<void>) => {
+        await remove()
+      },
     } as any
     app.mutex = new MutexManager(app)
     const service = new InstanceService(
@@ -53,8 +63,114 @@ describe('InstanceService deletion', () => {
       (...paths) => join(root, ...paths), {} as any, {} as any,
     )
     vi.spyOn(service, 'initialize').mockResolvedValue(undefined)
-    return { path, state, service, logger }
+    return { path, state, service, logger, app, root }
   }
+
+  it.each(['registry', 'second check', 'EPERM', 'ENOENT', 'rename'])('keeps the instance on %s failure', async (failure) => {
+    const f = await fixture()
+    const error = Object.assign(new Error(failure), { code: failure })
+    if (failure === 'registry') {
+      f.app.registry.get = vi.fn().mockRejectedValue(error)
+    } else if (failure === 'second check') {
+      const getGameProcesses = vi.fn().mockResolvedValueOnce([]).mockRejectedValueOnce(error)
+      f.app.registry.get = async () => ({ getGameProcesses })
+    } else if (failure === 'rename') {
+      await writeFile(join(f.root, 'instances', '.test'), 'occupied')
+    } else {
+      f.app.deletePathToTrashOrRemove = vi.fn().mockRejectedValue(error)
+    }
+    await expect(f.service.deleteInstance(f.path, failure !== 'rename')).rejects.toThrow()
+    expect(await pathExists(join(f.path, 'instance.json'))).toBe(true)
+    expect(f.state.instances.map(i => i.path)).toContain(f.path)
+  })
+
+  it('refuses to delete an instance whose game process is still running', async () => {
+    const f = await fixture()
+    f.app.registry = {
+      get: async () => ({
+        getGameProcesses: async () => [{ pid: 123, side: 'game', options: { gameDirectory: f.path } }],
+      }),
+    } as any
+    await expect(f.service.deleteInstance(f.path)).rejects.toThrow(/still running/)
+    expect(await pathExists(f.path)).toBe(true)
+  })
+
+  it('deletes when the only running process belongs to another instance', async () => {
+    const f = await fixture()
+    f.app.registry = {
+      get: async () => ({
+        getGameProcesses: async () => [{ pid: 123, side: 'game', options: { gameDirectory: join(f.root, 'other') } }],
+      }),
+    } as any
+    await f.service.deleteInstance(f.path)
+    expect(await pathExists(f.path)).toBe(false)
+  })
+
+  it('rescues saves into the shared pool when the deletion goes through trash', async () => {
+    const f = await fixture()
+    await ensureDir(join(f.path, 'saves', 'WorldA'))
+    await writeFile(join(f.path, 'saves', 'WorldA', 'level.dat'), 'x')
+    const trashDir = join(f.root, 'trash')
+    f.app.deletePathToTrashOrRemove = async (path: string, remove: () => Promise<void>) => {
+      try {
+        const { rename } = await import('fs-extra')
+        await ensureDir(trashDir)
+        await rename(path, join(trashDir, 'test'))
+      } catch {
+        await remove()
+      }
+    }
+
+    await f.service.deleteInstance(f.path)
+
+    // The requested rescue applies before the folder goes through the trash,
+    // so the worlds land in the shared pool instead of inside the trashed copy.
+    expect(await pathExists(join(f.root, 'saves', 'WorldA', 'level.dat'))).toBe(true)
+    expect(await pathExists(join(trashDir, 'test', 'saves', 'WorldA'))).toBe(false)
+  })
+
+  it('lets the saves travel with the folder through the trash when the user chose that', async () => {
+    const f = await fixture()
+    await ensureDir(join(f.path, 'saves', 'WorldA'))
+    await writeFile(join(f.path, 'saves', 'WorldA', 'level.dat'), 'x')
+    const trashDir = join(f.root, 'trash')
+    f.app.deletePathToTrashOrRemove = async (path: string, remove: () => Promise<void>) => {
+      try {
+        const { rename } = await import('fs-extra')
+        await ensureDir(trashDir)
+        await rename(path, join(trashDir, 'test'))
+      } catch {
+        await remove()
+      }
+    }
+
+    await f.service.deleteInstance(f.path, true, 'delete')
+
+    expect(await pathExists(join(trashDir, 'test', 'saves', 'WorldA', 'level.dat'))).toBe(true)
+    expect(await pathExists(join(f.root, 'saves', 'WorldA'))).toBe(false)
+  })
+
+  it('rescues saves into the shared pool when the deletion is permanent', async () => {
+    const f = await fixture()
+    await ensureDir(join(f.path, 'saves', 'WorldA'))
+    await writeFile(join(f.path, 'saves', 'WorldA', 'level.dat'), 'x')
+
+    await f.service.deleteInstance(f.path)
+
+    expect(await pathExists(join(f.root, 'saves', 'WorldA', 'level.dat'))).toBe(true)
+    expect(await pathExists(f.path)).toBe(false)
+  })
+
+  it('deletes the saves with the instance when the user chose that', async () => {
+    const f = await fixture()
+    await ensureDir(join(f.path, 'saves', 'WorldA'))
+    await writeFile(join(f.path, 'saves', 'WorldA', 'level.dat'), 'x')
+
+    await f.service.deleteInstance(f.path, true, 'delete')
+
+    expect(await pathExists(join(f.root, 'saves', 'WorldA'))).toBe(false)
+    expect(await pathExists(f.path)).toBe(false)
+  })
 
   it.each(['EBUSY', 'EACCES', 'EIO'])('propagates %s and preserves the instance for retry', async (code) => {
     const f = await fixture()
@@ -70,12 +186,18 @@ describe('InstanceService deletion', () => {
     expect(await pathExists(f.path)).toBe(false)
   })
 
-  it.each(['ENOENT', 'EPERM'])('preserves the existing tolerated %s behavior with a warning', async (code) => {
+  it.each(['ENOENT', 'EPERM'])('keeps the entry when rm reports %s but the root remains', async (code) => {
     const f = await fixture()
     vi.mocked(rm).mockRejectedValueOnce(Object.assign(new Error('remove failed'), { code, errno: -1 }))
+    await expect(f.service.deleteInstance(f.path)).rejects.toThrow('remove failed')
+    expect(f.state.all[f.path]).toBeDefined()
+  })
+
+  it('forgets an already missing managed directory', async () => {
+    const f = await fixture()
+    await cleanup(f.path, { recursive: true })
     await f.service.deleteInstance(f.path)
     expect(f.state.all[f.path]).toBeUndefined()
-    expect(f.logger.warn).toHaveBeenCalledWith(expect.stringContaining('Fail to remove instance'))
   })
 
   it('waits for removal handlers before deleting files and state', async () => {

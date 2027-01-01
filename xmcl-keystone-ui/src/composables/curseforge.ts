@@ -11,6 +11,18 @@ import { getExpectedCount } from '@/util/size'
 import { mergeCurseforgeFilePage } from '@/util/curseforge'
 import { useDateString } from './date'
 
+/**
+ * Strip the project name from a CurseForge file display name so the pack
+ * version label reads "2.21" rather than "Break Out 2.21".
+ */
+export function serverPackVersionLabel(projectName: string | undefined, displayName: string): string {
+  const name = displayName.trim()
+  if (projectName && name.toLowerCase().startsWith(projectName.toLowerCase())) {
+    return name.slice(projectName.length).trim() || name
+  }
+  return name
+}
+
 export interface CurseforgeProps {
   classId: number
   page: number

@@ -176,7 +176,7 @@
           v-for="user in otherUsers"
           :key="user.id"
           role="menuitem"
-          :title="isUserRunning(user) ? t('launch.kill') : getGameProfileName(user)"
+          :title="isUserRunning(user) ? t('launch.stop') : getGameProfileName(user)"
           :subtitle="user.username"
           @click="onLaunchAs(user)"
         >
@@ -296,6 +296,7 @@ import { useService } from '@/composables';
 import { useDialog } from '@/composables/dialog'
 import { kEnvironment } from '@/composables/environment';
 import { kInstance } from '@/composables/instance';
+import { useShowInstanceFolder } from '@/composables/instanceFolder';
 import { kInstanceLaunch } from '@/composables/instanceLaunch'
 import { kInstanceSave } from '@/composables/instanceSave'
 import { kInstanceServerInfo } from '@/composables/instanceServerInfo'
@@ -303,10 +304,11 @@ import { kServerStatusCache } from '@/composables/serverStatus'
 import { kUserContext } from '@/composables/user';
 import { InstanceInstallDialog } from '@/composables/instanceUpdate'
 import { useInstanceVersionServerInstall } from '@/composables/instanceVersionServerInstall'
+import { markServerLaunching, unmarkServerLaunching } from '@/composables/runningServers'
 import { join } from '@/util/basename';
 import { getInstanceIcon } from '@/util/favicon';
 import { injection } from '@/util/inject'
-import { BaseServiceKey, BedrockServiceKey, BedrockStoragePaths, InstanceOptionsServiceKey, LaunchServiceKey, ModpackServiceKey, parseServerAddress, UserProfile, waitModpackFiles, isDemoUserProfile } from '@xmcl/runtime-api';
+import { BaseServiceKey, InstanceOptionsServiceKey, LaunchServiceKey, ModpackServiceKey, parseServerAddress, UserProfile, waitModpackFiles, isDemoUserProfile } from '@xmcl/runtime-api';
 import { isBedrockInstance } from '@xmcl/instance';
 
 const { t } = useI18n()
@@ -420,15 +422,21 @@ const onStartLocalhost = async () => {
     router.push({ path: '/base-setting', query: { target: 'server' } })
     return
   }
-  const version = await installServer()
-  await launch('server', { version })
+  // Cover the server-files download phase with the quit confirmation, the
+  // same way the pre-spawn launch phase is covered.
+  markServerLaunching(path.value)
+  try {
+    const version = await installServer()
+    await launch('server', { version })
+  } finally {
+    unmarkServerLaunching(path.value)
+  }
 }
 
 const isBedrock = computed(() => isBedrockInstance(instance.value))
 const { createLaunchShortcut } = useService(LaunchServiceKey)
 
 const { getDesktopDirectory, openDirectory } = useService(BaseServiceKey)
-const { getStoragePaths } = useService(BedrockServiceKey)
 const env = injection(kEnvironment)
 const onCreateShortcut = async () => {
   const dir = await getDesktopDirectory()
@@ -480,17 +488,7 @@ const { show: showRepairDialog } = useDialog<string | undefined>('instance-repai
 const { show: showInstanceInstallDialog } = useDialog(InstanceInstallDialog)
 const { openModpack } = useService(ModpackServiceKey)
 
-const bedrockStorage = ref<BedrockStoragePaths>()
-watch(isBedrock, async (bedrock) => {
-  bedrockStorage.value = undefined
-  if (bedrock) {
-    bedrockStorage.value = await getStoragePaths()
-  }
-}, { immediate: true })
-
-function showInstanceFolder() {
-  openDirectory(isBedrock.value ? bedrockStorage.value!.dataPath : path.value)
-}
+const { bedrockStorage, showInstanceFolder } = useShowInstanceFolder()
 
 function showLogs() {
   if (isBedrock.value) {

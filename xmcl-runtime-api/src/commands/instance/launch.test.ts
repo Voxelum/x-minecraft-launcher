@@ -322,10 +322,10 @@ describe('launchInstanceCommand', () => {
         return { id: '1.20.1-fabric0.16.10', minecraftVersion: '1.20.1', libraries: [], pathChain: ['/v'] }
       if (key === JavaServiceKey && method === 'getJavaState')
         return {
-          all: [{ path: '/java17', valid: true, version: '17.0.8', majorVersion: 17, arch: 'x64' }],
+          all: [{ path: '/java21', valid: true, version: '21.0.8', majorVersion: 21, arch: 'x64' }],
         }
       if (key === JavaServiceKey && method === 'resolveJava')
-        return { path: '/java17', valid: true, version: '17.0.8', majorVersion: 17, arch: 'x64' }
+        return { path: '/java21', valid: true, version: '21.0.8', majorVersion: 21, arch: 'x64' }
       if (key === BaseServiceKey && method === 'getSettings') return makeSettings()
       if (key === LaunchServiceKey && method === 'launch') return launchSpy(arg)
       throw new Error(`Unexpected ctx.call(${key}, ${method})`)

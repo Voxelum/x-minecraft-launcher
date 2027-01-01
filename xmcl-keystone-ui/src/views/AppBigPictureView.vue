@@ -205,41 +205,40 @@
           <v-icon size="20">power_settings_new</v-icon>
         </button>
       </div>
-    </header>
-
-    <div
-      v-if="showPcGamepadNotice"
-      class="relative z-20 mx-8 mt-3 px-4 py-2.5 rounded-xl bg-amber-500/10 border border-amber-400/30 flex items-center justify-between gap-4 flex-wrap"
-    >
-      <div class="flex items-center gap-3 min-w-0">
-        <v-icon size="20" color="warning" class="shrink-0">sports_esports</v-icon>
-        <div class="text-xs text-white/80 leading-snug">
-          <strong class="text-white">{{ t('bigPicture.pcNoticeTitle') }}</strong>
-          — {{ t('bigPicture.pcNoticeBody') }}
+      <div
+        v-if="showPcGamepadNotice"
+        class="absolute z-20 inset-x-8 top-full mt-3 px-4 py-2.5 rounded-xl bg-amber-500/10 border border-amber-400/30 flex items-center justify-between gap-4 flex-wrap"
+      >
+        <div class="flex items-center gap-3 min-w-0">
+          <v-icon size="20" color="warning" class="shrink-0">sports_esports</v-icon>
+          <div class="text-xs text-white/80 leading-snug">
+            <strong class="text-white">{{ t('bigPicture.pcNoticeTitle') }}</strong>
+            — {{ t('bigPicture.pcNoticeBody') }}
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            class="bp-folder-tab"
+            tabindex="0"
+            data-gamepad-focusable
+            @click="exitBigPicture"
+          >
+            <v-icon size="14">desktop_windows</v-icon>
+            <span>{{ t('bigPicture.desktopMode') }}</span>
+          </button>
+          <button
+            type="button"
+            class="bp-folder-tab active"
+            tabindex="0"
+            data-gamepad-focusable
+            @click="dismissPcNotice"
+          >
+            <span>{{ t('bigPicture.pcNoticeDismiss') }}</span>
+          </button>
         </div>
       </div>
-      <div class="flex items-center gap-2 shrink-0">
-        <button
-          type="button"
-          class="bp-folder-tab"
-          tabindex="0"
-          data-gamepad-focusable
-          @click="exitBigPicture"
-        >
-          <v-icon size="14">desktop_windows</v-icon>
-          <span>{{ t('bigPicture.desktopMode') }}</span>
-        </button>
-        <button
-          type="button"
-          class="bp-folder-tab active"
-          tabindex="0"
-          data-gamepad-focusable
-          @click="dismissPcNotice"
-        >
-          <span>{{ t('bigPicture.pcNoticeDismiss') }}</span>
-        </button>
-      </div>
-    </div>
+    </header>
 
     <!-- Main Content Area -->
     <main class="bp-content">

@@ -880,10 +880,14 @@ export class ModrinthV2Client {
   }
 
   /**
+   * Team members of a project. Uses the v3 endpoint: v2 flattens the team
+   * role, reporting the project owner as a plain "Member", while v3 returns
+   * the real team role ("Owner", "Community Moderator", ...).
+   *
    * @see https://docs.modrinth.com/#tag/teams/operation/getProjectTeamMembers
    */
   async getProjectTeamMembers(projectId: string, signal?: AbortSignal) {
-    const url = new URL(this.baseUrl + `/v2/project/${projectId}/members`)
+    const url = new URL(this.baseUrl + `/v3/project/${projectId}/members`)
     const response = await this.fetch(url, {
       headers: this.headers,
       signal,

@@ -182,7 +182,7 @@ export default defineComponent({
     provide(kModrinthAuthenticatedAPI, modrinthAPI)
     provide(kXmclAccount, useXmclAccount())
     provide(kLocalCollections, useLocalCollections())
-    const searchModel = useSearchModel(instance.runtime)
+    const searchModel = useSearchModel(instance.runtime, () => instance.instance.value.instanceType)
     provide(kSearchModel, searchModel)
     const modUpgrade = useModUpgrade(
       instance.path,

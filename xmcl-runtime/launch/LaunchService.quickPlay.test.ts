@@ -32,6 +32,8 @@ vi.mock('~/service', () => ({
 }))
 vi.mock('../app/LauncherApp', () => ({ LauncherApp: class {} }))
 vi.mock('./VersionService', () => ({ VersionService: class {} }))
+vi.mock('~/instance/InstanceService', () => ({ InstanceService: class {} }))
+vi.mock('~/install/VersionMetadataService', () => ({ VersionMetadataService: class {} }))
 vi.mock('~/user', () => ({ kUserTokenStorage: Symbol('kUserTokenStorage') }))
 vi.mock('~/encoding', () => ({ kEncodingWorker: Symbol('kEncodingWorker') }))
 vi.mock('~/user/YggdrasilSeriveRegistry', () => ({ kYggdrasilSeriveRegistry: Symbol('kYggdrasilSeriveRegistry') }))

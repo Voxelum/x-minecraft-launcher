@@ -102,13 +102,14 @@ export function useInstanceJava(instance: Ref<Instance>, version: Ref<InstanceRe
   watch([
     all,
     version,
+    instancePath,
     computed(() => instance.value.java),
     computed(() => instance.value.runtime.minecraft),
     computed(() => instance.value.runtime.forge),
     ...(globalJava ? [globalJava] : []),
   ], () => {
     mutate()
-  })
+  }, { immediate: true })
 
   return {
     java,

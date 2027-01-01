@@ -9,7 +9,12 @@ import { basename, dirname, join } from 'path'
  * Concurrent attempts never share staging files, and a failed attempt leaves
  * any existing destination (including another attempt's result) untouched.
  */
-export async function downloadStaged(options: DownloadOptions): Promise<void> {
+export async function downloadStaged(options: DownloadOptions, hooks?: {
+  /** Validate the private file before it can replace the destination. */
+  verify?: (pending: string) => Promise<void>
+  /** Stop sibling work immediately, before awaiting staging cleanup. */
+  onFailure?: (error: unknown) => void
+}): Promise<void> {
   const { destination, signal } = options
   signal?.throwIfAborted()
   const parent = dirname(destination)
@@ -19,8 +24,15 @@ export async function downloadStaged(options: DownloadOptions): Promise<void> {
   const pending = join(staging, basename(destination))
   try {
     await download({ ...options, destination: pending })
+    if (hooks?.verify) {
+      signal?.throwIfAborted()
+      await hooks.verify(pending)
+    }
     signal?.throwIfAborted()
     await rename(pending, destination)
+  } catch (error) {
+    hooks?.onFailure?.(error)
+    throw error
   } finally {
     await rm(staging, { recursive: true, force: true }).catch(() => undefined)
   }

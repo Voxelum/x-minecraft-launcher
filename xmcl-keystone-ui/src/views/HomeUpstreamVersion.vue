@@ -26,6 +26,7 @@
         <v-btn
           v-shared-tooltip="t('instances.add')"
           :loading="duplicating"
+          :disabled="version.serverPackAvailable === false"
           variant="text"
           size="small"
           icon
@@ -37,6 +38,7 @@
           v-if="!noAction"
           :color="downgrade ? 'warning' : 'primary'"
           :loading="updating"
+          :disabled="version.serverPackAvailable === false"
           variant="tonal"
           size="small"
           @click="$emit('update', version)"
@@ -50,6 +52,7 @@
           v-else
           color="primary"
           :loading="updating"
+          :disabled="version.serverPackAvailable === false"
           variant="tonal"
           size="small"
           @click="$emit('update', version)"
@@ -90,6 +93,20 @@
         <v-icon size="14" class="material-icons-outlined">schedule</v-icon>
         {{ getDateString(version.datePublished, { timeStyle: 'short', dateStyle: 'long' }) }}
       </span>
+      <span
+        v-if="version.isServerFile || version.serverPackAvailable === true"
+        class="upstream-version__chip"
+      >
+        <v-icon size="14" class="material-icons-outlined">dns</v-icon>
+        {{ t('upstream.serverFile') }}
+      </span>
+      <span
+        v-if="version.serverPackAvailable === false"
+        class="upstream-version__chip upstream-version__chip--unavailable"
+      >
+        <v-icon size="14" class="material-icons-outlined">report</v-icon>
+        {{ t('upstream.noServerFiles') }}
+      </span>
     </div>
 
     <!-- Changelog -->
@@ -121,6 +138,22 @@ export interface ProjectVersionProps {
   downloads: number
   datePublished: string
   changelog: string
+  /**
+   * Whether this version ships dedicated-server files. false disables the
+   * install actions and explains the gap in the metadata row; undefined
+   * means the market does not track server availability (client listings).
+   */
+  serverPackAvailable?: boolean
+  /**
+   * The row is a dedicated-server file of a release rather than a release
+   * itself; CurseForge lists server-pack entries outside the file listing,
+   * so the view synthesizes them from the release links.
+   */
+  isServerFile?: boolean
+  /** Release file id the server-file row belongs to (upstream tracking). */
+  parentFileId?: string
+  /** Pack-version label recorded when this row installs; independent of the display name. */
+  versionLabel?: string
 }
 
 const props = defineProps<{
@@ -255,6 +288,11 @@ watch(
   font-size: 0.7rem;
   font-weight: 500;
   white-space: nowrap;
+}
+
+.upstream-version__chip--unavailable {
+  color: rgb(var(--v-theme-warning));
+  background: color-mix(in srgb, rgb(var(--v-theme-warning)) 14%, transparent);
 }
 
 .upstream-version__changelog-wrapper {

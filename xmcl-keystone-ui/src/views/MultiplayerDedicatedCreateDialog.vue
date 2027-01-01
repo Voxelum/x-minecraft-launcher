@@ -31,6 +31,7 @@
             icon="close"
             variant="text"
             size="small"
+            rounded="pill"
             :disabled="creating"
             :aria-label="t('shared.close')"
             @click="close"

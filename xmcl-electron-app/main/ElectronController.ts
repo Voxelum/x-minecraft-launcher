@@ -48,6 +48,18 @@ export class ElectronController implements LauncherAppController {
    */
   protected parking = false
 
+  /**
+   * Set once the user confirmed quitting through the running-server warning,
+   * so the intercepted `close` event passes through on the second attempt.
+   */
+  protected closeConfirmed = false
+
+  /**
+   * Grace timer for the running-server close confirmation: if the renderer
+   * never answers (still mounting, frozen), the window closes anyway.
+   */
+  protected closeConfirmTimer: ReturnType<typeof setTimeout> | undefined
+
   protected activatedManifest: InstalledAppManifest | undefined
 
   protected sharedSession: Session | undefined
@@ -409,6 +421,7 @@ export class ElectronController implements LauncherAppController {
 
     this.logger.log(`Load main window url ${url.toString()}`)
 
+    this.closeConfirmed = false
     this.mainWin = browser
     browser.on('enter-full-screen', () => {
       this.maximized = true
