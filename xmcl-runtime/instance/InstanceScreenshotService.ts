@@ -105,8 +105,6 @@ export class InstanceScreenshotService
   async deleteScreenshot(url: string): Promise<boolean> {
     try {
       const filePath = await this.resolveScreenshot(url)
-      // Honor the global moveToTrash setting; fall back to permanent
-      // removal when it is disabled, unsupported, or the move fails.
       await this.app.deletePathToTrashOrRemove(filePath, () => unlink(filePath))
       return true
     } catch (e) {

@@ -292,27 +292,18 @@ export class LauncherApp extends EventEmitter {
   }
 
   /**
-   * Delete `path` through the OS trash can when the global setting enables it
-   * and the platform shell provides a trash handler; otherwise fall back to
-   * `remove` (permanent deletion). Trashing failures (e.g. cross-volume moves)
-   * fall back to `remove` as well.
-   * @param path The path to delete.
-   * @param remove The permanent deletion callback used as fallback.
+   * Only an explicit opt-out permits permanent removal. Never turn a failed
+   * or unavailable trash operation into irreversible deletion.
    */
   async deletePathToTrashOrRemove(path: string, remove: () => Promise<void>): Promise<void> {
-    const settings = await this.registry.get(kSettings).catch(() => undefined)
-    if (settings?.moveToTrash !== false && this.shell.trash) {
-      try {
-        await this.shell.trash(path)
-        this.getLogger('main').log(`Moved ${path} to trash`)
-        return
-      } catch (e) {
-        this.getLogger('main').warn(
-          `Fail to move ${path} to trash, deleting it permanently instead: ${e}`,
-        )
-      }
+    const settings = await this.registry.get(kSettings)
+    if (settings.moveToTrash === false) {
+      await remove()
+      return
     }
-    await remove()
+    if (!this.shell.trash) throw new Error('System trash is unavailable')
+    await this.shell.trash(path)
+    this.getLogger('main').log(`Moved ${path} to trash`)
   }
 
   /**
