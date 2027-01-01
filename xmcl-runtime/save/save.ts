@@ -10,7 +10,12 @@ export async function listInstanceSaveDirectories(saveRoot: string): Promise<str
   const entries = await readdirIfPresent(saveRoot)
   const paths = entries.filter(name => !name.startsWith('.')).map(name => resolve(saveRoot, name))
   const directories = await Promise.all(paths.map(isDirectory))
-  return paths.filter((_, index) => directories[index])
+  // A folder is only a save if it contains a level.dat. Other folders placed
+  // under `saves/` (e.g. misplaced mod/config folders like `saves/NEI`) are
+  // not worlds, so they are ignored instead of failing metadata parsing.
+  const isSave = await Promise.all(paths.map(async (p, index) =>
+    directories[index] && await exists(join(p, 'level.dat'))))
+  return paths.filter((_, index) => isSave[index])
 }
 
 /**
