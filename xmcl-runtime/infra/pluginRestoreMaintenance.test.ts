@@ -37,6 +37,17 @@ function fixture() {
 }
 
 describe('restore maintenance lease', () => {
+  test('only settles a published instance snapshot after the mutation barrier is lifted', async () => {
+    const f = fixture()
+    f.publishInstances.mockImplementation(() => f.instances.instanceRestore([]))
+    const lease = await (await f.app.registry.get(kRestoreMaintenance)).enter()
+    await lease.publish({ instances: [] })
+    expect(f.instances.restorePending).toBe(true)
+    expect(() => f.instances.instanceRestoreSettled()).toThrow('maintenance')
+    await lease.release(false)
+    expect(f.instances.restorePending).toBe(false)
+    expect(() => f.instances.instanceGroupsSet([])).not.toThrow()
+  })
   test('prepares without publication, publishes without save, rolls back complete snapshots', async () => {
     const f = fixture()
     const original = SettingSchema.parse(f.settings)
@@ -74,6 +85,7 @@ describe('restore maintenance lease', () => {
     await lease.undoPublish()
     expect(SettingSchema.parse(f.settings)).toEqual(original)
     await lease.release(true)
+    expect(f.instances.restorePending).toBe(true)
     await expect(lease.release(false)).rejects.toThrow('released')
     expect(() => f.settings.config(original)).toThrow('maintenance')
   })
