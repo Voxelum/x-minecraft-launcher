@@ -1891,7 +1891,9 @@ screenshots:
   exportSelectedTitle: Chọn thư mục xuất
   exportSelectedSuccess: Đã xuất thành công {count} ảnh chụp màn hình
   deleteConfirmTitle: Xóa ảnh chụp màn hình?
-  deleteConfirmMessage: Bạn có chắc chắn muốn xóa {count} ảnh chụp màn hình không? Thao tác này không thể hoàn tác.
+  deleteConfirmQuestion: 'Bạn có chắc chắn muốn xóa {count} ảnh chụp màn hình không?'
+  deleteConfirmMessage: 'Thao tác này không thể hoàn tác.'
+  deleteConfirmMessageTrash: 'Chúng sẽ được chuyển vào thùng rác và có thể khôi phục từ đó.'
   deleteSuccess: Đã xóa ảnh chụp màn hình thành công
   selectedCount: 'Đã chọn: {count}'
   selectAll: Chọn tất cả

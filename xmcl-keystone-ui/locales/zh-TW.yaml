@@ -1791,7 +1791,9 @@ screenshots:
   exportSelectedTitle: 選擇匯出檔案夹
   exportSelectedSuccess: 已成功匯出 {count} 张螢幕截圖
   deleteConfirmTitle: 刪除螢幕截圖？
-  deleteConfirmMessage: 確定要刪除 {count} 张螢幕截圖吗？此操作無法復原。
+  deleteConfirmQuestion: '確定要刪除 {count} 張螢幕截圖嗎？'
+  deleteConfirmMessage: '此操作無法復原。'
+  deleteConfirmMessageTrash: '它們將移入系統回收桶，並可隨時還原。'
   deleteSuccess: 螢幕截圖已刪除
   selectedCount: 已選擇：{count}
   selectAll: 全選

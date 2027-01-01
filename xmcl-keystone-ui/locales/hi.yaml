@@ -1891,7 +1891,9 @@ screenshots:
   exportSelectedTitle: निर्यात फ़ोल्डर चुनें
   exportSelectedSuccess: सफलतापूर्वक {count} स्क्रीनशॉट निर्यात किए गए
   deleteConfirmTitle: स्क्रीनशॉट हटाएँ?
-  deleteConfirmMessage: क्या आप वाकई {count} स्क्रीनशॉट हटाना चाहते हैं? इसे पूर्ववत नहीं किया जा सकता।
+  deleteConfirmQuestion: 'क्या आप वाकई {count} स्क्रीनशॉट हटाना चाहते हैं?'
+  deleteConfirmMessage: 'इसे पूर्ववत नहीं किया जा सकता।'
+  deleteConfirmMessageTrash: 'उन्हें रद्दी में ले जाया जाएगा और वहाँ से बरामद किया जा सकता है।'
   deleteSuccess: स्क्रीनशॉट सफलतापूर्वक हटा दिए गए
   selectedCount: 'चयनित: {count}'
   selectAll: सभी चुनें

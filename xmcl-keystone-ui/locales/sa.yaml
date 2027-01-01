@@ -1889,7 +1889,9 @@ screenshots:
   exportSelectedTitle: निर्यातसञ्चिकाकोशं चिनोतु
   exportSelectedSuccess: सफलतापूर्वकं {count} छायाचित्राणि निर्यापितानि
   deleteConfirmTitle: छायाचित्राणि विलोपयितुम् इच्छति किम्?
-  deleteConfirmMessage: किं भवान् {count} छायाचित्राणि सत्यमेव विलोपयितुम् इच्छति? इदं पुनः न प्राप्यते।
+  deleteConfirmQuestion: 'किं भवान् {count} छायाचित्राणि सत्यमेव विलोपयितुम् इच्छति?'
+  deleteConfirmMessage: 'इदं पुनः न प्राप्यते।'
+  deleteConfirmMessageTrash: 'तानि सञ्चालकस्य कचनपात्रं नयन्ताम्, तत्रानि पुनः प्राप्यन्ते।'
   deleteSuccess: छायाचित्राणि सफलतापूर्वकं विलोपितानि
   selectedCount: 'चयनितम्: {count}'
   selectAll: सर्वं चिनोतु

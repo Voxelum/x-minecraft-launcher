@@ -1755,7 +1755,9 @@ screenshots:
   exportSelectedSuccess: '{count} Screenshots erfolgreich exportiert'
   deleteSuccess: Screenshot erfolgreich gelöscht
   deleteConfirmTitle: Screenshots löschen?
-  deleteConfirmMessage: Möchtest du wirklich {count} Screenshots löschen? Dies kann nicht rückgängig gemacht werden.
+  deleteConfirmQuestion: 'Möchtest du wirklich {count} Screenshots löschen?'
+  deleteConfirmMessage: 'Dies kann nicht rückgängig gemacht werden.'
+  deleteConfirmMessageTrash: 'Sie werden in den Papierkorb verschoben und können dort wiederhergestellt werden.'
   selectedCount: 'Ausgewählt: {count}'
   countLabel: '{count} Screenshots'
   selectAll: Alle auswählen

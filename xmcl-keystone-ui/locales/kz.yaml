@@ -1689,7 +1689,9 @@ screenshots:
   exportSelectedTitle: Экспорттау бумасын таңдаңыз
   exportSelectedSuccess: '{count} скриншот сәтті экспортталды'
   deleteConfirmTitle: Скриншоттарды жою керек пе?
-  deleteConfirmMessage: '{count} скриншотты жойғыңыз келетініне сенімдісіз бе? Бұл әрекетті қайтару мүмкін емес.'
+  deleteConfirmQuestion: '{count} скриншотты жойғыңыз келетініне сенімдісіз бе?'
+  deleteConfirmMessage: 'Бұл әрекетті қайтару мүмкін емес.'
+  deleteConfirmMessageTrash: 'Олар жүйе себетіне ауысады, қажет болса қалпына келтіруге болады.'
   deleteSuccess: Скриншоттар сәтті жойылды
   selectedCount: 'Таңдалды: {count}'
   selectAll: Барлығын таңдау

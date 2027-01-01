@@ -1891,7 +1891,9 @@ screenshots:
   exportSelectedTitle: রপ্তানি ফোল্ডার নির্বাচন করুন
   exportSelectedSuccess: সফলভাবে {count}টি স্ক্রিনশট রপ্তানি করা হয়েছে
   deleteConfirmTitle: স্ক্রিনশটগুলো মুছে ফেলবেন?
-  deleteConfirmMessage: আপনি কি নিশ্চিত যে আপনি {count}টি স্ক্রিনশট মুছে ফেলতে চান? এটি পূর্বাবস্থায় ফেরানো যাবে না।
+  deleteConfirmQuestion: 'আপনি কি নিশ্চিত যে আপনি {count}টি স্ক্রিনশট মুছে ফেলতে চান?'
+  deleteConfirmMessage: 'এটি পূর্বাবস্থায় ফেরানো যাবে না।'
+  deleteConfirmMessageTrash: 'সেগুলো ট্র্যাশে সরানো হবে এবং সেখান থেকে ফিরিয়ে আনা যাবে।'
   deleteSuccess: স্ক্রিনশট সফলভাবে মুছে ফেলা হয়েছে
   selectedCount: 'নির্বাচিত: {count}'
   selectAll: সব নির্বাচন করুন

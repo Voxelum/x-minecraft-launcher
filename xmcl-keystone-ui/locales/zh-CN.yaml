@@ -1925,7 +1925,9 @@ screenshots:
   exportSelectedTitle: 选择导出文件夹
   exportSelectedSuccess: 已成功导出 {count} 张截图
   deleteConfirmTitle: 删除截图？
-  deleteConfirmMessage: 确定要删除 {count} 张截图吗？此操作无法撤销。
+  deleteConfirmQuestion: '确定要删除 {count} 张截图吗？'
+  deleteConfirmMessage: '此操作无法撤销。'
+  deleteConfirmMessageTrash: '它们将被移入回收站，并可随时还原。'
   deleteSuccess: 截图已删除
   selectedCount: 已选择：{count}
   selectAll: 全选

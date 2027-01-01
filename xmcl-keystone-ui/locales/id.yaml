@@ -1891,7 +1891,9 @@ screenshots:
   exportSelectedTitle: Pilih Folder Ekspor
   exportSelectedSuccess: Berhasil mengekspor {count} tangkapan layar
   deleteConfirmTitle: Hapus tangkapan layar?
-  deleteConfirmMessage: Apakah Anda yakin ingin menghapus {count} tangkapan layar? Tindakan ini tidak dapat dibatalkan.
+  deleteConfirmQuestion: 'Apakah Anda yakin ingin menghapus {count} tangkapan layar?'
+  deleteConfirmMessage: 'Tindakan ini tidak dapat dibatalkan.'
+  deleteConfirmMessageTrash: 'File akan dipindahkan ke tempat sampah dan dapat dipulihkan dari sana.'
   deleteSuccess: Tangkapan layar berhasil dihapus
   selectedCount: 'Dipilih: {count}'
   selectAll: Pilih semua

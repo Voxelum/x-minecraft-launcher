@@ -1785,7 +1785,9 @@ screenshots:
   exportSelectedTitle: Sélectionner le dossier d'exportation
   exportSelectedSuccess: "{count} captures d'écran exportées avec succès"
   deleteConfirmTitle: Supprimer les captures d'écran ?
-  deleteConfirmMessage: Voulez-vous vraiment supprimer {count} captures d'écran ? Cette action est irréversible.
+  deleteConfirmQuestion: 'Voulez-vous vraiment supprimer {count} captures d''écran ?'
+  deleteConfirmMessage: 'Cette action est irréversible.'
+  deleteConfirmMessageTrash: 'Elles seront déplacées vers la corbeille du système et pourront être restaurées depuis celle-ci.'
   deleteSuccess: Captures d'écran supprimées avec succès
   selectedCount: 'Sélectionnées : {count}'
   selectAll: Tout sélectionner

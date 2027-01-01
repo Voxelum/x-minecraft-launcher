@@ -1465,6 +1465,11 @@ save:
   searchHint: Поиск миров на CurseForge
   searchSaves: Поиск сохранений
 screenshots:
+  deleteConfirmTitle: 'Удалить скриншоты?'
+  deleteConfirmQuestion: 'Вы уверены, что хотите удалить {count} скриншотов?'
+  deleteConfirmMessage: 'Это действие нельзя отменить.'
+  deleteConfirmMessageTrash: 'Они будут перемещены в системную корзину, откуда их можно восстановить.'
+  deleteSuccess: 'Скриншоты успешно удалены'
   showInFolder: Показать в папке
   empty: У вас нет снимков экрана
   playRandom: Показывать случайным образом

@@ -1729,7 +1729,9 @@ screenshots:
   exportSelectedTitle: Seleziona cartella di esportazione
   exportSelectedSuccess: '{count} screenshot esportati con successo'
   deleteConfirmTitle: Eliminare gli screenshot?
-  deleteConfirmMessage: Sei sicuro di voler eliminare {count} screenshot? L'operazione non può essere annullata.
+  deleteConfirmQuestion: 'Sei sicuro di voler eliminare {count} screenshot?'
+  deleteConfirmMessage: 'L''operazione non può essere annullata.'
+  deleteConfirmMessageTrash: 'Verranno spostati nel cestino e potranno essere recuperati da lì.'
   deleteSuccess: Screenshot eliminati con successo
   selectedCount: 'Selezionati: {count}'
   selectAll: Seleziona tutto

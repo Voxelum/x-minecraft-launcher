@@ -1703,7 +1703,9 @@ screenshots:
   exportSelectedTitle: Selecionar pasta de exportação
   exportSelectedSuccess: '{count} capturas de tela exportadas com sucesso'
   deleteConfirmTitle: Excluir capturas de tela?
-  deleteConfirmMessage: Tem certeza de que deseja excluir {count} capturas de tela? Esta ação não pode ser desfeita.
+  deleteConfirmQuestion: 'Tem certeza de que deseja excluir {count} capturas de tela?'
+  deleteConfirmMessage: 'Esta ação não pode ser desfeita.'
+  deleteConfirmMessageTrash: 'Elas serão movidas para a lixeira e poderão ser recuperadas de lá.'
   deleteSuccess: Capturas de tela excluídas com sucesso
   selectedCount: 'Selecionadas: {count}'
   selectAll: Selecionar tudo

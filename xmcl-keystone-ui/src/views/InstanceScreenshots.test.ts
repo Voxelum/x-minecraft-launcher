@@ -45,6 +45,7 @@ function mountManager() {
     '@/util/size': { getExpectedSize: () => '' },
     '@/composables/date': { useDateString: () => ({ getDateString: () => '' }) },
     '@/composables/service': { useService: () => ({ openDirectory: vi.fn() }) },
+    '@/composables/setting': { useSettings: () => ({ moveToTrash: Vue.ref(true) }) },
     '@/util/inject': { injection: (key: unknown) => key === 'instance'
       ? { path: Vue.ref('test-instance') }
       : { dragover: Vue.ref(false), registerHandler } },

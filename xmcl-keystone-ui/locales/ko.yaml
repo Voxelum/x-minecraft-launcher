@@ -1681,7 +1681,9 @@ screenshots:
   exportSelectedTitle: 내보내기 폴더 선택
   exportSelectedSuccess: '{count}개 스크린샷을 내보냈습니다'
   deleteConfirmTitle: 스크린샷을 삭제하시겠습니까?
-  deleteConfirmMessage: '{count}개 스크린샷을 삭제하시겠습니까? 이 작업은 취소할 수 없습니다.'
+  deleteConfirmQuestion: '{count}개 스크린샷을 삭제하시겠습니까?'
+  deleteConfirmMessage: '이 작업은 취소할 수 없습니다.'
+  deleteConfirmMessageTrash: '휴지통으로 이동하므로 필요하면 복원할 수 있습니다.'
   deleteSuccess: 스크린샷이 삭제되었습니다
   selectedCount: '선택됨: {count}'
   selectAll: 모두 선택

@@ -1691,7 +1691,9 @@ screenshots:
   exportSelectedTitle: Dışa Aktarma Klasörünü Seçin
   exportSelectedSuccess: '{count} ekran görüntüsü başarıyla dışa aktarıldı'
   deleteConfirmTitle: Ekran görüntüleri silinsin mi?
-  deleteConfirmMessage: '{count} ekran görüntüsünü silmek istediğinizden emin misiniz? Bu işlem geri alınamaz.'
+  deleteConfirmQuestion: '{count} ekran görüntüsünü silmek istediğinizden emin misiniz?'
+  deleteConfirmMessage: 'Bu işlem geri alınamaz.'
+  deleteConfirmMessageTrash: 'Çöp kutusuna taşınır ve gerektiğinde geri alınabilir.'
   deleteSuccess: Ekran görüntüleri başarıyla silindi
   selectedCount: 'Seçilen: {count}'
   selectAll: Tümünü seç

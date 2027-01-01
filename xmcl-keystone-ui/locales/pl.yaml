@@ -1787,7 +1787,9 @@ screenshots:
   exportSelectedSuccess: Pomyślnie wyeksportowano {count} zrzutów ekranu
   deleteSuccess: Zrzut ekranu został pomyślnie usunięty
   deleteConfirmTitle: Usunąć zrzuty ekranu?
-  deleteConfirmMessage: Czy na pewno chcesz usunąć {count} zrzutów ekranu? Tej operacji nie można cofnąć.
+  deleteConfirmQuestion: 'Czy na pewno chcesz usunąć {count} zrzutów ekranu?'
+  deleteConfirmMessage: 'Tej operacji nie można cofnąć.'
+  deleteConfirmMessageTrash: 'Zostaną przeniesione do kosza, skąd można je odzyskać.'
   selectedCount: 'Wybrano: {count}'
   selectAll: Zaznacz wszystko
   edit: Edytuj

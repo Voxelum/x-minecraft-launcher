@@ -1676,7 +1676,9 @@ screenshots:
   exportSelectedSuccess: '{count} screenshots succesvol geëxporteerd'
   deleteSuccess: Screenshot succesvol verwijderd
   deleteConfirmTitle: Screenshots verwijderen?
-  deleteConfirmMessage: Weet je zeker dat je {count} screenshots wilt verwijderen? Dit kan niet ongedaan worden gemaakt.
+  deleteConfirmQuestion: 'Weet je zeker dat je {count} screenshots wilt verwijderen?'
+  deleteConfirmMessage: 'Dit kan niet ongedaan worden gemaakt.'
+  deleteConfirmMessageTrash: 'Ze worden naar de prullenbak verplaatst en zijn daar te herstellen.'
   selectedCount: 'Geselecteerd: {count}'
   countLabel: '{count} screenshots'
   selectAll: Alles selecteren

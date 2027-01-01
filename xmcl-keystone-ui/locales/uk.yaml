@@ -1792,7 +1792,9 @@ screenshots:
   exportSelectedTitle: Обрати теку для експорту
   exportSelectedSuccess: Успішно експортовано {count} скріншотів
   deleteConfirmTitle: Видалити скріншоти?
-  deleteConfirmMessage: Ви дійсно бажаєте видалити {count} скріншотів? Цю дію неможливо скасувати.
+  deleteConfirmQuestion: 'Ви дійсно бажаєте видалити {count} скріншотів?'
+  deleteConfirmMessage: 'Цю дію неможливо скасувати.'
+  deleteConfirmMessageTrash: 'Їх буде переміщено до системного кошика, звідки їх можна відновити.'
   deleteSuccess: Скріншоти успішно видалено
   selectedCount: 'Обрано: {count}'
   selectAll: Обрати всі

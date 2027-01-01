@@ -1773,7 +1773,9 @@ screenshots:
   exportSelectedTitle: エクスポート先フォルダーを選択
   exportSelectedSuccess: '{count} 枚のスクリーンショットをエクスポートしました'
   deleteConfirmTitle: スクリーンショットを削除しますか？
-  deleteConfirmMessage: '{count} 枚のスクリーンショットを削除してもよろしいですか？この操作は元に戻せません。'
+  deleteConfirmQuestion: '{count} 枚のスクリーンショットを削除してもよろしいですか？'
+  deleteConfirmMessage: 'この操作は元に戻せません。'
+  deleteConfirmMessageTrash: 'ごみ箱へ移動されるため、必要に応じて復元できます。'
   deleteSuccess: スクリーンショットを削除しました
   selectedCount: '選択中: {count}'
   selectAll: すべて選択

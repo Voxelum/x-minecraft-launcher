@@ -33,6 +33,7 @@ function service(known = true) {
   s.error = vi.fn()
   s.warn = vi.fn()
   s.app = { registry: { get: async () => ({ state: { all: known ? { [instance]: {} } : {} } }) } }
+  s.app.deletePathToTrashOrRemove = async (_path: string, remove: () => Promise<void>) => { await remove() }
   return s
 }
 const dataUrl = 'data:image/png;base64,UkVQTEFDRUQ='
@@ -112,6 +113,17 @@ test('deletion rejects foreign files and import rejects a linked screenshot dire
   const s = service()
   s.app.registry.get = async () => ({ state: { all: { [otherInstance]: {} } } })
   await expect(s.importScreenshots(otherInstance, [outside])).rejects.toThrow()
+})
+
+test('deletion moves screenshots to trash when the app helper trashes them', async () => {
+  const image = join(instance, 'screenshots', 'image.png')
+  await writeFile(image, 'IMAGE')
+  const s = service()
+  const trashed: string[] = []
+  s.app.deletePathToTrashOrRemove = async (path: string) => { trashed.push(path) }
+  expect(await s.deleteScreenshot(url(image))).toBe(true)
+  expect(trashed).toEqual([image])
+  expect(await readFile(image, 'utf8')).toBe('IMAGE')
 })
 
 test('allows screenshots under a symlinked system ancestor (e.g. /home -> /var/home) while rejecting a symlinked screenshots folder', async () => {

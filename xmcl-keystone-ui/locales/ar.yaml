@@ -1707,7 +1707,9 @@ screenshots:
   exportSelectedTitle: تحديد مجلد التصدير
   exportSelectedSuccess: تم تصدير {count} لقطة شاشة بنجاح
   deleteConfirmTitle: حذف لقطات الشاشة؟
-  deleteConfirmMessage: هل أنت متأكد من رغبتك في حذف {count} لقطة شاشة؟ لا يمكن التراجع عن هذا الإجراء.
+  deleteConfirmQuestion: 'هل أنت متأكد من رغبتك في حذف {count} لقطة شاشة؟'
+  deleteConfirmMessage: 'لا يمكن التراجع عن هذا الإجراء.'
+  deleteConfirmMessageTrash: 'ستُنقل إلى سلة المهملات ويمكن استعادتها من هناك.'
   deleteSuccess: تم حذف لقطات الشاشة بنجاح
   selectedCount: 'المحدد: {count}'
   selectAll: تحديد الكل

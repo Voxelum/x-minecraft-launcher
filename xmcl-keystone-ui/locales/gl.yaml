@@ -1690,7 +1690,9 @@ screenshots:
   exportSelectedTitle: Seleccionar cartafol de exportación
   exportSelectedSuccess: Exportáronse correctamente {count} capturas de pantalla
   deleteConfirmTitle: Eliminar capturas de pantalla?
-  deleteConfirmMessage: Seguro que queres eliminar {count} capturas de pantalla? Esta acción non se pode desfacer.
+  deleteConfirmQuestion: 'Seguro que queres eliminar {count} capturas de pantalla?'
+  deleteConfirmMessage: 'Esta acción non se pode desfacer.'
+  deleteConfirmMessageTrash: 'Moveranse á papelera e poderás recuperalas dende aí.'
   deleteSuccess: Capturas de pantalla eliminadas con éxito
   selectedCount: 'Seleccionadas: {count}'
   selectAll: Seleccionar todo

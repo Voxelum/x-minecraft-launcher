@@ -1679,7 +1679,9 @@ screenshots:
   exportSelectedSuccess: EXPORTED {count} SCREENSHOTS
   deleteSuccess: SCREENSHOT DELETED
   deleteConfirmTitle: DELETE SCREENSHOTS?
-  deleteConfirmMessage: U SHUR U WANT 2 DELETE {count} SCREENSHOTS? CANNOT B UNDONE.
+  deleteConfirmQuestion: 'U SHUR U WANT 2 DELETE {count} SCREENSHOTS?'
+  deleteConfirmMessage: 'CANNOT B UNDONE.'
+  deleteConfirmMessageTrash: 'DEY GET MOVED 2 SYSTEM TRAHS SO U CAN GET EM BACK.'
   selectedCount: 'SELECTED: {count}'
   countLabel: '{count} SCREENSHOTS'
   selectAll: SELECT ALL

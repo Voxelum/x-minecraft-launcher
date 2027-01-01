@@ -1722,7 +1722,9 @@ screenshots:
   exportSelectedSuccess: '{count} képernyőkép sikeresen exportálva'
   deleteSuccess: A képernyőkép sikeresen törölve
   deleteConfirmTitle: Törlöd a képernyőképeket?
-  deleteConfirmMessage: Biztosan törölni szeretnél {count} képernyőképet? Ez a művelet nem vonható vissza.
+  deleteConfirmQuestion: 'Biztosan törölni szeretnél {count} képernyőképet?'
+  deleteConfirmMessage: 'Ez a művelet nem vonható vissza.'
+  deleteConfirmMessageTrash: 'A kukába kerülnek, és onnan helyreállíthatók.'
   selectedCount: 'Kiválasztva: {count}'
   countLabel: '{count} képernyőkép'
   selectAll: Összes kijelölése

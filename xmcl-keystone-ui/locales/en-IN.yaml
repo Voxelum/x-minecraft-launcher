@@ -1892,7 +1892,9 @@ screenshots:
   exportSelectedTitle: Select Export Folder
   exportSelectedSuccess: Successfully exported {count} screenshots
   deleteConfirmTitle: Delete screenshots?
-  deleteConfirmMessage: Are you sure you want to delete {count} screenshots? This cannot be undone.
+  deleteConfirmQuestion: 'Are you sure you want to delete {count} screenshots?'
+  deleteConfirmMessage: 'This cannot be undone.'
+  deleteConfirmMessageTrash: 'They will be moved to the trash and can be restored from there.'
   deleteSuccess: Screenshots deleted successfully
   selectedCount: 'Selected: {count}'
   selectAll: Select all
