@@ -11,6 +11,9 @@ import { serveAgentControlStdio } from './stdio'
 
 export const kAgentControl = Symbol('AgentControl')
 
+/** Upper bound for closing the MCP endpoint during `silence()`. */
+const ENDPOINT_CLOSE_TIMEOUT_MS = 5000
+
 export interface AgentControlHandle {
   getStatus(config: EffectiveAgentControlConfig): Promise<AgentControlStatus>
   apply(config: EffectiveAgentControlConfig): Promise<void>
@@ -69,7 +72,14 @@ export function createAgentControlRuntime(options: {
     await stopStdio?.()
     stopStdio = undefined
     stdioAttached = false
-    await endpoint?.close()
+    // Bound the wait: a wedged close must not stall the apply chain forever,
+    // otherwise re-enabling agent control would need an app restart.
+    await Promise.race([
+      endpoint?.close(),
+      new Promise<void>((done) => {
+        setTimeout(done, ENDPOINT_CLOSE_TIMEOUT_MS).unref()
+      }),
+    ])
     endpoint = undefined
     requested = undefined
     await rm(endpointPath, { force: true })

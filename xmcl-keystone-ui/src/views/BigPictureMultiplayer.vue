@@ -505,7 +505,6 @@ import { kInstances } from '@/composables/instances'
 import { kInstanceLaunch } from '@/composables/instanceLaunch'
 import { kInstanceLaunchCoordinator } from '@/composables/instanceLaunchCoordinator'
 import { kInstanceServerInfo } from '@/composables/instanceServerInfo'
-import { useRendererCommandHost } from '@/composables/commandHost'
 import { kPeerState } from '@/composables/peers'
 import { useBigPicture } from '@/composables/bigPicture'
 import { useDedicatedServersFeatureEnabled } from '@/composables/dedicatedServerBindings'
@@ -560,7 +559,6 @@ const { instances } = injection(kInstances)
 const { servers: datServers, addServer } = injection(kInstanceServerInfo)
 const { launch } = injection(kInstanceLaunch)
 const { launch: coordinatedLaunch } = injection(kInstanceLaunchCoordinator)
-const commandHost = useRendererCommandHost()
 const { getInstanceManifest } = useService(InstanceManifestServiceKey)
 const { createInstance, editInstance } = useService(InstanceServiceKey)
 const { installInstanceFiles } = useService(InstanceInstallServiceKey)
@@ -1003,12 +1001,7 @@ async function joinPeerGame(peer: (typeof peerItems.value)[number]) {
 
     if (targetPath) {
       const resolvedPath = targetPath
-      await coordinatedLaunch(resolvedPath, () =>
-        commandHost.dispatch('instance.launch', {
-          instance: resolvedPath,
-          server: { host: '127.0.0.1', port: peer.lanServer!.port },
-        }),
-      )
+      await coordinatedLaunch(resolvedPath, undefined, { host: '127.0.0.1', port: peer.lanServer!.port })
     } else {
       await launch('client', {
         server: {

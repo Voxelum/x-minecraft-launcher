@@ -893,7 +893,7 @@ onMounted(() => {
 
 const { instances } = injection(kInstances)
 const { path: selectedPath, select } = injection(kInstance)
-const { isLaunching, isRunning } = injection(kInstanceLaunchCoordinator)
+const { isLaunching, isRunning, cancelCommandLaunch } = injection(kInstanceLaunchCoordinator)
 const {
   onClick: onLaunchClick,
   text: launchButtonFacadeText,
@@ -1215,7 +1215,7 @@ async function onStopGame(force = false) {
       }
     }
     if (force && selectedPath.value === targetPath && isLaunching(targetPath)) {
-      abortJavaLaunch()
+      if (!cancelCommandLaunch(targetPath)) abortJavaLaunch()
     }
     if (stoppedAny) {
       notify({
@@ -1242,7 +1242,7 @@ async function onStopGame(force = false) {
 }
 
 function onCancelLaunch() {
-  abortJavaLaunch()
+  if (!cancelCommandLaunch(selectedPath.value)) abortJavaLaunch()
   notify({
     level: 'info',
     title: t('launch.cancel'),

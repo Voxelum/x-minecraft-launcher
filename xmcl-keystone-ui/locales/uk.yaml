@@ -888,6 +888,7 @@ launchPreExecuteCommandFailed:
   description: 'Команда pre-execute завершилася з помилкою: {error}. Будь ласка, перевірте команду і повторіть спробу.'
   title: Не вдалося виконати команду попереднього виконання
 launchStatus:
+  confirmingSandboxFallback: 'Підтвердження режиму пісочниці...'
   assigningMemory: Виділення пам'яті
   checkingJavaUpdate: Перевірка оновлень Java
   confirmingJavaUpdate: Очікування підтвердження оновлення Java
@@ -3788,3 +3789,13 @@ forgeZip:
   enable: "Індексувати ZIP-пакети ресурсів"
   description: "Під час наступного запуску Java-агент створить індекс у пам’яті для швидшого пошуку ресурсів."
   unsupported: "Потрібен {loader} для Minecraft {versions}"
+
+sandboxFallback:
+  title: 'Пісочниця процесу недоступна'
+  description: 'Пісочницю процесу ввімкнено, але цей запуск неможливо виконати всередині неї.'
+  reasonModuleMissing: 'Пісочниця процесу не підтримується на цій платформі або її компонент недоступний.'
+  reasonInitFailed: 'Не вдалося ініціалізувати середовище пісочниці.'
+  reasonUnsupportedLaunch: 'Поточний спосіб запуску несумісний із пісочницею процесу.'
+  question: 'Продовжити запуск без пісочниці?'
+  launch: 'Запустити без пісочниці'
+  cancel: 'Скасувати'

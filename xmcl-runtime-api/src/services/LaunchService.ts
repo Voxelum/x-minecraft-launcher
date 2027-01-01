@@ -164,11 +164,27 @@ export interface CreateLaunchShortcutOptions {
   icon?: string
 }
 
+/**
+ * Why the enabled process sandbox cannot be used for a launch.
+ */
+export type SandboxFallbackReason = 'host-unsupported' | 'module-missing' | 'init-failed' | 'unsupported-launch'
+
+/** Returned only to the renderer that requested an interactive Java client launch. */
+export interface SandboxFallbackRequest {
+  requestId: string
+  expiresAt: number
+  reason: SandboxFallbackReason
+}
+
 export interface LaunchService extends GenericEventEmitter<LaunchServiceEventMap> {
   /**
    * Generate useable launch arguments for current profile
    */
   generateArguments(options: LaunchOptions): Promise<string[]>
+  /** Same launch as `launch`, but may offer a one-time decision instead of refusing fallback. */
+  launchInteractive(options: LaunchOptions): Promise<number | undefined | SandboxFallbackRequest>
+  /** Answer a pending request from this window; no options are resubmitted. */
+  resolveSandboxFallback(requestId: string, allow: boolean): Promise<number | undefined>
   /**
    * Launch the current selected instance. This will return a boolean promise indicate whether launch is success.
    * @returns The process id. If the launch is failed, this will return undefined.
@@ -242,6 +258,13 @@ export type LaunchExceptions = {
 } | {
   type: 'launchLinuxDisplayUnavailable'
   reason: 'no-graphical-session' | 'xwayland-missing' | 'xwayland-not-running' | 'environment-missing' | 'sandbox-denied'
+} | {
+  /**
+   * The process sandbox is enabled but cannot be used for this launch. The
+   * launcher must only continue unsandboxed after the user confirms.
+   */
+  type: 'launchSandboxUnavailable'
+  reason: SandboxFallbackReason
 }
 
 export class LaunchException extends Exception<LaunchExceptions> {

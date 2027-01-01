@@ -47,6 +47,7 @@
     <AppOmniDialog :agent-enabled="true" />
     <AppAddInstanceDialog />
     <AppGameExitDialog />
+    <AppSandboxFallbackDialog />
     <AppUnauthenticatedWarningDialog />
     <AppMultiplayerLoginDialog />
     <AppImageDialog />
@@ -117,6 +118,7 @@ import AppAddInstanceDialog from '@/views/AppAddInstanceDialog.vue'
 import AppBackground from '@/views/AppBackground.vue'
 import AppOmniDialog from '@/views/AppOmniDialog.vue'
 import AppContextMenu from '@/views/AppContextMenu.vue'
+import AppSandboxFallbackDialog from '@/views/AppSandboxFallbackDialog.vue'
 import AppGameExitDialog from '@/views/AppGameExitDialog.vue'
 import AppMultiplayerLoginDialog from '@/views/AppMultiplayerLoginDialog.vue'
 import AppUnauthenticatedWarningDialog from '@/views/AppUnauthenticatedWarningDialog.vue'
