@@ -1,11 +1,11 @@
 import { readFileSync } from 'node:fs'
 import { parse } from '@vue/compiler-sfc'
-import { ref } from 'vue'
+import { nextTick, ref } from 'vue'
 import { describe, expect, it } from 'vitest'
 import { useCompactScroll } from './scrollTop'
 
 describe('instance header scrolling', () => {
-  it('collapses past the upper threshold and expands below the lower threshold', () => {
+  it('collapses past the upper threshold and expands below the lower threshold', async () => {
     class ScrollContainer extends EventTarget {
       scrollTop = 0
     }
@@ -30,12 +30,13 @@ describe('instance header scrolling', () => {
 
     // Scroll changes are ignored while a transition is running.
     transitioning.value = true
+    await nextTick()
     container.scrollTop = 400
     container.dispatchEvent(new Event('scroll'))
     expect(compact.value).toBe(false)
 
     transitioning.value = false
-    container.dispatchEvent(new Event('scroll'))
+    await nextTick()
     expect(compact.value).toBe(true)
   })
 

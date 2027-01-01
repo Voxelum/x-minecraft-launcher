@@ -1,10 +1,19 @@
-import { InjectionKey, Ref } from 'vue'
+import { InjectionKey, Ref, watch } from 'vue'
 
 export const kCompact: InjectionKey<Ref<boolean>> = Symbol('Compact')
 
 export function useCompactScroll(compact: Ref<boolean>, transitioning?: Ref<boolean>) {
+  let container: HTMLElement | undefined
+  if (transitioning) {
+    watch(transitioning, active => {
+      if (!active && container) update(container)
+    })
+  }
   const onScroll = (e: Event) => {
-    const elem = (e.currentTarget as HTMLElement)
+    container = e.currentTarget as HTMLElement
+    update(container)
+  }
+  function update(elem: HTMLElement) {
     // Avoid flipping the compact state while a transition is running,
     // which can leave the header stuck in an intermediate position.
     if (transitioning?.value) return
