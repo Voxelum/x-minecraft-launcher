@@ -88,7 +88,10 @@ export class Settings implements SettingSchema {
 
   diskFullError = false
 
-  databaseReady = false
+  /**
+   * Keep pending readiness explicit in JSON snapshots until startup finishes.
+   */
+  databaseReady: boolean | null = null
 
   /**
    * Number of resource DB rows whose curseforge/modrinth metadata was

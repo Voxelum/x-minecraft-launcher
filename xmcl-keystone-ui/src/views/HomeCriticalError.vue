@@ -47,11 +47,11 @@ import { kCriticalStatus } from '@/composables/criticalStatus'
 import { injection } from '@/util/inject'
 
 const { t } = useI18n()
-const { isOpened, isNoEmptySpace, invalidGameDataPath, corruptedResourceCount } = injection(kCriticalStatus)
+const { databaseFailed, isNoEmptySpace, invalidGameDataPath, corruptedResourceCount } = injection(kCriticalStatus)
 const { push } = useRouter()
 const getDirErroText = useGetDataDirErrorText()
 const error = computed(() => {
-  if (!isOpened.value) {
+  if (databaseFailed.value) {
     return t('errors.DatabaseNotOpened')
   }
   if (isNoEmptySpace.value) {
