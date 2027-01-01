@@ -2,6 +2,7 @@ import { mkdtemp, readdir, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
+import * as resource from '@xmcl/resource'
 import { sql } from 'kysely'
 import { expect, test, vi } from 'vitest'
 import { type LauncherApp, kGameDataPath } from '~/app'
@@ -68,6 +69,35 @@ for (const transient of [true, false]) {
       expect((await sql`select id from sentinel`.execute(app.db)).rows).toEqual([{ id: 42 }])
     } finally {
       if (owner.isOpen) owner.close()
+      await app?.dispose()
+      await rm(dir, { recursive: true, force: true })
+    }
+  })
+}
+
+for (const transient of [true, false]) {
+  test(`reports only the final status when migration errors ${transient ? 'recover' : 'exhaust retries'}`, async () => {
+    const dir = await mkdtemp(join(tmpdir(), 'xmcl-resource-retry-'))
+    // Use a real SQLite error that reaches the dialect's onError callback (unlike a lock).
+    const migrate = vi.spyOn(resource, 'migrate')
+    const fail: typeof resource.migrate = async (db) => {
+      await sql`select * from missing_table`.execute(db)
+      return []
+    }
+    if (transient) migrate.mockImplementationOnce(fail)
+    else migrate.mockImplementation(fail)
+    let app: Awaited<ReturnType<typeof start>> | undefined
+    try {
+      app = await start(dir)
+      expect(app.telemetry).toMatchObject({ attempts: transient ? 2 : 3, ready: transient, recovered: transient })
+      expect(app.databaseReadySet.mock.calls).toEqual([[transient]])
+      if (transient) {
+        // The same error after startup must still surface the warning.
+        await expect(sql`select * from missing_table`.execute(app.db)).rejects.toThrow('no such table')
+        expect(app.databaseReadySet.mock.calls).toEqual([[true], [false]])
+      }
+    } finally {
+      migrate.mockRestore()
       await app?.dispose()
       await rm(dir, { recursive: true, force: true })
     }
