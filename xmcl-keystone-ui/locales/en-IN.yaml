@@ -899,6 +899,7 @@ launchPreExecuteCommandFailed:
   description: 'The pre-execute command failed with an error: {error}. Please check the command and try again.'
   title: Pre-Execute Command Failed
 launchStatus:
+  confirmingSandboxFallback: 'Confirming sandbox mode...'
   assigningMemory: Assigning memory
   checkingJavaUpdate: Checking for Java updates...
   confirmingJavaUpdate: Waiting for Java update choice...
@@ -3780,3 +3781,13 @@ forgeZip:
   enable: "Index ZIP resource packs"
   description: "Speed up resource scans on the next launch. Uses an in-memory index and a Java agent."
   unsupported: "Requires {loader} for Minecraft {versions}"
+
+sandboxFallback:
+  title: 'Process sandbox unavailable'
+  description: 'The process sandbox is enabled, but this launch cannot run inside it.'
+  reasonModuleMissing: 'The process sandbox is not supported on this platform, or its component is unavailable.'
+  reasonInitFailed: 'Failed to initialize the sandbox environment.'
+  reasonUnsupportedLaunch: 'The current launch configuration is incompatible with the process sandbox.'
+  question: 'Continue launching without the sandbox?'
+  launch: 'Launch without sandbox'
+  cancel: 'Cancel'

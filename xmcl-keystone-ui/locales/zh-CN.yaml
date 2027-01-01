@@ -940,6 +940,7 @@ launchPreExecuteCommandFailed:
   description: 预执行命令失败，出现错误： {error}。请检查命令并重试。
   title: 预执行命令失败
 launchStatus:
+  confirmingSandboxFallback: '正在确认沙箱模式...'
   assigningMemory: 正在分配内存
   checkingJavaUpdate: 正在检查 Java 更新
   confirmingJavaUpdate: 等待确认 Java 更新
@@ -3890,3 +3891,13 @@ forgeZip:
   enable: "启用 ZIP 资源包索引"
   description: "下次启动时通过 Java 代理在内存中建立索引，加快资源扫描。"
   unsupported: "仅支持 {loader} {versions}"
+
+sandboxFallback:
+  title: '进程沙箱不可用'
+  description: '已开启进程沙箱，但本次启动无法在沙箱中运行。'
+  reasonModuleMissing: '当前平台不支持进程沙箱，或沙箱组件不可用。'
+  reasonInitFailed: '沙箱环境初始化失败。'
+  reasonUnsupportedLaunch: '当前启动方式与进程沙箱不兼容。'
+  question: '是否在没有沙箱的情况下继续启动？'
+  launch: '无沙箱启动'
+  cancel: '取消'
