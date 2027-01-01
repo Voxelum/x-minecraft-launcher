@@ -261,7 +261,7 @@ function isNewerVersion(version: string, current: string) {
  */
 export function mergeModProvides(runtime: Record<string, string>, provides: Record<string, string>) {
   for (const [id, version] of Object.entries(provides)) {
-    if (!runtime[id] || isNewerVersion(version, runtime[id])) {
+    if (typeof runtime[id] !== 'string' || !runtime[id] || isNewerVersion(version, runtime[id])) {
       runtime[id] = version
     }
   }

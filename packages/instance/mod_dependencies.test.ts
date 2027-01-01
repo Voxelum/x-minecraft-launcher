@@ -2,6 +2,14 @@ import { describe, expect, it } from 'vitest'
 import { getModProvides, mergeModProvides } from './mod_dependencies'
 
 describe('mergeModProvides', () => {
+  it('should register constructor as a mod id before comparing its versions', () => {
+    const runtime: Record<string, string> = {}
+    mergeModProvides(runtime, { constructor: '1.0.0' })
+    expect(runtime).toEqual({ constructor: '1.0.0' })
+    mergeModProvides(runtime, { constructor: '0.9.0' })
+    expect(runtime).toEqual({ constructor: '1.0.0' })
+  })
+
   it('should keep the newest version if several files provide the same mod', () => {
     const files = [
       { 'fabric-api': '0.92.2+1.20.1', mixinextras: '0.5.4' },
