@@ -2,24 +2,24 @@
   "compilerOptions": {
     "target": "ESNext",
     "module": "ESNext",
-    "downlevelIteration": true,
     "resolveJsonModule": true,
     "lib": [
       "ESNext",
       "DOM"
     ],
     "strict": true,
-    "moduleResolution": "node",
-    "baseUrl": "./",
+    "moduleResolution": "bundler",
     "paths": {
       "@/*": [
         "./main/*"
       ],
       "~/*": [
         "../xmcl-runtime/*"
+      ],
+      "plugins/*": [
+        "./plugins/*"
       ]
     },
-    "esModuleInterop": true,
     "emitDecoratorMetadata": true,
     "experimentalDecorators": true,
     "skipLibCheck": true,

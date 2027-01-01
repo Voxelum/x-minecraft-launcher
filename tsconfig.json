@@ -10,9 +10,8 @@
         "skipLibCheck": true,
         "inlineSourceMap": true,
         "inlineSources": true,
-        "moduleResolution": "node",
-        "esModuleInterop": true,
-        "allowSyntheticDefaultImports": true
+        "module": "ESNext",
+        "moduleResolution": "bundler"
     },
     "exclude": [
         "docs/**/*",

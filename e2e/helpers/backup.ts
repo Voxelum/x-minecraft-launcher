@@ -62,7 +62,7 @@ export class BackupHarness {
     await expect.poll(() => this.app.windows().find(p => /\/(index|setup)\.html(?:[?#]|$)/.test(p.url())) !== undefined, { timeout: 90_000 }).toBe(true)
     this.main = this.app.windows().find(p => /\/index\.html(?:[?#]|$)/.test(p.url()))!
     await new AppShell(this.main).waitReady()
-    await this.app.evaluate(({ BrowserWindow }) => { BrowserWindow.getAllWindows().find(w => w.webContents.getURL().includes('index.html'))?.setSize(1200, 720) })
+    await this.app.evaluate(({ BrowserWindow }) => { (BrowserWindow.getAllWindows() as any[]).find(w => w.webContents.getURL().includes('index.html'))?.setSize(1200, 720) })
     this.main.on('pageerror', e => this.logs.push(`PAGEERROR ${e.stack}`))
   }
 

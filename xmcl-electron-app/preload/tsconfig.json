@@ -2,7 +2,6 @@
   "compilerOptions": {
     "target": "ESNext",
     "module": "ESNext",
-    "downlevelIteration": true,
     "resolveJsonModule": true,
     "lib": [
       "ESNext",
@@ -11,8 +10,6 @@
     ],
     "strict": true,
     "moduleResolution": "Bundler",
-    "baseUrl": ".",
-    "esModuleInterop": true,
     "emitDecoratorMetadata": true,
     "experimentalDecorators": true,
     "skipLibCheck": true,
