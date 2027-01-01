@@ -58,6 +58,9 @@ export const pluginRestoreMaintenance: LauncherAppPlugin = (app) => {
           assertLease()
           released = true
           gate.release(recoveryRequired)
+          // Wake renderer reconciliation only after commit/rollback is final and
+          // group writes are allowed again. A recovery-required lease stays frozen.
+          if (!recoveryRequired && instances.state.restorePending) instances.state.instanceRestoreSettled()
         },
       }
     },
