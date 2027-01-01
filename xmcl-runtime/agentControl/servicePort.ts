@@ -20,6 +20,7 @@ import {
   getModLoaderIncompatibilities,
   getModProvides,
   getModsCompatiblity,
+  mergeModProvides,
 } from '@xmcl/instance'
 import {
   asInstanceId,
@@ -750,7 +751,7 @@ function getReplacedModFiles(
     )
     let matchesModId = false
     if (!matchesModrinth && !matchesCurseforge) {
-      const provides = Object.keys(getModProvides({ metadata: mod.metadata } as ModResourceLike)).map((k) => k.toLowerCase())
+      const provides = Object.keys(getModProvides({ metadata: mod.metadata } as ModResourceLike, false)).map((k) => k.toLowerCase())
       if (modIds.size > 0 && provides.some((id) => modIds.has(id))) {
         matchesModId = true
       } else if (!mod.metadata.modrinth?.projectId && !mod.metadata.curseforge?.projectId) {
@@ -1840,7 +1841,7 @@ export function createServiceLauncherPort(services: XmclControlServices): Launch
               ].filter(Boolean)
 
               if (item.enabled) {
-                Object.assign(provideRuntime, provides)
+                mergeModProvides(provideRuntime, provides)
                 if (primaryModId) {
                   byModId[primaryModId] ??= []
                   byModId[primaryModId].push({ fileName: item.fileName })
@@ -5996,7 +5997,7 @@ function createWave2BTools(services: XmclControlServices): Partial<LauncherPort>
           const fn = plan.filePath.toLowerCase()
           const display = getModDisplayName(plan.mod).toLowerCase()
           const provides = Object.keys(
-            getModProvides({ metadata: plan.mod.metadata } as ModResourceLike),
+            getModProvides({ metadata: plan.mod.metadata } as ModResourceLike, false),
           ).map((id) => id.toLowerCase())
           return wanted.has(fn) || wanted.has(display) || provides.some((id) => wanted.has(id))
         })

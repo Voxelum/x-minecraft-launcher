@@ -13,6 +13,7 @@ export {
   getLegacyForgeDependencies,
   getModProvides,
   getNeoforgeModDependencies,
+  mergeModProvides,
 } from '@xmcl/instance'
 
 export function getModDependencies(resource: Resource): Record<string, ModDependencies> {
