@@ -1,9 +1,9 @@
 import { ChildProcess, SpawnOptions } from 'child_process'
 import { EventEmitter } from 'events'
 import { existsSync } from 'fs'
-import { homedir } from 'os'
 import { join } from 'path'
 import { Readable, Writable } from 'stream'
+import { prepareLinuxMangoHud } from './linuxMangoHud'
 
 export type SandboxStdio = 'Null' | 'Inherit' | 'Pipe'
 export type PathPermission = 'ReadOnly' | 'ReadWrite'
@@ -247,10 +247,6 @@ export interface SandboxSpawnContext {
 
 const DEFAULT_PASSTHROUGH_ENV = [
   'PATH',
-  // Programs such as MangoHUD use HOME to locate config files and crash when
-  // it is absent. Forwarding the variable does not grant file access: the
-  // sandbox still enforces its explicit read/write paths and path rules.
-  'HOME',
   'LANG',
   'LANGUAGE',
   'LC_ALL',
@@ -291,17 +287,6 @@ const ALLOWED_EXTRA_ENV_KEYS = new Set([
   'LD_LIBRARY_PATH',
 ])
 
-/**
- * MangoHUD's Linux config lives under ~/.config, which the sandbox hides.
- * Expose only this single file as read-only so the Vulkan layer can read the
- * user's settings without granting access to the rest of the config directory.
- */
-function getLinuxMangoHudConfigPath(): string | undefined {
-  if (process.platform !== 'linux') return undefined
-  const path = join(process.env.HOME || homedir(), '.config', 'MangoHud', 'MangoHud.conf')
-  return existsSync(path) ? path : undefined
-}
-
 export function createSandboxSpawn(
   env: SandboxEnvNative,
   ctx: SandboxSpawnContext,
@@ -341,7 +326,7 @@ export function createSandboxSpawn(
 
     const skinsDir = join(ctx.resourcePath, 'assets', 'skins')
     const sandboxTmpDir = join(ctx.gamePath, '.sandbox-tmp')
-    const mangoHudConfig = getLinuxMangoHudConfigPath()
+    const mangoHudConfig = process.platform === 'linux' ? await prepareLinuxMangoHud(process.env, extraEnv) : undefined
     const readOnlyPaths = Array.from(
       new Set([
         ctx.resourcePath,
