@@ -433,7 +433,7 @@ export class ModpackService extends AbstractService implements IModpackService {
       await seedServerIconFromInstanceIcon(this.app, path, icon).catch(() => undefined)
       return path
     } catch (error) {
-      await rm(path, { recursive: true, force: true })
+      await rm(path, { recursive: true, force: true }).catch(cleanupError => this.warn(cleanupError))
       throw error
     } finally {
       await rm(dirname(archive), { recursive: true, force: true }).catch(() => undefined)

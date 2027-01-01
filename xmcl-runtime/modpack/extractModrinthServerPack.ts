@@ -36,9 +36,10 @@ function resolveSafe(destination: string, path: string) {
 export async function extractModrinthServerPack(
   archive: string,
   destination: string,
-  options: DownloadBaseOptions = {},
+  options: DownloadBaseOptions & { signal?: AbortSignal } = {},
   excludePaths?: string[],
 ): Promise<{ manifest: ModrinthModpackManifest; files: ExtractedServerPackFile[] }> {
+  options.signal?.throwIfAborted()
   const zip = await open(archive)
   try {
     const entries = await readBoundedBackupEntries(zip)
@@ -59,6 +60,7 @@ export async function extractModrinthServerPack(
     const budget = { bytes: 0 }
     const emitted: ExtractedServerPackFile[] = []
     for (const [path, entry] of selected) {
+      options.signal?.throwIfAborted()
       if (exclude.has(path)) continue
       const output = resolveSafe(destination, path)
       await mkdir(dirname(output), { recursive: true })
@@ -68,6 +70,7 @@ export async function extractModrinthServerPack(
       try {
         await pipeline(await openEntryReadStream(zip, entry), backupByteLimiter(entry, budget), createWriteStream(pending, { flags: 'w' }))
         const sha1 = await sha1OfFile(pending)
+        options.signal?.throwIfAborted()
         await rename(pending, output)
         emitted.push({ path, sha1 })
       } catch (error) {
@@ -77,24 +80,49 @@ export async function extractModrinthServerPack(
     }
 
     const files = manifest.files.filter(file => file.env?.server !== 'unsupported' && !exclude.has(file.path))
+    const controller = new AbortController()
+    const { signal } = controller
+    let firstError: unknown
+    function stop(error: unknown) {
+      if (signal.aborted) return
+      // File transfer decorates its own abort errors. Keep the original reason separate.
+      firstError = error
+      controller.abort()
+    }
+    const cancel = () => stop(options.signal?.reason)
     let next = 0
     const worker = async () => {
-      while (next < files.length) {
+      while (!signal.aborted && next < files.length) {
         const file = files[next++]
-        const output = resolveSafe(destination, file.path)
-        if (!file.downloads?.length || !file.hashes?.sha1) {
-          throw new Error(`Modrinth file ${file.path} has no download URL or SHA-1 hash`)
+        try {
+          const output = resolveSafe(destination, file.path)
+          if (!file.downloads?.length || !file.hashes?.sha1) {
+            throw new Error(`Modrinth file ${file.path} has no download URL or SHA-1 hash`)
+          }
+          const sha1 = file.hashes.sha1.toLowerCase()
+          await downloadStaged({ ...options, url: file.downloads, destination: output, signal }, {
+            onFailure: stop,
+            async verify(pending) {
+              if ((await sha1OfFile(pending)) !== sha1) throw new Error(`Checksum mismatch for ${file.path}`)
+            },
+          })
+          emitted.push({ path: file.path, sha1 })
+        } catch (error) {
+          stop(error)
+          throw error
         }
-        await mkdir(dirname(output), { recursive: true })
-        await downloadStaged({ ...options, url: file.downloads, destination: output })
-        if ((await sha1OfFile(output)) !== file.hashes.sha1.toLowerCase()) {
-          await rm(output, { force: true })
-          throw new Error(`Checksum mismatch for ${file.path}`)
-        }
-        emitted.push({ path: file.path, sha1: file.hashes.sha1.toLowerCase() })
       }
     }
-    await Promise.all(Array.from({ length: Math.min(CONCURRENCY, files.length) }, worker))
+    options.signal?.throwIfAborted()
+    options.signal?.addEventListener('abort', cancel, { once: true })
+    try {
+      // The caller may remove the entire new instance on rejection. Drain every
+      // worker (including its private staging cleanup) before reporting failure.
+      await Promise.allSettled(Array.from({ length: Math.min(CONCURRENCY, files.length) }, worker))
+      if (signal.aborted) throw firstError
+    } finally {
+      options.signal?.removeEventListener('abort', cancel)
+    }
     return { manifest, files: emitted }
   } finally {
     await zip.close()

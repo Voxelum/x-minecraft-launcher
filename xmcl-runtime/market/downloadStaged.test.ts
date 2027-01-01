@@ -95,6 +95,29 @@ describe('downloadStaged', () => {
     }
   })
 
+  it('keeps the old destination when cancelled during verification', async () => {
+    const { server, baseUrl } = await startServer({ '/a': { body: 'new' } })
+    const dir = await tempDir()
+    const destination = join(dir, 'pack.jar')
+    const controller = new AbortController()
+    const reason = new Error('cancelled during verification')
+    try {
+      await writeFile(destination, 'old')
+      await expect(downloadStaged({ url: `${baseUrl}/a`, destination, signal: controller.signal }, {
+        async verify(pending) {
+          expect(await readFile(pending, 'utf8')).toBe('new')
+          expect(await readFile(destination, 'utf8')).toBe('old')
+          controller.abort(reason)
+        },
+      })).rejects.toBe(reason)
+      expect(await readFile(destination, 'utf8')).toBe('old')
+      expect(await readdir(dir)).toEqual(['pack.jar'])
+    } finally {
+      server.close()
+      await rm(dir, { recursive: true, force: true })
+    }
+  })
+
   it.each([false, true])('isolates overlapping downloads (abort first: %s)', async (abortFirst) => {
     const firstRequest = Promise.withResolvers<ServerResponse>()
     const { server, baseUrl } = await startServer({

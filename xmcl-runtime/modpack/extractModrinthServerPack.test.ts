@@ -1,11 +1,12 @@
 import { createHash } from 'node:crypto'
-import { createWriteStream } from 'node:fs'
-import { mkdir, mkdtemp, readFile, rm } from 'node:fs/promises'
+import { createWriteStream, existsSync } from 'node:fs'
+import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { createServer, type Server } from 'node:http'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pipeline } from 'node:stream/promises'
-import { afterEach, beforeAll, afterAll, describe, expect, it } from 'vitest'
+import { afterEach, beforeAll, afterAll, describe, expect, it, vi } from 'vitest'
+import * as transfer from '@xmcl/file-transfer'
 import { ZipFile } from 'yazl'
 import { extractModrinthServerPack } from './extractModrinthServerPack'
 
@@ -68,6 +69,65 @@ describe('extractModrinthServerPack', () => {
     const mismatch = await pack([
       { path: 'mods/server.jar', hashes: { sha1: sha1('other') }, downloads: [`${base}/server.jar`] },
     ])
-    await expect(extractModrinthServerPack(mismatch.source, mismatch.destination)).rejects.toThrow('Checksum mismatch')
+    const mods = join(mismatch.destination, 'mods')
+    await mkdir(mods)
+    await writeFile(join(mods, 'server.jar'), 'previous version')
+    await expect(extractModrinthServerPack(mismatch.source, mismatch.destination)).rejects.toThrow('Checksum mismatch for mods/server.jar')
+    expect(await readFile(join(mods, 'server.jar'), 'utf8')).toBe('previous version')
+    expect(await readdir(mods)).toEqual(['server.jar'])
+  })
+
+  it.each(['failure', 'cancellation'])('stops dispatch and drains slow writers on %s without losing the first reason', async mode => {
+    const files = Array.from({ length: 9 }, (_, i) => ({
+      path: `mods/${i}.jar`, hashes: { sha1: sha1('new') }, downloads: [`${base}/${i}.jar`],
+    }))
+    const { source, destination } = await pack(files)
+    const controller = new AbortController()
+    const first = new Error(mode)
+    const started = Promise.withResolvers<void>()
+    const aborted = Promise.withResolvers<void>()
+    const release = Promise.withResolvers<void>()
+    let active = 0
+    let stoppedBeforeCleanup = false
+    const download = vi.spyOn(transfer, 'download').mockImplementation(async ({ destination: pending, signal }) => {
+      if (++active === 8) started.resolve()
+      signal?.addEventListener('abort', () => {
+        if (pending.endsWith('7.jar')) stoppedBeforeCleanup = existsSync(pending)
+        aborted.resolve()
+      }, { once: true })
+      try {
+        await started.promise
+        if (mode === 'failure' && pending.endsWith('7.jar')) {
+          await writeFile(pending, 'partial')
+          throw first
+        }
+        // Ignore cancellation until released, like an already issued disk write.
+        await release.promise
+        if (pending.endsWith('0.jar')) throw new Error('later failure')
+        await writeFile(pending, 'new')
+      } finally {
+        active--
+      }
+    })
+    let settled = false
+    const result = extractModrinthServerPack(source, destination, { signal: controller.signal })
+      .catch(error => error).finally(() => { settled = true })
+    try {
+      await started.promise
+      if (mode === 'cancellation') controller.abort(first)
+      await aborted.promise
+      if (mode === 'failure') expect(stoppedBeforeCleanup).toBe(true)
+      expect(active).toBeGreaterThan(0)
+      expect(settled).toBe(false)
+      release.resolve()
+      expect(await result).toBe(first)
+      expect(active).toBe(0)
+      expect(download).toHaveBeenCalledTimes(8)
+      expect(await readdir(join(destination, 'mods'))).toEqual([])
+    } finally {
+      release.resolve()
+      await result
+      download.mockRestore()
+    }
   })
 })
