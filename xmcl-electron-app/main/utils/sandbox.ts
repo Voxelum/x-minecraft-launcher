@@ -1,7 +1,6 @@
-import { ChildProcess, SpawnOptions, spawn } from 'child_process'
+import { ChildProcess, SpawnOptions } from 'child_process'
 import { EventEmitter } from 'events'
 import { existsSync } from 'fs'
-import { homedir } from 'os'
 import { join } from 'path'
 import { Readable, Writable } from 'stream'
 
@@ -241,32 +240,10 @@ export interface SandboxSpawnContext {
    */
   extraEnvironment?: Record<string, string>
   useLinuxGameEnvironment?: boolean
-  /**
-   * Kill the sandboxed child when its parent process dies. Used by the
-   * sandbox launch runner, whose lifetime is bound to the game process.
-   */
-  dieWithParent?: boolean
-  /**
-   * Whether the spawned executable is the JVM itself. Set to false when an
-   * instance-level prepend command is the executable, so the sandbox backend
-   * does not inject JVM arguments before that prepend command.
-   */
-  isJvm?: boolean
-  /**
-   * Index of the java executable in the argument list. When set, a
-   * `-Djava.io.tmpdir=<sandbox-tmp>` argument is inserted right after it, since
-   * the sandbox backend cannot inject JVM properties when the executable is a
-   * prepend command wrapping java.
-   */
-  javaArgIndex?: number
 }
 
 const DEFAULT_PASSTHROUGH_ENV = [
   'PATH',
-  // Programs such as MangoHUD use HOME to locate config files and crash when
-  // it is absent. Forwarding the variable does not grant file access: the
-  // sandbox still enforces its explicit read/write paths and path rules.
-  'HOME',
   'LANG',
   'LANGUAGE',
   'LC_ALL',
@@ -307,17 +284,6 @@ const ALLOWED_EXTRA_ENV_KEYS = new Set([
   'LD_LIBRARY_PATH',
 ])
 
-/**
- * MangoHUD's Linux config lives under ~/.config, which the sandbox hides.
- * Expose only this single file as read-only so the Vulkan layer can read the
- * user's settings without granting access to the rest of the config directory.
- */
-function getLinuxMangoHudConfigPath(): string | undefined {
-  if (process.platform !== 'linux') return undefined
-  const path = join(process.env.HOME || homedir(), '.config', 'MangoHud', 'MangoHud.conf')
-  return existsSync(path) ? path : undefined
-}
-
 export function createSandboxSpawn(
   env: SandboxEnvNative,
   ctx: SandboxSpawnContext,
@@ -357,12 +323,10 @@ export function createSandboxSpawn(
 
     const skinsDir = join(ctx.resourcePath, 'assets', 'skins')
     const sandboxTmpDir = join(ctx.gamePath, '.sandbox-tmp')
-    const mangoHudConfig = getLinuxMangoHudConfigPath()
     const readOnlyPaths = Array.from(
       new Set([
         ctx.resourcePath,
         ...(ctx.readOnlyPaths ?? []),
-        ...(mangoHudConfig ? [mangoHudConfig] : []),
       ].filter(Boolean)),
     )
     const readWritePaths = Array.from(
@@ -384,9 +348,6 @@ export function createSandboxSpawn(
       const prefix = redirectedPrefixes.find((p) => arg.startsWith(p))
       return prefix ? `${prefix}${sandboxTmpDir}` : arg
     })
-    if (ctx.javaArgIndex !== undefined && ctx.javaArgIndex >= 0 && ctx.javaArgIndex < rewrittenArgs.length) {
-      rewrittenArgs.splice(ctx.javaArgIndex + 1, 0, `-Djava.io.tmpdir=${sandboxTmpDir}`)
-    }
 
     const cwd = typeof options?.cwd === 'string'
       ? options.cwd
@@ -402,8 +363,8 @@ export function createSandboxSpawn(
       readOnlyPaths,
       readWritePaths,
       allowNetwork: true,
-      isJvm: ctx.isJvm ?? true,
-      dieWithParent: ctx.dieWithParent ?? false,
+      isJvm: true,
+      dieWithParent: false,
       stdin: 'Pipe',
       stdout: 'Pipe',
       stderr: 'Pipe',
@@ -414,116 +375,5 @@ export function createSandboxSpawn(
     })
 
     return wrapSandboxChild(nativeChild)
-  }
-}
-
-/**
- * Create the OS-backed sandbox environment. In Windows dev (unpackaged
- * Electron) the current executable needs the app entry before the helper
- * argument. Shared by the sandbox middleware and the launch runner child.
- */
-export function createSandboxEnv(mod: SandboxNapiModule): Promise<SandboxEnvNative> {
-  if (process.platform === 'win32' && process.defaultApp && process.argv[1] && mod.JsSandboxEnv.createWithHelper) {
-    return mod.JsSandboxEnv.createWithHelper(process.execPath, [__filename, mod.getHelperArg()])
-  }
-  return mod.JsSandboxEnv.create()
-}
-
-/** Marker argument used to launch the hidden sandbox runner Electron process. */
-export const SANDBOX_LAUNCH_RUNNER_ARG = '--xmcl-sandbox-launch-runner'
-/** Environment variable carrying the base64 JSON runner metadata. */
-export const SANDBOX_LAUNCH_META_ENV = 'XMCL_SANDBOX_LAUNCH_META'
-
-export interface SandboxRunnerMeta {
-  gamePath: string
-  resourcePath: string
-  javaPath: string
-  readOnlyPaths: string[]
-  extraEnvironment?: Record<string, string>
-  useLinuxGameEnvironment?: boolean
-}
-
-export function encodeSandboxRunnerMeta(meta: SandboxRunnerMeta): string {
-  return Buffer.from(JSON.stringify(meta), 'utf8').toString('base64')
-}
-
-export function decodeSandboxRunnerMeta(raw: string): SandboxRunnerMeta {
-  const meta = JSON.parse(Buffer.from(raw, 'base64').toString('utf8')) as Partial<SandboxRunnerMeta>
-  if (!meta || typeof meta !== 'object' || typeof meta.gamePath !== 'string' || typeof meta.javaPath !== 'string') {
-    throw new Error('Invalid sandbox runner metadata')
-  }
-  return {
-    gamePath: meta.gamePath,
-    resourcePath: typeof meta.resourcePath === 'string' ? meta.resourcePath : meta.gamePath,
-    javaPath: meta.javaPath,
-    readOnlyPaths: Array.isArray(meta.readOnlyPaths) ? meta.readOnlyPaths.filter((v): v is string => typeof v === 'string') : [],
-    extraEnvironment: meta.extraEnvironment && typeof meta.extraEnvironment === 'object' ? meta.extraEnvironment : undefined,
-    useLinuxGameEnvironment: meta.useLinuxGameEnvironment === true,
-  }
-}
-
-/**
- * Prefix args to run the Electron app in sandbox runner mode. In dev Electron
- * needs the app entry before the runner marker.
- */
-export function getSandboxRunnerPrefixArgs(
-  execPath: string = process.execPath,
-  appEntry: string | undefined = __filename,
-  defaultApp: boolean = Boolean(process.defaultApp),
-  chromiumArgs: string[] = getSandboxRunnerChromiumArgs(),
-): string[] {
-  return [
-    execPath,
-    ...chromiumArgs,
-    ...(defaultApp && appEntry ? [appEntry] : []),
-    SANDBOX_LAUNCH_RUNNER_ARG,
-  ]
-}
-
-/**
- * Propagate the Chromium sandbox switches the launcher itself needs into the
- * runner Electron process (AppImage always disables Chromium's sandbox, and
- * dev/setuid-less environments may have passed --no-sandbox).
- */
-function getSandboxRunnerChromiumArgs(): string[] {
-  if (process.env.APPIMAGE || process.argv.includes('--no-sandbox')) return ['--no-sandbox']
-  if (process.argv.includes('--disable-setuid-sandbox')) return ['--disable-setuid-sandbox']
-  return []
-}
-
-/**
- * Wrap a `spawn` implementation so a trusted global/Java-level prepend command
- * runs outside the sandbox and launches a sandboxed java process through the
- * hidden sandbox runner process:
- *
- *   <prepend command ...> <electron> [appEntry] --xmcl-sandbox-launch-runner <java> <args...>
- *
- * The core launch puts the prepend tokens at the beginning of the command/args:
- * `command` is the first prepend token, `args` starts with the remaining
- * prepend tokens followed by java and its args.
- */
-export function createSandboxRunnerSpawn(
-  meta: SandboxRunnerMeta,
-  prependCount: number,
-  createProcess: typeof spawn = spawn,
-  runnerPrefix: string[] = getSandboxRunnerPrefixArgs(),
-): (command: string, args?: ReadonlyArray<string>, options?: SpawnOptions) => ChildProcess {
-  const metaRaw = encodeSandboxRunnerMeta(meta)
-  const prependRestCount = Math.max(0, prependCount - 1)
-  return (command, args = [], options = {}) => {
-    const rest = Array.from(args)
-    const runnerArgs = [
-      ...rest.slice(0, prependRestCount),
-      ...runnerPrefix,
-      ...rest.slice(prependRestCount),
-    ]
-    return createProcess(command, runnerArgs, {
-      ...options,
-      shell: false,
-      env: {
-        ...(options.env ?? process.env),
-        [SANDBOX_LAUNCH_META_ENV]: metaRaw,
-      },
-    })
   }
 }

@@ -181,10 +181,6 @@ export async function generateLaunchOptionsWithGlobal(
   maxMemory = assignMemory === true && maxMemory > 0 ? maxMemory : undefined
 
   const prependCommand = inst.prependCommand ?? (globalJavaPrependCommand || undefined) ?? globalPrependCommand ?? ''
-  // Instance prepend commands may come from an imported modpack and are not
-  // trusted, so the sandbox must run them inside. Global/Java-level prepend
-  // commands are authored in settings and may wrap the sandboxed java.
-  const prependCommandSource = inst.prependCommand?.trim() ? 'instance' : 'settings'
   const vmOptions = resolveVmOptions(inst, globalVmOptions, {
     vmOptions: globalJavaVmOptions,
     vmOptionsMergeMode: globalJavaVmOptionsMergeMode,
@@ -210,7 +206,6 @@ export async function generateLaunchOptionsWithGlobal(
     disableElyByAuthlib,
     preExecuteCommand,
     prependCommand,
-    prependCommandSource,
     side,
     resolution: inst.resolution ?? globalResolution,
     server: inst.server ?? undefined,

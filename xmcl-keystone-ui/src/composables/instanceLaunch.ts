@@ -20,7 +20,8 @@ import { useGlobalSettings, useSettingsState } from './setting'
 import { javaVendors } from './java'
 import { useDialog } from './dialog'
 import { findJavaRuntimeUpdate, promptJavaUpdate } from './javaUpdate'
-import { promptSandboxFallback } from './sandboxFallback'
+import { sandboxFallbackQueue } from './sandboxFallback'
+import { finishInteractiveLaunch } from './sandboxLaunch'
 import {
   javaUpdateGeneration,
   joinJavaPromptGroup,
@@ -80,7 +81,7 @@ export function useInstanceLaunch(
     completeJavaReplacement, migrateJavaReferences,
   } = useService(JavaServiceKey)
   const { getJavaRuntimes, install: installJava } = useService(VersionInstallServiceKey)
-  const { launch, kill, on, removeListener, getGameProcess, getGameProcesses, checkSandboxSupport } =
+  const { launch, kill, on, removeListener, getGameProcess, getGameProcesses, launchInteractive, resolveSandboxFallback } =
     useService(LaunchServiceKey)
   const { launch: launchBedrock } = useService(BedrockServiceKey)
   const {
@@ -102,7 +103,6 @@ export function useInstanceLaunch(
   const { getOrInstallAuthlibInjector } = useService(AuthlibInjectorServiceKey)
   const { getGameDataDirectory } = useService(BaseServiceKey)
   const { show: showJavaUpdatePrompt, hide: hideJavaUpdatePrompt } = useDialog('java-update')
-  const { show: showSandboxFallbackPrompt, hide: hideSandboxFallbackPrompt } = useDialog('sandbox-fallback')
 
   type LaunchStatus =
     | ''
@@ -773,29 +773,6 @@ export function useInstanceLaunch(
         }
       }
 
-      if (side === 'client' && !state.aborted) {
-        const sandboxSupport = await checkSandboxSupport(options)
-        if (!sandboxSupport.available) {
-          const allowUnsandboxed = await track(
-            action,
-            token,
-            (signal) => promptSandboxFallback(
-              showSandboxFallbackPrompt,
-              hideSandboxFallbackPrompt,
-              sandboxSupport.reason,
-              signal,
-            ),
-            'confirming-sandbox-fallback',
-            state,
-          )
-          if (!allowUnsandboxed) {
-            emitLaunchCancelled('confirming-sandbox-fallback')
-            return
-          }
-          options.allowUnsandboxed = true
-        }
-      }
-
       assignStatus(token, 'spawning-process', undefined, state)
       console.log('spawning process')
 
@@ -840,6 +817,7 @@ export function useInstanceLaunch(
       }
       on('minecraft-start', captureLaunch)
       let pid: number | undefined
+      let fallbackCancelled = false
       try {
         pid = await (async () => {
           while (!state.aborted) {
@@ -848,9 +826,26 @@ export function useInstanceLaunch(
               if (state.aborted) return { pid: undefined, retry: false }
               options.java = resolveJavaReplacement(options.java, javaGeneration)
               if (runtimeKey(options.java) !== key) return { pid: undefined, retry: true }
-              return { pid: await action.run(() => launch(options)), retry: false }
+              return { pid: await action.run(() => side === 'client' ? launchInteractive(options) : launch(options)), retry: false }
             })
-            if (!result.retry) return result.pid
+            if (result.retry) continue
+            if (typeof result.pid !== 'object') return result.pid
+            // Release the Java update lock while the user decides. Reacquire it only to spawn.
+            const request = result.pid
+            const originalJava = options.java
+            const resumed = await finishInteractiveLaunch(request,
+              () => track(action, token, signal => sandboxFallbackQueue.ask({
+                id: request.requestId, expiresAt: request.expiresAt, reason: request.reason, instance: instancePath.split(/[\\/]/).pop() || instancePath,
+              }, signal), 'confirming-sandbox-fallback', state),
+              (id, allow) => !allow ? resolveSandboxFallback(id, false) : withJavaUpdateLock(key, async () => {
+                const current = resolveJavaReplacement(originalJava, javaGeneration)
+                const proceed = !state.aborted && originalJava === current
+                if (proceed) assignStatus(token, 'spawning-process', undefined, state)
+                return action.run(() => resolveSandboxFallback(id, proceed))
+              }),
+            )
+            if (!resumed) fallbackCancelled = true
+            return resumed
           }
         })()
       } catch (spawnErr) {
@@ -860,6 +855,11 @@ export function useInstanceLaunch(
         throw spawnErr
       } finally {
         removeListener('minecraft-start', captureLaunch)
+      }
+      if (fallbackCancelled) {
+        if (registeredLaunchFunnel) invalidateLaunchFunnel(registeredLaunchFunnel)
+        emitLaunchCancelled('confirming-sandbox-fallback')
+        return
       }
       if (pid) {
         if (

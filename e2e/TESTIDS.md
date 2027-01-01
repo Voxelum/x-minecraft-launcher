@@ -384,8 +384,8 @@ If the anchor you need is not here, add a `data-testid="…"` attribute to the c
 | `resourcepack-ai-create-card` | [`xmcl-keystone-ui/src/views/ResourcePack.vue#L98`](../xmcl-keystone-ui/src/views/ResourcePack.vue#L98) |
 | `resourcepack-empty-ai-btn` | [`xmcl-keystone-ui/src/views/ResourcePack.vue#L47`](../xmcl-keystone-ui/src/views/ResourcePack.vue#L47) |
 | `restore-backup-btn` | [`xmcl-keystone-ui/src/views/SettingBackup.vue#L43`](../xmcl-keystone-ui/src/views/SettingBackup.vue#L43) |
-| `sandbox-fallback-cancel` | [`xmcl-keystone-ui/src/views/AppSandboxFallbackDialog.vue#L35`](../xmcl-keystone-ui/src/views/AppSandboxFallbackDialog.vue#L35) |
-| `sandbox-fallback-launch` | [`xmcl-keystone-ui/src/views/AppSandboxFallbackDialog.vue#L45`](../xmcl-keystone-ui/src/views/AppSandboxFallbackDialog.vue#L45) |
+| `sandbox-fallback-cancel` | [`xmcl-keystone-ui/src/views/AppSandboxFallbackDialog.vue#L36`](../xmcl-keystone-ui/src/views/AppSandboxFallbackDialog.vue#L36) |
+| `sandbox-fallback-launch` | [`xmcl-keystone-ui/src/views/AppSandboxFallbackDialog.vue#L46`](../xmcl-keystone-ui/src/views/AppSandboxFallbackDialog.vue#L46) |
 | `save-ai-create-card` | [`xmcl-keystone-ui/src/views/Save.vue#L100`](../xmcl-keystone-ui/src/views/Save.vue#L100) |
 | `save-empty-ai-btn` | [`xmcl-keystone-ui/src/views/Save.vue#L56`](../xmcl-keystone-ui/src/views/Save.vue#L56) |
 | `save-unpin-world` | [`xmcl-keystone-ui/src/views/Save.vue#L42`](../xmcl-keystone-ui/src/views/Save.vue#L42) |

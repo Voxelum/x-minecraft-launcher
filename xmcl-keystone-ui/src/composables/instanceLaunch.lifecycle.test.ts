@@ -5,7 +5,7 @@ const h = vi.hoisted(() => {
   const launchListeners = new Map<string, Set<(...args: any[]) => void>>()
   return {
     launchListeners,
-    refreshUser: vi.fn(), launch: vi.fn(), kill: vi.fn(), getGameProcess: vi.fn(), getGameProcesses: vi.fn(), checkSandboxSupport: vi.fn(),
+    refreshUser: vi.fn(), launch: vi.fn(), kill: vi.fn(), getGameProcess: vi.fn(), getGameProcesses: vi.fn(), resolveSandboxFallback: vi.fn(),
     auth: vi.fn(), permission: vi.fn(), generate: vi.fn(), getJavaState: vi.fn(),
     refreshLocalJava: vi.fn(), installJava: vi.fn(), getJavaRuntimes: vi.fn(),
     removeJava: vi.fn(), migrateJavaReferences: vi.fn(),
@@ -32,7 +32,8 @@ vi.mock('@/composables', () => ({ useService: (key: string) => ({
     }),
     getGameProcess: h.getGameProcess,
     getGameProcesses: h.getGameProcesses,
-    checkSandboxSupport: h.checkSandboxSupport,
+    launchInteractive: h.launch,
+    resolveSandboxFallback: h.resolveSandboxFallback,
   },
   bedrock: { launch: vi.fn() }, auth: { getOrInstallAuthlibInjector: h.auth },
   java: { getJavaState: h.getJavaState, refreshLocalJava: h.refreshLocalJava, removeJava: h.removeJava, migrateJavaReferences: h.migrateJavaReferences, setJavaSettings: h.setJavaSettings, flushJavaUpdate: h.flushJavaUpdate, completeJavaReplacement: h.completeJavaReplacement },
@@ -56,7 +57,7 @@ vi.mock('./javaUpdate', () => ({
   findJavaRuntimeUpdate: h.findJavaRuntimeUpdate,
   promptJavaUpdate: h.promptJavaUpdate,
 }))
-vi.mock('./sandboxFallback', () => ({ promptSandboxFallback: h.promptSandboxFallback }))
+vi.mock('./sandboxFallback', () => ({ sandboxFallbackQueue: { ask: h.promptSandboxFallback } }))
 vi.mock('swrv', () => ({ default: () => ({ data: vue.ref([]), mutate: vi.fn() }) }))
 import { useInstanceLaunch } from './instanceLaunch'
 import { setFunnelTelemetryEnabled } from '@/funnelTelemetry'
@@ -104,7 +105,7 @@ describe('real instance launch lifecycle', () => {
     h.launch.mockResolvedValue(42)
     h.getGameProcess.mockResolvedValue({ launchId: 'launch-42' })
     h.getGameProcesses.mockResolvedValue([])
-    h.checkSandboxSupport.mockResolvedValue({ available: true })
+    h.resolveSandboxFallback.mockResolvedValue(42)
     h.kill.mockResolvedValue(undefined)
   })
   afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks() })
@@ -131,27 +132,20 @@ describe('real instance launch lifecycle', () => {
     expect(api.error.value).toBeUndefined()
   })
   it('prompts before launching unsandboxed when the sandbox is unavailable', async () => {
-    h.checkSandboxSupport.mockResolvedValueOnce({ available: false, reason: 'init-failed' })
+    h.launch.mockResolvedValueOnce({ requestId: 'a', expiresAt: Date.now() + 300_000, reason: 'init-failed' })
     h.promptSandboxFallback.mockResolvedValueOnce(false)
     const api = setup()
-    const result = api.launch()
-    await flush()
-    expect(h.checkSandboxSupport).toHaveBeenCalled()
-    expect(h.promptSandboxFallback).toHaveBeenCalledWith(
-      expect.any(Function),
-      expect.any(Function),
-      'init-failed',
-      expect.any(AbortSignal),
-    )
-    await expect(result).resolves.toBeUndefined()
-    expect(h.launch).not.toHaveBeenCalled()
+    await expect(api.launch()).resolves.toBeUndefined()
+    expect(h.promptSandboxFallback).toHaveBeenCalledWith(expect.objectContaining({ id: 'a', reason: 'init-failed' }), expect.any(AbortSignal))
+    expect(h.resolveSandboxFallback).toHaveBeenCalledExactlyOnceWith('a', false)
+    expect(api.launching.value).toBe(false)
   })
-  it('launches unsandboxed after the user confirms the fallback', async () => {
-    h.checkSandboxSupport.mockResolvedValueOnce({ available: false, reason: 'module-missing' })
+  it('continues the original launch once after confirmation', async () => {
+    h.launch.mockResolvedValueOnce({ requestId: 'b', expiresAt: Date.now() + 300_000, reason: 'module-missing' })
     h.promptSandboxFallback.mockResolvedValueOnce(true)
-    const api = setup()
-    await expect(api.launch()).resolves.toMatchObject({ pid: 42 })
-    expect(h.launch).toHaveBeenCalledWith(expect.objectContaining({ allowUnsandboxed: true }))
+    await expect(setup().launch()).resolves.toMatchObject({ pid: 42 })
+    expect(h.launch).toHaveBeenCalledTimes(1)
+    expect(h.resolveSandboxFallback).toHaveBeenCalledExactlyOnceWith('b', true)
   })
   it('skip refresh continues independently without cancelling launch', async () => {
     h.refreshUser.mockReturnValueOnce(deferred().promise)

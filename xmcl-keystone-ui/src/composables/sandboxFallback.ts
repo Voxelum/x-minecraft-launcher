@@ -1,57 +1,37 @@
+import { shallowRef } from 'vue'
 import type { SandboxFallbackReason } from '@xmcl/runtime-api'
 
-export interface SandboxFallbackPromptPayload {
-  id: number
-  reason?: SandboxFallbackReason
+interface Prompt { id: string; expiresAt: number; reason: SandboxFallbackReason; instance: string }
+
+/** Window-local FIFO: confirmations must neither broadcast nor share decisions. */
+export function createSandboxFallbackQueue() {
+  const active = shallowRef<Prompt>()
+  const pending = new Map<string, { prompt: Prompt; finish(answer: boolean): void }>()
+
+  function ask(prompt: Prompt, signal: AbortSignal): Promise<boolean> {
+    const remaining = prompt.expiresAt - Date.now()
+    if (signal.aborted || remaining <= 0) return Promise.resolve(false)
+    return new Promise(resolve => {
+      const abort = () => finish(false)
+      const finish = (answer: boolean) => {
+        if (!pending.delete(prompt.id)) return
+        clearTimeout(expiry)
+        signal.removeEventListener('abort', abort)
+        if (active.value?.id === prompt.id) active.value = pending.values().next().value?.prompt
+        resolve(answer)
+      }
+      const expiry = setTimeout(abort, remaining)
+      pending.set(prompt.id, { prompt, finish })
+      signal.addEventListener('abort', abort, { once: true })
+      active.value ??= prompt
+    })
+  }
+
+  function answer(id: string, allow: boolean) {
+    if (active.value?.id === id) pending.get(id)?.finish(allow)
+  }
+  function clear() { for (const waiter of pending.values()) waiter.finish(false) }
+  return { active, ask, answer, clear }
 }
 
-type PromptWaiter = {
-  resolve(allowUnsandboxed: boolean): void
-  signal: AbortSignal
-  onAbort(): void
-}
-
-let nextPromptId = 0
-const promptWaiters = new Map<number, PromptWaiter>()
-
-/** Deliver a dialog decision to the launch waiting for this prompt. */
-export function resolveSandboxFallbackPrompt(id: number, allowUnsandboxed: boolean) {
-  const waiter = promptWaiters.get(id)
-  if (!waiter) return
-  promptWaiters.delete(id)
-  waiter.signal.removeEventListener('abort', waiter.onAbort)
-  waiter.resolve(allowUnsandboxed)
-}
-
-/**
- * Ask the user whether to continue launching without the process sandbox when
- * the sandbox is enabled but cannot be used. Resolves false if the launch is
- * cancelled.
- */
-export function promptSandboxFallback(
-  show: (payload: SandboxFallbackPromptPayload) => void,
-  hide: () => void,
-  reason: SandboxFallbackReason | undefined,
-  signal: AbortSignal,
-): Promise<boolean> {
-  return new Promise<boolean>((resolve) => {
-    if (signal.aborted) {
-      resolve(false)
-      return
-    }
-
-    const id = ++nextPromptId
-    const onAbort = () => {
-      resolveSandboxFallbackPrompt(id, false)
-      hide()
-    }
-    promptWaiters.set(id, { resolve, signal, onAbort })
-    signal.addEventListener('abort', onAbort, { once: true })
-
-    if (signal.aborted) {
-      onAbort()
-      return
-    }
-    show({ id, reason })
-  })
-}
+export const sandboxFallbackQueue = createSandboxFallbackQueue()

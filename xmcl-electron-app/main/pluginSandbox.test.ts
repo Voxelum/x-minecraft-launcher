@@ -1,189 +1,31 @@
 import { afterEach, expect, test, vi } from 'vitest'
-import type { LaunchOptions } from '@xmcl/runtime-api'
-import { kSettings } from '~/settings'
 import { pluginSandbox } from './pluginSandbox'
 
-const h = vi.hoisted(() => ({
-  module: { JsSandboxEnv: {} } as any,
-  env: { spawn: vi.fn() } as any,
-  envError: undefined as Error | undefined,
-  sandboxSpawn: vi.fn(() => 'sandbox-spawn' as any),
-  runnerSpawn: vi.fn(() => 'runner-spawn' as any),
-  warnings: [] as string[],
-}))
+const h = vi.hoisted(() => ({ mod: vi.fn(), spawn: vi.fn(), register: vi.fn() }))
+vi.mock('~/launch/sandboxPolicy', () => ({ registerSandboxProvider: h.register }))
+vi.mock('./utils/sandbox', () => ({ getSandboxModule: h.mod, createSandboxSpawn: h.spawn }))
+afterEach(() => vi.resetAllMocks())
 
-vi.mock('~/launch', () => ({ LaunchService: Symbol('launch') }))
-vi.mock('~/settings', () => ({ kSettings: Symbol('settings') }))
-vi.mock('@xmcl/runtime-api', () => {
-  class LaunchException extends Error {
-    exception: any
-    constructor(exception: any, message: string) {
-      super(message)
-      this.exception = exception
-    }
-  }
-  return { LaunchException }
-})
-vi.mock('./utils/sandbox', () => ({
-  getSandboxModule: () => h.module,
-  createSandboxEnv: async () => {
-    if (h.envError) throw h.envError
-    return h.env
-  },
-  createSandboxSpawn: h.sandboxSpawn,
-  createSandboxRunnerSpawn: h.runnerSpawn,
-}))
-
-afterEach(() => {
-  vi.clearAllMocks()
-  h.warnings.length = 0
-  h.envError = undefined
-})
-
-async function setup(options: { enableSandbox?: boolean; module?: boolean; envFails?: boolean } = {}) {
-  const { enableSandbox = true, module = true, envFails = false } = options
-  h.module = module ? { JsSandboxEnv: {} } : undefined
-  h.envError = envFails ? new Error('bwrap missing') : undefined
-  const middlewares: any[] = []
-  const support: any[] = []
-  const launchService = {
-    registerMiddleware: (m: any) => middlewares.push(m),
-    registerSandboxSupport: (fn: any) => support.push(fn),
-  }
-  const app = {
-    platform: { os: 'linux' },
-    getLogger: () => ({ log: vi.fn(), warn: (msg: unknown) => h.warnings.push(String(msg)) }),
-    registry: {
-      get: async (key: symbol) => key === kSettings ? { enableSandbox } : launchService,
-    },
-  }
-  await pluginSandbox(app as any, {} as any)
-  // The plugin registers through `registry.get(LaunchService).then(...)`.
-  await new Promise((resolve) => setTimeout(resolve, 0))
-  return { middlewares, support }
+async function setup() {
+  await pluginSandbox({ platform: { os: 'linux' }, getLogger: () => ({ warn: vi.fn() }) } as any, {} as any)
+  return h.register.mock.calls[0]![1]
 }
-
-function createInput(overrides: Partial<LaunchOptions> = {}): LaunchOptions {
-  return {
-    version: '1.20.1',
-    gameDirectory: '/game',
-    user: {} as any,
-    java: '/java/bin/java',
-    prependCommand: '',
-    ...overrides,
-  } as LaunchOptions
-}
-
-function createPayload(options: { prepend?: string[]; shell?: boolean; side?: 'client' | 'server' } = {}) {
-  const { prepend, shell = false, side = 'client' } = options
-  return {
-    side,
-    options: {
-      gamePath: '/game',
-      resourcePath: '/res',
-      javaPath: '/java/bin/java',
-      prependCommand: prepend,
-      extraExecOption: { shell },
-    },
-  } as any
-}
-
-test('returns available when the sandbox setting is disabled and leaves launches untouched', async () => {
-  const { middlewares, support } = await setup({ enableSandbox: false })
-  await expect(support[0](createInput({ prependCommand: 'gamemoderun' }))).resolves.toEqual({ available: true })
-  const payload = createPayload({ prepend: ['gamemoderun'], shell: true })
-  await middlewares[0].onBeforeLaunch(createInput({ prependCommand: 'gamemoderun' }), payload, {})
-  expect(payload.options.spawn).toBeUndefined()
-  expect(h.sandboxSpawn).not.toHaveBeenCalled()
-  expect(h.runnerSpawn).not.toHaveBeenCalled()
+test('module and prepend limitations are explicit; neither creates a raw spawn', async () => {
+  const inspect = await setup()
+  await expect(inspect({})).resolves.toBe('module-missing')
+  await expect(inspect({ prependCommand: 'tool --option' })).resolves.toBe('unsupported-launch')
+  expect(h.spawn).not.toHaveBeenCalled()
 })
-
-test('reports module-missing and refuses a silent unsandboxed launch without confirmation', async () => {
-  const { middlewares, support } = await setup({ module: false })
-  await expect(support[0](createInput())).resolves.toEqual({ available: false, reason: 'module-missing' })
-  await expect(middlewares[0].onBeforeLaunch(createInput(), createPayload(), {})).rejects.toMatchObject({
-    exception: { type: 'launchSandboxUnavailable', reason: 'module-missing' },
-  })
-
-  const payload = createPayload()
-  await middlewares[0].onBeforeLaunch(createInput({ allowUnsandboxed: true }), payload, {})
-  expect(payload.options.spawn).toBeUndefined()
-  expect(payload.options.extraExecOption.shell).toBe(false)
-})
-
-test('reports init-failed when creating the sandbox environment throws', async () => {
-  const { support } = await setup({ envFails: true })
-  await expect(support[0](createInput())).resolves.toEqual({ available: false, reason: 'init-failed' })
-})
-
-test('runs the java process directly inside the sandbox without a prepend command', async () => {
-  const { middlewares } = await setup()
-  const payload = createPayload()
-  await middlewares[0].onBeforeLaunch(createInput(), payload, {})
-
-  expect(h.sandboxSpawn).toHaveBeenCalledWith(h.env, expect.objectContaining({
-    gamePath: '/game',
-    resourcePath: '/res',
-    javaPath: '/java/bin/java',
-    readOnlyPaths: ['/java'],
-  }))
-  expect(payload.options.spawn).toBe('sandbox-spawn')
-  expect(payload.options.extraExecOption.shell).toBe(false)
-})
-
-test('runs an instance-level prepend command inside the sandbox', async () => {
-  const { middlewares } = await setup()
-  const payload = createPayload({ prepend: ['gamemoderun', 'mangohud'], shell: true })
-  await middlewares[0].onBeforeLaunch(
-    createInput({ prependCommand: 'gamemoderun mangohud', prependCommandSource: 'instance' }),
-    payload,
-    {},
-  )
-
-  expect(h.sandboxSpawn).toHaveBeenCalledWith(h.env, expect.objectContaining({
-    gamePath: '/game',
-    javaPath: '/java/bin/java',
-    isJvm: false,
-    javaArgIndex: 1,
-  }))
-  expect(h.runnerSpawn).not.toHaveBeenCalled()
-  expect(payload.options.spawn).toBe('sandbox-spawn')
-  expect(payload.options.extraExecOption.shell).toBe(false)
-})
-
-test('defaults an unknown prepend source to inside the sandbox', async () => {
-  const { middlewares } = await setup()
-  const payload = createPayload({ prepend: ['gamemoderun'], shell: true })
-  await middlewares[0].onBeforeLaunch(createInput({ prependCommand: 'gamemoderun' }), payload, {})
-
-  expect(h.sandboxSpawn).toHaveBeenCalled()
-  expect(h.runnerSpawn).not.toHaveBeenCalled()
-})
-
-test('runs a settings-level prepend command outside the sandbox with the runner', async () => {
-  const { middlewares } = await setup()
-  const payload = createPayload({ prepend: ['gamemoderun', 'mangohud'], shell: true })
-  await middlewares[0].onBeforeLaunch(
-    createInput({ prependCommand: 'gamemoderun mangohud', prependCommandSource: 'settings' }),
-    payload,
-    {},
-  )
-
-  expect(h.runnerSpawn).toHaveBeenCalledWith(expect.objectContaining({
-    gamePath: '/game',
-    resourcePath: '/res',
-    javaPath: '/java/bin/java',
-    readOnlyPaths: ['/java'],
-  }), 2)
-  expect(h.sandboxSpawn).not.toHaveBeenCalled()
-  expect(payload.options.spawn).toBe('runner-spawn')
-  expect(payload.options.extraExecOption.shell).toBe(false)
-})
-
-test('ignores server launches', async () => {
-  const { middlewares } = await setup()
-  const payload = createPayload({ side: 'server' })
-  await middlewares[0].onBeforeLaunch(createInput(), payload, {})
-  expect(h.sandboxSpawn).not.toHaveBeenCalled()
-  expect(h.runnerSpawn).not.toHaveBeenCalled()
+test('preserves the original direct Java sandbox and retries transient native initialization failures', async () => {
+  const create = vi.fn().mockRejectedValueOnce(Error('unavailable')).mockResolvedValue({ native: true })
+  h.mod.mockReturnValue({ JsSandboxEnv: { create } })
+  const inspect = await setup()
+  await expect(inspect({})).resolves.toBe('init-failed')
+  const apply = await inspect({ env: { TEST: '1' } })
+  const ops = { javaPath: '/jdk/bin/java', gamePath: '/game', resourcePath: '/data', spawn: undefined }
+  const sandboxed = vi.fn()
+  h.spawn.mockReturnValue(sandboxed)
+  apply(ops)
+  expect(ops.spawn).toBe(sandboxed)
+  expect(h.spawn).toHaveBeenCalledWith({ native: true }, { gamePath: '/game', resourcePath: '/data', javaPath: '/jdk/bin/java', readOnlyPaths: ['/jdk'], extraEnvironment: { TEST: '1' }, useLinuxGameEnvironment: true })
 })

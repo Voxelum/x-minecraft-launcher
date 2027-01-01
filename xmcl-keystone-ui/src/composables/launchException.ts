@@ -59,7 +59,7 @@ export function useLaunchException(
       extraText.value = ''
     } else if (e.type === 'launchSandboxUnavailable') {
       title.value = t('sandboxFallback.title')
-      const reason = e.reason === 'module-missing'
+      const reason = (e.reason === 'module-missing' || e.reason === 'host-unsupported')
         ? t('sandboxFallback.reasonModuleMissing')
         : e.reason === 'init-failed'
           ? t('sandboxFallback.reasonInitFailed')

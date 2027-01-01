@@ -1,11 +1,11 @@
 <template>
   <v-dialog
-    v-model="isShown"
+    :model-value="!!active"
     aria-labelledby="sandbox-fallback-title"
     max-width="480"
     :persistent="true"
   >
-    <v-card>
+    <v-card v-for="prompt in active ? [active] : []" :key="prompt.id">
       <div class="flex items-center gap-3 px-5 pt-5">
         <v-icon color="warning" size="24">shield</v-icon>
         <v-card-title id="sandbox-fallback-title" class="text-base font-bold p-0">
@@ -21,6 +21,7 @@
         </p>
         <p class="mt-2 text-sm">
           {{ reasonText }}
+          <strong class="block break-all">{{ prompt.instance }}</strong>
         </p>
         <p class="mt-3 text-sm font-medium">
           {{ t('sandboxFallback.question') }}
@@ -33,7 +34,7 @@
           variant="text"
           rounded="pill"
           data-testid="sandbox-fallback-cancel"
-          @click="respond(false)"
+          @click="answer(prompt.id, false)"
         >
           {{ t('sandboxFallback.cancel') }}
         </v-btn>
@@ -43,7 +44,7 @@
           rounded="pill"
           class="px-5 font-semibold"
           data-testid="sandbox-fallback-launch"
-          @click="respond(true)"
+          @click="answer(prompt.id, true)"
         >
           {{ t('sandboxFallback.launch') }}
         </v-btn>
@@ -53,31 +54,15 @@
 </template>
 
 <script setup lang="ts">
-import { useDialog } from '@/composables/dialog'
-import { resolveSandboxFallbackPrompt, type SandboxFallbackPromptPayload } from '@/composables/sandboxFallback'
+import { sandboxFallbackQueue } from '@/composables/sandboxFallback'
 
 const { t } = useI18n()
-const activeId = ref<number>()
-const { isShown, parameter, hide } = useDialog<SandboxFallbackPromptPayload>(
-  'sandbox-fallback',
-  (payload) => {
-    activeId.value = payload.id
-  },
-  () => {
-    if (activeId.value !== undefined) resolveSandboxFallbackPrompt(activeId.value, false)
-    activeId.value = undefined
-  },
-)
+const { active, answer, clear } = sandboxFallbackQueue
+onUnmounted(clear)
 const reasonText = computed(() => {
-  const reason = parameter.value?.reason
-  if (reason === 'module-missing') return t('sandboxFallback.reasonModuleMissing')
+  const reason = active.value?.reason
+  if (reason === 'module-missing' || reason === 'host-unsupported') return t('sandboxFallback.reasonModuleMissing')
   if (reason === 'init-failed') return t('sandboxFallback.reasonInitFailed')
   return t('sandboxFallback.reasonUnsupportedLaunch')
 })
-
-function respond(allowUnsandboxed: boolean) {
-  if (activeId.value !== undefined) resolveSandboxFallbackPrompt(activeId.value, allowUnsandboxed)
-  activeId.value = undefined
-  hide()
-}
 </script>
