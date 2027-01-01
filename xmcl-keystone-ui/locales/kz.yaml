@@ -2010,7 +2010,7 @@ setting:
   aboutLauncherNotice: РЕСМИ MINECRAFT ӨНІМІ ЕМЕС. MOJANG НЕМЕСЕ MICROSOFT МАҚҰЛДАМАҒАН ЖӘНЕ ОЛАРМЕН БАЙЛАНЫСЫ ЖОҚ.
   aiAgentApiKeyDescription: OpenAI-мен үйлесімді провайдерді баптаңыз, мысалы OpenAI немесе Claude үшін шлюз. Кілт осы құрылғыда жергілікті сақталады.
   aiAgentApiKeyPlaceholder: OpenAI немесе Claude провайдерінің API кілті
-  aiAgentEndpointPlaceholder: https://api.openai.com/v1/chat/completions
+  aiAgentEndpointPlaceholder: https://api.openai.com/v1
   aiAgentModelPlaceholder: gpt-5.6 немесе claude-sonnet-4-5
   themeStore:
     name: Тақырыптар қоймасы
@@ -2322,9 +2322,11 @@ setting:
   sidebarShowOnlyPinnedHint: Бүйірлік тақтада тек бекітілген инстанстарды көрсету
   aiAgentApiKey: AI Агентінің API кілті
   aiAgentEndpoint: AI Агентінің Endpoint мекенжайы
-  aiAgentEndpointDescription: Chat completions endpoint URL мекенжайы.
+  showAiFeatures: ЖИ мүмкіндіктерін көрсету
+  aiAgentProtocol: API хаттамасы
+  aiAgentEndpointDescription: Негізгі URL немесе соңғы нүктенің толық URL мекенжайы (/v1, /v1/responses, /v1/chat/completions)
   aiAgentModel: AI Агентінің моделі
-  aiAgentModelDescription: Сұрауда жіберілетін модель атауы.
+  aiAgentModelDescription: Сұрауларға арналған модель атауы
   useDesktopBackground: Ағымдағы жұмыс үстелі тұсқағазын пайдалану
   customCss:
     advancedDescription: Өз CSS кодыңызбен іске қосқыштың ағымдағы стилін қайта анықтаңыз.

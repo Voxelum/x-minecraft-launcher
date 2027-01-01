@@ -2224,11 +2224,13 @@ setting:
   agentControlEndpoint: Endpoint
   agentControlEndpointOff: Not listening
   aiAgentEndpoint: AI Agent Endpoint
-  aiAgentEndpointDescription: Chat completions endpoint URL.
-  aiAgentEndpointPlaceholder: https://api.openai.com/v1/chat/completions
+  showAiFeatures: Show AI features
+  aiAgentProtocol: API protocol
+  aiAgentEndpointDescription: Base URL or full endpoint URL (/v1, /v1/responses, /v1/chat/completions)
+  aiAgentEndpointPlaceholder: https://api.openai.com/v1
   aiAgentModelPlaceholder: gpt-5.6 or claude-sonnet-4-5
   aiAgentModel: AI Agent Model
-  aiAgentModelDescription: Model name to send in chat completion requests.
+  aiAgentModelDescription: Model name to use for requests
   apiSets:
     auto: Auto (Determined by network)
     official: Official (Mojang)

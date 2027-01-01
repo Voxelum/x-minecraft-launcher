@@ -48,7 +48,7 @@
     </template>
     <template #placeholder>
       <MarketEmptyPlaceholder>
-        <template #local-action>
+        <template v-if="aiVisible" #local-action>
           <v-btn
             color="primary"
             variant="tonal"
@@ -87,7 +87,7 @@
         <template #local>
           <LinkSharedFolderSetting domain="saves" @changed="revalidate" />
         </template>
-        <template #local-footer>
+        <template v-if="aiVisible" #local-footer>
           <div class="px-1">
             <AgentCreativeEntryCard
               compact
@@ -266,6 +266,7 @@
 </template>
 
 <script lang="ts" setup>
+import { useAiVisible } from '@/composables/aiVisibility'
 import AgentCreativeEntryCard from '@/components/AgentCreativeEntryCard.vue'
 import Hint from '@/components/Hint.vue'
 import MarketBase from '@/components/MarketBase.vue'
@@ -306,6 +307,7 @@ import SaveTargetSelect from './SaveTargetSelect.vue'
 import { kSearchModel } from '@/composables/search'
 import { sort } from '@/composables/sortBy'
 
+const aiVisible = useAiVisible()
 const { path, instance } = injection(kInstance)
 const { error, deleteSave, saves, sharedSaves, revalidate } = injection(kInstanceSave)
 

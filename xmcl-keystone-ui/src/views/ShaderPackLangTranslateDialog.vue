@@ -1,5 +1,6 @@
 <template>
   <v-dialog
+    v-if="aiVisible"
     v-model="isShown"
     :width="720"
     :persistent="busy"
@@ -226,6 +227,7 @@
 </template>
 
 <script setup lang="ts">
+import { useAiVisible } from '@/composables/aiVisibility'
 import { useService } from '@/composables'
 import { useDialog } from '@/composables/dialog'
 import { useShaderLangTranslateAgent } from '@/composables/agent/shaderLangTranslateAgent'
@@ -247,6 +249,7 @@ interface DialogParams {
 
 type Status = 'idle' | 'loading' | 'translating' | 'writing' | 'done'
 
+const aiVisible = useAiVisible()
 const { isShown, hide, parameter } = useDialog<DialogParams>('shaderpack-lang-translate')
 const params = computed(() => parameter.value)
 const service = useService(InstanceShaderPacksServiceKey)

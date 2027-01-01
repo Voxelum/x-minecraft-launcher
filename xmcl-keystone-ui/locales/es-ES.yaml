@@ -2085,11 +2085,13 @@ setting:
   aiAgentApiKeyDescription: Configura un proveedor compatible con OpenAI, como OpenAI o una pasarela para Claude. La clave se almacena localmente en este dispositivo.
   aiAgentApiKeyPlaceholder: Clave API del proveedor de OpenAI o Claude
   aiAgentEndpoint: Endpoint del Agente IA
-  aiAgentEndpointDescription: URL del endpoint de chat completions.
-  aiAgentEndpointPlaceholder: https://api.openai.com/v1/chat/completions
+  showAiFeatures: Mostrar funciones de IA
+  aiAgentProtocol: Protocolo de la API
+  aiAgentEndpointDescription: URL base o URL completa del endpoint (/v1, /v1/responses, /v1/chat/completions)
+  aiAgentEndpointPlaceholder: https://api.openai.com/v1
   aiAgentModelPlaceholder: gpt-5.6 o claude-sonnet-4-5
   aiAgentModel: Modelo del Agente IA
-  aiAgentModelDescription: Nombre del modelo a enviar en las solicitudes de chat completions.
+  aiAgentModelDescription: Nombre del modelo para las solicitudes
   apiSets:
     auto: Automático (Determinado por la red)
     official: Oficial (Mojang)

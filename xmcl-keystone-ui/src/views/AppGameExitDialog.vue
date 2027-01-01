@@ -23,7 +23,7 @@
       </v-toolbar>
 
       <v-card-text class="game-exit-scroll pa-0 grid grid-cols-12 overflow-auto gap-4 !p-4">
-        <div class="col-span-10 min-w-0 flex flex-col gap-2 overflow-auto">
+        <div class="min-w-0 flex flex-col gap-2 overflow-auto" :class="aiVisible ? 'col-span-10' : 'col-span-12'">
           <div
             v-if="data.elyByWarning"
             class="surface-rounded-item mb-4 bg-orange-100 dark:bg-orange-900 p-4 border-s-4 border-orange-500"
@@ -71,6 +71,7 @@
         </div>
 
         <AppCrashAIHint
+          v-if="aiVisible"
           class="col-span-2 min-w-0"
           :useCNAI="useCNAI"
           :getPrompt="getPrompt"
@@ -83,6 +84,7 @@
 </template>
 
 <script lang="ts" setup>
+import { useAiVisible } from '@/composables/aiVisibility'
 import AppCrashAIHint from '@/components/AppCrashAIHint.vue'
 import { useService } from '@/composables'
 import { useDialog } from '@/composables/dialog'
@@ -94,6 +96,7 @@ import { getCrashPrompt, getCrashAgentPrompt, toVirtualInstancePath } from '@/ut
 import { injection } from '@/util/inject'
 import { BaseServiceKey, InstanceLogServiceKey, LaunchServiceKey } from '@xmcl/runtime-api'
 
+const aiVisible = useAiVisible()
 const data = reactive({
   isShown: false,
   log: '',

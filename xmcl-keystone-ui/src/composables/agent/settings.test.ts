@@ -31,6 +31,18 @@ async function setup(endpoint = '') {
 }
 
 describe('Agent URL and key editing', () => {
+  it('infers OpenAI protocols from full paths and preserves the selection for a base URL', async () => {
+    const { settings, service } = await setup()
+    settings.endpoint.value = 'https://proxy.test/openai/v1/responses/'
+    expect(settings.api.value).toBe('openai-responses')
+    settings.endpoint.value = 'https://proxy.test/openai/v1'
+    await settings.flush()
+    expect(service.setProviderSettings).toHaveBeenCalledWith(expect.objectContaining({ api: 'openai-responses' }))
+    settings.api.value = 'openai-responses'
+    settings.endpoint.value = 'https://proxy.test/openai/v1/chat/completions'
+    expect(settings.api.value).toBe('openai-completions')
+  })
+
   it('never saves a pending A key to another custom host B', async () => {
     const { settings, keys } = await setup('https://a.test/v1')
     settings.updateApiKey('key-a')

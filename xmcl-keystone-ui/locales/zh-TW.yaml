@@ -2155,7 +2155,7 @@ setting:
   agentControlEndpointOff: 未在接聽
   aiAgentApiKeyDescription: 配置 OpenAI 相容供應商，例如 OpenAI 或 Claude 閘道。API 金鑰僅儲存在本機裝置。
   aiAgentApiKeyPlaceholder: OpenAI 或 Claude 供應商 API 金鑰
-  aiAgentEndpointPlaceholder: https://api.openai.com/v1/chat/completions
+  aiAgentEndpointPlaceholder: https://api.openai.com/v1
   aiAgentModelPlaceholder: gpt-5.6 或 claude-sonnet-4-5
   themeStore:
     name: 主題庫
@@ -2493,9 +2493,11 @@ setting:
   aiAgentBuiltin: 內置
   aiAgentCustom: 自定义
   aiAgentEndpoint: AI Agent Endpoint
-  aiAgentEndpointDescription: 聊天补全（chat completions）的 Endpoint 地址。
+  showAiFeatures: 顯示 AI 功能
+  aiAgentProtocol: API 通訊協定
+  aiAgentEndpointDescription: 輸入基底網址或完整端點網址 (/v1, /v1/responses, /v1/chat/completions)
   aiAgentModel: AI Agent 模型
-  aiAgentModelDescription: 请求聊天补全時使用的模型名。
+  aiAgentModelDescription: 請求使用的模型名稱
   useDesktopBackground: 使用当前桌面桌布
   appImageUpdateMode: AppImage 更新管理方式
   appImageExternalMode: 外部管理器 / 手動替換（預設）

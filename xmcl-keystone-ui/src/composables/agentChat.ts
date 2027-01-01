@@ -1,4 +1,5 @@
 import { computed, onMounted, onScopeDispose, onUnmounted, ref, reactive, type Ref } from 'vue'
+import { useAiVisible } from '@/composables/aiVisibility'
 import { useAgentConfirmation } from './agent/confirm'
 import { useAgentSettings } from './agent/settings'
 import { useOmniDialog } from './omniDialog'
@@ -48,9 +49,11 @@ export function useAgentChatStatus() {
 
 /** Open the agent chat, optionally prefilling the input and/or selecting the CSS assistant. */
 export function useAgentChatOpen() {
+  const aiVisible = useAiVisible()
   const status = useAgentChatStatus()
   const surface = useOmniDialog()
   function open(options?: { prompt?: string; kind?: 'common' | 'css' }) {
+    if (!aiVisible.value) return
     pendingAgentKind.value = options?.kind ?? 'common'
     if (options?.prompt) surface.agentInput.value = options.prompt
     status.shown.value = true

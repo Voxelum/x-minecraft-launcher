@@ -127,6 +127,7 @@
           <SettingNetwork />
         </section>
         <section
+          v-if="aiVisible"
           id="agent-control"
           class="mb-8 scroll-target"
           role="region"
@@ -179,6 +180,7 @@ import { ref, computed, nextTick, onMounted, onUnmounted, provide, watch } from 
 import { useI18n } from 'vue-i18n'
 import SettingUpdateInfoDialog from './SettingUpdateInfoDialog.vue'
 import SettingUpdate from './SettingUpdate.vue'
+import { useAiVisible } from '@/composables/aiVisibility'
 import SettingGeneral from './SettingGeneral.vue'
 import SettingMigrationDialog from './SettingMigrationDialog.vue'
 import SettingGlobal from './SettingGlobal.vue'
@@ -237,7 +239,8 @@ const activeSectionIndex = ref(0)
 const scrollContainer = ref<HTMLElement | null>(null)
 const sidebarContainer = ref<any>(null)
 
-const sections = [
+const aiVisible = useAiVisible()
+const sections = computed(() => [
   { id: 'general', title: 'setting.general', icon: 'tune' },
   { id: 'appearance', title: 'setting.appearance', icon: 'palette' },
   { id: 'global', title: 'setting.globalSetting', icon: 'videogame_asset' },
@@ -246,7 +249,9 @@ const sections = [
   { id: 'agent-control', title: 'setting.agentControl', icon: 'hub' },
   { id: 'backup', title: 'backup.title', icon: 'archive' },
   { id: 'about', title: 'setting.about', icon: 'info' },
-]
+].filter(section => aiVisible.value || section.id !== 'agent-control'))
+
+watch(aiVisible, updateActiveSection, { flush: 'post' })
 
 async function revealRouteTarget() {
   if (route.query.target !== 'agent') return
@@ -283,7 +288,7 @@ function scrollTo(id: string) {
 
 function scrollSidebarToActiveItem() {
   const sidebar = getSidebarElement()
-  const item = sections[activeSectionIndex.value]
+  const item = sections.value[activeSectionIndex.value]
 
   if (!sidebar || !item) return
 
@@ -311,8 +316,8 @@ function updateActiveSection() {
 
   let sectionIndex = 0
 
-  for (let i = sections.length - 1; i >= 0; i--) {
-    const element = document.getElementById(sections[i].id)
+  for (let i = sections.value.length - 1; i >= 0; i--) {
+    const element = document.getElementById(sections.value[i].id)
 
     if (element && element.getBoundingClientRect().top <= threshold) {
       sectionIndex = i
@@ -333,7 +338,7 @@ function onScrollEnd() {
 }
 
 function onTabChange(index: number) {
-  const section = sections[index]
+  const section = sections.value[index]
   if (section) scrollTo(section.id)
 }
 

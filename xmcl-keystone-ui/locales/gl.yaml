@@ -2012,7 +2012,7 @@ setting:
   aboutLauncherNotice: NON É UN PRODUTO OFICIAL DE MINECRAFT. NON ESTÁ APROBADO POR MOJANG OU MICROSOFT NIN ASOCIADO CON ELES.
   aiAgentApiKeyDescription: Configureer een OpenAI-compatibele provider, zoals OpenAI of een gateway voor Claude. De sleutel wordt lokaal op dit apparaat opgeslagen.
   aiAgentApiKeyPlaceholder: API-sleutel van OpenAI- of Claude-provider
-  aiAgentEndpointPlaceholder: https://api.openai.com/v1/chat/completions
+  aiAgentEndpointPlaceholder: https://api.openai.com/v1
   aiAgentModelPlaceholder: gpt-5.6 of claude-sonnet-4-5
   themeStore:
     name: Almacén de temas
@@ -2341,9 +2341,11 @@ setting:
   useDesktopBackground: Empregar o fondo de pantalla actual do escritorio
   aiAgentApiKey: Chave de API do Axente de IA
   aiAgentEndpoint: Punto de conexión do Axente de IA
-  aiAgentEndpointDescription: URL do punto de conexión de completado de chat.
+  showAiFeatures: Amosar funcións de IA
+  aiAgentProtocol: Protocolo da API
+  aiAgentEndpointDescription: URL base ou URL completo do punto de acceso (/v1, /v1/responses, /v1/chat/completions)
   aiAgentModel: Modelo do Axente de IA
-  aiAgentModelDescription: Nome do modelo que se enviará nas solicitudes de completado de chat.
+  aiAgentModelDescription: Nome do modelo para as solicitudes
   customCss:
     advancedDescription: Sobreescribe o estilo actual do iniciador co teu propio CSS.
     assistantHint: Describe o aspecto que queres e eu escribirei o CSS por ti.

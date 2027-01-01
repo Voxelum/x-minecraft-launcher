@@ -348,6 +348,7 @@ const {
 
 const {
   catalog,
+  isItemAvailable,
   agentRunningInBackground,
   agentConfirmationPending,
   hasUpdateBadge,
@@ -386,19 +387,19 @@ const navigationAriaLabel = 'Sidebar navigation'
 
 const visibleTopItems = computed<SidebarItemMeta[]>(() =>
   topItems.value
-    .filter(id => isItemVisible(id) && Boolean(catalog[id]))
+    .filter(id => isItemAvailable(id) && isItemVisible(id) && Boolean(catalog[id]))
     .map(id => catalog[id]),
 )
 
 const visibleMiddleItems = computed<SidebarItemMeta[]>(() =>
   middleItems.value
-    .filter(id => isItemVisible(id) && Boolean(catalog[id]))
+    .filter(id => isItemAvailable(id) && isItemVisible(id) && Boolean(catalog[id]))
     .map(id => catalog[id]),
 )
 
 const visibleBottomItems = computed<SidebarItemMeta[]>(() =>
   bottomItems.value
-    .filter(id => isItemVisible(id) && Boolean(catalog[id]))
+    .filter(id => isItemAvailable(id) && isItemVisible(id) && Boolean(catalog[id]))
     .map(id => catalog[id]),
 )
 

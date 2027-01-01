@@ -624,7 +624,7 @@ const {
   resetSidebarSettings,
 } = useInjectSidebarSettings()
 
-const { catalog } = useSidebarItemCatalog()
+const { catalog, isItemAvailable } = useSidebarItemCatalog()
 
 const {
   dragOverId,
@@ -748,9 +748,9 @@ const notchSliders = computed<SliderEntry[]>(() => {
 })
 
 const itemSections = computed<Array<{ key: SidebarSection; title: string; items: SidebarItemId[] }>>(() => [
-  { key: 'top', title: t('setting.sidebarSectionTop'), items: topItems.value },
-  { key: 'middle', title: t('setting.sidebarTabTools'), items: middleItems.value },
-  { key: 'bottom', title: t('setting.sidebarSectionBottom'), items: bottomItems.value },
+  { key: 'top', title: t('setting.sidebarSectionTop'), items: topItems.value.filter(isItemAvailable) },
+  { key: 'middle', title: t('setting.sidebarTabTools'), items: middleItems.value.filter(isItemAvailable) },
+  { key: 'bottom', title: t('setting.sidebarSectionBottom'), items: bottomItems.value.filter(isItemAvailable) },
 ])
 
 const toolCategories = computed<Array<{ key: 'all' | SidebarItemCategory; label: string }>>(() => [
@@ -763,7 +763,7 @@ const filteredTools = computed(() => {
   const query = toolSearch.value.trim().toLowerCase()
   return EXTRA_SIDEBAR_TOOLS.filter((id) => {
     const meta = catalog[id]
-    if (!meta) return false
+    if (!meta || !isItemAvailable(id)) return false
     if (toolCategory.value !== 'all' && meta.category !== toolCategory.value) return false
     if (query && !meta.label().toLowerCase().includes(query)) return false
     return true

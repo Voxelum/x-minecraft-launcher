@@ -1508,11 +1508,13 @@ setting:
   aiAgentApiKeyDescription: Настройте OpenAI-совместимого провайдера, например OpenAI или gateway для Claude. Ключ хранится локально на этом устройстве.
   aiAgentApiKeyPlaceholder: API-ключ провайдера OpenAI или Claude
   aiAgentEndpoint: Endpoint AI Agent
-  aiAgentEndpointDescription: URL endpoint для chat completions.
-  aiAgentEndpointPlaceholder: https://api.openai.com/v1/chat/completions
+  showAiFeatures: Показывать функции ИИ
+  aiAgentProtocol: Протокол API
+  aiAgentEndpointDescription: Базовый URL или полный адрес конечной точки (/v1, /v1/responses, /v1/chat/completions)
+  aiAgentEndpointPlaceholder: https://api.openai.com/v1
   aiAgentModelPlaceholder: gpt-5.6 или claude-sonnet-4-5
   aiAgentModel: Модель AI Agent
-  aiAgentModelDescription: Имя модели для запросов chat completion.
+  aiAgentModelDescription: Имя модели для запросов
   apiSets:
     auto: Автоматически (определяется сетью)
     official: Официальный (Mojang)

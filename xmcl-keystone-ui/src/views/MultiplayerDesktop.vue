@@ -136,7 +136,7 @@
             class="rail-trial mt-3"
           >
             <div class="text-caption font-weight-medium">Together Home</div>
-            <div class="mt-0.5 text-caption text-medium-emphasis">
+            <div v-if="aiVisible" class="mt-0.5 text-caption text-medium-emphasis">
               {{ t('multiplayer.planDescription') }}
             </div>
             <v-btn
@@ -390,6 +390,7 @@
 
         <!-- Quick AI Diagnostics Strip for Together Home P2P -->
         <div
+          v-if="aiVisible"
           class="mt-3 flex flex-wrap items-center gap-1.5"
           data-testid="p2p-quick-diagnostics"
         >
@@ -818,6 +819,7 @@
 </template>
 
 <script lang="ts" setup>
+import { useAiVisible } from '@/composables/aiVisibility'
 import Hint from '@/components/Hint.vue'
 import { useTutorial } from '@/composables/tutorial'
 import PlayerAvatar from '@/components/PlayerAvatar.vue'
@@ -883,6 +885,7 @@ type MultiplayerSection =
   | 'shared-profiles'
   | 'billing'
 
+const aiVisible = useAiVisible()
 const SECTION_ORDER: readonly MultiplayerSection[] = [
   'connections',
   'dedicated-servers',

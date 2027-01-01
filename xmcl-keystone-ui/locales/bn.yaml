@@ -2127,11 +2127,13 @@ setting:
   aiAgentApiKeyDescription: OpenAI-সামঞ্জস্যপূর্ণ প্রোভাইডার কনফিগার করুন, যেমন OpenAI অথবা Claude-এর জন্য একটি গেটওয়ে। কীটি এই ডিভাইসে স্থানীয়ভাবে সংরক্ষিত থাকে।
   aiAgentApiKeyPlaceholder: OpenAI বা Claude প্রোভাইডারের API কী
   aiAgentEndpoint: এআই এজেন্ট এন্ডপয়েন্ট (AI Agent Endpoint)
-  aiAgentEndpointDescription: চ্যাট সমাপ্তির এন্ডপয়েন্ট ইউআরএল (Endpoint URL)।
-  aiAgentEndpointPlaceholder: https://api.openai.com/v1/chat/completions
+  showAiFeatures: এআই ফিচার দেখান
+  aiAgentProtocol: API প্রোটোকল
+  aiAgentEndpointDescription: বেস URL বা সম্পূর্ণ এন্ডপয়েন্ট URL (/v1, /v1/responses, /v1/chat/completions)
+  aiAgentEndpointPlaceholder: https://api.openai.com/v1
   aiAgentModelPlaceholder: gpt-5.6 বা claude-sonnet-4-5
   aiAgentModel: এআই এজেন্ট মডেল
-  aiAgentModelDescription: চ্যাট সমাপ্তির অনুরোধে পাঠানোর জন্য মডেলের নাম।
+  aiAgentModelDescription: অনুরোধে ব্যবহৃত মডেলের নাম
   apiSets:
     auto: স্বয়ংক্রিয় (নেটওয়ার্ক দ্বারা নির্ধারিত)
     official: অফিসিয়াল (Mojang)

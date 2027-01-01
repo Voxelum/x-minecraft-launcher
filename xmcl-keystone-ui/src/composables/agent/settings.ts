@@ -150,6 +150,10 @@ export function createAgentSettings(service: AgentService, xmclAccountService: X
   watch(endpoint, (value, previous) => {
     if (!loaded.value || syncingFromBackend || value.trim() === previous.trim()) return
     revision += 1
+    // Full OpenAI endpoints specify their wire format. A base URL leaves the selector alone.
+    const target = value.trim().replace(/\/+$/, '')
+    if (/\/responses$/i.test(target)) api.value = 'openai-responses'
+    else if (/\/chat\/completions$/i.test(target)) api.value = 'openai-completions'
     // An unbound key typed before the URL remains a draft until a valid save.
     // Every other URL change clears the input, including custom host A -> B.
     if (pendingKey?.endpoint !== undefined || !pendingKey) {

@@ -108,6 +108,13 @@ describe('resolveAgentProviderRequestUrl', () => {
     ).toBe('https://api.openai.com/v1/responses')
   })
 
+  test('switches OpenAI protocols without losing a custom path prefix', () => {
+    expect(resolveAgentProviderRequestUrl('https://example.com/proxy/v1/chat/completions', '/v1/responses', 'openai-responses').pathname)
+      .toBe('/proxy/v1/responses')
+    expect(resolveAgentProviderRequestUrl('https://example.com/proxy/v1/responses', '/v1/chat/completions', 'openai-completions').pathname)
+      .toBe('/proxy/v1/chat/completions')
+  })
+
   test('resolves Anthropic messages API path', () => {
     expect(
       resolveAgentProviderRequestUrl('https://api.anthropic.com/v1', '/v1/messages', 'anthropic-messages').toString(),

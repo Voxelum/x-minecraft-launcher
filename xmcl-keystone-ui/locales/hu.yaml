@@ -2055,7 +2055,7 @@ setting:
   aboutLauncherNotice: NEM HIVATALOS MINECRAFT TERMÉK. NEM HAGYTA JÓVÁ A MOJANG VAGY A MICROSOFT, ÉS NEM KAPCSOLÓDIK HOZZÁJUK.
   aiAgentApiKeyDescription: Állítson be OpenAI-kompatibilis szolgáltatót, például OpenAI-t vagy Claude-hoz használható átjárót. A kulcs helyileg, ezen az eszközön lesz tárolva.
   aiAgentApiKeyPlaceholder: Illeszd be az API-kulcsot…
-  aiAgentEndpointPlaceholder: https://api.openai.com/v1/chat/completions
+  aiAgentEndpointPlaceholder: https://api.openai.com/v1
   aiAgentModelPlaceholder: gpt-5.6 vagy claude-sonnet-4-5
   themeStore:
     name: Téma tár
@@ -2402,8 +2402,10 @@ setting:
   aiAgentApiKeySaved: Mentve
   aiAgentApiKeyStored: Kulcs elmentve — írj a cseréhez
   aiAgentBuiltin: Beépített
-  aiAgentEndpointDescription: Chat completions végpont URL címe.
-  aiAgentModelDescription: A chat completion kérésekben küldendő modell neve.
+  showAiFeatures: MI-funkciók megjelenítése
+  aiAgentProtocol: API-protokoll
+  aiAgentEndpointDescription: Alap URL vagy a végpont teljes URL-je (/v1, /v1/responses, /v1/chat/completions)
+  aiAgentModelDescription: A kérésekhez használt modell neve
   useDesktopBackground: Jelenlegi asztali háttérkép használata
   devModeLabel: Fejlesztői mód
   livePreview: Élő előnézet

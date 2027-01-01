@@ -2095,7 +2095,7 @@ setting:
   aboutLauncherNotice: MINECRAFT の公式製品ではありません。MOJANG または MICROSOFT によって承認されたものではなく、関連もありません。
   aiAgentApiKeyDescription: OpenAI や Claude 用ゲートウェイなど、OpenAI 互換プロバイダーを設定します。キーはこのデバイスにローカル保存されます。
   aiAgentApiKeyPlaceholder: OpenAI または Claude プロバイダーの API キー
-  aiAgentEndpointPlaceholder: https://api.openai.com/v1/chat/completions
+  aiAgentEndpointPlaceholder: https://api.openai.com/v1
   aiAgentModelPlaceholder: gpt-5.6 または claude-sonnet-4-5
   themeStore:
     name: テーマストア
@@ -2411,9 +2411,11 @@ setting:
     failed: 背景画像の設定に失敗しました
   aiAgentApiKey: AIエージェント APIキー
   aiAgentEndpoint: AIエージェント エンドポイント
-  aiAgentEndpointDescription: Chat completionsのエンドポイントURL。
+  showAiFeatures: AI 機能を表示
+  aiAgentProtocol: API プロトコル
+  aiAgentEndpointDescription: ベース URL または完全なエンドポイント URL (/v1, /v1/responses, /v1/chat/completions)
   aiAgentModel: AIエージェント モデル
-  aiAgentModelDescription: Chat completionsリクエストで送信するモデル名。
+  aiAgentModelDescription: リクエストに使用するモデル名
   useDesktopBackground: 現在のデスクトップ壁紙を使用
   customCss:
     advancedDescription: 独自のCSSでランチャーの現在のスタイルを上書きします。

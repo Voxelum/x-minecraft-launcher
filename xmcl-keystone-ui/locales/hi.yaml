@@ -2127,11 +2127,13 @@ setting:
   aiAgentApiKeyDescription: OpenAI-संगत प्रदाता कॉन्फ़िगर करें, जैसे OpenAI या Claude के लिए कोई गेटवे। कुंजी इस डिवाइस पर स्थानीय रूप से संग्रहीत रहती है।
   aiAgentApiKeyPlaceholder: OpenAI या Claude प्रदाता की API कुंजी
   aiAgentEndpoint: AI एजेंट एंडपॉइंट
-  aiAgentEndpointDescription: चैट कम्पलीशन एंडपॉइंट URL।
-  aiAgentEndpointPlaceholder: https://api.openai.com/v1/chat/completions
+  showAiFeatures: AI सुविधाएँ दिखाएँ
+  aiAgentProtocol: API प्रोटोकॉल
+  aiAgentEndpointDescription: बेस URL या पूरा एंडपॉइंट URL (/v1, /v1/responses, /v1/chat/completions)
+  aiAgentEndpointPlaceholder: https://api.openai.com/v1
   aiAgentModelPlaceholder: gpt-5.6 या claude-sonnet-4-5
   aiAgentModel: AI एजेंट मॉडल
-  aiAgentModelDescription: चैट कम्पलीशन अनुरोधों में भेजने के लिए मॉडल नाम।
+  aiAgentModelDescription: अनुरोधों के लिए मॉडल का नाम
   apiSets:
     auto: स्वचालित (नेटवर्क द्वारा निर्धारित)
     official: आधिकारिक (Mojang)

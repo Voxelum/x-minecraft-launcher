@@ -297,7 +297,7 @@
           </div>
         </div>
 
-        <template v-if="aiEscalationsAllowance && aiEscalationsAllowance.included > 0">
+        <template v-if="aiVisible && aiEscalationsAllowance && aiEscalationsAllowance.included > 0">
           <v-divider />
           <div
             class="flex flex-wrap items-center justify-between gap-4 pa-5"
@@ -347,6 +347,7 @@
 </template>
 
 <script lang="ts" setup>
+import { useAiVisible } from '@/composables/aiVisibility'
 import { kSurfaceTokens } from '@/composables/surfaceTokens'
 import { extractDedicatedErrorCode, formatDedicatedMoney } from '@/util/dedicatedRental'
 import { getErrorMessage } from '@/util/error'
@@ -359,6 +360,7 @@ import type {
   XmclTogetherOverview,
 } from '@xmcl/runtime-api'
 
+const aiVisible = useAiVisible()
 const tokens = injection(kSurfaceTokens)
 
 const emit = defineEmits<{

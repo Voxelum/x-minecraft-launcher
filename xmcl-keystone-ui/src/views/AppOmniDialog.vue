@@ -48,6 +48,7 @@
 
         <div class="omni-mode-controls">
           <v-btn-toggle
+            v-if="agentEnabled"
             v-model="mode"
             density="compact"
             variant="outlined"
@@ -141,6 +142,7 @@ function onInputKeydown(event: KeyboardEvent) {
     return
   }
   if (event.altKey && event.key === 'Enter') {
+    if (!props.agentEnabled) return
     event.preventDefault()
     commandPanel.value?.askAi()
     return
@@ -161,7 +163,10 @@ function onInputKeydown(event: KeyboardEvent) {
 watch(
   () => props.agentEnabled,
   (enabled) => {
-    if (!enabled && mode.value === 'agent') close()
+    if (!enabled && mode.value === 'agent') {
+      if (shown.value) close()
+      mode.value = 'command'
+    }
   },
 )
 

@@ -357,7 +357,7 @@
   >
     <template #action>
       <v-btn
-        v-if="!props.instancePath && developerMode"
+        v-if="aiVisible && !props.instancePath && developerMode"
         variant="outlined"
         size="small"
         class="mr-2"
@@ -508,6 +508,7 @@
 </template>
 
 <script lang="ts" setup>
+import { useAiVisible } from '@/composables/aiVisibility'
 import AgentAvatar from '@/components/AgentAvatar.vue'
 import CustomCssEditor from '@/components/CustomCssEditor.vue'
 import SettingItem from '@/components/SettingItem.vue'
@@ -637,6 +638,7 @@ watch(backgroundType, (type) => {
 const globalCustomCss = injection(kCustomCss)
 const instanceThemeCtx = injection(kInstanceTheme)
 const { state: settingsState } = injection(kSettingsState)
+const aiVisible = useAiVisible()
 const developerMode = computed(() => settingsState.value?.developerMode ?? false)
 const { open: openAgentChat } = useAgentChatOpen()
 

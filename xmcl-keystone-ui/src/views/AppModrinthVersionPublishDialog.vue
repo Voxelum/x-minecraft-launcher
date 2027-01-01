@@ -35,7 +35,7 @@
         <v-select v-model="profile" :items="profileOptions" :label="t('modpack.publishProfile')" variant="outlined" density="compact" hide-details />
         <div class="flex items-center justify-between">
           <span class="text-body-2 opacity-70">{{ t('modpack.publishChangelog') }}</span>
-          <v-btn data-testid="modrinth-version-changelog-generate" size="small" variant="text" :loading="generatingChangelog" @click="generateChangelog">
+          <v-btn v-if="aiVisible" data-testid="modrinth-version-changelog-generate" size="small" variant="text" :loading="generatingChangelog" @click="generateChangelog">
             <template #prepend>
               <AgentAvatar variant="mono" :state="generatingChangelog ? 'working' : 'static'" :size="16" />
             </template>
@@ -63,6 +63,7 @@
 </template>
 
 <script setup lang="ts">
+import { useAiVisible } from '@/composables/aiVisibility'
 import AgentAvatar from '@/components/AgentAvatar.vue'
 import { useService } from '@/composables'
 import { useDialog } from '@/composables/dialog'
@@ -75,6 +76,7 @@ import { getErrorMessage } from '@/util/error'
 import { ModpackServiceKey } from '@xmcl/runtime-api'
 import { inc, valid as validSemver } from 'semver'
 
+const aiVisible = useAiVisible()
 const { t } = useI18n()
 const { isShown, parameter, hide } = useDialog(ModrinthVersionPublishDialogKey)
 const { publishModrinth, submitModrinthVersion, previewModrinthLinkage, previewModrinthChangelogContext } = useService(ModpackServiceKey)

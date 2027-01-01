@@ -39,6 +39,7 @@
             {{ t('userSkin.libraryTitle') }}
           </v-btn>
           <v-btn
+            v-if="aiVisible"
             variant="text"
             size="small"
             block
@@ -325,6 +326,7 @@
 </template>
 
 <script lang="ts" setup>
+import { useAiVisible } from '@/composables/aiVisibility'
 import MinecraftFriendRow from '@/components/MinecraftFriendRow.vue'
 import PlayerCape from '@/components/PlayerCape.vue'
 import UserAccountSwitcher from '@/components/UserAccountSwitcher.vue'
@@ -343,6 +345,7 @@ import { MinecraftFriendsServiceKey } from '@xmcl/runtime-api'
 import type { MinecraftFriend } from '@xmcl/runtime-api'
 import { useId } from 'vue'
 
+const aiVisible = useAiVisible()
 const { t } = useI18n()
 
 const { userProfile, gameProfile } = injection(kUserContext)
