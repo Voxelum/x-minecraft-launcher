@@ -240,6 +240,8 @@ export interface SandboxSpawnContext {
    */
   extraEnvironment?: Record<string, string>
   useLinuxGameEnvironment?: boolean
+  /** Frozen command prefix resolved during admission, before any pre-launch side effects. */
+  prepend?: readonly string[]
 }
 
 const DEFAULT_PASSTHROUGH_ENV = [
@@ -348,6 +350,13 @@ export function createSandboxSpawn(
       const prefix = redirectedPrefixes.find((p) => arg.startsWith(p))
       return prefix ? `${prefix}${sandboxTmpDir}` : arg
     })
+    // The JVM receives the same temp policy with or without a wrapper. Never rewrite wrapper args.
+    const prepend = ctx.prepend
+    const wrapped = prepend && prepend.length > 0
+    const executable = wrapped ? prepend[0] : command
+    const nativeArgs = wrapped
+      ? [...prepend.slice(1), command, `-Djava.io.tmpdir=${sandboxTmpDir}`, ...rewrittenArgs]
+      : rewrittenArgs
 
     const cwd = typeof options?.cwd === 'string'
       ? options.cwd
@@ -356,14 +365,14 @@ export function createSandboxSpawn(
         : ctx.gamePath
 
     const nativeChild = await env.spawn({
-      executable: command,
-      args: rewrittenArgs,
+      executable,
+      args: nativeArgs,
       ensureDirsExist: [skinsDir, sandboxTmpDir],
       workingDirectory: cwd,
       readOnlyPaths,
       readWritePaths,
       allowNetwork: true,
-      isJvm: true,
+      isJvm: !wrapped,
       dieWithParent: false,
       stdin: 'Pipe',
       stdout: 'Pipe',
