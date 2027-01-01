@@ -21,12 +21,20 @@ import { vSharedTooltip } from '@/directives/sharedTooltip'
 import { getInstanceIcon } from '@/util/favicon'
 import { injection } from '@/util/inject'
 import { useFocus, useLocalStorage } from '@vueuse/core'
+import { kUserContext } from '@/composables/user'
+import { isDemoUserProfile } from '@xmcl/runtime-api'
 import { Instance } from '@xmcl/instance'
 import { Ref, computed, nextTick, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import MeProfilePanel from './MeProfilePanel.vue'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
+const { userProfile } = injection(kUserContext)
+const isCurrentUserDemo = computed(() => isDemoUserProfile(userProfile.value))
+const microsoftLoginGuideUrl = computed(() => {
+  const lang = locale.value.toLowerCase().startsWith('uk') ? 'uk' : 'en'
+  return `https://xmcl.app/${lang}/guide/microsoft-login-issues`
+})
 const { isDark } = injection(kTheme)
 const arrowColor = computed(() => (isDark.value ? 'white' : 'black'))
 const { news } = useMojangNews()
@@ -403,6 +411,39 @@ useTutorial(
     <!-- Right: News + Instances (unchanged content) -->
     <div ref="container" class="my-stuff-page h-full flex-grow overflow-auto min-w-0">
       <div class="classic-container">
+        <div
+          v-if="isCurrentUserDemo"
+          class="w-full mb-5 px-5 py-4 rounded-xl border-2 flex flex-wrap items-center justify-between gap-4 shadow-lg"
+          style="
+            background: rgba(var(--v-theme-warning), 0.18);
+            border-color: rgb(var(--v-theme-warning));
+          "
+          data-testid="me-demo-fullscreen-banner"
+        >
+          <div class="flex flex-col gap-1 flex-1 min-w-[260px]">
+            <div
+              class="flex items-center gap-2 text-base md:text-xl font-black uppercase tracking-wider leading-tight"
+              style="color: rgb(var(--v-theme-warning))"
+            >
+              <v-icon size="24" color="warning" class="shrink-0">warning</v-icon>
+              <span>{{ t('loginError.demoReadGuideBanner') }}</span>
+            </div>
+            <div class="text-sm opacity-90">
+              {{ t('user.demoLoginBody') }}
+            </div>
+          </div>
+          <v-btn
+            color="warning"
+            variant="flat"
+            size="large"
+            class="font-black uppercase tracking-wide rounded-lg shrink-0"
+            :href="microsoftLoginGuideUrl"
+            target="browser"
+          >
+            <v-icon start size="18">menu_book</v-icon>
+            {{ t('loginError.openLoginGuide') }}
+          </v-btn>
+        </div>
         <section v-if="hasAnyNews" class="news-section">
           <div class="section-header">
             <div class="d-flex align-center">

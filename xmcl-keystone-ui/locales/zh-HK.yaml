@@ -1010,6 +1010,9 @@ loginError:
   timeout: 登入超時，請重試或檢查你嘅網絡！
   loginCanceled: 已取消微軟登入。
   xboxErrorGuideHint: 登入遇到問題？查看如何修復 Microsoft 和 Xbox 登入問題。
+  readGuideFirstBanner: "發問前請先閱讀呢份指南！"
+  microsoftLoginHelpCard: "無法登入 Microsoft 帳戶或者一直顯示試玩模式（Demo）？尋求協助前請先閱讀逐步指南。"
+  demoReadGuideBanner: "試玩模式（DEMO）— 發問前請先閱讀指南！"
   openLoginGuide: 如何修復此問題
   openDiscordSupport: 仍需要說明？加入 Discord
 logsCrashes:

@@ -974,6 +974,9 @@ loginError:
   timeout: लॉग इन टाइमआउट। कृपया पुनः प्रयास करें या अपना नेटवर्क जांचें।
   loginCanceled: Microsoft साइन-इन रद्द कर दिया गया था।
   xboxErrorGuideHint: साइन इन करने में समस्या आ रही है? Microsoft और Xbox लॉगिन समस्याओं को ठीक करने का तरीका जानें।
+  readGuideFirstBanner: "मदद मांगने से पहले इस गाइड को पढ़ें!"
+  microsoftLoginHelpCard: "Microsoft में साइन इन नहीं कर पा रहे हैं या डेमो मोड में अटके हैं? सहायता मांगने से पहले चरण-दर-चरण गाइड पढ़ें।"
+  demoReadGuideBanner: "डेमो मोड — पूछने से पहले पहले गाइड पढ़ें!"
   openLoginGuide: इस समस्या को कैसे ठीक करें
   openDiscordSupport: फिर भी मदद चाहिए? हमारे Discord से जुड़ें
 logsCrashes:

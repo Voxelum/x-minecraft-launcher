@@ -974,6 +974,9 @@ loginError:
   timeout: انتهت مهلة تسجيل الدخول. يرجى إعادة المحاولة أو فحص الشبكة.
   loginCanceled: تم إلغاء تسجيل الدخول بحساب Microsoft.
   xboxErrorGuideHint: بتواجه مشكلة في تسجيل الدخول؟ اعرف إزاي تحل مشاكل تسجيل دخول Microsoft و Xbox.
+  readGuideFirstBanner: "اقرأ الدليل ده الأول قبل ما تسأل في الدعم!"
+  microsoftLoginHelpCard: "مش عارف تسجل دخول في Microsoft أو اللعبة بتفتح في وضع الديمو؟ اقرأ الدليل خطوة بخطوة الأول."
+  demoReadGuideBanner: "وضع الديمو — اقرأ الدليل الأول قبل ما تسأل!"
   openLoginGuide: طريقة حل المشكلة دي
   openDiscordSupport: لسه محتاج مساعدة؟ انضم لدسكورد بتاعنا
 logsCrashes:

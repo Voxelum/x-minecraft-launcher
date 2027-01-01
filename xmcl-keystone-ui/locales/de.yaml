@@ -909,6 +909,9 @@ loginError:
   loginXboxNoXboxProfile: Dieses Microsoft-Konto hat noch kein Xbox-Profil. Besuche {url} im Browser, um eins zu erstellen, und versuche es danach erneut.
   loginXboxRegionLocked: Xbox Live ist in dem Land/der Region deines Microsoft-Kontos nicht verfügbar. Bitte ändere das Land/die Region in deinen Microsoft-Kontoeinstellungen und versuche es erneut.
   xboxErrorGuideHint: Probleme bei der Anmeldung? Erfahre, wie du Probleme bei der Microsoft- & Xbox-Anmeldung behebst.
+  readGuideFirstBanner: "LIES ZUERST DIESEN GUIDE, BEVOR DU UM HILFE FRAGST!"
+  microsoftLoginHelpCard: "Probleme bei der Microsoft-Anmeldung oder im Demo-Modus? Lies zuerst die Schritt-für-Schritt-Anleitung."
+  demoReadGuideBanner: "DEMO-MODUS — LIES ZUERST DEN GUIDE, BEVOR DU FRAGST!"
   openLoginGuide: So behebst du dieses Problem
   openDiscordSupport: Brauchst du noch Hilfe? Tritt unserem Discord bei
 logsCrashes:

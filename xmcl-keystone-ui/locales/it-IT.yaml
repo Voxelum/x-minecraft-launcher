@@ -883,6 +883,9 @@ loginError:
   timeout: Timeout di accesso. Riprovare o controllare la connessione di rete.
   loginCanceled: L'accesso Microsoft è stato annullato.
   xboxErrorGuideHint: Problemi di accesso? Scopri come risolvere i problemi di accesso Microsoft e Xbox.
+  readGuideFirstBanner: "LEGGI PRIMA QUESTA GUIDA PRIMA DI CHIEDERE AIUTO!"
+  microsoftLoginHelpCard: "Non riesci ad accedere a Microsoft o sei bloccato in modalità Demo? Leggi la guida passo passo prima di chiedere supporto."
+  demoReadGuideBanner: "MODALITÀ DEMO — LEGGI PRIMA LA GUIDA PRIMA DI CHIEDERE!"
   openLoginGuide: Come risolvere questo problema
   openDiscordSupport: Hai ancora bisogno di aiuto? Unisciti al nostro Discord
   cyrillicNotAllowed: I caratteri cirillici non sono consentiti

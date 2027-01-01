@@ -899,6 +899,9 @@ loginError:
   loginXboxNoXboxProfile: 该微軟帳號還沒有 Xbox 檔案。请在浏覽器中打開 {url} 建立一個 Xbox 檔案后重試。
   loginXboxRegionLocked: Xbox Live 在您帳號所在的国家/地區不可用。请到微軟帳號設定中修改帳號的国家/地區后重試。
   xboxErrorGuideHint: 登入遇到問題？查看如何修復 Microsoft 和 Xbox 登入問題。
+  readGuideFirstBanner: "發問前請先閱讀這份指南！"
+  microsoftLoginHelpCard: "無法登入 Microsoft 帳號或一直停留在試玩模式（Demo）？尋求協助前請先閱讀逐步指南。"
+  demoReadGuideBanner: "試玩模式（DEMO）— 發問前請先閱讀指南！"
   openLoginGuide: 如何修復此問題
   openDiscordSupport: 仍需要說明？加入 Discord
 logsCrashes:

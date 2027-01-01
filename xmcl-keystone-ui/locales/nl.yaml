@@ -872,6 +872,9 @@ loginError:
   loginXboxNoXboxProfile: Dit Microsoft-account heeft nog geen Xbox-profiel. Open {url} in je browser om er een aan te maken en probeer het opnieuw.
   loginXboxRegionLocked: Xbox Live is niet beschikbaar in de regio van je Microsoft-account. Wijzig je land/regio in je Microsoft-accountinstellingen en probeer het opnieuw.
   xboxErrorGuideHint: Problemen met inloggen? Ontdek hoe je inlogproblemen met Microsoft & Xbox oplost.
+  readGuideFirstBanner: "LEES EERST DEZE GIDS VOORDAT JE HULP VRAAGT!"
+  microsoftLoginHelpCard: "Kun je niet inloggen bij Microsoft of zit je vast in de Demomodus? Lees eerst de stapsgewijze gids voordat je om hulp vraagt."
+  demoReadGuideBanner: "DEMOMODUS — LEES EERST DE GIDS VOORDAT JE HET VRAAGT!"
   openLoginGuide: Hoe dit probleem op te lossen
   openDiscordSupport: Nog steeds hulp nodig? Word lid van onze Discord
 logsCrashes:
