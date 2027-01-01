@@ -47,6 +47,7 @@ describe('InstanceService deletion', () => {
     state.instanceAdd({ ...InstanceSchema.parse({ name: 'Test' }), path })
     const logger = { log: vi.fn(), warn: vi.fn(), error: vi.fn() }
     const app = {
+      registry: { get: async () => ({ getGameProcesses: async () => [] }) },
       appDataPath: root,
       minecraftDataPath: root,
       getLogger: () => logger,
@@ -64,6 +65,24 @@ describe('InstanceService deletion', () => {
     vi.spyOn(service, 'initialize').mockResolvedValue(undefined)
     return { path, state, service, logger, app, root }
   }
+
+  it.each(['registry', 'second check', 'EPERM', 'ENOENT', 'rename'])('keeps the instance on %s failure', async (failure) => {
+    const f = await fixture()
+    const error = Object.assign(new Error(failure), { code: failure })
+    if (failure === 'registry') {
+      f.app.registry.get = vi.fn().mockRejectedValue(error)
+    } else if (failure === 'second check') {
+      const getGameProcesses = vi.fn().mockResolvedValueOnce([]).mockRejectedValueOnce(error)
+      f.app.registry.get = async () => ({ getGameProcesses })
+    } else if (failure === 'rename') {
+      await writeFile(join(f.root, 'instances', '.test'), 'occupied')
+    } else {
+      f.app.deletePathToTrashOrRemove = vi.fn().mockRejectedValue(error)
+    }
+    await expect(f.service.deleteInstance(f.path, failure !== 'rename')).rejects.toThrow()
+    expect(await pathExists(join(f.path, 'instance.json'))).toBe(true)
+    expect(f.state.instances.map(i => i.path)).toContain(f.path)
+  })
 
   it('refuses to delete an instance whose game process is still running', async () => {
     const f = await fixture()
@@ -167,12 +186,18 @@ describe('InstanceService deletion', () => {
     expect(await pathExists(f.path)).toBe(false)
   })
 
-  it.each(['ENOENT', 'EPERM'])('preserves the existing tolerated %s behavior with a warning', async (code) => {
+  it.each(['ENOENT', 'EPERM'])('keeps the entry when rm reports %s but the root remains', async (code) => {
     const f = await fixture()
     vi.mocked(rm).mockRejectedValueOnce(Object.assign(new Error('remove failed'), { code, errno: -1 }))
+    await expect(f.service.deleteInstance(f.path)).rejects.toThrow('remove failed')
+    expect(f.state.all[f.path]).toBeDefined()
+  })
+
+  it('forgets an already missing managed directory', async () => {
+    const f = await fixture()
+    await cleanup(f.path, { recursive: true })
     await f.service.deleteInstance(f.path)
     expect(f.state.all[f.path]).toBeUndefined()
-    expect(f.logger.warn).toHaveBeenCalledWith(expect.stringContaining('Fail to remove instance'))
   })
 
   it('waits for removal handlers before deleting files and state', async () => {

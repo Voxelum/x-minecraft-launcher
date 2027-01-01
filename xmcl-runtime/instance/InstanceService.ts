@@ -58,7 +58,7 @@ import { AnyError, isSystemError } from '@xmcl/utils'
 import filenamify from 'filenamify'
 import { fileTypeFromBuffer, fileTypeFromFile } from 'file-type'
 import { constants, existsSync } from 'fs'
-import { access, ensureDir, readFile, readdir, readlink, readJson, rename, rm, stat, writeFile, writeJson } from 'fs-extra'
+import { access, ensureDir, lstat, readFile, readdir, readlink, readJson, rename, rm, stat, writeFile, writeJson } from 'fs-extra'
 import { basename, dirname, extname, isAbsolute, join, relative, resolve, sep } from 'path'
 import { Inject, LauncherAppKey, kGameDataPath, type PathResolver } from '~/app'
 import { ImageStorage, kTasks, Tasks, ZipManager } from '~/infra'
@@ -1054,11 +1054,10 @@ export class InstanceService extends StatefulService<InstanceState> implements I
    */
   async #assertNotRunning(path: string) {
     const registry = this.app.registry
-    if (!registry) return
     const { LaunchService } = await import('~/launch/LaunchService')
-    const launch = await registry.get(LaunchService).catch(() => undefined)
-    const processes = await launch?.getGameProcesses().catch(() => undefined)
-    if (processes?.some((tracked) => tracked.options.gameDirectory === path)) {
+    const launch = await registry.get(LaunchService)
+    const processes = await launch.getGameProcesses()
+    if (processes.some((tracked) => tracked.options.gameDirectory === path)) {
       throw new Error('This instance is still running. Stop it before deleting.')
     }
   }
@@ -1074,7 +1073,18 @@ export class InstanceService extends StatefulService<InstanceState> implements I
     const isManaged = this.isUnderManaged(path)
     const lock = this.mutex.of(LockKey.instanceRemove(path))
     const instanceLock = this.mutex.of(LockKey.instance(path))
-    if (isManaged && (await exists(path))) {
+    // Only a missing root counts as already removed. A nested ENOENT or
+    // an inaccessible directory must not silently drop the instance.
+    const rootMissing = async () => {
+      try {
+        await lstat(path)
+        return false
+      } catch (e) {
+        if (isSystemError(e) && e.code === ENOENT_ERROR) return true
+        throw e
+      }
+    }
+    if (isManaged && !await rootMissing()) {
       await lock.runExclusive(async () => {
         // Reject any install requests currently waiting for the instance
         // lock so they don't start work that we are about to wipe out.
@@ -1137,9 +1147,7 @@ export class InstanceService extends StatefulService<InstanceState> implements I
                 await rm(path, { recursive: true, force: true, maxRetries: 3, retryDelay: 100 })
               })
             } catch (e) {
-              if (isSystemError(e) && (e.code === ENOENT_ERROR || e.code === 'EPERM')) {
-                this.warn(`Fail to remove instance ${path}: ${e}`)
-              } else {
+              if (!isSystemError(e) || e.code !== ENOENT_ERROR || !await rootMissing()) {
                 if (e instanceof Error && e.name === 'Error') {
                   e.name = 'InstanceDeleteError'
                 }
@@ -1150,7 +1158,11 @@ export class InstanceService extends StatefulService<InstanceState> implements I
             // Rename to hidden
             const name = basename(path)
             const newPath = join(dirname(path), '.' + name)
-            await rename(path, newPath).catch(() => undefined)
+            try {
+              await rename(path, newPath)
+            } catch (e) {
+              if (!isSystemError(e) || e.code !== ENOENT_ERROR || !await rootMissing()) throw e
+            }
           }
 
           this.#removeHandlers[path] = []

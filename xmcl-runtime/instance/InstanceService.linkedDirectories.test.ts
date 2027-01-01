@@ -19,6 +19,8 @@ vi.mock('~/infra', () => ({
   kTasks: Symbol('kTasks'),
 }))
 
+vi.mock('~/launch/LaunchService', () => ({ LaunchService: class {} }))
+
 const { InstanceService } = await import('./InstanceService')
 
 describe('InstanceService linked directories', () => {
@@ -39,6 +41,7 @@ describe('InstanceService linked directories', () => {
     const state = new InstanceState()
     const logger = { log: vi.fn(), warn: vi.fn(), error: vi.fn() }
     const app = {
+      registry: { get: async () => ({ getGameProcesses: async () => [] }) },
       appDataPath: managedRoot,
       minecraftDataPath: managedRoot,
       getLogger: () => logger,
