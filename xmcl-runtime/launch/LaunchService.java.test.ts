@@ -204,6 +204,52 @@ describe('Java sandbox launch admission', () => {
     await expect(resume(recovered)).resolves.toBe(45)
     expect(apply).toHaveBeenCalledOnce()
   })
+
+  it('lets a sandbox executor handle a prepend once it disables the shell wrapper', async () => {
+    const { app, service, options } = setup()
+    const apply = vi.fn((op: any) => {
+      op.extraExecOption = { ...op.extraExecOption, shell: false }
+    })
+    registerSandboxProvider(app as never, async () => apply)
+    options.prependCommand = 'gamemoderun mangohud'
+    options.prependCommandSource = 'settings'
+
+    await service.launch(options)
+
+    expect(apply).toHaveBeenCalledOnce()
+    expect(h.launch).toHaveBeenCalledOnce()
+    expect(h.launch.mock.lastCall![0].prependCommand).toEqual(['gamemoderun', 'mangohud'])
+    expect(h.launch.mock.lastCall![0].extraExecOption.shell).toBe(false)
+  })
+
+  it('does not offer fallback when launchInteractive has a supported prepend', async () => {
+    const { app, service, options, window } = setup()
+    const apply = vi.fn((op: any) => {
+      op.extraExecOption = { ...op.extraExecOption, shell: false }
+    })
+    registerSandboxProvider(app as never, async () => apply)
+    options.prependCommand = 'gamemoderun mangohud'
+    options.prependCommandSource = 'settings'
+
+    await expect(serviceCaller.run(window(), () => service.launchInteractive(options))).resolves.toBe(45)
+
+    expect(apply).toHaveBeenCalledOnce()
+    expect(h.launch).toHaveBeenCalledOnce()
+  })
+
+  it('refuses a sandbox executor that leaves the prepend shell wrapper enabled', async () => {
+    const { app, service, options } = setup()
+    const apply = vi.fn()
+    registerSandboxProvider(app as never, async () => apply)
+    options.prependCommand = 'gamemoderun mangohud'
+
+    await expect(service.launch(options)).rejects.toMatchObject({
+      exception: { type: 'launchSandboxUnavailable', reason: 'unsupported-launch' },
+    })
+
+    expect(apply).toHaveBeenCalledOnce()
+    expect(h.launch).not.toHaveBeenCalled()
+  })
 })
 
 describe('Java lock during launch', () => {

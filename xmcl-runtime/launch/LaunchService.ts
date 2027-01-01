@@ -518,10 +518,15 @@ export class LaunchService extends AbstractService implements ILaunchService {
 
         if (sandbox) {
           // No generic middleware catch: an executor error must never degrade into raw spawn.
-          if (op.extraExecOption?.shell || op.prependCommand?.length) {
+          if (op.extraExecOption?.shell && !op.prependCommand?.length) {
             throw new LaunchException({ type: 'launchSandboxUnavailable', reason: 'unsupported-launch' })
           }
           sandbox(op)
+          // A provider may translate a prepend into sandboxed argv, but it must
+          // never leave the shell wrapper enabled after doing so.
+          if (op.extraExecOption?.shell) {
+            throw new LaunchException({ type: 'launchSandboxUnavailable', reason: 'unsupported-launch' })
+          }
         }
 
         if (op.server) {

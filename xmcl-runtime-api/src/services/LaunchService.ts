@@ -130,6 +130,15 @@ export interface LaunchOptions {
    */
   prependCommand?: string
   /**
+   * Where the effective `prependCommand` came from. Instance-level prepend
+   * commands may be written by an imported MultiMC/Prism modpack and are not
+   * trusted, so the sandbox must run them inside. Global settings and
+   * Java-profile prepend commands are user-authored and may wrap the
+   * sandboxed java process from outside. Defaults to `instance` when unknown,
+   * so an unknown prepend stays sandboxed.
+   */
+  prependCommandSource?: 'instance' | 'settings'
+  /**
    * Command to execute before launching Minecraft
    * This will be executed before the launch process starts
    */
