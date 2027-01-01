@@ -1,3 +1,4 @@
+import { mergeModProvides } from '@/util/modDependencies'
 import { ReactiveResourceState } from '@/util/ReactiveResourceState'
 import { basename } from '@/util/basename'
 import { ModFile, getModFileFromResource, resolveModsToDisable, resolveModsToEnable } from '@/util/mod'
@@ -146,9 +147,7 @@ export function useInstanceMods(instancePath: Ref<string>, instanceRuntime: Ref<
       newIconMap[item.modId] = item.icon
       newIconMap[basename(item.path)] = item.icon
       if (item.enabled) {
-        for (const [key, val] of Object.entries(item.provideRuntime)) {
-          runtime[key] = val
-        }
+        mergeModProvides(runtime, item.provideRuntime)
       }
     }
 

@@ -1,6 +1,7 @@
 import { ForgeModParseFailedError, readForgeMod } from '@xmcl/mod-parser'
 import { basename } from 'path'
 import type { IResourceParser } from './index'
+import { readNestedMods } from './nested_mods'
 import { ForgeModCommonMetadata, forceForgeModMetadata, normalizeForgeModMetadata } from '../mod'
 import { ResourceDomain } from '../ResourceDomain'
 import { ResourceType } from '../ResourceType'
@@ -16,10 +17,21 @@ export const forgeModParser: IResourceParser<ForgeModCommonMetadata> = {
     return undefined
   },
   parseMetadata: async (fs, fileName) => {
+    const { wrapped, nested } = await readNestedMods(fs, 'mods.toml')
     try {
-      return await readForgeMod(fs).then(normalizeForgeModMetadata)
+      const metadata = await readForgeMod(fs).then(normalizeForgeModMetadata)
+      return { ...metadata, nested }
     } catch (e) {
       if (e instanceof ForgeModParseFailedError) {
+        if (wrapped) {
+          const metadata = normalizeForgeModMetadata({
+            ...e.asm,
+            mcmodInfo: [],
+            manifest: e.manifest,
+            modsToml: [wrapped],
+          })
+          return { ...metadata, nested }
+        }
         return forceForgeModMetadata(e, basename(fileName, '.jar'))
       }
       throw e
