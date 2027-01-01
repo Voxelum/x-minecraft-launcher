@@ -387,7 +387,8 @@ import ErrorView from '@/components/ErrorView.vue'
 import Hint from '@/components/Hint.vue'
 import InstanceManifestFileTree from '@/components/InstanceManifestFileTree.vue'
 import InstanceVersionShiftAlert from '@/components/InstanceVersionShiftAlert.vue'
-import { useRefreshable, useService } from '@/composables'
+import { useService } from '@/composables'
+import { useInstanceRequest } from '@/composables/instanceRequest'
 import { kInstance } from '@/composables/instance'
 import { InstanceFileNode, provideFileNodes } from '@/composables/instanceFileNodeData'
 import { InstanceInstallDialog, InstanceInstallOptions } from '@/composables/instanceUpdate'
@@ -410,6 +411,7 @@ import {
   InstanceModpackMetadataSchema,
   InstanceServiceKey,
   ModpackServiceKey,
+  serverPackTarget,
   waitModpackFiles,
 } from '@xmcl/runtime-api'
 import { useDialog } from '../composables/dialog'
@@ -458,20 +460,11 @@ watch(preserveClientData, (preserve) => {
   }
 })
 
-const { refresh, refreshing, error } = useRefreshable<InstanceInstallOptions>(async (param) => {
-  if (!param) {
-    return
-  }
-
-  preserveClientData.value = true
-  const upgradeValue = await getUpgradeValueFromParam(param)
-  // Server-pack updates bring their own hash-based delta from the runtime;
-  // every other flow previews against the install file lists.
-  const updateDelta = upgradeValue.delta ?? await previewInstanceFiles(upgradeValue.installation)
-  upgrade.value = {
-    ...upgradeValue,
-    delta: updateDelta,
-  }
+const { pending: refreshing, run: preview, invalidate } = useInstanceRequest()
+const error = shallowRef<unknown>()
+function acceptPreview(param: InstanceInstallOptions, upgradeValue: UpgradeValueType) {
+  const updateDelta = upgradeValue.delta
+  upgrade.value = upgradeValue
   if (selectable.value) {
     const selectedSet = new Set(upgradeValue.installation.files.map((f) => f.path))
     // Server updates diff against the recorded emitted manifest: pristine
@@ -493,7 +486,7 @@ const { refresh, refreshing, error } = useRefreshable<InstanceInstallOptions>(as
         ? [...selectedSet].filter((p) => !protectedSet.has(p))
         : [...selectedSet]
   }
-})
+}
 
 const { openModpack, previewServerPackUpdate, updateServerInstance } = useService(ModpackServiceKey)
 const {
@@ -518,7 +511,8 @@ type UpgradeValueType = {
    * Server in-place update context: confirm applies the window's selection
    * through updateServerInstance instead of the install-manifest flow.
    */
-  serverUpdate?: { archive: string; version?: string; modrinth?: boolean }
+  serverUpdate?: Extract<InstanceInstallOptions, { type: 'server-pack' }>
+  packManifestVersion?: string
   incompatible?: Array<{ id: string; name: string }>
 }
 
@@ -684,10 +678,10 @@ watch(fileTreeNodes, (nodes) => {
   walk(nodes)
 })
 
-const { runtime: currentRuntime, path: instancePath } = injection(kInstance)
-// Pack version carried by the manifest of the file installed over an
-// instance; recorded into the instance metadata after a successful upgrade.
-const packManifestVersion = ref<string | undefined>(undefined)
+const { instance: currentInstance, runtime: currentRuntime, path: instancePath } = injection(kInstance)
+function matchesTarget(param: NonNullable<UpgradeValueType['serverUpdate']>) {
+  return !!param.expectedTarget && param.instancePath === instancePath.value && serverPackTarget(currentInstance.value) === param.expectedTarget
+}
 const targetInstancePath = computed(() => upgrade.value?.installation.path || instancePath.value)
 const oldRuntime = computed(() => {
   const target = instances.value.find((i) => i.path === targetInstancePath.value)
@@ -699,21 +693,19 @@ const { all: javas } = injection(kJavaContext)
 async function getUpgradeValueFromParam(
   param: InstanceInstallOptions,
 ): Promise<Omit<UpgradeValueType, 'delta'> & { delta?: InstanceFileUpdate[] }> {
-  packManifestVersion.value = undefined
   if (param.type === 'server-pack') {
-    // The runtime diffs the downloaded pack against the recorded emitted
-    // manifest (hash-comparing the disk), so the window shows exactly the
-    // files the launcher itself installed -- never generated or manual ones.
-    const plan = await previewServerPackUpdate(param.archive, param.instancePath, { modrinth: param.modrinth })
+    const plan = await previewServerPackUpdate(param.archive, param.instancePath, {
+      expectedTarget: param.expectedTarget,
+      modrinth: param.modrinth,
+    })
     return markRaw({
-      edit: { upstream: param.upstream },
       installation: {
         path: param.instancePath,
         oldFiles: plan.oldFiles,
         files: plan.files,
       },
       delta: plan.delta,
-      serverUpdate: { archive: param.archive, version: param.version, modrinth: param.modrinth },
+      serverUpdate: param,
     })
   }
   if (param.type === 'ftb') {
@@ -744,9 +736,9 @@ async function getUpgradeValueFromParam(
     // instance file for removal. Wait until the files are ready.
     const files = await waitModpackFiles(state)
     const config = state.config
-    packManifestVersion.value = state.manifestVersion
 
     return markRaw({
+      packManifestVersion: state.manifestVersion,
       edit: config,
       installation: {
         path: instancePath,
@@ -761,7 +753,6 @@ async function getUpgradeValueFromParam(
     const state = await openModpack(param.modpack)
     const files = await waitModpackFiles(state)
     const config = state.config
-    packManifestVersion.value = state.manifestVersion
     const existingTarget = instances.value.find((i) => i.path === targetPath)
     const resolvedUpstream: InstanceUpstream =
       param.upstream ??
@@ -778,6 +769,7 @@ async function getUpgradeValueFromParam(
           })
 
     return markRaw({
+      packManifestVersion: state.manifestVersion,
       edit: {
         ...config,
         upstream: resolvedUpstream,
@@ -843,14 +835,13 @@ const confirm = async () => {
     return
   }
   const { edit: instance, installation } = up
-  // Server updates keep this window open until the update finishes (see
-  // onConfirmClick); every other flow closes immediately and lets the install
-  // task report progress where it runs.
-  if (!up.serverUpdate) {
+  const selectedPath = selected.value
+  const path = up.serverUpdate ? up.serverUpdate.instancePath : installation.path || instancePath.value
+  if (up.serverUpdate) {
+    if (parameter.value !== up.serverUpdate || !matchesTarget(up.serverUpdate)) return
+  } else {
     isShown.value = false
   }
-  const selectedPath = selected.value
-  const path = installation.path || instancePath.value
   try {
     if (up.serverUpdate) {
       // Server in-place update: the selection maps to removals to delete
@@ -864,12 +855,18 @@ const confirm = async () => {
         .filter((u) => (u.operation === 'add' || u.operation === 'backup-add') && !selectedSet.has(u.file.path))
         .map((u) => u.file.path)
       await updateServerInstance(up.serverUpdate.archive, path, {
+        expectedTarget: up.serverUpdate.expectedTarget,
         version: up.serverUpdate.version,
         modrinth: up.serverUpdate.modrinth,
         removePaths,
         excludePaths,
       })
+      // A selection change after confirm cannot redirect bookkeeping to another server.
+      // The runtime already recorded the server files; don't run client metadata edits.
+      if (serverPackTarget(instances.value.find(i => i.path === path)) !== up.serverUpdate.expectedTarget) return
+      await edit({ instancePath: path, upstream: up.serverUpdate.upstream })
       instanceModpackVersionBus.emit(path)
+      return
     } else {
       if (selectable.value) {
         const selectedSet = new Set(selectedPath)
@@ -901,7 +898,7 @@ const confirm = async () => {
   // This dialog installs the new pack files directly, bypassing
   // importModpack's version recording; refresh the recorded pack version
   // from the source manifest so the " - version" suffix follows updates.
-  const manifestVersion = packManifestVersion.value
+  const manifestVersion = up.packManifestVersion
   if (manifestVersion) {
     try {
       const metadata = await getInstanceModpackMetadata(path)
@@ -987,7 +984,9 @@ const confirm = async () => {
 }
 
 async function onConfirmClick() {
-  if (!upgrade.value?.serverUpdate) {
+  if (refreshing.value || updating.value) return
+  const submitted = upgrade.value
+  if (!submitted?.serverUpdate) {
     await confirm()
     return
   }
@@ -995,31 +994,39 @@ async function onConfirmClick() {
   try {
     await confirm()
   } finally {
-    // Success and failure both end the busy window; the error itself keeps
-    // propagating to the caller's notifier.
     updating.value = false
-    isShown.value = false
+    if (upgrade.value === submitted) isShown.value = false
   }
 }
 
 function cancel() {
-  if (updating.value) {
-    return
-  }
-  isShown.value = false
+  if (!updating.value) isShown.value = false
 }
 
-// Registered last on purpose: opening the dialog refreshes synchronously, and
-// the refresh callback reaches consts declared throughout this setup (e.g.
-// packManifestVersion, the ModpackService handles). Registering earlier would
-// TDZ-crash when a hot reload re-mounts with the dialog already open.
-const { isShown } = useDialog(
-  InstanceInstallDialog,
-  (parm) => {
-    refresh(parm)
-  },
-  () => {
-    upgrade.value = undefined
-  },
-)
+// Observe the parameter itself: closing and reopening in one tick can leave
+// isShown unchanged while the download and the target are both different.
+const { isShown, parameter } = useDialog(InstanceInstallDialog)
+watch(parameter, (param) => {
+  invalidate()
+  upgrade.value = undefined
+  selected.value = []
+  error.value = undefined
+  if (!param) return
+  if (param.type === 'server-pack' && !matchesTarget(param)) {
+    cancel()
+    return
+  }
+  preserveClientData.value = true
+  void preview(async () => {
+    const value = await getUpgradeValueFromParam(param)
+    const delta = value.delta ?? await previewInstanceFiles(value.installation)
+    return { ...value, delta }
+  }, (value) => {
+    if (param.type === 'server-pack' && !matchesTarget(param)) return cancel()
+    acceptPreview(param, value)
+  }, (e) => { error.value = e })
+}, { immediate: true, flush: 'sync' })
+watch(instancePath, () => {
+  if (parameter.value?.type === 'server-pack') cancel()
+}, { flush: 'sync' })
 </script>

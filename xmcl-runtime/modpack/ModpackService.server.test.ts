@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pipeline } from 'node:stream/promises'
 import { ModrinthV2Client } from '@xmcl/modrinth'
+import { serverPackTarget } from '@xmcl/runtime-api'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { ZipFile } from 'yazl'
 import { downloadModpackUrl } from './downloadModpackUrl'
@@ -159,6 +160,7 @@ describe('updateServerInstance', () => {
     const service: ModpackService = Object.create(ModpackService.prototype)
     Reflect.set(service, 'warn', vi.fn())
     Reflect.set(service, 'instanceService', {
+      state: { all: { [instancePath]: { path: instancePath, instanceType: 'serverInstance', creationDate: 1, upstream: { type: 'modrinth-modpack', projectId: 'project', versionId: 'old' } } } },
       getInstanceModpackMetadata: vi.fn(async () => stored),
       setInstanceModpackMetadata,
       inheritModpackVersion,
@@ -174,6 +176,38 @@ describe('updateServerInstance', () => {
     setStored({ version: 0, modpackVersion: '1.8' })
     await service.updateServerInstance(join(root, 'Break Out 2.21_server_files.zip'), instancePath)
     expect(getStored()?.modpackVersion).toBe('2.21')
+  })
+
+  it('rejects stale previews and confirmations before writing to a replaced instance', async () => {
+    const { root, instancePath, service, setInstanceModpackMetadata } = await fixture()
+    const archive = join(root, 'server.zip')
+    const instance = Reflect.get(service, 'instanceService').state.all[instancePath]
+    const expectedTarget = serverPackTarget(instance)
+    await service.previewServerPackUpdate(archive, instancePath, { expectedTarget })
+    instance.creationDate++
+    await expect(service.updateServerInstance(archive, instancePath, { expectedTarget })).rejects.toThrow('target changed')
+    instance.creationDate--
+    instance.upstream.versionId = 'other'
+    await expect(service.previewServerPackUpdate(archive, instancePath, { expectedTarget })).rejects.toThrow('target changed')
+    instance.instanceType = 'client'
+    await expect(service.updateServerInstance(archive, instancePath)).rejects.toThrow('target changed')
+    expect(await readdir(instancePath)).toEqual(['mods'])
+    expect(setInstanceModpackMetadata).not.toHaveBeenCalled()
+  })
+
+  it('checks the target again after awaiting download options', async () => {
+    const { root, instancePath, service } = await fixture([
+      ['modrinth.index.json', JSON.stringify({ formatVersion: 1, game: 'minecraft', versionId: 'new', name: 'Pack', files: [] })],
+      ['overrides/config/override.cfg', 'merged'],
+    ])
+    const instance = Reflect.get(service, 'instanceService').state.all[instancePath]
+    const expectedTarget = serverPackTarget(instance)
+    Reflect.set(service, 'app', { registry: { get: async () => {
+      instance.creationDate++
+      return {}
+    } } })
+    await expect(service.updateServerInstance(join(root, 'server.zip'), instancePath, { expectedTarget, modrinth: true })).rejects.toThrow('target changed')
+    expect(await readdir(instancePath)).toEqual(['mods'])
   })
 
   it('overwrites existing files and strips the wrapper folder', async () => {

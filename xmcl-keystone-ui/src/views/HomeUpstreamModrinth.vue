@@ -16,7 +16,8 @@ import { useNotifier } from '@/composables/notifier'
 import { useSWRVModel } from '@/composables/swrv'
 import { getErrorMessage } from '@/util/error'
 import { injection } from '@/util/inject'
-import { ModpackServiceKey } from '@xmcl/runtime-api'
+import { ModpackServiceKey, serverPackTarget } from '@xmcl/runtime-api'
+import { useInstanceRequest } from '@/composables/instanceRequest'
 import HomeUpstreamBase from './HomeUpstreamBase.vue'
 import { ProjectVersionProps } from './HomeUpstreamVersion.vue'
 import { ModrinthUpstream } from '@xmcl/instance'
@@ -102,55 +103,27 @@ const {
   installModapckFromMarket,
   installModrinthServerPack,
 } = useService(ModpackServiceKey)
-const updating = ref(false)
+const { pending: updating, run: download } = useInstanceRequest(selectedInstance)
 async function onUpdate(v: ProjectVersionProps) {
-  updating.value = true
-
-  try {
-    if (isServerTarget.value) {
-      await updateServerVersion(v)
-      return
-    }
-    const instancePath = instance.value.path
-    const [result] = await installModapckFromMarket({
-      market: 0,
-      version: { versionId: v.id, icon: project.value?.icon_url },
-    })
-    show({
-      type: 'upstream',
-      modpack: result,
-      instancePath,
-      upstream: {
-        type: 'modrinth-modpack',
-        versionId: v.id,
-        projectId: props.id,
+  const instancePath = instance.value.path
+  const projectId = props.id
+  const versionId = v.id
+  const server = isServerTarget.value
+  const expectedTarget = serverPackTarget(instance.value)
+  if (server && (!expectedTarget || upstream.value?.projectId !== projectId)) return
+  const release = { type: 'modrinth-modpack' as const, projectId, versionId }
+  await download(
+    () => installModapckFromMarket({ market: 0, version: { versionId, icon: project.value?.icon_url } }),
+    ([modpack]) => {
+      if (server && expectedTarget) {
+        if (serverPackTarget(instance.value) !== expectedTarget) return
+        show({ type: 'server-pack', instancePath, expectedTarget, archive: modpack, modrinth: true, upstream: release })
+      } else {
+        show({ type: 'upstream', modpack, instancePath, upstream: release })
       }
-    })
-  } finally {
-    updating.value = false
-  }
-}
-
-// Dedicated servers update in place through the install window: it diffs
-// the downloaded mrpack against the recorded emitted-file manifest (the same
-// replace/keep/remove selection as client instances) and confirm applies it
-// via updateServerInstance, including upstream bookkeeping.
-async function updateServerVersion(v: ProjectVersionProps) {
-  try {
-    const [modpack] = await installModapckFromMarket({
-      market: 0,
-      version: { versionId: v.id, icon: project.value?.icon_url },
-    })
-    show({
-      type: 'server-pack',
-      instancePath: instance.value.path,
-      archive: modpack,
-      modrinth: true,
-      upstream: { type: 'modrinth-modpack', projectId: props.id, versionId: v.id },
-    })
-  } catch (e) {
-    notify({ level: 'error', title: t('server.installPack'), body: getErrorMessage(e) })
-  }
+    },
+    server ? (e) => notify({ level: 'error', title: t('server.installPack'), body: getErrorMessage(e) }) : undefined,
+  )
 }
 
 const { show: showAddInstanceDialog } = useDialog(AddInstanceDialogKey)

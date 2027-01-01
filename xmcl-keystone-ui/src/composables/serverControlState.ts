@@ -1,4 +1,4 @@
-import { computed, ref } from 'vue'
+import { computed, onScopeDispose, ref, watch } from 'vue'
 import type { Ref } from 'vue'
 
 /**
@@ -45,7 +45,17 @@ function patch(path: string, changes: Partial<ServerControlEntry>) {
  * writable computeds keep the existing `x.value = ...` call sites working
  * while storing into the module-level map, so state survives remounts.
  */
-export function useServerControlState(path: Ref<string>) {
+export function useServerControlState(path: Ref<string>, instance: Ref<{ instanceType?: string; creationDate: number }>) {
+  let generation = 0
+  const invalidate = () => { generation++ }
+  watch(path, invalidate, { flush: 'sync' })
+  onScopeDispose(invalidate)
+  // Even switching away and back must not resume an automatic launch.
+  function captureServer() {
+    const current = generation
+    const created = instance.value.creationDate
+    return () => current === generation && instance.value.instanceType === 'serverInstance' && instance.value.creationDate === created
+  }
   const entry = computed(() => serverControlState.value.get(path.value) ?? DEFAULT_ENTRY)
   const serverStopping = computed({
     get: () => entry.value.stopping,
@@ -55,10 +65,14 @@ export function useServerControlState(path: Ref<string>) {
     get: () => entry.value.forceStopVisible,
     set: (value: boolean) => patch(path.value, { forceStopVisible: value }),
   })
-  const serverInstalling = computed({
-    get: () => entry.value.installing,
-    set: (value: boolean) => patch(path.value, { installing: value }),
-  })
+  const serverInstalling = computed(() => entry.value.installing)
+  function beginInstall() {
+    const target = path.value
+    patch(target, { installing: true })
+    return () => {
+      if (entryFor(target).installing) patch(target, { installing: false })
+    }
+  }
 
   /** Offer the force stop after the grace period, even across unmounts. */
   function scheduleForceStop() {
@@ -80,7 +94,7 @@ export function useServerControlState(path: Ref<string>) {
     patch(target, { forceStopVisible: false })
   }
 
-  return { serverStopping, forceStopVisible, serverInstalling, scheduleForceStop, cancelForceStop }
+  return { serverStopping, forceStopVisible, serverInstalling, beginInstall, captureServer, scheduleForceStop, cancelForceStop }
 }
 
 /** Forget entries (and pending timers) of instances that no longer exist. */

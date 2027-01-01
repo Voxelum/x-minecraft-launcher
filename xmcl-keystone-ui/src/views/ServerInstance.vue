@@ -542,9 +542,11 @@ const {
   serverStopping,
   forceStopVisible,
   serverInstalling,
+  beginInstall,
+  captureServer,
   scheduleForceStop,
   cancelForceStop,
-} = useServerControlState(path)
+} = useServerControlState(path, instance)
 // The force-stop escape hatch belongs to the running process, not to this
 // mount: drop the grace period as soon as the process is gone, and forget
 // entries of instances that no longer exist.
@@ -584,12 +586,13 @@ async function onEulaDialogClose() {
   eulaDialog.value = false
 }
 async function onEulaAccept() {
+  const isCurrent = captureServer()
   if (eulaDialogDraft.value !== eula.value) {
     await setEula(eulaDialogDraft.value)
-    if (eula.value !== eulaDialogDraft.value) return
+    if (!isCurrent() || eula.value !== eulaDialogDraft.value) return
   }
   eulaDialog.value = false
-  if (eulaDialogLaunch.value) {
+  if (eulaDialogLaunch.value && !pid.value) {
     eulaDialogLaunch.value = false
     await toggleServer()
   }
@@ -667,8 +670,9 @@ async function onLaunchToggleClick() {
  */
 async function installServerFiles() {
   if (serverInstalling.value) return
-  serverInstalling.value = true
+  const finishInstall = beginInstall()
   const target = path.value
+  const isCurrent = captureServer()
   // Cover the download phase with the quit confirmation, like the launch.
   markServerLaunching(target)
   setOutput('')
@@ -682,18 +686,16 @@ async function installServerFiles() {
       { version: instance.value.runtime.minecraft || 'server', nogui: true },
       true,
     )
+    if (!isCurrent()) return
     await service.prepareServerInstance(options)
-    await refreshSetupState()
-    // Someone asking for an install usually wants the server running right
-    // after; continue into the launch when the EULA is already accepted,
-    // otherwise the button flips to Launch once the files are ready.
-    if (eula.value) await toggleServer()
+    // Provisioning may outlive this selection. Never toggle an already running server.
+    if (isCurrent() && !pid.value && eulaLoaded.value && eula.value) await toggleServer()
   } catch (e) {
     console.error('[ServerInstance] server files install failed', e)
-    notify({ level: 'error', title: t('server.installPack'), body: getErrorMessage(e) })
+    if (isCurrent()) notify({ level: 'error', title: t('server.installPack'), body: getErrorMessage(e) })
   } finally {
     unmarkServerLaunching(target)
-    serverInstalling.value = false
+    finishInstall()
   }
 }
 async function refreshSetupState() {
@@ -707,8 +709,11 @@ async function refreshSetupState() {
   }
 }
 
-// Provisioning finishes right before the process spawns: refresh the setup
-// state then so the "not installed yet" info clears without a page reload.
+// A returning page can mount while its original install is still pending.
+// Refresh that page on completion, but never resume a stale automatic launch.
+watch(serverInstalling, (installing) => {
+  if (!installing) void refreshSetupState()
+})
 watch(pid, (value) => {
   if (value) void refreshSetupState()
 })
@@ -1270,9 +1275,11 @@ function resetServerState() {
   startupFailed.value = false
   serverPort.value = DEFAULT_SERVER_PORT
   serverIp.value = 'localhost'
-  // `eula` is deliberately NOT reset here: it keeps the last known value
-  // until the new server's state arrives, so switching servers does not
-  // toggle the warning icon. load() clears it for non-server paths.
+  // Consent and any pending launch belong to the previous server.
+  eulaLoaded.value = false
+  eula.value = false
+  eulaDialog.value = false
+  eulaDialogLaunch.value = false
   setOutput('')
   command.value = ''
   cancelForceStop()
@@ -1331,6 +1338,7 @@ async function load() {
     // the offline chip honest without waiting for the first poll tick.
     if (!pid.value) probeStatus()
   } catch (error) {
+    if (path.value !== current) return
     if (!eulaResolved) {
       // Conservative fallback for the current path: surface the warning icon.
       eula.value = false
@@ -1342,9 +1350,10 @@ async function load() {
 
 async function setEula(value: boolean | null) {
   const accepted = value === true
+  const isCurrent = captureServer()
   try {
     await service.setServerPackEula(path.value, accepted)
-    eula.value = accepted
+    if (isCurrent()) eula.value = accepted
   } catch (error) {
     report(error)
   }
@@ -1353,21 +1362,24 @@ async function setEula(value: boolean | null) {
 async function toggleServer() {
   busy.value = true
   const launchingPath = path.value
+  const isCurrent = captureServer()
   try {
     if (pid.value) {
+      const stoppingPid = pid.value
       serverStopping.value = true
       try {
         // Mid-boot the console reader may not be up yet, so a graceful stop
         // can be impossible; fall through to the process-tree kill instead of
         // leaving a hung start without an escape hatch.
-        const writable = await service.sendServerCommand(pid.value, 'stop')
+        const writable = await service.sendServerCommand(stoppingPid, 'stop')
+        if (!isCurrent() || pid.value !== stoppingPid) return
         // Record the stop in the pane either way: the graceful command when
         // the console accepted it, or the intent that triggered the kill.
         echoConsoleCommand('stop')
         if (writable) scheduleForceStop()
         else await forceStop()
       } catch (error) {
-        serverStopping.value = false
+        if (isCurrent() && pid.value === stoppingPid) serverStopping.value = false
         throw error
       }
     } else {
@@ -1378,7 +1390,8 @@ async function toggleServer() {
       markServerLaunching(launchingPath)
       clearSetupOutput(launchingPath)
       // Warn, but do not block, when the configured port is already taken.
-      const portAvailable = await service.isServerPortAvailable(path.value).catch(() => true)
+      const portAvailable = await service.isServerPortAvailable(launchingPath).catch(() => true)
+      if (!isCurrent() || pid.value) return
       if (!portAvailable) {
         notify({
           level: 'warning',
@@ -1387,7 +1400,7 @@ async function toggleServer() {
         })
       }
       const options = await generateLaunchOptions(
-        path.value,
+        launchingPath,
         userProfile.value,
         '',
         'server',
@@ -1397,10 +1410,12 @@ async function toggleServer() {
         },
         true,
       )
-      pid.value = await service.launchServerPack(options)
+      if (!isCurrent() || pid.value) return
+      const launched = await service.launchServerPack(options)
+      if (isCurrent()) pid.value = launched
     }
   } catch (error) {
-    report(error)
+    if (isCurrent()) report(error)
   } finally {
     busy.value = false
     // Once `launchServerPack` resolves the process is tracked, so the

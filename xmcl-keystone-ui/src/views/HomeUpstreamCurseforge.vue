@@ -17,7 +17,8 @@ import { getCurseforgeFileGameVersions, getCursforgeFileModLoaders } from '@/uti
 import { getErrorMessage } from '@/util/error'
 import { injection } from '@/util/inject'
 import { getSWRV } from '@/util/swrvGet'
-import { ModpackServiceKey } from '@xmcl/runtime-api'
+import { ModpackServiceKey, serverPackTarget } from '@xmcl/runtime-api'
+import { useInstanceRequest } from '@/composables/instanceRequest'
 import HomeUpstreamBase from './HomeUpstreamBase.vue'
 import { ProjectVersionProps } from './HomeUpstreamVersion.vue'
 import type { File as CurseforgeFile } from '@xmcl/curseforge'
@@ -190,56 +191,34 @@ const {
   installCurseforgeServerPack,
   installCurseforgeServerFile,
 } = useService(ModpackServiceKey)
-const updating = ref(false)
+const { pending: updating, run: download } = useInstanceRequest(selectedInstance)
 async function onUpdate(v: ProjectVersionProps) {
-  updating.value = true
-
-  try {
-    if (isServerTarget.value) {
-      await updateServerVersion(v)
-      return
-    }
-    const instancePath = instance.value.path
-    const [modpack] = await installModapckFromMarket({
-      market: 1,
-      file: { fileId: Number(v.id), icon: project.value?.logo.url || '' },
-    })
-    show({
-      type: 'upstream',
-      modpack,
-      instancePath,
-      upstream: {
-        type: 'curseforge-modpack',
-        modId: Number(props.id),
-        fileId: Number(v.id),
-      }
-    })
-  } finally {
-    updating.value = false
+  const instancePath = instance.value.path
+  const modId = props.id
+  const fileId = Number(v.id)
+  if (isServerTarget.value) {
+    const expectedTarget = serverPackTarget(instance.value)
+    if (!expectedTarget || upstream.value?.modId !== modId) return
+    const version = v.versionLabel ?? serverPackVersionLabel(project.value?.name, v.name)
+    // Additional server uploads track the parent release, not the downloaded file.
+    const release = Number(v.parentFileId ?? v.id)
+    await download(
+      () => v.isServerFile ? downloadCurseforgeServerFile(modId, fileId) : downloadCurseforgeServerPack(modId, fileId),
+      (archive) => {
+        if (serverPackTarget(instance.value) !== expectedTarget) return
+        show({
+          type: 'server-pack', instancePath, expectedTarget, archive, version,
+          upstream: { type: 'curseforge-modpack', modId, fileId: release },
+        })
+      },
+      (e) => notify({ level: 'error', title: t('server.installPack'), body: getErrorMessage(e) }),
+    )
+    return
   }
-}
-
-// Dedicated servers update in place through the install window: it diffs
-// the downloaded pack against the recorded emitted-file manifest (the same
-// replace/keep/remove selection as client instances) and confirm applies it
-// via updateServerInstance, including upstream bookkeeping.
-async function updateServerVersion(v: ProjectVersionProps) {
-  try {
-    const modpack = v.isServerFile
-      ? await downloadCurseforgeServerFile(Number(props.id), Number(v.id))
-      : await downloadCurseforgeServerPack(Number(props.id), Number(v.id))
-    show({
-      type: 'server-pack',
-      instancePath: instance.value.path,
-      archive: modpack,
-      version: v.versionLabel ?? serverPackVersionLabel(project.value?.name, v.name),
-      // Server-file rows track their parent release so the status card and
-      // version rows keep matching the release, not the extra upload.
-      upstream: { type: 'curseforge-modpack', modId: Number(props.id), fileId: Number(v.parentFileId ?? v.id) },
-    })
-  } catch (e) {
-    notify({ level: 'error', title: t('server.installPack'), body: getErrorMessage(e) })
-  }
+  await download(
+    () => installModapckFromMarket({ market: 1, file: { fileId, icon: project.value?.logo.url || '' } }),
+    ([modpack]) => show({ type: 'upstream', modpack, instancePath, upstream: { type: 'curseforge-modpack', modId, fileId } }),
+  )
 }
 
 const { show: showAddInstanceDialog } = useDialog(AddInstanceDialogKey)

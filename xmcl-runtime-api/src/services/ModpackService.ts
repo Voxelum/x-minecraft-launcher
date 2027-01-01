@@ -1,4 +1,4 @@
-import type { InstanceData, InstanceFile, InstanceFileUpdate, ModpackInstallProfile, PartialRuntimeVersions, RuntimeVersions } from '@xmcl/instance'
+import type { Instance, InstanceData, InstanceFile, InstanceFileUpdate, ModpackInstallProfile, PartialRuntimeVersions, RuntimeVersions } from '@xmcl/instance'
 import type { ResourceMetadata, ResourceState } from '@xmcl/resource'
 import { Exception } from '../entities/exception'
 import type { InstallMarketOptions } from '../entities/market'
@@ -248,6 +248,16 @@ export class ModpackState {
   }
 }
 
+/** Stable across unrelated instance edits, but not a replacement or a different installed release. */
+export function serverPackTarget(instance: Pick<Instance, 'instanceType' | 'creationDate' | 'path' | 'upstream'> | undefined) {
+  if (!instance?.path || instance.instanceType !== 'serverInstance') return undefined
+  const source = instance.upstream
+  const id = [instance.path, instance.creationDate, source?.type]
+  if (source?.type === 'curseforge-modpack') return JSON.stringify([...id, source.modId, source.fileId])
+  if (source?.type === 'modrinth-modpack') return JSON.stringify([...id, source.projectId, source.versionId])
+  return undefined
+}
+
 /**
  * Provide the abilities to parse the modpack files data.
  * For json format modpack like FTB, you can use the `InstanceIOService` to do the actual install operation.
@@ -282,7 +292,7 @@ export interface ModpackService {
   updateServerInstance(
     archive: string,
     instancePath: string,
-    options?: { version?: string; modrinth?: boolean; removePaths?: string[]; excludePaths?: string[] },
+    options?: { expectedTarget?: string; version?: string; modrinth?: boolean; removePaths?: string[]; excludePaths?: string[] },
   ): Promise<void>
   /**
    * Diff a server pack archive against the instance's recorded emitted-file
@@ -292,7 +302,7 @@ export interface ModpackService {
   previewServerPackUpdate(
     archive: string,
     instancePath: string,
-    options?: { modrinth?: boolean },
+    options?: { expectedTarget?: string; modrinth?: boolean },
   ): Promise<{ oldFiles: InstanceFile[]; files: InstanceFile[]; delta: InstanceFileUpdate[] }>
   /** Download a server pack archive from a URL and install it as a separate server instance. */
   installServerPackFromUrl(url: string, options?: { name?: string }): Promise<string>

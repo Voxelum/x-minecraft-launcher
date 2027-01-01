@@ -36,6 +36,7 @@ import {
   ModpackException,
   ModpackServiceKey,
   ModpackState,
+  serverPackTarget,
   ResourceState,
   findMatchedVersion,
   isAllowInModrinthModpack,
@@ -557,6 +558,13 @@ export class ModpackService extends AbstractService implements IModpackService {
     }
   }
 
+  private assertServerTarget(path: string, expected?: string) {
+    const instance = this.instanceService.state.all[path]
+    if (instance?.instanceType !== 'serverInstance' || (expected !== undefined && serverPackTarget(instance) !== expected)) {
+      throw new Error('Server update target changed')
+    }
+  }
+
   /**
    * Update an existing dedicated server instance in place with a freshly
    * downloaded server pack archive. A CurseForge server zip is extracted
@@ -581,8 +589,9 @@ export class ModpackService extends AbstractService implements IModpackService {
   async updateServerInstance(
     archive: string,
     instancePath: string,
-    options?: { version?: string; modrinth?: boolean; removePaths?: string[]; excludePaths?: string[] },
+    options?: { expectedTarget?: string; version?: string; modrinth?: boolean; removePaths?: string[]; excludePaths?: string[] },
   ): Promise<void> {
+    this.assertServerTarget(instancePath, options?.expectedTarget)
     // The update window promises that overwritten and removed files are
     // backed up before they change; mirror the client install flow, which
     // keeps those copies under <instance>/.backups/<operation>, so the
@@ -596,6 +605,7 @@ export class ModpackService extends AbstractService implements IModpackService {
         backupPaths.add(file.path)
       }
     }
+    this.assertServerTarget(instancePath, options?.expectedTarget)
     if (backupPaths.size > 0) {
       const backupDir = join(instancePath, '.backups', randomUUID())
       for (const path of backupPaths) {
@@ -610,7 +620,9 @@ export class ModpackService extends AbstractService implements IModpackService {
     let recorded: boolean
     if (options?.modrinth) {
       const downloadOptions = await this.app.registry.get(kDownloadOptions)
+      this.assertServerTarget(instancePath, options.expectedTarget)
       const { manifest, files } = await extractModrinthServerPack(archive, instancePath, downloadOptions, options.excludePaths)
+      this.assertServerTarget(instancePath, options.expectedTarget)
       extracted = files
       recorded = await recordPackSourceVersion(
         this.instanceService,
@@ -622,7 +634,9 @@ export class ModpackService extends AbstractService implements IModpackService {
         return false
       })
     } else {
+      this.assertServerTarget(instancePath, options?.expectedTarget)
       extracted = (await extractServerPack(archive, instancePath, { overwrite: true, excludePaths: options?.excludePaths })).files
+      this.assertServerTarget(instancePath, options?.expectedTarget)
       recorded = await recordExtractedServerPackVersion(
         this.instanceService,
         instancePath,
@@ -638,8 +652,10 @@ export class ModpackService extends AbstractService implements IModpackService {
     // leaves the old files intact instead of half-updating the instance.
     // Removal candidates never overlap pack entries, so the order is safe.
     for (const path of options?.removePaths ?? []) {
+      this.assertServerTarget(instancePath, options?.expectedTarget)
       await rm(join(instancePath, ...path.split('/')), { force: true })
     }
+    this.assertServerTarget(instancePath, options?.expectedTarget)
     if (!recorded) {
       await this.instanceService.inheritModpackVersion(instancePath).catch((e) => {
         this.warn(e)
@@ -662,8 +678,9 @@ export class ModpackService extends AbstractService implements IModpackService {
   async previewServerPackUpdate(
     archive: string,
     instancePath: string,
-    options?: { modrinth?: boolean },
+    options?: { expectedTarget?: string; modrinth?: boolean },
   ): Promise<{ oldFiles: InstanceFile[]; files: InstanceFile[]; delta: InstanceFileUpdate[] }> {
+    this.assertServerTarget(instancePath, options?.expectedTarget)
     const files = await listServerPackFiles(archive, { modrinth: options?.modrinth })
     const metadata = await this.instanceService.getInstanceModpackMetadata(instancePath)
     const oldFiles: InstanceFile[] = (metadata?.serverPackFiles ?? []).map((file): InstanceFile => ({

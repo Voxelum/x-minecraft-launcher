@@ -26,8 +26,9 @@ export type InstanceInstallOptions = {
   upstream: InstanceUpstream
 } | {
   type: 'server-pack'
-  /** Dedicated server instance updated in place. */
+  /** Dedicated server instance and installed release at download time. */
   instancePath: string
+  expectedTarget: string
   /** Already-downloaded server pack archive (CurseForge zip or Modrinth mrpack). */
   archive: string
   /** Pack-version label recorded after a successful update. */
