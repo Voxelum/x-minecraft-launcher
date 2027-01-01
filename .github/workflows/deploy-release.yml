@@ -116,11 +116,11 @@ jobs:
       with:
         repository: Voxelum/homebrew-xmcl
         path: homebrew-xmcl
-        ref: master
+        ref: main
         token: ${{ secrets.PAT_GITHUB_TOKEN }}
     - name: Synchronize formula repository
       working-directory: homebrew-xmcl
-      run: git pull --ff-only origin master
+      run: git pull --ff-only origin main
     - uses: actions/github-script@v8
       name: Update Brew Formula
       with: 
@@ -172,7 +172,7 @@ jobs:
         git config user.email cijhn@hotmail.com
         git add Casks/xmcl.rb
         git commit -m "Bump xmcl to ${{ github.event.release.tag_name }}"
-        git push origin HEAD:master
+        git push origin HEAD:main
 
   update-winget:
     needs: 
