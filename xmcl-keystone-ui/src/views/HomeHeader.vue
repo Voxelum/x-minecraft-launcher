@@ -1,6 +1,6 @@
 <template>
   <div
-    class="header sticky max-w-full select-none transition-all px-2"
+    class="header sticky max-w-full select-none transition-all duration-300 px-2"
     :class="{
       compact,
       'is-scrolled': scrolled,
@@ -24,7 +24,7 @@
           :style="{
             fontSize: headerFontSize
           }"
-          class="home-title overflow-hidden overflow-ellipsis whitespace-nowrap transition-all"
+          class="home-title overflow-hidden overflow-ellipsis whitespace-nowrap transition-all duration-300"
         >{{ displayName }}</span>
         <router-view name="route" />
         <div class="flex-grow" />
@@ -101,17 +101,20 @@ const modpackVersionSuffix = computed(() => {
 const displayName = computed(() => (name.value ? name.value + modpackVersionSuffix.value : 'Minecraft ' + version.value.minecraft))
 
 
-const transitioning = ref(false)
-provide('transitioning', transitioning)
+const transitioning = inject('transitioning', ref(false))
+const transitionCount = ref(0)
 
 const onTransitionStart = (e: TransitionEvent) => {
-  if (e.propertyName !== 'transform') return
+  if (e.target !== e.currentTarget) return
+  transitionCount.value++
   transitioning.value = true
 }
 const onTransitionEnd = (e: TransitionEvent) => {
-  if (e.propertyName !== 'transform') return
-  transitioning.value = false
+  if (e.target !== e.currentTarget) return
+  transitionCount.value = Math.max(0, transitionCount.value - 1)
+  transitioning.value = transitionCount.value > 0
 }
+const onTransitionCancel = onTransitionEnd
 
 const compact = injection(kCompact)
 const headerFontSize = computed(() => {
@@ -158,6 +161,7 @@ const overcount = ref(0)
   position: absolute;
   inset: 0;
   bottom: -70px;
+  transition: bottom 0.3s ease;
   z-index: -1;
   pointer-events: none;
   background-image: linear-gradient(var(--app-bar-color, transparent), transparent);
@@ -204,6 +208,13 @@ const overcount = ref(0)
   .header-extension {
     padding-right: 0.75rem !important;
     padding-left: 0.75rem !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header,
+  .home-title {
+    transition: none !important;
   }
 }
 

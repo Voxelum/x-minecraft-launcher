@@ -6,7 +6,7 @@ This file is the contract between the launcher UI in `xmcl-keystone-ui/` and the
 
 If the anchor you need is not here, add a `data-testid="…"` attribute to the corresponding Vue component, then re-run `pnpm gen:testids`.
 
-**Total anchors:** 533 (in 383 Vue files)
+**Total anchors:** 535 (in 384 Vue files)
 
 | Test ID | Defined in |
 |---|---|
@@ -329,7 +329,7 @@ If the anchor you need is not here, add a `data-testid="…"` attribute to the c
 | `mod-vendor-filter-all` | [`xmcl-keystone-ui/src/views/Mod.vue#L410`](../xmcl-keystone-ui/src/views/Mod.vue#L410) |
 | `mod-vendor-filter-group` | [`xmcl-keystone-ui/src/views/Mod.vue#L404`](../xmcl-keystone-ui/src/views/Mod.vue#L404) |
 | `modrinth-header` | [`xmcl-keystone-ui/src/views/HomeModrinthHeader.vue#L6`](../xmcl-keystone-ui/src/views/HomeModrinthHeader.vue#L6) |
-| `modrinth-header-show-folder` | [`xmcl-keystone-ui/src/views/HomeModrinthHeader.vue#L91`](../xmcl-keystone-ui/src/views/HomeModrinthHeader.vue#L91) |
+| `modrinth-header-show-folder` | [`xmcl-keystone-ui/src/views/HomeModrinthHeader.vue#L95`](../xmcl-keystone-ui/src/views/HomeModrinthHeader.vue#L95) |
 | `modrinth-project-bind` | [`xmcl-keystone-ui/src/components/BaseSettingModrinthProjectCard.vue#L10`](../xmcl-keystone-ui/src/components/BaseSettingModrinthProjectCard.vue#L10) |
 | `modrinth-project-bind-cancel` | [`xmcl-keystone-ui/src/views/AppModrinthProjectBindDialog.vue#L41`](../xmcl-keystone-ui/src/views/AppModrinthProjectBindDialog.vue#L41) |
 | `modrinth-project-bind-confirm` | [`xmcl-keystone-ui/src/views/AppModrinthProjectBindDialog.vue#L42`](../xmcl-keystone-ui/src/views/AppModrinthProjectBindDialog.vue#L42) |
@@ -396,6 +396,8 @@ If the anchor you need is not here, add a `data-testid="…"` attribute to the c
 | `resourcepack-ai-create-card` | [`xmcl-keystone-ui/src/views/ResourcePack.vue#L99`](../xmcl-keystone-ui/src/views/ResourcePack.vue#L99) |
 | `resourcepack-empty-ai-btn` | [`xmcl-keystone-ui/src/views/ResourcePack.vue#L48`](../xmcl-keystone-ui/src/views/ResourcePack.vue#L48) |
 | `restore-backup-btn` | [`xmcl-keystone-ui/src/views/SettingBackup.vue#L43`](../xmcl-keystone-ui/src/views/SettingBackup.vue#L43) |
+| `sandbox-fallback-cancel` | [`xmcl-keystone-ui/src/views/AppSandboxFallbackDialog.vue#L36`](../xmcl-keystone-ui/src/views/AppSandboxFallbackDialog.vue#L36) |
+| `sandbox-fallback-launch` | [`xmcl-keystone-ui/src/views/AppSandboxFallbackDialog.vue#L46`](../xmcl-keystone-ui/src/views/AppSandboxFallbackDialog.vue#L46) |
 | `save-ai-create-card` | [`xmcl-keystone-ui/src/views/Save.vue#L101`](../xmcl-keystone-ui/src/views/Save.vue#L101) |
 | `save-empty-ai-btn` | [`xmcl-keystone-ui/src/views/Save.vue#L57`](../xmcl-keystone-ui/src/views/Save.vue#L57) |
 | `save-unpin-world` | [`xmcl-keystone-ui/src/views/Save.vue#L43`](../xmcl-keystone-ui/src/views/Save.vue#L43) |
@@ -432,7 +434,7 @@ If the anchor you need is not here, add a `data-testid="…"` attribute to the c
 | `server-target-selector` | [`xmcl-keystone-ui/src/views/BaseSetting.vue#L402`](../xmcl-keystone-ui/src/views/BaseSetting.vue#L402)<br>[`xmcl-keystone-ui/src/views/BaseSettingServerManage.vue#L6`](../xmcl-keystone-ui/src/views/BaseSettingServerManage.vue#L6) |
 | `server-target-together` | [`xmcl-keystone-ui/src/views/BaseSettingServerManage.vue#L23`](../xmcl-keystone-ui/src/views/BaseSettingServerManage.vue#L23) |
 | `server-upstream-card` | [`xmcl-keystone-ui/src/views/ServerInstanceUpstreamCard.vue#L5`](../xmcl-keystone-ui/src/views/ServerInstanceUpstreamCard.vue#L5) |
-| `server-upstream-card-open` | [`xmcl-keystone-ui/src/views/ServerInstanceUpstreamCard.vue#L31`](../xmcl-keystone-ui/src/views/ServerInstanceUpstreamCard.vue#L31) |
+| `server-upstream-card-open` | [`xmcl-keystone-ui/src/views/ServerInstanceUpstreamCard.vue#L33`](../xmcl-keystone-ui/src/views/ServerInstanceUpstreamCard.vue#L33) |
 | `server-upstream-update-row` | [`xmcl-keystone-ui/src/views/HomeFooterCard.vue#L92`](../xmcl-keystone-ui/src/views/HomeFooterCard.vue#L92) |
 | `server-worlds` | [`xmcl-keystone-ui/src/views/BaseSettingServerRun.vue#L111`](../xmcl-keystone-ui/src/views/BaseSettingServerRun.vue#L111) |
 | `setting-modrinth-layout` | [`xmcl-keystone-ui/src/views/SettingGlobalUI.vue#L14`](../xmcl-keystone-ui/src/views/SettingGlobalUI.vue#L14) |

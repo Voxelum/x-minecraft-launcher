@@ -848,6 +848,7 @@ launchPreExecuteCommandFailed:
   description: 'A végrehajtás előtti parancs hiba miatt sikertelen volt: {error}. Kérjük, ellenőrizze a parancsot, és próbálja meg újra.'
   title: A végrehajtás előtti parancs sikertelen
 launchStatus:
+  confirmingSandboxFallback: 'Homokozó mód megerősítése...'
   assigningMemory: Memória kiosztása
   checkingJavaUpdate: Java-frissítések keresése
   confirmingJavaUpdate: Várakozás a Java-frissítés jóváhagyására
@@ -3952,6 +3953,16 @@ forgeZip:
   enable: 'ZIP erőforráscsomagok indexelése'
   description: 'A következő indításkor egy Java-ügynök memóriabeli indexszel gyorsítja az erőforrások keresését.'
   unsupported: 'Szükséges a {loader} és a Minecraft {versions}'
+
+sandboxFallback:
+  title: 'A folyamathomokozó nem elérhető'
+  description: 'A folyamathomokozó engedélyezve van, de ez az indítás nem futtatható benne.'
+  reasonModuleMissing: 'A folyamathomokozó nem támogatott ezen a platformon, vagy az összetevője nem érhető el.'
+  reasonInitFailed: 'Nem sikerült inicializálni a homokozó környezetét.'
+  reasonUnsupportedLaunch: 'A jelenlegi indítási konfiguráció nem kompatibilis a folyamathomokozóval.'
+  question: 'Folytatod az indítást homokozó nélkül?'
+  launch: 'Indítás homokozó nélkül'
+  cancel: 'Mégse'
 
 importServerModpack:
   name: Szerver modpack importálása

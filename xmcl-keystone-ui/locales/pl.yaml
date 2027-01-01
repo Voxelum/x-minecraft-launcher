@@ -835,6 +835,7 @@ launchPreExecuteCommandFailed:
   description: 'Polecenie wstępnego wykonania nie powiodło się z błędem: {error}. Sprawdź polecenie i spróbuj ponownie.'
   title: Nie powiodło się polecenie przed wykonaniem
 launchStatus:
+  confirmingSandboxFallback: 'Potwierdzanie trybu piaskownicy...'
   assigningMemory: Przypisywanie pamięci
   elyByWarning: Zastąpienie Authlib przez Ely.by jest włączone. Niektóre wersje Minecraft mogą być niekompatybilne i powodować awarie. Możesz je wyłączyć w ustawieniach instancji, jeśli wystąpią problemy.
   exit: Wyjście z gry?
@@ -3938,6 +3939,16 @@ forgeZip:
   enable: 'Indeksuj paczki zasobów ZIP'
   description: 'Przy kolejnym uruchomieniu agent Java utworzy indeks w pamięci, aby przyspieszyć wyszukiwanie zasobów.'
   unsupported: 'Wymaga {loader} dla Minecraft {versions}'
+
+sandboxFallback:
+  title: 'Piaskownica procesu niedostępna'
+  description: 'Piaskownica procesu jest włączona, ale tego uruchomienia nie można wykonać w jej wnętrzu.'
+  reasonModuleMissing: 'Piaskownica procesu nie jest obsługiwana na tej platformie lub jej komponent jest niedostępny.'
+  reasonInitFailed: 'Nie udało się zainicjować środowiska piaskownicy.'
+  reasonUnsupportedLaunch: 'Bieżąca konfiguracja uruchamiania jest niezgodna z piaskownicą procesu.'
+  question: 'Kontynuować uruchamianie bez piaskownicy?'
+  launch: 'Uruchom bez piaskownicy'
+  cancel: 'Anuluj'
 
 importServerModpack:
   name: Importuj modpack serwera

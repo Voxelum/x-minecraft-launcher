@@ -2,7 +2,7 @@
   <div
     ref="scrollElement"
     class="select-none"
-    :class="{ 'h-full': isFocus }"
+    :class="{ 'flex flex-1 flex-col': isFocus }"
     v-context-menu="isFocus ? getFocusBackgroundMenu : undefined"
   >
     <HomeCriticalError />
@@ -48,7 +48,8 @@
         </template>
       </div>
 
-      <HomeFocusFooter v-else class="absolute bottom-0 left-0 pb-[26px]" />
+      <!-- Keep the footer below critical alerts even at the minimum window height. -->
+      <HomeFocusFooter v-else class="mt-auto pb-[26px]" />
     </transition>
   </div>
 </template>

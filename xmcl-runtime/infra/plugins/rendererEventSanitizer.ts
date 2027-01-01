@@ -59,6 +59,7 @@ const ALLOWED_STAGES = new Set([
   'assigning-memory',
   'checking-java-update',
   'confirming-java-update',
+  'confirming-sandbox-fallback',
   'updating-java',
   'refreshing-user',
   'checking-permission',

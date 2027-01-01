@@ -858,6 +858,7 @@ launchPreExecuteCommandFailed:
   description: 'Der Pre-Execute-Befehl ist mit einem Fehler fehlgeschlagen: {error}. Bitte überprüfen Sie den Befehl und versuchen Sie es erneut.'
   title: Vor-Ausführungsbefehl fehlgeschlagen
 launchStatus:
+  confirmingSandboxFallback: 'Sandbox-Modus wird bestätigt...'
   assigningMemory: Speicher zuweisen
   checkingJavaUpdate: Suche nach Java-Updates
   confirmingJavaUpdate: Warte auf Bestätigung des Java-Updates
@@ -4030,6 +4031,16 @@ forgeZip:
   enable: 'ZIP-Ressourcenpakete indizieren'
   description: 'Ein Java-Agent erstellt beim nächsten Start einen Index im Arbeitsspeicher für schnellere Ressourcensuchen.'
   unsupported: 'Benötigt {loader} für Minecraft {versions}'
+
+sandboxFallback:
+  title: 'Prozess-Sandbox nicht verfügbar'
+  description: 'Die Prozess-Sandbox ist aktiviert, aber dieser Start kann nicht darin ausgeführt werden.'
+  reasonModuleMissing: 'Die Prozess-Sandbox wird auf dieser Plattform nicht unterstützt oder ihre Komponente ist nicht verfügbar.'
+  reasonInitFailed: 'Die Sandbox-Umgebung konnte nicht initialisiert werden.'
+  reasonUnsupportedLaunch: 'Die aktuelle Startkonfiguration ist mit der Prozess-Sandbox nicht kompatibel.'
+  question: 'Ohne Sandbox weiter starten?'
+  launch: 'Ohne Sandbox starten'
+  cancel: 'Abbrechen'
 
 importServerModpack:
   name: Server-Modpack importieren

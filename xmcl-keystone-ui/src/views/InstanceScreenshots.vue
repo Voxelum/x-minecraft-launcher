@@ -379,7 +379,7 @@
                   })
                 }}
                 <div class="text-sm opacity-80 mt-2">
-                  {{ t(deleteConfirmMessageKey) }}
+                  {{ moveToTrash ? t('screenshots.deleteConfirmMessageTrash') : t('screenshots.deleteConfirmMessage') }}
                 </div>
               </v-card-text>
 
@@ -453,9 +453,6 @@ const { moveToTrash } = useSettings()
 // Trash-aware confirmation: with 'move to trash' enabled the
 // screenshots are recoverable, so the message must not claim the deletion
 // is irreversible.
-const deleteConfirmMessageKey = computed(() =>
-  moveToTrash.value ? 'screenshots.deleteConfirmMessageTrash' : 'screenshots.deleteConfirmMessage',
-)
 
 const {
   items,

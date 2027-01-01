@@ -86,6 +86,9 @@ const removeAfterEach = router.afterEach((r) => {
   if (containerRef.value) {
     containerRef.value.scrollTop = 0
   }
+  // Reset the header to its expanded state on every navigation so it never
+  // stays collapsed when entering a new page or instance.
+  compact.value = false
 })
 
 onUnmounted(() => {
@@ -177,6 +180,16 @@ const pageVisible = computed(() => {
   return !SERVER_ONLY_ROUTES.includes(route)
 })
 
+// Reset the header and scroll position when the active instance changes, so the
+// header never stays collapsed from the previous instance.
+watch(instance, () => {
+  if (containerRef.value) {
+    containerRef.value.scrollTop = 0
+  }
+  compact.value = false
+  transitioning.value = false
+})
+
 const { refreshIfStale } = useInstanceServerStatus(instance)
 const containerRef = ref(null as null | HTMLDivElement)
 const service = useService(LaunchServiceKey)
@@ -209,7 +222,12 @@ usePresence(
 )
 
 const compact = injection(kCompact)
-const onScroll = useCompactScroll(compact)
+// Start expanded before the first render so the header does not animate into
+// place when entering an instance.
+compact.value = false
+const transitioning = ref(false)
+provide('transitioning', transitioning)
+const onScroll = useCompactScroll(compact, transitioning)
 
 const { start, end } = useBlockSharedTooltip()
 

@@ -824,6 +824,7 @@ launchPreExecuteCommandFailed:
   description: 'Het pre-execute commando mislukte met een fout: {error}. Controleer het commando en probeer opnieuw.'
   title: Pre-Execute Commando Mislukt
 launchStatus:
+  confirmingSandboxFallback: 'Confirmando o modo sandbox...'
   assigningMemory: Geheugen toewijzen
   checkingJavaUpdate: Buscando actualizacións de Java
   confirmingJavaUpdate: Agardando pola confirmación da actualización de Java
@@ -3894,6 +3895,16 @@ forgeZip:
   enable: 'Indexar paquetes de recursos ZIP'
   description: 'No seguinte inicio, un axente de Java creará un índice na memoria para buscar recursos máis rápido.'
   unsupported: 'Require {loader} para Minecraft {versions}'
+
+sandboxFallback:
+  title: 'O sandbox do proceso non está dispoñible'
+  description: 'O sandbox do proceso está activado, pero este inicio non pode executarse dentro del.'
+  reasonModuleMissing: 'O sandbox do proceso non é compatible con esta plataforma ou o seu compoñente non está dispoñible.'
+  reasonInitFailed: 'Non se puido inicializar a contorna do sandbox.'
+  reasonUnsupportedLaunch: 'A configuración de inicio actual non é compatible co sandbox do proceso.'
+  question: 'Continuar o inicio sen o sandbox?'
+  launch: 'Iniciar sen sandbox'
+  cancel: 'Cancelar'
 
 importServerModpack:
   name: Importar un modpack de servidor

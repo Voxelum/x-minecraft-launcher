@@ -829,6 +829,7 @@ launchPreExecuteCommandFailed:
   title: Falha no comando de pré-execução
   description: 'O comando pré-execução falhou com um erro: {error}. Verifique o comando e tente novamente.'
 launchStatus:
+  confirmingSandboxFallback: 'Confirmando modo sandbox...'
   assigningMemory: Atribuindo memória
   checkingJavaUpdate: Verificando atualizações do Java
   confirmingJavaUpdate: Aguardando confirmação da atualização do Java
@@ -3923,6 +3924,16 @@ forgeZip:
   enable: 'Indexar pacotes de recursos ZIP'
   description: 'Na próxima inicialização, um agente Java criará um índice na memória para acelerar a busca de recursos.'
   unsupported: 'Requer {loader} para Minecraft {versions}'
+
+sandboxFallback:
+  title: 'Sandbox de processos indisponível'
+  description: 'O sandbox de processos está ativado, mas esta inicialização não pode ser executada dentro dele.'
+  reasonModuleMissing: 'O sandbox de processos não é suportado nesta plataforma ou o componente está indisponível.'
+  reasonInitFailed: 'Falha ao inicializar o ambiente do sandbox.'
+  reasonUnsupportedLaunch: 'A configuração de inicialização atual é incompatível com o sandbox de processos.'
+  question: 'Continuar a inicialização sem o sandbox?'
+  launch: 'Iniciar sem sandbox'
+  cancel: 'Cancelar'
 
 importServerModpack:
   name: Importar modpack de servidor

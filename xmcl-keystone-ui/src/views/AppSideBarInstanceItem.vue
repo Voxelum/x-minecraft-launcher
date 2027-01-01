@@ -188,10 +188,10 @@ const launchInstance = () => {
     navigate()
     return
   }
-  void launch(props.path, async () => {
+  void launch(props.path, async signal => {
     select(props.path)
     await nextTick()
-    await onLaunchClick()
+    if (!signal.aborted) await onLaunchClick()
   }).catch(console.error)
 }
 

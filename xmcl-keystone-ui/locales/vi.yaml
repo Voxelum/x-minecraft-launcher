@@ -926,6 +926,7 @@ launchPreExecuteCommandFailed:
   description: 'Lệnh thực thi trước thất bại với lỗi: {error}. Vui lòng kiểm tra lệnh và thử lại.'
   title: Lệnh thực thi trước thất bại
 launchStatus:
+  confirmingSandboxFallback: 'Đang xác nhận chế độ hộp cát...'
   assigningMemory: Đang phân bổ bộ nhớ
   checkingJavaUpdate: Đang kiểm tra bản cập nhật Java
   confirmingJavaUpdate: Đang chờ xác nhận cập nhật Java
@@ -3894,6 +3895,16 @@ forgeZip:
   enable: 'Lập chỉ mục gói tài nguyên ZIP'
   description: 'Ở lần khởi động tiếp theo, tác nhân Java sẽ lập chỉ mục trong bộ nhớ để tìm tài nguyên nhanh hơn.'
   unsupported: 'Yêu cầu {loader} cho Minecraft {versions}'
+
+sandboxFallback:
+  title: 'Không thể dùng hộp cát tiến trình'
+  description: 'Hộp cát tiến trình đang bật, nhưng lần khởi động này không thể chạy bên trong nó.'
+  reasonModuleMissing: 'Nền tảng này không hỗ trợ hộp cát tiến trình hoặc thành phần của nó không khả dụng.'
+  reasonInitFailed: 'Không thể khởi tạo môi trường hộp cát.'
+  reasonUnsupportedLaunch: 'Cấu hình khởi động hiện tại không tương thích với hộp cát tiến trình.'
+  question: 'Tiếp tục khởi động không dùng hộp cát?'
+  launch: 'Khởi động không hộp cát'
+  cancel: 'Hủy'
 
 importServerModpack:
   name: Nhập modpack máy chủ

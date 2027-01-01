@@ -247,13 +247,13 @@ export function useLaunchButton() {
         instancePath,
       })
     } else {
-      await launch('client', undefined, action, flow)
+      const result = await launch('client', undefined, action, flow)
       // The launch can outlive the user's attention: if the selection moved
       // to another instance while launching, showing the status dialog now
       // would open it on an unrelated page with nothing to display (the new
       // instance has no launch state, and its empty process list makes
       // windowReady vacuously true).
-      if (path.value === instancePath) {
+      if (result && 'pid' in result && result.pid && path.value === instancePath) {
         showLaunchStatusDialog()
       }
     }

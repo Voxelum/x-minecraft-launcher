@@ -4,6 +4,7 @@ import { Client, LauncherAppPlugin } from '../app'
 import { AbstractService, ServiceConstructor, getServiceKey } from './Service'
 import { ServiceStateManager } from './ServiceStateManager'
 import { isStateObject } from './stateUtils'
+import { serviceCaller } from './serviceCaller'
 import { AnyError } from '@xmcl/utils'
 import {
   getNormalizeException,
@@ -136,7 +137,7 @@ export const pluginServicesHandler =
       let succeeded = false
       let caughtError: unknown
       try {
-        result = await (serv as any)[serviceMethod](...payload)
+        result = await serviceCaller.run(client, () => (serv as any)[serviceMethod](...payload))
         succeeded = true
       } catch (e) {
         caughtError = e

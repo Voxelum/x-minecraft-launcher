@@ -2,7 +2,7 @@ import { supportsForgeZipIndex } from '@xmcl/instance'
 import { recoverRestore } from '~/infra/recoverRestore'
 import { getRestoreGate } from '~/infra/restoreGate'
 import { getDefaultJvmArgs, getResolvedVersionHeader, MinecraftFolder, type LaunchOption as ResolvedLaunchOptions, type ResolvedVersion, type ServerOptions, type ResolvedServerVersion, createMinecraftProcessWatcher, generateArguments, generateArgumentsServer, launch, launchServer } from '@xmcl/core'
-import { AUTHORITY_DEV, createPromiseSignal, type CreateLaunchShortcutOptions, type GameProcess, type LaunchService as ILaunchService, LaunchException, type LaunchOptions, LaunchServiceKey, LockKey, isDemoUserProfile, type ServerProcessStats, type ServerWhitelistPlayer } from '@xmcl/runtime-api'
+import { AUTHORITY_DEV, createPromiseSignal, type CreateLaunchShortcutOptions, type GameProcess, type LaunchService as ILaunchService, LaunchException, type LaunchOptions, LaunchServiceKey, LockKey, isDemoUserProfile, type SandboxFallbackRequest, type ServerProcessStats, type ServerWhitelistPlayer } from '@xmcl/runtime-api'
 import { offline } from '@xmcl/user'
 import { ChildProcess, execFile, spawn } from 'child_process'
 import { materializeServerIcon } from './serverIcon'
@@ -52,6 +52,8 @@ import { download } from '@xmcl/file-transfer'
 import { readServerPackCreatorConfig, getServerStarterJarUrl, generateServerStarterJarArguments } from './serverPackCreator'
 import { getServerPort, isPortFree, parseServerProperties, setServerPropertyInContent } from './serverProperties'
 import { parseServerWhitelist, serializeServerWhitelist } from './serverWhitelist'
+import { serviceCaller } from '../service/serviceCaller'
+import { inspectLaunchSandbox, SandboxRequests, type SandboxExecutor } from './sandboxPolicy'
 
 type TrackedGameProcess = GameProcess & {
   process: ChildProcess
@@ -68,6 +70,7 @@ export class LaunchService extends AbstractService implements ILaunchService {
   private launchHistory: LaunchHistoryStore
 
   private middlewares: LaunchMiddleware[] = []
+  #sandboxRequests = new SandboxRequests()
 
   constructor(@Inject(LauncherAppKey) app: LauncherApp,
     @Inject(kGameDataPath) private getPath: PathResolver,
@@ -77,7 +80,7 @@ export class LaunchService extends AbstractService implements ILaunchService {
   ) {
     super(app)
     this.launchHistory = new LaunchHistoryStore(this.getAppDataPath('launch-history'))
-    getRestoreGate(app).guardMethods(this, ['launch', 'launchServerPack', 'setServerPackEula', 'setServerProperty', 'addServerWhitelistPlayer', 'removeServerWhitelistPlayer'])
+    getRestoreGate(app).guardMethods(this, ['launch', 'launchInteractive', 'resolveSandboxFallback', 'launchServerPack', 'setServerPackEula', 'setServerProperty', 'addServerWhitelistPlayer', 'removeServerWhitelistPlayer'])
   }
 
   registerMiddleware(plugin: LaunchMiddleware) {
@@ -782,6 +785,34 @@ export class LaunchService extends AbstractService implements ILaunchService {
    */
   async launch(options: LaunchOptions) {
     await recoverRestore(this.app)
+    const plan = await inspectLaunchSandbox(this.app, options)
+    if (typeof plan === 'string') throw new LaunchException({ type: 'launchSandboxUnavailable', reason: plan })
+    return this.#launch(options, plan)
+  }
+
+  async launchInteractive(options: LaunchOptions): Promise<number | undefined | SandboxFallbackRequest> {
+    await recoverRestore(this.app)
+    const plan = await inspectLaunchSandbox(this.app, options)
+    if (typeof plan !== 'string') return this.#launch(options, plan)
+    const owner = serviceCaller.getStore()
+    if (!owner) throw new LaunchException({ type: 'launchSandboxUnavailable', reason: plan })
+    return this.#sandboxRequests.offer(owner, options, plan)
+  }
+
+  async resolveSandboxFallback(requestId: string, allow: boolean) {
+    const request = this.#sandboxRequests.take(serviceCaller.getStore(), requestId)
+    if (!request || allow !== true) return
+    await recoverRestore(this.app)
+    const plan = await inspectLaunchSandbox(this.app, request.options)
+    if (typeof plan === 'string' && plan !== request.reason) {
+      throw new LaunchException({ type: 'launchSandboxUnavailable', reason: plan })
+    }
+    if (request.owner.isDestroyed()) return
+    // If support recovered while the dialog was open, prefer the sandbox.
+    return this.#launch(request.options, typeof plan === 'string' ? undefined : plan)
+  }
+
+  async #launch(options: LaunchOptions, sandbox?: SandboxExecutor) {
     // E2E hook: when XMCL_E2E_NO_LAUNCH is set, never spawn a real Java
     // process. Emit synthetic minecraft-start / window-ready events so the
     // renderer reflects a "launched" state, then return a fake pid. The
@@ -869,7 +900,8 @@ export class LaunchService extends AbstractService implements ILaunchService {
               'get_user_token',
             )
           : undefined
-        const op = await this.#generateOptions(options, version, accessToken)
+        // Sandboxed argv has already been parsed. Keep it out of the legacy shell/token pipeline.
+        const op = await this.#generateOptions(sandbox ? { ...options, prependCommand: undefined } : options, version, accessToken)
         launchOptions = op
         for (const plugin of this.middlewares) {
           try {
@@ -883,6 +915,13 @@ export class LaunchService extends AbstractService implements ILaunchService {
             this.error(e as any)
             if (e instanceof LaunchException) throw e
           }
+        }
+
+        if (sandbox) {
+          if (op.extraExecOption?.shell || op.prependCommand?.length) {
+            throw new LaunchException({ type: 'launchSandboxUnavailable', reason: 'unsupported-launch' })
+          }
+          op.spawn = (command, args, execOptions) => sandbox.spawn(op, command, args, execOptions)
         }
 
         if (op.server) {

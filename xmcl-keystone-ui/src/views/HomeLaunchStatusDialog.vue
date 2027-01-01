@@ -253,7 +253,9 @@ const hint = computed(() =>
       ? t('launchStatus.checkingJavaUpdate')
       : launchingStatus.value === 'confirming-java-update'
         ? t('launchStatus.confirmingJavaUpdate')
-        : launchingStatus.value === 'updating-java'
+        : launchingStatus.value === 'confirming-sandbox-fallback'
+          ? t('launchStatus.confirmingSandboxFallback')
+          : launchingStatus.value === 'updating-java'
           ? t('launchStatus.updatingJava')
           : launchingStatus.value === 'assigning-memory'
             ? t('launchStatus.assigningMemory')
