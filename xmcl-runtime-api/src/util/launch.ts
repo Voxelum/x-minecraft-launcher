@@ -215,6 +215,13 @@ export async function generateLaunchOptionsWithGlobal(
     world: inst.world ?? undefined,
     ...overrides,
   }
+  // A replacement command never inherits the origin of the command it replaced.
+  // Overrides and unclassified direct callers may only use the inside-sandbox path.
+  if (!options.prependCommand?.trim()) delete options.prependCommandSource
+  else {
+    const replaced = overrides && Object.hasOwn(overrides, 'prependCommand')
+    options.prependCommandSource = replaced || typeof inst.prependCommand === 'string' ? 'instance' : 'settings'
+  }
   // A one-off override may opt out, but must not bypass the instance or launch gates.
   if (inst.forgeZipIndex && options.forgeZipIndex !== false && !dry && options.side === 'client' && supportsForgeZipIndex(inst.runtime)) {
     options.forgeZipIndex = true

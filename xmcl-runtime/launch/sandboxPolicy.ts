@@ -5,7 +5,12 @@ import { kSettings } from '../settings/settings'
 import type { LaunchOptions, SandboxFallbackReason, SandboxFallbackRequest } from '@xmcl/runtime-api'
 import type { Client } from '../app/Client'
 
-export type SandboxExecutor = (options: LaunchOption) => void
+type Spawn = NonNullable<LaunchOption['spawn']>
+export interface SandboxExecutor {
+  /** The original prepend this executor consumed, if any. */
+  command?: string
+  spawn: (options: Readonly<LaunchOption>, ...args: Parameters<Spawn>) => ReturnType<Spawn>
+}
 type SandboxProvider = (input: LaunchOptions) => Promise<SandboxExecutor | SandboxFallbackReason>
 const providers = new WeakMap<LauncherApp, SandboxProvider>()
 
@@ -19,7 +24,12 @@ export async function inspectLaunchSandbox(app: LauncherApp, options: LaunchOpti
   const settings = await app.registry.get(kSettings)
   if (!settings.enableSandbox) return
   const provider = providers.get(app)
-  return provider ? provider(options) : 'host-unsupported'
+  if (!provider) return 'host-unsupported' as const
+  const plan = await provider(options)
+  if (typeof plan !== 'string' && (typeof plan?.spawn !== 'function' || plan.command !== (options.prependCommand?.trim() || undefined))) {
+    throw new Error('Invalid sandbox executor for this launch')
+  }
+  return plan
 }
 
 /** Only a fallback needs a continuation. Never hold a Java/restore lock while waiting for UI. */

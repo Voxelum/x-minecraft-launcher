@@ -409,7 +409,7 @@ export class LaunchService extends AbstractService implements ILaunchService {
     }
     if (request.owner.isDestroyed()) return
     // If support recovered while the dialog was open, prefer the sandbox.
-    return this.#launch(request.options, typeof plan === 'function' ? plan : undefined)
+    return this.#launch(request.options, typeof plan === 'string' ? undefined : plan)
   }
 
   async #launch(options: LaunchOptions, sandbox?: SandboxExecutor) {
@@ -500,7 +500,8 @@ export class LaunchService extends AbstractService implements ILaunchService {
               'get_user_token',
             )
           : undefined
-        const op = await this.#generateOptions(options, version, accessToken)
+        // Sandboxed argv has already been parsed. Keep it out of the legacy shell/token pipeline.
+        const op = await this.#generateOptions(sandbox ? { ...options, prependCommand: undefined } : options, version, accessToken)
         launchOptions = op
         for (const plugin of this.middlewares) {
           try {
@@ -517,11 +518,10 @@ export class LaunchService extends AbstractService implements ILaunchService {
         }
 
         if (sandbox) {
-          // No generic middleware catch: an executor error must never degrade into raw spawn.
           if (op.extraExecOption?.shell || op.prependCommand?.length) {
             throw new LaunchException({ type: 'launchSandboxUnavailable', reason: 'unsupported-launch' })
           }
-          sandbox(op)
+          op.spawn = (command, args, execOptions) => sandbox.spawn(op, command, args, execOptions)
         }
 
         if (op.server) {
