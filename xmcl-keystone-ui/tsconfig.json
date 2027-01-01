@@ -2,11 +2,9 @@
   "compilerOptions": {
     "target": "ESNext",
     "module": "ESNext",
-    "downlevelIteration": true,
     "resolveJsonModule": true,
     "strict": true,
     "moduleResolution": "Bundler",
-    "baseUrl": ".",
     "paths": {
       "@/*": [
         "./src/*"
@@ -15,7 +13,6 @@
         "./src/windows/main/*"
       ],
     },
-    "esModuleInterop": true,
     "experimentalDecorators": true,
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
@@ -27,8 +24,7 @@
     ]
   },
   "vueCompilerOptions": {
-    "target": 3.5,
-    "experimentalSuppressUnknownJsxPropertyErrors": false
+    "target": 3.5
   },
   "exclude": [
     "node_modules",
