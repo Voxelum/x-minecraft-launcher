@@ -899,6 +899,7 @@ launchPreExecuteCommandFailed:
   description: 'প্রাক-কার্যকরী (pre-execute) কমান্ডটি এই ত্রুটির সাথে ব্যর্থ হয়েছে: {error}। অনুগ্রহ করে কমান্ডটি পরীক্ষা করে আবার চেষ্টা করুন।'
   title: প্রাক-কার্যকরী কমান্ড ব্যর্থ হয়েছে
 launchStatus:
+  confirmingSandboxFallback: 'স্যান্ডবক্স মোড নিশ্চিত করা হচ্ছে...'
   assigningMemory: মেমরি বরাদ্দ করা হচ্ছে
   checkingJavaUpdate: জাভার আপডেট খোঁজা হচ্ছে
   confirmingJavaUpdate: জাভা আপডেটের অনুমোদনের অপেক্ষায়
@@ -3780,3 +3781,13 @@ forgeZip:
   enable: "ZIP রিসোর্স প্যাক সূচিবদ্ধ করুন"
   description: "পরের বার চালুর সময় Java এজেন্ট ও মেমরির সূচি দিয়ে দ্রুত রিসোর্স খুঁজুন।"
   unsupported: "প্রয়োজন {loader} ও Minecraft {versions}"
+
+sandboxFallback:
+  title: 'প্রসেস স্যান্ডবক্স উপলব্ধ নয়'
+  description: 'প্রসেস স্যান্ডবক্স চালু আছে, কিন্তু এই লঞ্চটি এর ভিতরে চলতে পারে না।'
+  reasonModuleMissing: 'এই প্ল্যাটফর্মে প্রসেস স্যান্ডবক্স সমর্থিত নয়, বা এর উপাদানটি অনুপলব্ধ।'
+  reasonInitFailed: 'স্যান্ডবক্স পরিবেশ শুরু করা যায়নি।'
+  reasonUnsupportedLaunch: 'বর্তমান লঞ্চ কনফিগারেশন প্রসেস স্যান্ডবক্সের সঙ্গে অসামঞ্জস্যপূর্ণ।'
+  question: 'স্যান্ডবক্স ছাড়া লঞ্চ চালিয়ে যাবেন?'
+  launch: 'স্যান্ডবক্স ছাড়া লঞ্চ করুন'
+  cancel: 'বাতিল'

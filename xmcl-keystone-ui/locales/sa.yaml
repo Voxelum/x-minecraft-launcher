@@ -899,6 +899,7 @@ launchPreExecuteCommandFailed:
   description: 'पूर्वनिष्पादननिर्देशः दोषेण विफलीभूतः: {error}।'
   title: पूर्वनिष्पादननिर्देशः विफलः
 launchStatus:
+  confirmingSandboxFallback: 'सैंडबॉक्समोडस्य पुष्टिः क्रियते...'
   assigningMemory: स्मृतिं वितरति
   checkingJavaUpdate: जावायाः नवीकरणानां परीक्षणम्
   confirmingJavaUpdate: जावायाः नवीकरणाय अनुमतेः प्रतीक्षा
@@ -3778,3 +3779,13 @@ forgeZip:
   enable: "ZIP संसाधनसङ्ग्रहाणां सूचीकरणम्"
   description: "पुनरारम्भे Java अभिकर्ता स्मृतौ सूचीं निर्माय संसाधनान्वेषणं त्वरयति।"
   unsupported: "आवश्यकौ {loader} तथा Minecraft {versions}"
+
+sandboxFallback:
+  title: 'प्रक्रियायन्त्रसैंडबॉक्सः अनुपलब्धः'
+  description: 'प्रक्रियायन्त्रसैंडबॉक्सः सक्रियः अस्ति, किन्तु इयं प्रारम्भः तस्मिन् अन्तः न चालयितुं शक्यते।'
+  reasonModuleMissing: 'अनेन मञ्चेन सैंडबॉक्सः न समर्थितः अस्ति, अथवा तस्य घटकः अनुपलब्धः।'
+  reasonInitFailed: 'सैंडबॉक्सवातावरणस्य प्रारम्भः विफलः अभवत्।'
+  reasonUnsupportedLaunch: 'वर्तमानप्रारम्भविन्यासः प्रक्रियायन्त्रसैंडबॉक्सेन सह असंगतः अस्ति।'
+  question: 'सैंडबॉक्सं विना प्रारम्भं निरन्तरं करोतु?'
+  launch: 'सैंडबॉक्सं विना प्रारम्भः'
+  cancel: 'रद्दः'

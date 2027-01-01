@@ -536,7 +536,7 @@ const { hasMinecraftLicense } = useHasMinecraftLicense()
 const selectableInstances = computed(() =>
   instances.value.filter((instance) => instance.edition !== 'bedrock' || hasMinecraftLicense.value),
 )
-const { isRunning, isLaunching } = injection(kInstanceLaunchCoordinator)
+const { isRunning, isLaunching, cancelCommandLaunch } = injection(kInstanceLaunchCoordinator)
 const { abort: abortJavaLaunch } = injection(kInstanceLaunch)
 const { getGameProcesses, kill: killProcess } = useService(LaunchServiceKey)
 const { killGame: killBedrockGame } = useService(BedrockServiceKey)
@@ -630,7 +630,7 @@ async function forceKillInstance(instancePath?: string) {
     }
     // Only abort the launch pipeline if the target itself is the currently selected instance.
     if (currentInstance.value?.path === targetPath && isLaunching(targetPath)) {
-      abortJavaLaunch()
+      if (!cancelCommandLaunch(targetPath)) abortJavaLaunch()
     }
     if (killedAny) {
       notify({

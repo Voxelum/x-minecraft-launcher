@@ -797,6 +797,7 @@ launchPreExecuteCommandFailed:
   description: 'Ön yürütme komutu bir hatayla başarısız oldu: {error}. Lütfen komutu kontrol edin ve tekrar deneyin.'
   title: Ön Yürütme Komutu Başarısız
 launchStatus:
+  confirmingSandboxFallback: 'Sanal alan modu onaylanıyor...'
   assigningMemory: Bellek atanıyor
   checkingJavaUpdate: Java güncellemeleri denetleniyor
   confirmingJavaUpdate: Java güncellemesi için onay bekleniyor
@@ -3780,3 +3781,13 @@ forgeZip:
   enable: "ZIP kaynak paketlerini dizine ekle"
   description: "Sonraki başlatmada Java aracısı bellekte dizin oluşturarak kaynak aramayı hızlandırır."
   unsupported: "Gerekli sürüm: {loader} ve Minecraft {versions}"
+
+sandboxFallback:
+  title: 'İşlem sanal alanı kullanılamıyor'
+  description: 'İşlem sanal alanı etkin, ancak bu başlatma içinde çalıştırılamaz.'
+  reasonModuleMissing: 'İşlem sanal alanı bu platformda desteklenmiyor veya bileşeni kullanılamıyor.'
+  reasonInitFailed: 'Sanal alan ortamı başlatılamadı.'
+  reasonUnsupportedLaunch: 'Geçerli başlatma yapılandırması işlem sanal alanıyla uyumlu değil.'
+  question: 'Sanal alan olmadan başlatmaya devam edilsin mi?'
+  launch: 'Sanal alan olmadan başlat'
+  cancel: 'İptal'

@@ -899,6 +899,7 @@ launchPreExecuteCommandFailed:
   description: 'Perintah pra-eksekusi gagal dengan kesalahan: {error}. Periksa perintah dan coba lagi.'
   title: Perintah Pra-Eksekusi Gagal
 launchStatus:
+  confirmingSandboxFallback: 'Mengonfirmasi mode sandbox...'
   assigningMemory: Mengalokasikan memori
   checkingJavaUpdate: Memeriksa pembaruan Java
   confirmingJavaUpdate: Menunggu konfirmasi pembaruan Java
@@ -3780,3 +3781,13 @@ forgeZip:
   enable: "Indeks paket sumber daya ZIP"
   description: "Saat mulai berikutnya, agen Java membuat indeks di memori untuk mempercepat pencarian sumber daya."
   unsupported: "Memerlukan {loader} untuk Minecraft {versions}"
+
+sandboxFallback:
+  title: 'Sandbox proses tidak tersedia'
+  description: 'Sandbox proses aktif, tetapi peluncuran ini tidak dapat berjalan di dalamnya.'
+  reasonModuleMissing: 'Sandbox proses tidak didukung di platform ini, atau komponennya tidak tersedia.'
+  reasonInitFailed: 'Gagal menginisialisasi lingkungan sandbox.'
+  reasonUnsupportedLaunch: 'Konfigurasi peluncuran saat ini tidak kompatibel dengan sandbox proses.'
+  question: 'Lanjutkan peluncuran tanpa sandbox?'
+  launch: 'Luncurkan tanpa sandbox'
+  cancel: 'Batal'

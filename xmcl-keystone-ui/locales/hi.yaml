@@ -899,6 +899,7 @@ launchPreExecuteCommandFailed:
   description: 'प्री-एग्जीक्यूट कमांड त्रुटि के साथ विफल रही: {error}। कृपया कमांड की जांच करें और पुनः प्रयास करें।'
   title: प्री-एग्जीक्यूट कमांड विफल
 launchStatus:
+  confirmingSandboxFallback: 'सैंडबॉक्स मोड की पुष्टि हो रही है...'
   assigningMemory: मेमोरी आवंटित की जा रही है
   checkingJavaUpdate: जावा अपडेट की जाँच हो रही है
   confirmingJavaUpdate: जावा अपडेट की पुष्टि की प्रतीक्षा है
@@ -3780,3 +3781,13 @@ forgeZip:
   enable: "ZIP संसाधन पैक की सूची बनाएँ"
   description: "अगली बार शुरू करते समय Java एजेंट मेमोरी में सूची बनाकर संसाधनों की खोज तेज़ करेगा।"
   unsupported: "आवश्यक है {loader} और Minecraft {versions}"
+
+sandboxFallback:
+  title: 'प्रोसेस सैंडबॉक्स उपलब्ध नहीं'
+  description: 'प्रोसेस सैंडबॉक्स चालू है, लेकिन इस लॉन्च को उसके अंदर नहीं चलाया जा सकता।'
+  reasonModuleMissing: 'इस प्लेटफ़ॉर्म पर प्रोसेस सैंडबॉक्स समर्थित नहीं है, या उसका घटक उपलब्ध नहीं है।'
+  reasonInitFailed: 'सैंडबॉक्स वातावरण प्रारंभ करने में विफल।'
+  reasonUnsupportedLaunch: 'वर्तमान लॉन्च कॉन्फ़िगरेशन प्रोसेस सैंडबॉक्स के साथ असंगत है।'
+  question: 'बिना सैंडबॉक्स लॉन्च जारी रखें?'
+  launch: 'बिना सैंडबॉक्स लॉन्च करें'
+  cancel: 'रद्द करें'

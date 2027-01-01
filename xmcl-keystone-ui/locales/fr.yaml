@@ -856,6 +856,7 @@ launchPreExecuteCommandFailed:
   description: 'La commande de pré-exécution a échoué avec une erreur : {error}. Veuillez vérifier la commande et réessayer.'
   title: Échec de la commande de pré-exécution
 launchStatus:
+  confirmingSandboxFallback: 'Confirmation du mode bac à sable...'
   assigningMemory: Attribution de mémoire
   checkingJavaUpdate: Recherche de mises à jour de Java
   confirmingJavaUpdate: En attente de confirmation de la mise à jour de Java
@@ -3940,3 +3941,13 @@ forgeZip:
   enable: "Indexer les packs de ressources ZIP"
   description: "Au prochain démarrage, un agent Java créera un index en mémoire pour accélérer la recherche de ressources."
   unsupported: "Nécessite {loader} pour Minecraft {versions}"
+
+sandboxFallback:
+  title: 'Bac à sable du processus indisponible'
+  description: 'Le bac à sable des processus est activé, mais ce lancement ne peut pas s''exécuter à l''intérieur.'
+  reasonModuleMissing: 'Le bac à sable des processus n''est pas pris en charge sur cette plateforme, ou son composant est indisponible.'
+  reasonInitFailed: 'Impossible d''initialiser l''environnement du bac à sable.'
+  reasonUnsupportedLaunch: 'La configuration de lancement actuelle est incompatible avec le bac à sable des processus.'
+  question: 'Continuer le lancement sans bac à sable ?'
+  launch: 'Lancer sans bac à sable'
+  cancel: 'Annuler'

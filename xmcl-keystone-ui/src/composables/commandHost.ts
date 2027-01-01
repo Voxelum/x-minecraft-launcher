@@ -1,4 +1,6 @@
 import { kServiceFactory, useService } from '@/composables'
+import { sandboxFallbackQueue } from './sandboxFallback'
+import { finishInteractiveLaunch } from './sandboxLaunch'
 import { useDialog } from '@/composables/dialog'
 import { kInstance } from '@/composables/instance'
 import { kInstances } from '@/composables/instances'
@@ -10,6 +12,8 @@ import { injection } from '@/util/inject'
 import {
   CommandContext,
   CommandRegistry,
+  LaunchServiceKey,
+  type LaunchOptions,
   InstanceNotFoundError,
   PromptSpec,
   SelectOptions,
@@ -40,7 +44,7 @@ export interface RendererCommandHost {
     category: string
     ui?: { icon?: string }
   }>
-  dispatch<O = unknown>(id: string, input: unknown): Promise<O>
+  dispatch<O = unknown>(id: string, input: unknown, signal?: AbortSignal): Promise<O>
 }
 
 export const kRendererCommandHost: InjectionKey<RendererCommandHost> = Symbol('RendererCommandHost')
@@ -72,6 +76,8 @@ export function useRendererCommandHost(
   const factory = injection(kServiceFactory)
   const { show: showAddInstanceDialog } = useDialog(AddInstanceDialogKey)
   const { show: showDeleteInstanceDialog } = useDialog('delete-instance')
+  const scope = new AbortController()
+  onScopeDispose(() => scope.abort())
   const userMenu = useUserMenuControl()
   const { t, te, locale } = useI18n()
 
@@ -79,8 +85,23 @@ export function useRendererCommandHost(
     action: RendererActionScope | undefined,
     key: ServiceKey<any>,
     method: string,
-    ...args: any[]
+    args: any[],
+    signal = scope.signal,
   ) {
+    if (key === LaunchServiceKey && method === 'launch' && (args[0] as LaunchOptions).side !== 'server') {
+      const options = args[0] as LaunchOptions
+      const launchService = factory.getService(LaunchServiceKey)
+      const invoke = <T>(fn: () => Promise<T>) => action ? action.run(fn) : fn()
+      if (signal.aborted) { action?.cancel('user-abort'); return undefined }
+      const result = await invoke(() => launchService.launchInteractive(options))
+      const pid = await finishInteractiveLaunch(result,
+        req => sandboxFallbackQueue.ask({ id: req.requestId, expiresAt: req.expiresAt, reason: req.reason, instance: options.gameDirectory.split(/[\\/]/).pop() || options.gameDirectory }, signal),
+        (id, allow) => invoke(() => launchService.resolveSandboxFallback(id, allow && !signal.aborted)),
+      )
+      if (!pid) action?.cancel('user-abort')
+      if (pid && signal.aborted) { await launchService.kill(pid); return undefined }
+      return pid
+    }
     const service = factory.getService(key)
     const fn = (service as any)[method]
     if (typeof fn !== 'function') {
@@ -97,7 +118,7 @@ export function useRendererCommandHost(
     mode: 'renderer',
     signal: new AbortController().signal,
     async call(key, method, ...args) {
-      return callService(undefined, key, String(method), ...args)
+      return callService(undefined, key, String(method), args)
     },
     async state() {
       throw new Error('CommandContext.state is not implemented for the renderer host')
@@ -190,7 +211,7 @@ export function useRendererCommandHost(
           }
         })
     },
-    async dispatch<O>(id: string, input: unknown): Promise<O> {
+    async dispatch<O>(id: string, input: unknown, signal = scope.signal): Promise<O> {
       if (id === 'instance.create') {
         showAddInstanceDialog()
         return undefined as O
@@ -216,7 +237,7 @@ export function useRendererCommandHost(
           (action) =>
             registry.dispatch<O>(id, input, {
               ...ctx,
-              call: (key, method, ...args) => callService(action, key, String(method), ...args),
+              call: (key, method, ...args) => callService(action, key, String(method), args, signal),
             }),
           { 'xmcl.action.source': 'command' },
         )

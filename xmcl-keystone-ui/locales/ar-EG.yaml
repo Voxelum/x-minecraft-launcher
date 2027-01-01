@@ -899,6 +899,7 @@ launchPreExecuteCommandFailed:
   description: 'فشل أمر ما قبل التشغيل مع الخطأ: {error}. يرجى فحص الأمر وجرب تاني.'
   title: فشل أمر ما قبل التشغيل
 launchStatus:
+  confirmingSandboxFallback: 'جاري تأكيد وضع الساندبوكس...'
   assigningMemory: جاري تخصيص الذاكرة
   checkingJavaUpdate: جارٍ التحقق من تحديثات جافا
   confirmingJavaUpdate: في انتظار تأكيد تحديث جافا
@@ -3778,3 +3779,13 @@ forgeZip:
   enable: "فهرسة حزم موارد ZIP"
   description: "تسريع فحص الموارد عند التشغيل التالي باستخدام وكيل Java وفهرس في الذاكرة."
   unsupported: "يتطلب {loader} لإصدار Minecraft {versions}"
+
+sandboxFallback:
+  title: 'ساندبوكس العمليات مش متاح'
+  description: 'ساندبوكس العمليات متفعّل، بس التشغيل ده مش ممكن يشتغل جواه.'
+  reasonModuleMissing: 'ساندبوكس العمليات مش مدعوم على المنصة دي أو مكوّنه مش متاح.'
+  reasonInitFailed: 'فشل تهيئة بيئة الساندبوكس.'
+  reasonUnsupportedLaunch: 'إعداد التشغيل الحالي مش متوافق مع ساندبوكس العمليات.'
+  question: 'نكمل التشغيل من غير ساندبوكس؟'
+  launch: 'تشغيل من غير ساندبوكس'
+  cancel: 'إلغاء'

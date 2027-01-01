@@ -247,8 +247,8 @@ export function useLaunchButton() {
         instancePath,
       })
     } else {
-      await launch('client', undefined, action, flow)
-      showLaunchStatusDialog()
+      const result = await launch('client', undefined, action, flow)
+      if (result && 'pid' in result && result.pid) showLaunchStatusDialog()
     }
   }
 
