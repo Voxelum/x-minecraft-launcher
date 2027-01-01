@@ -3,6 +3,7 @@ import { EventEmitter } from 'events'
 import { existsSync } from 'fs'
 import { join } from 'path'
 import { Readable, Writable } from 'stream'
+import { prepareLinuxMangoHud } from './linuxMangoHud'
 
 export type SandboxStdio = 'Null' | 'Inherit' | 'Pipe'
 export type PathPermission = 'ReadOnly' | 'ReadWrite'
@@ -325,10 +326,12 @@ export function createSandboxSpawn(
 
     const skinsDir = join(ctx.resourcePath, 'assets', 'skins')
     const sandboxTmpDir = join(ctx.gamePath, '.sandbox-tmp')
+    const mangoHudConfig = process.platform === 'linux' ? await prepareLinuxMangoHud(process.env, extraEnv) : undefined
     const readOnlyPaths = Array.from(
       new Set([
         ctx.resourcePath,
         ...(ctx.readOnlyPaths ?? []),
+        ...(mangoHudConfig ? [mangoHudConfig] : []),
       ].filter(Boolean)),
     )
     const readWritePaths = Array.from(
