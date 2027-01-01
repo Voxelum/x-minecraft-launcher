@@ -933,6 +933,7 @@ launchPreExecuteCommandFailed:
   description: 預先執行指令失敗，並產生錯誤： {error}。請檢查指令並重試。
   title: 執行前指令失敗
 launchStatus:
+  confirmingSandboxFallback: '正在確認沙箱模式...'
   assigningMemory: 正在分配記憶體
   checkingJavaUpdate: 正在檢查 Java 更新
   confirmingJavaUpdate: 等緊確認 Java 更新
@@ -3855,3 +3856,13 @@ forgeZip:
   enable: "啟用 ZIP 資源包索引"
   description: "下次啟動時透過 Java 代理程式在記憶體中建立索引，加快資源掃描。"
   unsupported: "僅支援 {loader} {versions}"
+
+sandboxFallback:
+  title: '處理程序沙箱無法使用'
+  description: '已開啟處理程序沙箱，但本次啟動無法在沙箱中執行。'
+  reasonModuleMissing: '目前平台不支援處理程序沙箱，或沙箱元件無法使用。'
+  reasonInitFailed: '沙箱環境初始化失敗。'
+  reasonUnsupportedLaunch: '目前的啟動方式與處理程序沙箱不相容。'
+  question: '是否在沒有沙箱的情況下繼續啟動？'
+  launch: '無沙箱啟動'
+  cancel: '取消'

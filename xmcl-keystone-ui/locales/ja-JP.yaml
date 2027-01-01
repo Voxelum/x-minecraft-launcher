@@ -805,6 +805,7 @@ launchFailed:
   latestLog: 最新のログ
   title: ゲームが異常なコードで終了しました
 launchStatus:
+  confirmingSandboxFallback: 'サンドボックスモードを確認中...'
   assigningMemory: メモリを割り当て中
   checkingJavaUpdate: Java の更新を確認中
   confirmingJavaUpdate: Java の更新の確認待ち
@@ -3828,3 +3829,13 @@ forgeZip:
   enable: "ZIP リソースパックのインデックスを作成"
   description: "次回起動時に Java エージェントがメモリ上にインデックスを作成し、リソース検索を高速化します。"
   unsupported: "必要な環境は {loader} と Minecraft {versions}"
+
+sandboxFallback:
+  title: 'プロセスサンドボックスを利用できません'
+  description: 'プロセスサンドボックスが有効ですが、今回の起動はその中で実行できません。'
+  reasonModuleMissing: 'このプラットフォームはプロセスサンドボックスに対応していないか、コンポーネントが利用できません。'
+  reasonInitFailed: 'サンドボックス環境の初期化に失敗しました。'
+  reasonUnsupportedLaunch: '現在の起動方法はプロセスサンドボックスと互換性がありません。'
+  question: 'サンドボックスなしで起動を続けますか？'
+  launch: 'サンドボックスなしで起動'
+  cancel: 'キャンセル'

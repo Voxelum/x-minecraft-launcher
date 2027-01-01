@@ -826,7 +826,6 @@ import SettingItemSelect from '@/components/SettingItemSelect.vue'
 import SimpleDialog from '@/components/SimpleDialog.vue'
 import { useService } from '@/composables'
 import { useAgentSettings } from '@/composables/agent/settings'
-import { useRendererCommandHost } from '@/composables/commandHost'
 import { useDedicatedServersFeatureEnabled } from '@/composables/dedicatedServerBindings'
 import { kInstanceLaunchCoordinator } from '@/composables/instanceLaunchCoordinator'
 import { kInstances } from '@/composables/instances'
@@ -1087,7 +1086,6 @@ const { show: showShareInstance } = useDialog('share-instance')
 const { multiplayerTransport } = useSettings()
 const { instances } = injection(kInstances)
 const { isRunning, launch } = injection(kInstanceLaunchCoordinator)
-const commandHost = useRendererCommandHost()
 const { createInstance, editInstance } = useService(InstanceServiceKey)
 const { installInstanceFiles } = useService(InstanceInstallServiceKey)
 const { getInstanceManifest } = useService(InstanceManifestServiceKey)
@@ -1318,12 +1316,7 @@ async function joinPeerGame(connection: Peer, server: { port: number }, accountI
       })
     }
     joinedInstancePaths[connection.id] = instancePath
-    const pid = await launch(instancePath, () =>
-      commandHost.dispatch('instance.launch', {
-        instance: instancePath,
-        server: { host: '127.0.0.1', port: server.port },
-      }),
-    )
+    const pid = await launch(instancePath, undefined, { host: '127.0.0.1', port: server.port })
     if (typeof pid !== 'number') delete joinedInstancePaths[connection.id]
   } catch (error) {
     delete joinedInstancePaths[connection.id]

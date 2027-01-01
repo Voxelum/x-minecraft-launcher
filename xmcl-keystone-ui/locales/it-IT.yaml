@@ -817,6 +817,7 @@ launchPreExecuteCommandFailed:
   description: 'Il comando di pre-esecuzione non è riuscito con un errore: {error}. Controllare il comando e riprovare.'
   title: Comando pre-esecuzione fallito
 launchStatus:
+  confirmingSandboxFallback: 'Conferma della modalità sandbox...'
   assigningMemory: Assegnazione memoria
   checkingJavaUpdate: Verifica degli aggiornamenti di Java
   confirmingJavaUpdate: In attesa di conferma dell’aggiornamento di Java
@@ -3833,3 +3834,13 @@ forgeZip:
   enable: "Indicizza i pacchetti di risorse ZIP"
   description: "Al prossimo avvio un agente Java creerà un indice in memoria per velocizzare la ricerca delle risorse."
   unsupported: "Richiede {loader} per Minecraft {versions}"
+
+sandboxFallback:
+  title: 'Sandbox del processo non disponibile'
+  description: 'Il sandbox del processo è abilitato, ma questo avvio non può essere eseguito al suo interno.'
+  reasonModuleMissing: 'Il sandbox del processo non è supportato su questa piattaforma o il componente non è disponibile.'
+  reasonInitFailed: 'Impossibile inizializzare l''ambiente del sandbox.'
+  reasonUnsupportedLaunch: 'La configurazione di avvio attuale non è compatibile con il sandbox del processo.'
+  question: 'Continuare l''avvio senza sandbox?'
+  launch: 'Avvia senza sandbox'
+  cancel: 'Annulla'

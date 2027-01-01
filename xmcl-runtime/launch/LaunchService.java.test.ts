@@ -1,5 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { EventEmitter } from 'events'
+import type { LaunchOptions, SandboxFallbackRequest } from '@xmcl/runtime-api'
+import { mkdtemp, readFile, rm } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { registerSandboxProvider } from './sandboxPolicy'
+import { serviceCaller } from '../service/serviceCaller'
 import MutexManager from '../app/MutexManager'
 import { withJavaRuntimeLock } from '../java/javaRuntimeLock'
 import { LaunchService } from './LaunchService'
@@ -94,7 +100,7 @@ describe('Forge ZIP agent at client launch', () => {
   const forge = [{ groupId: 'net.minecraftforge', artifactId: 'forge', version: '1.20.1-47.3.0' }]
 
   async function start(libraries = forge, vmOptions?: string[], maxMemory?: number) {
-    const app = { mutex: undefined as unknown, platform: { os: 'linux' }, appDataPath: '/app data' }
+    const app = { mutex: undefined as unknown, platform: { os: 'linux' }, appDataPath: '/app data', registry: { get: async () => ({ enableSandbox: false }) } }
     app.mutex = new MutexManager(app as never)
     const version = {
       id: 'custom', minecraftVersion: '1.20.1', pathChain: ['/game'], inheritances: ['1.20.1'],
@@ -131,6 +137,72 @@ describe('Forge ZIP agent at client launch', () => {
     h.prepareForgeZipIndex.mockRejectedValueOnce(new Error('write failed'))
     expect(await start(forge, ['-Dfoo=bar'])).toEqual(['-Dfoo=bar'])
     expect(h.prepareForgeZipIndex).toHaveBeenCalledWith('/app data')
+  })
+})
+
+describe('Java sandbox launch admission', () => {
+  function setup() {
+    const settings = { enableSandbox: true }
+    const app = { mutex: undefined as unknown, registry: { get: async () => settings }, platform: { os: 'linux' } }
+    app.mutex = new MutexManager(app as never)
+    const resolveLocalVersion = vi.fn().mockResolvedValue({ id: 'v', minecraftVersion: '1', pathChain: ['/game'], inheritances: ['v'], libraries: [], arguments: { game: [], jvm: [] } })
+    const service = new LaunchService(app as never, () => '/data', { get: async () => '' } as never, {} as never, { resolveLocalVersion } as never)
+    const options: LaunchOptions = { java: '/jdk/bin/java', version: 'v', gameDirectory: '/game', user: { profiles: {}, selectedProfile: '' } as never }
+    const window = () => Object.assign(new EventEmitter(), { isDestroyed: () => false, send: vi.fn() })
+    h.launch.mockResolvedValue(Object.assign(new EventEmitter(), { pid: 45, unref: vi.fn() }))
+    h.historyBegin.mockResolvedValue(undefined)
+    return { app, service, options, window, resolveLocalVersion }
+  }
+
+  beforeEach(() => vi.clearAllMocks())
+
+  it('refuses an unconfirmed direct launch on hosts without a provider before side effects', async () => {
+    const { service, options, resolveLocalVersion } = setup()
+    await expect(service.launch(options)).rejects.toMatchObject({ exception: { type: 'launchSandboxUnavailable', reason: 'host-unsupported' } })
+    await expect(service.launchInteractive(options)).rejects.toMatchObject({ exception: { type: 'launchSandboxUnavailable' } })
+    expect(resolveLocalVersion).not.toHaveBeenCalled()
+    expect(h.launch).not.toHaveBeenCalled()
+  })
+
+  it('honors the calling window, original options and one decision across two overlapping launches', async () => {
+    const { service, options, window } = setup()
+    const a = window(), b = window()
+    const dir = await mkdtemp(join(tmpdir(), 'sandbox-confirm-'))
+    try {
+      // Shell built-in available on Windows and POSIX. Count actual precommands as well as spawns.
+      Object.assign(options, { gameDirectory: dir, preExecuteCommand: 'echo once >> count.txt' })
+      const offer = () => serviceCaller.run(a, () => service.launchInteractive(options)) as Promise<SandboxFallbackRequest>
+      const decide = (owner: typeof a, id: string, allow: boolean) => serviceCaller.run(owner, () => service.resolveSandboxFallback(id, allow))
+      const [first, second] = await Promise.all([offer(), offer()])
+      expect(first.requestId).not.toBe(second.requestId)
+      await decide(b, first.requestId, true)
+      await decide(a, second.requestId, false)
+      await expect(readFile(join(dir, 'count.txt'))).rejects.toMatchObject({ code: 'ENOENT' })
+      options.java = 'changed-after-prompt'
+      await expect(Promise.all([decide(a, first.requestId, true), decide(a, first.requestId, true)])).resolves.toEqual([45, undefined])
+      expect(h.launch).toHaveBeenCalledOnce()
+      expect(h.launch.mock.lastCall![0].javaPath).toBe('/jdk/bin/java')
+      expect((await readFile(join(dir, 'count.txt'), 'utf8')).trim()).toBe('once')
+    } finally { await rm(dir, { recursive: true, force: true }) }
+  })
+
+  it('drops a disconnected request, never downgrades a changed reason, and prefers a recovered sandbox', async () => {
+    const { app, service, options, window } = setup()
+    const owner = window()
+    const offer = () => serviceCaller.run(owner, () => service.launchInteractive(options)) as Promise<SandboxFallbackRequest>
+    const resume = (req: SandboxFallbackRequest) => serviceCaller.run(owner, () => service.resolveSandboxFallback(req.requestId, true))
+    const old = await offer()
+    owner.emit('renderer-disconnected')
+    await expect(resume(old)).resolves.toBeUndefined()
+    const changed = await offer()
+    registerSandboxProvider(app as never, async () => 'init-failed')
+    await expect(resume(changed)).rejects.toMatchObject({ exception: { reason: 'init-failed' } })
+    expect(h.launch).not.toHaveBeenCalled()
+    const recovered = await offer()
+    const apply = vi.fn()
+    registerSandboxProvider(app as never, async () => apply)
+    await expect(resume(recovered)).resolves.toBe(45)
+    expect(apply).toHaveBeenCalledOnce()
   })
 })
 
