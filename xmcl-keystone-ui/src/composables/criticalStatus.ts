@@ -6,12 +6,12 @@ export const kCriticalStatus: InjectionKey<ReturnType<typeof useCriticalStatus>>
 export function useCriticalStatus(settings: Ref<SharedState<Settings> | undefined>) {
   // Only an explicit failure is "not opened". Missing settings or a still-pending
   // open must not flash the startup warning from issue #1962.
-  const isOpened = computed(() => settings.value?.databaseReady !== false)
+  const databaseFailed = computed(() => settings.value?.databaseReady === false)
   const isNoEmptySpace = computed(() => settings.value?.diskFullError ?? false)
   const invalidGameDataPath = computed(() => settings.value?.invalidGameDataPath ?? false)
   const corruptedResourceCount = computed(() => settings.value?.corruptedResourceCount ?? 0)
   return {
-    isOpened,
+    databaseFailed,
     isNoEmptySpace,
     invalidGameDataPath,
     corruptedResourceCount,

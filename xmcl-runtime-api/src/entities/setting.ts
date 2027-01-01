@@ -89,10 +89,9 @@ export class Settings implements SettingSchema {
   diskFullError = false
 
   /**
-   * Resource database readiness. `undefined` means startup has not finished
-   * opening it yet, so the UI should not treat that as a failure.
+   * Keep pending readiness explicit in JSON snapshots until startup finishes.
    */
-  databaseReady: boolean | undefined = undefined
+  databaseReady: boolean | null = null
 
   /**
    * Number of resource DB rows whose curseforge/modrinth metadata was
