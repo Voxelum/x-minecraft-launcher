@@ -77,6 +77,7 @@ bedrock:
   licenseRequired: 請登入擁有 Minecraft 授權的 Microsoft 帳號，以安裝及遊玩基岩版。
   refresh: 重新整理
 backup:
+  serverUnsupported: "這裡無法備份或還原獨立伺服器。請只選擇用戶端實例。"
   title: 備份與還原
   description: 備份與還原您的啟動器設定、收藏夾、主題與遊戲實例.
   launcherData: 啟動器資料

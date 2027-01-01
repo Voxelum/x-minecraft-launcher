@@ -72,6 +72,7 @@ bedrock:
   licenseRequired: Bedrock Sürümünü yüklemek ve oynamak için Minecraft sahibi olan bir Microsoft hesabıyla oturum açın.
   refresh: Yenile
 backup:
+  serverUnsupported: "Bağımsız sunucular burada yedeklenemez veya geri yüklenemez. Yalnızca istemci örneklerini seçin."
   title: Yedekleme ve Geri Yükleme
   description: Ayarlarınızı, koleksiyonlarınızı, temalarınızı ve oyun örneklerinizi yedekleyin ve geri yükleyin.
   launcherData: Başlatıcı Verileri

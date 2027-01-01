@@ -149,6 +149,7 @@ ago:
   second: hace {duration} segundo | hace {duration} segundos
 authProfileAddedNotification: Perfil de Autenticación {name} Añadido
 backup:
+  serverUnsupported: "Aquí no se pueden crear ni restaurar copias de seguridad de servidores independientes. Selecciona solo instancias de cliente."
   title: Copia de seguridad y restauración
   description: Haz copias de seguridad y restaura tus ajustes, colecciones, temas e instancias.
   launcherData: Datos del lanzador

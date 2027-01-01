@@ -63,7 +63,8 @@ export async function readBackupJSON(zip: Parameters<typeof openEntryReadStream>
   if (entry.uncompressedSize > BACKUP_LIMITS.json) throw new Error(`Backup JSON size limit: ${entry.fileName}`)
   const chunks: Buffer[] = []
   await pipeline(await openEntryReadStream(zip, entry), backupByteLimiter(entry, budget, BACKUP_LIMITS.json), new Writable({ write(chunk, _encoding, callback) { chunks.push(Buffer.from(chunk)); callback() } }), { signal })
-  return JSON.parse(Buffer.concat(chunks).toString('utf8')) as unknown
+  // Legacy instance.json files can carry the UTF-8 BOM accepted by fs-extra.readJson.
+  return JSON.parse(Buffer.concat(chunks).toString('utf8').replace(/^\uFEFF/, '')) as unknown
 }
 
 /** Check the central-directory count before readAllEntries can allocate it. */

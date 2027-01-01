@@ -170,6 +170,7 @@ bedrock:
   launchFailed: एतत् बेडरॉक् संस्करणं प्रवर्तयितुं न शक्तम्
   removeFailed: बेडरॉक् {version} निष्कासयितुं न शक्तम्
 backup:
+  serverUnsupported: "अत्र स्वतन्त्रसर्वराणां रक्षितानुकृतिः पुनःस्थापनं च न शक्ये। केवलं ग्राहकस्य प्रतिरूपाणि चिनोतु।"
   title: रक्षितानुकृतिः पुनस्स्थापनं च
   description: Back up and restore your settings, collections, themes, and game instances.
   launcherData: Launcher Data

@@ -175,6 +175,7 @@ bedrock:
   launchFailed: 啟動此基岩版失敗
   removeFailed: 移除基岩版 {version} 失敗
 backup:
+  serverUnsupported: "此處不支援備份或還原獨立伺服器。請只選擇用戶端實例。"
   title: 備份與還原
   description: 備份與還原您的啟動器設定、收藏夾、主題與遊戲實例.
   launcherData: 啟動器資料

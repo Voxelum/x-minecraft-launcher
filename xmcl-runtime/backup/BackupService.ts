@@ -1,6 +1,7 @@
 import {
   AutoBackupConfig,
   AutoBackupFileEntry,
+  BACKUP_SERVER_UNSUPPORTED,
   BackupManifest,
   BackupManifestInstanceItem,
   BackupOptions,
@@ -212,6 +213,19 @@ export class BackupService extends AbstractService implements IBackupService {
     return this.exclusive(() => this.cancellable(signal => this.createBackupInternal(options, signal)))
   }
 
+  // Version 1 archives describe client directories only. A server's world is
+  // not in saves/, and restore would publish it in the client registry.
+  private async readClientMetadata(path: string) {
+    if (this.instanceService.state?.all[path]?.instanceType === 'serverInstance') throw new Error(BACKUP_SERVER_UNSUPPORTED)
+    const file = join(path, 'instance.json')
+    if (!(await isSafeRegularFile(file))) throw new Error(`Cannot read instance metadata: ${file}`)
+    const bytes = await readFile(file)
+    const data = JSON.parse(bytes.toString('utf8').replace(/^\uFEFF/, ''))
+    if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error(`Invalid instance metadata: ${file}`)
+    if (data.instanceType === 'serverInstance') throw new Error(BACKUP_SERVER_UNSUPPORTED)
+    return { data, bytes }
+  }
+
   private async createBackupInternal(options: BackupOptions, signal?: AbortSignal): Promise<string> {
     signal?.throwIfAborted()
     if (!options.silent) {
@@ -238,13 +252,9 @@ export class BackupService extends AbstractService implements IBackupService {
     // Quick pre-count for selected instances to provide immediate totals in UI
     if (options.instances && options.instances.length > 0) {
       for (const inst of options.instances) {
-        if (!existsSync(inst.instancePath)) continue
-
-        const instanceJsonPath = join(inst.instancePath, 'instance.json')
-        if (existsSync(instanceJsonPath)) {
-          const instData = await readJson(instanceJsonPath).catch(() => undefined)
-          if (instData?.edition === 'bedrock') continue
-        }
+        signal?.throwIfAborted()
+        const { data } = await this.readClientMetadata(inst.instancePath)
+        if (data.edition === 'bedrock') continue
 
         if (inst.includeSaves && counts.saves) {
           const savesDir = join(inst.instancePath, 'saves')
@@ -421,22 +431,8 @@ export class BackupService extends AbstractService implements IBackupService {
         signal?.throwIfAborted()
         const instOpt = options.instances[instIdx]
         const instancePath = instOpt.instancePath
-        if (!existsSync(instancePath)) continue
-
-        const instanceJsonPath = join(instancePath, 'instance.json')
-        if (!existsSync(instanceJsonPath)) continue
-
-        let instData: any
-        try {
-          instData = await readJson(instanceJsonPath)
-        } catch {
-          continue
-        }
-
-        // Strictly exclude Bedrock edition instances
-        if (instData.edition === 'bedrock') {
-          continue
-        }
+        const { data: instData, bytes } = await this.readClientMetadata(instancePath)
+        if (instData.edition === 'bedrock') continue
 
         const rawName = instData.name || basename(instancePath)
         let safeFolderName = filenamify(rawName, { replacement: '_' }) || 'instance'
@@ -445,6 +441,9 @@ export class BackupService extends AbstractService implements IBackupService {
         while (manifestInstances.some(i => i.folderName.normalize('NFC').toLowerCase() === safeFolderName.normalize('NFC').toLowerCase())) safeFolderName = `${baseName}-${++suffix}`
         validateInstanceFolder(safeFolderName)
         const zipPrefix = `instances/${safeFolderName}`
+        // Archive the exact metadata we checked, not a later lazy read by yazl.
+        zipFile.addBuffer(bytes, `${zipPrefix}/instance.json`)
+        totalUncompressedBytes += bytes.length
 
         const baseInstPercent = Math.round(15 + (instIdx / totalInstances) * 45)
         emitProgress({
@@ -525,7 +524,8 @@ export class BackupService extends AbstractService implements IBackupService {
               const safe = await isSafeRegularFile(fullPath)
               if (!safe) continue
 
-              if (relToInst === 'instance.json' || relToInst === 'icon.png' || relToInst === 'icon.ico' || relToInst === 'icon.gif') {
+              if (relToInst === 'instance.json') continue
+              if (relToInst === 'icon.png' || relToInst === 'icon.ico' || relToInst === 'icon.gif') {
                 zipFile.addFile(fullPath, `${zipPrefix}/${relToInst}`)
                 totalUncompressedBytes += s.size
                 continue
@@ -847,12 +847,22 @@ export class BackupService extends AbstractService implements IBackupService {
       const instancesRoot = this.getPath('instances')
       for (const name of selected) {
         const item = manifest.includes.instances.find(i => i.folderName === name)!
+        // Old v1 manifests have no instance kind. Check only selected entries,
+        // before conflict handling, so mixed archives still allow client restores.
+        const prefix = `instances/${name}/`
+        const metadata = find(`${prefix}instance.json`)
+        const data = InstanceSchema.parse(await json(metadata))
+        if (data.instanceType === 'serverInstance') throw new Error(BACKUP_SERVER_UNSUPPORTED)
         let targetName = name
         let live = await safeBackupPath(instancesRoot, targetName, 'directory')
         const conflict = options.instanceConflictStrategy || 'rename'
         if (!['rename', 'skip', 'overwrite'].includes(conflict)) throw new Error('Invalid instance conflict strategy')
         if (existsSync(live)) {
           if (conflict === 'skip') { result.skippedInstances!.push(name); continue }
+          if (conflict === 'overwrite' && existsSync(join(live, 'instance.json'))) {
+            // A previous v1 restore may have left a server in the client root.
+            await this.readClientMetadata(live)
+          }
           if (conflict === 'rename') {
             let count = 1
             targetName = `${name}-restored`
@@ -860,9 +870,7 @@ export class BackupService extends AbstractService implements IBackupService {
             live = await safeBackupPath(instancesRoot, targetName, 'directory')
           }
         }
-        const prefix = `instances/${name}/`
-        const instanceEntries = entries.filter(e => e.fileName.startsWith(prefix) && !e.fileName.endsWith('/'))
-        if (!instanceEntries.some(e => e.fileName === `${prefix}instance.json`)) throw new Error(`Missing instance.json: ${name}`)
+        const instanceEntries = entries.filter(e => e !== metadata && e.fileName.startsWith(prefix) && !e.fileName.endsWith('/'))
         for (const entry of instanceEntries) {
           const rel = entry.fileName.substring(prefix.length)
           if (!allowedInstanceEntry(rel, item)) throw new Error(`Entry conflicts with manifest categories: ${entry.fileName}`)
@@ -871,7 +879,6 @@ export class BackupService extends AbstractService implements IBackupService {
         targets.push({ live, managedLinks, stage: async p => {
           await copyRestoreTree(live, p, signal, managedLinks)
           for (const entry of instanceEntries) await extract(entry, await safeBackupPath(p, entry.fileName.substring(prefix.length)))
-          const data = InstanceSchema.parse(await readJson(join(p, 'instance.json')))
           delete data.path
           if (targetName !== name) data.name = `${data.name || name} (Restored)`
           await writeFile(join(p, 'instance.json'), JSON.stringify(data, null, 2))
@@ -1031,6 +1038,7 @@ export class BackupService extends AbstractService implements IBackupService {
 
     this.autoBackupConfig = {
       ...current,
+      lastError: Array.isArray(patch.instancePaths) && current.lastError === BACKUP_SERVER_UNSUPPORTED ? undefined : current.lastError,
       enabled: patch.enabled !== undefined ? Boolean(patch.enabled) : current.enabled,
       instancePaths: Array.isArray(patch.instancePaths)
         ? patch.instancePaths.filter((p): p is string => typeof p === 'string' && p.length > 0)
@@ -1071,20 +1079,7 @@ export class BackupService extends AbstractService implements IBackupService {
     if (this.isAutoBackupRunning) return undefined
     const cfg = await this.loadAutoBackupConfig()
 
-    const validInstancePaths: string[] = []
-    for (const p of cfg.instancePaths) {
-      if (!existsSync(p)) continue
-      const instJsonPath = join(p, 'instance.json')
-      if (existsSync(instJsonPath)) {
-        const instData = await readJson(instJsonPath).catch(() => undefined)
-        if (instData?.edition === 'bedrock') continue
-      }
-      validInstancePaths.push(p)
-    }
-
-    if (validInstancePaths.length === 0 && !cfg.includeSettings) {
-      return undefined
-    }
+    if (!cfg.instancePaths.length && !cfg.includeSettings) return undefined
 
     this.isAutoBackupRunning = true
     this.emit('auto-backup-status', {
@@ -1093,6 +1088,15 @@ export class BackupService extends AbstractService implements IBackupService {
     })
 
     try {
+      // Never turn a saved server or unreadable selection into a successful
+      // settings-only backup: that would rotate away the last good archive.
+      const validInstancePaths: string[] = []
+      for (const path of cfg.instancePaths) {
+        signal.throwIfAborted()
+        const { data } = await this.readClientMetadata(path)
+        if (data.edition !== 'bedrock') validInstancePaths.push(path)
+      }
+      if (!validInstancePaths.length && !cfg.includeSettings) return undefined
       const destDir = cfg.destinationDir || this.getAppDataPath('backups')
       await ensureDir(destDir)
 

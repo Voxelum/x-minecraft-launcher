@@ -72,6 +72,7 @@ bedrock:
   licenseRequired: Zaloguj się na konto Microsoft posiadające grę Minecraft, aby zainstalować i grać w Bedrock Edition.
   refresh: Odśwież
 backup:
+  serverUnsupported: "Nie można tu tworzyć ani przywracać kopii zapasowych samodzielnych serwerów. Wybierz tylko instancje klienta."
   title: Kopia zapasowa i przywracanie
   description: Twórz kopie zapasowe i przywracaj ustawienia, kolekcje, motywy oraz instancje gry.
   launcherData: Dane launchera

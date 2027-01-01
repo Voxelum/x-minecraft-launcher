@@ -82,6 +82,7 @@ bedrock:
   licenseRequired: Melde dich mit einem Microsoft-Konto an, das Minecraft besitzt, um die Bedrock Edition zu installieren und zu spielen.
   refresh: Aktualisieren
 backup:
+  serverUnsupported: "Eigenständige Server können hier nicht gesichert oder wiederhergestellt werden. Wähle nur Client-Instanzen aus."
   title: Sicherung & Wiederherstellung
   description: Sichere und stelle Einstellungen, Sammlungen, Designs und Spielinstanzen wieder her.
   launcherData: Launcher-Daten

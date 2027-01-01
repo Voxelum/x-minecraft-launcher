@@ -1,6 +1,9 @@
 import { GenericEventEmitter } from '../events'
 import { ServiceKey } from './Service'
 
+/** Also stored in AutoBackupConfig.lastError for scheduled runs without a renderer. */
+export const BACKUP_SERVER_UNSUPPORTED = 'Standalone servers cannot be backed up or restored here. Select only client instances.'
+
 export interface BackupInstanceOptions {
   instancePath: string
   includeConfigs?: boolean

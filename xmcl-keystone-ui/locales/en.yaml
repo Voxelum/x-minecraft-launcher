@@ -170,6 +170,7 @@ bedrock:
   launchFailed: Failed to launch this Bedrock version
   removeFailed: Failed to remove Bedrock {version}
 backup:
+  serverUnsupported: "Standalone servers cannot be backed up or restored here. Select only client instances."
   title: Backup & Restore
   description: Back up and restore your settings, collections, themes, and game instances.
   launcherData: Launcher Data

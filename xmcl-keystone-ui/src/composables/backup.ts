@@ -2,6 +2,7 @@ import {
   AutoBackupConfig,
   AutoBackupFileEntry,
   AutoBackupStatusEvent,
+  BACKUP_SERVER_UNSUPPORTED,
   BackupManifest,
   BackupOptions,
   BackupProgress,
@@ -32,6 +33,11 @@ export function useBackup() {
   } = service
   const { notify } = useNotifier()
   const { t } = useI18n()
+  function localizeError(error: unknown) {
+    return formatBackupError(error).message === BACKUP_SERVER_UNSUPPORTED
+      ? new Error(t('backup.serverUnsupported'))
+      : error
+  }
 
   let manifestGeneration = 0
   let disposed = false
@@ -118,7 +124,7 @@ export function useBackup() {
     if (isAutoBackupRunning.value || isCreating.value || isRestoring.value) return
     isAutoBackupRunning.value = true
     try {
-      const created = await runAutoBackupNowApi()
+      const created = await runAutoBackupNowApi().catch(error => { throw localizeError(error) })
       await loadAutoBackupState()
       return created
     } catch (e: any) {
@@ -155,7 +161,7 @@ export function useBackup() {
       message: t('backup.preparing'),
     }
     try {
-      const dest = await createBackupApi(options)
+      const dest = await createBackupApi(options).catch(error => { throw localizeError(error) })
       return dest
     } catch (e: any) {
       notify({
@@ -195,7 +201,7 @@ export function useBackup() {
       message: t('backup.preparing'),
     }
     try {
-      const result = await restoreBackupApi(options)
+      const result = await restoreBackupApi(options).catch(error => { throw localizeError(error) })
       return result
     } catch (e: any) {
       notify({

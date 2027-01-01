@@ -72,6 +72,7 @@ bedrock:
   licenseRequired: Log in met een Microsoft-account dat Minecraft bezit om Bedrock Edition te installeren en te spelen.
   refresh: Vernieuwen
 backup:
+  serverUnsupported: "Je kunt hier geen zelfstandige servers back-uppen of herstellen. Selecteer alleen clientinstanties."
   title: Back-up & Herstel
   description: Maak back-ups en herstel je instellingen, collecties, thema’s en game-instanties.
   launcherData: Launcher-gegevens

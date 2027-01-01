@@ -76,6 +76,7 @@ bedrock:
   licenseRequired: Faça login com uma conta da Microsoft que possua o Minecraft para instalar e jogar o Bedrock Edition.
   refresh: Atualizar
 backup:
+  serverUnsupported: "Não é possível fazer backup nem restaurar servidores independentes aqui. Selecione apenas instâncias do cliente."
   title: Backup e Restauração
   description: Faça backup e restaure suas configurações, coleções, temas e instâncias do jogo.
   launcherData: Dados do Launcher

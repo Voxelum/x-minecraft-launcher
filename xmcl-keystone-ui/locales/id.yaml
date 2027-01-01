@@ -170,6 +170,7 @@ bedrock:
   launchFailed: Gagal meluncurkan versi Bedrock ini
   removeFailed: Gagal menghapus Bedrock {version}
 backup:
+  serverUnsupported: "Server mandiri tidak dapat dicadangkan atau dipulihkan di sini. Pilih hanya instans klien."
   title: Cadangan & Pemulihan
   description: Cadangkan dan pulihkan pengaturan, koleksi, tema, dan instance game Anda.
   launcherData: Data Peluncur

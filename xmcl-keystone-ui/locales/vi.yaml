@@ -170,6 +170,7 @@ bedrock:
   launchFailed: Không thể khởi chạy phiên bản Bedrock này
   removeFailed: Không thể xóa Bedrock {version}
 backup:
+  serverUnsupported: "Không thể sao lưu hoặc khôi phục máy chủ độc lập tại đây. Chỉ chọn các bản cài đặt máy khách."
   title: Sao lưu & Khôi phục
   description: Sao lưu và khôi phục cài đặt, bộ sưu tập, giao diện và các phiên bản trò chơi của bạn.
   launcherData: Dữ liệu trình khởi chạy

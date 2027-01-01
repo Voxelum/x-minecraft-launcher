@@ -177,6 +177,7 @@ bedrock:
   licenseRequired: 请登录拥有 Minecraft 许可证的微软账户以安装和游玩基岩版。
   refresh: 刷新
 backup:
+  serverUnsupported: "这里不支持备份或恢复独立服务器。请仅选择客户端实例。"
   title: 备份与恢复
   description: 备份和恢复您的启动器设置、收藏夹、主题以及游戏实例.
   launcherData: 启动器数据

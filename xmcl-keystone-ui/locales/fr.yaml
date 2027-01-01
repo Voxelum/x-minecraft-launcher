@@ -88,6 +88,7 @@ bedrock:
   licenseRequired: Connectez-vous avec un compte Microsoft possédant Minecraft pour installer et jouer à Bedrock Edition.
   refresh: Actualiser
 backup:
+  serverUnsupported: "La sauvegarde et la restauration des serveurs autonomes ne sont pas prises en charge ici. Sélectionnez uniquement des instances clientes."
   title: Sauvegarde & Restauration
   description: Sauvegardez et restaurez vos paramètres, collections, thèmes et instances de jeu.
   launcherData: Données du lanceur

@@ -80,6 +80,7 @@ bedrock:
   licenseRequired: Jelentkezz be egy Minecrafttal rendelkező Microsoft-fiókkal a Bedrock telepítéséhez és futtatásához.
   refresh: Frissítés
 backup:
+  serverUnsupported: "Az önálló szerverek itt nem menthetők és nem állíthatók vissza. Csak klienspéldányokat válassz ki."
   title: Biztonsági mentés és visszaállítás
   description: Beállítások, gyűjtemények, témák és játékpéldányok biztonsági mentése és visszaállítása.
   launcherData: Indító adatai

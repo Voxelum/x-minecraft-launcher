@@ -1,4 +1,5 @@
 import {
+  BACKUP_SERVER_UNSUPPORTED,
   CURRENT_COLLECTION_SCHEMA_VERSION,
   LocalCollectionState,
   Settings,
@@ -8,6 +9,8 @@ import { tmpdir } from 'os'
 import { join } from 'path'
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { open, readAllEntries } from '@xmcl/unzip'
+import { ZipFile } from 'yazl'
+import { writeZipFile } from '~/util/zip'
 import { kRestoreMaintenance } from './restoreMaintenance'
 import { RestoreTransaction } from './restoreTransaction'
 
@@ -500,6 +503,91 @@ describe('BackupService', () => {
     expect(lastEvent.counts).toBeDefined()
     expect(lastEvent.counts.saves.total).toBe(1)
     expect(lastEvent.counts.mods.total).toBe(1)
+  })
+
+  test('rejects manual server selections and refuses to rotate a historical mixed auto-backup', async () => {
+    const client = join(gameDataDir, 'instances', 'Client')
+    const server = join(gameDataDir, 'server_instances', 'Dedicated')
+    const destination = join(tempDir, 'auto')
+    await ensureDir(client)
+    await ensureDir(join(server, 'custom-world'))
+    await ensureDir(destination)
+    await writeJson(join(client, 'instance.json'), { name: 'Client', server: { host: 'localhost' } })
+    await writeJson(join(server, 'instance.json'), { name: 'Dedicated', instanceType: 'serverInstance' })
+    await writeFile(join(server, 'custom-world', 'level.dat'), 'world')
+    const previous = join(destination, 'xmcl-auto-backup-2025-01-01_00-00-00-000.xmclbackup')
+    await writeFile(previous, 'retained')
+    const instancePaths = [client, server]
+    await writeJson(join(appDataDir, 'auto-backup.json'), {
+      instancePaths, destinationDir: destination, includeSettings: true, maxBackups: 1,
+      lastBackupAt: 123, lastBackupPath: previous,
+    })
+    const manual = join(tempDir, 'manual.xmclbackup')
+    for (const paths of [[server], instancePaths]) {
+      await expect(backupService.createBackup({ destinationPath: manual, instances: paths.map(instancePath => ({ instancePath, includeSaves: true })) }))
+        .rejects.toThrow(BACKUP_SERVER_UNSUPPORTED)
+    }
+    await expect(readFile(manual)).rejects.toMatchObject({ code: 'ENOENT' })
+    await expect(backupService.runAutoBackupNow()).rejects.toThrow(BACKUP_SERVER_UNSUPPORTED)
+    expect(await readJson(join(appDataDir, 'auto-backup.json'))).toMatchObject({
+      instancePaths, lastBackupAt: 123, lastBackupPath: previous, lastError: BACKUP_SERVER_UNSUPPORTED,
+    })
+    expect(await readFile(previous, 'utf8')).toBe('retained')
+    expect(await readFile(join(server, 'custom-world', 'level.dat'), 'utf8')).toBe('world')
+    const changed = await backupService.setAutoBackupConfig({ instancePaths: [server], includeSettings: false })
+    expect(changed.lastError).toBeUndefined()
+    await expect(backupService.runAutoBackupNow()).rejects.toThrow(BACKUP_SERVER_UNSUPPORTED)
+    await rm(server, { recursive: true })
+    await backupService.setAutoBackupConfig({ instancePaths, includeSettings: true })
+    await expect(backupService.runAutoBackupNow()).rejects.toThrow()
+    expect(await readFile(previous, 'utf8')).toBe('retained')
+    expect((await backupService.listAutoBackups()).map(item => item.filePath)).toEqual([previous])
+    await backupService.setAutoBackupConfig({ instancePaths: [client] })
+    const created = await backupService.runAutoBackupNow()
+    expect((await backupService.loadBackupManifest(created!)).includes.instances.map(i => i.name)).toEqual(['Client'])
+    expect((await backupService.listAutoBackups()).map(item => item.filePath)).toEqual([created])
+  })
+
+  test('rejects selected v1 server metadata before publication but restores an independently selected client', async () => {
+    const backupPath = join(tempDir, 'mixed.xmclbackup')
+    const zip = new ZipFile()
+    const instances = ['Client', 'Dedicated'].map(name => ({ name, id: name, folderName: name,
+      includesSaves: true, includesMods: false, includesConfigs: false, includesResourcePacks: false, includesShaderPacks: false }))
+    zip.addBuffer(Buffer.from(JSON.stringify({ version: 1, createdAt: 1, appVersion: 'test', includes: {
+      settings: false, themes: false, collections: false, instances,
+    } })), 'manifest.json')
+    zip.addBuffer(Buffer.from('{"name":"Client"}'), 'instances/Client/instance.json')
+    zip.addBuffer(Buffer.from('client world'), 'instances/Client/saves/World/level.dat')
+    zip.addBuffer(Buffer.from('\uFEFF{"name":"Dedicated","instanceType":"serverInstance"}'), 'instances/Dedicated/instance.json')
+    await writeZipFile(zip, backupPath)
+    const existing = join(gameDataDir, 'instances', 'Dedicated')
+    await ensureDir(existing)
+    await writeJson(join(existing, 'instance.json'), { name: 'Keep' })
+    for (const instanceConflictStrategy of ['overwrite', 'rename', 'skip'] as const) {
+      await expect(backupService.restoreBackup({ backupPath, instances: ['Client', 'Dedicated'], instanceConflictStrategy }))
+        .rejects.toThrow(BACKUP_SERVER_UNSUPPORTED)
+    }
+    expect(await readJson(join(existing, 'instance.json'))).toEqual({ name: 'Keep' })
+    await expect(readFile(join(gameDataDir, 'instances', 'Client', 'instance.json'))).rejects.toMatchObject({ code: 'ENOENT' })
+    await expect(readFile(join(appDataDir, 'instances.json'))).rejects.toMatchObject({ code: 'ENOENT' })
+    const result = await backupService.restoreBackup({ backupPath, instances: ['Client'] })
+    expect(await readFile(join(result.restoredInstances[0], 'saves/World/level.dat'), 'utf8')).toBe('client world')
+  })
+
+  test('round trips a legacy BOM client and refuses to overwrite a server left in the client root', async () => {
+    const client = join(gameDataDir, 'instances', 'Legacy')
+    await ensureDir(client)
+    await writeFile(join(client, 'instance.json'), '\uFEFF{"name":"Legacy"}')
+    const backupPath = await backupService.createBackup({
+      destinationPath: join(tempDir, 'legacy.xmclbackup'), instances: [{ instancePath: client }],
+    })
+    const server = { name: 'Legacy', instanceType: 'serverInstance' }
+    await writeJson(join(client, 'instance.json'), server)
+    await expect(backupService.restoreBackup({ backupPath, instances: ['Legacy'], instanceConflictStrategy: 'overwrite' }))
+      .rejects.toThrow(BACKUP_SERVER_UNSUPPORTED)
+    expect(await readJson(join(client, 'instance.json'))).toEqual(server)
+    const result = await backupService.restoreBackup({ backupPath, instances: ['Legacy'], instanceConflictStrategy: 'rename' })
+    expect(await readJson(join(result.restoredInstances[0], 'instance.json'))).toMatchObject({ name: 'Legacy (Restored)' })
   })
 
   test('strictly excludes Bedrock edition instances from backup', async () => {

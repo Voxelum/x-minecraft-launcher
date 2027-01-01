@@ -131,6 +131,8 @@ bedrock:
   downloadFailed: 'Failed to download Bedrock {version}'
   launchFailed: Failed to launch this Bedrock version
   removeFailed: 'Failed to remove Bedrock {version}'
+backup:
+  serverUnsupported: "Здесь нельзя создавать и восстанавливать резервные копии отдельных серверов. Выберите только клиентские экземпляры."
 baseSetting:
   serverTitle: 'Настройки сервера'
   title: Локальные настройки

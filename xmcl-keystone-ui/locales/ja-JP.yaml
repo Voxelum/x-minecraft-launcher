@@ -74,6 +74,7 @@ bedrock:
   licenseRequired: Minecraftを所有するMicrosoftアカウントでログインして、統合版をインストールしてプレイしてください。
   refresh: 更新
 backup:
+  serverUnsupported: "ここではスタンドアロンサーバーのバックアップや復元はできません。クライアントのインスタンスのみ選択してください。"
   title: バックアップと復元
   description: 設定、コレクション、テーマ、およびゲームインスタンスをバックアップ・復元します.
   launcherData: ランチャーデータ
