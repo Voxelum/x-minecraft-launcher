@@ -24,6 +24,17 @@ export class ElectronSession {
     return session.fromPartition(`persist:${parsed.hostname}`)
   }
 
+  private systemResolver?: Promise<Session>
+
+  async resolveSystemProxy(origin: string) {
+    // Keep OS/PAC discovery independent of manual overrides in UI sessions.
+    if (!this.systemResolver) {
+      const resolver = session.fromPartition('xmcl-system-proxy')
+      this.systemResolver = resolver.setProxy({ mode: 'system' }).then(() => resolver)
+    }
+    return (await this.systemResolver).resolveProxy(origin)
+  }
+
   setProxy(proxy: string) {
     this.proxy = proxy
 

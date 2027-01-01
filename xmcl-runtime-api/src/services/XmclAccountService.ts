@@ -133,6 +133,7 @@ export interface XmclTogetherOverview {
 export interface XmclAccountService {
   getXmclAccountState(): Promise<SharedState<XmclAccountState>>
   refreshAccount(): Promise<void>
+  checkXmclAccountStorage(): Promise<string | undefined>
   authorizeMicrosoft(): Promise<void>
   authorizeModrinth(): Promise<void>
   authorizeProvider(provider: Extract<XmclOAuthProvider, 'google' | 'discord'>): Promise<void>

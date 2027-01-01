@@ -175,12 +175,10 @@ export const trayPlugin: ControllerPlugin = function (this: ElectronController) 
             })
           }
           if (window.isDestroyed() || contents.isDestroyed?.()) return
-          contents.send('enter-big-picture')
-          try {
-            await contents.executeJavaScript('!location.search.includes("bootstrap") && !document.fullscreenElement ? document.documentElement.requestFullscreen() : undefined', true)
-          } catch (e) {
-            this.logger.warn(e as Error)
-          }
+          // Dispatch synchronously under the tray gesture. Only the renderer requests fullscreen.
+          const unhandled = await contents.executeJavaScript('window.dispatchEvent(new Event("xmcl-tray-big-picture", { cancelable: true }))', true)
+          // Before Context mounts, preload can queue the regular IPC event.
+          if (unhandled && !contents.isDestroyed?.()) contents.send('enter-big-picture')
         }
         open().catch(e => {
           this.logger.error(e)

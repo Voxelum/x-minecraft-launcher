@@ -31,6 +31,16 @@ const { kXmclSessionAuthorization } = await import('~/xmclAccount')
 const { DedicatedRentalService } = await import('./DedicatedRentalService')
 
 describe('DedicatedRentalService', () => {
+  it.each(['saving', 'recovery_required'])('blocks destructive requests during %s', async (saveStatus) => {
+    const fetch = vi.fn()
+    const svc = new DedicatedRentalService({ fetch } as any, {} as any)
+    vi.spyOn(svc, 'getDedicatedRentalService').mockResolvedValue({ service: { status: 'active', saveStatus } } as any)
+    await expect(svc.resetDedicatedRentalWorld('id')).rejects.toMatchObject({ status: 409 })
+    await expect(svc.uploadDedicatedRentalWorld({ serviceId: 'id', sourcePath: '' })).rejects.toMatchObject({ status: 409 })
+    await expect(svc.releaseDedicatedRentalService('id', true)).rejects.toMatchObject({ status: 409 })
+    expect(fetch).not.toHaveBeenCalled()
+  })
+
   it('routes requests to staging origin with DPoP proof and Idempotency-Key', async () => {
     const calls: Array<{ url: string; init?: RequestInit }> = []
     const app = {
@@ -89,6 +99,55 @@ describe('DedicatedRentalService', () => {
     expect(calls[1].url).toBe('https://api-staging.xmcl.app/v1/dedicated-rental/services/dsvc_1/start')
     const startHeaders = calls[1].init?.headers as Record<string, string> | undefined
     expect(startHeaders?.['Idempotency-Key']).toBe('idem-start-1')
+    await svc.startDedicatedRentalService('dsvc_1', 'idem-start-1')
+    expect(calls[2].url).toBe(calls[1].url)
+    expect(calls[2].init?.headers).toMatchObject({ 'Idempotency-Key': 'idem-start-1' })
+  })
+
+  it('pins a stop to the displayed generation and only reads back a lost acknowledgement', async () => {
+    const run = { serviceId: 's1', generation: 3, desiredState: 'stop', stage: 'stopping' }
+    const fetch = vi.fn()
+      .mockRejectedValueOnce(new Error('connection reset'))
+      .mockResolvedValueOnce(Response.json({ service: { serviceId: 's1', generation: 3 }, activeAllocation: run }))
+    const svc = new DedicatedRentalService({
+      fetch,
+      registry: { get: async () => ({ [XMCL_API_ENVIRONMENT_FLIGHT]: 'staging' }) },
+    } as any, { [kXmclSessionAuthorization]: async () => ({ tokenType: 'Bearer', accessToken: 'test' }) } as any)
+    await expect(svc.stopDedicatedRentalService('s1', 'stop-s1-g3', 3)).resolves.toEqual(run)
+    const url = 'https://api-staging.xmcl.app/v1/dedicated-rental/services/s1'
+    expect(fetch).toHaveBeenCalledTimes(2)
+    expect(fetch).toHaveBeenNthCalledWith(1, `${url}/stop?generation=3`, expect.objectContaining({
+      method: 'POST', headers: expect.objectContaining({ 'Idempotency-Key': 'stop-s1-g3' }),
+    }))
+    expect(fetch).toHaveBeenNthCalledWith(2, url, expect.objectContaining({ method: 'GET' }))
+  })
+
+  it.each([
+    { generation: 4, desiredState: 'stop', stage: 'stopping' },
+    { generation: 3, desiredState: 'running', stage: 'ready' },
+    undefined,
+  ])('never treats a different or unconfirmed run as a stop receipt: %o', async (activeAllocation) => {
+    const fetch = vi.fn().mockResolvedValueOnce(Response.json({ error: 'internal_error' }, { status: 500 }))
+    const svc = new DedicatedRentalService({
+      fetch, registry: { get: async () => ({}) },
+    } as any, { [kXmclSessionAuthorization]: async () => ({ tokenType: 'Bearer', accessToken: 'test' }) } as any)
+    vi.spyOn(svc, 'getDedicatedRentalService').mockResolvedValue({
+      service: { serviceId: 's1', generation: 3 },
+      activeAllocation: activeAllocation && { serviceId: 's1', ...activeAllocation },
+    } as any)
+    await expect(svc.stopDedicatedRentalService('s1', 'stop-s1-g3', 3)).rejects.toMatchObject({ status: 500 })
+    expect(fetch).toHaveBeenCalledTimes(1)
+  })
+
+  it('rejects invalid generations before sending a stop and leaves legacy calls unmodified', async () => {
+    const fetch = vi.fn().mockResolvedValueOnce(Response.json({ error: 'stale_allocation' }, { status: 409 }))
+    const svc = new DedicatedRentalService({ fetch, registry: { get: async () => ({}) } } as any,
+      { [kXmclSessionAuthorization]: async () => ({ tokenType: 'Bearer', accessToken: 'test' }) } as any)
+    await expect(svc.stopDedicatedRentalService('s1', 'stop', 0)).rejects.toMatchObject({ status: 400 })
+    expect(fetch).not.toHaveBeenCalled()
+    await expect(svc.stopDedicatedRentalService('s1', 'stop')).rejects.toMatchObject({ status: 409 })
+    expect(fetch).toHaveBeenCalledTimes(1)
+    expect(fetch.mock.calls[0][0]).toMatch(/\/s1\/stop$/)
   })
 
   it('rejects unauthenticated calls cleanly', async () => {
@@ -139,6 +198,7 @@ describe('DedicatedRentalService', () => {
     }
 
     const svc = new DedicatedRentalService(app as any, account as any)
+    vi.spyOn(svc, 'getDedicatedRentalService').mockResolvedValue({ service: { status: 'active' } } as any)
     const res = await svc.deployInstanceToDedicatedRental({
       serviceId: 'dsvc_1',
       instancePath: '/tmp/inst',
@@ -194,6 +254,24 @@ describe('DedicatedRentalService', () => {
     expect(calls[1].url).toBe('https://api-staging.xmcl.app/v1/dedicated-rental/services/dsvc_1/subdomain')
     expect(calls[1].init?.method).toBe('PUT')
     expect(calls[1].init?.body).toBe(JSON.stringify({ subdomain: 'my-smp' }))
+  })
+
+  it('only accepts a recovery download for the explicitly requested revision and never promotes it', async () => {
+    const fetch = vi.fn(async (_input: string | URL, _init?: RequestInit) => Response.json({ source: 'recovery', revisionId: 'r2' }))
+    const app = { fetch, registry: { get: vi.fn().mockResolvedValue({ [XMCL_API_ENVIRONMENT_FLIGHT]: 'staging' }) } }
+    const account = { [kXmclSessionAuthorization]: vi.fn().mockResolvedValue({ accessToken: 'test', accountId: 'acct_1', tokenType: 'Bearer' }) }
+    const svc = new DedicatedRentalService(app as any, account as any)
+    const request = () => svc.getDedicatedRentalWorldDownload('s1', { source: 'recovery', revisionId: 'r2' })
+    await expect(request()).resolves.toMatchObject({ revisionId: 'r2' })
+    for (const response of [{ source: 'canonical', revisionId: 'r2' }, { revisionId: 'r2' }, { source: 'recovery', revisionId: 'r1' }]) {
+      fetch.mockResolvedValueOnce(Response.json(response))
+      await expect(request()).rejects.toMatchObject({ status: 409 })
+    }
+    expect(fetch).toHaveBeenCalledTimes(4)
+    for (const [url, init] of fetch.mock.calls) {
+      expect(String(url)).toBe('https://api-staging.xmcl.app/v1/dedicated-rental/services/s1/world/download?source=recovery')
+      expect(init?.method).toBe('GET')
+    }
   })
 
   it('supports P1 endpoints: update, cancel, console read/command, world download/reset', async () => {
@@ -276,11 +354,14 @@ describe('DedicatedRentalService', () => {
     expect(dl.revisionId).toBe('rev_1')
     expect(calls[3].method).toBe('GET')
 
+    vi.spyOn(svc, 'getDedicatedRentalService').mockResolvedValue({ service: { status: 'active' } } as any)
     await svc.resetDedicatedRentalWorld('dsvc_1')
     expect(calls[4].url).toBe('https://api-staging.xmcl.app/v1/dedicated-rental/services/dsvc_1/world/reset')
     expect(calls[4].method).toBe('POST')
 
+    vi.mocked(svc.getDedicatedRentalService).mockResolvedValue({ service: { status: 'past_due', saveStatus: 'recovery_required' } } as any)
     await svc.cancelDedicatedRentalService('dsvc_1')
+    expect(svc.getDedicatedRentalService).toHaveBeenCalledTimes(1)
     expect(calls[5].url).toBe('https://api-staging.xmcl.app/v1/dedicated-rental/services/dsvc_1/cancel')
     expect(calls[5].method).toBe('POST')
   })

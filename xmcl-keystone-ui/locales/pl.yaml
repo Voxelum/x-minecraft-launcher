@@ -863,7 +863,11 @@ loginError:
   loginXboxAgeRestricted: |-
     Nie zalogować się Xbox z powodu problemu wieku.
     Upewnij się, że wiek jest ustawiony na konto Microsoft, a wiek powyżej 18 lat.
-  loginXboxFailed: Nie można zalogować się do Xbox za pomocą tokena Microsoft. Upewnij się, że masz niezależne konto Xbox od konta Microsoft. Spróbuj ponownie.
+  loginXboxFailed: Podczas logowania do usługi Xbox wystąpił nieznany błąd. Spróbuj ponownie później.
+  loginXboxServiceUnavailable: Usługa logowania Xbox jest tymczasowo niedostępna (HTTP {status}). Spróbuj ponownie później.
+  loginXboxTimeout: Upłynął limit czasu żądania logowania do usługi Xbox. Sprawdź połączenie z siecią i spróbuj ponownie.
+  loginXboxConnectionFailed: Nie można połączyć się z usługą logowania Xbox. Sprawdź połączenie z siecią i ustawienia serwera proxy.
+  loginXboxHttpError: Nie udało się zalogować do usługi Xbox (HTTP {status}). Spróbuj ponownie później.
   noProfileForNewUser: |-
     Nie znaleziono profilu gry!
     Jeśli jesteś nowym użytkownikiem Minecraft, zaloguj się przynajmniej raz w oficjalnym wyrzutni Minecraft.
@@ -917,6 +921,9 @@ xmclAccount:
   mergePreview: Przed potwierdzeniem sprawdź zasoby, które zostaną przeniesione.
   mergeNeedsSession: Zaloguj się na konto XMCL, które chcesz zachować przed sprawdzeniem scalania.
   mergeQueued: Trwa scalanie kont.
+  storageUnavailable: "Bezpieczny magazyn systemowy jest niedostępny. Przed zalogowaniem sprawdź i odblokuj systemowy pęk kluczy lub menedżera poświadczeń."
+  microsoftCacheFailed: "Nie udało się bezpiecznie odczytać ani zapisać danych w pamięci podręcznej logowania Microsoft. Sprawdź systemowy pęk kluczy lub menedżera poświadczeń i spróbuj ponownie."
+  sessionStorageFailed: "Nie udało się bezpiecznie odczytać ani zapisać danych sesji XMCL. Sprawdź bezpieczny magazyn systemowy i uprawnienia do plików lokalnych, a następnie spróbuj ponownie."
   requestFailed: Usługa konta XMCL nie mogła zrealizować tego żądania. Twoje konto gry pozostaje niezmienione.
   reviewMerge: Sprawdź scalanie
   session: Sesja
@@ -2450,6 +2457,8 @@ setting:
   update: Aktualizacja
   useBmclAPI: Korzystanie z interfejsu API BMCL
   useBmclAPIDescription: Użyj BMCLAPI, aby pobrać Minecrafta, gdy jesteś w Chinach. (To nie będzie miało wpływu na ciebie, jeśli nie jesteś w Chinach)
+  systemProxy: "Używaj systemowego proxy"
+  systemProxyDescription: "Używaj systemowego proxy HTTP lub HTTPS do pobierania plików, w tym Javy. SOCKS nie jest obsługiwany."
   useProxy: HTTP Proxy
   useProxyDescription: Adres serwera proxy dla żądania http
   viewBackgroundMusic: Wyświetl muzykę
@@ -3502,6 +3511,14 @@ shareProfile:
   overwriteWithCurrent: 'Zaktualizuj z „{name}”'
   listFailed: 'Nie udało się wczytać udostępnionych profili.'
 dedicatedServer:
+  cancelled: "Subskrypcja anulowana"
+  retainedWorld: "Możesz pobrać zapisany świat."
+  downloadRecovery: "Pobierz kopię do odzyskiwania danych"
+  recoveryCopyWarning: "Nie udało się potwierdzić prawidłowego zamknięcia serwera. Kopia może być niekompletna. Sprawdź ją lokalnie przed użyciem."
+  savePending: "Zapisywanie świata…"
+  saveRecovery: "Wymagane odzyskanie danych"
+  saveLocked: "Zapis niepotwierdzony. Uruchamianie, resetowanie i nadpisywanie są zablokowane."
+  restorePoint: "Ostatni zapis: {time}"
   remoteModsCount: "{count} modów CDN"
   bundleSize: "Lekka paczka {size}"
   syncModpack: "Wdróż paczkę modów"
@@ -3545,7 +3562,7 @@ dedicatedServer:
   generation: "Gen. {count}"
   address: "Adres serwera"
   lastSaved: "Ostatnia kopia świata: {size} · {time}"
-  noSnapshotYet: "Nowy świat zostanie utworzony przy pierwszym uruchomieniu."
+  noSnapshotYet: "Brak potwierdzonego zapisu."
   signInRequired: "Zaloguj się na konto XMCL, aby zarządzać serwerami dedykowanymi."
   unavailable: "Serwery dedykowane nie są włączone w tym środowisku API."
   loadError: "Nie udało się wczytać serwerów dedykowanych."

@@ -38,7 +38,9 @@ export function createMultiplayerEntryController<T>(
   showDialog: () => void,
   hideDialog: () => void,
   openWindow: () => void,
+  blocked: () => boolean = () => false,
 ) {
+  const authenticated = () => blocked() ? undefined : account.value
   let waitingForLogin = false
   let handingOff = false
   let pendingAction: (() => void) | undefined
@@ -51,7 +53,7 @@ export function createMultiplayerEntryController<T>(
       prompt.value = undefined
     }
   })
-  const stopAccountWatch = watch(account, (value) => {
+  const stopAccountWatch = watch(authenticated, (value) => {
     if (!value || !waitingForLogin) return
     const action = pendingAction ?? openWindow
     waitingForLogin = false
@@ -62,7 +64,7 @@ export function createMultiplayerEntryController<T>(
   })
 
   function requestWith(onAuthenticated: () => void, nextPrompt?: XmclLoginPrompt) {
-    if (account.value) {
+    if (authenticated()) {
       onAuthenticated()
       return
     }
@@ -91,7 +93,7 @@ export function createMultiplayerEntryController<T>(
       await action()
     } finally {
       handingOff = false
-      if (waitingForLogin && !account.value) showDialog()
+      if (waitingForLogin && !authenticated()) showDialog()
     }
   }
 
@@ -120,6 +122,7 @@ export function useMultiplayerEntry(): MultiplayerEntryController {
     async () => {
       await router.push('/multiplayer')
     },
+    () => xmclAccount.loginPending.value || xmclAccount.storageFailed.value,
   )
 
   return {

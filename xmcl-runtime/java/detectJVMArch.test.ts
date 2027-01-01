@@ -22,3 +22,17 @@ it.skipIf(process.platform === 'win32')('terminates a hung architecture probe an
     await rm(root, { recursive: true, force: true })
   }
 })
+
+it.skipIf(process.platform === 'win32')('uses JVM os_arch rather than treating all 64-bit VMs as x64', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'xmcl-java-arch-'))
+  const executable = join(root, 'java')
+  try {
+    await writeFile(executable, `#!/bin/sh
+echo '{"java_arch":"64","os_arch":"aarch64"}'
+`, { mode: 0o755 })
+    const service = { app: { appDataPath: root }, warn: vi.fn() }
+    await expect(getJavaArch(service as never, executable)).resolves.toBe('arm64')
+  } finally {
+    await rm(root, { recursive: true, force: true })
+  }
+})

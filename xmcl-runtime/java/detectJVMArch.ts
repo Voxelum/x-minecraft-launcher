@@ -38,6 +38,7 @@ export async function getJavaArch(serv: JavaService, javaPath: string, timeout =
     const content = JSON.parse(stdout)
     const arch = content.java_arch as string
     if (arch === '32') return 'x86'
+    if (arch === '64' && /^(aarch64|arm64)$/i.test(content.os_arch)) return 'arm64'
     if (arch === '64') return 'x64'
     return arch
   } catch (e) {

@@ -92,6 +92,51 @@ afterEach(() => {
   vi.unstubAllGlobals()
 })
 
+describe('Xbox error messages after IPC', () => {
+  it('does not merge two different Xbox failures into one stale notification', async () => {
+    const { useNotificationQueue, useNotifier } = await import('../composables/notifier')
+    const queue = useNotificationQueue()
+    notify.mockImplementation(useNotifier(queue).notify)
+    const state = setup()
+    for (const fields of [{ status: 503 }, { xErr: 2148916233 }, { xErr: 2148916233 }]) {
+      state.error.value = { exception: { type: 'userExchangeXboxTokenFailed', ...fields } }
+      await Vue.nextTick()
+    }
+    expect(queue.value.map(({ title, count }) => [title, count])).toEqual([
+      ['loginError.loginXboxServiceUnavailable', 1], ['loginError.loginXboxNoXboxProfile', 2],
+    ])
+  })
+
+  it.each([
+    ...[502, 503, 504].map(status => [{ status, stage: 'device' }, 'loginXboxServiceUnavailable', { status }] as const),
+    [{ status: 403 }, 'loginXboxHttpError', { status: 403 }],
+    [{ reason: 'TIMEOUT' }, 'loginXboxTimeout', undefined],
+    [{ reason: 'NETWORK_ERROR' }, 'loginXboxConnectionFailed', undefined],
+    [{ xErr: 2148916233, status: 401 }, 'loginXboxNoXboxProfile', { url: 'https://account.xbox.com/' }],
+    [{ xErr: 2148916238 }, 'loginXboxChildAccount', { url: 'https://account.microsoft.com/family/' }],
+    [{ xErr: 2148916227 }, 'loginXboxBanned', undefined],
+    [{ xErr: 2148916235 }, 'loginXboxRegionLocked', undefined],
+    [{ xErr: 2148916236 }, 'loginXboxAdultVerification', { url: 'https://account.xbox.com/' }],
+    [{ xErr: 2148916237 }, 'loginXboxAdultVerification', { url: 'https://account.xbox.com/' }],
+    [{ reason: 'BAD_XSTS' }, 'loginXboxBadXsts', undefined],
+    [{ xErr: 2148916999 }, 'loginXboxFailedWithCode', { code: 2148916999 }],
+    [{ xErr: -1, status: 'private-body' }, 'loginXboxFailed', undefined],
+    [{}, 'loginXboxFailed', undefined],
+  ] as const)('shows %j consistently in the form and notification', async (fields, key, args) => {
+    const t = (id: string, params?: unknown) => `${id} ${JSON.stringify(params)}`
+    vi.stubGlobal('useI18n', () => ({ t }))
+    const state = setup()
+    state.error.value = {
+      message: 'private-body',
+      exception: { type: 'userExchangeXboxTokenFailed', xErrRedirect: 'private-url', ...fields },
+    }
+    await Vue.nextTick()
+    expect(state.errorMessage.value).toBe(t(`loginError.${key}`, args))
+    expect(notify).toHaveBeenCalledWith(expect.objectContaining({ title: state.errorMessage.value }))
+    expect(JSON.stringify(notify.mock.calls)).not.toContain('private')
+  })
+})
+
 describe('login authority error state', () => {
   it('clears Microsoft errors and authorization details when switching to offline', async () => {
     const state = setup()

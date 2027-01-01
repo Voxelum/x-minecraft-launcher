@@ -850,7 +850,11 @@ loginError:
   invalidCredentials: Geçersiz kimlik bilgileri. Geçersiz kullanıcı adı veya şifre.
   loginMinecraftByXboxFailed: Xbox belirteci ile Minecraft belirteci takas edilemedi. Lütfen Xbox'ta Minecraft'a sahip olduğunuzdan emin olun veya tekrar deneyin.
   loginXboxAgeRestricted: Yaş sorunu nedeniyle Xbox'a giriş yapılamadı. Lütfen Microsoft hesabınızda yaşın ayarlandığından ve 18 yaşın üzerinde olduğundan emin olun.
-  loginXboxFailed: Microsoft belirteci ile Xbox'a giriş yapılamadı. Lütfen Microsoft hesabınıza bağımsız bir Xbox hesabınız olduğundan emin olun. Lütfen tekrar deneyin.
+  loginXboxFailed: Xbox’ta oturum açılırken bilinmeyen bir hata oluştu. Daha sonra tekrar deneyin.
+  loginXboxServiceUnavailable: Xbox oturum açma hizmeti geçici olarak kullanılamıyor (HTTP {status}). Daha sonra tekrar deneyin.
+  loginXboxTimeout: Xbox oturum açma isteği zaman aşımına uğradı. Ağ bağlantınızı kontrol edip tekrar deneyin.
+  loginXboxConnectionFailed: Xbox oturum açma hizmetine bağlanılamadı. Ağ bağlantınızı ve proxy ayarlarınızı kontrol edin.
+  loginXboxHttpError: Xbox’ta oturum açılamadı (HTTP {status}). Daha sonra tekrar deneyin.
   noProfileForNewUser: Oyun profili bulunamadı! Yeni bir Minecraft kullanıcısıysanız, lütfen Minecraft resmi başlatıcısında en az bir kez giriş yapın.
   requestFailed: Giriş başarısız, kesin nedenini bilmiyoruz. Lütfen tekrar deneyin.
   requireEmail: E-posta gereklidir
@@ -2201,6 +2205,8 @@ setting:
   update: Güncelle
   useBmclAPI: BMCL API Kullan
   useBmclAPIDescription: Çin Anakarasındayken Minecraft indirmek için BMCLAPI kullanın. (Çin Anakarasında değilseniz bu sizi etkilemez)
+  systemProxy: "Sistem vekil sunucusunu kullan"
+  systemProxyDescription: "Java dahil indirmeler için sistemin HTTP veya HTTPS vekil sunucusunu kullan. SOCKS desteklenmez."
   useProxy: HTTP Proxy
   useProxyDescription: Http isteği için proxy sunucu adresi
   viewBackgroundMusic: Müzikleri Görüntüle
@@ -3309,6 +3315,9 @@ xmclAccount:
   mergePreview: Onaylamadan önce taşınacak kaynakları gözden geçirin.
   mergeNeedsSession: Birleştirmeyi incelemeden önce saklamak istediğiniz XMCL Hesabında oturum açın.
   mergeQueued: Hesap birleştirme işlemi devam ediyor.
+  storageUnavailable: "Sistemin güvenli depolama alanı kullanılamıyor. Oturum açmadan önce sistemin anahtar zincirini veya kimlik bilgisi yöneticisini kontrol edip kilidini açın."
+  microsoftCacheFailed: "Microsoft oturum açma önbelleğinde güvenli okuma veya yazma işlemi yapılamadı. Sistemin anahtar zincirini veya kimlik bilgisi yöneticisini kontrol edip tekrar deneyin."
+  sessionStorageFailed: "XMCL oturum verileri güvenli bir şekilde okunamadı veya yazılamadı. Sistemin güvenli depolama alanını ve yerel dosya izinlerini kontrol edip tekrar deneyin."
   requestFailed: XMCL Hesap hizmeti bu isteği tamamlayamadı. Oyun hesabınız değişmedi.
   reviewMerge: Birleştirmeyi incele
   session: Oturum
@@ -3458,6 +3467,14 @@ shareProfile:
   overwriteWithCurrent: '"{name}" ile güncelle'
   listFailed: 'Paylaşılan profilleriniz yüklenemedi.'
 dedicatedServer:
+  cancelled: "Abonelik iptal edildi"
+  retainedWorld: "Kaydedilen dünyayı indirebilirsiniz."
+  downloadRecovery: "Kurtarma kopyasını indir"
+  recoveryCopyWarning: "Sunucunun düzgün şekilde kapatıldığı doğrulanamadı. Kurtarma kopyası eksik olabilir. Kullanmadan önce kendi cihazınızda kontrol edin."
+  savePending: "Dünya kaydediliyor…"
+  saveRecovery: "Kurtarma gerekiyor"
+  saveLocked: "Kayıt doğrulanmadı. Başlatma, sıfırlama ve üzerine yazma engellendi."
+  restorePoint: "Son kayıt: {time}"
   remoteModsCount: "{count} CDN modu"
   bundleSize: "Hafif paket {size}"
   syncModpack: "Mod paketini dağıt"
@@ -3501,7 +3518,7 @@ dedicatedServer:
   generation: "Nesil {count}"
   address: "Sunucu adresi"
   lastSaved: "Son dünya yedeği: {size} · {time}"
-  noSnapshotYet: "İlk başlatmada yeni bir dünya oluşturulacaktır."
+  noSnapshotYet: "Henüz doğrulanmış kayıt yok."
   signInRequired: "Özel sunucuları yönetmek için XMCL hesabınla giriş yap."
   unavailable: "Bu API ortamında özel sunucular etkin değil."
   loadError: "Özel sunucular yüklenemedi."

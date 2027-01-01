@@ -962,7 +962,11 @@ loginError:
   loginXboxBadXsts: Microsoft đã trả về phản hồi XSTS không có các xác nhận người dùng mong đợi. Điều này thường là tạm thời -- vui lòng thử lại sau vài phút.
   loginXboxBanned: Tài khoản Microsoft / Xbox này đã bị đình chỉ hoặc cấm bởi Microsoft và không thể đăng nhập vào Minecraft. Vui lòng liên hệ với bộ phận hỗ trợ của Microsoft / Xbox.
   loginXboxChildAccount: Tài khoản Microsoft của bạn là tài khoản trẻ em và cần được thêm vào Gia đình Microsoft trước khi có thể đăng nhập vào Xbox / Minecraft. Hãy mở {url} trên trình duyệt để khắc phục, sau đó thử lại.
-  loginXboxFailed: Đăng nhập Xbox bằng token Microsoft thất bại. Vui lòng đảm bảo tài khoản Microsoft của bạn có liên kết với tài khoản Xbox độc lập. Hãy thử lại.
+  loginXboxFailed: Đã xảy ra lỗi không xác định khi đăng nhập vào Xbox. Vui lòng thử lại sau.
+  loginXboxServiceUnavailable: Dịch vụ đăng nhập Xbox tạm thời không khả dụng (HTTP {status}). Vui lòng thử lại sau.
+  loginXboxTimeout: Yêu cầu đăng nhập Xbox đã hết thời gian chờ. Hãy kiểm tra kết nối mạng rồi thử lại.
+  loginXboxConnectionFailed: Không thể kết nối với dịch vụ đăng nhập Xbox. Hãy kiểm tra kết nối mạng và cài đặt proxy.
+  loginXboxHttpError: Đăng nhập Xbox thất bại (HTTP {status}). Vui lòng thử lại sau.
   loginXboxFailedWithCode: Đăng nhập Xbox bằng token Microsoft thất bại (Mã lỗi XErr {code}). Vui lòng tìm kiếm mã lỗi này để được trợ giúp, hoặc thử lại sau.
   loginXboxNoXboxProfile: Tài khoản Microsoft này chưa có hồ sơ Xbox. Hãy mở {url} trên trình duyệt để tạo hồ sơ, sau đó thử lại.
   loginXboxRegionLocked: Xbox Live không khả dụng ở khu vực của tài khoản bạn. Vui lòng thay đổi quốc gia/khu vực của tài khoản Microsoft trong cài đặt và thử lại.
@@ -2440,6 +2444,8 @@ setting:
   update: Cập nhật
   useBmclAPI: Sử dụng BMCL API
   useBmclAPIDescription: Sử dụng BMCLAPI để tải xuống Minecraft khi bạn ở Trung Quốc Đại Lục. (Điều này không ảnh hưởng đến bạn nếu bạn không ở Trung Quốc Đại Lục)
+  systemProxy: "Dùng proxy hệ thống"
+  systemProxyDescription: "Dùng proxy HTTP hoặc HTTPS của hệ thống để tải xuống, kể cả Java. Không hỗ trợ SOCKS."
   useProxy: Proxy HTTP
   useProxyDescription: Địa chỉ máy chủ proxy cho các yêu cầu http
   viewBackgroundMusic: Xem danh sách nhạc
@@ -3309,6 +3315,9 @@ xmclAccount:
   mergePreview: Xem lại các tài nguyên sẽ được chuyển trước khi xác nhận.
   mergeNeedsSession: Đăng nhập vào Tài khoản XMCL bạn muốn giữ lại trước khi xem lại việc hợp nhất.
   mergeQueued: Đang tiến hành hợp nhất tài khoản.
+  storageUnavailable: "Không thể sử dụng kho lưu trữ bảo mật của hệ thống. Hãy kiểm tra và mở khóa chuỗi khóa hoặc trình quản lý thông tin xác thực của hệ thống trước khi đăng nhập."
+  microsoftCacheFailed: "Không thể đọc hoặc ghi dữ liệu vào bộ nhớ đệm đăng nhập Microsoft một cách an toàn. Hãy kiểm tra chuỗi khóa hoặc trình quản lý thông tin xác thực của hệ thống rồi thử lại."
+  sessionStorageFailed: "Không thể đọc hoặc ghi dữ liệu phiên XMCL một cách an toàn. Hãy kiểm tra kho lưu trữ bảo mật của hệ thống và quyền truy cập tệp cục bộ rồi thử lại."
   requestFailed: Dịch vụ Tài khoản XMCL không thể hoàn tất yêu cầu này. Tài khoản trò chơi của bạn không bị thay đổi.
   reviewMerge: Xem lại việc hợp nhất
   session: Phiên
@@ -3458,6 +3467,14 @@ shareProfile:
   overwriteWithCurrent: 'Cập nhật từ "{name}"'
   listFailed: 'Không thể tải danh sách hồ sơ đã chia sẻ của bạn.'
 dedicatedServer:
+  cancelled: "Đã hủy đăng ký"
+  retainedWorld: "Bạn có thể tải thế giới đã lưu xuống."
+  downloadRecovery: "Tải bản sao khôi phục xuống"
+  recoveryCopyWarning: "Không thể xác nhận máy chủ đã tắt đúng cách. Bản sao khôi phục có thể không đầy đủ. Hãy kiểm tra trên thiết bị của bạn trước khi sử dụng."
+  savePending: "Đang lưu thế giới…"
+  saveRecovery: "Cần khôi phục"
+  saveLocked: "Chưa xác nhận lưu. Không thể khởi động, đặt lại hoặc ghi đè."
+  restorePoint: "Lần lưu gần nhất: {time}"
   remoteModsCount: "{count} mod CDN"
   bundleSize: "Gói gọn {size}"
   syncModpack: "Triển khai Modpack"
@@ -3501,7 +3518,7 @@ dedicatedServer:
   generation: "Thế hệ {count}"
   address: "Địa chỉ máy chủ"
   lastSaved: "Bản lưu gần nhất: {size} · {time}"
-  noSnapshotYet: "Thế giới mới sẽ được tạo ở lần khởi động đầu tiên."
+  noSnapshotYet: "Chưa có bản lưu nào được xác nhận."
   signInRequired: "Đăng nhập tài khoản XMCL để quản lý máy chủ riêng."
   unavailable: "Máy chủ riêng chưa được bật trên môi trường API này."
   loadError: "Không thể tải danh sách máy chủ riêng."

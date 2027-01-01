@@ -82,6 +82,7 @@
 
 <script lang="ts" setup>
 import { useService } from '@/composables'
+import { watchDedicatedSettingsTarget } from '@/composables/dedicatedServerBindings'
 import { formatDedicatedRentalError, resolveDedicatedTierLimits } from '@/util/dedicatedRental'
 import {
   DedicatedRentalServiceKey,
@@ -126,10 +127,9 @@ const isRunning = computed(() => {
   return !!stage && stage !== 'released' && stage !== 'failed'
 })
 
-watch(
-  () => [props.modelValue, props.service] as const,
-  ([open, service]) => {
-    if (!open || !service) return
+watchDedicatedSettingsTarget(
+  props,
+  (service) => {
     errorMessage.value = undefined
     const limits = resolveDedicatedTierLimits(service.offer)
     form.name = service.name || ''
@@ -143,7 +143,6 @@ watch(
     form.pvp = service.modpack?.pvp ?? true
     form.whitelistEnabled = service.modpack?.whitelistEnabled ?? false
   },
-  { immediate: true },
 )
 
 function onModelValueUpdate(val: boolean) {

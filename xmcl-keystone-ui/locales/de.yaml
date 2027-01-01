@@ -885,7 +885,11 @@ loginError:
   loginXboxAgeRestricted: |-
     Mach nicht die Xbox aufgrund des Altersproblems anzumelden.
     Bitte stellen Sie sicher, dass das Alter für Ihr Microsoft -Konto festgelegt ist und das Alter über 18 liegt.
-  loginXboxFailed: Ich konnte mich nicht mit meinem Microsoft-Token bei der Xbox anmelden. Stellen Sie sicher, dass Ihr Sie ein Xbox-Konto haben, das mit Ihrem Microsoft-Konto verknüpft ist. Versuchen Sie es erneut.
+  loginXboxFailed: Bei der Xbox-Anmeldung ist ein unbekannter Fehler aufgetreten. Versuchen Sie es später erneut.
+  loginXboxServiceUnavailable: Der Xbox-Anmeldedienst ist vorübergehend nicht verfügbar (HTTP {status}). Versuchen Sie es später erneut.
+  loginXboxTimeout: Die Zeit für die Xbox-Anmeldeanfrage ist abgelaufen. Prüfen Sie Ihre Netzwerkverbindung und versuchen Sie es erneut.
+  loginXboxConnectionFailed: Keine Verbindung zum Xbox-Anmeldedienst möglich. Prüfen Sie Ihre Netzwerkverbindung und Ihre Proxyeinstellungen.
+  loginXboxHttpError: Die Xbox-Anmeldung ist fehlgeschlagen (HTTP {status}). Versuchen Sie es später erneut.
   noProfileForNewUser: |-
     Kein Spielprofil gefunden!
     Wenn Sie ein neuer Minecraft -Benutzer sind, melden Sie sich bitte mindestens einmal im offiziellen Launcher Minecraft an.
@@ -2401,6 +2405,8 @@ setting:
   useBmclAPIDescription: |-
     Verwenden Sie BMCLAPI, um Minecraft herunterzuladen, wenn Sie sich auf dem chinesischen Festland befinden. Festland China.
      (Funktioniert nicht, wenn Sie sich nicht auf dem chinesischen Festland befinden)
+  systemProxy: "Systemproxy verwenden"
+  systemProxyDescription: "Für Downloads wie Java den HTTP- oder HTTPS-Proxy des Systems verwenden. SOCKS wird nicht unterstützt."
   useProxy: HTTP-Proxy
   useProxyDescription: Proxy-Server-Adresse für http-Anfrage
   viewBackgroundMusic: Musik anzeigen
@@ -3402,6 +3408,9 @@ xmclAccount:
   mergePreview: Überprüfe vor der Bestätigung die Ressourcen, die übertragen werden.
   mergeNeedsSession: Melde dich bei dem XMCL-Konto an, das du behalten möchtest, bevor du die Zusammenführung überprüfst.
   mergeQueued: Kontozusammenführung läuft.
+  storageUnavailable: "Der sichere Systemspeicher ist nicht verfügbar. Prüfe und entsperre vor der Anmeldung den Schlüsselbund oder die Anmeldeinformationsverwaltung deines Systems."
+  microsoftCacheFailed: "Der Microsoft-Anmeldecache konnte nicht sicher gelesen oder beschrieben werden. Prüfe den Schlüsselbund oder die Anmeldeinformationsverwaltung deines Systems und versuche es erneut."
+  sessionStorageFailed: "Die XMCL-Sitzungsdaten konnten nicht sicher gelesen oder geschrieben werden. Prüfe den sicheren Systemspeicher und die lokalen Dateiberechtigungen und versuche es erneut."
   requestFailed: Der XMCL-Kontodienst konnte diese Anfrage nicht abschließen. Dein Spielkonto wurde nicht geändert.
   reviewMerge: Zusammenführung überprüfen
   session: Sitzung
@@ -3593,6 +3602,14 @@ shareProfile:
   overwriteWithCurrent: 'Mit „{name}“ aktualisieren'
   listFailed: 'Deine geteilten Profile konnten nicht geladen werden.'
 dedicatedServer:
+  cancelled: "Abo gekündigt"
+  retainedWorld: "Du kannst die gespeicherte Welt herunterladen."
+  downloadRecovery: "Wiederherstellungskopie herunterladen"
+  recoveryCopyWarning: "Es ist unklar, ob der Server korrekt heruntergefahren wurde. Die Wiederherstellungskopie ist möglicherweise unvollständig. Prüfe sie vor der Verwendung lokal."
+  savePending: "Welt wird gespeichert…"
+  saveRecovery: "Wiederherstellung nötig"
+  saveLocked: "Speicherung unbestätigt. Starten, Zurücksetzen und Überschreiben sind gesperrt."
+  restorePoint: "Letzter Speicherstand: {time}"
   remoteModsCount: "{count} CDN-Mods"
   bundleSize: "Schlankes Paket {size}"
   syncModpack: "Modpack bereitstellen"
@@ -3636,7 +3653,7 @@ dedicatedServer:
   generation: "Gen. {count}"
   address: "Serveradresse"
   lastSaved: "Letzter Welt-Snapshot: {size} · {time}"
-  noSnapshotYet: "Beim ersten Start wird eine neue Welt erstellt."
+  noSnapshotYet: "Noch kein bestätigter Speicherstand."
   signInRequired: "Melde dich mit deinem XMCL-Konto an, um dedizierte Server zu verwalten."
   unavailable: "Dedizierte Server sind in dieser API-Umgebung nicht aktiviert."
   loadError: "Dedizierte Server konnten nicht geladen werden."

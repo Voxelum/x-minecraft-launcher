@@ -850,7 +850,11 @@ loginError:
   invalidCredentials: Ongeldige inloggegevens. Ongeldige gebruikersnaam of wachtwoord.
   loginMinecraftByXboxFailed: Wisselen van Minecraft token van Xbox token mislukt. Zorg ervoor dat u Minecraft in Xbox heeft, of probeer het opnieuw.
   loginXboxAgeRestricted: Inloggen op Xbox mislukt vanwege een leeftijdsprobleem. Zorg ervoor dat de leeftijd is ingesteld voor uw Microsoft-account en dat deze boven de 18 is.
-  loginXboxFailed: Inloggen op Xbox met Microsoft token mislukt. Zorg ervoor dat u een onafhankelijk Xbox-account heeft voor uw Microsoft-account. Probeer het opnieuw.
+  loginXboxFailed: Er is een onbekende fout opgetreden bij het aanmelden bij Xbox. Probeer het later opnieuw.
+  loginXboxServiceUnavailable: De aanmeldservice van Xbox is tijdelijk niet beschikbaar (HTTP {status}). Probeer het later opnieuw.
+  loginXboxTimeout: De time-out voor het aanmeldverzoek bij Xbox is verstreken. Controleer uw netwerkverbinding en probeer het opnieuw.
+  loginXboxConnectionFailed: Kan geen verbinding maken met de aanmeldservice van Xbox. Controleer uw netwerkverbinding en proxyinstellingen.
+  loginXboxHttpError: Aanmelden bij Xbox is mislukt (HTTP {status}). Probeer het later opnieuw.
   noProfileForNewUser: Geen spelprofiel gevonden! Als u een nieuwe Minecraft-gebruiker bent, log dan minstens één keer in met de officiële Minecraft launcher.
   requestFailed: Inloggen mislukt, wij weten de exacte reden niet. Probeer het opnieuw.
   requireEmail: E-mail is verplicht
@@ -2307,6 +2311,8 @@ setting:
   update: Update
   useBmclAPI: Gebruik BMCL API
   useBmclAPIDescription: Gebruik BMCLAPI om Minecraft te downloaden wanneer u in het vasteland van China bent. (Dit heeft geen invloed op u als u niet in het vasteland van China bent)
+  systemProxy: "Systeemproxy gebruiken"
+  systemProxyDescription: "Gebruik de HTTP- of HTTPS-proxy van het systeem voor downloads, inclusief Java. SOCKS wordt niet ondersteund."
   useProxy: HTTP Proxy
   useProxyDescription: Het adres van de proxyserver voor het http-verzoek
   viewBackgroundMusic: Muziek Bekijken
@@ -3264,6 +3270,9 @@ xmclAccount:
   mergePreview: Controleer de bronnen die worden overgezet voordat je bevestigt.
   mergeNeedsSession: Meld je aan bij het XMCL-account dat je wilt behouden voordat je het samenvoegen bekijkt.
   mergeQueued: Samenvoegen van accounts is bezig.
+  storageUnavailable: "De beveiligde systeemopslag is niet beschikbaar. Controleer en ontgrendel de sleutelhanger of het referentiebeheer van je systeem voordat je inlogt."
+  microsoftCacheFailed: "De aanmeldcache van Microsoft kon niet veilig worden gelezen of bijgewerkt. Controleer de sleutelhanger of het referentiebeheer van je systeem en probeer het opnieuw."
+  sessionStorageFailed: "De XMCL-sessiegegevens konden niet veilig worden gelezen of opgeslagen. Controleer de beveiligde systeemopslag en de lokale bestandsrechten en probeer het opnieuw."
   requestFailed: De XMCL-accountservice kon dit verzoek niet voltooien. Je spelaccount is niet gewijzigd.
   reviewMerge: Samenvoeging bekijken
   session: Sessie
@@ -3456,6 +3465,14 @@ shareProfile:
   overwriteWithCurrent: 'Bijwerken vanaf "{name}"'
   listFailed: 'Kan je gedeelde profielen niet laden.'
 dedicatedServer:
+  cancelled: "Abonnement opgezegd"
+  retainedWorld: "Je kunt de opgeslagen wereld downloaden."
+  downloadRecovery: "Herstelkopie downloaden"
+  recoveryCopyWarning: "Het is niet zeker of de server correct is afgesloten. De herstelkopie is mogelijk onvolledig. Controleer de kopie lokaal voordat je deze gebruikt."
+  savePending: "Wereld opslaan…"
+  saveRecovery: "Herstel nodig"
+  saveLocked: "Opslag niet bevestigd. Starten, resetten en overschrijven zijn geblokkeerd."
+  restorePoint: "Laatst opgeslagen: {time}"
   remoteModsCount: "{count} CDN-mods"
   bundleSize: "Compact pakket {size}"
   syncModpack: "Modpack implementeren"
@@ -3499,7 +3516,7 @@ dedicatedServer:
   generation: "Gen {count}"
   address: "Serveradres"
   lastSaved: "Laatste wereldsave: {size} · {time}"
-  noSnapshotYet: "Bij de eerste start wordt een nieuwe wereld aangemaakt."
+  noSnapshotYet: "Er is nog geen bevestigde opslagkopie."
   signInRequired: "Meld je aan met je XMCL-account om dedicated servers te beheren."
   unavailable: "Dedicated servers zijn niet ingeschakeld in deze API-omgeving."
   loadError: "Kan dedicated servers niet laden."

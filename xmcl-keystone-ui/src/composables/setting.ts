@@ -298,6 +298,10 @@ export function useSettings() {
     streamerMode,
     developerMode,
     apiEnvironment,
+    systemProxyEnabled: computed({
+      get: () => state.value?.systemProxyEnabled ?? false,
+      set: (v: boolean) => state.value?.systemProxyEnabledSet(v),
+    }),
     httpProxyEnabled,
     enableDiscord,
     quickActionShortcut,

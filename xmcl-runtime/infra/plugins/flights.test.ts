@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import {
   XMCL_API_ENVIRONMENT_FLIGHT,
   XMCL_API_ENVIRONMENT_OVERRIDE_FLIGHT,
@@ -10,6 +10,20 @@ import {
 } from './flights'
 
 describe('flights environment isolation', () => {
+  it('ignores cached and remote custom API origins during QA without editing the source settings', () => {
+    vi.stubEnv('XMCL_QA_SECURE_STORAGE_PREFLIGHT', '1')
+    try {
+      const input = { xmclApiBaseUrl: 'https://example.test', xmclBillingApiBaseUrl: 'https://example.test' }
+      const effective = applyRuntimeApiEnvironmentFlight({ ...input }, 'staging', true)
+      expect(effective.xmclApiBaseUrl).toBeUndefined()
+      expect(applyRemoteFlights(effective, input, 'staging', true)).toMatchObject(input)
+      expect(effective.xmclBillingApiBaseUrl).toBeUndefined()
+      expect(effective.xmclApiBaseUrl).toBeUndefined()
+    } finally {
+      vi.unstubAllEnvs()
+    }
+  })
+
   it('uses distinct cache filenames for production and staging', () => {
     expect(flightsCacheFilename('production')).toBe('flights.json')
     expect(flightsCacheFilename('staging')).toBe('flights-staging.json')

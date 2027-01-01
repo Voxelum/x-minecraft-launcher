@@ -850,7 +850,11 @@ loginError:
   invalidCredentials: Ongeldige inloggegevens. Ongeldige gebruikersnaam of wachtwoord.
   loginMinecraftByXboxFailed: Minecraft token inwisselen via Xbox token mislukt. Zorg ervoor dat je Minecraft in Xbox hebt, of probeer opnieuw.
   loginXboxAgeRestricted: Inloggen Xbox mislukt vanwege leeftijdskwestie. Zorg ervoor dat de leeftijd is ingesteld voor je Microsoft-account en dat de leeftijd boven de 18 is.
-  loginXboxFailed: Inloggen Xbox via Microsoft token mislukt. Zorg ervoor dat je een onafhankelijk Xbox-account hebt bij je Microsoft-account. Probeer het opnieuw.
+  loginXboxFailed: Produciuse un erro descoñecido ao iniciar sesión en Xbox. Téntao de novo máis tarde.
+  loginXboxServiceUnavailable: O servizo de inicio de sesión de Xbox non está dispoñible temporalmente (HTTP {status}). Téntao de novo máis tarde.
+  loginXboxTimeout: Esgotouse o tempo de espera da solicitude de inicio de sesión en Xbox. Comproba a conexión de rede e téntao de novo.
+  loginXboxConnectionFailed: Non se puido conectar co servizo de inicio de sesión de Xbox. Comproba a conexión de rede e a configuración do proxy.
+  loginXboxHttpError: Non se puido iniciar sesión en Xbox (HTTP {status}). Téntao de novo máis tarde.
   noProfileForNewUser: Geen gameprofiel gevonden! Als je een nieuwe Minecraft-gebruiker bent, log dan ten minste één keer in op de officiële Minecraft-launcher.
   requestFailed: Inloggen mislukt, we weten de exacte reden niet. Probeer opnieuw.
   requireEmail: E-mail is verplicht
@@ -2309,6 +2313,8 @@ setting:
   update: Update
   useBmclAPI: Gebruik BMCL API
   useBmclAPIDescription: Gebruik BMCLAPI om Minecraft te downloaden wanneer je in het Chinese vasteland bent. (Dit heeft geen invloed als je niet in het Chinese vasteland bent)
+  systemProxy: "Usar o proxy do sistema"
+  systemProxyDescription: "Usar o proxy HTTP ou HTTPS do sistema para as descargas, incluída Java. Non se admite SOCKS."
   useProxy: HTTP Proxy
   useProxyDescription: Het proxy serveradres voor het http-verzoek
   viewBackgroundMusic: Bekijk Muziek
@@ -3276,6 +3282,9 @@ xmclAccount:
   mergePreview: Revisa os recursos que se trasladarán antes de confirmar.
   mergeNeedsSession: Inicia sesión na conta de XMCL que desexas conservar antes de revisar a fusión.
   mergeQueued: A fusión de contas está en curso.
+  storageUnavailable: "O almacenamento seguro do sistema non está dispoñible. Comproba e desbloquea o chaveiro ou o xestor de credenciais do sistema antes de iniciar sesión."
+  microsoftCacheFailed: "Non se puido ler nin escribir de forma segura na caché de inicio de sesión de Microsoft. Comproba o chaveiro ou o xestor de credenciais do sistema e téntao de novo."
+  sessionStorageFailed: "Non se puideron ler nin gardar de forma segura os datos da sesión de XMCL. Comproba o almacenamento seguro do sistema e os permisos dos ficheiros locais e téntao de novo."
   requestFailed: O servizo de contas de XMCL non puido completar esta solicitude. A túa conta de xogo non cambiou.
   reviewMerge: Revisar fusión
   session: Sesión
@@ -3458,6 +3467,14 @@ shareProfile:
   overwriteWithCurrent: 'Actualizar desde «{name}»'
   listFailed: 'Non se puideron cargar os teus perfís compartidos.'
 dedicatedServer:
+  cancelled: "Subscrición cancelada"
+  retainedWorld: "Podes descargar o mundo gardado."
+  downloadRecovery: "Descargar copia de recuperación"
+  recoveryCopyWarning: "Non se puido confirmar que o servidor se apagase correctamente. A copia de recuperación podería estar incompleta. Revísaa no teu equipo antes de usala."
+  savePending: "Gardando o mundo…"
+  saveRecovery: "Cómpre recuperar o mundo"
+  saveLocked: "Gardado sen confirmar. Non se pode iniciar, restablecer nin sobrescribir."
+  restorePoint: "Última copia gardada: {time}"
   remoteModsCount: "{count} mods CDN"
   bundleSize: "Paquete lixeiro {size}"
   syncModpack: "Despregar modpack"
@@ -3501,7 +3518,7 @@ dedicatedServer:
   generation: "Xer. {count}"
   address: "Enderezo do servidor"
   lastSaved: "Última copia do mundo: {size} · {time}"
-  noSnapshotYet: "Crearase un mundo novo no primeiro inicio."
+  noSnapshotYet: "Aínda non hai ningunha copia confirmada."
   signInRequired: "Inicia sesión coa túa conta XMCL para xestionar servidores dedicados."
   unavailable: "Os servidores dedicados non están activados neste contorno de API."
   loadError: "Non se puideron cargar os servidores dedicados."

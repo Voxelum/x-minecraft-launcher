@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { AUTHORITY_DEV, AUTHORITY_MICROSOFT, UserException, isDemoUserProfile } from '@xmcl/runtime-api'
 import { AnyError } from '@xmcl/utils'
+import { getSerializedError } from '~/infra/errors/error_serialize'
 import { MicrosoftAccountSystem } from './MicrosoftAccountSystem'
 import { MicrosoftMinecraftXboxLoginError, MojangError, ProfileNotFoundError, SetSkinError } from '@xmcl/user'
 import { isAccountSuspendedError, isNetworkError, isUserCanceledError, isExpectedMicrosoftOAuthError, normalizeMicrosoftWebViewLoadError } from './MicrosoftAuthErrors'
@@ -175,8 +176,44 @@ function createMicrosoftFlowSystem(options: {
     oauth as any,
     app as any,
   )
-  return { account, logger, tokenStorage, app, mojangClient }
+  return { account, logger, tokenStorage, app, mojangClient, authenticator }
 }
+
+describe('Xbox token exchange diagnostics', () => {
+  it('does not serialize malformed XSTS response data or continue login', async () => {
+    const { account, authenticator } = createMicrosoftFlowSystem({ getProfile: vi.fn() })
+    authenticator.acquireXBoxToken.mockResolvedValueOnce({ minecraftXstsResponse: { Token: 'private-token', DisplayClaims: { xui: [] } } })
+    const error = await account.login({ authority: AUTHORITY_MICROSOFT, username: '' }, new AbortController().signal).catch(e => e)
+    const ipc = await getSerializedError(error, {})
+    expect(ipc).toMatchObject({ exception: { type: 'userExchangeXboxTokenFailed', reason: 'BAD_XSTS' } })
+    expect(JSON.stringify(ipc)).not.toContain('private-token')
+    expect(authenticator.loginMinecraftWithXBox).not.toHaveBeenCalled()
+  })
+
+  it.each([
+    [{ stage: 'device', cause: { code: 'ETIMEDOUT' } }, { stage: 'device', reason: 'TIMEOUT', networkCode: 'ETIMEDOUT' }],
+    [new Error('Failed to authenticate Xbox device, status code: 503: private-body'), { stage: 'device', status: 503 }],
+    [new Error('Failed to authenticate with xbox live, status code: 502: private-body'), { stage: 'user', status: 502 }],
+    [{ statusCode: 504, stage: 'xsts', XErr: 2148916233 }, { status: 504, stage: 'xsts' }],
+    [new TypeError('fetch failed', { cause: { code: 'UND_ERR_HEADERS_TIMEOUT' } }), { reason: 'TIMEOUT', networkCode: 'UND_ERR_HEADERS_TIMEOUT' }],
+    [new Error('net::ERR_CONNECTION_RESET'), { reason: 'NETWORK_ERROR', networkCode: 'ERR_CONNECTION_RESET' }],
+    [{ cause: { code: 'ECONNREFUSED' } }, { reason: 'NETWORK_ERROR', networkCode: 'ECONNREFUSED' }],
+    [{ XErr: '2148916233', Message: 'private-body', Redirect: 'private-url' }, { xErr: 2148916233, reason: 'NO_XBOX_PROFILE' }],
+    [{ XErr: 2148916238 }, { xErr: 2148916238, reason: 'CHILD_ACCOUNT' }],
+    [{ XErr: 2148916999, Message: 'private-body' }, { xErr: 2148916999 }],
+    [{ XErr: '2148916233private', code: 'private-code', status: 900, message: 'private-body status code: 503' }, {}],
+  ] as const)('serializes only safe Xbox diagnostics (#%#)', async (failure, expected) => {
+    const { account, authenticator, logger, app } = createMicrosoftFlowSystem({ getProfile: vi.fn() })
+    authenticator.acquireXBoxToken.mockRejectedValueOnce(failure)
+    const error = await account.login({ authority: AUTHORITY_MICROSOFT, username: '' }, new AbortController().signal).catch(e => e)
+    expect(error).toBeInstanceOf(UserException)
+    const ipc = await getSerializedError(error, {})
+    expect(ipc).toHaveProperty('exception', { type: 'userExchangeXboxTokenFailed', ...expected })
+    expect(ipc).not.toHaveProperty('cause')
+    expect(JSON.stringify([ipc, logger.warn.mock.calls, app.emit.mock.calls])).not.toContain('private')
+    expect(logger.error).not.toHaveBeenCalled()
+  })
+})
 
 describe('MicrosoftAccountSystem demo account login and refresh', () => {
   it('logs in as a demo account when Minecraft profile is not found', async () => {

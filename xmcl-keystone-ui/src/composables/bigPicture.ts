@@ -24,7 +24,23 @@ export const useBigPicture = createGlobalState(() => {
   const userExitedInSession = ref(false)
   const pendingBigPicture = ref(false)
   let ownedFullscreen = false
-  let fullscreenTransitionId = 0
+  let requestingFullscreen = false
+
+  async function requestOwnedFullscreen() {
+    if (requestingFullscreen || typeof document === 'undefined' || document.fullscreenElement) return
+    requestingFullscreen = true
+    const startedInBigPicture = isBigPicture.value
+    try {
+      await document.documentElement.requestFullscreen()
+      if (!startedInBigPicture || isBigPicture.value) ownedFullscreen = true
+      else if (document.fullscreenElement) await document.exitFullscreen()
+    } catch {
+      // A denied gesture must leave the launcher usable and allow another attempt.
+      if (isBigPicture.value) exitBigPicture()
+    } finally {
+      requestingFullscreen = false
+    }
+  }
 
   const gamepad = useGamepad()
   const isConsoleOrDeck = ref(false)
@@ -88,33 +104,13 @@ export const useBigPicture = createGlobalState(() => {
     pendingBigPicture.value = false
     userExitedInSession.value = false
     isBigPicture.value = true
-    const reqId = ++fullscreenTransitionId
-    try {
-      if (
-        typeof document !== 'undefined' &&
-        document.documentElement &&
-        !document.fullscreenElement
-      ) {
-        document.documentElement
-          .requestFullscreen()
-          .then(() => {
-            if (reqId === fullscreenTransitionId && isBigPicture.value) {
-              ownedFullscreen = true
-            } else if (document.fullscreenElement) {
-              // User exited Big Picture while requestFullscreen was still in flight.
-              document.exitFullscreen().catch(() => {})
-            }
-          })
-          .catch(() => {})
-      }
-    } catch {}
+    void requestOwnedFullscreen()
   }
 
   function exitBigPicture() {
     pendingBigPicture.value = false
     userExitedInSession.value = true
     isBigPicture.value = false
-    fullscreenTransitionId++
     try {
       if (ownedFullscreen && typeof document !== 'undefined' && document.fullscreenElement) {
         ownedFullscreen = false
@@ -144,12 +140,7 @@ export const useBigPicture = createGlobalState(() => {
         ownedFullscreen = false
         document.exitFullscreen().catch(() => {})
       } else {
-        document.documentElement
-          .requestFullscreen()
-          .then(() => {
-            ownedFullscreen = true
-          })
-          .catch(() => {})
+        void requestOwnedFullscreen()
       }
     } catch {}
   }

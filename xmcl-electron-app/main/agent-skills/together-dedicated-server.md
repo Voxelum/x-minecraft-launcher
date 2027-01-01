@@ -47,7 +47,7 @@ Managed Together servers are cloud-hosted by XMCL. There is no raw root SSH acce
 
 ## 7. Stop, world backup/reset, and cancel
 
-- **Stop & save world cleanly** (HIGH RISK): `invoke_tool({ name: "dedicated_server_stop", args: { serviceId } })` — saves the world snapshot to cloud storage and releases the dedicated server instance.
+- **Stop & save world cleanly** (HIGH RISK): read `activeAllocation.generation` via `dedicated_server_get`, then request approval for that specific run: `invoke_tool({ name: "dedicated_server_stop", args: { serviceId, generation } })`. Never substitute a newer generation. An accepted stop is not a confirmed save: check the same generation’s committed snapshot and release before reporting success.
 - **Download latest saved world snapshot** (read-only): `invoke_tool({ name: "dedicated_server_world_download", args: { serviceId } })` — returns a signed download URL.
 - **Wipe / reset world** (stopped servers only, HIGH RISK): `invoke_tool({ name: "dedicated_server_world_reset", args: { serviceId } })`.
 - **Cancel subscription** (stopped servers only, HIGH RISK): `invoke_tool({ name: "dedicated_server_cancel", args: { serviceId } })`.

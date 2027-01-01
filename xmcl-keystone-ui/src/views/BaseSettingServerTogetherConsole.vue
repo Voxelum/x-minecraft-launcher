@@ -6,7 +6,7 @@
     <div class="flex flex-wrap items-center justify-between gap-2">
       <div class="flex flex-wrap items-center gap-2">
         <v-chip
-          v-if="onlinePlayersCount !== undefined"
+          v-if="canSendCommand && onlinePlayersCount !== undefined"
           size="small"
           :color="onlinePlayersCount > 0 ? 'success' : 'default'"
           variant="tonal"
@@ -15,7 +15,7 @@
           <v-icon start size="14">group</v-icon>
           {{ t('dedicatedServer.onlineCount', { count: onlinePlayersCount }) }}
         </v-chip>
-        <template v-if="onlinePlayerNames.length">
+        <template v-if="canSendCommand && onlinePlayerNames.length">
           <v-chip
             v-for="player in onlinePlayerNames"
             :key="player"
@@ -134,6 +134,7 @@
 
 <script lang="ts" setup>
 import { useService } from '@/composables'
+import { isRentalLive } from '@/util/dedicatedRental'
 import { getErrorMessage } from '@/util/error'
 import { useIntervalFn } from '@vueuse/core'
 import {
@@ -186,10 +187,11 @@ const currentStage = computed(() => snapshot.value?.stage ?? props.service.activ
 
 const isServerActive = computed(() => {
   const stage = currentStage.value
-  return !!stage && stage !== 'released' && stage !== 'failed'
+  return !!stage && stage !== 'released' && stage !== 'failed' && stage !== 'stopped'
 })
 
-const canSendCommand = computed(() => currentStage.value === 'ready')
+const canSendCommand = computed(() => isRentalLive(props.service) && currentStage.value === 'ready'
+  && (!snapshot.value || snapshot.value.allocationId === props.service.activeAllocation?.allocationId))
 
 function lineClass(line: string) {
   if (/\/ERROR\]|Exception|Caused by:/i.test(line)) return 'text-red-400'
@@ -209,7 +211,10 @@ async function fetchConsole() {
   loading.value = true
   fetchError.value = undefined
   try {
-    snapshot.value = await dedicatedService.getDedicatedRentalConsole(props.service.serviceId)
+    const { serviceId, activeAllocation } = props.service
+    const next = await dedicatedService.getDedicatedRentalConsole(serviceId)
+    if (props.service.serviceId !== serviceId || props.service.activeAllocation?.allocationId !== activeAllocation?.allocationId) return
+    snapshot.value = next
     await nextTick()
     scrollToBottom()
   } catch (err) {

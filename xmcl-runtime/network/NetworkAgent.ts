@@ -14,6 +14,16 @@ import { kClients } from 'undici/lib/core/symbols'
 type DispatchHandlers = Dispatcher.DispatchHandler
 const { InvalidArgumentError, RequestAbortedError } = errors
 
+// Chromium orders PAC alternatives. Never silently skip an unsupported first
+// hop (e.g. SOCKS) to reach a DIRECT fallback.
+export function parseSystemProxy(result: string) {
+  const first = result.split(';')[0].trim()
+  if (/^DIRECT$/i.test(first)) return undefined
+  const match = /^(PROXY|HTTP|HTTPS)\s+([\w.-]+|\[[\da-f:]+\]):([1-9]\d{0,4})$/i.exec(first)
+  if (!match || Number(match[3]) > 65535) throw new InvalidArgumentError('Unsupported system proxy route')
+  return new URL(`${match[1].toUpperCase() === 'HTTPS' ? 'https' : 'http'}://${match[2]}:${match[3]}`)
+}
+
 function defaultProtocolPort(protocol: string) {
   return protocol === 'https:' ? 443 : 80
 }
@@ -24,6 +34,14 @@ function defaultProtocolPort(protocol: string) {
 export class NetworkAgent extends Dispatcher {
   agent: Agent
   private createAgent: () => Agent
+
+  private systemResolver?: (origin: string) => Promise<string>
+
+  setSystemProxyResolver(resolve?: (origin: string) => Promise<string>) {
+    if (resolve === this.systemResolver) return
+    this.systemResolver = resolve
+    this.refreshAgent()
+  }
 
   private isProxyEnabled = false
   private proxyUri?: URL
@@ -87,20 +105,30 @@ export class NetworkAgent extends Dispatcher {
     this.rConnect = buildConnector(opts.requestTls ?? {})
 
     const connect = async (opts: any, callback: buildConnector.Callback) => {
-      if (!this.isProxyEnabled || !this.proxyClient) {
-        this.rConnect(opts, callback)
-        return
-      }
+      let client = this.isProxyEnabled ? this.proxyClient : undefined
+      let temporary: Client | undefined
       let requestedHost = opts.host
       if (!opts.port) {
         requestedHost += `:${defaultProtocolPort(opts.protocol)}`
       }
       try {
-        const { socket, statusCode } = await this.proxyClient.connect({
+        const resolve = this.systemResolver
+        if (!client && resolve) {
+          // Never send paths, query strings or request headers to PAC.
+          const origin = new URL(`${opts.protocol}//${opts.host}`).origin
+          const route = parseSystemProxy(await resolve(origin))
+          if (resolve !== this.systemResolver) throw new RequestAbortedError('Proxy settings changed')
+          if (route) {
+            temporary = new Client(route, { connect: this.pConnect })
+            client = temporary
+          }
+        }
+        if (!client) return this.rConnect(opts, callback)
+        const { socket, statusCode } = await client.connect({
           path: requestedHost,
           signal: opts.signal,
           headers: {
-            ...this.proxyHeader,
+            ...(temporary ? undefined : this.proxyHeader),
             host: opts.host,
           },
         })
@@ -124,6 +152,8 @@ export class NetworkAgent extends Dispatcher {
         )
       } catch (err) {
         callback(err as Error, null)
+      } finally {
+        void temporary?.close().catch(() => {})
       }
     }
 
@@ -230,6 +260,10 @@ export class NetworkAgent extends Dispatcher {
     return this.#dispatcher.dispatch(
       {
         ...opts,
+        // OS/PAC rules can change without a settings event. In system mode
+        // retire each HTTP/1 socket after its response so even same-origin
+        // requests must resolve again before sending any bytes.
+        reset: this.systemResolver && !this.isProxyEnabled ? true : opts.reset,
         method: opts.method,
         headers,
       },

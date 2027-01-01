@@ -151,6 +151,65 @@ describe('XmclAccountService authentication', () => {
     Object.defineProperty(process, 'platform', { value: originalPlatform, configurable: true })
   })
 
+  it('blocks OAuth before storage is available', async () => {
+    const { service, app } = createXmclService()
+    Object.assign(app.secretStorage, { checkAvailability: vi.fn().mockRejectedValue(new Error('private')) })
+    await expect(service.authorizeMicrosoft()).rejects.toMatchObject({ code: 'xmcl_secure_storage_unavailable' })
+    await expect(service.authorizeProvider('google')).rejects.toMatchObject({ code: 'xmcl_secure_storage_unavailable' })
+    await expect(service.authorizeModrinth()).rejects.toMatchObject({ code: 'xmcl_secure_storage_unavailable' })
+    expect(app.secretStorage.get).not.toHaveBeenCalled()
+  })
+
+  it('does not publish a new account when a successful exchange cannot be saved', async () => {
+    const { service, app } = createXmclService(false)
+    const exchange = vi.spyOn((service as any).api, 'launcherExchange').mockResolvedValue(createAuthResult('microsoft', 'sample'))
+    oauth.authenticate.mockResolvedValue({ result: { accessToken: 'sample' } })
+    app.secretStorage.put.mockRejectedValueOnce(new Error('private'))
+    await expect(service.authorizeMicrosoft()).rejects.toMatchObject({ code: 'xmcl_session_storage_failed' })
+    expect(exchange).toHaveBeenCalledTimes(1)
+    expect(app.secretStorage.put.mock.calls[0][3]).toEqual({ requireEncryption: true })
+    expect((service as any).credential).toBeUndefined()
+    expect(service.state.account).toBeUndefined()
+    expect(service.state.error?.code).toBe('xmcl_session_storage_failed')
+  })
+
+  it('keeps QA storage in staging when flights cannot load', async () => {
+    vi.stubEnv('XMCL_API_ENV', 'staging')
+    try {
+      const { service, app } = createXmclService()
+      app.registry.get.mockRejectedValue(new Error('offline'))
+      await service.initialize()
+      expect(app.secretStorage.get).toHaveBeenCalledExactlyOnceWith('xmcl-xmcl-account', 'current-session-staging')
+    } finally {
+      vi.unstubAllEnvs()
+    }
+  })
+
+  it('retries restore without clearing storage or caching an unsaved key', async () => {
+    const { service, app } = createXmclService()
+    app.secretStorage.get.mockRejectedValueOnce(new Error('private'))
+    await expect(service.initialize()).rejects.toMatchObject({ code: 'xmcl_session_storage_failed' })
+    expect(app.secretStorage.put).not.toHaveBeenCalled()
+    await service.initialize()
+    app.secretStorage.put.mockRejectedValueOnce(new Error('private'))
+    await expect((service as any).getDpopKey()).rejects.toMatchObject({ code: 'xmcl_session_storage_failed' })
+    expect((service as any).dpopKey).toBeUndefined()
+  })
+
+  it('blocks cache overwrite and exchange after a swallowed MSAL read error', async () => {
+    const { service, app } = createXmclService()
+    oauth.authenticate.mockImplementationOnce(async () => {
+      const storage = oauth.constructorArgs.at(-1)![6] as any
+      app.secretStorage.get.mockRejectedValueOnce(new Error('private'))
+      await storage.get('fake', 'fake').catch(() => {})
+      await storage.put('fake', 'fake', 'fake').catch(() => {})
+      return { result: { accessToken: 'fake' } }
+    })
+    await expect(service.authorizeMicrosoft()).rejects.toMatchObject({ code: 'xmcl_msal_storage_failed' })
+    expect(app.secretStorage.put).not.toHaveBeenCalled()
+    expect((service as any).bootstrapCredential).not.toHaveBeenCalled()
+  })
+
   it('authorizes the XMCL Microsoft identity interactively without a game account login', async () => {
     Object.defineProperty(process, 'platform', { value: 'win32', configurable: true })
     oauth.authenticate.mockResolvedValue({ result: { accessToken: 'microsoft-graph-token' } })
@@ -599,6 +658,23 @@ describe('XmclAccountService automatic session refresh', () => {
     )
   })
 
+  it('restores a readable session but blocks rotation without secure writes', async () => {
+    const { app, service } = createXmclService()
+    const auth = createAuthResult('modrinth', 'account-1')
+    const credential = { ...auth.session, refreshToken: 'old', expiresAt: new Date(0).toISOString() }
+    app.secretStorage.get.mockRejectedValueOnce(new Error('read')).mockResolvedValueOnce(
+      JSON.stringify({ credential, snapshot: { ...auth, session: credential } }),
+    )
+    await expect(service.getXmclAccountState()).rejects.toMatchObject({ code: 'xmcl_session_storage_failed' })
+    await expect(service.checkXmclAccountStorage()).resolves.toBe('account-1')
+    Object.assign(app.secretStorage, { checkAvailability: vi.fn().mockRejectedValue(new Error('unavailable')) })
+    const refresh = vi.spyOn((service as any).api, 'refreshSession').mockRejectedValue(new Error('unexpected'))
+    await expect(service.refreshSession()).rejects.toMatchObject({ code: 'xmcl_secure_storage_unavailable' })
+    await expect((service as any)[kXmclSessionAuthorization]()).rejects.toMatchObject({ code: 'xmcl_secure_storage_unavailable' })
+    expect(refresh).not.toHaveBeenCalled()
+    expect((service as any).credential.refreshToken).toBe('old')
+  })
+
   it('retains a rotated credential in memory when secure persistence fails', async () => {
     const { app, service } = createXmclService()
     const previous = {
@@ -903,6 +979,7 @@ describe('XmclAccountService DPoP device key lifecycle', () => {
       'xmcl-xmcl-account',
       'dpop-device-key',
       JSON.stringify({ privateJwk: serializeXmclDpopKey(key) }),
+      { requireEncryption: true },
     )
     const migratedSession = app.secretStorage.put.mock.calls.find(
       (call) => call[1] === 'current-session',

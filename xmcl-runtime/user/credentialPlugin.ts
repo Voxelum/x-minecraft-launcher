@@ -11,10 +11,11 @@ import { AnyError } from '@xmcl/utils'
 const CredentialSerializeError = AnyError.make('CredentialSerializeError')
 const MICROSOFT_ACCOUNT_CACHE = 'XMCL_MICROSOFT_ACCOUNT'
 
-export function createPlugin(serviceName: string, logger: Logger, storage: SecretStorage): ICachePlugin {
+export function createPlugin(serviceName: string, logger: Logger, storage: SecretStorage & { onCacheFailure?: () => never }): ICachePlugin {
   let cachedInMemory: boolean
   let lastReadFailure: string | undefined
   const reportReadFailure = (kind: string, error: unknown) => {
+    storage.onCacheFailure?.()
     const signature = `${kind}:${error instanceof Error ? error.message : String(error)}`
     if (lastReadFailure === signature) return
     lastReadFailure = signature
@@ -50,6 +51,7 @@ export function createPlugin(serviceName: string, logger: Logger, storage: Secre
           lastReadFailure = undefined
         }
       } catch (e) {
+        storage.onCacheFailure?.()
         logger.error(new CredentialSerializeError('Fail to serialzie the credential cache', { cause: e }))
       }
     },

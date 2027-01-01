@@ -27,6 +27,12 @@ export function applyRuntimeApiEnvironmentFlight(
   environment: XmclApiEnvironment,
   overriddenByEnv = false,
 ) {
+  // The macOS staging runner must not inherit a custom production origin from
+  // the QA profile or remote flights. Keep the persisted settings unchanged.
+  if (environment === 'staging' && process.env.XMCL_QA_SECURE_STORAGE_PREFLIGHT === '1') {
+    delete flights.xmclApiBaseUrl
+    delete flights.xmclBillingApiBaseUrl
+  }
   flights[XMCL_API_ENVIRONMENT_FLIGHT] = environment
   if (overriddenByEnv) {
     flights[XMCL_API_ENVIRONMENT_OVERRIDE_FLIGHT] = true

@@ -254,6 +254,7 @@ import {
   AUTHORITY_MOJANG,
   UserException,
   UserServiceKey,
+  xboxAccountReason,
   isDemoUserProfile,
   isException,
 } from '@xmcl/runtime-api'
@@ -425,12 +426,17 @@ const errorMessage = computed(() => {
       return t('loginError.checkOwnershipFailed')
     }
     if (exception.type === 'userExchangeXboxTokenFailed') {
-      const redirect = exception.xErrRedirect
+      const { status, xErr } = exception
+      const validStatus = typeof status === 'number' && Number.isInteger(status) && status >= 100 && status <= 599
+      const validXErr = typeof xErr === 'number' && Number.isInteger(xErr) && xErr > 0 && xErr <= 0xffffffff
+      if (validStatus && status >= 500) {
+        return t('loginError.loginXboxServiceUnavailable', { status })
+      }
       // Microsoft's XErr `Redirect` for these codes is an Xbox-console-only
       // deep link (e.g. https://start.ui.xboxlive.com/AddChildToFamily) that
       // does NOT resolve in a browser, so we must NOT hand it to the user.
       // Point each case at the real browser page that fixes it instead.
-      switch (exception.reason) {
+      switch (validXErr ? xboxAccountReason(xErr) : exception.reason) {
         case 'CHILD_ACCOUNT':
           // A parent must add this child to the Microsoft Family group.
           return t('loginError.loginXboxChildAccount', { url: 'https://account.microsoft.com/family/' })
@@ -439,7 +445,11 @@ const errorMessage = computed(() => {
           // Sign in once to create the missing Xbox profile / gamertag.
           return t('loginError.loginXboxNoXboxProfile', { url: 'https://account.xbox.com/' })
         case 'ADULT_VERIFICATION_REQUIRED':
-          return t('loginError.loginXboxAdultVerification', { url: redirect ?? '' })
+          return t('loginError.loginXboxAdultVerification', { url: 'https://account.xbox.com/' })
+        case 'TIMEOUT':
+          return t('loginError.loginXboxTimeout')
+        case 'NETWORK_ERROR':
+          return t('loginError.loginXboxConnectionFailed')
         case 'REGION_LOCKED':
           return t('loginError.loginXboxRegionLocked')
         case 'BANNED':
@@ -451,9 +461,8 @@ const errorMessage = computed(() => {
       }
       // Surface the raw XErr code if we have one but no classification --
       // helps users searching the web / opening support tickets.
-      if (typeof exception.xErr === 'number') {
-        return t('loginError.loginXboxFailedWithCode', { code: exception.xErr })
-      }
+      if (validXErr) return t('loginError.loginXboxFailedWithCode', { code: xErr })
+      if (validStatus) return t('loginError.loginXboxHttpError', { status })
       return t('loginError.loginXboxFailed')
     }
     if (exception.type === 'userLoginMinecraftByXboxFailed') {
@@ -572,7 +581,8 @@ watch(error, (err) => {
       level: 'error',
       title: errorMessage.value || t('loginError.requestFailed'),
       body: t('loginError.xboxErrorGuideHint'),
-      key: 'microsoft-login-error-help',
+      // Default deduplication includes the title: a new failure must not be
+      // merged into an earlier notification for a different Xbox error.
       operations: [
         {
           text: t('loginError.openLoginGuide'),

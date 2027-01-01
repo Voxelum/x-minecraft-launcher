@@ -444,6 +444,7 @@ describe('pluginSettings', () => {
         apiSets: [{ name: 'bmcl', url: 'https://bmclapi2.bangbang93.com' }],
         httpProxy: '',
         httpProxyEnabled: false,
+        systemProxyEnabled: false,
         theme: 'dark',
         maxSockets: 8,
         maxAPISockets: 16,
@@ -520,6 +521,7 @@ describe('pluginSettings', () => {
         apiSets: [{ name: 'bmcl', url: 'https://bmclapi2.bangbang93.com' }],
         httpProxy: '',
         httpProxyEnabled: false,
+        systemProxyEnabled: false,
         theme: 'dark', // default value, not 'invalid-theme'
         maxSockets: 8, // default value, not 'not-a-number'
         maxAPISockets: 16,

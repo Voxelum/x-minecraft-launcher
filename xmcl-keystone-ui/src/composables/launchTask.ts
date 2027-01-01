@@ -1,15 +1,21 @@
 import { Ref, InjectionKey } from 'vue'
+import type { InstanceJavaStatus } from './instanceJava'
 import { useTask } from './task'
 import { Instance } from '@xmcl/instance'
 
 export const kLaunchTask: InjectionKey<ReturnType<typeof useLaunchTask>> = Symbol('LaunchTask')
 
-export function useLaunchTask(path: Ref<string>, version: Ref<Instance['runtime']>, localVersion: Ref<string | undefined>) {
+export function useLaunchTask(path: Ref<string>, version: Ref<Instance['runtime']>, localVersion: Ref<string | undefined>, java: Ref<InstanceJavaStatus | undefined>) {
   return useTask((task) => {
     if (!path.value) return false
 
     if (task.type === 'installJre') {
-      return true
+      // A matching major version is not ownership. Global downloads remain
+      // visible and cancellable on their individual task cards only.
+      if (!('instancePath' in task) || task.instancePath !== path.value) return false
+      const current = java.value
+      return current?.instance === path.value && current.javaVersion.majorVersion === task.version &&
+        !(current.java?.valid && current.preference.match(current.java))
     }
     if (task.type === 'installVersion') {
       return task.version === version.value.minecraft || task.version === localVersion.value

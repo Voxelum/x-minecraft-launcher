@@ -260,13 +260,10 @@ export type UserExceptions = {
   type: 'userMicrosoftAccountMismatch' | 'invalidYggdrasilServiceUrl'
 } | {
   type: 'userExchangeXboxTokenFailed'
-  /**
-    * The classified reason for the failure. New granular reasons were added
-    * for issue #1445 so the UI can show the user what exactly went wrong
-    * (and, where applicable, deep-link the Microsoft fix-it URL via
-    * {@link xErrRedirect}). `NO_ACCOUNT` / `BAD_AGE` / `BAD_XSTS` are kept
-    * for backwards compatibility with older renderers.
-    */
+  /** Safe diagnostics only: no response body, redirect URL, or nested transport error. */
+  stage?: 'user' | 'device' | 'xsts'
+  status?: number
+  networkCode?: string
   reason?: 'NO_ACCOUNT' | 'BAD_AGE' | 'BAD_XSTS'
     | 'NO_XBOX_PROFILE'
     | 'CHILD_ACCOUNT'
@@ -275,12 +272,9 @@ export type UserExceptions = {
     | 'BANNED'
     | 'RATE_LIMITED'
     | 'TIMEOUT'
-  /** Raw XErr code from the XSTS /authorize 401 body, if any. */
+    | 'NETWORK_ERROR'
+  /** Numeric XErr from Xbox authorization, if any. */
   xErr?: number
-  /** The Message field from the XErr body (often empty). */
-  xErrMessage?: string
-  /** The Redirect URL Microsoft returns alongside the XErr (e.g. AddChildToFamily, CreateAccount). */
-  xErrRedirect?: string
 } | {
   type: 'userLoginMinecraftByXboxFailed'
   /** HTTP status code from /authentication/login_with_xbox, if available. */
@@ -309,6 +303,22 @@ export type UserExceptions = {
 } | {
   type: 'loginServiceNotSupported'
   authority: string
+}
+
+export type XboxTokenFailure = Extract<UserExceptions, { type: 'userExchangeXboxTokenFailed' }>
+
+// Xbox XSTS token error codes (#1445). A transport failure is never evidence
+// that the player needs to create a profile.
+export function xboxAccountReason(code: number): XboxTokenFailure['reason'] {
+  switch (code) {
+    case 2148916227: return 'BANNED'
+    case 2148916233: return 'NO_XBOX_PROFILE'
+    case 2148916235: return 'REGION_LOCKED'
+    case 2148916236:
+    case 2148916237: return 'ADULT_VERIFICATION_REQUIRED'
+    case 2148916238: return 'CHILD_ACCOUNT'
+    default: return undefined
+  }
 }
 
 export class UserException extends Exception<UserExceptions> { }

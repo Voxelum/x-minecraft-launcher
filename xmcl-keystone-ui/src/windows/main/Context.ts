@@ -148,6 +148,12 @@ export default defineComponent({
     const instanceMods = useInstanceMods(instance.path, instance.runtime, instanceJava.java)
     const bigPicture = useBigPicture()
     provide(kBigPicture, bigPicture)
+    const enterFromTray = (event: Event) => {
+      event.preventDefault()
+      bigPicture.enterBigPicture()
+    }
+    window.addEventListener('xmcl-tray-big-picture', enterFromTray)
+    onUnmounted(() => window.removeEventListener('xmcl-tray-big-picture', enterFromTray))
     windowController.on('enter-big-picture', bigPicture.enterBigPicture)
     onUnmounted(() =>
       windowController.removeListener('enter-big-picture', bigPicture.enterBigPicture),
@@ -167,7 +173,7 @@ export default defineComponent({
     )
     const files = useInstanceFiles(instance.path)
     const screenshots = useScreenshotManager(instance.path)
-    const task = useLaunchTask(instance.path, instance.runtime, instanceVersion.versionId)
+    const task = useLaunchTask(instance.path, instance.runtime, instanceVersion.versionId, instanceJava.status)
     const instanceLaunch = useInstanceLaunch(
       instance.instance,
       instanceVersion.versionId,

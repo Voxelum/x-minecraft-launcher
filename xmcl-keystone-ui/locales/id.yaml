@@ -962,7 +962,11 @@ loginError:
   loginXboxBadXsts: Microsoft mengembalikan respons XSTS tanpa klaim pengguna yang diharapkan. Ini biasanya bersifat sementara -- silakan coba lagi dalam beberapa menit.
   loginXboxBanned: Akun Microsoft / Xbox ini telah ditangguhkan atau diblokir oleh Microsoft dan tidak dapat masuk ke Minecraft. Silakan hubungi dukungan Microsoft / Xbox.
   loginXboxChildAccount: Akun Microsoft Anda adalah akun anak-anak dan harus ditambahkan ke Microsoft Family sebelum dapat masuk ke Xbox / Minecraft. Buka {url} di browser Anda untuk memperbaikinya, lalu coba lagi.
-  loginXboxFailed: Gagal masuk ke Xbox dengan token Microsoft. Pastikan Anda memiliki akun Xbox yang terpisah untuk akun Microsoft Anda. Silakan coba lagi.
+  loginXboxFailed: Terjadi kesalahan yang tidak diketahui saat masuk ke Xbox. Silakan coba lagi nanti.
+  loginXboxServiceUnavailable: Layanan masuk Xbox untuk sementara tidak tersedia (HTTP {status}). Silakan coba lagi nanti.
+  loginXboxTimeout: Waktu tunggu permintaan masuk ke Xbox habis. Periksa koneksi jaringan Anda dan coba lagi.
+  loginXboxConnectionFailed: Tidak dapat terhubung ke layanan masuk Xbox. Periksa koneksi jaringan dan pengaturan proksi Anda.
+  loginXboxHttpError: Gagal masuk ke Xbox (HTTP {status}). Silakan coba lagi nanti.
   loginXboxFailedWithCode: Gagal masuk ke Xbox dengan token Microsoft (XErr {code}). Silakan cari kode untuk bantuan, atau coba lagi nanti.
   loginXboxNoXboxProfile: Akun Microsoft ini belum memiliki profil Xbox. Buka {url} di browser Anda untuk membuatnya, lalu coba lagi.
   loginXboxRegionLocked: Xbox Live tidak tersedia di wilayah akun Anda. Silakan ubah negara/wilayah akun Microsoft Anda di pengaturan akun Microsoft dan coba lagi.
@@ -2440,6 +2444,8 @@ setting:
   update: Perbarui
   useBmclAPI: Gunakan BMCL API
   useBmclAPIDescription: Gunakan BMCLAPI untuk mengunduh Minecraft saat Anda berada di Tiongkok Daratan (Ini tidak akan memengaruhi Anda jika tidak berada di Tiongkok Daratan).
+  systemProxy: "Gunakan proksi sistem"
+  systemProxyDescription: "Gunakan proksi HTTP atau HTTPS sistem untuk unduhan, termasuk Java. SOCKS tidak didukung."
   useProxy: Proksi HTTP
   useProxyDescription: Alamat server proksi untuk permintaan HTTP
   viewBackgroundMusic: Lihat Musik
@@ -3309,6 +3315,9 @@ xmclAccount:
   mergePreview: Tinjau sumber daya yang akan dipindahkan sebelum mengonfirmasi.
   mergeNeedsSession: Masuk ke Akun XMCL yang ingin Anda pertahankan sebelum meninjau penggabungan.
   mergeQueued: Penggabungan akun sedang berlangsung.
+  storageUnavailable: "Penyimpanan aman sistem tidak tersedia. Periksa dan buka kunci rantai kunci atau pengelola kredensial sistem sebelum masuk."
+  microsoftCacheFailed: "Tidak dapat membaca atau menulis data cache masuk Microsoft dengan aman. Periksa rantai kunci atau pengelola kredensial sistem, lalu coba lagi."
+  sessionStorageFailed: "Tidak dapat membaca atau menulis data sesi XMCL dengan aman. Periksa penyimpanan aman sistem dan izin file lokal, lalu coba lagi."
   requestFailed: Layanan Akun XMCL tidak dapat menyelesaikan permintaan ini. Akun game Anda tidak berubah.
   reviewMerge: Tinjau penggabungan
   session: Sesi
@@ -3458,6 +3467,14 @@ shareProfile:
   overwriteWithCurrent: 'Perbarui dari "{name}"'
   listFailed: 'Gagal memuat daftar profil bersama Anda.'
 dedicatedServer:
+  cancelled: "Langganan dibatalkan"
+  retainedWorld: "Dunia yang disimpan dapat diunduh."
+  downloadRecovery: "Unduh salinan pemulihan"
+  recoveryCopyWarning: "Tidak dapat dipastikan apakah server dimatikan dengan benar. Salinan pemulihan mungkin tidak lengkap. Periksa di perangkat Anda sebelum digunakan."
+  savePending: "Menyimpan dunia…"
+  saveRecovery: "Perlu pemulihan"
+  saveLocked: "Penyimpanan belum dikonfirmasi. Server tidak dapat dimulai, dunia tidak dapat diatur ulang atau ditimpa."
+  restorePoint: "Penyimpanan terakhir: {time}"
   remoteModsCount: "{count} mod CDN"
   bundleSize: "Paket ringkas {size}"
   syncModpack: "Pasang Modpack"
@@ -3501,7 +3518,7 @@ dedicatedServer:
   generation: "Gen {count}"
   address: "Alamat server"
   lastSaved: "Snapshot dunia terakhir: {size} · {time}"
-  noSnapshotYet: "Dunia baru akan dibuat saat pertama kali dijalankan."
+  noSnapshotYet: "Belum ada simpanan yang dikonfirmasi."
   signInRequired: "Masuk dengan akun XMCL untuk mengelola server khusus."
   unavailable: "Server khusus belum diaktifkan di lingkungan API ini."
   loadError: "Gagal memuat server khusus."

@@ -7,11 +7,22 @@ export interface FetchBodyPair {
 
 function headerValue(headers: HeadersInit | undefined, name: string) {
   if (!headers) return undefined
-  if (headers instanceof Headers) return headers.get(name) ?? undefined
+  if ('get' in headers && typeof headers.get === 'function') return headers.get(name) ?? undefined
   const entry = Array.isArray(headers)
     ? headers.find(([key]) => key.toLowerCase() === name)
     : Object.entries(headers).find(([key]) => key.toLowerCase() === name)
   return entry?.[1]
+}
+
+// A lost response does not mean the server skipped a bodyless mutation.
+export function requiresExplicitRetry(input: RequestInfo | URL, init?: RequestInit) {
+  const request = typeof input === 'object' && 'method' in input ? input : undefined
+  const method = (init?.method ?? request?.method ?? 'GET').toUpperCase()
+  if (['GET', 'HEAD', 'OPTIONS'].includes(method)) return false
+  const headers = init?.headers ?? request?.headers
+  // Leave signed requests and keyed mutations (including legacy Bearer stops)
+  // to the service layer, where the result can be reconciled before retrying.
+  return headerValue(headers, 'dpop') !== undefined || headerValue(headers, 'idempotency-key') !== undefined
 }
 
 export function isReplayableFetchBody(headers: HeadersInit | undefined) {
