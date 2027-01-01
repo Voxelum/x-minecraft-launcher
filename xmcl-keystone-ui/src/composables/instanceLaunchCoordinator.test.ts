@@ -27,7 +27,7 @@ function createHarness(initialProcesses: Promise<any[]> = Promise.resolve([])) {
     for (const listener of listeners.get(event) ?? []) listener(payload)
   }
 
-  return { coordinator, emit, scope }
+  return { coordinator, commandHost, emit, scope }
 }
 
 describe('instance launch coordinator', () => {
@@ -47,6 +47,25 @@ describe('instance launch coordinator', () => {
     await first
 
     expect(coordinator.isLaunching('instance-a')).toBe(false)
+    scope.stop()
+  })
+
+  it('does not hand a different target the pending PID, and cancels the actual command signal', async () => {
+    const { coordinator, commandHost, scope } = createHarness()
+    const dispatch = vi.mocked(commandHost.dispatch)
+    let finish!: (pid: number | undefined) => void
+    dispatch.mockImplementation(() => new Promise(resolve => { finish = resolve }) as any)
+    const server = { host: '127.0.0.1', port: 1234 }
+    const pending = coordinator.launch('path', undefined, server)
+    expect(coordinator.launch('path', undefined, server)).toBe(pending)
+    await expect(coordinator.launch('path')).resolves.toBeUndefined()
+    await expect(coordinator.launch('path', undefined, { ...server, port: 2345 })).resolves.toBeUndefined()
+    expect(dispatch).toHaveBeenCalledExactlyOnceWith('instance.launch', { instance: 'path', server }, expect.any(AbortSignal))
+    expect(coordinator.cancelCommandLaunch('path')).toBe(true)
+    expect(dispatch.mock.calls[0][2]?.aborted).toBe(true)
+    finish(undefined)
+    await pending
+    expect(coordinator.isLaunching('path')).toBe(false)
     scope.stop()
   })
 

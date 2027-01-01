@@ -788,6 +788,7 @@ launchPreExecuteCommandFailed:
   description: '사전 실행 명령이 오류로 실패했습니다: {error}. 명령을 확인하고 다시 시도하세요.'
   title: 사전 실행 명령 실패
 launchStatus:
+  confirmingSandboxFallback: '샌드박스 모드 확인 중...'
   assigningMemory: 메모리 할당 중
   checkingJavaUpdate: Java 업데이트 확인 중
   confirmingJavaUpdate: Java 업데이트 승인 대기 중
@@ -3784,3 +3785,13 @@ forgeZip:
   enable: "ZIP 리소스 팩 색인 생성"
   description: "다음 실행 시 Java 에이전트가 메모리에 색인을 만들어 리소스 검색 속도를 높입니다."
   unsupported: "필요한 환경은 {loader} 및 Minecraft {versions}"
+
+sandboxFallback:
+  title: '프로세스 샌드박스를 사용할 수 없음'
+  description: '프로세스 샌드박스가 활성화되어 있지만 이번 실행은 샌드박스 안에서 실행할 수 없습니다.'
+  reasonModuleMissing: '이 플랫폼에서는 프로세스 샌드박스를 지원하지 않거나 구성 요소를 사용할 수 없습니다.'
+  reasonInitFailed: '샌드박스 환경을 초기화하지 못했습니다.'
+  reasonUnsupportedLaunch: '현재 실행 방식이 프로세스 샌드박스와 호환되지 않습니다.'
+  question: '샌드박스 없이 계속 실행할까요?'
+  launch: '샌드박스 없이 실행'
+  cancel: '취소'

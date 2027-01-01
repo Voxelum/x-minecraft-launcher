@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import { createServer, type IncomingMessage } from 'node:http'
+import type { Socket } from 'node:net'
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js'
 import { isInitializeRequest } from '@modelcontextprotocol/sdk/types.js'
@@ -13,6 +14,9 @@ export interface AgentControlEndpoint {
   port: number
   close(): Promise<void>
 }
+
+/** How long `close()` lets in-flight requests finish before destroying their sockets. */
+const SOCKET_GRACE_MS = 1000
 
 function readBody(request: IncomingMessage) {
   return new Promise<string>((resolve, reject) => {
@@ -145,6 +149,14 @@ export function startAgentControlHttp(
 
   return new Promise((resolve, reject) => {
     server.once('error', reject)
+    // `server.close()` waits for every open connection to end. MCP clients hold
+    // keep-alive sockets, so track them and destroy them after a grace period
+    // instead of hanging the shutdown forever.
+    const sockets = new Set<Socket>()
+    server.on('connection', (socket) => {
+      sockets.add(socket)
+      socket.once('close', () => sockets.delete(socket))
+    })
     server.listen(options.port ?? 0, hostname, () => {
       const port = boundPort()
       resolve({
@@ -153,7 +165,14 @@ export function startAgentControlHttp(
         close: () =>
           new Promise((done, fail) => {
             for (const transport of sessions.values()) void transport.close()
-            server.close((error) => (error ? fail(error) : done()))
+            const grace = setTimeout(() => {
+              for (const socket of sockets) socket.destroy()
+            }, SOCKET_GRACE_MS)
+            server.close((error) => {
+              clearTimeout(grace)
+              if (error) fail(error)
+              else done()
+            })
           }),
       })
     })

@@ -57,6 +57,16 @@ export function useLaunchException(
       }
       unexpected.value = false
       extraText.value = ''
+    } else if (e.type === 'launchSandboxUnavailable') {
+      title.value = t('sandboxFallback.title')
+      const reason = (e.reason === 'module-missing' || e.reason === 'host-unsupported')
+        ? t('sandboxFallback.reasonModuleMissing')
+        : e.reason === 'init-failed'
+          ? t('sandboxFallback.reasonInitFailed')
+          : t('sandboxFallback.reasonUnsupportedLaunch')
+      description.value = `${t('sandboxFallback.description')} ${reason}`
+      unexpected.value = false
+      extraText.value = ''
     }
   }
   function onError(err: unknown) {

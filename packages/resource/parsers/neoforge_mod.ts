@@ -3,6 +3,7 @@ import { NeoforgeMetadata } from '../mod'
 import { ResourceDomain } from '../ResourceDomain'
 import { ResourceType } from '../ResourceType'
 import type { IResourceParser } from './index'
+import { readNestedMods } from './nested_mods'
 
 export const neoforgeModParser: IResourceParser<NeoforgeMetadata> = {
   type: ResourceType.Neoforge,
@@ -16,12 +17,17 @@ export const neoforgeModParser: IResourceParser<NeoforgeMetadata> = {
   },
   parseMetadata: async (fs, fileName) => {
     const mods = await readForgeModToml(fs, undefined, 'neoforge.mods.toml')
+    const { wrapped, nested } = await readNestedMods(fs, 'neoforge.mods.toml')
+    if (wrapped) {
+      mods.push(wrapped)
+    }
     if (mods.length === 0) {
       throw new Error()
     }
     return {
       ...mods[0],
       children: mods.slice(1),
+      nested,
     }
   },
   getSuggestedName: (meta) => {

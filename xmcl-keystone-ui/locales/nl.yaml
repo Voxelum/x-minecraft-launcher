@@ -797,6 +797,7 @@ launchPreExecuteCommandFailed:
   description: 'Het pre-uitvoer commando is mislukt met een fout: {error}. Controleer het commando en probeer het opnieuw.'
   title: Pre-uitvoer Commando Mislukt
 launchStatus:
+  confirmingSandboxFallback: 'Sandboxmodus bevestigen...'
   assigningMemory: Geheugen Toewijzen
   checkingJavaUpdate: Zoeken naar Java-updates
   confirmingJavaUpdate: Wachten op bevestiging van de Java-update
@@ -3778,3 +3779,13 @@ forgeZip:
   enable: "ZIP-bronpakketten indexeren"
   description: "Bij de volgende start maakt een Java-agent een index in het geheugen om bronnen sneller te vinden."
   unsupported: "Vereist {loader} voor Minecraft {versions}"
+
+sandboxFallback:
+  title: 'Processandbox niet beschikbaar'
+  description: 'De processandbox is ingeschakeld, maar deze start kan er niet in worden uitgevoerd.'
+  reasonModuleMissing: 'De processandbox wordt niet ondersteund op dit platform of het onderdeel is niet beschikbaar.'
+  reasonInitFailed: 'Kan de sandboxomgeving niet initialiseren.'
+  reasonUnsupportedLaunch: 'De huidige startconfiguratie is niet compatibel met de processandbox.'
+  question: 'Doorgaan met starten zonder sandbox?'
+  launch: 'Starten zonder sandbox'
+  cancel: 'Annuleren'

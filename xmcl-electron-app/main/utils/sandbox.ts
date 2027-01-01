@@ -3,6 +3,7 @@ import { EventEmitter } from 'events'
 import { existsSync } from 'fs'
 import { join } from 'path'
 import { Readable, Writable } from 'stream'
+import { prepareLinuxMangoHud } from './linuxMangoHud'
 
 export type SandboxStdio = 'Null' | 'Inherit' | 'Pipe'
 export type PathPermission = 'ReadOnly' | 'ReadWrite'
@@ -240,6 +241,8 @@ export interface SandboxSpawnContext {
    */
   extraEnvironment?: Record<string, string>
   useLinuxGameEnvironment?: boolean
+  /** Frozen command prefix resolved during admission, before any pre-launch side effects. */
+  prepend?: readonly string[]
 }
 
 const DEFAULT_PASSTHROUGH_ENV = [
@@ -323,10 +326,12 @@ export function createSandboxSpawn(
 
     const skinsDir = join(ctx.resourcePath, 'assets', 'skins')
     const sandboxTmpDir = join(ctx.gamePath, '.sandbox-tmp')
+    const mangoHudConfig = process.platform === 'linux' ? await prepareLinuxMangoHud(process.env, extraEnv) : undefined
     const readOnlyPaths = Array.from(
       new Set([
         ctx.resourcePath,
         ...(ctx.readOnlyPaths ?? []),
+        ...(mangoHudConfig ? [mangoHudConfig] : []),
       ].filter(Boolean)),
     )
     const readWritePaths = Array.from(
@@ -348,6 +353,13 @@ export function createSandboxSpawn(
       const prefix = redirectedPrefixes.find((p) => arg.startsWith(p))
       return prefix ? `${prefix}${sandboxTmpDir}` : arg
     })
+    // The JVM receives the same temp policy with or without a wrapper. Never rewrite wrapper args.
+    const prepend = ctx.prepend
+    const wrapped = prepend && prepend.length > 0
+    const executable = wrapped ? prepend[0] : command
+    const nativeArgs = wrapped
+      ? [...prepend.slice(1), command, `-Djava.io.tmpdir=${sandboxTmpDir}`, ...rewrittenArgs]
+      : rewrittenArgs
 
     const cwd = typeof options?.cwd === 'string'
       ? options.cwd
@@ -356,14 +368,14 @@ export function createSandboxSpawn(
         : ctx.gamePath
 
     const nativeChild = await env.spawn({
-      executable: command,
-      args: rewrittenArgs,
+      executable,
+      args: nativeArgs,
       ensureDirsExist: [skinsDir, sandboxTmpDir],
       workingDirectory: cwd,
       readOnlyPaths,
       readWritePaths,
       allowNetwork: true,
-      isJvm: true,
+      isJvm: !wrapped,
       dieWithParent: false,
       stdin: 'Pipe',
       stdout: 'Pipe',

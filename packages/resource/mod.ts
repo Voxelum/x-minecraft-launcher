@@ -1,5 +1,10 @@
 import type { ForgeModMetadata, ForgeModParseFailedError, ForgeModTOMLData } from '@xmcl/mod-parser'
 
+/**
+ * A mod nested in the jar of another mod
+ */
+export type ForgeNestedMod = Pick<ForgeModTOMLData, 'modid' | 'version' | 'provides'>
+
 export interface ForgeModCommonMetadata extends ForgeModMetadata {
   modid: string
   /**
@@ -27,10 +32,18 @@ export interface ForgeModCommonMetadata extends ForgeModMetadata {
    * Accept forge version range
    */
   acceptForge: string
+  /**
+   * The mods nested in the jar
+   */
+  nested?: ForgeNestedMod[]
 }
 
 export interface NeoforgeMetadata extends ForgeModTOMLData {
   children: ForgeModTOMLData[]
+  /**
+   * The mods nested in the jar
+   */
+  nested?: ForgeNestedMod[]
 }
 
 export function forceForgeModMetadata(e: ForgeModParseFailedError, fileName: string) {

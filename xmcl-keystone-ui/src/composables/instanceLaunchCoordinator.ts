@@ -10,7 +10,7 @@ export function useInstanceLaunchCoordinator(
   commandHost: RendererCommandHost = useRendererCommandHost(),
   launchService: LaunchService = useService(LaunchServiceKey),
 ) {
-  const operations = new Map<string, Promise<unknown>>()
+  const operations = new Map<string, { promise: Promise<unknown>; target: string; controller: AbortController; custom: boolean }>()
   const processInstances = new Map<number, string>()
   const exitedBeforeInitialization = new Set<number>()
   let initialized = false
@@ -69,33 +69,48 @@ export function useInstanceLaunchCoordinator(
   })
 
   onScopeDispose(() => {
+    for (const op of operations.values()) op.controller.abort()
     launchService.removeListener('minecraft-start', onMinecraftStart)
     launchService.removeListener('minecraft-exit', onMinecraftExit)
   })
 
-  function launch(instancePath: string, runner?: () => Promise<unknown>) {
+  function launch(instancePath: string, runner?: (signal: AbortSignal) => Promise<unknown>, server?: { host: string; port?: number }) {
+    const target = server ? JSON.stringify([server.host, server.port]) : 'client'
     const existed = operations.get(instancePath)
-    if (existed) return existed
+    // An in-flight direct launch cannot satisfy a request to join a different world/server.
+    if (existed) return existed.target === target ? existed.promise : Promise.resolve(undefined)
 
+    const controller = new AbortController()
     launchingInstances.value = { ...launchingInstances.value, [instancePath]: true }
-    const operation = (runner ? runner() : commandHost.dispatch('instance.launch', { instance: instancePath }))
+    const operation = (runner ? runner(controller.signal) : commandHost.dispatch('instance.launch', {
+      instance: instancePath, ...(server ? { server } : {}),
+    }, controller.signal))
       .then((pid) => {
         if (typeof pid === 'number') markRunning(instancePath, pid)
         return pid
       })
       .finally(() => {
-        if (operations.get(instancePath) === operation) {
+        if (operations.get(instancePath)?.promise === operation) {
           operations.delete(instancePath)
           const next = { ...launchingInstances.value }
           delete next[instancePath]
           launchingInstances.value = next
         }
       })
-    operations.set(instancePath, operation)
+    operations.set(instancePath, { promise: operation, target, controller, custom: !!runner })
     return operation
   }
 
+  /** False for custom (home button) runners, which also have their own abort controller. */
+  function cancelCommandLaunch(instancePath: string) {
+    const operation = operations.get(instancePath)
+    if (!operation) return false
+    operation.controller.abort()
+    return !operation.custom
+  }
+
   return {
+    cancelCommandLaunch,
     isLaunching,
     isRunning,
     launch,

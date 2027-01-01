@@ -1,4 +1,4 @@
-import { resolveFileSystem, FileSystem } from '@xmcl/system'
+import { openFileSystem, resolveFileSystem, FileSystem } from '@xmcl/system'
 import { TomlDate, parse as parseToml } from 'smol-toml'
 import { AnnotationVisitor, ClassReader, ClassVisitor, MethodVisitor, Opcodes } from '@xmcl/asm'
 
@@ -579,6 +579,53 @@ export async function readForgeModToml(
     }
   }
   return all
+}
+
+/**
+ * Read the mods nested in the jar of a Forge or NeoForge mod (jar-in-jar).
+ *
+ * The nested jars are listed in `META-INF/jarjar/metadata.json` and can nest other jars themselves.
+ * Jars without the toml metadata file, like plain java libraries, are ignored.
+ *
+ * @param mod The mod jar
+ * @param fileName The toml metadata file to read from the nested jars
+ */
+export async function readForgeNestedMods(
+  mod: ForgeModInput,
+  fileName = 'mods.toml',
+): Promise<ForgeModTOMLData[]> {
+  const fs = await resolveFileSystem(mod)
+  try {
+    if (!(await fs.existsFile('META-INF/jarjar/metadata.json'))) {
+      return []
+    }
+    const content = await fs.readFile('META-INF/jarjar/metadata.json', 'utf-8')
+    const { jars }: { jars: { path: string }[] } = JSON.parse(content.replace(/^\uFEFF/, ''))
+    const nested = await Promise.all(
+      jars.map(async ({ path }) => {
+        try {
+          const jar = await openFileSystem(await fs.readFile(path))
+          try {
+            const manifest: Record<string, any> = {}
+            await readForgeModManifest(jar, manifest)
+            return [
+              ...(await readForgeModToml(jar, manifest, fileName)),
+              ...(await readForgeNestedMods(jar, fileName)),
+            ]
+          } finally {
+            jar.close()
+          }
+        } catch {
+          return []
+        }
+      }),
+    )
+    return nested.flat()
+  } catch {
+    return []
+  } finally {
+    if (mod !== fs) fs.close()
+  }
 }
 
 /**

@@ -1,3 +1,4 @@
+import type { LaunchOptions } from '../services/LaunchService'
 import type { Instance } from '@xmcl/instance'
 import { describe, expect, test } from 'vitest'
 import type { UserProfile } from '../entities/user.schema'
@@ -312,5 +313,64 @@ describe('generateLaunchOptionsWithGlobal quick play targets', () => {
     )
 
     expect(options.world).toBe('one-off-world')
+  })
+})
+
+describe('generateLaunchOptionsWithGlobal prepend command source', () => {
+  test('marks instance-level prepend commands as instance', async () => {
+    const options = await generateLaunchOptionsWithGlobal(
+      createInstance({ prependCommand: 'gamemoderun' }),
+      { authority: '' } as UserProfile,
+      '1.20.1',
+      { ...baseOptions, globalPrependCommand: 'mangohud' },
+    )
+
+    expect(options.prependCommand).toBe('gamemoderun')
+    expect(options.prependCommandSource).toBe('instance')
+  })
+
+  test('marks global prepend commands as settings', async () => {
+    const options = await generateLaunchOptionsWithGlobal(
+      createInstance(),
+      { authority: '' } as UserProfile,
+      '1.20.1',
+      { ...baseOptions, globalPrependCommand: 'mangohud' },
+    )
+
+    expect(options.prependCommand).toBe('mangohud')
+    expect(options.prependCommandSource).toBe('settings')
+  })
+
+  test('marks Java-profile prepend commands as settings', async () => {
+    const options = await generateLaunchOptionsWithGlobal(
+      createInstance(),
+      { authority: '' } as UserProfile,
+      '1.20.1',
+      {
+        ...baseOptions,
+        globalPrependCommand: 'mangohud',
+        globalJavaPrependCommand: 'prime-run',
+      },
+    )
+
+    expect(options.prependCommand).toBe('prime-run')
+    expect(options.prependCommandSource).toBe('settings')
+  })
+
+  test.each(['', '  '])('an explicit blank instance command disables inheritance: %j', async value => {
+    const options = await generateLaunchOptionsWithGlobal(createInstance({ prependCommand: value }), { authority: '' } as UserProfile, '1', {
+      ...baseOptions, globalJavaPrependCommand: 'profile', globalPrependCommand: 'global',
+    })
+    expect(options.prependCommand).toBe(value)
+    expect(options.prependCommandSource).toBeUndefined()
+  })
+
+  test('command-only overrides do not inherit settings provenance; source-only overrides do not relabel a configured command', async () => {
+    const generate = (overrides: Partial<LaunchOptions>) => generateLaunchOptionsWithGlobal(createInstance(), { authority: '' } as UserProfile, '1', {
+      ...baseOptions, globalPrependCommand: 'global', overrides,
+    })
+    expect(await generate({ prependCommand: 'one-off' })).toMatchObject({ prependCommand: 'one-off', prependCommandSource: 'instance' })
+    expect(await generate({ prependCommandSource: 'instance' })).toMatchObject({ prependCommand: 'global', prependCommandSource: 'settings' })
+    expect((await generate({ prependCommand: '' })).prependCommandSource).toBeUndefined()
   })
 })

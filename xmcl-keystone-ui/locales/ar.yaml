@@ -807,6 +807,7 @@ launchPreExecuteCommandFailed:
   description: 'فشل أمر التنفيذ المسبق مع وجود خطأ: {error}. الرجاء التحقق من الأمر والمحاولة مرة أخرى.'
   title: فشل تنفيذ الأمر مسبقًا
 launchStatus:
+  confirmingSandboxFallback: 'جارٍ تأكيد وضع صندوق الرمل...'
   assigningMemory: تخصيص الذاكرة
   checkingJavaUpdate: جارٍ التحقق من تحديثات جافا
   confirmingJavaUpdate: في انتظار تأكيد تحديث جافا
@@ -3780,3 +3781,13 @@ forgeZip:
   enable: "فهرسة حزم موارد ZIP"
   description: "تسريع فحص الموارد عند التشغيل التالي باستخدام وكيل Java وفهرس في الذاكرة."
   unsupported: "يتطلب {loader} لإصدار Minecraft {versions}"
+
+sandboxFallback:
+  title: 'صندوق رمل العمليات غير متاح'
+  description: 'صندوق رمل العمليات مفعّل، لكن هذا التشغيل لا يمكن أن يعمل بداخله.'
+  reasonModuleMissing: 'صندوق رمل العمليات غير مدعوم على هذه المنصة أو أن مكوّنه غير متاح.'
+  reasonInitFailed: 'تعذّر تهيئة بيئة صندوق الرمل.'
+  reasonUnsupportedLaunch: 'إعداد التشغيل الحالي غير متوافق مع صندوق رمل العمليات.'
+  question: 'متابعة التشغيل بدون صندوق الرمل؟'
+  launch: 'تشغيل بدون صندوق الرمل'
+  cancel: 'إلغاء'
