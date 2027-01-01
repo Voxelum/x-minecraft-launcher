@@ -24,7 +24,7 @@ test('reads saves with and without modern version metadata', async () => {
   expect(legacy).toMatchObject({ name: 'sample-map', levelName: 'Testa', gameVersion: '' })
 })
 
-test('lists save directories and linked worlds, but not archives or hidden entries', async () => {
+test('lists save directories and linked worlds, but not archives, hidden entries or folders without level.dat', async () => {
   const root = await mkdtemp(join(tmpdir(), 'xmcl-save-list-'))
   try {
     const saves = join(root, 'saves')
@@ -32,7 +32,11 @@ test('lists save directories and linked worlds, but not archives or hidden entri
     await mkdir(saves)
     await mkdir(world)
     await mkdir(join(saves, 'local-world'))
+    await writeFile(join(saves, 'local-world', 'level.dat'), '')
+    await writeFile(join(world, 'level.dat'), '')
     await mkdir(join(saves, '.hidden'))
+    // A misplaced non-save folder (e.g. a mod/config folder) must be ignored
+    await mkdir(join(saves, 'NEI'))
     await writeFile(join(saves, 'backup.zip'), '')
     await symlink(world, join(saves, 'linked-world'), 'junction')
     expect((await listInstanceSaveDirectories(saves)).sort()).toEqual([
