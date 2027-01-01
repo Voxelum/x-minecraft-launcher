@@ -36,6 +36,7 @@
 </template>
 
 <script lang="ts" setup>
+import { pollStatus } from './pollStatus'
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { AgentControlServiceKey, type AgentControlStatus } from '@xmcl/runtime-api'
@@ -94,37 +95,20 @@ async function refresh() {
 // the switch until the actual state catches up so rapid clicks cannot queue
 // transitions and the card cannot show a stale listening state.
 const settling = ref(false)
-let settleTimer: ReturnType<typeof setInterval> | undefined
-let settleDeadline = 0
 let refreshSeq = 0
+let stopPolling: (() => void) | undefined
 
-function stopSettling() {
-  settling.value = false
-  if (settleTimer !== undefined) clearInterval(settleTimer)
-  settleTimer = undefined
-}
-
-async function settleTick() {
-  await refresh()
-  const expected = state.value?.agentControlEnabled ?? true
-  if (status.value?.listening === expected) {
-    stopSettling()
+watch(() => [state.value?.agentControlEnabled, state.value?.agentControlPort] as const, ([enabled], [previous]) => {
+  const poll = settling.value || (previous !== undefined && enabled !== previous && status.value?.enabledSource !== 'env')
+  stopPolling?.()
+  if (!poll) {
+    void refresh()
     return
   }
-  if (Date.now() >= settleDeadline) stopSettling()
-}
-
-watch(() => state.value?.agentControlEnabled, (enabled, previous) => {
-  if (previous === undefined || enabled === previous) return
-  if (status.value?.enabledSource === 'env') return
   settling.value = true
-  settleDeadline = Date.now() + 8000
-  if (settleTimer !== undefined) clearInterval(settleTimer)
-  settleTimer = setInterval(() => void settleTick(), 400)
-  void settleTick()
+  stopPolling = pollStatus(refresh, () => status.value?.listening === (enabled ?? true), () => { settling.value = false })
 })
 
 onMounted(refresh)
-watch(() => [state.value?.agentControlEnabled, state.value?.agentControlPort], refresh)
-onUnmounted(stopSettling)
+onUnmounted(() => stopPolling?.())
 </script>
