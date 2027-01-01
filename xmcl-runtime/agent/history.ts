@@ -1,6 +1,7 @@
 import type { AgentConversation, AgentConversationKey, AgentMessage, LegacyConversationImport } from '@xmcl/runtime-api'
+import { writeFile as writeAtomically } from 'atomically'
 import { createHash, randomUUID } from 'crypto'
-import { appendFile, copyFile, ensureDir, pathExists, readFile, rename, rm, stat, writeFile } from 'fs-extra'
+import { appendFile, ensureDir, pathExists, readFile, rename, rm, stat, writeFile } from 'fs-extra'
 import { dirname, join } from 'path'
 
 type SessionRecord = {
@@ -35,10 +36,9 @@ async function moveFile(source: string, destination: string) {
     await rename(source, destination)
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code !== 'EXDEV') throw error
-    // AppX virtualization can redirect even sibling paths across volumes,
-    // so rename can fail with EXDEV inside one directory (see #1964).
-    // Copying is not atomic, but it keeps the completed write.
-    await copyFile(source, destination)
+    // Even sibling renames can fail under AppX (#1964). Our atomically patch
+    // backs up the destination and rolls back a partial copy before returning.
+    await writeAtomically(destination, await readFile(source))
     await rm(source, { force: true })
   }
 }
@@ -76,7 +76,7 @@ function keepCompleteTail(messages: AgentMessage[], limit: number) {
 }
 
 export class AgentHistoryStore {
-  private queues = new Map<string, Promise<void>>()
+  private queues = new Map<string, Promise<unknown>>()
 
   constructor(private root: string, private warn: (message: string) => void) {}
 
@@ -88,7 +88,7 @@ export class AgentHistoryStore {
     return join(this.root, key.agentId, 'archive', keyId(key), `${archiveId}.jsonl`)
   }
 
-  private queue(key: AgentConversationKey, task: () => Promise<void>) {
+  private queue<T>(key: AgentConversationKey, task: () => Promise<T>) {
     const id = keyId(key)
     const previous = this.queues.get(id) ?? Promise.resolve()
     const next = previous.catch(() => undefined).then(task)
@@ -99,7 +99,8 @@ export class AgentHistoryStore {
   }
 
   async load(key: AgentConversationKey): Promise<AgentConversation> {
-    const raw = await readFile(this.path(key), 'utf8').catch(() => '')
+    // Don't read a partial destination while the EXDEV fallback copies or restores it.
+    const raw = await this.queue(key, () => readFile(this.path(key), 'utf8').catch(() => ''))
     const records = parseRecords(raw)
     const session = records.find((record): record is SessionRecord => record.type === 'session')
     const messages = records
@@ -197,9 +198,7 @@ export class AgentHistoryStore {
         } satisfies MessageRecord)),
       ]
       await ensureDir(dirname(file))
-      const temp = `${file}.${process.pid}.tmp`
-      await writeFile(temp, `${lines.join('\n')}\n`, 'utf8')
-      await moveFile(temp, file)
+      await writeAtomically(file, `${lines.join('\n')}\n`)
     })
   }
 
@@ -285,9 +284,7 @@ export class AgentHistoryStore {
       }
       session.context = { ...session.context, ...context }
       await ensureDir(dirname(file))
-      const temp = `${file}.${process.pid}.tmp`
-      await writeFile(temp, `${records.map(record => JSON.stringify(record)).join('\n')}\n`, 'utf8')
-      await moveFile(temp, file)
+      await writeAtomically(file, `${records.map(record => JSON.stringify(record)).join('\n')}\n`)
     })
   }
 
@@ -310,11 +307,10 @@ export class AgentHistoryStore {
         message,
       } satisfies MessageRecord)),
     ]
-    const temp = `${file}.${process.pid}.tmp`
-    await writeFile(temp, `${lines.join('\n')}\n`, 'utf8')
-    await moveFile(temp, file).catch(async (error) => {
+    await writeAtomically(file, `${lines.join('\n')}\n`).catch((error) => {
+      // Compaction is optional, but a failed rollback needs manual recovery.
+      if (error instanceof AggregateError) throw error
       this.warn(`Failed to compact agent history ${file}: ${String(error)}`)
-      await rm(temp, { force: true })
     })
   }
 }

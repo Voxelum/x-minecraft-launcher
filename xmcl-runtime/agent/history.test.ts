@@ -1,15 +1,11 @@
-import { appendFile, mkdtemp, readFile, readdir, rename, rm } from 'fs-extra'
+import { appendFile, mkdtemp, readFile, readdir, rm } from 'fs-extra'
+import { execFile } from 'node:child_process'
+import { fileURLToPath } from 'node:url'
+import { promisify } from 'node:util'
 import { tmpdir } from 'os'
 import { join } from 'path'
-import { afterEach, describe, expect, test, vi } from 'vitest'
+import { afterEach, describe, expect, test } from 'vitest'
 import { AgentHistoryStore } from './history'
-
-vi.mock('fs-extra', async (importOriginal) => {
-  const { default: actual } = await importOriginal<{ default: typeof import('fs-extra') }>()
-  return { ...actual, default: actual, rename: vi.fn(actual.rename) }
-})
-
-const { default: realFsExtra } = await vi.importActual<{ default: typeof import('fs-extra') }>('fs-extra')
 
 const roots: string[] = []
 
@@ -20,7 +16,6 @@ async function tempRoot() {
 }
 
 afterEach(async () => {
-  vi.mocked(rename).mockReset().mockImplementation(realFsExtra.rename)
   await Promise.all(roots.splice(0).map(root => rm(root, { recursive: true, force: true })))
 })
 
@@ -154,42 +149,101 @@ describe('AgentHistoryStore', () => {
     expect(loaded.messages.at(-1)).toEqual({ role: 'user', content: 'message-129' })
   })
 
-  test('falls back to copy when rename hits EXDEV (AppX virtualization, #1964)', async () => {
+  // Inject faults before fs-extra and atomically capture Node's fs functions,
+  // without changing the filesystem used by Vitest or mocking the rollback.
+  async function runWithFaults(scenario: string) {
     const root = await tempRoot()
-    const store = new AgentHistoryStore(root, () => undefined)
-    const key = { agentId: 'launcher' as const, scope: '/instance' }
-    vi.mocked(rename).mockRejectedValue(
-      Object.assign(new Error('cross-device link not permitted'), { code: 'EXDEV' }),
-    )
+    const script = `
+      const assert = require('node:assert/strict')
+      const fs = require('node:fs')
+      const failure = code => Object.assign(new Error(code), { code })
+      let renameError = 'EXDEV'
+      fs.rename = (source, destination, callback) => callback(failure(renameError))
+      const copy = fs.promises.copyFile
+      let copies = 0
+      let failCopy = false
+      let failRestore = false
+      let concurrentLoad
+      fs.promises.copyFile = async (source, destination) => {
+        if (destination.endsWith('.jsonl')) {
+          copies++
+          if (failCopy) {
+            failCopy = false
+            await fs.promises.writeFile(destination, 'partial')
+            concurrentLoad = store.load(key)
+            throw failure('ENOSPC')
+          }
+          if (failRestore) throw failure('EACCES')
+        }
+        await copy(source, destination)
+      }
+      const { AgentHistoryStore } = require(process.argv[1])
+      const key = { agentId: 'launcher', scope: '/instance' }
+      const warnings = []
+      const store = new AgentHistoryStore(process.argv[2], warning => warnings.push(warning))
+      const messages = Array.from({ length: 200 }, (_, i) => ({ role: 'user', content: 'message-' + i }))
+      ;(async () => { ${scenario} })().catch(error => { console.error(error); process.exitCode = 1 })
+    `
+    const history = fileURLToPath(new URL('./history.ts', import.meta.url))
+    await promisify(execFile)(process.execPath, ['--import', 'tsx', '-e', script, history, root])
+    return readdir(join(root, 'launcher'))
+  }
 
-    // updateContext is the path from the bug report (prompt hint click).
-    await store.updateContext(key, { systemPrompt: 'first prompt' })
-    await store.appendMessage(key, { role: 'user', content: 'hello' })
-    await store.replaceMessages(key, [{ role: 'user', content: 'replaced' }])
-
-    expect(await store.load(key)).toMatchObject({
-      context: { systemPrompt: 'first prompt' },
-      messages: [{ role: 'user', content: 'replaced' }],
-    })
-    // No temp file is left behind after the copy fallback.
-    const files = await readdir(join(root, 'launcher'))
-    expect(files.filter(file => file.endsWith('.tmp'))).toEqual([])
-
-    expect(await store.archive(key, 'archive-id')).toBe(true)
-    expect((await store.load(key)).messages).toEqual([])
-    expect(await store.restoreArchive(key, 'archive-id')).toBe(true)
-    expect((await store.load(key)).messages).toEqual([{ role: 'user', content: 'replaced' }])
+  test('publishes history, compaction and archives on EXDEV (#1964)', async () => {
+    const files = await runWithFaults(`
+      await store.updateContext(key, { systemPrompt: 'first prompt' })
+      await store.replaceMessages(key, messages.slice(0, 1))
+      await store.appendMessages(key, messages.slice(1))
+      assert.equal(await store.archive(key, 'archive-id'), true)
+      assert.deepEqual((await store.load(key)).messages, [])
+      assert.equal(await store.restoreArchive(key, 'archive-id'), true)
+      const loaded = await store.load(key)
+      assert.deepEqual(loaded.context, { systemPrompt: 'first prompt' })
+      assert.deepEqual(loaded.messages, messages.slice(-120))
+      assert.equal(copies, 5)
+    `)
+    expect(files.filter(file => file !== 'archive')).toEqual([expect.stringMatching(/\.jsonl$/)])
   })
 
-  test('rethrows non-EXDEV rename errors', async () => {
-    const root = await tempRoot()
-    const store = new AgentHistoryStore(root, () => undefined)
-    const key = { agentId: 'launcher' as const, scope: '/instance' }
-    vi.mocked(rename).mockRejectedValue(
-      Object.assign(new Error('operation not permitted'), { code: 'EPERM' }),
-    )
+  test('rolls back a partial EXDEV copy and keeps all appended messages if compaction fails', async () => {
+    const files = await runWithFaults(`
+      failCopy = true
+      await store.appendMessages(key, messages)
+      assert.equal(warnings.length, 1)
+      assert.match(warnings[0], /ENOSPC/)
+      assert.deepEqual((await concurrentLoad).messages, messages)
+      assert.deepEqual((await store.load(key)).messages, messages)
+      failCopy = true
+      await assert.rejects(store.updateContext(key, { locale: 'en' }), { code: 'ENOSPC' })
+      assert.deepEqual((await store.load(key)).messages, messages)
+      failCopy = true
+      await assert.rejects(store.archive(key, 'archive-id'), { code: 'ENOSPC' })
+      assert.deepEqual((await store.load(key)).messages, messages)
+      assert.equal(await store.restoreArchive(key, 'archive-id'), false)
+    `)
+    expect(files.filter(file => file !== 'archive')).toEqual([expect.stringMatching(/\.jsonl$/)])
+  })
 
-    await expect(store.updateContext(key, { systemPrompt: 'first prompt' }))
-      .rejects.toMatchObject({ code: 'EPERM' })
+  test('surfaces failed compaction rollback and retains both complete recovery files', async () => {
+    await runWithFaults(`
+      failCopy = failRestore = true
+      await assert.rejects(store.appendMessages(key, messages), error => {
+        assert.deepEqual(error.errors.map(e => e.code), ['ENOSPC', 'EACCES'])
+        const read = path => fs.readFileSync(path, 'utf8').trim().split('\\n').slice(1).map(line => JSON.parse(line).message)
+        assert.deepEqual(read(error.backupPath), messages)
+        assert.deepEqual(read(error.temporaryPath), messages.slice(-120))
+        return true
+      })
+    `)
+  })
+
+  test('rethrows non-EXDEV rename errors without copying', async () => {
+    await runWithFaults(`
+      renameError = 'EINVAL'
+      await assert.rejects(store.updateContext(key, { systemPrompt: 'first prompt' }), { code: 'EINVAL' })
+      await store.appendMessage(key, messages[0])
+      await assert.rejects(store.archive(key, 'archive-id'), { code: 'EINVAL' })
+      assert.equal(copies, 0)
+    `)
   })
 })
